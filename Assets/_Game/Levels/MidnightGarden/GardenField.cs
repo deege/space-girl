@@ -1,0 +1,230 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using Point = System.Numerics.Vector2;
+using Object = UnityEngine.Object;
+
+namespace SpaceGirl
+{
+    [Serializable]
+    internal sealed class GardenArt
+    {
+        [Tooltip("Provisional playtest sprites, centered and sized in playfield pixels.")]
+        public Sprite landscape, petal, snaptrap, snaptrapRest, power;
+        [Tooltip("Painted flight frames in playback order, pivoted on the chest star.")]
+        public Sprite[] flightFrames;
+        public Sprite torsoMark;
+        public Sprite bolt, bomb, seed, impact;
+        [Tooltip("Unlit 2D sprite material and transverse rainbow cape fabric material.")]
+        public Material unlit, capeMaterial;
+        [Tooltip("Optional animated 3D heroine shader for the Garden playtest.")]
+        public Shader flightInk;
+
+        internal Sprite FlightFrame(int tick) => flightFrames is { Length: > 0 }
+            ? flightFrames[tick / (GardenEncounter.Hz / 15) % flightFrames.Length]
+            : null;
+    }
+
+    /// <summary>Renders the Garden simulation in world space at 100 playfield pixels per Unity unit.</summary>
+    internal sealed class GardenField : IDisposable
+    {
+        private const float Ppu = 100;
+        private readonly Camera camera;
+        private readonly Transform world, pilot;
+        private readonly SpriteRenderer player, prize, scenery, hitbox;
+        private readonly GardenArt art;
+        private readonly Sprite square;
+        private readonly FlightCape flightCape;
+        private readonly GardenFlightRig flightRig;
+        private readonly Vector3 cameraStart;
+        private readonly Dictionary<object, SpriteRenderer> actors = new Dictionary<object, SpriteRenderer>();
+        private readonly HashSet<object> visible = new HashSet<object>();
+        private readonly List<object> expired = new List<object>();
+        private readonly List<(SpriteRenderer mark, Vector3 size, int start, int ticks)> effects =
+            new List<(SpriteRenderer, Vector3, int, int)>();
+
+        internal GardenField(Camera camera, GardenArt art)
+        {
+            this.camera = camera;
+            cameraStart = camera.transform.position;
+            this.art = art;
+            world = Child(camera.transform, "Midnight Garden");
+            world.localPosition = Vector3.forward * 10;
+            square = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 1, 1), Vector2.one * .5f, Ppu);
+            scenery = Mark(world, "Garden", art.landscape, 1304, 720, -20, new Color32(16, 20, 34, 255));
+            pilot = Child(world, "Space Girl");
+            var figure = Child(pilot, "Flight art");
+            figure.localScale = Vector3.one * 1.5f;
+            player = Mark(figure, "Flight pose", art.FlightFrame(0), 114, 56, 20, new Color32(82, 190, 176, 255));
+            if (art.flightInk != null && art.flightInk.isSupported &&
+                Array.IndexOf(Environment.GetCommandLineArgs(), "-sg-sprite-heroine") < 0)
+            {
+                flightRig = new GardenFlightRig(figure, art.flightInk);
+                player.enabled = false;
+            }
+            // Rear collar relative to the star, measured on the 114 × 56 canvas.
+            flightCape = new FlightCape(figure, new Vector3(-.047f, .103f), art.capeMaterial);
+            hitbox = Mark(pilot, "Torso hitbox", art.torsoMark, 16, 16, 21, Color.clear);
+            prize = Mark(world, "Power Prism", art.power, 40, 40, 22, new Color32(180, 229, 100, 255));
+            Attract();
+        }
+
+        internal void Layout(int width, int height)
+        {
+            float scale = Mathf.Min(width / 1280f, height / 720f);
+            camera.orthographicSize = height / (2f * scale * Ppu);
+        }
+
+        internal void Attract()
+        {
+            ClearActors();
+            camera.transform.position = cameraStart;
+            scenery.transform.localPosition = At(642, 360);
+            SetPilot(923, 368, -9, 0);
+            flightCape.Render(0);
+            hitbox.enabled = false;
+            player.color = art.FlightFrame(0) ? Color.white : new Color32(82, 190, 176, 255);
+            prize.gameObject.SetActive(false);
+        }
+
+        internal void ClearActors()
+        {
+            foreach (var actor in actors.Values) Remove(actor);
+            actors.Clear();
+            foreach (var effect in effects) Remove(effect.mark);
+            effects.Clear();
+            flightCape.Clear();
+        }
+
+        private void SetPilot(float x, float y, float bank, int tick, bool blink = false)
+        {
+            pilot.localPosition = At(x, y);
+            pilot.localRotation = Quaternion.Euler(0, 0, -bank);
+            flightRig?.Pose(tick, bank, !blink);
+            var frame = art.FlightFrame(tick);
+            player.sprite = frame ? frame : square;
+        }
+
+        internal void Render(GardenEncounter run, float bank)
+        {
+            // The camera carries the playfield forward through world space.
+            camera.transform.position = cameraStart + Vector3.right * (run.Tick * 4.4f / GardenEncounter.Hz);
+            hitbox.enabled = true;
+            visible.Clear();
+            scenery.transform.localPosition = At(640 - 11 * Mathf.Sin(run.Tick / 340f), 360);
+            bool blink = run.Protected && run.Tick % 16 < 8;
+            SetPilot(run.Torso.X, run.Torso.Y, bank, run.Tick, blink);
+            flightCape.Render(run.Tick);
+            var tint = player.color;
+            tint.a = blink ? .48f : 1;
+            player.color = tint;
+            foreach (var flower in run.Flowers)
+            {
+                int remaining = flower.NextVolley - flower.Age;
+                float tell = Mathf.Clamp01(1 - remaining / 30f);
+                bool biting = remaining <= 30 || flower.Age >= flower.Wave.firstVolley && remaining > flower.Wave.repeat - 12;
+                Sprite sprite = flower.Rooted ? (biting || !art.snaptrapRest ? art.snaptrap : art.snaptrapRest) : art.petal;
+                var mark = Actor(flower, flower.Wave.enemy, sprite, flower.Rooted ? 93 : 60,
+                    flower.Rooted ? 104 : 57, 10, flower.Rooted ? new Color32(250, 135, 98, 255) : new Color32(255, 197, 55, 255));
+                mark.transform.localPosition = At(flower.Position.X, flower.Position.Y);
+                if (flower.Rooted) mark.sprite = sprite ? sprite : square;
+                else
+                {
+                    mark.transform.localRotation = Quaternion.Euler(0, 0, 13 * tell);
+                    Size(mark, 60, 57, 1 + tell * .12f);
+                }
+            }
+            foreach (var shot in run.Shots)
+            {
+                bool seed = shot.Kind == ShotKind.Seed, bomb = shot.Kind == ShotKind.Bomb;
+                var mark = Actor(shot, seed ? "Seed" : bomb ? "Ground Bomb" : "Bolt",
+                    seed ? art.seed : bomb ? art.bomb : art.bolt, seed ? 14 : bomb ? 16 : 23,
+                    seed ? 14 : bomb ? 12 : 5, seed ? 32 : 25, Color.white);
+                mark.transform.localPosition = At(shot.Position.X, shot.Position.Y);
+            }
+            prize.gameObject.SetActive(run.Prism.HasValue);
+            if (run.Prism is Point p) prize.transform.localPosition = At(p.X, p.Y);
+            expired.Clear();
+            foreach (var key in actors.Keys)
+                if (!visible.Contains(key)) expired.Add(key);
+            foreach (var key in expired)
+            {
+                Remove(actors[key]);
+                actors.Remove(key);
+            }
+            for (int i = effects.Count - 1; i >= 0; --i)
+            {
+                var fx = effects[i];
+                float age = (run.Tick - fx.start) / (float)fx.ticks;
+                if (age >= 1)
+                {
+                    Remove(fx.mark);
+                    effects.RemoveAt(i);
+                    continue;
+                }
+                var c = fx.mark.color;
+                c.a = 1 - age;
+                fx.mark.color = c;
+                fx.mark.transform.localScale = fx.size * (.45f + age);
+            }
+        }
+
+        internal void Feedback(GardenEvent hit, int tick)
+        {
+            if (hit.Cue == Cue.Fire || hit.Cue == Cue.Bomb || hit.Cue == Cue.Volley) return;
+            int size = hit.Cue == Cue.Impact ? 26 : hit.Cue == Cue.Land ? 110 : 65;
+            var mark = Mark(world, "Impact", art.impact, size, size, 28, Color.white);
+            mark.color = hit.Cue == Cue.Power ? new Color32(205, 255, 127, 255) : new Color32(255, 202, 134, 255);
+            mark.transform.localPosition = At(hit.Position.X, hit.Position.Y);
+            effects.Add((mark, mark.transform.localScale, tick, hit.Cue == Cue.Impact ? 9 : 16));
+        }
+
+        private SpriteRenderer Actor(object key, string name, Sprite sprite, int w, int h, int order, Color fallback)
+        {
+            visible.Add(key);
+            if (actors.TryGetValue(key, out var mark)) return mark;
+            mark = Mark(world, name, sprite, w, h, order, fallback);
+            actors.Add(key, mark);
+            return mark;
+        }
+
+        private SpriteRenderer Mark(Transform parent, string name, Sprite sprite, int w, int h, int order, Color fallback)
+        {
+            var mark = Child(parent, name).gameObject.AddComponent<SpriteRenderer>();
+            mark.sprite = sprite ? sprite : square;
+            mark.color = sprite ? Color.white : fallback;
+            mark.sharedMaterial = art.unlit;
+            mark.sortingOrder = order;
+            Size(mark, w, h);
+            return mark;
+        }
+
+        private static void Size(SpriteRenderer mark, int w, int h, float scale = 1)
+        {
+            var sprite = mark.sprite;
+            float units = scale * sprite.pixelsPerUnit / Ppu;
+            mark.transform.localScale = new Vector3(w * units / sprite.rect.width, h * units / sprite.rect.height, 1);
+        }
+
+        private static Transform Child(Transform parent, string name)
+        {
+            var child = new GameObject(name).transform;
+            child.SetParent(parent, false);
+            return child;
+        }
+
+        private static Vector3 At(float x, float y) => new Vector3((x - 640) / Ppu, (360 - y) / Ppu);
+
+        private static void Remove(SpriteRenderer mark)
+        {
+            mark.gameObject.SetActive(false);
+            Object.Destroy(mark.gameObject);
+        }
+
+        public void Dispose()
+        {
+            flightRig?.Dispose();
+            Object.Destroy(square);
+        }
+    }
+}

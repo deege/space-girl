@@ -1,0 +1,6 @@
+{
+    "name": "SpaceGirl.PlayModeTests",
+    "references": ["Unity.InputSystem"],
+    "optionalUnityReferences": ["TestAssemblies"],
+    "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

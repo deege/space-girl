@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <title>Upper torso hitbox at native scale</title>
+  <circle cx="8" cy="8" r="5.5" fill="#163139" fill-opacity=".86" stroke="#192435" stroke-width="2"/>
+  <circle cx="8" cy="8" r="5.45" fill="none" stroke="#fff2c5" stroke-width="1.4"/>
+  <path d="m8 3.7 1.2 3.05L12.3 8l-3.1 1.25L8 12.3 6.8 9.25 3.7 8l3.1-1.25Z" fill="#fff4c9"/>
+</svg>

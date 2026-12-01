@@ -1,0 +1,14 @@
+#matte { position: absolute; left: 0; top: 0; border-color: rgb(10,12,20); }
+#frame { position: absolute; overflow: hidden; color: rgb(255,239,203); }
+.hud-band { position: absolute; left: 0; right: 0; height: 40px; padding-left: 32px; padding-right: 32px; flex-direction: row; align-items: center; justify-content: space-between; background-color: rgba(17,21,34,0.92); font-size: 19px; -unity-font-style: bold; }
+#top { top: 0; }
+#bottom { bottom: 0; }
+#power { color: rgb(190,237,123); }
+#overlay { position: absolute; left: 0; right: 0; top: 0; bottom: 0; justify-content: center; padding-left: 90px; background-color: rgba(13,17,30,0.5); }
+#card { width: 680px; align-items: flex-start; }
+#kicker { color: rgb(255,193,88); font-size: 21px; letter-spacing: 4px; -unity-font-style: bold; }
+#title { font-size: 98px; color: rgb(255,240,203); -unity-font-style: bold-and-italic; margin-bottom: 13px; }
+#choices { margin-bottom: 20px; }
+.menu-button { width: 244px; height: 49px; margin: 3px 0; padding-left: 19px; border-width: 0; border-radius: 2px; background-color: rgb(43,48,66); color: rgb(255,240,203); font-size: 23px; -unity-text-align: middle-left; -unity-font-style: bold; }
+.menu-button:focus, .menu-button:hover { background-color: rgb(255,194,80); color: rgb(34,32,48); }
+#hint { font-size: 18px; color: rgb(217,221,222); white-space: normal; }

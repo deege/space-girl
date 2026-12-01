@@ -1,0 +1,998 @@
+fileFormatVersion: 2
+guid: bb422651f144478f866a94b60757c5a4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: HeroineFlight_00
+  - first:
+      213: 21300002
+    second: HeroineFlight_01
+  - first:
+      213: 21300004
+    second: HeroineFlight_02
+  - first:
+      213: 21300006
+    second: HeroineFlight_03
+  - first:
+      213: 21300008
+    second: HeroineFlight_04
+  - first:
+      213: 21300010
+    second: HeroineFlight_05
+  - first:
+      213: 21300012
+    second: HeroineFlight_06
+  - first:
+      213: 21300014
+    second: HeroineFlight_07
+  - first:
+      213: 21300016
+    second: HeroineFlight_08
+  - first:
+      213: 21300018
+    second: HeroineFlight_09
+  - first:
+      213: 21300020
+    second: HeroineFlight_10
+  - first:
+      213: 21300022
+    second: HeroineFlight_11
+  - first:
+      213: 21300024
+    second: HeroineFlight_12
+  - first:
+      213: 21300026
+    second: HeroineFlight_13
+  - first:
+      213: 21300028
+    second: HeroineFlight_14
+  - first:
+      213: 21300030
+    second: HeroineFlight_15
+  - first:
+      213: 21300032
+    second: HeroineFlight_16
+  - first:
+      213: 21300034
+    second: HeroineFlight_17
+  - first:
+      213: 21300036
+    second: HeroineFlight_18
+  - first:
+      213: 21300038
+    second: HeroineFlight_19
+  - first:
+      213: 21300040
+    second: HeroineFlight_20
+  - first:
+      213: 21300042
+    second: HeroineFlight_21
+  - first:
+      213: 21300044
+    second: HeroineFlight_22
+  - first:
+      213: 21300046
+    second: HeroineFlight_23
+  - first:
+      213: 21300048
+    second: HeroineFlight_24
+  - first:
+      213: 21300050
+    second: HeroineFlight_25
+  - first:
+      213: 21300052
+    second: HeroineFlight_26
+  - first:
+      213: 21300054
+    second: HeroineFlight_27
+  - first:
+      213: 21300056
+    second: HeroineFlight_28
+  - first:
+      213: 21300058
+    second: HeroineFlight_29
+  - first:
+      213: 21300060
+    second: HeroineFlight_30
+  - first:
+      213: 21300062
+    second: HeroineFlight_31
+  - first:
+      213: 21300064
+    second: HeroineFlight_32
+  - first:
+      213: 21300066
+    second: HeroineFlight_33
+  - first:
+      213: 21300068
+    second: HeroineFlight_34
+  - first:
+      213: 21300070
+    second: HeroineFlight_35
+  externalObjects: {}
+  serializedVersion: 11
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HeroineFlight_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 560
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caf6615399de4966bcaf99682047e526
+      internalID: 21300000
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_01
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 560
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f205a4ee95f463c90efb011da2e088e
+      internalID: 21300002
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_02
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 560
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e94a36962fd243218fd76b4428c0f745
+      internalID: 21300004
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_03
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 560
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbd0e750eae6444da372842911ff897d
+      internalID: 21300006
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_04
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 560
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb63b5effa1c4b38897dfa7da676e4f4
+      internalID: 21300008
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_05
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 560
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39ba5d8c7f5f475c98b89171d453cc64
+      internalID: 21300010
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 448
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9151c168b49347aba74e61f3a9d01c25
+      internalID: 21300012
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_07
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 448
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30b46efb736347b48ffe4f296b0921a3
+      internalID: 21300014
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_08
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 448
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55ad215230574c93b769dc0c80a993a5
+      internalID: 21300016
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_09
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 448
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37a707169b464e8095b906017e82adaa
+      internalID: 21300018
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_10
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 448
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04f1c0f75e2642e8b164f5764ad18a14
+      internalID: 21300020
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_11
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 448
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15a9c366cce84f00918abbf7d05448e7
+      internalID: 21300022
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 233a0d3662574c5f8a2c5f1ac325fc1f
+      internalID: 21300024
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_13
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 336
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4dc4a2600c443769ee7bbf413ff19ff
+      internalID: 21300026
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_14
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 336
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 685e55bcc69c4c2b86699018513a5b82
+      internalID: 21300028
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_15
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 336
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8808926016924cb2859b771eb508ba32
+      internalID: 21300030
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_16
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 336
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 813b1f41bb1040098f464a8ddefa9b99
+      internalID: 21300032
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_17
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 336
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0df0725c63049d8b69ab16e90706805
+      internalID: 21300034
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 224
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12c9585300d341bebe4efc2417fd22e5
+      internalID: 21300036
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_19
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 224
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dbf530b4175437eaa4c9a9ddb3690ac
+      internalID: 21300038
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_20
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 224
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ccc87c5c64b4b8995fa921c51f9b4f3
+      internalID: 21300040
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_21
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 224
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d982313df0db481facfe5cbaa9d50a0b
+      internalID: 21300042
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_22
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 224
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58e6e3382228403b8a4e7512dc7d0a67
+      internalID: 21300044
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_23
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 224
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b38148a5e1e542fdb2e5a7c4323061ee
+      internalID: 21300046
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bd29eb12ad14f9180be960a2829a69d
+      internalID: 21300048
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_25
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 112
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd7b3db9ac8a4545af5b4f837645ae45
+      internalID: 21300050
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_26
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 112
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b23a718f71a247f6a2a0eaceb58f5dda
+      internalID: 21300052
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_27
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 112
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdcb52e5f2c943219960d29053645df4
+      internalID: 21300054
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_28
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 112
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3eaf77dfa1c94327a97b52a8dd5a6348
+      internalID: 21300056
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_29
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 112
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f3b2319e18f4b60bc6e74aff7a7b950
+      internalID: 21300058
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ea6c0d6df6d4828a64783339bd32e58
+      internalID: 21300060
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_31
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 0
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bef6f9f7aaef48218554145a4d130506
+      internalID: 21300062
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_32
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 0
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37071170dfad49388aabc9ea5ac9e282
+      internalID: 21300064
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_33
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 0
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77f34624ecb5493c94fbbc6b96332d58
+      internalID: 21300066
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_34
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 0
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f39d58ae33ba4e01b8b7065c4b528f51
+      internalID: 21300068
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HeroineFlight_35
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 0
+        width: 228
+        height: 112
+      alignment: 9
+      pivot: {x: 0.6315789474, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32a5abe5a5654da1893f9e08000c2eaa
+      internalID: 21300070
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      HeroineFlight_00: 21300000
+      HeroineFlight_01: 21300002
+      HeroineFlight_02: 21300004
+      HeroineFlight_03: 21300006
+      HeroineFlight_04: 21300008
+      HeroineFlight_05: 21300010
+      HeroineFlight_06: 21300012
+      HeroineFlight_07: 21300014
+      HeroineFlight_08: 21300016
+      HeroineFlight_09: 21300018
+      HeroineFlight_10: 21300020
+      HeroineFlight_11: 21300022
+      HeroineFlight_12: 21300024
+      HeroineFlight_13: 21300026
+      HeroineFlight_14: 21300028
+      HeroineFlight_15: 21300030
+      HeroineFlight_16: 21300032
+      HeroineFlight_17: 21300034
+      HeroineFlight_18: 21300036
+      HeroineFlight_19: 21300038
+      HeroineFlight_20: 21300040
+      HeroineFlight_21: 21300042
+      HeroineFlight_22: 21300044
+      HeroineFlight_23: 21300046
+      HeroineFlight_24: 21300048
+      HeroineFlight_25: 21300050
+      HeroineFlight_26: 21300052
+      HeroineFlight_27: 21300054
+      HeroineFlight_28: 21300056
+      HeroineFlight_29: 21300058
+      HeroineFlight_30: 21300060
+      HeroineFlight_31: 21300062
+      HeroineFlight_32: 21300064
+      HeroineFlight_33: 21300066
+      HeroineFlight_34: 21300068
+      HeroineFlight_35: 21300070
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="32" viewBox="0 0 128 32">
+  <title>Combat marks • four 32 px cells from left to right</title>
+  <g id="bolt"><rect x="1" y="12" width="30" height="8" rx="4" fill="#84f1dd"/></g>
+  <g id="bomb"><rect x="34" y="5" width="28" height="22" rx="9" fill="#ffb84b" stroke="#ffe2a7" stroke-width="3"/></g>
+  <g id="seed"><circle cx="80" cy="16" r="15" fill="#e14f84"/><circle cx="80" cy="16" r="8" fill="#fff4df"/></g>
+  <g id="impact"><circle cx="112" cy="16" r="14" fill="none" stroke="#ffffff" stroke-width="2.5"/></g>
+</svg>

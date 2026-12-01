@@ -1,0 +1,11 @@
+{
+  "seed": 1971,
+  "waves": [
+    { "id": "first-bloom", "tick": 30, "enemy": "PetalPunk", "attack": "aimed", "y": 360, "speed": 142, "sway": 0, "firstVolley": 175, "repeat": 175, "lifetime": 610, "prism": true },
+    { "id": "canopy", "tick": 300, "enemy": "PetalPunk", "attack": "aimed", "y": 206, "speed": 166, "sway": 42, "firstVolley": 150, "repeat": 200, "lifetime": 515, "prism": false },
+    { "id": "roots", "tick": 450, "enemy": "VelvetSnaptrap", "attack": "gap-ring", "y": 621, "speed": 107, "sway": 0, "firstVolley": 215, "repeat": 210, "lifetime": 785, "prism": false },
+    { "id": "low-petals", "tick": 760, "enemy": "PetalPunk", "attack": "aimed", "y": 450, "speed": 158, "sway": 32, "firstVolley": 135, "repeat": 180, "lifetime": 535, "prism": false },
+    { "id": "high-petals", "tick": 845, "enemy": "PetalPunk", "attack": "aimed", "y": 255, "speed": 150, "sway": 58, "firstVolley": 145, "repeat": 210, "lifetime": 565, "prism": false },
+    { "id": "last-root", "tick": 1095, "enemy": "VelvetSnaptrap", "attack": "gap-ring", "y": 621, "speed": 125, "sway": 0, "firstVolley": 150, "repeat": 200, "lifetime": 675, "prism": false }
+  ]
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 80 80">
+  <title>Power • cut peridot</title>
+  <g id="stone" stroke-linejoin="round">
+    <path d="M36 7q4-6 8 0l32 53q3 5-2 8-32 15-68 0-4-2-1-8Z" fill="#e8f8aa" stroke="#132233" stroke-width="4"/>
+    <path d="M40 8 71 62 40 70 9 62Z" fill="#a8d837"/>
+    <path d="m40 8 2 47 29 7Z" fill="#6ba92e"/>
+    <path d="m40 8-31 54 27-18Z" fill="#cbea59"/>
+    <path d="m9 62 31-10 31 10-30 9Z" fill="#416e36"/>
+  </g>
+  <path id="rise-chevron" d="m21 55 19-22 19 22-7 2-12-13-12 13Z" fill="#f8ffca"/>
+  <path d="m14 55 22-40" stroke="#fbfbc9" stroke-width="2" stroke-linecap="round"/>
+</svg>
