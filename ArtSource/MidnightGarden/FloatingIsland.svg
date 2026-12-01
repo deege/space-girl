@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="190" height="110" viewBox="0 0 190 110">
+  <title>Collidable floating planter, bright solid rim</title>
+  <path d="M10 36Q43 27 78 30q48-20 101 1l-8 21-25 8-20 34-26 7-24-15-21 4-27-24Z" fill="#252936" stroke="#eddec0" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M11 36q41-15 71-5 50-17 97 0l-8 15q-76 16-155 4Z" fill="#6b7566" stroke="#d8e6ae" stroke-width="3"/>
+  <path d="m38 27 6-18m16 19 5-25m69 25 8-21m16 25 9-19" fill="none" stroke="#98b996" stroke-width="5" stroke-linecap="round"/>
+  <path d="M50 60q36 11 79 0m-54 16 20 5" fill="none" stroke="#4b5365" stroke-width="4"/>
+</svg>

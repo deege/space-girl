@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 42 42">
+  <title>Cream rescue kitten in a bubble helmet</title>
+  <circle cx="21" cy="22" r="19" fill="#344a59" stroke="#d1f3eb" stroke-width="2"/>
+  <path d="M7 27 8 12l9 6 8-1 9-6-1 19q-11 10-25-3Z" fill="#f6d5a3" stroke="#493e51" stroke-width="2"/>
+  <path d="m10 13 5 6-6 3m22-8-7 5 8 3" fill="#edb9b1"/>
+  <ellipse cx="16" cy="25" rx="2" ry="3" fill="#263546"/>
+  <ellipse cx="27" cy="25" rx="2" ry="3" fill="#263546"/>
+  <path d="m19 31 2 2 2-2" fill="none" stroke="#6d6062" stroke-width="2" stroke-linecap="round"/>
+  <path d="M10 7q9-7 19-1" fill="none" stroke="#f9ffec" stroke-width="2" opacity=".8"/>
+</svg>

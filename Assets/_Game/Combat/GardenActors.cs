@@ -11,26 +11,65 @@ namespace SpaceGirl
         internal int Age, Health, NextVolley;
         internal readonly float Phase;
         internal bool Rooted => Wave.enemy == "VelvetSnaptrap";
-        internal int Radius => Rooted ? 34 : 22;
+        internal bool Boss => Wave.enemy == "SolarBloom";
+        internal int Radius => Boss ? 86 : Rooted ? 34 : 22;
+        internal int MaxHealth { get; }
 
         internal Flower(Wave wave, float phase)
         {
             Wave = wave;
             Phase = phase;
             Position = new Vector2(1330, wave.y);
-            Health = Rooted ? 60 : 24;
+            MaxHealth = wave.health > 0 ? wave.health : Rooted ? 60 : 24;
+            Health = MaxHealth;
             NextVolley = wave.firstVolley;
         }
 
         internal void Fly()
         {
             Age++;
-            Position.X -= Wave.speed / 60f;
+            Position.X = Wave.holdX > 0 ? Math.Max(Wave.holdX, Position.X - Wave.speed / 60f) :
+                Position.X - Wave.speed / 60f;
             Position.Y = Wave.y + Wave.sway * (float)Math.Sin(Age / 45f + Phase);
         }
     }
 
-    internal enum ShotKind { Bolt, Bomb, Seed, Groundwave, Lance }
+    internal sealed class GardenIsland
+    {
+        internal readonly GardenIslandData Data;
+        internal Vector2 Position;
+        internal int Age;
+        internal bool Touching;
+
+        internal GardenIsland(GardenIslandData data)
+        {
+            Data = data;
+            Position = new Vector2(data.startX > 0 ? data.startX : 1390, data.y);
+        }
+
+        internal void Fly()
+        {
+            Age++;
+            Position.X -= Data.speed / 60f;
+            Position.Y = Data.y + Data.bob * (float)Math.Sin(Age / 70f);
+        }
+    }
+
+    internal sealed class GardenRescue
+    {
+        internal readonly GardenRescueData Data;
+        internal Vector2 Position;
+
+        internal GardenRescue(GardenRescueData data)
+        {
+            Data = data;
+            Position = new Vector2(1350, data.y);
+        }
+
+        internal void Fly() => Position.X -= Data.speed / 60f;
+    }
+
+    internal enum ShotKind { Bolt, Bomb, Seed, Groundwave, Lance, KittenBolt }
     internal enum PrismKind { Power, Sunburst, Groundwave, StarLance, SpectrumBreak }
 
     internal sealed class Shot
@@ -51,7 +90,7 @@ namespace SpaceGirl
         }
     }
 
-    internal enum Cue { Fire, Bomb, Volley, Impact, Burst, Hurt, Power, Land, PrismCycle, PrismRelease }
+    internal enum Cue { Fire, Bomb, Volley, Impact, Burst, Hurt, Power, Land, Terrain, PrismCycle, PrismRelease, Rescue, Section, BossPhase }
     internal readonly struct GardenEvent
     {
         internal readonly Cue Cue;
@@ -73,5 +112,8 @@ namespace SpaceGirl
         int Score { get; }
         PrismKind? ChargeKind { get; }
         int Charges { get; }
+        int Kittens { get; }
+        int BossHealth { get; }
+        int BossMaxHealth { get; }
     }
 }

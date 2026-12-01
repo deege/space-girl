@@ -28,6 +28,9 @@ namespace SpaceGirl
 
         internal void Mix(bool inFlight) => music.volume = inFlight ? 0.43f : 0.24f;
 
+        internal void Section(string id) => music.pitch = id == "clearing" ? 1.06f :
+            id == "fissure" ? 1.04f : id == "canopy" ? 1.02f : 1;
+
         internal void Play(Cue cue)
         {
             AudioClip clip;
@@ -39,7 +42,9 @@ namespace SpaceGirl
                 case Cue.Hurt: clip = clips.hurt; break;
                 case Cue.Power: clip = clips.power; break;
                 case Cue.PrismCycle: case Cue.PrismRelease: clip = clips.power; break;
-                case Cue.Impact: case Cue.Land: clip = clips.impact; break;
+                case Cue.Rescue: clip = clips.power; break;
+                case Cue.BossPhase: clip = clips.burst; break;
+                case Cue.Impact: case Cue.Land: case Cue.Terrain: clip = clips.impact; break;
                 default: return;
             }
             effects.PlayOneShot(clip, cue == Cue.Fire ? 0.27f : 0.65f);

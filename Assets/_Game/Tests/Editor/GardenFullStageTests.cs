@@ -1,0 +1,193 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Numerics;
+using NUnit.Framework;
+using JsonUtility = UnityEngine.JsonUtility;
+
+namespace SpaceGirl.Tests
+{
+    /// <summary>Seeded player-command checks for the authored full Garden route.</summary>
+    internal sealed class GardenFullStageTests
+    {
+        private sealed class Route : IFlightInput
+        {
+            private readonly Func<int, FlightCommand> command;
+            internal Route(Func<int, FlightCommand> command) => this.command = command;
+            public FlightCommand ReadTick(int tick) => command(tick);
+        }
+
+        private static GardenStageData FullStage() => JsonUtility.FromJson<GardenStageData>(
+            File.ReadAllText("Assets/_Game/Levels/MidnightGarden/MidnightGardenFull.json"));
+
+        [Test]
+        public void FullScoreHasFiveDifferentJobsAndAReadableBoss()
+        {
+            var stage = FullStage();
+            CollectionAssert.AreEqual(new[] { "seedbeds", "planters", "canopy", "fissure", "clearing" },
+                stage.sections.Select(section => section.id));
+            Assert.That(stage.islands.Length, Is.GreaterThanOrEqualTo(5));
+            Assert.That(stage.rescues.Length, Is.EqualTo(2));
+            Assert.That(stage.waves.Last().enemy, Is.EqualTo("SolarBloom"));
+            Assert.That(stage.waves.Last().tick, Is.InRange(13200, 14400));
+            Assert.That(stage.waves.Last().health, Is.GreaterThan(1000));
+        }
+
+        [Test]
+        public void IslandHasAnOpenLaneAndOneContactPerOverlap()
+        {
+            var data = new GardenIslandData { id = "test-island", tick = 0, y = 360,
+                speed = 120, width = 180, height = 100 };
+            var stage = new GardenStageData { seed = 1971, islands = new[] { data },
+                waves = new[] { new Wave { id = "keep-alive", tick = 2000, enemy = "PetalPunk",
+                    y = 620, speed = 120, firstVolley = 999, repeat = 999, lifetime = 500 } } };
+            var contact = new GardenEncounter(stage);
+            var gap = new GardenEncounter(stage);
+            while (contact.Tick < 750)
+            {
+                contact.Step(new Route(t => default));
+                gap.Step(new Route(t => new FlightCommand(t < 30 ? -Vector2.UnitY : Vector2.Zero)));
+            }
+            Assert.That(contact.Hearts, Is.EqualTo(2));
+            Assert.That(gap.Hearts, Is.EqualTo(3));
+            Assert.That(contact.Islands.Single().Position.X, Is.LessThan(contact.Torso.X));
+        }
+
+        [Test]
+        public void BoltsAndBombsImpactSolidIsland()
+        {
+            var stage = new GardenStageData { seed = 1971,
+                islands = new[] { new GardenIslandData { id = "solid", tick = 0, y = 360,
+                    speed = 0, width = 180, height = 100 } },
+                waves = new[] { new Wave { id = "keep-alive", tick = 2000, enemy = "PetalPunk",
+                    y = 620, speed = 120, firstVolley = 999, repeat = 999, lifetime = 500 } } };
+            var run = new GardenEncounter(stage);
+            while (run.Torso.X < 1237) run.Step(new Route(t => new FlightCommand(Vector2.UnitX)));
+            Assert.That(run.Hearts, Is.EqualTo(3));
+            var impacts = new List<Cue>();
+            run.Step(new Route(t => new FlightCommand(Vector2.Zero, fire: true, bomb: true)));
+            while (run.Tick < 170)
+            {
+                foreach (var evt in run.Events)
+                    if (evt.Source == "solid") impacts.Add(evt.Cue);
+                run.Step(new Route(t => default));
+            }
+            Assert.That(impacts, Does.Contain(Cue.Terrain));
+            Assert.That(impacts, Does.Contain(Cue.Land));
+            Assert.That(run.Shots.Any(s => s.Kind == ShotKind.Bolt || s.Kind == ShotKind.Bomb), Is.False);
+        }
+
+        [Test]
+        public void SolidIslandAlsoBlocksHostileSeedsAsCover()
+        {
+            var stage = new GardenStageData { seed = 1971,
+                islands = new[] { new GardenIslandData { id = "cover", tick = 0, startX = 700,
+                    y = 360, speed = 0, width = 180, height = 100 } },
+                waves = new[] { new Wave { id = "seed-thrower", tick = 0, enemy = "PetalPunk",
+                    attack = "aimed", y = 360, speed = 0, firstVolley = 1,
+                    repeat = 999, lifetime = 600 } } };
+            var run = new GardenEncounter(stage);
+            bool blocked = false;
+            while (run.Tick < 200)
+            {
+                run.Step(new Route(t => default));
+                blocked |= run.Events.Any(evt => evt.Cue == Cue.Terrain && evt.Source == "cover");
+            }
+            Assert.That(blocked, Is.True);
+            Assert.That(run.Shots.Any(shot => shot.Kind == ShotKind.Seed), Is.False);
+            Assert.That(run.Hearts, Is.EqualTo(3));
+        }
+
+        [Test]
+        public void ParallaxRunsForManyScreensWithoutJumpingAtSectionChanges()
+        {
+            var stage = new GardenStageData { seed = 1971, sections = FullStage().sections,
+                waves = new[] { new Wave { id = "keep-alive", tick = 18000, enemy = "PetalPunk",
+                    y = 620, speed = 120, firstVolley = 999, repeat = 999, lifetime = 500 } } };
+            var run = new GardenEncounter(stage);
+            float previous = 0;
+            while (run.Tick < 16800)
+            {
+                run.Step(new Route(t => default));
+                Assert.That(run.MiddleScroll - previous, Is.InRange(.8f, 1.3f));
+                previous = run.MiddleScroll;
+            }
+            Assert.That(run.GroundScroll, Is.GreaterThan(1280 * 30));
+            Assert.That(run.FarScroll, Is.LessThan(run.MiddleScroll));
+            Assert.That(run.MiddleScroll, Is.LessThan(run.GroundScroll));
+        }
+
+        [Test]
+        public void RescueFiresFromItsOwnMovingOriginAndLosesOneOnDamage()
+        {
+            var stage = new GardenStageData { seed = 1971, kittenCap = 3, kittenLossPerHit = 1,
+                kittenFireCadence = 18,
+                rescues = new[] { new GardenRescueData { id = "cream", tick = 0, y = 360, speed = 100 } },
+                islands = new[] { new GardenIslandData { id = "damage", tick = 150, y = 360,
+                    speed = 120, width = 180, height = 100 } },
+                waves = new[] { new Wave { id = "keep-alive", tick = 2000, enemy = "PetalPunk",
+                    y = 620, speed = 120, firstVolley = 999, repeat = 999, lifetime = 500 } } };
+            var run = new GardenEncounter(stage);
+            while (run.Kittens == 0 && run.Tick < 800) run.Step(new Route(t => default));
+            Assert.That(run.Kittens, Is.EqualTo(1));
+            var origins = new List<Vector2>();
+            var seen = new HashSet<Shot>();
+            while (run.Tick < 735 && run.Hearts == 3)
+            {
+                run.Step(new Route(t => new FlightCommand(t % 24 < 12 ? Vector2.UnitX :
+                    -Vector2.UnitX, fire: true)));
+                foreach (var shot in run.Shots.Where(s => s.Kind == ShotKind.KittenBolt && seen.Add(s)))
+                {
+                    var origin = shot.Position - shot.Velocity / GardenEncounter.Hz;
+                    Assert.That(Vector2.Distance(origin, run.KittenPosition(0)), Is.LessThan(.01f));
+                    origins.Add(origin);
+                }
+            }
+            Assert.That(origins.Count, Is.GreaterThanOrEqualTo(2));
+            Assert.That(origins.Max(origin => origin.X) - origins.Min(origin => origin.X), Is.GreaterThan(2));
+            while (run.Tick < 900 && run.Hearts == 3) run.Step(new Route(t => default));
+            Assert.That(run.Hearts, Is.EqualTo(2));
+            Assert.That(run.Kittens, Is.Zero);
+        }
+
+        [Test]
+        public void StarterKitCanClearSolarBloomWithoutRescuesOrPrisms()
+        {
+            var stage = FullStage();
+            stage.rescues = Array.Empty<GardenRescueData>();
+            foreach (var wave in stage.waves) wave.prism = false;
+            var run = new GardenEncounter(stage);
+            var sections = new List<string>();
+            var hits = new List<int>();
+            int bossPhase = 0;
+            var route = new Route(t =>
+            {
+                int phase = t % 240;
+                var move = t >= 13800 && t < 13830 ? Vector2.UnitY :
+                    t >= 13830 ? Vector2.Zero :
+                    phase < 45 ? Vector2.UnitX : phase < 90 ? -Vector2.UnitX :
+                    phase < 120 ? -Vector2.UnitY : phase < 150 ? Vector2.UnitY : Vector2.Zero;
+                return new FlightCommand(move, fire: true, bomb: true);
+            });
+            while (run.Tick < 19000 && run.Hearts > 0 && !run.Cleared)
+            {
+                run.Step(route);
+                foreach (var evt in run.Events)
+                {
+                    if (evt.Cue == Cue.Section) sections.Add(evt.Source);
+                    if (evt.Cue == Cue.BossPhase) bossPhase++;
+                    if (evt.Cue == Cue.Hurt) hits.Add(run.Tick - 1);
+                }
+            }
+            Assert.That(run.Cleared, Is.True, $"Stopped at tick {run.Tick}, hearts {run.Hearts}, boss {run.BossHealth}, hits {string.Join(",", hits)}");
+            Assert.That(run.Power, Is.EqualTo(1));
+            Assert.That(run.Kittens, Is.Zero);
+            Assert.That(run.Charges, Is.Zero);
+            Assert.That(run.Tick, Is.InRange(13800, 18000));
+            Assert.That(sections.Count, Is.EqualTo(5));
+            Assert.That(bossPhase, Is.EqualTo(1));
+            TestContext.WriteLine($"Starter clear at tick {run.Tick}; damage ticks {string.Join(",", hits)}.");
+        }
+    }
+}

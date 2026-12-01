@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="190" height="190" viewBox="0 0 190 190">
+  <title>Solar Bloom boss with broad petals and bright exposed core</title>
+  <g stroke="#432f49" stroke-width="5" stroke-linejoin="round">
+    <path d="M95 87 45 8q-19 54 21 90Z" fill="#c8785d"/>
+    <path d="m106 86 46-72q15 50-19 86Z" fill="#df9a5f"/>
+    <path d="m84 93-76-36q10 58 63 61Z" fill="#b56c77"/>
+    <path d="m111 96 74-37q-3 57-57 60Z" fill="#c47d7c"/>
+    <path d="M78 107 31 173q58 0 72-50Z" fill="#d88c62"/>
+    <path d="m115 110 49 62q-58 0-72-48Z" fill="#bf6b70"/>
+  </g>
+  <circle cx="95" cy="96" r="52" fill="#6c455a" stroke="#f4d6a0" stroke-width="6"/>
+  <circle cx="95" cy="96" r="36" fill="#f6bb68" stroke="#ffefb6" stroke-width="5"/>
+  <path d="M95 66v60m-29-30h58m-48-20 38 40m0-40-38 40" stroke="#fff1bd" stroke-width="5" opacity=".8"/>
+  <circle cx="95" cy="96" r="15" fill="#fff4c5"/>
+</svg>

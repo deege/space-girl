@@ -7,7 +7,7 @@ namespace SpaceGirl
     internal sealed class GardenMenu
     {
         private readonly VisualElement frame, matte, overlay, choices, top, bottom;
-        private readonly Label kicker, title, hint, power, prism, hearts, score, notice;
+        private readonly Label kicker, title, hint, power, prism, hearts, score, kittens, boss, notice;
         private int lastHealth = -1, lastPower = -1, lastScore = -1;
         private float noticeUntil;
         private int menuFrame;
@@ -28,6 +28,8 @@ namespace SpaceGirl
             prism = root.Q<Label>("prism");
             hearts = root.Q<Label>("hearts");
             score = root.Q<Label>("score");
+            kittens = root.Q<Label>("kittens");
+            boss = root.Q<Label>("boss");
             notice = root.Q<Label>("notice");
             overlay.RegisterCallback<NavigationCancelEvent>(e =>
             {
@@ -58,6 +60,7 @@ namespace SpaceGirl
             back = cancel;
             overlay.style.display = DisplayStyle.Flex;
             top.style.display = bottom.style.display = DisplayStyle.None;
+            boss.style.display = DisplayStyle.None;
             kicker.text = eyebrow;
             title.text = heading;
             hint.text = help;
@@ -91,6 +94,10 @@ namespace SpaceGirl
             prism.text = state.ChargeKind.HasValue
                 ? $"PRISM   {state.ChargeKind.Value} × {state.Charges}"
                 : "PRISM   —";
+            kittens.text = $"KITTENS   {state.Kittens}";
+            boss.style.display = state.BossMaxHealth > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            if (state.BossMaxHealth > 0)
+                boss.text = $"SOLAR BLOOM   {Mathf.CeilToInt(100f * state.BossHealth / state.BossMaxHealth)}%";
             if (lastScore != state.Score) score.text = $"SCORE   {state.Score:000000}";
             lastHealth = state.Hearts;
             lastPower = state.Power;

@@ -5,6 +5,8 @@
 #bottom { bottom: 0; }
 #power { color: rgb(190,237,123); }
 #prism { color: rgb(255,205,128); }
+#kittens { color: rgb(232,230,191); }
+#boss { position: absolute; top: 46px; right: 32px; height: 30px; min-width: 300px; padding-left: 12px; padding-right: 12px; background-color: rgba(54,35,55,0.9); color: rgb(255,221,164); font-size: 17px; -unity-font-style: bold; -unity-text-align: middle-center; }
 #overlay { position: absolute; left: 0; right: 0; top: 0; bottom: 0; justify-content: center; padding-left: 90px; background-color: rgba(13,17,30,0.5); }
 #card { width: 680px; align-items: flex-start; }
 #kicker { color: rgb(255,193,88); font-size: 21px; letter-spacing: 4px; -unity-font-style: bold; }

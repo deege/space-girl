@@ -62,12 +62,16 @@ namespace SpaceGirl.Tests
             var before = run.Torso;
             run.Step(new Route(t => new FlightCommand(Vector2.UnitY, release: true)));
             Assert.That(run.Charges, Is.Zero);
-            Assert.That(run.Events.Any(e => e.Cue == Cue.PrismRelease && e.Source == target.ToString()), Is.True);
+            var release = run.Events.Single(e => e.Cue == Cue.PrismRelease && e.Source == target.ToString());
+            Assert.That(Vector2.Distance(release.Position, run.Torso + new Vector2(50, -10)),
+                Is.LessThan(.001f));
             if (target == PrismKind.Groundwave)
-                Assert.That(run.Shots.Any(s => s.Kind == ShotKind.Groundwave && s.Position.Y == GardenEncounter.Ground), Is.True);
+                Assert.That(run.Shots.Any(s => s.Kind == ShotKind.Groundwave && s.Position.Y == GardenEncounter.Ground &&
+                    Math.Abs(s.Position.X - (run.Torso.X + 50 + 620f / 60)) < .01f), Is.True);
             if (target == PrismKind.StarLance)
                 Assert.That(run.Shots.Any(s => s.Kind == ShotKind.Lance &&
-                    Math.Abs(s.Position.Y - (before.Y - 10 + 430f / 60)) < .01f), Is.True);
+                    Math.Abs(s.Position.Y - (before.Y - 10 + 430f / 60)) < .01f &&
+                    Math.Abs(s.Position.X - (run.Torso.X + 50 + 1000f / 60)) < .01f), Is.True);
         }
 
         [Test]
@@ -89,6 +93,28 @@ namespace SpaceGirl.Tests
             Assert.That(origins.Count, Is.EqualTo(3));
             Assert.That(origins[1].X, Is.GreaterThan(origins[0].X));
             Assert.That(origins[2].X, Is.LessThan(origins[1].X));
+        }
+
+        [Test]
+        public void RepeatingBombResamplesTheMovingHandAfterAReversal()
+        {
+            var run = new GardenEncounter(Stage(QuietWave(1000)));
+            var origins = new System.Collections.Generic.List<Vector2>();
+            for (int tick = 0; tick < 85; tick++)
+            {
+                run.Step(new Route(t => new FlightCommand(t < 30 ? Vector2.UnitX :
+                    t < 60 ? -Vector2.UnitX : Vector2.UnitX, bomb: true)));
+                foreach (var evt in run.Events.Where(e => e.Cue == Cue.Bomb))
+                {
+                    Assert.That(Vector2.Distance(evt.Position, run.Torso + new Vector2(50, -10)),
+                        Is.LessThan(.001f));
+                    origins.Add(evt.Position);
+                }
+            }
+            Assert.That(origins.Count, Is.EqualTo(4));
+            Assert.That(origins[1].X, Is.GreaterThan(origins[0].X));
+            Assert.That(origins[2].X, Is.LessThan(origins[1].X));
+            Assert.That(origins[3].X, Is.GreaterThan(origins[2].X));
         }
 
         [TestCase(PrismKind.Groundwave, "VelvetSnaptrap", 621, 250)]

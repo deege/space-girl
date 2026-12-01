@@ -13,7 +13,7 @@ namespace SpaceGirl.Editor
         [MenuItem("Space Girl/Build macOS Playtest")]
         public static void BuildMac()
         {
-            const string directory = "Builds/PrismPrototype";
+            const string directory = "Builds/FullGarden";
             Directory.CreateDirectory(directory);
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {

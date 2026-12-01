@@ -1,0 +1,46 @@
+{
+  "seed": 1971,
+  "kittenCap": 3,
+  "kittenLossPerHit": 1,
+  "kittenFireCadence": 36,
+  "sections": [
+    { "id": "seedbeds", "title": "Open Seedbeds", "tick": 0, "landmarkY": 525, "landmarkSize": 130, "skyRate": 0.02, "landmarkRate": 0.18 },
+    { "id": "planters", "title": "Floating Planters", "tick": 3000, "landmarkY": 240, "landmarkSize": 160, "skyRate": 0.03, "landmarkRate": 0.25 },
+    { "id": "canopy", "title": "Low Canopy", "tick": 6000, "landmarkY": 330, "landmarkSize": 225, "skyRate": 0.02, "landmarkRate": 0.42 },
+    { "id": "fissure", "title": "Fissure Approach", "tick": 9600, "landmarkY": 540, "landmarkSize": 195, "skyRate": 0.04, "landmarkRate": 0.5 },
+    { "id": "clearing", "title": "Solar Bloom Clearing", "tick": 13200, "landmarkY": 600, "landmarkSize": 120, "skyRate": 0.01, "landmarkRate": 0.12 }
+  ],
+  "islands": [
+    { "id": "planter-intro", "tick": 3120, "y": 208, "speed": 125, "width": 170, "height": 95, "bob": 13 },
+    { "id": "planter-with-petals", "tick": 4390, "y": 510, "speed": 135, "width": 180, "height": 100, "bob": 18 },
+    { "id": "canopy-high", "tick": 6150, "y": 165, "speed": 140, "width": 190, "height": 110, "bob": 10 },
+    { "id": "canopy-center", "tick": 7240, "y": 360, "speed": 132, "width": 180, "height": 100, "bob": 12 },
+    { "id": "canopy-low", "tick": 8510, "y": 570, "speed": 145, "width": 190, "height": 105, "bob": 14 },
+    { "id": "fissure-high", "tick": 9940, "y": 195, "speed": 155, "width": 175, "height": 95, "bob": 18 },
+    { "id": "fissure-low", "tick": 11060, "y": 535, "speed": 150, "width": 185, "height": 105, "bob": 14 }
+  ],
+  "rescues": [
+    { "id": "cream-kitten", "tick": 5680, "y": 425, "speed": 95 },
+    { "id": "mint-kitten", "tick": 10900, "y": 275, "speed": 105 }
+  ],
+  "waves": [
+    { "id": "first-bloom", "tick": 30, "enemy": "PetalPunk", "attack": "aimed", "y": 360, "speed": 142, "firstVolley": 175, "repeat": 175, "lifetime": 610, "prism": true, "prismLocked": true },
+    { "id": "upper-seeds", "tick": 650, "enemy": "PetalPunk", "attack": "aimed", "y": 205, "speed": 160, "sway": 35, "firstVolley": 170, "repeat": 220, "lifetime": 590 },
+    { "id": "first-roots", "tick": 1220, "enemy": "VelvetSnaptrap", "attack": "gap-ring", "y": 625, "speed": 110, "firstVolley": 225, "repeat": 250, "lifetime": 790 },
+    { "id": "paired-petals-a", "tick": 1860, "enemy": "PetalPunk", "attack": "fork", "y": 420, "speed": 155, "sway": 25, "firstVolley": 195, "repeat": 210, "lifetime": 640 },
+    { "id": "paired-petals-b", "tick": 1970, "enemy": "PetalPunk", "attack": "fork", "y": 260, "speed": 150, "sway": 30, "firstVolley": 210, "repeat": 220, "lifetime": 640 },
+    { "id": "amber-choice", "tick": 2650, "enemy": "PetalPunk", "attack": "fork", "y": 355, "speed": 145, "firstVolley": 220, "repeat": 220, "lifetime": 650, "prism": true },
+    { "id": "planter-escort", "tick": 3970, "enemy": "PetalPunk", "attack": "fork", "y": 460, "speed": 150, "sway": 22, "firstVolley": 195, "repeat": 220, "lifetime": 590 },
+    { "id": "planter-roots", "tick": 4950, "enemy": "VelvetSnaptrap", "attack": "gap-ring", "y": 620, "speed": 120, "firstVolley": 230, "repeat": 230, "lifetime": 800 },
+    { "id": "canopy-entry", "tick": 6050, "enemy": "PetalPunk", "attack": "fork", "y": 300, "speed": 165, "sway": 35, "firstVolley": 180, "repeat": 205, "lifetime": 610 },
+    { "id": "canopy-roots", "tick": 6900, "enemy": "VelvetSnaptrap", "attack": "gap-ring", "y": 625, "speed": 120, "firstVolley": 240, "repeat": 240, "lifetime": 800 },
+    { "id": "canopy-cross", "tick": 7780, "enemy": "PetalPunk", "attack": "fork", "y": 440, "speed": 160, "sway": 45, "firstVolley": 200, "repeat": 220, "lifetime": 610 },
+    { "id": "canopy-recovery", "tick": 9080, "enemy": "PetalPunk", "attack": "aimed", "y": 345, "speed": 145, "firstVolley": 230, "repeat": 240, "lifetime": 650, "prism": true },
+    { "id": "fissure-roots", "tick": 9670, "enemy": "VelvetSnaptrap", "attack": "gap-ring", "y": 620, "speed": 130, "firstVolley": 220, "repeat": 225, "lifetime": 790 },
+    { "id": "fissure-petals-a", "tick": 10250, "enemy": "PetalPunk", "attack": "aimed", "y": 255, "speed": 175, "sway": 30, "firstVolley": 190, "repeat": 220, "lifetime": 600 },
+    { "id": "fissure-petals-b", "tick": 11300, "enemy": "PetalPunk", "attack": "fork", "y": 455, "speed": 170, "sway": 35, "firstVolley": 185, "repeat": 210, "lifetime": 600 },
+    { "id": "last-roots", "tick": 12100, "enemy": "VelvetSnaptrap", "attack": "gap-ring", "y": 620, "speed": 120, "firstVolley": 240, "repeat": 250, "lifetime": 800 },
+    { "id": "clearing-power", "tick": 12860, "enemy": "PetalPunk", "attack": "aimed", "y": 370, "speed": 150, "firstVolley": 240, "repeat": 240, "lifetime": 650, "prism": true },
+    { "id": "solar-bloom", "tick": 13800, "enemy": "SolarBloom", "attack": "solar-fan", "y": 360, "speed": 180, "sway": 20, "firstVolley": 190, "repeat": 135, "lifetime": 99999, "health": 3000, "holdX": 1050 }
+  ]
+}

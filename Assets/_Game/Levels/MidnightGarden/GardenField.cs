@@ -13,6 +13,10 @@ namespace SpaceGirl
         public Sprite landscape, petal, snaptrap, snaptrapRest, power;
         [Tooltip("Four charge faces share the Power Prism's 40 px footprint and collision rule.")]
         public Sprite sunburst, groundwave, starLance, spectrumBreak;
+        [Tooltip("Original replaceable stage sprites: solid island, muted decor, rescue and Solar Bloom.")]
+        public Sprite island, distantPlanter, kitten, solarBloom;
+        [Tooltip("Three original 640 px decorative strips recycled at far, middle and ground speeds.")]
+        public Sprite farHills, midCanopy, groundEdge;
         [Tooltip("Painted flight frames in playback order, pivoted on the chest star.")]
         public Sprite[] flightFrames;
         public Sprite torsoMark;
@@ -33,7 +37,8 @@ namespace SpaceGirl
         private const float Ppu = 100;
         private readonly Camera camera;
         private readonly Transform world, pilot;
-        private readonly SpriteRenderer player, prize, scenery, hitbox, pulse;
+        private readonly SpriteRenderer player, prize, scenery, landmark, hitbox, pulse;
+        private readonly SpriteRenderer[] farTiles, middleTiles, groundTiles;
         private readonly GardenArt art;
         private readonly Sprite square;
         private readonly FlightCape flightCape;
@@ -54,6 +59,11 @@ namespace SpaceGirl
             world.localPosition = Vector3.forward * 10;
             square = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 1, 1), Vector2.one * .5f, Ppu);
             scenery = Mark(world, "Garden", art.landscape, 1304, 720, -20, new Color32(16, 20, 34, 255));
+            farTiles = CreateTiles("Far hills", art.farHills, 220, -15);
+            middleTiles = CreateTiles("Middle canopy", art.midCanopy, 220, -12);
+            groundTiles = CreateTiles("Ground edge", art.groundEdge, 100, -4);
+            landmark = Mark(world, "Distant planter (decorative)", art.distantPlanter, 180, 108, -10,
+                new Color32(65, 68, 86, 180));
             pilot = Child(world, "Space Girl");
             var figure = Child(pilot, "Flight art");
             figure.localScale = Vector3.one * 1.5f;
@@ -84,6 +94,10 @@ namespace SpaceGirl
             ClearActors();
             camera.transform.position = cameraStart;
             scenery.transform.localPosition = At(642, 360);
+            ScrollTiles(farTiles, 560, 0);
+            ScrollTiles(middleTiles, 600, 0);
+            ScrollTiles(groundTiles, 675, 0);
+            landmark.gameObject.SetActive(false);
             SetPilot(923, 368, -9, 0);
             flightCape.Render(0);
             hitbox.enabled = false;
@@ -105,7 +119,7 @@ namespace SpaceGirl
         {
             pilot.localPosition = At(x, y);
             pilot.localRotation = Quaternion.Euler(0, 0, -bank);
-            flightRig?.Pose(tick, bank, !blink);
+            flightRig?.Pose(tick, bank);
             var frame = art.FlightFrame(tick);
             player.sprite = frame ? frame : square;
         }
@@ -116,7 +130,18 @@ namespace SpaceGirl
             camera.transform.position = cameraStart + Vector3.right * (run.Tick * 4.4f / GardenEncounter.Hz);
             hitbox.enabled = true;
             visible.Clear();
-            scenery.transform.localPosition = At(640 - 11 * Mathf.Sin(run.Tick / 340f), 360);
+            var section = run.Section;
+            scenery.transform.localPosition = At(640 - 11 * Mathf.Sin(run.Tick * (section?.skyRate ?? .02f) / 7f), 360);
+            ScrollTiles(farTiles, 560, run.FarScroll);
+            ScrollTiles(middleTiles, 600, run.MiddleScroll);
+            ScrollTiles(groundTiles, 675, run.GroundScroll);
+            landmark.gameObject.SetActive(section != null);
+            if (section != null)
+            {
+                landmark.transform.localPosition = At(1320 - (run.Tick - section.tick) * section.landmarkRate * 2.5f,
+                    section.landmarkY);
+                Size(landmark, section.landmarkSize, section.landmarkSize * 3 / 5);
+            }
             bool blink = run.Protected && run.Tick % 16 < 8;
             SetPilot(run.Torso.X, run.Torso.Y, bank, run.Tick, blink);
             flightCape.Render(run.Tick);
@@ -128,27 +153,56 @@ namespace SpaceGirl
                 int remaining = flower.NextVolley - flower.Age;
                 float tell = Mathf.Clamp01(1 - remaining / 30f);
                 bool biting = remaining <= 30 || flower.Age >= flower.Wave.firstVolley && remaining > flower.Wave.repeat - 12;
-                Sprite sprite = flower.Rooted ? (biting || !art.snaptrapRest ? art.snaptrap : art.snaptrapRest) : art.petal;
+                Sprite sprite = flower.Boss ? art.solarBloom : flower.Rooted ?
+                    (biting || !art.snaptrapRest ? art.snaptrap : art.snaptrapRest) : art.petal;
                 var mark = Actor(flower, flower.Wave.enemy, sprite, flower.Rooted ? 93 : 60,
                     flower.Rooted ? 104 : 57, 10, flower.Rooted ? new Color32(250, 135, 98, 255) : new Color32(255, 197, 55, 255));
                 mark.transform.localPosition = At(flower.Position.X, flower.Position.Y);
-                if (flower.Rooted) mark.sprite = sprite ? sprite : square;
+                if (flower.Boss)
+                {
+                    mark.sprite = sprite ? sprite : square;
+                    Size(mark, 190, 190, flower.Health <= flower.MaxHealth / 2 ? 1.12f : 1);
+                    mark.color = flower.Health <= flower.MaxHealth / 2 ? new Color32(255, 210, 168, 255) : Color.white;
+                }
+                else if (flower.Rooted) mark.sprite = sprite ? sprite : square;
                 else
                 {
                     mark.transform.localRotation = Quaternion.Euler(0, 0, 13 * tell);
                     Size(mark, 60, 57, 1 + tell * .12f);
                 }
             }
+            foreach (var island in run.Islands)
+            {
+                var mark = Actor(island, "Solid floating island", art.island, island.Data.width,
+                    island.Data.height, 12, new Color32(230, 222, 184, 255));
+                mark.transform.localPosition = At(island.Position.X, island.Position.Y);
+            }
+            foreach (var rescue in run.Rescues)
+            {
+                var mark = Actor(rescue, "Kitten rescue", art.kitten, 42, 42, 19,
+                    new Color32(246, 213, 163, 255));
+                mark.transform.localPosition = At(rescue.Position.X, rescue.Position.Y);
+            }
+            for (int index = 0; index < run.Kittens; index++)
+            {
+                var position = run.KittenPosition(index);
+                var mark = Actor("kitten-" + index, "Rescued kitten", art.kitten, 38, 38, 19,
+                    new Color32(246, 213, 163, 255));
+                mark.transform.localPosition = At(position.X, position.Y);
+            }
             foreach (var shot in run.Shots)
             {
                 bool seed = shot.Kind == ShotKind.Seed, bomb = shot.Kind == ShotKind.Bomb;
                 bool wave = shot.Kind == ShotKind.Groundwave, lance = shot.Kind == ShotKind.Lance;
-                var mark = Actor(shot, seed ? "Seed" : bomb ? "Ground Bomb" : wave ? "Groundwave" : lance ? "Star Lance" : "Bolt",
-                    seed ? art.seed : bomb ? art.bomb : art.bolt, seed ? 14 : bomb ? 16 : wave ? 48 : lance ? 68 : 23,
+                bool kittenShot = shot.Kind == ShotKind.KittenBolt;
+                var mark = Actor(shot, seed ? "Seed" : bomb ? "Ground Bomb" : wave ? "Groundwave" :
+                    lance ? "Star Lance" : kittenShot ? "Kitten bolt" : "Bolt",
+                    seed ? art.seed : bomb ? art.bomb : art.bolt, seed ? 14 : bomb ? 16 : wave ? 48 : lance ? 68 : kittenShot ? 13 : 23,
                     seed ? 14 : bomb ? 12 : wave ? 10 : lance ? 7 : 5, seed ? 32 : 25, Color.white);
                 mark.transform.localPosition = At(shot.Position.X, shot.Position.Y);
                 if (wave) mark.color = new Color32(83, 225, 220, 255);
                 if (lance) mark.color = new Color32(219, 128, 255, 255);
+                if (kittenShot) mark.color = new Color32(248, 233, 189, 255);
             }
             prize.gameObject.SetActive(run.Prism.HasValue);
             if (run.Prism is Point p)
@@ -200,9 +254,10 @@ namespace SpaceGirl
         internal void Feedback(GardenEvent hit, int tick)
         {
             if (hit.Cue == Cue.Fire || hit.Cue == Cue.Bomb || hit.Cue == Cue.Volley || hit.Cue == Cue.PrismCycle) return;
-            int size = hit.Cue == Cue.Impact ? 26 : hit.Cue == Cue.Land ? 110 : 65;
+            int size = hit.Cue == Cue.Impact ? 26 : hit.Cue == Cue.Land ? 110 : hit.Cue == Cue.Terrain ? 46 : 65;
             var mark = Mark(world, "Impact", art.impact, size, size, 28, Color.white);
-            mark.color = hit.Cue == Cue.Power ? new Color32(205, 255, 127, 255) : new Color32(255, 202, 134, 255);
+            mark.color = hit.Cue == Cue.Power ? new Color32(205, 255, 127, 255) :
+                hit.Cue == Cue.Terrain ? new Color32(222, 232, 205, 255) : new Color32(255, 202, 134, 255);
             mark.transform.localPosition = At(hit.Position.X, hit.Position.Y);
             effects.Add((mark, mark.transform.localScale, tick, hit.Cue == Cue.Impact ? 9 : 16));
         }
@@ -214,6 +269,22 @@ namespace SpaceGirl
             mark = Mark(world, name, sprite, w, h, order, fallback);
             actors.Add(key, mark);
             return mark;
+        }
+
+        private SpriteRenderer[] CreateTiles(string name, Sprite sprite, int height, int order)
+        {
+            var tiles = new SpriteRenderer[4];
+            for (int index = 0; index < tiles.Length; index++)
+                tiles[index] = Mark(world, name + " " + index, sprite, 640, height, order,
+                    new Color32(45, 56, 70, 180));
+            return tiles;
+        }
+
+        private static void ScrollTiles(SpriteRenderer[] tiles, float y, float scroll)
+        {
+            float wrapped = scroll % 640;
+            for (int index = 0; index < tiles.Length; index++)
+                tiles[index].transform.localPosition = At(-320 + index * 640 - wrapped, y);
         }
 
         private SpriteRenderer Mark(Transform parent, string name, Sprite sprite, int w, int h, int order, Color fallback)

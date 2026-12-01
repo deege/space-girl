@@ -7,14 +7,16 @@ using UnityEngine.UIElements;
 
 namespace SpaceGirl
 {
-    /// <summary>Player entry point for the Midnight Garden slice. Owns one disposable run at a time.</summary>
+    /// <summary>Player entry point for Garden and its developer routes. Owns one disposable run at a time.</summary>
     [RequireComponent(typeof(UIDocument), typeof(Camera))]
     internal sealed class GardenGame : MonoBehaviour
     {
         [SerializeField, Tooltip("Gameplay bindings. Menu navigation uses the project's UI actions.")]
         private InputActionAsset controls;
-        [SerializeField, Tooltip("Fixed-tick spawn score for the Midnight Garden encounter.")]
+        [SerializeField, Tooltip("Authored full Midnight Garden stage played from the Main Menu.")]
         private TextAsset stage;
+        [SerializeField, Tooltip("Short verified Garden encounter retained as a development fallback.")]
+        private TextAsset shortStage;
         [SerializeField, Tooltip("Development-only Prism experiment in the same Garden playfield.")]
         private TextAsset prismTest;
         [SerializeField] private GardenArt art;
@@ -25,7 +27,7 @@ namespace SpaceGirl
         private GardenField field;
         private GardenAudio sound;
         private GardenStageData stageData;
-        private GardenStageData activeStage, prismTestData;
+        private GardenStageData activeStage, shortStageData, prismTestData;
         private GardenEncounter run;
         private PanelSettings panel;
         private bool flying;
@@ -40,6 +42,7 @@ namespace SpaceGirl
             panel = document.panelSettings;
             var root = document.rootVisualElement;
             stageData = JsonUtility.FromJson<GardenStageData>(stage.text);
+            shortStageData = shortStage ? JsonUtility.FromJson<GardenStageData>(shortStage.text) : null;
             prismTestData = prismTest ? JsonUtility.FromJson<GardenStageData>(prismTest.text) : null;
             activeStage = stageData;
             input = new GardenInput(controls);
@@ -54,18 +57,21 @@ namespace SpaceGirl
         {
             RestoreClock();
             StopFlight();
+            sound.Section(null);
             run = null;
             field.Attract();
             const string help = "Move   WASD / arrows / stick    •    Fire   Z / A    •    Bomb   X / pad west\nPrism   C / pad north    •    Select   Enter / pad south    •    Pause   Esc / Start";
             if (Debug.isDebugBuild && prismTestData != null)
                 menu.Show("MIDNIGHT GARDEN", "Space Girl", help, null,
-                    ("Play", StartGarden), ("Prism Test", StartPrismTest), ("Quit", Application.Quit));
+                    ("Play", StartGarden), ("Short Garden", StartShortGarden),
+                    ("Prism Test", StartPrismTest), ("Quit", Application.Quit));
             else
                 menu.Show("MIDNIGHT GARDEN", "Space Girl", help, null,
                     ("Play", StartGarden), ("Quit", Application.Quit));
         }
 
         private void StartGarden() { activeStage = stageData; NewRun(); }
+        private void StartShortGarden() { activeStage = shortStageData; NewRun(); }
         private void StartPrismTest() { activeStage = prismTestData; NewRun(); }
 
         private void NewRun()
@@ -87,6 +93,7 @@ namespace SpaceGirl
             menu.Read(run);
             field.Render(run, bank);
             sound.Mix(true);
+            sound.Section(run.Section?.id);
         }
 
         private void StopFlight()
@@ -101,15 +108,16 @@ namespace SpaceGirl
             StopFlight();
             timeScaleBeforePause = Time.timeScale;
             Time.timeScale = 0;
-            menu.Show("MIDNIGHT GARDEN", "Paused", "Move   WASD / arrows / stick      Fire   Z / A      Ground Bomb   X / X",
+            menu.Show("MIDNIGHT GARDEN", "Paused", "Move   WASD / arrows / stick   •   Fire   Z / A   •   Bomb   X / pad west   •   Prism   C / pad north",
                 Resume, ("Resume", Resume), ("Retry", NewRun), ("Main Menu", MainMenu));
         }
 
         private void Finish()
         {
             StopFlight();
+            int seconds = run.Tick / GardenEncounter.Hz;
             menu.Show("MIDNIGHT GARDEN", run.Cleared ? "Garden clear" : "Flight ended",
-                $"Score  {run.Score:000000}     •     Power  {run.Power} / 3", MainMenu,
+                $"Score  {run.Score:000000}   •   Time  {seconds / 60}:{seconds % 60:00}\nPower  {run.Power} / 3   •   Kittens  {run.Kittens}   •   Prism  {run.Charges}", MainMenu,
                 ("Retry", NewRun), ("Main Menu", MainMenu));
         }
 
@@ -149,6 +157,9 @@ namespace SpaceGirl
                             $"{evt.Source.ToUpperInvariant()} CHARGE");
                     if (evt.Cue == Cue.PrismCycle) menu.Notify($"PRISM  •  {evt.Source.ToUpperInvariant()}");
                     if (evt.Cue == Cue.PrismRelease) menu.Notify($"{evt.Source.ToUpperInvariant()} RELEASED");
+                    if (evt.Cue == Cue.Rescue) menu.Notify("KITTEN RESCUED");
+                    if (evt.Cue == Cue.Section || evt.Cue == Cue.BossPhase) menu.Notify(evt.Source.ToUpperInvariant());
+                    if (evt.Cue == Cue.Section) sound.Section(run.Section.id);
                 }
                 if (run.Cleared || run.Hearts == 0) break;
             }

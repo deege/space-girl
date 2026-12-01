@@ -270,7 +270,8 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   controls: {fileID: -944628639613478452, guid: 448c36c9b6f0573ca940e0d8bf7d25fe, type: 3}
-  stage: {fileID: 4900000, guid: b394d83b191c58e59c0b07c2d648598d, type: 3}
+  stage: {fileID: 4900000, guid: 41d2df84415c452da32cbd6d7aeeae28, type: 3}
+  shortStage: {fileID: 4900000, guid: b394d83b191c58e59c0b07c2d648598d, type: 3}
   prismTest: {fileID: 4900000, guid: b99d839042ac445a8e9a43472b7b7b7b, type: 3}
   art:
     landscape: {fileID: 21300000, guid: 148f4a48bae44d778a50f77d6800cfc3, type: 3}
@@ -321,6 +322,13 @@ MonoBehaviour:
     groundwave: {fileID: 21300000, guid: 276b68a6e39b4f7e93392eec891744da, type: 3}
     starLance: {fileID: 21300000, guid: 27d97ee063df4ea6bf640c869e989f0c, type: 3}
     spectrumBreak: {fileID: 21300000, guid: b4bdc56d64114688b710842bb0184923, type: 3}
+    island: {fileID: 21300000, guid: 73f37cb548fa4070b580ab3915ac582c, type: 3}
+    distantPlanter: {fileID: 21300000, guid: e49612a3cf294e44891f9a306cb18c9c, type: 3}
+    kitten: {fileID: 21300000, guid: 92fa537119ce43dca21087c71325ebd1, type: 3}
+    solarBloom: {fileID: 21300000, guid: d18ab463d5ac422cabc6cd121260ebac, type: 3}
+    farHills: {fileID: 21300000, guid: 28c050c5187f4f81bad7cc828125a4b6, type: 3}
+    midCanopy: {fileID: 21300000, guid: 078b4a27f50b4e00b3028fa58e12460d, type: 3}
+    groundEdge: {fileID: 21300000, guid: 2f659a30e46f41c68ae17272e66c7874, type: 3}
     bolt: {fileID: 21300000, guid: b4aaf376757c4c048c9c2906c360132c, type: 3}
     bomb: {fileID: 21300000, guid: 4ec8a94d15dd46699c3599c3c1c82a3d, type: 3}
     seed: {fileID: 21300000, guid: 67caca6c012a4b81984b5c46dd65debc, type: 3}
