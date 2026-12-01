@@ -77,7 +77,7 @@ namespace SpaceGirl
         private void NewRun()
         {
             run = new GardenEncounter(activeStage);
-            field.ClearActors();
+            field.BeginRun(activeStage);
             bank = 0;
             Resume();
         }

@@ -7,6 +7,15 @@ using Object = UnityEngine.Object;
 namespace SpaceGirl
 {
     [Serializable]
+    internal sealed class GardenPanorama
+    {
+        [Tooltip("Section ID from the stage timeline.")]
+        public string sectionId;
+        [Tooltip("640 by 540 pixel panels, ordered from left to right.")]
+        public Sprite[] panels;
+    }
+
+    [Serializable]
     internal sealed class GardenArt
     {
         [Tooltip("Provisional playtest sprites, centered and sized in playfield pixels.")]
@@ -17,6 +26,10 @@ namespace SpaceGirl
         public Sprite island, distantPlanter, kitten, solarBloom;
         [Tooltip("Three original 640 px decorative strips recycled at far, middle and ground speeds.")]
         public Sprite farHills, midCanopy, groundEdge;
+        [Tooltip("Sky and continuous middle scenery for the full Garden route.")]
+        public Sprite sky;
+        [Tooltip("Add panorama art in consecutive sections from the start of the stage.")]
+        public GardenPanorama[] panoramas;
         [Tooltip("Painted flight frames in playback order, pivoted on the chest star.")]
         public Sprite[] flightFrames;
         public Sprite torsoMark;
@@ -35,10 +48,13 @@ namespace SpaceGirl
     internal sealed class GardenField : IDisposable
     {
         private const float Ppu = 100;
+        private const int TileWidth = 640, PanoramaHeight = 540;
         private readonly Camera camera;
         private readonly Transform world, pilot;
         private readonly SpriteRenderer player, prize, scenery, landmark, hitbox, pulse;
-        private readonly SpriteRenderer[] farTiles, middleTiles, groundTiles;
+        private readonly SpriteRenderer[] farTiles, middleTiles, panoramaTiles, groundTiles;
+        private readonly List<Sprite> panoramaPanels = new List<Sprite>();
+        private readonly HashSet<string> panoramaSections = new HashSet<string>();
         private readonly GardenArt art;
         private readonly Sprite square;
         private readonly FlightCape flightCape;
@@ -61,6 +77,7 @@ namespace SpaceGirl
             scenery = Mark(world, "Garden", art.landscape, 1304, 720, -20, new Color32(16, 20, 34, 255));
             farTiles = CreateTiles("Far hills", art.farHills, 220, -15);
             middleTiles = CreateTiles("Middle canopy", art.midCanopy, 220, -12);
+            panoramaTiles = CreateTiles("Panorama panel", null, PanoramaHeight, -11);
             groundTiles = CreateTiles("Ground edge", art.groundEdge, 100, -4);
             landmark = Mark(world, "Distant planter (decorative)", art.distantPlanter, 180, 108, -10,
                 new Color32(65, 68, 86, 180));
@@ -92,7 +109,11 @@ namespace SpaceGirl
         internal void Attract()
         {
             ClearActors();
+            panoramaPanels.Clear();
+            panoramaSections.Clear();
+            ScrollPanorama(0);
             camera.transform.position = cameraStart;
+            scenery.sprite = art.landscape ? art.landscape : square;
             scenery.transform.localPosition = At(642, 360);
             ScrollTiles(farTiles, 560, 0);
             ScrollTiles(middleTiles, 600, 0);
@@ -104,6 +125,26 @@ namespace SpaceGirl
             player.color = art.FlightFrame(0) ? Color.white : new Color32(82, 190, 176, 255);
             prize.gameObject.SetActive(false);
             pulse.gameObject.SetActive(false);
+        }
+
+        /// <summary>Builds the scenery route once so section changes never reset the scroll or swap visible panels.</summary>
+        internal void BeginRun(GardenStageData stage)
+        {
+            ClearActors();
+            panoramaPanels.Clear();
+            panoramaSections.Clear();
+            if (stage.sections != null && art.panoramas != null)
+            {
+                foreach (var section in stage.sections)
+                {
+                    var panorama = Array.Find(art.panoramas, candidate => candidate.sectionId == section.id);
+                    if (panorama?.panels is not { Length: > 0 }) break;
+                    panoramaSections.Add(section.id);
+                    panoramaPanels.AddRange(panorama.panels);
+                }
+            }
+            var backdrop = panoramaPanels.Count > 0 && art.sky ? art.sky : art.landscape;
+            scenery.sprite = backdrop ? backdrop : square;
         }
 
         internal void ClearActors()
@@ -134,9 +175,11 @@ namespace SpaceGirl
             scenery.transform.localPosition = At(640 - 11 * Mathf.Sin(run.Tick * (section?.skyRate ?? .02f) / 7f), 360);
             ScrollTiles(farTiles, 560, run.FarScroll);
             ScrollTiles(middleTiles, 600, run.MiddleScroll);
+            ScrollPanorama(run.MiddleScroll);
             ScrollTiles(groundTiles, 675, run.GroundScroll);
-            landmark.gameObject.SetActive(section != null);
-            if (section != null)
+            bool showLandmark = section != null && !panoramaSections.Contains(section.id);
+            landmark.gameObject.SetActive(showLandmark);
+            if (showLandmark)
             {
                 landmark.transform.localPosition = At(1320 - (run.Tick - section.tick) * section.landmarkRate * 2.5f,
                     section.landmarkY);
@@ -275,16 +318,34 @@ namespace SpaceGirl
         {
             var tiles = new SpriteRenderer[4];
             for (int index = 0; index < tiles.Length; index++)
-                tiles[index] = Mark(world, name + " " + index, sprite, 640, height, order,
+                tiles[index] = Mark(world, name + " " + index, sprite, TileWidth, height, order,
                     new Color32(45, 56, 70, 180));
             return tiles;
         }
 
         private static void ScrollTiles(SpriteRenderer[] tiles, float y, float scroll)
         {
-            float wrapped = scroll % 640;
+            float wrapped = scroll % TileWidth;
             for (int index = 0; index < tiles.Length; index++)
-                tiles[index].transform.localPosition = At(-320 + index * 640 - wrapped, y);
+                tiles[index].transform.localPosition = At(-TileWidth / 2 + index * TileWidth - wrapped, y);
+        }
+
+        /// <summary>Uses the whole travel distance to index the authored strips and only reuses offscreen positions.</summary>
+        private void ScrollPanorama(float scroll)
+        {
+            int firstPanel = Mathf.FloorToInt(scroll / TileWidth) - 1;
+            ScrollTiles(panoramaTiles, 720 - PanoramaHeight / 2, scroll);
+            for (int index = 0; index < panoramaTiles.Length; index++)
+            {
+                int panel = firstPanel + index;
+                var tile = panoramaTiles[index];
+                var sprite = panel >= 0 && panel < panoramaPanels.Count ? panoramaPanels[panel] : null;
+                tile.enabled = sprite != null;
+                if (sprite == null || tile.sprite == sprite) continue;
+                tile.sprite = sprite;
+                tile.color = Color.white;
+                Size(tile, TileWidth, PanoramaHeight);
+            }
         }
 
         private SpriteRenderer Mark(Transform parent, string name, Sprite sprite, int w, int h, int order, Color fallback)

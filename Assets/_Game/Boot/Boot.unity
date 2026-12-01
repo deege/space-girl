@@ -329,6 +329,23 @@ MonoBehaviour:
     farHills: {fileID: 21300000, guid: 28c050c5187f4f81bad7cc828125a4b6, type: 3}
     midCanopy: {fileID: 21300000, guid: 078b4a27f50b4e00b3028fa58e12460d, type: 3}
     groundEdge: {fileID: 21300000, guid: 2f659a30e46f41c68ae17272e66c7874, type: 3}
+    sky: {fileID: 21300000, guid: c9b42e16932e4ec2915a7c8d917d0201, type: 3}
+    panoramas:
+    - sectionId: seedbeds
+      panels:
+      - {fileID: 21300000, guid: cd68e981a9a640fa81c34d76b7d70ff6, type: 3}
+      - {fileID: 21300000, guid: b2d486ab3aad4f479f7ea4eb88e7243c, type: 3}
+      - {fileID: 21300000, guid: 9c512da3b5f2435b896c9ee747e1644d, type: 3}
+      - {fileID: 21300000, guid: 2303f601102f4a0e819324188c7b4994, type: 3}
+      - {fileID: 21300000, guid: 4699994de3b84c36b0f67ea54b3a9db2, type: 3}
+      - {fileID: 21300000, guid: bb2d715e9e9f4358abaed6734cf1ee6d, type: 3}
+    - sectionId: planters
+      panels:
+      - {fileID: 21300000, guid: 618d5f71b8c54d29b838aae0475cfb53, type: 3}
+      - {fileID: 21300000, guid: 2af9901b3a4745ec9903b4a6a4d359d3, type: 3}
+      - {fileID: 21300000, guid: 95ff7f15b6c741f6a5930e4b80814295, type: 3}
+      - {fileID: 21300000, guid: 88f5feafbfec46898529fd7de81ab1f4, type: 3}
+      - {fileID: 21300000, guid: 6004ae8faa6d4586a17becfc34d91d47, type: 3}
     bolt: {fileID: 21300000, guid: b4aaf376757c4c048c9c2906c360132c, type: 3}
     bomb: {fileID: 21300000, guid: 4ec8a94d15dd46699c3599c3c1c82a3d, type: 3}
     seed: {fileID: 21300000, guid: 67caca6c012a4b81984b5c46dd65debc, type: 3}

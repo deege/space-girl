@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="540" viewBox="0 0 3840 540">
+  <title>Open Seedbeds panorama</title>
+  <desc>Six consecutive 640 pixel panels. Long terraces lead through the Moon Gate to the suspended gardens.</desc>
+  <defs>
+    <linearGradient id="low-ink" x2="0" y2="1">
+      <stop stop-color="#35384f"/>
+      <stop offset="1" stop-color="#233b47"/>
+    </linearGradient>
+    <g id="night-bell">
+      <path d="M0 0Q-6-58 20-89q16-14 32 3M3-32q-18-24-33-18 9 25 33 18M8-48q24-26 46-17-8 21-46 17" fill="#40545c" stroke="#435862" stroke-width="3"/>
+      <path d="M41-89q13-10 24 5 2 10 10 17-10 4-17-3-3 8-10 7-6-7-6-15l-8 4Z" fill="#5a5975"/>
+      <path d="m51-80 2 12m6-10 5 9" stroke="#716783" opacity=".55"/>
+    </g>
+    <g id="fern">
+      <path d="M0 0q25-60 41-81M11-26Q-9-44-19-41q4 19 30 15m1 3q25-23 39-14-8 18-39 14m9-18Q4-61-7-58q4 17 28 17m0 2q24-21 35-15-10 17-35 15m9-18Q17-73 9-71q1 16 21 14m1 1q16-21 30-17-7 17-30 17" fill="#435763" stroke="#435763" stroke-width="3"/>
+    </g>
+  </defs>
+  <g id="distant-bed-silhouettes">
+    <path d="M0 311Q148 323 282 274T601 291Q749 319 887 284t301-38q131 26 241 42t276-34q130-31 253 6t282 38q173-19 344-56t321 12q196 57 359 52t296-29q132-30 280 3v260H0Z" fill="#33364d" opacity=".88"/>
+    <path d="M0 363q203-36 392 2t322-34q177-46 355 4t318 9q116-28 220-38t242 22q93 34 208 18t225-38q113-15 245 35t306 13q122-36 257-21t274 36q96-7 207-38t269 42V540H0Z" fill="url(#low-ink)"/>
+  </g>
+  <g id="seedbed-rows" stroke-linejoin="round">
+    <path d="M0 400q100 14 225-12t262-3q124 33 247 18 90-15 174-47 74-27 194-20l96 15-23 19q-171-17-236 9-118 48-228 48-127 0-225-26t-244 1q-120 31-242 18Z" fill="#43465d"/>
+    <path d="M20 449q175-3 287-26t257 14q93 27 193 6l-18 21q-86 26-204-5t-237-13q-181 26-278 18Z" fill="#3b505d"/>
+    <path d="M841 447q95-51 232-46l263 25-30 21-218-24q-128-7-218 34Z" fill="#4e5267"/>
+    <path d="M2161 430q138-42 232-36t249 33l-38 17q-197-39-401 9Zm583 27q139 13 274-39t288-20l33 20q-183-10-301 25t-278 29Z" fill="#435467"/>
+    <g fill="none" stroke="#666880" opacity=".64" stroke-width="2">
+      <path d="M0 400q100 14 225-12t262-3q124 33 247 18 90-15 174-47 74-27 194-20l96 15M53 451q137 0 251-26m568 25q95-43 201-41l241 24m883 4q160-55 402-5m195 36q165-3 246-36t252-21"/>
+      <path d="m336 364 107-9m540-62 122 8m1376 57 79 14m695-44 97 9"/>
+    </g>
+  </g>
+  <g id="moon-gate" transform="translate(1770 170)">
+    <path d="M-178 238l49-10V149Q-129 48 0 4q129 44 129 145v79l48 10-42 28H-145Z M-84 228H84v-75Q84 80 0 44q-84 36-84 109Z" fill="#484658" fill-rule="evenodd"/>
+    <path d="M-129 227v-78Q-129 48 0 4q129 44 129 145v79M-84 228v-75Q-84 80 0 44q84 36 84 109v75" stroke="#635e76" fill="none" stroke-width="3"/>
+    <path d="M-127 182h41m-37-46 41 5m-22-55 34 19m7-59 24 35m40-75v39m53-2-19 35m65 4-36 21m61 32-42 7m43 41H85" stroke="#302f42" fill="none" stroke-width="3"/>
+    <path d="M-161 250 161 250M-151 262h300m-74-61q18-28 25-68m-219 55q-15-20-2-49" stroke="#62687a" fill="none" stroke-width="3" opacity=".65"/>
+    <path d="M0 12q-10 21 7 21Q2 25 9 17Z" fill="#85829a"/>
+  </g>
+  <g id="beds-and-reeds">
+    <use href="#night-bell" transform="translate(272 433) scale(1.24)"/>
+    <use href="#fern" transform="translate(448 432) scale(-.7 .7)"/>
+    <use href="#night-bell" transform="translate(1120 407) scale(-1.12 1.12)"/>
+    <use href="#fern" transform="translate(1240 449) scale(1.32)"/>
+    <use href="#fern" transform="translate(1590 436) scale(-1 .98)"/>
+    <use href="#night-bell" transform="translate(1980 411) scale(1.15)"/>
+    <use href="#night-bell" transform="translate(2260 458) scale(-.58 .58)"/>
+    <use href="#fern" transform="translate(2710 433) scale(.9)"/>
+    <use href="#night-bell" transform="translate(2935 444) scale(1.35)"/>
+    <use href="#fern" transform="translate(3330 428) scale(-1.12 1.12)"/>
+  </g>
+  <g id="irrigation-channel" transform="translate(2480 348)">
+    <path d="M0 0q45 13 94 6l-30 36 14 34-31 17-14-47Z" fill="#556479" opacity=".68"/>
+    <path d="M14 6 45 44l10 43m-21-81 24 31 8 31M54 10l14 24" stroke="#7a8798" stroke-width="2" opacity=".57" fill="none"/>
+    <path d="M13 96q62 14 121 2l31 11q-117 17-165-4Z" fill="#506576" opacity=".74"/>
+  </g>
+  <path id="terrace-edge" d="M0 493Q214 455 427 492t436-10q175-28 356 9t399-9q174-29 319 8t325 4q215-34 399 0t429-6q163-29 337 3t413 9v40H0Z" fill="#233d48"/>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3200" height="540" viewBox="0 0 3200 540">
+  <title>Floating Planters panorama</title>
+  <desc>Five continuous panels. An abandoned suspension garden, chained cistern and glasshouse drift behind the playfield.</desc>
+  <defs>
+    <linearGradient id="canopy-ink" x2="0" y2="1">
+      <stop stop-color="#35384f"/>
+      <stop offset="1" stop-color="#233b47"/>
+    </linearGradient>
+    <linearGradient id="canopy-exit" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop offset=".78" stop-color="white"/>
+      <stop offset="1" stop-color="black"/>
+    </linearGradient>
+    <mask id="quiet-exit"><rect width="3200" height="540" fill="url(#canopy-exit)"/></mask>
+    <g id="hanging-basin">
+      <path d="M-96 5q93 25 192 0-17 47-46 58-44 18-95 0Q-81 47-96 5Z" fill="#49465a"/>
+      <ellipse cy="5" rx="96" ry="20" fill="#555067"/>
+      <path d="M-72 10q72 18 144 0M-65 34q68 18 130 0m-52 31q22 2 37-1" stroke="#686079" opacity=".75" fill="none" stroke-width="2"/>
+      <path d="M-73 2-113-125M0-9v-115M73 2l41-127" stroke="#686078" opacity=".67" stroke-width="3"/>
+      <path d="M-48-3q-12-14-19-16m59 16q-5-29 8-45m-5 27q15-8 32-4m15 21q9-23 28-26" stroke="#58616e" fill="none" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <g id="suspension-garden" mask="url(#quiet-exit)">
+    <path id="distant-ravine" d="M0 280q160-4 306 50t327 46q189-27 312-12t304 45q152 24 304-8t336-64q152-28 325 36t355 34q214-38 344 3t287 3v127H0Z" fill="#33364d" opacity=".88"/>
+    <path d="M0 375q197 60 355 43t330 19q178 26 292 11t291 18q124 32 279-4t346-51q162-14 316 39t331 0q186-73 359-24t301-40v154H0Z" fill="url(#canopy-ink)"/>
+    <path d="M0 500q149-25 317-12t330 5q161-18 307 0t310 14q179-8 338-17t355 10q206 20 376-2t416-5q149 0 251-10l200 3v54H0Z" fill="#233d48"/>
+    <g id="trestle" transform="translate(178 0)" stroke-linejoin="round">
+      <path d="M0 0h614v18H0Zm113 0h24v122h-24zm392 0h21v102h-21z" fill="#444254"/>
+      <path d="M36 0q208 123 486 0m-389 0v44m97-44v65m97-65v67m97-67v49" stroke="#575267" stroke-width="3" fill="none"/>
+      <use href="#hanging-basin" transform="translate(122 177) scale(1.14)"/>
+      <use href="#hanging-basin" transform="translate(320 131) scale(.78)"/>
+      <use href="#hanging-basin" transform="translate(513 156) scale(.93)"/>
+      <path d="M122 258q-4 42 26 70m-2-79q3 45 20 65m343-94q8 34-8 58" stroke="#52616d" stroke-width="2" opacity=".74" fill="none"/>
+    </g>
+    <g id="hanging-cistern" transform="translate(1154 218)">
+      <path d="M-161-18q161-40 322 0l-25 89q-39 62-136 66-98-4-136-66Z" fill="#454354"/>
+      <ellipse cy="-18" rx="161" ry="34" fill="#545068"/>
+      <ellipse cy="-22" rx="121" ry="21" fill="#46515e"/>
+      <path d="M-153-14q150 51 305 0M-120 74q118 50 240 0m-213 45q97 31 186 0" fill="none" stroke="#686075" stroke-width="4" opacity=".77"/>
+      <path d="M-134-28-178-218m51 188-37-188M130-29l43-189m-30 192 45-192M-4-37v-181m9 181v-181" fill="none" stroke="#5c576d" stroke-width="3"/>
+      <path d="M-72 127q-7 24 21 45m44-36q-2 34 19 53m45-62q6 21-5 38" fill="none" stroke="#5a6576" stroke-width="3"/>
+    </g>
+    <g id="glasshouse" transform="translate(1983 190)">
+      <path d="M-295 254q116-37 226-11t277-15l143 19-59 29h-507Z" fill="#3e495a"/>
+      <path d="M-204 238V131Q-201 43 0 0q211 36 212 131v112L0 263Z" fill="#41475c" opacity=".75"/>
+      <path d="M-204 239V131Q-201 43 0 0q211 36 212 131v112M-205 137l417-1M0 1v260m-139-15V131q6-71 139-130m-68 254V128Q-63 42 0 1m80 254V127Q67 53 0 1m145 248V131Q139 57 0 1" fill="none" stroke="#636779" stroke-width="3" opacity=".82"/>
+      <path d="m-194 201 70-54m66-4 76 55m-23 35 118-86m39 16 48 39" stroke="#778193" opacity=".32" stroke-width="3"/>
+    </g>
+    <use href="#hanging-basin" transform="translate(2550 159) scale(.65)"/>
+    <use href="#hanging-basin" transform="translate(2763 197) scale(.53)"/>
+  </g>
+</svg>

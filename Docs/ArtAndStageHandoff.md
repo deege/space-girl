@@ -1,0 +1,41 @@
+# Art and stage handoff
+
+Attach an annotated sketch and the editable art to the Codex chat, or give the local paths to a folder in the workspace. A rough timing note is enough to start. Tell me which parts are fixed and which I can interpret or tune.
+
+## Art
+
+| Send | What to include |
+| --- | --- |
+| Concept or reference | A marked up screenshot, sketch, or mood board. Point out the shapes, colors, scale, or motion you want carried into the game. Identify reference only art and any assets with reuse restrictions. |
+| Gameplay sprites | Original editable SVGs, grouped by object or animation, with transparent backgrounds. Give each asset a short name and intended size in playfield pixels. For characters and weapons, mark the pivot, hurtbox center, and firing points on a separate layer or annotated image. |
+| Backgrounds | One editable SVG per continuous scenery layer and section. For the current midground pipeline, use a 540 px tall master with a width divisible by 640. Show where adjoining sections meet. Label sky, midground, foreground, and solid terrain separately. |
+| Animation | A pose or frame sequence with its order, frame rate, loop behavior, and the position that should stay anchored between frames. Loose frames or a contact sheet with annotations both work. |
+
+The target screenshot is 1280 × 800, with a 1280 × 720 playfield. Measure positions from the playfield's upper left. X increases rightward and Y increases downward. Keep background contrast low in the flight lanes. Mark each solid or damaging obstacle and describe how Fire, Ground Bomb, and hostile shots should interact with it.
+
+## Level layout
+
+Send a wide drawing, a short table, or a list of sections in play order. Give each section a name, an approximate start time, the visual landmarks, and the skill it teaches. For obstacles, mark the size, travel direction, and route you expect a player to take. For a boss, note its readable attack cues, phase changes, and what counts as a clear.
+
+| Time | Section | Scenery | Gameplay |
+| --- | --- | --- | --- |
+| 0:00 | Open Seedbeds | Low terraces, then the Moon Gate | Teach forward fire and the first Power pickup. |
+| 0:50 | Floating Planters | Suspended basins and a distant glasshouse | Introduce a solid island alone, then add an enemy wave. |
+
+## Waves
+
+A spreadsheet, CSV, or Markdown table works. Give each wave a stable ID and a time, then describe where enemies enter, how they move and shoot, what they drop, and where the player can dodge. Seconds are fine. The prototype simulates 60 ticks per second and the implementation can convert times to ticks.
+
+| Time | ID | Enemy and entrance | Movement and attack | Pickup or safe route |
+| --- | --- | --- | --- | --- |
+| 0:00.5 | first-bloom | Petal Punk, right edge, Y 360 | Flies left around 142 px/s. First aimed seed about 2.9 seconds after spawn. | Fixed green Prism. Dodge up or down. |
+| 0:52 | planter-intro | Solid island, right edge, Y 208 | 170 × 95 px, drifts left at 125 px/s with a slight bob. | Fly below. The island blocks shots. |
+
+When exact placement matters, include target coordinates, firing cues, and approximate spacing. A screenshot marked with the desired safe path gives enough information to build a seeded replay.
+
+## Where the Garden pilot uses the files
+
+- [ArtSource/MidnightGarden](../ArtSource/MidnightGarden) contains the SVG masters. [Seedbeds](../ArtSource/MidnightGarden/SeedbedsPanorama.svg) and [Planters](../ArtSource/MidnightGarden/PlantersPanorama.svg) are working examples. Their panel edges align in the wide art.
+- [Garden artwork](../Assets/_Game/Levels/MidnightGarden/Art) contains the exported PNG sprites. To regenerate numbered panorama panels on macOS, run `swift ArtSource/MidnightGarden/export_svg.swift --panorama source.svg output.png`. The exporter adds `-01`, `-02`, and so on to the output name.
+- [Boot.unity](../Assets/_Game/Boot/Boot.unity) assigns panorama sprites in the Art inspector. Use the matching section IDs and list the panels from left to right. The renderer places consecutive section art end to end and scrolls across the join. Tile counts determine when the next section first appears at the right edge.
+- [MidnightGardenFull.json](../Assets/_Game/Levels/MidnightGarden/MidnightGardenFull.json) defines gameplay timing independently of the scenery. It holds the section IDs, wave timing, obstacle paths, and kitten rescues.
