@@ -33,6 +33,15 @@
           "initialStateCheck": false
         },
         {
+          "name": "Prism Release",
+          "type": "Button",
+          "id": "a36d9c9e-a5fd-4a0d-88b5-274302123456",
+          "expectedControlType": "Button",
+          "processors": "",
+          "interactions": "",
+          "initialStateCheck": false
+        },
+        {
           "name": "Pause",
           "type": "Button",
           "id": "e01be058-84ef-52ee-a333-1d7a0492d49f",
@@ -236,6 +245,28 @@
           "processors": "",
           "groups": "",
           "action": "Ground Bomb",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "ec5ae98d-48e8-4624-b792-f5423b1bc321",
+          "path": "<Keyboard>/c",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Prism Release",
+          "isComposite": false,
+          "isPartOfComposite": false
+        },
+        {
+          "name": "",
+          "id": "5866f550-1306-497e-bf77-aefc5dfe879a",
+          "path": "<Gamepad>/buttonNorth",
+          "interactions": "",
+          "processors": "",
+          "groups": "",
+          "action": "Prism Release",
           "isComposite": false,
           "isPartOfComposite": false
         },

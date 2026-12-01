@@ -15,6 +15,8 @@ namespace SpaceGirl
         private InputActionAsset controls;
         [SerializeField, Tooltip("Fixed-tick spawn score for the Midnight Garden encounter.")]
         private TextAsset stage;
+        [SerializeField, Tooltip("Development-only Prism experiment in the same Garden playfield.")]
+        private TextAsset prismTest;
         [SerializeField] private GardenArt art;
         [SerializeField] private GardenClips clips;
 
@@ -23,6 +25,7 @@ namespace SpaceGirl
         private GardenField field;
         private GardenAudio sound;
         private GardenStageData stageData;
+        private GardenStageData activeStage, prismTestData;
         private GardenEncounter run;
         private PanelSettings panel;
         private bool flying;
@@ -37,6 +40,8 @@ namespace SpaceGirl
             panel = document.panelSettings;
             var root = document.rootVisualElement;
             stageData = JsonUtility.FromJson<GardenStageData>(stage.text);
+            prismTestData = prismTest ? JsonUtility.FromJson<GardenStageData>(prismTest.text) : null;
+            activeStage = stageData;
             input = new GardenInput(controls);
             menu = new GardenMenu(root);
             field = new GardenField(GetComponent<Camera>(), art);
@@ -51,13 +56,21 @@ namespace SpaceGirl
             StopFlight();
             run = null;
             field.Attract();
-            menu.Show("MIDNIGHT GARDEN", "Space Girl", "Move   WASD / arrows / stick    •    Fire   Z / A    •    Bomb   X / pad west\nSelect   Enter / pad south    •    Pause   Esc / Start",
-                null, ("Play", NewRun), ("Quit", Application.Quit));
+            const string help = "Move   WASD / arrows / stick    •    Fire   Z / A    •    Bomb   X / pad west\nPrism   C / pad north    •    Select   Enter / pad south    •    Pause   Esc / Start";
+            if (Debug.isDebugBuild && prismTestData != null)
+                menu.Show("MIDNIGHT GARDEN", "Space Girl", help, null,
+                    ("Play", StartGarden), ("Prism Test", StartPrismTest), ("Quit", Application.Quit));
+            else
+                menu.Show("MIDNIGHT GARDEN", "Space Girl", help, null,
+                    ("Play", StartGarden), ("Quit", Application.Quit));
         }
+
+        private void StartGarden() { activeStage = stageData; NewRun(); }
+        private void StartPrismTest() { activeStage = prismTestData; NewRun(); }
 
         private void NewRun()
         {
-            run = new GardenEncounter(stageData);
+            run = new GardenEncounter(activeStage);
             field.ClearActors();
             bank = 0;
             Resume();
@@ -96,7 +109,7 @@ namespace SpaceGirl
         {
             StopFlight();
             menu.Show("MIDNIGHT GARDEN", run.Cleared ? "Garden clear" : "Flight ended",
-                $"Score  {run.Score:000000}     •     Power  {run.Power} / 2", MainMenu,
+                $"Score  {run.Score:000000}     •     Power  {run.Power} / 3", MainMenu,
                 ("Retry", NewRun), ("Main Menu", MainMenu));
         }
 
@@ -131,7 +144,11 @@ namespace SpaceGirl
                 {
                     sound.Play(evt.Cue);
                     field.Feedback(evt, run.Tick);
-                    if (evt.Cue == Cue.Power) menu.Notify("POWER UP  •  TWIN BOLTS");
+                    if (evt.Cue == Cue.Power)
+                        menu.Notify(evt.Source == "green-power" ? $"POWER UP  •  TIER {run.Power}" :
+                            $"{evt.Source.ToUpperInvariant()} CHARGE");
+                    if (evt.Cue == Cue.PrismCycle) menu.Notify($"PRISM  •  {evt.Source.ToUpperInvariant()}");
+                    if (evt.Cue == Cue.PrismRelease) menu.Notify($"{evt.Source.ToUpperInvariant()} RELEASED");
                 }
                 if (run.Cleared || run.Hearts == 0) break;
             }

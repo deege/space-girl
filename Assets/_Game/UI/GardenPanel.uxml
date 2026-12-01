@@ -6,7 +6,7 @@
             <ui:Label text="MIDNIGHT GARDEN" /><ui:Label name="score" /><ui:Label name="hearts" />
         </ui:VisualElement>
         <ui:VisualElement name="bottom" class="hud-band" picking-mode="Ignore">
-            <ui:Label name="power" /><ui:Label name="notice" />
+            <ui:Label name="power" /><ui:Label name="prism" /><ui:Label name="notice" />
         </ui:VisualElement>
         <ui:VisualElement name="overlay">
             <ui:VisualElement name="card">

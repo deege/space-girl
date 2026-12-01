@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 80 80">
+  <title>Groundwave Prism</title>
+  <g id="cyan-stone" stroke-linejoin="round">
+    <path d="M36 7q4-6 8 0l32 53q3 5-2 8-32 15-68 0-4-2-1-8Z" fill="#d8ffff" stroke="#142838" stroke-width="4"/>
+    <path d="M40 8 71 62 40 70 9 62Z" fill="#53d8e0"/>
+    <path d="m40 8 2 47 29 7Z" fill="#238da9"/>
+    <path d="m40 8-31 54 27-18Z" fill="#9af6ef"/>
+    <path d="m9 62 31-10 31 10-30 9Z" fill="#275d77"/>
+  </g>
+  <g id="waves" fill="none" stroke="#f2ffff" stroke-width="4" stroke-linecap="round">
+    <path d="M21 40q7-8 14 0t14 0t12 0M23 49q7-8 14 0t14 0"/>
+  </g>
+</svg>

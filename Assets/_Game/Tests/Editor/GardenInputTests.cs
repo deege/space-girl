@@ -26,6 +26,28 @@ namespace SpaceGirl.Tests
 
         [TestCase(true)]
         [TestCase(false)]
+        public void PrismReleaseUsesOneBufferedPress(bool controller)
+        {
+            var keyboard = InputSystem.AddDevice<Keyboard>();
+            var pad = InputSystem.AddDevice<Gamepad>();
+            var button = controller ? pad.buttonNorth : keyboard.cKey;
+            using var input = new GardenInput(AssetDatabase.LoadAssetAtPath<InputActionAsset>(
+                "Assets/_Game/Input/GardenControls.inputactions"));
+            input.EnterFlight();
+            Press(button);
+            input.Sample();
+            Release(button);
+            input.Sample();
+            Assert.That(input.ReadTick(0).Release, Is.True);
+            Assert.That(input.ReadTick(1).Release, Is.False);
+            Press(button);
+            input.Sample();
+            Assert.That(input.ReadTick(2).Release, Is.True);
+            Assert.That(input.ReadTick(3).Release, Is.False);
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
         public void HeldSubmitIsGatedAndNewPressFires(bool controller)
         {
             var keyboard = InputSystem.AddDevice<Keyboard>();

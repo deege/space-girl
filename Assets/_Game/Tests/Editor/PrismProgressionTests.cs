@@ -1,0 +1,199 @@
+using System;
+using System.Linq;
+using System.Numerics;
+using NUnit.Framework;
+
+namespace SpaceGirl.Tests
+{
+    /// <summary>Uses ordinary tick commands to exercise Prism decisions in the Garden playfield.</summary>
+    internal sealed class PrismProgressionTests
+    {
+        private sealed class Route : IFlightInput
+        {
+            private readonly Func<int, FlightCommand> command;
+            internal Route(Func<int, FlightCommand> command) => this.command = command;
+            public FlightCommand ReadTick(int tick) => command(tick);
+        }
+
+        [Test]
+        public void TwoLockedGreenDropsReachPowerThreeWithAThreeBoltMuzzle()
+        {
+            var run = new GardenEncounter(Stage(
+                PrizeWave(0, true), PrizeWave(650, true), QuietWave(1400)));
+            var route = new Route(t => new FlightCommand(Vector2.Zero,
+                fire: !run.Prism.HasValue && run.Power < 3));
+            while (run.Tick < 1600 && run.Power < 3 && run.Hearts > 0) run.Step(route);
+            Assert.That(run.Power, Is.EqualTo(3));
+            bool fired = false;
+            for (int i = 0; i < 20 && !fired; i++)
+            {
+                run.Step(new Route(t => new FlightCommand(Vector2.Zero, fire: true)));
+                fired = run.Events.Any(e => e.Cue == Cue.Fire);
+            }
+            Assert.That(fired, Is.True);
+            var muzzle = run.Shots.Where(s => s.Kind == ShotKind.Bolt && s.Position.X < run.Torso.X + 80).ToArray();
+            Assert.That(muzzle.Length, Is.EqualTo(3));
+            Assert.That(muzzle.Count(s => s.Velocity.Y == 0), Is.EqualTo(1));
+            Assert.That(muzzle.Count(s => s.Velocity.Y != 0), Is.EqualTo(2));
+        }
+
+        [TestCase(PrismKind.Sunburst)]
+        [TestCase(PrismKind.Groundwave)]
+        [TestCase(PrismKind.StarLance)]
+        [TestCase(PrismKind.SpectrumBreak)]
+        public void PickupStoresAVisibleChargeAndReleaseSpendsOne(PrismKind target)
+        {
+            var wave = PrizeWave(0, false);
+            if (target == PrismKind.SpectrumBreak) wave.prismColor = target.ToString();
+            var run = new GardenEncounter(Stage(wave, QuietWave(900)));
+            var route = new Route(t => new FlightCommand(Vector2.Zero,
+                fire: !run.Prism.HasValue || run.Prism.Value.X < 410 &&
+                    run.Prism.Value.X > 285 &&
+                    (target == PrismKind.SpectrumBreak || run.PrismColor != target)));
+            bool cycledBlack = false;
+            while (run.Tick < 1000 && run.Charges == 0 && run.Hearts > 0)
+            {
+                run.Step(route);
+                cycledBlack |= run.Events.Any(e => e.Cue == Cue.PrismCycle && target == PrismKind.SpectrumBreak);
+            }
+            Assert.That(run.ChargeKind, Is.EqualTo(target));
+            Assert.That(run.Charges, Is.EqualTo(1));
+            Assert.That(cycledBlack, Is.False);
+            var before = run.Torso;
+            run.Step(new Route(t => new FlightCommand(Vector2.UnitY, release: true)));
+            Assert.That(run.Charges, Is.Zero);
+            Assert.That(run.Events.Any(e => e.Cue == Cue.PrismRelease && e.Source == target.ToString()), Is.True);
+            if (target == PrismKind.Groundwave)
+                Assert.That(run.Shots.Any(s => s.Kind == ShotKind.Groundwave && s.Position.Y == GardenEncounter.Ground), Is.True);
+            if (target == PrismKind.StarLance)
+                Assert.That(run.Shots.Any(s => s.Kind == ShotKind.Lance &&
+                    Math.Abs(s.Position.Y - (before.Y - 10 + 430f / 60)) < .01f), Is.True);
+        }
+
+        [Test]
+        public void FireOriginFollowsTheTorsoThroughAReversal()
+        {
+            var run = new GardenEncounter(Stage(QuietWave(1000)));
+            var origins = new System.Collections.Generic.List<Vector2>();
+            for (int tick = 0; tick < 28; tick++)
+            {
+                run.Step(new Route(t => new FlightCommand(t < 12 ? Vector2.UnitX :
+                    t < 24 ? -Vector2.UnitX : Vector2.Zero, fire: t < 27)));
+                foreach (var evt in run.Events.Where(e => e.Cue == Cue.Fire))
+                {
+                    Assert.That(Vector2.Distance(evt.Position, run.Torso + new Vector2(50, -10)),
+                        Is.LessThan(.001f));
+                    origins.Add(evt.Position);
+                }
+            }
+            Assert.That(origins.Count, Is.EqualTo(3));
+            Assert.That(origins[1].X, Is.GreaterThan(origins[0].X));
+            Assert.That(origins[2].X, Is.LessThan(origins[1].X));
+        }
+
+        [TestCase(PrismKind.Groundwave, "VelvetSnaptrap", 621, 250)]
+        [TestCase(PrismKind.StarLance, "PetalPunk", 360, 100)]
+        public void OffensiveChargesDestroyTheirIntendedTargets(PrismKind kind,
+            string enemy, int y, int award)
+        {
+            var target = TargetWave(enemy, y);
+            var run = Acquire(kind, target);
+            run.Step(new Route(t => new FlightCommand(Vector2.Zero, release: true)));
+            bool destroyed = run.Events.Any(e => e.Cue == Cue.Burst && e.Source == target.id);
+            while (!destroyed && run.Tick < 610 && run.Hearts > 0)
+            {
+                run.Step(new Route(t => default));
+                destroyed = run.Events.Any(e => e.Cue == Cue.Burst && e.Source == target.id);
+            }
+            Assert.That(destroyed, Is.True);
+            Assert.That(run.Score, Is.GreaterThanOrEqualTo(100 + award));
+        }
+
+        [Test]
+        public void SpectrumBreakScoresOnlyForClearedHostileSeeds()
+        {
+            var run = Acquire(PrismKind.SpectrumBreak, TargetWave("PetalPunk", 360));
+            int seeds = run.Shots.Count(s => s.Kind == ShotKind.Seed);
+            Assert.That(seeds, Is.GreaterThan(0));
+            int score = run.Score;
+            run.Step(new Route(t => new FlightCommand(Vector2.Zero, release: true)));
+            Assert.That(run.Score - score, Is.EqualTo(seeds * GardenTuning.SpectrumBulletScore));
+            Assert.That(run.Shots.Any(s => s.Kind == ShotKind.Seed), Is.False);
+        }
+
+        [Test]
+        public void SunburstClearsAThreatInsideItsExpandingRadius()
+        {
+            var run = Acquire(PrismKind.Sunburst, TargetWave("PetalPunk", 360));
+            Shot threatened = null;
+            while (run.Tick < 780 && threatened == null && run.Hearts == 3)
+            {
+                threatened = run.Shots.FirstOrDefault(s => s.Kind == ShotKind.Seed &&
+                    Vector2.Distance(s.Position, run.Torso + new Vector2(50, -10)) < 180);
+                if (threatened == null) run.Step(new Route(t => default));
+            }
+            Assert.That(threatened, Is.Not.Null);
+            run.Step(new Route(t => new FlightCommand(Vector2.Zero, release: true)));
+            for (int i = 0; i < 20; i++) run.Step(new Route(t => default));
+            Assert.That(run.Shots.Contains(threatened), Is.False);
+            Assert.That(run.Hearts, Is.EqualTo(3));
+        }
+
+        private static GardenEncounter Acquire(PrismKind kind, Wave target)
+        {
+            var prize = PrizeWave(0, false);
+            if (kind == PrismKind.SpectrumBreak) prize.prismColor = kind.ToString();
+            var run = new GardenEncounter(Stage(prize, target, QuietWave(1200)));
+            var route = new Route(t => new FlightCommand(Vector2.Zero,
+                fire: !run.Prism.HasValue || run.Prism.Value.X < 410 &&
+                    run.Prism.Value.X > 285 &&
+                    (kind == PrismKind.SpectrumBreak || run.PrismColor != kind)));
+            while (run.Tick < 900 && run.Charges == 0 && run.Hearts > 0) run.Step(route);
+            Assert.That(run.ChargeKind, Is.EqualTo(kind));
+            return run;
+        }
+
+        private static Wave TargetWave(string enemy, int y) => new Wave
+        {
+            id = "charge-target",
+            tick = 250,
+            enemy = enemy,
+            attack = "aimed",
+            y = y,
+            speed = 100,
+            firstVolley = 100,
+            repeat = 140,
+            lifetime = 800
+        };
+
+        private static GardenStageData Stage(params Wave[] waves) => new GardenStageData { seed = 1971, waves = waves };
+
+        private static Wave PrizeWave(int tick, bool locked) => new Wave
+        {
+            id = "prism-" + tick,
+            tick = tick,
+            enemy = "PetalPunk",
+            attack = "aimed",
+            y = 360,
+            speed = 142,
+            firstVolley = 999,
+            repeat = 999,
+            lifetime = 610,
+            prism = true,
+            prismLocked = locked
+        };
+
+        private static Wave QuietWave(int tick) => new Wave
+        {
+            id = "quiet-guard",
+            tick = tick,
+            enemy = "PetalPunk",
+            attack = "aimed",
+            y = 600,
+            speed = 130,
+            firstVolley = 999,
+            repeat = 999,
+            lifetime = 600
+        };
+    }
+}

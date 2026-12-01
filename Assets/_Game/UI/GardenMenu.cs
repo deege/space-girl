@@ -7,7 +7,7 @@ namespace SpaceGirl
     internal sealed class GardenMenu
     {
         private readonly VisualElement frame, matte, overlay, choices, top, bottom;
-        private readonly Label kicker, title, hint, power, hearts, score, notice;
+        private readonly Label kicker, title, hint, power, prism, hearts, score, notice;
         private int lastHealth = -1, lastPower = -1, lastScore = -1;
         private float noticeUntil;
         private int menuFrame;
@@ -25,6 +25,7 @@ namespace SpaceGirl
             title = root.Q<Label>("title");
             hint = root.Q<Label>("hint");
             power = root.Q<Label>("power");
+            prism = root.Q<Label>("prism");
             hearts = root.Q<Label>("hearts");
             score = root.Q<Label>("score");
             notice = root.Q<Label>("notice");
@@ -86,7 +87,10 @@ namespace SpaceGirl
         internal void Read(IGardenReadout state)
         {
             if (lastHealth != state.Hearts) hearts.text = $"HEARTS   {state.Hearts} / 3";
-            if (lastPower != state.Power) power.text = $"POWER   {state.Power} / 2";
+            if (lastPower != state.Power) power.text = $"POWER   {state.Power} / 3";
+            prism.text = state.ChargeKind.HasValue
+                ? $"PRISM   {state.ChargeKind.Value} × {state.Charges}"
+                : "PRISM   —";
             if (lastScore != state.Score) score.text = $"SCORE   {state.Score:000000}";
             lastHealth = state.Hearts;
             lastPower = state.Power;

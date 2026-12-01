@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 80 80">
+  <title>Sunburst Prism</title>
+  <g id="amber-stone" stroke-linejoin="round">
+    <path d="M36 7q4-6 8 0l32 53q3 5-2 8-32 15-68 0-4-2-1-8Z" fill="#fff0be" stroke="#32212b" stroke-width="4"/>
+    <path d="M40 8 71 62 40 70 9 62Z" fill="#ffb83f"/>
+    <path d="m40 8 2 47 29 7Z" fill="#d77a2e"/>
+    <path d="m40 8-31 54 27-18Z" fill="#ffd16d"/>
+    <path d="m9 62 31-10 31 10-30 9Z" fill="#965633"/>
+  </g>
+  <g id="sun" fill="none" stroke="#fff8d7" stroke-width="3.4" stroke-linecap="round">
+    <circle cx="40" cy="43" r="7" fill="#fff0bd"/>
+    <path d="M40 28v5m0 20v5M25 43h6m18 0h6M29 32l4 4m14 14 4 4m0-22-4 4M33 50l-4 4"/>
+  </g>
+</svg>

@@ -4,6 +4,7 @@
 #top { top: 0; }
 #bottom { bottom: 0; }
 #power { color: rgb(190,237,123); }
+#prism { color: rgb(255,205,128); }
 #overlay { position: absolute; left: 0; right: 0; top: 0; bottom: 0; justify-content: center; padding-left: 90px; background-color: rgba(13,17,30,0.5); }
 #card { width: 680px; align-items: flex-start; }
 #kicker { color: rgb(255,193,88); font-size: 21px; letter-spacing: 4px; -unity-font-style: bold; }

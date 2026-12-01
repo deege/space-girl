@@ -8,12 +8,14 @@ namespace SpaceGirl
         internal readonly Vector2 Movement;
         internal readonly bool Fire;
         internal readonly bool Bomb;
+        internal readonly bool Release;
 
-        internal FlightCommand(Vector2 movement, bool fire = false, bool bomb = false)
+        internal FlightCommand(Vector2 movement, bool fire = false, bool bomb = false, bool release = false)
         {
             Movement = movement.LengthSquared() > 1 ? Vector2.Normalize(movement) : movement;
             Fire = fire;
             Bomb = bomb;
+            Release = release;
         }
     }
 

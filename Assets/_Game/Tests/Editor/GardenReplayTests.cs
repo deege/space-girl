@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Numerics;
-using System.Runtime.Serialization.Json;
 using NUnit.Framework;
+using JsonUtility = UnityEngine.JsonUtility;
 
 namespace SpaceGirl.Tests
 {
@@ -17,8 +17,8 @@ namespace SpaceGirl.Tests
         [SetUp]
         public void LoadScore()
         {
-            using var stream = File.OpenRead("Assets/_Game/Levels/MidnightGarden/MidnightGarden.json");
-            stage = (GardenStageData)new DataContractJsonSerializer(typeof(GardenStageData)).ReadObject(stream);
+            stage = JsonUtility.FromJson<GardenStageData>(
+                File.ReadAllText("Assets/_Game/Levels/MidnightGarden/MidnightGarden.json"));
         }
 
         private sealed class Route : IFlightInput

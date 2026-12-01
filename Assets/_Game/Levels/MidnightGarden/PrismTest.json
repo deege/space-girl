@@ -1,0 +1,10 @@
+{
+  "seed": 1971,
+  "waves": [
+    { "id": "green-power", "tick": 30, "enemy": "PetalPunk", "attack": "aimed", "y": 360, "speed": 142, "sway": 0, "firstVolley": 175, "repeat": 175, "lifetime": 610, "prism": true, "prismLocked": true },
+    { "id": "second-power-or-amber", "tick": 480, "enemy": "PetalPunk", "attack": "aimed", "y": 340, "speed": 145, "sway": 20, "firstVolley": 210, "repeat": 210, "lifetime": 620, "prism": true },
+    { "id": "cyan-or-violet", "tick": 1120, "enemy": "VelvetSnaptrap", "attack": "gap-ring", "y": 621, "speed": 125, "sway": 0, "firstVolley": 200, "repeat": 210, "lifetime": 735, "prism": true },
+    { "id": "repeat-choice", "tick": 1780, "enemy": "PetalPunk", "attack": "aimed", "y": 410, "speed": 150, "sway": 25, "firstVolley": 180, "repeat": 190, "lifetime": 605, "prism": true },
+    { "id": "rare-obsidian", "tick": 2380, "enemy": "PetalPunk", "attack": "aimed", "y": 300, "speed": 140, "sway": 0, "firstVolley": 210, "repeat": 210, "lifetime": 640, "prism": true, "prismColor": "SpectrumBreak" }
+  ]
+}

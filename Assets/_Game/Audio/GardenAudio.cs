@@ -38,6 +38,7 @@ namespace SpaceGirl
                 case Cue.Burst: clip = clips.burst; break;
                 case Cue.Hurt: clip = clips.hurt; break;
                 case Cue.Power: clip = clips.power; break;
+                case Cue.PrismCycle: case Cue.PrismRelease: clip = clips.power; break;
                 case Cue.Impact: case Cue.Land: clip = clips.impact; break;
                 default: return;
             }

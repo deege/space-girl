@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Numerics;
 
 namespace SpaceGirl
@@ -29,7 +30,8 @@ namespace SpaceGirl
         }
     }
 
-    internal enum ShotKind { Bolt, Bomb, Seed }
+    internal enum ShotKind { Bolt, Bomb, Seed, Groundwave, Lance }
+    internal enum PrismKind { Power, Sunburst, Groundwave, StarLance, SpectrumBreak }
 
     internal sealed class Shot
     {
@@ -37,6 +39,7 @@ namespace SpaceGirl
         internal readonly int Damage;
         internal readonly string Source;
         internal Vector2 Position, Velocity;
+        internal readonly HashSet<Flower> HitTargets = new HashSet<Flower>();
 
         internal Shot(ShotKind kind, Vector2 position, Vector2 velocity, int damage, string source)
         {
@@ -48,7 +51,7 @@ namespace SpaceGirl
         }
     }
 
-    internal enum Cue { Fire, Bomb, Volley, Impact, Burst, Hurt, Power, Land }
+    internal enum Cue { Fire, Bomb, Volley, Impact, Burst, Hurt, Power, Land, PrismCycle, PrismRelease }
     internal readonly struct GardenEvent
     {
         internal readonly Cue Cue;
@@ -68,5 +71,7 @@ namespace SpaceGirl
         int Hearts { get; }
         int Power { get; }
         int Score { get; }
+        PrismKind? ChargeKind { get; }
+        int Charges { get; }
     }
 }

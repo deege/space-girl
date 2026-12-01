@@ -16,6 +16,8 @@ namespace SpaceGirl
         public string id, enemy, attack;
         public int tick, y, speed, sway, firstVolley, repeat, lifetime;
         public bool prism;
+        public string prismColor;
+        public bool prismLocked;
     }
 
     internal interface IGardenSpawns

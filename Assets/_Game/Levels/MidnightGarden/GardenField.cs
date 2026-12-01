@@ -11,6 +11,8 @@ namespace SpaceGirl
     {
         [Tooltip("Provisional playtest sprites, centered and sized in playfield pixels.")]
         public Sprite landscape, petal, snaptrap, snaptrapRest, power;
+        [Tooltip("Four charge faces share the Power Prism's 40 px footprint and collision rule.")]
+        public Sprite sunburst, groundwave, starLance, spectrumBreak;
         [Tooltip("Painted flight frames in playback order, pivoted on the chest star.")]
         public Sprite[] flightFrames;
         public Sprite torsoMark;
@@ -31,7 +33,7 @@ namespace SpaceGirl
         private const float Ppu = 100;
         private readonly Camera camera;
         private readonly Transform world, pilot;
-        private readonly SpriteRenderer player, prize, scenery, hitbox;
+        private readonly SpriteRenderer player, prize, scenery, hitbox, pulse;
         private readonly GardenArt art;
         private readonly Sprite square;
         private readonly FlightCape flightCape;
@@ -66,6 +68,8 @@ namespace SpaceGirl
             flightCape = new FlightCape(figure, new Vector3(-.047f, .103f), art.capeMaterial);
             hitbox = Mark(pilot, "Torso hitbox", art.torsoMark, 16, 16, 21, Color.clear);
             prize = Mark(world, "Power Prism", art.power, 40, 40, 22, new Color32(180, 229, 100, 255));
+            pulse = Mark(world, "Sunburst radius", art.impact, 1, 1, 23, new Color32(255, 184, 66, 100));
+            pulse.gameObject.SetActive(false);
             Attract();
         }
 
@@ -85,6 +89,7 @@ namespace SpaceGirl
             hitbox.enabled = false;
             player.color = art.FlightFrame(0) ? Color.white : new Color32(82, 190, 176, 255);
             prize.gameObject.SetActive(false);
+            pulse.gameObject.SetActive(false);
         }
 
         internal void ClearActors()
@@ -137,13 +142,36 @@ namespace SpaceGirl
             foreach (var shot in run.Shots)
             {
                 bool seed = shot.Kind == ShotKind.Seed, bomb = shot.Kind == ShotKind.Bomb;
-                var mark = Actor(shot, seed ? "Seed" : bomb ? "Ground Bomb" : "Bolt",
-                    seed ? art.seed : bomb ? art.bomb : art.bolt, seed ? 14 : bomb ? 16 : 23,
-                    seed ? 14 : bomb ? 12 : 5, seed ? 32 : 25, Color.white);
+                bool wave = shot.Kind == ShotKind.Groundwave, lance = shot.Kind == ShotKind.Lance;
+                var mark = Actor(shot, seed ? "Seed" : bomb ? "Ground Bomb" : wave ? "Groundwave" : lance ? "Star Lance" : "Bolt",
+                    seed ? art.seed : bomb ? art.bomb : art.bolt, seed ? 14 : bomb ? 16 : wave ? 48 : lance ? 68 : 23,
+                    seed ? 14 : bomb ? 12 : wave ? 10 : lance ? 7 : 5, seed ? 32 : 25, Color.white);
                 mark.transform.localPosition = At(shot.Position.X, shot.Position.Y);
+                if (wave) mark.color = new Color32(83, 225, 220, 255);
+                if (lance) mark.color = new Color32(219, 128, 255, 255);
             }
             prize.gameObject.SetActive(run.Prism.HasValue);
-            if (run.Prism is Point p) prize.transform.localPosition = At(p.X, p.Y);
+            if (run.Prism is Point p)
+            {
+                prize.transform.localPosition = At(p.X, p.Y);
+                prize.sprite = run.PrismColor switch
+                {
+                    PrismKind.Sunburst => art.sunburst ? art.sunburst : art.power,
+                    PrismKind.Groundwave => art.groundwave ? art.groundwave : art.power,
+                    PrismKind.StarLance => art.starLance ? art.starLance : art.power,
+                    PrismKind.SpectrumBreak => art.spectrumBreak ? art.spectrumBreak : art.power,
+                    _ => art.power
+                };
+                prize.color = Color.white;
+                Size(prize, 40, 40);
+            }
+            pulse.gameObject.SetActive(run.PulseRadius > 0);
+            if (run.PulseRadius > 0)
+            {
+                pulse.transform.localPosition = At(run.PulseOrigin.X, run.PulseOrigin.Y);
+                Size(pulse, (int)(run.PulseRadius * 2), (int)(run.PulseRadius * 2));
+                pulse.color = new Color32(255, 184, 66, 95);
+            }
             expired.Clear();
             foreach (var key in actors.Keys)
                 if (!visible.Contains(key)) expired.Add(key);
@@ -171,7 +199,7 @@ namespace SpaceGirl
 
         internal void Feedback(GardenEvent hit, int tick)
         {
-            if (hit.Cue == Cue.Fire || hit.Cue == Cue.Bomb || hit.Cue == Cue.Volley) return;
+            if (hit.Cue == Cue.Fire || hit.Cue == Cue.Bomb || hit.Cue == Cue.Volley || hit.Cue == Cue.PrismCycle) return;
             int size = hit.Cue == Cue.Impact ? 26 : hit.Cue == Cue.Land ? 110 : 65;
             var mark = Mark(world, "Impact", art.impact, size, size, 28, Color.white);
             mark.color = hit.Cue == Cue.Power ? new Color32(205, 255, 127, 255) : new Color32(255, 202, 134, 255);

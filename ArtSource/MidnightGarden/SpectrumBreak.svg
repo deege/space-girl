@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 80 80">
+  <title>Spectrum Break Prism</title>
+  <g id="obsidian-stone" stroke-linejoin="round">
+    <path d="M36 7q4-6 8 0l32 53q3 5-2 8-32 15-68 0-4-2-1-8Z" fill="#f4e8cc" stroke="#101421" stroke-width="4"/>
+    <path d="M40 8 71 62 40 70 9 62Z" fill="#292437"/>
+    <path d="m40 8 2 47 29 7Z" fill="#181925"/>
+    <path d="m40 8-31 54 27-18Z" fill="#4a4055"/>
+    <path d="m9 62 31-10 31 10-30 9Z" fill="#151a24"/>
+  </g>
+  <g id="spectrum" fill="none" stroke-width="4" stroke-linecap="round">
+    <path d="M24 43h32" stroke="#ff9d64"/>
+    <path d="M27 49h26" stroke="#f3d665"/>
+    <path d="M31 55h18" stroke="#83ddd2"/>
+  </g>
+</svg>

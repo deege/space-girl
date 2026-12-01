@@ -271,6 +271,7 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   controls: {fileID: -944628639613478452, guid: 448c36c9b6f0573ca940e0d8bf7d25fe, type: 3}
   stage: {fileID: 4900000, guid: b394d83b191c58e59c0b07c2d648598d, type: 3}
+  prismTest: {fileID: 4900000, guid: b99d839042ac445a8e9a43472b7b7b7b, type: 3}
   art:
     landscape: {fileID: 21300000, guid: 148f4a48bae44d778a50f77d6800cfc3, type: 3}
     flightInk: {fileID: 4800000, guid: a21db119ea104aa39eadfa923ff20437, type: 3}
@@ -316,6 +317,10 @@ MonoBehaviour:
     snaptrap: {fileID: 21300000, guid: fa15a43e286d43e1bb4694a52613f1c1, type: 3}
     snaptrapRest: {fileID: 21300000, guid: 1649dfcebb5a4b4c94b2a1f9bbe0c20e, type: 3}
     power: {fileID: 21300000, guid: e095a088c4f84438b330a86f0703bc6e, type: 3}
+    sunburst: {fileID: 21300000, guid: 1501af27f34b4ad3a5f66b3458ae8471, type: 3}
+    groundwave: {fileID: 21300000, guid: 276b68a6e39b4f7e93392eec891744da, type: 3}
+    starLance: {fileID: 21300000, guid: 27d97ee063df4ea6bf640c869e989f0c, type: 3}
+    spectrumBreak: {fileID: 21300000, guid: b4bdc56d64114688b710842bb0184923, type: 3}
     bolt: {fileID: 21300000, guid: b4aaf376757c4c048c9c2906c360132c, type: 3}
     bomb: {fileID: 21300000, guid: 4ec8a94d15dd46699c3599c3c1c82a3d, type: 3}
     seed: {fileID: 21300000, guid: 67caca6c012a4b81984b5c46dd65debc, type: 3}

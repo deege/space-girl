@@ -183,7 +183,7 @@ namespace SpaceGirl.Tests
         {
             Assert.That(root.Q("overlay").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
             Assert.That(root.Q<Label>("hearts").text, Does.Contain("3 / 3"));
-            Assert.That(root.Q<Label>("power").text, Does.Contain("1 / 2"));
+            Assert.That(root.Q<Label>("power").text, Does.Contain("1 / 3"));
             Assert.That(root.Q<Label>("score").text, Does.Contain("000000"));
         }
 
