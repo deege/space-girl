@@ -12,8 +12,8 @@ namespace SpaceGirl
         internal int Age, Health, NextVolley;
         internal int? LastVolleyAge;
         internal readonly float Phase;
-        public bool Rooted => Wave.enemy == "VelvetSnaptrap";
-        public bool Boss => Wave.enemy == "SolarBloom";
+        public bool Rooted => Wave.rooted || Wave.enemy == "VelvetSnaptrap";
+        public bool Boss => Wave.boss || Wave.enemy == "SolarBloom";
         public string Enemy => Wave.enemy;
         public bool InSecondPhase => Boss && Health <= MaxHealth / 2;
         public int TicksUntilVolley => NextVolley - Age;

@@ -17,6 +17,29 @@ namespace SpaceGirl.Tests
         private Keyboard keyboard;
         private Gamepad gamepad;
         private VisualElement root;
+#if UNITY_EDITOR
+        private System.Reflection.PropertyInfo uiUpdateMode;
+        private object previousUiMode;
+        private InputSettings.BackgroundBehavior previousBackgroundBehavior;
+        private InputSettings.EditorInputBehaviorInPlayMode previousEditorBehavior;
+
+        /// <summary>Routes synthetic input through the normal UI Toolkit dispatcher in a batch editor without a focused Game view.</summary>
+        private void EnableBatchInput()
+        {
+            if (!Application.isBatchMode) return;
+            // Unity 6000.6 has an internal focus policy on its default UI dispatcher, separate from Input System focus.
+            var runtime = typeof(UIDocument).Assembly.GetType("UnityEngine.UIElements.UIElementsRuntimeUtility", true);
+            uiUpdateMode = runtime.GetProperty("eventSystemUpdateMode",
+                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+            Assert.That(uiUpdateMode, Is.Not.Null, "Check the UI Toolkit batch focus policy for this editor version.");
+            previousUiMode = uiUpdateMode.GetValue(null);
+            previousBackgroundBehavior = InputSystem.settings.backgroundBehavior;
+            previousEditorBehavior = InputSystem.settings.editorInputBehaviorInPlayMode;
+            InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+            InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+            uiUpdateMode.SetValue(null, System.Enum.Parse(uiUpdateMode.PropertyType, "Always"));
+        }
+#endif
 
         /// <summary>Loads the Boot scene additively and attaches the keyboard and gamepad used by the tests.</summary>
         [UnitySetUp]
@@ -27,6 +50,9 @@ namespace SpaceGirl.Tests
                 float deadline = Time.realtimeSinceStartup + 25;
                 while (!Application.isFocused && Time.realtimeSinceStartup < deadline) yield return null;
             }
+#if UNITY_EDITOR
+            EnableBatchInput();
+#endif
             keyboard = InputSystem.AddDevice<Keyboard>();
             gamepad = InputSystem.AddDevice<Gamepad>();
             yield return SceneManager.LoadSceneAsync("Boot", LoadSceneMode.Additive);
@@ -44,6 +70,15 @@ namespace SpaceGirl.Tests
             if (boot.IsValid() && boot.isLoaded) yield return SceneManager.UnloadSceneAsync(boot);
             if (keyboard != null) InputSystem.RemoveDevice(keyboard);
             if (gamepad != null) InputSystem.RemoveDevice(gamepad);
+#if UNITY_EDITOR
+            if (uiUpdateMode != null)
+            {
+                uiUpdateMode.SetValue(null, previousUiMode);
+                InputSystem.settings.editorInputBehaviorInPlayMode = previousEditorBehavior;
+                InputSystem.settings.backgroundBehavior = previousBackgroundBehavior;
+                uiUpdateMode = null;
+            }
+#endif
         }
 
         /// <summary>Checks a keyboard round trip through flight, pause, the menu, and a fresh run.</summary>

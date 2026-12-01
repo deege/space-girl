@@ -1,0 +1,38 @@
+{
+  "seed": 1972,
+  "kittenCap": 3,
+  "kittenLossPerHit": 1,
+  "kittenFireCadence": 36,
+  "sections": [
+    {"id": "cut", "title": "The Chrome Cut", "tick": 0, "landmarkY": 480, "landmarkSize": 125, "landmarkRate": 0.46, "skyRate": 0.021},
+    {"id": "viaduct", "title": "Copper Viaduct", "tick": 1650, "landmarkY": 465, "landmarkSize": 160, "landmarkRate": 0.52, "skyRate": 0.023},
+    {"id": "foundry", "title": "Switchback Foundry", "tick": 3450, "landmarkY": 510, "landmarkSize": 180, "landmarkRate": 0.56, "skyRate": 0.027},
+    {"id": "switchyard", "title": "The Switchyard", "tick": 5220, "landmarkY": 526, "landmarkSize": 155, "landmarkRate": 0.4, "skyRate": 0.018}
+  ],
+  "islands": [
+    {"id": "signal-ledge", "tick": 720, "y": 565, "width": 195, "height": 78, "speed": 145, "bob": 5},
+    {"id": "viaduct-high", "tick": 1820, "y": 175, "width": 200, "height": 85, "speed": 148, "bob": 9},
+    {"id": "viaduct-low", "tick": 2240, "y": 542, "width": 180, "height": 83, "speed": 152, "bob": 12},
+    {"id": "sluice-high", "tick": 3590, "y": 230, "width": 185, "height": 78, "speed": 148, "bob": 14},
+    {"id": "sluice-low", "tick": 3960, "y": 535, "width": 160, "height": 78, "speed": 155, "bob": 12},
+    {"id": "freight-bar", "tick": 4640, "y": 395, "width": 180, "height": 74, "speed": 145, "bob": 8}
+  ],
+  "rescues": [
+    {"id": "freight-kitten", "tick": 2970, "y": 412, "speed": 120}
+  ],
+  "waves": [
+    {"id": "first-rivet", "tick": 40, "enemy": "RivetSkimmer", "attack": "fork", "y": 360, "speed": 155, "sway": 16, "firstVolley": 190, "repeat": 190, "lifetime": 650, "prism": true, "prismLocked": true},
+    {"id": "rim-patrol", "tick": 620, "enemy": "RivetSkimmer", "attack": "aimed", "y": 258, "speed": 155, "sway": 16, "firstVolley": 190, "repeat": 190, "lifetime": 650},
+    {"id": "first-battery", "tick": 1120, "enemy": "RailBattery", "attack": "gap-ring", "y": 620, "speed": 105, "sway": 0, "firstVolley": 245, "repeat": 290, "lifetime": 820, "rooted": true},
+    {"id": "amber-courier", "tick": 1670, "enemy": "RivetSkimmer", "attack": "fork", "y": 355, "speed": 155, "sway": 16, "firstVolley": 190, "repeat": 190, "lifetime": 650, "prism": true, "prismColor": "Sunburst"},
+    {"id": "bridge-rivet", "tick": 2060, "enemy": "RivetSkimmer", "attack": "fork", "y": 224, "speed": 155, "sway": 16, "firstVolley": 190, "repeat": 190, "lifetime": 650},
+    {"id": "bridge-battery", "tick": 2500, "enemy": "RailBattery", "attack": "gap-ring", "y": 620, "speed": 105, "sway": 0, "firstVolley": 245, "repeat": 290, "lifetime": 820, "rooted": true},
+    {"id": "cyan-courier", "tick": 2930, "enemy": "RivetSkimmer", "attack": "fork", "y": 355, "speed": 155, "sway": 16, "firstVolley": 190, "repeat": 190, "lifetime": 650, "prism": true, "prismColor": "Groundwave", "prismLocked": true},
+    {"id": "low-battery-a", "tick": 3540, "enemy": "RailBattery", "attack": "gap-ring", "y": 620, "speed": 105, "sway": 0, "firstVolley": 245, "repeat": 290, "lifetime": 820, "rooted": true},
+    {"id": "low-battery-b", "tick": 3690, "enemy": "RailBattery", "attack": "gap-ring", "y": 620, "speed": 105, "sway": 0, "firstVolley": 245, "repeat": 290, "lifetime": 820, "rooted": true},
+    {"id": "foundry-escort", "tick": 3990, "enemy": "RivetSkimmer", "attack": "fork", "y": 270, "speed": 155, "sway": 16, "firstVolley": 190, "repeat": 190, "lifetime": 650},
+    {"id": "crossing-rivet", "tick": 4450, "enemy": "RivetSkimmer", "attack": "fork", "y": 455, "speed": 155, "sway": 16, "firstVolley": 190, "repeat": 190, "lifetime": 650},
+    {"id": "last-battery", "tick": 4740, "enemy": "RailBattery", "attack": "gap-ring", "y": 620, "speed": 105, "sway": 0, "firstVolley": 245, "repeat": 290, "lifetime": 820, "rooted": true},
+    {"id": "switchyard-warden", "tick": 5510, "enemy": "SwitchyardWarden", "attack": "rail-salvo", "y": 355, "speed": 155, "sway": 32, "firstVolley": 160, "repeat": 150, "lifetime": 99999, "boss": true, "phaseTitle": "Warden railguns armed", "holdX": 1040, "health": 1450}
+  ]
+}

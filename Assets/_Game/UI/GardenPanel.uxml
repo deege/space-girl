@@ -3,7 +3,7 @@
     <ui:VisualElement name="matte" picking-mode="Ignore" />
     <ui:VisualElement name="frame">
         <ui:VisualElement name="top" class="hud-band" picking-mode="Ignore">
-            <ui:Label text="MIDNIGHT GARDEN" /><ui:Label name="score" /><ui:Label name="hearts" />
+            <ui:Label name="stage-name" text="MIDNIGHT GARDEN" /><ui:Label name="score" /><ui:Label name="hearts" />
         </ui:VisualElement>
         <ui:Label name="boss" picking-mode="Ignore" />
         <ui:VisualElement name="bottom" class="hud-band" picking-mode="Ignore">

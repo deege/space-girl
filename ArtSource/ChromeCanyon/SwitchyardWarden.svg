@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+<g id="outriggers" fill="#899da4" stroke="#243540" stroke-width="5"><path d="M69 65L43 20l16-9 39 32-4 22z M69 116l-25 44 16 9 39-31-4-23z"/>
+    <path d="M97 52l42-37 17 12-24 47z M98 127l42 37 17-12-24-47z"/></g>
+  <path id="armoured-shell" d="M17 88l26-39 61-14 45 23 19 29-12 37-46 23-67-14z" fill="#516b78" stroke="#253640" stroke-width="6"/>
+  <path d="M29 85l30-29 45-9 29 10-34 12-53 30z" fill="#9fb5bc"/>
+  <path d="M38 106l22-18 43-10 40 10-20 28-52 9z" fill="#283f49"/>
+  <circle cx="93" cy="101" r="24" fill="#c58760" stroke="#d6bd97" stroke-width="4"/>
+  <circle cx="90" cy="100" r="14" fill="#314a51"/><path d="M78 101l10-8 14 2-10 10z" fill="#a6ffcf"/>
+  <path id="cannons" d="M13 73l37-9 4 8-38 13z M16 120l35-11 4 9-33 14z" fill="#c99168" stroke="#273940" stroke-width="3"/>
+</svg>

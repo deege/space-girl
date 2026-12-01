@@ -61,6 +61,7 @@ namespace SpaceGirl
     {
         IGardenWorldView World { get; }
         bool Cleared { get; }
+        StageResult Result { get; }
         IReadOnlyList<GardenEvent> Events { get; }
 
         /// <summary>Consumes one tick of input and resolves spawns, collisions, awards, and completion in order.</summary>

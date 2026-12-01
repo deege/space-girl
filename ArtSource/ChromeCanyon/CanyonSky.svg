@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs><linearGradient id="haze" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#18212d"/><stop offset=".60" stop-color="#354858"/><stop offset="1" stop-color="#9b6b57"/></linearGradient></defs>
+  <rect width="1280" height="720" fill="url(#haze)"/>
+  <g id="eclipsed-sun"><circle cx="948" cy="174" r="91" fill="#ca9379"/><circle cx="964" cy="151" r="83" fill="#394956"/>
+    <path d="M765 192 Q927 227 1110 166 M788 200 Q939 228 1078 185" fill="none" stroke="#9d7c70" opacity=".6" stroke-width="2"/></g>
+  <g id="haze-lines" fill="none" stroke="#8b8c88" opacity=".32" stroke-width="3"><path d="M0 220h224l95-6h123 M721 307h305l85-6h169 M69 359h320 M377 139h171l63-5h95"/></g>
+  <path id="far-canyon" d="M0 488l82-41 104 7 67-62 73-15 98 55 110-12 83 31 100-60 59-9 106 46 102-26 69 14 110-55 117 50v309H0Z" fill="#455260"/>
+  <path id="canyon-shadow" d="M0 520l126-42 105 38 147-28 111 38 131-44 120 26 146-31 122 12 120-36 152 51v216H0Z" fill="#384655"/>
+</svg>

@@ -29,6 +29,8 @@ namespace SpaceGirl
         private readonly List<GardenIsland> islands = new List<GardenIsland>();
         private readonly List<GardenRescue> rescues = new List<GardenRescue>();
         private readonly List<GardenEvent> events = new List<GardenEvent>();
+        private readonly int entryScore;
+        private int defeated, hitsTaken, collectedRescues;
         private int nextFire, nextBomb, nextKittenFire, protectedUntil;
         private int lastPrismCycleTick = -1;
         private int pulseStarted = -1;
@@ -36,8 +38,17 @@ namespace SpaceGirl
         private float middleRate, groundStep = 2.5f;
 
         /// <summary>Starts a fresh encounter using the stage seed, spawn schedule, and initial scroll rate.</summary>
-        internal GardenEncounter(GardenStageData stage)
+        internal GardenEncounter(GardenStageData stage) : this(stage, StageEntry.Starter) { }
+
+        /// <summary>Starts a fresh simulation from the campaign loadout captured at this stage entrance.</summary>
+        internal GardenEncounter(GardenStageData stage, StageEntry entry)
         {
+            Score = entryScore = entry.Score;
+            Hearts = entry.Hearts;
+            Power = entry.Power;
+            Charges = entry.Charges;
+            ChargeKind = entry.ChargeKind;
+            Kittens = entry.Kittens;
             this.stage = stage;
             Events = events.AsReadOnly();
             Flowers = flowers.AsReadOnly();
@@ -48,6 +59,7 @@ namespace SpaceGirl
             middleRate = Math.Max(.35f, stage.sections is { Length: > 0 } ? stage.sections[0].landmarkRate : .4f);
         }
 
+        public StageResult Result => new StageResult(new StageEntry(this), entryScore, Tick, defeated, hitsTaken, collectedRescues);
         public IGardenWorldView World => this;
         public IReadOnlyList<IFlowerView> Flowers { get; }
         public IReadOnlyList<IShotView> Shots { get; }
@@ -70,8 +82,8 @@ namespace SpaceGirl
         public float SkyPhase { get; private set; }
         public bool Protected => Tick < protectedUntil;
         public bool Cleared { get; private set; }
-        public int Hearts { get; private set; } = 3;
-        public int Power { get; private set; } = 1;
+        public int Hearts { get; private set; }
+        public int Power { get; private set; }
         public int Score { get; private set; }
         public PrismKind? ChargeKind { get; private set; }
         public int Charges { get; private set; }
@@ -226,7 +238,18 @@ namespace SpaceGirl
                 var aim = Torso - flower.Position;
                 if (aim.LengthSquared() < 1) aim = -Vector2.UnitX;
                 float angle = (float)Math.Atan2(aim.Y, aim.X);
-                if (flower.Boss)
+                if (flower.Wave.attack == "rail-salvo")
+                {
+                    // Pairs of parallel rails leave the center lane open. The second phase adds outer rails.
+                    int lanes = flower.InSecondPhase ? 4 : 2;
+                    for (int lane = -lanes; lane <= lanes; lane++)
+                    {
+                        if (lane == 0) continue;
+                        var origin = flower.Position + new Vector2(-35, lane * 46);
+                        shots.Add(new Shot(ShotKind.Seed, origin, new Vector2(-265, 0), 1, flower.Wave.id));
+                    }
+                }
+                else if (flower.Boss)
                 {
                     int rays = flower.Health <= flower.MaxHealth / 2 ? 4 : 2;
                     float spacing = flower.Health <= flower.MaxHealth / 2 ? .19f : .25f;
@@ -276,6 +299,7 @@ namespace SpaceGirl
                 {
                     if (Kittens < (stage.kittenCap > 0 ? stage.kittenCap : 3)) Kittens++;
                     else Score += 100;
+                    collectedRescues++;
                     CueAt(Cue.Rescue, Torso, rescue.Data.id);
                     rescues.RemoveAt(index);
                 }
@@ -378,10 +402,11 @@ namespace SpaceGirl
             if (flower.Health > 0)
             {
                 if (phaseOne && flower.Health <= flower.MaxHealth / 2)
-                    CueAt(Cue.BossPhase, flower.Position, "Solar Bloom opens");
+                    CueAt(Cue.BossPhase, flower.Position, flower.Wave.phaseTitle ?? "Solar Bloom opens");
                 CueAt(Cue.Impact, flower.Position, flower.Wave.id);
                 return;
             }
+            defeated++;
             Score += flower.Boss ? 5000 : flower.Rooted ? 250 : 100;
             if (flower.Wave.prism)
             {
@@ -423,6 +448,7 @@ namespace SpaceGirl
         private void Hurt(string source)
         {
             if (Protected || Hearts == 0) return;
+            hitsTaken++;
             Hearts--;
             Kittens = Math.Max(0, Kittens - stage.kittenLossPerHit);
             protectedUntil = Tick + 100;

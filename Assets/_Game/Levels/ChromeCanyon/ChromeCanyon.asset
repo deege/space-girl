@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5307fb1fadee4fc4a9e9512fd84ec2dc, type: 3}
+  m_Name: ChromeCanyon
+  m_EditorClassIdentifier:
+  stageId: chrome-canyon
+  title: Chrome Canyon
+  bossTitle: Switchyard Warden
+  timeline: {fileID: 4900000, guid: d9fd645982d248bc9c98dc66264e9a1c, type: 3}
+  scenery:
+    landscape: {fileID: 21300000, guid: cba7ae6d121f4d3f952e920379d10013, type: 3}
+    farHills: {fileID: 21300000, guid: 696955cc815743b0b02936814efad2c3, type: 3}
+    midCanopy: {fileID: 21300000, guid: 45d8da23000e47cdbd4aabee7fe941ea, type: 3}
+    groundEdge: {fileID: 21300000, guid: 0435031764294ef397559886549b584a, type: 3}
+    island: {fileID: 21300000, guid: 02ca6307bb2e49a2adde990c713da666, type: 3}
+    distantPlanter: {fileID: 21300000, guid: 0848aa8f2b234ec4b17a4408f40978a1, type: 3}
+    flyer: {fileID: 21300000, guid: 5d7e5616bd96486996c07d107a910090, type: 3}
+    turret: {fileID: 21300000, guid: 432cad9c764e47d0bc8e2c491563934b, type: 3}
+    boss: {fileID: 21300000, guid: 676d1e3fffb54f48beecde8e803cf628, type: 3}

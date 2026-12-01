@@ -11,14 +11,17 @@ if (!Directory.Exists("Assets/_Game"))
     return 2;
 }
 
-var options = new CSharpParseOptions(documentationMode: DocumentationMode.Diagnose);
+var player = new CSharpParseOptions(documentationMode: DocumentationMode.Diagnose);
+var profiles = new[] { player, player.WithPreprocessorSymbols("UNITY_EDITOR") };
 int total = 0, missing = 0;
 foreach (string path in Directory.EnumerateFiles("Assets", "*.cs", SearchOption.AllDirectories).OrderBy(p => p))
 {
-    var tree = CSharpSyntaxTree.ParseText(File.ReadAllText(path), options);
-    foreach (var node in tree.GetRoot().DescendantNodes())
+    string source = File.ReadAllText(path);
+    var methods = profiles.SelectMany(profile => CSharpSyntaxTree.ParseText(source, profile)
+        .GetRoot().DescendantNodes().Where(node => node is BaseMethodDeclarationSyntax or LocalFunctionStatementSyntax))
+        .DistinctBy(node => node.SpanStart);
+    foreach (var node in methods)
     {
-        if (node is not (BaseMethodDeclarationSyntax or LocalFunctionStatementSyntax)) continue;
         total++;
         if (node.GetLeadingTrivia().Select(t => t.GetStructure())
             .OfType<DocumentationCommentTriviaSyntax>().Any(HasMethodDocs)) continue;

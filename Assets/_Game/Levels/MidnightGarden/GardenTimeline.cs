@@ -21,7 +21,8 @@ namespace SpaceGirl
     [Serializable]
     internal sealed class Wave
     {
-        public string id, enemy, attack;
+        public string id, enemy, attack, phaseTitle;
+        public bool boss, rooted;
         public int tick, y, speed, sway, firstVolley, repeat, lifetime;
         public bool prism;
         public string prismColor;

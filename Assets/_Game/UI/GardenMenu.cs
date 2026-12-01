@@ -15,10 +15,13 @@ namespace SpaceGirl
         void Pause(Action resume, Action retry, Action mainMenu);
 
         /// <summary>Displays the terminal outcome, elapsed flight time, and final loadout.</summary>
-        void Results(IGardenReadout state, bool cleared, int tick, Action retry, Action mainMenu);
+        void Results(StageResult result, bool cleared, string destination, Action next, Action retry, Action mainMenu);
 
         /// <summary>Shows the flight HUD and clears any notice left by the preceding screen.</summary>
         void Flight();
+
+        /// <summary>Identifies the active level and boss throughout the HUD, pause, and stats screens.</summary>
+        void SetStage(string stageName, string bossName);
 
         /// <summary>Centers the HUD and matte around the active playfield at the current window size.</summary>
         void Layout(int width, int height);
@@ -36,6 +39,8 @@ namespace SpaceGirl
     internal sealed class GardenMenu : IGardenMenu
     {
         private readonly PanelSettings panel;
+        private readonly Label stageLabel;
+        private string bossName;
         private readonly VisualElement frame, matte, overlay, choices, top, bottom;
         private readonly Label kicker, title, hint, power, prism, hearts, score, kittens, boss, notice;
         private int lastHealth = -1, lastPower = -1, lastScore = -1;
@@ -48,6 +53,7 @@ namespace SpaceGirl
         {
             panel = document.panelSettings;
             var root = document.rootVisualElement;
+            stageLabel = root.Q<Label>("stage-name");
             frame = root.Q("frame");
             matte = root.Q("matte");
             overlay = root.Q("overlay");
@@ -95,23 +101,32 @@ namespace SpaceGirl
             if (shortGarden != null) options.Add(("Short Garden", shortGarden));
             if (prismTest != null) options.Add(("Prism Test", prismTest));
             options.Add(("Quit", quit));
-            Show("MIDNIGHT GARDEN", "Space Girl", help, null, options);
+            Show("CAMPAIGN", "Space Girl", help, null, options);
         }
 
         /// <inheritdoc/>
         public void Pause(Action resume, Action retry, Action mainMenu)
         {
-            Show("MIDNIGHT GARDEN", "Paused", "Move   WASD / arrows / stick   •   Fire   Z / A   •   Bomb   X / pad west   •   Prism   C / pad north",
+            Show(stageLabel.text, "Paused", "Move   WASD / arrows / stick   •   Fire   Z / A   •   Bomb   X / pad west   •   Prism   C / pad north",
                 resume, new[] { ("Resume", resume), ("Retry", retry), ("Main Menu", mainMenu) });
         }
 
         /// <inheritdoc/>
-        public void Results(IGardenReadout state, bool cleared, int tick, Action retry, Action mainMenu)
+        public void Results(StageResult result, bool cleared, string destination, Action next, Action retry, Action mainMenu)
         {
-            int seconds = tick / GardenTuning.Hz;
-            Show("MIDNIGHT GARDEN", cleared ? "Garden clear" : "Flight ended",
-                $"Score  {state.Score:000000}   •   Time  {seconds / 60}:{seconds % 60:00}\nPower  {state.Power} / 3   •   Kittens  {state.Kittens}   •   Prism  {state.Charges}",
-                mainMenu, new[] { ("Retry", retry), ("Main Menu", mainMenu) });
+            int seconds = result.Ticks / GardenTuning.Hz;
+            var options = new List<(string, Action)>();
+            if (next != null) options.Add(("Next Level", next));
+            if (cleared && next == null) options.Add(("Main Menu", mainMenu));
+            options.Add(("Retry Level", retry));
+            if (!cleared || next != null) options.Add(("Main Menu", mainMenu));
+            var kit = result.Exit;
+            string stats = $"Level score  {result.ScoreEarned:000000}    •    Total  {kit.Score:000000}    •    Time  {seconds / 60}:{seconds % 60:00}\n" +
+                $"Enemies defeated  {result.EnemiesDefeated}    •    Hits taken  {result.HitsTaken}    •    Rescues  {result.Rescues}\n" +
+                $"Power  {kit.Power} / 3    •    Hearts  {kit.Hearts} / 3    •    Kittens  {kit.Kittens}    •    Charges  {kit.Charges}";
+            if (next != null) stats += $"\nNext   {destination}";
+            Show(cleared ? $"{stageLabel.text}  ·  CLEAR" : stageLabel.text,
+                cleared ? "Level stats" : "Flight ended", stats, mainMenu, options);
         }
 
         /// <summary>Displays a menu, wires its choices and cancel action, and focuses the first button.</summary>
@@ -142,6 +157,13 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
+        public void SetStage(string stageName, string bossTitle)
+        {
+            stageLabel.text = stageName.ToUpperInvariant();
+            bossName = bossTitle.ToUpperInvariant();
+        }
+
+        /// <inheritdoc/>
         public void Flight()
         {
             overlay.style.display = DisplayStyle.None;
@@ -161,7 +183,7 @@ namespace SpaceGirl
             kittens.text = $"KITTENS   {state.Kittens}";
             boss.style.display = state.BossMaxHealth > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             if (state.BossMaxHealth > 0)
-                boss.text = $"SOLAR BLOOM   {Mathf.CeilToInt(100f * state.BossHealth / state.BossMaxHealth)}%";
+                boss.text = $"{bossName}   {Mathf.CeilToInt(100f * state.BossHealth / state.BossMaxHealth)}%";
             if (lastScore != state.Score) score.text = $"SCORE   {state.Score:000000}";
             lastHealth = state.Hearts;
             lastPower = state.Power;

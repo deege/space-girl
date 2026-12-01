@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="100" viewBox="0 0 640 100">
+<path d="M0 26h76l18-7h117l17 7h202l19-7h109l15 7h67v74H0Z" fill="#26333d"/>
+  <path d="M0 31h640m-640 17h640" stroke="#a87559" stroke-width="5"/><path d="M0 36h640" stroke="#bec8c2" stroke-width="2"/>
+  <g id="ties" fill="#485762"><path d="M0 52h19l-24 48h-17z"/><path d="M64 52h19l-24 48h-17z"/><path d="M128 52h19l-24 48h-17z"/><path d="M192 52h19l-24 48h-17z"/><path d="M256 52h19l-24 48h-17z"/><path d="M320 52h19l-24 48h-17z"/><path d="M384 52h19l-24 48h-17z"/><path d="M448 52h19l-24 48h-17z"/><path d="M512 52h19l-24 48h-17z"/><path d="M576 52h19l-24 48h-17z"/><path d="M640 52h19l-24 48h-17z"/></g>
+</svg>

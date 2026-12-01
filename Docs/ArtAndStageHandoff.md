@@ -37,15 +37,19 @@ When exact placement matters, include target coordinates, firing cues, and appro
 
 - [ArtSource/MidnightGarden](../ArtSource/MidnightGarden) contains the SVG masters for Seedbeds, Planters, Canopy, Fissure, and Clearing. Their edges match end to end. Keep the shapes, colors, and opacity at each join aligned when replacing a section.
 - [Garden artwork](../Assets/_Game/Levels/MidnightGarden/Art) contains the exported PNG sprites. To regenerate numbered panorama panels on macOS, run `swift ArtSource/MidnightGarden/export_svg.swift --panorama source.svg output.png`. The exporter adds `-01`, `-02`, and so on to the output name.
-- [Boot.unity](../Assets/_Game/Boot/Boot.unity) assigns panorama sprites in the Art inspector. Use the matching section IDs and list the panels from left to right. The renderer places consecutive section art end to end and scrolls across the join. Tile counts determine when the next section first appears at the right edge.
+- [MidnightGarden.asset](../Assets/_Game/Levels/MidnightGarden/MidnightGarden.asset) assigns panorama sprites in the Scenery inspector. Use the matching section IDs and list the panels from left to right. The renderer places consecutive section art end to end and scrolls across the join. Tile counts determine when the next section first appears at the right edge.
 - [MidnightGardenFull.json](../Assets/_Game/Levels/MidnightGarden/MidnightGardenFull.json) defines gameplay timing independently of the scenery. It holds the section IDs, wave timing, obstacle paths, and kitten rescues.
 
-## Preview the complete route
+## Chrome Canyon placeholders
+
+The nine original SVGs cover sky, mountains, viaduct, track bed, solid platforms, signal towers, skimmers, batteries and the Warden. Replace a sprite through the Canyon stage asset to review it against the existing timeline. [Editable artwork](../ArtSource/ChromeCanyon) · [Canyon stage asset](../Assets/_Game/Levels/ChromeCanyon/ChromeCanyon.asset) · [Canyon timeline](../Assets/_Game/Levels/ChromeCanyon/ChromeCanyon.json)
+
+## Preview the Garden scenery route
 
 From the project folder, launch the macOS development build with the scenery tour flag and choose **Play**. The tour uses the regular rendering and scroll clock for 4:40 without enemies or obstacles. Pause and Retry remain available.
 
 ```sh
-open -n 'Builds/GardenScenery/Space Girl.app' --args -sg-scenery-tour
+open -n 'Builds/TwoStageCampaign/Space Girl.app' --args -sg-scenery-tour
 ```
 
 Add `-sg-scenery-captures` to save the approach, center, and exit of each panorama join. The images are named `GardenScenery-…` in the same `Screenshots/` folder used by the 0 shortcut.

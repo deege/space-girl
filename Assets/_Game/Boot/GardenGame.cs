@@ -13,8 +13,8 @@ namespace SpaceGirl
     {
         [SerializeField, Tooltip("Gameplay bindings. Menu navigation uses the project's UI actions.")]
         private InputActionAsset controls;
-        [SerializeField, Tooltip("Authored full Midnight Garden stage played from the Main Menu.")]
-        private TextAsset stage;
+        [SerializeField, Tooltip("Campaign stages in play order. Each owns its timeline, artwork, and boss name.")]
+        private CampaignStage[] campaign;
         [SerializeField, Tooltip("Short verified Garden encounter retained as a development fallback.")]
         private TextAsset shortStage;
         [SerializeField, Tooltip("Development-only Prism experiment in the same Garden playfield.")]
@@ -23,10 +23,15 @@ namespace SpaceGirl
         [SerializeField] private GardenClips clips;
 
         private IGardenControls input;
+        private IFlightInput pilot;
+        private FlightReplay replay;
         private IGardenMenu menu;
         private IGardenField field;
         private IGardenAudio sound;
         private GardenStageData stageData;
+        private StageEntry stageEntry;
+        private int stageIndex;
+        private bool campaignRun, sceneryTour;
         private GardenStageData activeStage, shortStageData, prismTestData;
         private IGardenRun run;
         private bool flying;
@@ -42,10 +47,11 @@ namespace SpaceGirl
         private void Start()
         {
             var document = GetComponent<UIDocument>();
-            stageData = JsonUtility.FromJson<GardenStageData>(stage.text);
+            stageData = campaign[0].Load();
             var args = Environment.GetCommandLineArgs();
             if (Debug.isDebugBuild && Array.IndexOf(args, "-sg-scenery-tour") >= 0)
             {
+                sceneryTour = true;
                 stageData = new GardenStageData
                 {
                     seed = stageData.seed,
@@ -55,12 +61,22 @@ namespace SpaceGirl
                 Application.runInBackground = true;
                 captureSceneryJoins = Array.IndexOf(args, "-sg-scenery-captures") >= 0;
             }
+            int replayArg = Array.IndexOf(args, "-sg-replay");
+            if (Debug.isDebugBuild && replayArg >= 0 && replayArg + 1 < args.Length)
+            {
+                try
+                {
+                    replay = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(args[replayArg + 1]));
+                    Application.runInBackground = true;
+                }
+                catch (Exception error) { Debug.LogWarning($"Could not load flight replay: {error.Message}"); }
+            }
             shortStageData = shortStage ? JsonUtility.FromJson<GardenStageData>(shortStage.text) : null;
             prismTestData = prismTest ? JsonUtility.FromJson<GardenStageData>(prismTest.text) : null;
             activeStage = stageData;
             input = new GardenInput(controls);
             menu = new GardenMenu(document);
-            field = new GardenField(GetComponent<Camera>(), art);
+            field = new GardenField(GetComponent<Camera>(), art, campaign[0].scenery);
             sound = new GardenAudio(gameObject, clips);
             Resize();
             MainMenu();
@@ -73,7 +89,7 @@ namespace SpaceGirl
             StopFlight();
             sound.Section(null);
             run = null;
-            field.Attract();
+            field.Attract(campaign[0].scenery);
             menu.MainMenu(StartGarden,
                 Debug.isDebugBuild && shortStageData != null ? StartShortGarden : null,
                 Debug.isDebugBuild && prismTestData != null ? StartPrismTest : null,
@@ -81,19 +97,43 @@ namespace SpaceGirl
         }
 
         /// <summary>Starts a fresh run on the full Midnight Garden route.</summary>
-        private void StartGarden() { activeStage = stageData; NewRun(); }
+        private void StartGarden() => StartRoute(stageData, !sceneryTour);
 
         /// <summary>Starts the short development encounter with its own timeline.</summary>
-        private void StartShortGarden() { activeStage = shortStageData; NewRun(); }
+        private void StartShortGarden() => StartRoute(shortStageData, false);
 
         /// <summary>Starts the development route for exercising Prism progression.</summary>
-        private void StartPrismTest() { activeStage = prismTestData; NewRun(); }
+        private void StartPrismTest() => StartRoute(prismTestData, false);
+
+        /// <summary>Starts at level one with a fresh loadout and selects campaign or single-route progression.</summary>
+        private void StartRoute(GardenStageData route, bool isCampaign)
+        {
+            stageIndex = 0;
+            stageEntry = StageEntry.Starter;
+            activeStage = route;
+            campaignRun = isCampaign;
+            NewRun();
+        }
+
+        /// <summary>Transfers the cleared stage's exit loadout once and starts the next authored encounter.</summary>
+        private void NextStage()
+        {
+            if (flying || !campaignRun || !run.Cleared || stageIndex + 1 >= campaign.Length) return;
+            stageEntry = run.Result.Exit;
+            stageIndex++;
+            activeStage = campaign[stageIndex].Load();
+            NewRun();
+        }
 
         /// <summary>Resets the simulation, scenery, and camera bank for the selected route.</summary>
         private void NewRun()
         {
-            run = new GardenEncounter(activeStage);
-            field.BeginRun(activeStage.sections);
+            var stage = campaign[stageIndex];
+            pilot = (campaignRun ? replay?.Open(stage.stageId) : null) ?? input;
+            run = new GardenEncounter(activeStage, stageEntry);
+            if (pilot != input) Debug.Log($"Replay entered {stage.stageId} at score {run.Score}, hearts {run.Hearts}.");
+            menu.SetStage(campaignRun ? $"Level {stageIndex + 1} · {stage.title}" : stage.title, stage.bossTitle);
+            field.BeginRun(activeStage.sections, stage.scenery);
             nextSceneryCapture = 0;
             bank = 0;
             Resume();
@@ -135,7 +175,10 @@ namespace SpaceGirl
         private void Finish()
         {
             StopFlight();
-            menu.Results(run, run.Cleared, run.World.Tick, NewRun, MainMenu);
+            bool hasNext = run.Cleared && campaignRun && stageIndex + 1 < campaign.Length;
+            if (pilot != input) Debug.Log($"Replay result {campaign[stageIndex].stageId} clear={run.Cleared} tick={run.World.Tick} score={run.Score} hits={run.Result.HitsTaken}.");
+            menu.Results(run.Result, run.Cleared, hasNext ? campaign[stageIndex + 1].title : null,
+                hasNext ? NextStage : null, NewRun, MainMenu);
         }
 
         /// <summary>Fits the world camera and UI frame to the current window.</summary>
@@ -165,10 +208,12 @@ namespace SpaceGirl
             {
                 remainder -= step;
                 float y = run.World.Torso.Y;
-                run.Step(input);
+                run.Step(pilot);
                 bank = Mathf.Lerp(bank, (run.World.Torso.Y - y) * 1.65f, 0.25f);
                 foreach (var evt in run.Events)
                 {
+                    if (pilot != input && (evt.Cue == Cue.Hurt || evt.Cue == Cue.BossPhase))
+                        Debug.Log($"Replay {evt.Cue} {evt.Source} at tick {run.World.Tick}.");
                     sound.Play(evt.Cue);
                     field.Feedback(evt, run.World.Tick);
                     menu.Feedback(evt, run);
@@ -211,7 +256,7 @@ namespace SpaceGirl
             {
                 var folder = Path.Combine(Application.persistentDataPath, "Screenshots");
                 Directory.CreateDirectory(folder);
-                var prefix = sceneryCapture ?? "MidnightGarden";
+                var prefix = sceneryCapture ?? campaign[stageIndex].stageId;
                 var filename = $"{prefix}-{DateTime.Now:yyyyMMdd-HHmmss-fff}-{Time.frameCount}.png";
                 File.WriteAllBytes(Path.Combine(folder, filename), texture.EncodeToPNG());
                 if (sceneryCapture == null) menu.Notify("SCREENSHOT SAVED");

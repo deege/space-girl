@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="82" height="52" viewBox="0 0 82 52">
+<g id="swept-fins" fill="#b97855" stroke="#283742" stroke-width="3"><path d="M28 22l23-18h24L59 25zM28 31l29 16h19L61 29z"/></g>
+  <path id="fuselage" d="M5 28l13-13 32-3 22 9-7 15-38 4z" fill="#889eaa" stroke="#1d3039" stroke-width="3"/>
+  <path d="M15 25l13-6 21-1-7 7z" fill="#b9ffda"/><path d="M48 28h16" stroke="#415666" stroke-width="4"/>
+  <path d="M71 23l9 3-11 3" fill="#f6b97f"/>
+</svg>

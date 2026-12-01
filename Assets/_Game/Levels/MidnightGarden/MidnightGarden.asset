@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5307fb1fadee4fc4a9e9512fd84ec2dc, type: 3}
+  m_Name: MidnightGarden
+  m_EditorClassIdentifier:
+  stageId: midnight-garden
+  title: Midnight Garden
+  bossTitle: Solar Bloom
+  timeline: {fileID: 4900000, guid: 41d2df84415c452da32cbd6d7aeeae28, type: 3}
+  scenery:
+    landscape: {fileID: 21300000, guid: 148f4a48bae44d778a50f77d6800cfc3, type: 3}
+    sky: {fileID: 21300000, guid: c9b42e16932e4ec2915a7c8d917d0201, type: 3}
+    farHills: {fileID: 21300000, guid: 28c050c5187f4f81bad7cc828125a4b6, type: 3}
+    midCanopy: {fileID: 21300000, guid: 078b4a27f50b4e00b3028fa58e12460d, type: 3}
+    groundEdge: {fileID: 21300000, guid: 2f659a30e46f41c68ae17272e66c7874, type: 3}
+    island: {fileID: 21300000, guid: 73f37cb548fa4070b580ab3915ac582c, type: 3}
+    distantPlanter: {fileID: 21300000, guid: e49612a3cf294e44891f9a306cb18c9c, type: 3}
+    flyer: {fileID: 21300000, guid: e0033a42042b4fb98aa2eecac5573bd5, type: 3}
+    turret: {fileID: 21300000, guid: fa15a43e286d43e1bb4694a52613f1c1, type: 3}
+    turretRest: {fileID: 21300000, guid: 1649dfcebb5a4b4c94b2a1f9bbe0c20e, type: 3}
+    boss: {fileID: 21300000, guid: d18ab463d5ac422cabc6cd121260ebac, type: 3}
+    panoramas:
+    - sectionId: seedbeds
+      panels:
+      - {fileID: 21300000, guid: cd68e981a9a640fa81c34d76b7d70ff6, type: 3}
+      - {fileID: 21300000, guid: b2d486ab3aad4f479f7ea4eb88e7243c, type: 3}
+      - {fileID: 21300000, guid: 9c512da3b5f2435b896c9ee747e1644d, type: 3}
+      - {fileID: 21300000, guid: 2303f601102f4a0e819324188c7b4994, type: 3}
+      - {fileID: 21300000, guid: 4699994de3b84c36b0f67ea54b3a9db2, type: 3}
+      - {fileID: 21300000, guid: bb2d715e9e9f4358abaed6734cf1ee6d, type: 3}
+    - sectionId: planters
+      panels:
+      - {fileID: 21300000, guid: 618d5f71b8c54d29b838aae0475cfb53, type: 3}
+      - {fileID: 21300000, guid: 2af9901b3a4745ec9903b4a6a4d359d3, type: 3}
+      - {fileID: 21300000, guid: 95ff7f15b6c741f6a5930e4b80814295, type: 3}
+      - {fileID: 21300000, guid: 88f5feafbfec46898529fd7de81ab1f4, type: 3}
+      - {fileID: 21300000, guid: 6004ae8faa6d4586a17becfc34d91d47, type: 3}
+    - sectionId: canopy
+      panels:
+      - {fileID: 21300000, guid: 1a0e29085e1b422592776f962d35b837, type: 3}
+      - {fileID: 21300000, guid: 14f21579900d49a0b6b041e4aba7f73a, type: 3}
+      - {fileID: 21300000, guid: 2381c3d8283942bf93c12cf8e546883c, type: 3}
+      - {fileID: 21300000, guid: a07cbebf21384c2bb37f427e2e8add22, type: 3}
+      - {fileID: 21300000, guid: 4e11778ab2bd43d1ba56a340fcc68845, type: 3}
+    - sectionId: fissure
+      panels:
+      - {fileID: 21300000, guid: cfdfba9f21944687810208f95d75e750, type: 3}
+      - {fileID: 21300000, guid: fc0990ad673b4422b240161d6980e7dc, type: 3}
+      - {fileID: 21300000, guid: 39db92400f9c4f22867273adc34d4a7a, type: 3}
+      - {fileID: 21300000, guid: 3adb46ca90904057a63585ef85702cd8, type: 3}
+      - {fileID: 21300000, guid: 24fadd7013214f7db89a7c6739e6a399, type: 3}
+      - {fileID: 21300000, guid: 7492622ee85146fb945fbb75d02ec783, type: 3}
+      - {fileID: 21300000, guid: 500b69fd693a4c32be22381884c00737, type: 3}
+    - sectionId: clearing
+      panels:
+      - {fileID: 21300000, guid: 55d20fea8bc7481e9c0eb81712bc58c6, type: 3}
+      - {fileID: 21300000, guid: 6f24711556ad40118abffd8c4e73c61d, type: 3}
+      - {fileID: 21300000, guid: 0b2469a55bc84971a3a7def6cab17f1d, type: 3}
+      - {fileID: 21300000, guid: cdfa05112ddb48df9b3681576592b20d, type: 3}
+      - {fileID: 21300000, guid: 365c6104339042efa5655a03127bfb8d, type: 3}
+      - {fileID: 21300000, guid: f69421a3148b45428c254aa78daf1251, type: 3}
+      - {fileID: 21300000, guid: fb18466c032b47c897afe180dc497dca, type: 3}

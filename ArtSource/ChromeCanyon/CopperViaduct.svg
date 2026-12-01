@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220">
+<g id="bridge" fill="none" stroke="#455963"><path d="M0 103h640m-640 17h640" stroke-width="9"/>
+    <path d="M0 113l80 68 80-68 80 68 80-68 80 68 80-68 80 68 80-68 M80 122v98m160-98v98m160-98v98m160-98v98" stroke-width="8"/></g>
+  <path id="copper-rail" d="M0 98h640" stroke="#94705e" stroke-width="4"/>
+  <g id="signal-poles" fill="#37454c"><path d="M123 58h6v38h-6z M447 62h5v34h-5z"/><path d="M114 58h23v5h-23z M441 62h18v4h-18z"/></g>
+</svg>
