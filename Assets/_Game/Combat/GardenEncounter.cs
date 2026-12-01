@@ -4,9 +4,10 @@ using System.Numerics;
 
 namespace SpaceGirl
 {
-    /// <summary>Prototype weapon values kept together until playtest balance is approved.</summary>
+    /// <summary>Fixed simulation rate and prototype weapon values used by the Garden run.</summary>
     internal static class GardenTuning
     {
+        internal const int Hz = 60;
         internal const int MaxPower = 3, ChargeCap = 2;
         internal const int FireCadence = 9, BombCadence = 28;
         internal const int Power1Damage = 12, Power2BoltDamage = 8;
@@ -17,51 +18,58 @@ namespace SpaceGirl
     }
 
     /// <summary>One seeded run. The simulation owns time, collisions and awards in playfield pixels.</summary>
-    internal sealed class GardenEncounter : IGardenSpawns, IGardenReadout
+    internal sealed class GardenEncounter : IGardenSpawns, IGardenRun, IGardenWorldView
     {
-        internal const int Hz = 60;
         internal const int Ground = 673;
         internal const float TorsoRadius = 6.5f;
-        private readonly GardenTimeline timeline;
+        private readonly IGardenTimeline timeline;
         private readonly GardenStageData stage;
         private readonly List<Flower> flowers = new List<Flower>();
         private readonly List<Shot> shots = new List<Shot>();
         private readonly List<GardenIsland> islands = new List<GardenIsland>();
         private readonly List<GardenRescue> rescues = new List<GardenRescue>();
+        private readonly List<GardenEvent> events = new List<GardenEvent>();
         private int nextFire, nextBomb, nextKittenFire, protectedUntil;
         private int lastPrismCycleTick = -1;
         private int pulseStarted = -1;
         private Vector2 pulseOrigin;
         private float middleRate, groundStep = 2.5f;
 
+        /// <summary>Starts a fresh encounter using the stage seed, spawn schedule, and initial scroll rate.</summary>
         internal GardenEncounter(GardenStageData stage)
         {
             this.stage = stage;
-            timeline = new GardenTimeline(stage);
+            Events = events.AsReadOnly();
+            Flowers = flowers.AsReadOnly();
+            Shots = shots.AsReadOnly();
+            Islands = islands.AsReadOnly();
+            Rescues = rescues.AsReadOnly();
+            timeline = stage.OpenTimeline();
             middleRate = Math.Max(.35f, stage.sections is { Length: > 0 } ? stage.sections[0].landmarkRate : .4f);
         }
-        internal IReadOnlyList<Flower> Flowers => flowers;
-        internal IReadOnlyList<Shot> Shots => shots;
-        internal IReadOnlyList<GardenIsland> Islands => islands;
-        internal IReadOnlyList<GardenRescue> Rescues => rescues;
-        internal GardenSection Section => timeline.Section;
-        internal Flower Boss => flowers.Find(f => f.Boss);
-        internal Vector2 KittenPosition(int index) => Torso + new Vector2(-58 - index * 29, 34 + index * 17);
-        internal List<GardenEvent> Events { get; } = new List<GardenEvent>();
-        internal Vector2 Torso { get; private set; } = new Vector2(220, 360);
-        internal Vector2? Prism { get; private set; }
-        internal PrismKind PrismColor { get; private set; } = PrismKind.Power;
+
+        public IGardenWorldView World => this;
+        public IReadOnlyList<IFlowerView> Flowers { get; }
+        public IReadOnlyList<IShotView> Shots { get; }
+        public IReadOnlyList<IIslandView> Islands { get; }
+        public IReadOnlyList<IGardenActorView> Rescues { get; }
+        public IGardenSection Section => timeline.Section;
+        private Flower Boss => flowers.Find(f => f.Boss);
+        public IReadOnlyList<GardenEvent> Events { get; }
+        public Vector2 Torso { get; private set; } = new Vector2(220, 360);
+        public Vector2? Prism { get; private set; }
+        public PrismKind PrismColor { get; private set; } = PrismKind.Power;
         internal bool PrismCanCycle { get; private set; }
-        internal float PulseRadius => pulseStarted < 0 ? 0 : Math.Min(GardenTuning.SunburstMaxRadius,
+        public float PulseRadius => pulseStarted < 0 ? 0 : Math.Min(GardenTuning.SunburstMaxRadius,
             GardenTuning.SunburstStartRadius + (Tick - pulseStarted) * GardenTuning.SunburstGrowth);
-        internal Vector2 PulseOrigin => pulseOrigin;
-        internal int Tick { get; private set; }
-        internal float FarScroll { get; private set; }
-        internal float MiddleScroll { get; private set; }
-        internal float GroundScroll { get; private set; }
-        internal float SkyPhase { get; private set; }
-        internal bool Protected => Tick < protectedUntil;
-        internal bool Cleared { get; private set; }
+        public Vector2 PulseOrigin => pulseOrigin;
+        public int Tick { get; private set; }
+        public float FarScroll { get; private set; }
+        public float MiddleScroll { get; private set; }
+        public float GroundScroll { get; private set; }
+        public float SkyPhase { get; private set; }
+        public bool Protected => Tick < protectedUntil;
+        public bool Cleared { get; private set; }
         public int Hearts { get; private set; } = 3;
         public int Power { get; private set; } = 1;
         public int Score { get; private set; }
@@ -71,17 +79,21 @@ namespace SpaceGirl
         public int BossHealth => Boss?.Health ?? 0;
         public int BossMaxHealth => Boss?.MaxHealth ?? 0;
 
-        internal void Step(IFlightInput input)
+        /// <inheritdoc/>
+        public Vector2 KittenPosition(int index) => Torso + new Vector2(-58 - index * 29, 34 + index * 17);
+
+        /// <inheritdoc/>
+        public void Step(IFlightInput input)
         {
-            Events.Clear();
+            events.Clear();
             if (Hearts == 0 || Cleared) return;
             var command = input.ReadTick(Tick);
             var previousSection = timeline.Section;
             timeline.Advance(Tick, this);
             if (timeline.Section != previousSection && timeline.Section != null)
-                CueAt(Cue.Section, Torso, timeline.Section.title);
+                CueAt(Cue.Section, Torso, timeline.Section.Title);
             AdvanceScenery();
-            Torso = Vector2.Clamp(Torso + command.Movement * (430f / Hz),
+            Torso = Vector2.Clamp(Torso + command.Movement * (430f / GardenTuning.Hz),
                 new Vector2(64, 33), new Vector2(1237, 686));
             FireWeapons(command);
             MoveFlowers();
@@ -98,21 +110,27 @@ namespace SpaceGirl
         /// <summary>Accumulates visual travel and changes layer speeds gradually across stage markers.</summary>
         private void AdvanceScenery()
         {
-            float targetRate = Math.Max(.35f, timeline.Section?.landmarkRate ?? .4f);
+            float targetRate = Math.Max(.35f, timeline.Section?.LandmarkRate ?? .4f);
             middleRate += Math.Clamp(targetRate - middleRate, -.002f, .002f);
             FarScroll += 2.5f * Math.Max(.15f, middleRate * .45f);
             MiddleScroll += 2.5f * middleRate;
-            SkyPhase += (timeline.Section?.skyRate ?? .02f) / 7f;
+            SkyPhase += (timeline.Section?.SkyRate ?? .02f) / 7f;
 
             float targetGroundStep = Boss != null ? .35f : 2.5f;
             groundStep += Math.Clamp(targetGroundStep - groundStep, -.04f, .04f);
             GroundScroll += groundStep;
         }
 
+        /// <inheritdoc/>
         void IGardenSpawns.Spawn(Wave wave, float phase) => flowers.Add(new Flower(wave, phase));
+
+        /// <inheritdoc/>
         void IGardenSpawns.Spawn(GardenIslandData island) => islands.Add(new GardenIsland(island));
+
+        /// <inheritdoc/>
         void IGardenSpawns.Spawn(GardenRescueData rescue) => rescues.Add(new GardenRescue(rescue));
 
+        /// <summary>Fires ready weapons from their current muzzles and spends a requested Prism charge.</summary>
         private void FireWeapons(FlightCommand command)
         {
             var muzzle = Torso + new Vector2(50, -10);
@@ -153,9 +171,11 @@ namespace SpaceGirl
                 ReleaseCharge(muzzle);
         }
 
+        /// <summary>Emits a forward bolt with the damage and spread for the current Power tier.</summary>
         private void Bolt(Vector2 position, int damage, float verticalSpeed = 0) =>
             shots.Add(new Shot(ShotKind.Bolt, position, new Vector2(840, verticalSpeed), damage, "forward-fire"));
 
+        /// <summary>Consumes one stored charge and applies its effect at the firing position.</summary>
         private void ReleaseCharge(Vector2 muzzle)
         {
             var kind = ChargeKind.Value;
@@ -182,6 +202,7 @@ namespace SpaceGirl
             CueAt(Cue.PrismRelease, muzzle, kind.ToString());
         }
 
+        /// <summary>Clears hostile seeds reached by the expanding Sunburst and retires it at full radius.</summary>
         private void ExpandPulse()
         {
             if (pulseStarted < 0) return;
@@ -190,6 +211,7 @@ namespace SpaceGirl
             if (radius >= GardenTuning.SunburstMaxRadius) pulseStarted = -1;
         }
 
+        /// <summary>Advances enemy movement, contact damage, telegraphed volleys, and ordinary despawns.</summary>
         private void MoveFlowers()
         {
             foreach (var flower in flowers)
@@ -198,6 +220,7 @@ namespace SpaceGirl
                 if (Overlaps(flower.Position, Torso, flower.Radius + TorsoRadius))
                     Hurt(flower.Wave.id);
                 if (flower.Age != flower.NextVolley) continue;
+                flower.LastVolleyAge = flower.Age;
                 flower.NextVolley += flower.Boss ? flower.Health <= flower.MaxHealth / 2 ? 95 : 135 :
                     flower.Wave.repeat;
                 var aim = Torso - flower.Position;
@@ -224,9 +247,11 @@ namespace SpaceGirl
                 else Seed(flower, angle, 245);
                 CueAt(Cue.Volley, flower.Position, flower.Wave.id);
             }
-            flowers.RemoveAll(f => f.Age >= f.Wave.lifetime || f.Position.X < -60);
+            // Boss waves end on defeat. Ordinary flowers may leave the encounter alive.
+            flowers.RemoveAll(f => !f.Boss && (f.Age >= f.Wave.lifetime || f.Position.X < -60));
         }
 
+        /// <summary>Advances islands and applies damage on entry into a continuous torso overlap.</summary>
         private void MoveIslands()
         {
             foreach (var island in islands)
@@ -240,6 +265,7 @@ namespace SpaceGirl
             islands.RemoveAll(island => island.Position.X < -island.Data.width);
         }
 
+        /// <summary>Moves kitten pickups, awards collected rescues, and removes passing pickups.</summary>
         private void MoveRescues()
         {
             for (int index = rescues.Count - 1; index >= 0; index--)
@@ -257,25 +283,28 @@ namespace SpaceGirl
             }
         }
 
+        /// <summary>Emits one hostile seed from a flower at the given angle in radians and speed in pixels per second.</summary>
         private void Seed(Flower flower, float angle, int speed)
         {
             var direction = new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle));
             shots.Add(new Shot(ShotKind.Seed, flower.Position, direction * speed, 1, flower.Wave.id));
         }
 
+        /// <summary>Integrates projectile travel and removes shots consumed by collisions or the playfield edges.</summary>
         private void MoveShots()
         {
             for (int i = shots.Count - 1; i >= 0; i--)
             {
                 var shot = shots[i];
-                if (shot.Kind == ShotKind.Bomb) shot.Velocity.Y += 650f / Hz;
-                shot.Position += shot.Velocity / Hz;
+                if (shot.Kind == ShotKind.Bomb) shot.Velocity.Y += 650f / GardenTuning.Hz;
+                shot.Position += shot.Velocity / GardenTuning.Hz;
                 if (CyclePrism(shot) || HitIsland(shot) || Hit(shot) || shot.Position.X < -20 || shot.Position.X > 1340 ||
                     shot.Position.Y < -16 || shot.Position.Y > 736)
                     shots.RemoveAt(i);
             }
         }
 
+        /// <summary>Returns whether solid terrain intercepted the shot and emits the corresponding impact cue.</summary>
         private bool HitIsland(Shot shot)
         {
             if (shot.Kind == ShotKind.Groundwave) return false;
@@ -291,6 +320,7 @@ namespace SpaceGirl
             return false;
         }
 
+        /// <summary>Consumes forward bolts that touch a Prism and cycles an eligible face once per tick.</summary>
         private bool CyclePrism(Shot shot)
         {
             if (shot.Kind != ShotKind.Bolt || !Prism.HasValue ||
@@ -306,6 +336,7 @@ namespace SpaceGirl
             return true;
         }
 
+        /// <summary>Resolves a projectile against the torso, ground, or flowers and reports whether to consume it.</summary>
         private bool Hit(Shot shot)
         {
             if (shot.Kind == ShotKind.Seed)
@@ -339,6 +370,7 @@ namespace SpaceGirl
             return landed;
         }
 
+        /// <summary>Applies flower damage, emits phase or defeat cues, and grants the score and authored drop.</summary>
         private void Damage(Flower flower, int damage)
         {
             bool phaseOne = flower.Boss && flower.Health > flower.MaxHealth / 2;
@@ -362,6 +394,7 @@ namespace SpaceGirl
             CueAt(Cue.Burst, flower.Position, flower.Wave.id);
         }
 
+        /// <summary>Drifts the current Prism and awards its visible face on contact with the torso.</summary>
         private void MovePrism()
         {
             if (!Prism.HasValue) return;
@@ -386,6 +419,7 @@ namespace SpaceGirl
             else Prism = position.X < -25 ? (Vector2?)null : position;
         }
 
+        /// <summary>Removes a heart and configured allies on an unprotected hit, then starts invulnerability.</summary>
         private void Hurt(string source)
         {
             if (Protected || Hearts == 0) return;
@@ -395,10 +429,12 @@ namespace SpaceGirl
             CueAt(Cue.Hurt, Torso, source);
         }
 
+        /// <summary>Tests circular contact against an inclusive combined radius in playfield pixels.</summary>
         private static bool Overlaps(Vector2 a, Vector2 b, float radius) =>
             Vector2.DistanceSquared(a, b) <= radius * radius;
 
+        /// <summary>Appends a confirmed outcome to the current tick’s event buffer.</summary>
         private void CueAt(Cue cue, Vector2 position, string source) =>
-            Events.Add(new GardenEvent(cue, position, source));
+            events.Add(new GardenEvent(cue, position, source));
     }
 }

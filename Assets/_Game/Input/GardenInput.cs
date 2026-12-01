@@ -4,15 +4,32 @@ using UnityEngine.InputSystem;
 
 namespace SpaceGirl
 {
+    /// <summary>Frame-level controls owned by the host, alongside tick-level pilot commands.</summary>
+    internal interface IGardenControls : IFlightInput, IDisposable
+    {
+        bool PausePressed { get; }
+        bool CapturePressed { get; }
+
+        /// <summary>Enables flight controls and suppresses buttons held across the transition from a menu.</summary>
+        void EnterFlight();
+
+        /// <summary>Disables the gameplay map and discards unconsumed button presses.</summary>
+        void LeaveFlight();
+
+        /// <summary>Samples frame-level button edges and retains short taps until the next simulation tick.</summary>
+        void Sample();
+    }
+
     /// <summary>Buffers short button taps until a simulation tick and gates held menu inputs.</summary>
-    internal sealed class GardenInput : IFlightInput, IDisposable
+    internal sealed class GardenInput : IGardenControls
     {
         private readonly InputActionMap gameplay;
         private readonly InputAction move, fire, bomb, release, pause, capture;
         private bool fireTap, bombTap, releaseTap, blockFire, blockBomb, blockRelease, blockPause;
-        internal bool PausePressed => !blockPause && pause.WasPressedThisFrame();
-        internal bool CapturePressed => capture.WasPressedThisFrame();
+        public bool PausePressed => !blockPause && pause.WasPressedThisFrame();
+        public bool CapturePressed => capture.WasPressedThisFrame();
 
+        /// <summary>Clones the gameplay action map so its lifetime is independent of menu input.</summary>
         internal GardenInput(InputActionAsset bindings)
         {
             gameplay = bindings.FindActionMap("Gameplay", true).Clone();
@@ -24,7 +41,8 @@ namespace SpaceGirl
             capture = gameplay.FindAction("Screenshot", true);
         }
 
-        internal void EnterFlight()
+        /// <inheritdoc/>
+        public void EnterFlight()
         {
             gameplay.Enable();
             // Button actions normally skip initial state checks. Read bound controls here
@@ -35,13 +53,15 @@ namespace SpaceGirl
             blockPause = Held(pause);
         }
 
-        internal void LeaveFlight()
+        /// <inheritdoc/>
+        public void LeaveFlight()
         {
             gameplay.Disable();
             fireTap = bombTap = releaseTap = false;
         }
 
-        internal void Sample()
+        /// <inheritdoc/>
+        public void Sample()
         {
             blockFire &= Held(fire);
             blockBomb &= Held(bomb);
@@ -52,6 +72,7 @@ namespace SpaceGirl
             releaseTap |= !blockRelease && release.WasPressedThisFrame();
         }
 
+        /// <inheritdoc/>
         public FlightCommand ReadTick(int tick)
         {
             var axis = move.ReadValue<Vector2>();
@@ -62,6 +83,7 @@ namespace SpaceGirl
             return command;
         }
 
+        /// <summary>Checks bound buttons directly so held inputs are recognized immediately after enabling the map.</summary>
         private static bool Held(InputAction action)
         {
             foreach (var control in action.controls)
@@ -69,6 +91,7 @@ namespace SpaceGirl
             return false;
         }
 
+        /// <summary>Releases the cloned gameplay action map.</summary>
         public void Dispose() => gameplay.Dispose();
     }
 }

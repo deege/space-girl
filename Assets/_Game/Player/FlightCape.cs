@@ -14,6 +14,7 @@ namespace SpaceGirl
         private readonly TrailRenderer fabric;
         private int previousTick = -1;
 
+        /// <summary>Attaches the fabric trail to the rear collar with a fixed number of simulated sections.</summary>
         internal FlightCape(Transform figure, Vector3 offset, Material material)
         {
             var clasp = new GameObject("Cape clasp").transform;
@@ -34,6 +35,7 @@ namespace SpaceGirl
             fabric.receiveShadows = false;
         }
 
+        /// <summary>Clears the trail and requests a fresh cloth pose on the next render.</summary>
         internal void Clear()
         {
             fabric.Clear();
@@ -46,7 +48,7 @@ namespace SpaceGirl
             if (tick == previousTick) return;
             var clasp = fabric.transform.position;
             bool reset = previousTick < 0 || tick < previousTick;
-            float dt = (tick - previousTick) / (float)GardenEncounter.Hz;
+            float dt = (tick - previousTick) / (float)GardenTuning.Hz;
             float turn = reset ? 0 : Mathf.Clamp((cloth[Sections].y - clasp.y) / (4.3f * dt), -1, 1);
             // Read each upstream section before updating it, so the hem responds last.
             float follow = 1 - Mathf.Exp(-48f * dt);

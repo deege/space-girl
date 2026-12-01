@@ -4,17 +4,24 @@ using System.Numerics;
 
 namespace SpaceGirl
 {
-    internal sealed class Flower
+    internal sealed class Flower : IFlowerView
     {
         internal readonly Wave Wave;
+        Vector2 IGardenActorView.Position => Position;
         internal Vector2 Position;
         internal int Age, Health, NextVolley;
+        internal int? LastVolleyAge;
         internal readonly float Phase;
-        internal bool Rooted => Wave.enemy == "VelvetSnaptrap";
-        internal bool Boss => Wave.enemy == "SolarBloom";
+        public bool Rooted => Wave.enemy == "VelvetSnaptrap";
+        public bool Boss => Wave.enemy == "SolarBloom";
+        public string Enemy => Wave.enemy;
+        public bool InSecondPhase => Boss && Health <= MaxHealth / 2;
+        public int TicksUntilVolley => NextVolley - Age;
+        public int TicksSinceVolley => LastVolleyAge.HasValue ? Age - LastVolleyAge.Value : int.MaxValue;
         internal int Radius => Boss ? 86 : Rooted ? 34 : 22;
         internal int MaxHealth { get; }
 
+        /// <summary>Places a flower on its entry lane and initializes health and the first volley from its wave.</summary>
         internal Flower(Wave wave, float phase)
         {
             Wave = wave;
@@ -25,61 +32,75 @@ namespace SpaceGirl
             NextVolley = wave.firstVolley;
         }
 
+        /// <summary>Advances the flower along its approach and sinusoidal flight path by one tick.</summary>
         internal void Fly()
         {
             Age++;
-            Position.X = Wave.holdX > 0 ? Math.Max(Wave.holdX, Position.X - Wave.speed / 60f) :
-                Position.X - Wave.speed / 60f;
+            Position.X -= Wave.speed / (float)GardenTuning.Hz;
+            // A boss must stay reachable until defeated, including waves that omit a hold point.
+            int holdX = Wave.holdX > 0 ? Wave.holdX : Boss ? 1050 : 0;
+            if (holdX > 0) Position.X = Math.Max(holdX, Position.X);
             Position.Y = Wave.y + Wave.sway * (float)Math.Sin(Age / 45f + Phase);
         }
     }
 
-    internal sealed class GardenIsland
+    internal sealed class GardenIsland : IIslandView
     {
         internal readonly GardenIslandData Data;
+        Vector2 IGardenActorView.Position => Position;
         internal Vector2 Position;
         internal int Age;
         internal bool Touching;
+        public int Width => Data.width;
+        public int Height => Data.height;
 
+        /// <summary>Places a solid island at its authored entry point or the default right edge.</summary>
         internal GardenIsland(GardenIslandData data)
         {
             Data = data;
             Position = new Vector2(data.startX > 0 ? data.startX : 1390, data.y);
         }
 
+        /// <summary>Advances horizontal travel and vertical bob for one simulation tick.</summary>
         internal void Fly()
         {
             Age++;
-            Position.X -= Data.speed / 60f;
+            Position.X -= Data.speed / (float)GardenTuning.Hz;
             Position.Y = Data.y + Data.bob * (float)Math.Sin(Age / 70f);
         }
     }
 
-    internal sealed class GardenRescue
+    internal sealed class GardenRescue : IGardenActorView
     {
         internal readonly GardenRescueData Data;
+        Vector2 IGardenActorView.Position => Position;
         internal Vector2 Position;
 
+        /// <summary>Places a kitten pickup beyond the right edge on its authored lane.</summary>
         internal GardenRescue(GardenRescueData data)
         {
             Data = data;
             Position = new Vector2(1350, data.y);
         }
 
-        internal void Fly() => Position.X -= Data.speed / 60f;
+        /// <summary>Drifts the kitten pickup toward the left edge for one tick.</summary>
+        internal void Fly() => Position.X -= Data.speed / (float)GardenTuning.Hz;
     }
 
     internal enum ShotKind { Bolt, Bomb, Seed, Groundwave, Lance, KittenBolt }
     internal enum PrismKind { Power, Sunburst, Groundwave, StarLance, SpectrumBreak }
 
-    internal sealed class Shot
+    internal sealed class Shot : IShotView
     {
-        internal readonly ShotKind Kind;
+        public ShotKind Kind { get; }
         internal readonly int Damage;
         internal readonly string Source;
         internal Vector2 Position, Velocity;
+        Vector2 IGardenActorView.Position => Position;
+        Vector2 IShotView.Velocity => Velocity;
         internal readonly HashSet<Flower> HitTargets = new HashSet<Flower>();
 
+        /// <summary>Creates a projectile with its playfield origin, velocity, damage, and source identity.</summary>
         internal Shot(ShotKind kind, Vector2 position, Vector2 velocity, int damage, string source)
         {
             Kind = kind;
@@ -97,6 +118,7 @@ namespace SpaceGirl
         internal readonly Vector2 Position;
         internal readonly string Source;
 
+        /// <summary>Records a confirmed cue and its playfield location for presentation and replay.</summary>
         internal GardenEvent(Cue cue, Vector2 position, string source)
         {
             Cue = cue;
@@ -105,6 +127,7 @@ namespace SpaceGirl
         }
     }
 
+    /// <summary>Run counters available to the HUD and results screen.</summary>
     internal interface IGardenReadout
     {
         int Hearts { get; }

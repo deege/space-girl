@@ -18,6 +18,7 @@ namespace SpaceGirl.Tests
         private Gamepad gamepad;
         private VisualElement root;
 
+        /// <summary>Loads the Boot scene additively and attaches the keyboard and gamepad used by the tests.</summary>
         [UnitySetUp]
         public IEnumerator OpenBoot()
         {
@@ -36,6 +37,7 @@ namespace SpaceGirl.Tests
             yield return null;
         }
 
+        /// <summary>Unloads the test scene and removes both synthetic input devices.</summary>
         [UnityTearDown]
         public IEnumerator CloseBoot()
         {
@@ -44,9 +46,11 @@ namespace SpaceGirl.Tests
             if (gamepad != null) InputSystem.RemoveDevice(gamepad);
         }
 
+        /// <summary>Checks a keyboard round trip through flight, pause, the menu, and a fresh run.</summary>
         [UnityTest]
         public IEnumerator KeyboardStartsASecondRun() => TwoRuns(false);
 
+        /// <summary>Checks a controller round trip through flight, pause, the menu, and a fresh run.</summary>
         [UnityTest]
         public IEnumerator GamepadStartsASecondRun() => TwoRuns(true);
 
@@ -102,6 +106,7 @@ namespace SpaceGirl.Tests
             Assert.That(pose.sprite, Is.EqualTo(pausedFrame));
         }
 
+        /// <summary>Checks that steering banks the articulated rig around the hurtbox and pause freezes its pose.</summary>
         [UnityTest]
         public IEnumerator LiveRigBanksAroundTheExistingHurtbox()
         {
@@ -132,6 +137,35 @@ namespace SpaceGirl.Tests
             Assert.That(shoulder.localRotation, Is.EqualTo(paused));
         }
 
+        /// <summary>Takes the first aimed seed and checks the rig blinks with the sprite while the torso marker stays visible.</summary>
+        [UnityTest]
+        public IEnumerator FirstHitBlinksTheFlightRig()
+        {
+            var game = boot.GetRootGameObjects().Single(go => go.GetComponent<UIDocument>());
+            var pilot = game.transform.Find("Midnight Garden/Space Girl");
+            var rig = pilot.Find("Flight art/Garden 3D flight rig");
+            var sprite = pilot.Find("Flight art/Flight pose").GetComponent<SpriteRenderer>();
+            var hitbox = pilot.Find("Torso hitbox").GetComponent<SpriteRenderer>();
+            var hearts = root.Q<Label>("hearts");
+            yield return Tap(false, Key.Enter, GamepadButton.South);
+            AssertFreshHud();
+
+            bool sawBlink = false;
+            float deadline = Time.realtimeSinceStartup + 15;
+            while (Time.realtimeSinceStartup < deadline)
+            {
+                yield return null;
+                if (!hearts.text.Contains("2 / 3")) continue;
+                bool dim = sprite.color.a < 1;
+                Assert.That(rig.gameObject.activeSelf, Is.EqualTo(!dim));
+                Assert.That(hitbox.enabled && hitbox.gameObject.activeInHierarchy, Is.True);
+                if (sawBlink && !dim) yield break;
+                sawBlink |= dim;
+            }
+            Assert.Fail("Expected the rig to blink and reappear after the first hit.");
+        }
+
+        /// <summary>Samples the cape over several rendered frames while a steering input is held.</summary>
         private static IEnumerator CheckCapeDuringSteering(TrailRenderer trail)
         {
             float until = Time.realtimeSinceStartup + .25f;
@@ -142,6 +176,7 @@ namespace SpaceGirl.Tests
             } while (Time.realtimeSinceStartup < until);
         }
 
+        /// <summary>Checks cloth length, collar anchoring, and the clearance along the pilot’s back.</summary>
         private static void AssertCapeAlongBack(TrailRenderer trail)
         {
             Assert.That(trail.positionCount, Is.GreaterThan(1));
@@ -164,6 +199,7 @@ namespace SpaceGirl.Tests
             Assert.That(length, Is.EqualTo(.968f).Within(.01f));
         }
 
+        /// <summary>Starts flight, returns via the pause menu, and starts a second run with the same device.</summary>
         private IEnumerator TwoRuns(bool pad)
         {
             Assert.That(root.Q<Label>("title").text, Is.EqualTo("Space Girl"));
@@ -179,6 +215,7 @@ namespace SpaceGirl.Tests
             AssertFreshHud();
         }
 
+        /// <summary>Checks the starting hearts, Power, score, and overlay visibility.</summary>
         private void AssertFreshHud()
         {
             Assert.That(root.Q("overlay").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
@@ -187,6 +224,7 @@ namespace SpaceGirl.Tests
             Assert.That(root.Q<Label>("score").text, Does.Contain("000000"));
         }
 
+        /// <summary>Presses and releases one device button across rendered frames so UI navigation receives it.</summary>
         private IEnumerator Tap(bool pad, Key key, GamepadButton button)
         {
             if (pad) InputSystem.QueueStateEvent(gamepad, new GamepadState().WithButton(button));

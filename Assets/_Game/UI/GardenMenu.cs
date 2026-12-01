@@ -1,11 +1,41 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace SpaceGirl
 {
-    internal sealed class GardenMenu
+    /// <summary>Navigation and HUD operations requested by the scene host.</summary>
+    internal interface IGardenMenu
     {
+        /// <summary>Displays Play, the available development routes, and Quit in navigation order.</summary>
+        void MainMenu(Action play, Action shortGarden, Action prismTest, Action quit);
+
+        /// <summary>Offers resume, retry, and return to title while gameplay is paused.</summary>
+        void Pause(Action resume, Action retry, Action mainMenu);
+
+        /// <summary>Displays the terminal outcome, elapsed flight time, and final loadout.</summary>
+        void Results(IGardenReadout state, bool cleared, int tick, Action retry, Action mainMenu);
+
+        /// <summary>Shows the flight HUD and clears any notice left by the preceding screen.</summary>
+        void Flight();
+
+        /// <summary>Centers the HUD and matte around the active playfield at the current window size.</summary>
+        void Layout(int width, int height);
+
+        /// <summary>Updates the visible run counters, boss health, and expiring notice.</summary>
+        void Read(IGardenReadout state);
+
+        /// <summary>Displays a notice for a pickup, Prism action, rescue, or stage transition.</summary>
+        void Feedback(GardenEvent evt, IGardenReadout state);
+
+        /// <summary>Shows a temporary HUD message timed against the unscaled clock.</summary>
+        void Notify(string message);
+    }
+
+    internal sealed class GardenMenu : IGardenMenu
+    {
+        private readonly PanelSettings panel;
         private readonly VisualElement frame, matte, overlay, choices, top, bottom;
         private readonly Label kicker, title, hint, power, prism, hearts, score, kittens, boss, notice;
         private int lastHealth = -1, lastPower = -1, lastScore = -1;
@@ -13,8 +43,11 @@ namespace SpaceGirl
         private int menuFrame;
         private Action back;
 
-        internal GardenMenu(VisualElement root)
+        /// <summary>Binds the Boot UI elements and installs controller and keyboard cancel handling.</summary>
+        internal GardenMenu(UIDocument document)
         {
+            panel = document.panelSettings;
+            var root = document.rootVisualElement;
             frame = root.Q("frame");
             matte = root.Q("matte");
             overlay = root.Q("overlay");
@@ -38,7 +71,8 @@ namespace SpaceGirl
             });
         }
 
-        internal void Layout(int width, int height, PanelSettings panel)
+        /// <inheritdoc/>
+        public void Layout(int width, int height)
         {
             float scale = Mathf.Min(width / 1280f, height / 720f);
             panel.scale = scale;
@@ -53,8 +87,36 @@ namespace SpaceGirl
             matte.style.borderTopWidth = matte.style.borderBottomWidth = Mathf.Max(0, (height / scale - 720) / 2);
         }
 
-        internal void Show(string eyebrow, string heading, string help, Action cancel,
-            params (string text, Action action)[] options)
+        /// <inheritdoc/>
+        public void MainMenu(Action play, Action shortGarden, Action prismTest, Action quit)
+        {
+            const string help = "Move   WASD / arrows / stick    •    Fire   Z / A    •    Bomb   X / pad west\nPrism   C / pad north    •    Select   Enter / pad south    •    Pause   Esc / Start";
+            var options = new List<(string, Action)> { ("Play", play) };
+            if (shortGarden != null) options.Add(("Short Garden", shortGarden));
+            if (prismTest != null) options.Add(("Prism Test", prismTest));
+            options.Add(("Quit", quit));
+            Show("MIDNIGHT GARDEN", "Space Girl", help, null, options);
+        }
+
+        /// <inheritdoc/>
+        public void Pause(Action resume, Action retry, Action mainMenu)
+        {
+            Show("MIDNIGHT GARDEN", "Paused", "Move   WASD / arrows / stick   •   Fire   Z / A   •   Bomb   X / pad west   •   Prism   C / pad north",
+                resume, new[] { ("Resume", resume), ("Retry", retry), ("Main Menu", mainMenu) });
+        }
+
+        /// <inheritdoc/>
+        public void Results(IGardenReadout state, bool cleared, int tick, Action retry, Action mainMenu)
+        {
+            int seconds = tick / GardenTuning.Hz;
+            Show("MIDNIGHT GARDEN", cleared ? "Garden clear" : "Flight ended",
+                $"Score  {state.Score:000000}   •   Time  {seconds / 60}:{seconds % 60:00}\nPower  {state.Power} / 3   •   Kittens  {state.Kittens}   •   Prism  {state.Charges}",
+                mainMenu, new[] { ("Retry", retry), ("Main Menu", mainMenu) });
+        }
+
+        /// <summary>Displays a menu, wires its choices and cancel action, and focuses the first button.</summary>
+        private void Show(string eyebrow, string heading, string help, Action cancel,
+            IReadOnlyList<(string text, Action action)> options)
         {
             menuFrame = Time.frameCount;
             back = cancel;
@@ -79,7 +141,8 @@ namespace SpaceGirl
             first.schedule.Execute(() => first.Focus());
         }
 
-        internal void Flight()
+        /// <inheritdoc/>
+        public void Flight()
         {
             overlay.style.display = DisplayStyle.None;
             top.style.display = bottom.style.display = DisplayStyle.Flex;
@@ -87,7 +150,8 @@ namespace SpaceGirl
             noticeUntil = 0;
         }
 
-        internal void Read(IGardenReadout state)
+        /// <inheritdoc/>
+        public void Read(IGardenReadout state)
         {
             if (lastHealth != state.Hearts) hearts.text = $"HEARTS   {state.Hearts} / 3";
             if (lastPower != state.Power) power.text = $"POWER   {state.Power} / 3";
@@ -109,7 +173,24 @@ namespace SpaceGirl
             }
         }
 
-        internal void Notify(string message)
+        /// <inheritdoc/>
+        public void Feedback(GardenEvent evt, IGardenReadout state)
+        {
+            switch (evt.Cue)
+            {
+                case Cue.Power:
+                    Notify(evt.Source == "green-power" ? $"POWER UP  •  TIER {state.Power}" :
+                        $"{evt.Source.ToUpperInvariant()} CHARGE");
+                    break;
+                case Cue.PrismCycle: Notify($"PRISM  •  {evt.Source.ToUpperInvariant()}"); break;
+                case Cue.PrismRelease: Notify($"{evt.Source.ToUpperInvariant()} RELEASED"); break;
+                case Cue.Rescue: Notify("KITTEN RESCUED"); break;
+                case Cue.Section: case Cue.BossPhase: Notify(evt.Source.ToUpperInvariant()); break;
+            }
+        }
+
+        /// <inheritdoc/>
+        public void Notify(string message)
         {
             notice.text = message;
             noticeUntil = Time.unscaledTime + 2;

@@ -1,0 +1,69 @@
+using System.Collections.Generic;
+using System.Numerics;
+
+namespace SpaceGirl
+{
+    /// <summary>Live, read-only playfield state. Actor identities stay stable from spawn to despawn.</summary>
+    internal interface IGardenWorldView
+    {
+        int Tick { get; }
+        Vector2 Torso { get; }
+        bool Protected { get; }
+        IGardenSection Section { get; }
+        float SkyPhase { get; }
+        float FarScroll { get; }
+        float MiddleScroll { get; }
+        float GroundScroll { get; }
+        IReadOnlyList<IFlowerView> Flowers { get; }
+        IReadOnlyList<IIslandView> Islands { get; }
+        IReadOnlyList<IGardenActorView> Rescues { get; }
+        IReadOnlyList<IShotView> Shots { get; }
+        int Kittens { get; }
+        Vector2? Prism { get; }
+        PrismKind PrismColor { get; }
+        Vector2 PulseOrigin { get; }
+        float PulseRadius { get; }
+
+        /// <summary>Returns the playfield position shared by a following kitten and its weapon muzzle.</summary>
+        Vector2 KittenPosition(int index);
+    }
+
+    /// <summary>Current location in playfield pixels, measured from the upper left.</summary>
+    internal interface IGardenActorView
+    {
+        Vector2 Position { get; }
+    }
+
+    internal interface IFlowerView : IGardenActorView
+    {
+        string Enemy { get; }
+        bool Boss { get; }
+        bool Rooted { get; }
+        bool InSecondPhase { get; }
+        int TicksUntilVolley { get; }
+        int TicksSinceVolley { get; }
+    }
+
+    internal interface IIslandView : IGardenActorView
+    {
+        int Width { get; }
+        int Height { get; }
+    }
+
+    internal interface IShotView : IGardenActorView
+    {
+        ShotKind Kind { get; }
+        Vector2 Velocity { get; }
+    }
+
+    /// <summary>Host access to a single run. Each step replaces the contents of the tick event list.</summary>
+    internal interface IGardenRun : IGardenReadout
+    {
+        IGardenWorldView World { get; }
+        bool Cleared { get; }
+        IReadOnlyList<GardenEvent> Events { get; }
+
+        /// <summary>Consumes one tick of input and resolves spawns, collisions, awards, and completion in order.</summary>
+        void Step(IFlightInput input);
+    }
+}

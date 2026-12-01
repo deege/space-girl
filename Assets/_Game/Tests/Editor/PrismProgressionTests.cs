@@ -11,10 +11,15 @@ namespace SpaceGirl.Tests
         private sealed class Route : IFlightInput
         {
             private readonly Func<int, FlightCommand> command;
+
+            /// <summary>Binds a scripted command sequence to the normal flight input contract.</summary>
             internal Route(Func<int, FlightCommand> command) => this.command = command;
+
+            /// <inheritdoc/>
             public FlightCommand ReadTick(int tick) => command(tick);
         }
 
+        /// <summary>Collects two fixed green drops and checks the center and spread bolts at maximum Power.</summary>
         [Test]
         public void TwoLockedGreenDropsReachPowerThreeWithAThreeBoltMuzzle()
         {
@@ -37,6 +42,7 @@ namespace SpaceGirl.Tests
             Assert.That(muzzle.Count(s => s.Velocity.Y != 0), Is.EqualTo(2));
         }
 
+        /// <summary>Collects the requested face and checks that one release spends the charge at the moving muzzle.</summary>
         [TestCase(PrismKind.Sunburst)]
         [TestCase(PrismKind.Groundwave)]
         [TestCase(PrismKind.StarLance)]
@@ -74,6 +80,7 @@ namespace SpaceGirl.Tests
                     Math.Abs(s.Position.X - (run.Torso.X + 50 + 1000f / 60)) < .01f), Is.True);
         }
 
+        /// <summary>Checks forward-fire origins against the torso on both sides of a steering reversal.</summary>
         [Test]
         public void FireOriginFollowsTheTorsoThroughAReversal()
         {
@@ -95,6 +102,7 @@ namespace SpaceGirl.Tests
             Assert.That(origins[2].X, Is.LessThan(origins[1].X));
         }
 
+        /// <summary>Checks each repeated ground bomb against the hand position on its firing tick.</summary>
         [Test]
         public void RepeatingBombResamplesTheMovingHandAfterAReversal()
         {
@@ -117,6 +125,7 @@ namespace SpaceGirl.Tests
             Assert.That(origins[3].X, Is.GreaterThan(origins[2].X));
         }
 
+        /// <summary>Verifies a charge destroys its intended enemy and awards that enemy’s score.</summary>
         [TestCase(PrismKind.Groundwave, "VelvetSnaptrap", 621, 250)]
         [TestCase(PrismKind.StarLance, "PetalPunk", 360, 100)]
         public void OffensiveChargesDestroyTheirIntendedTargets(PrismKind kind,
@@ -135,6 +144,7 @@ namespace SpaceGirl.Tests
             Assert.That(run.Score, Is.GreaterThanOrEqualTo(100 + award));
         }
 
+        /// <summary>Checks that Spectrum Break removes hostile seeds and awards the per-seed score.</summary>
         [Test]
         public void SpectrumBreakScoresOnlyForClearedHostileSeeds()
         {
@@ -147,11 +157,12 @@ namespace SpaceGirl.Tests
             Assert.That(run.Shots.Any(s => s.Kind == ShotKind.Seed), Is.False);
         }
 
+        /// <summary>Tracks a nearby seed and checks that the expanding Sunburst clears it before damage.</summary>
         [Test]
         public void SunburstClearsAThreatInsideItsExpandingRadius()
         {
             var run = Acquire(PrismKind.Sunburst, TargetWave("PetalPunk", 360));
-            Shot threatened = null;
+            IShotView threatened = null;
             while (run.Tick < 780 && threatened == null && run.Hearts == 3)
             {
                 threatened = run.Shots.FirstOrDefault(s => s.Kind == ShotKind.Seed &&
@@ -165,6 +176,7 @@ namespace SpaceGirl.Tests
             Assert.That(run.Hearts, Is.EqualTo(3));
         }
 
+        /// <summary>Flies a scripted pickup route and returns the live encounter with the requested charge.</summary>
         private static GardenEncounter Acquire(PrismKind kind, Wave target)
         {
             var prize = PrizeWave(0, false);
@@ -179,6 +191,7 @@ namespace SpaceGirl.Tests
             return run;
         }
 
+        /// <summary>Defines a projectile target with the vertical position and attack cadence used by charge tests.</summary>
         private static Wave TargetWave(string enemy, int y) => new Wave
         {
             id = "charge-target",
@@ -192,8 +205,10 @@ namespace SpaceGirl.Tests
             lifetime = 800
         };
 
+        /// <summary>Creates a seeded encounter from the supplied waves in timeline order.</summary>
         private static GardenStageData Stage(params Wave[] waves) => new GardenStageData { seed = 1971, waves = waves };
 
+        /// <summary>Defines a Prism-bearing flower that can be defeated before its first attack.</summary>
         private static Wave PrizeWave(int tick, bool locked) => new Wave
         {
             id = "prism-" + tick,
@@ -209,6 +224,7 @@ namespace SpaceGirl.Tests
             prismLocked = locked
         };
 
+        /// <summary>Schedules a late flower to keep the encounter active while the Prism is exercised.</summary>
         private static Wave QuietWave(int tick) => new Wave
         {
             id = "quiet-guard",

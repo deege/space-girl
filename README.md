@@ -10,4 +10,4 @@ Working name for a horizontal arcade shooter. This checkout is the Unity Univers
 
 Keep the existing Unity version and do not add packages as part of setup. Steam integration and release packaging require separate direction.
 
-See the [first playable guide](Docs/FirstPlayable.md) for the entry scene, controls, development build and code map.
+For system ownership, interface contracts, and the two-stage campaign plan, see the [application design](Docs/Architecture.md).

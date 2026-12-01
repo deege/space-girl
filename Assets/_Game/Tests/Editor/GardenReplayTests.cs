@@ -14,6 +14,7 @@ namespace SpaceGirl.Tests
     {
         private GardenStageData stage;
 
+        /// <summary>Loads the authored short Garden encounter before each replay.</summary>
         [SetUp]
         public void LoadScore()
         {
@@ -24,10 +25,15 @@ namespace SpaceGirl.Tests
         private sealed class Route : IFlightInput
         {
             private readonly Func<int, FlightCommand> command;
+
+            /// <summary>Binds a scripted command sequence to the normal flight input contract.</summary>
             internal Route(Func<int, FlightCommand> command) => this.command = command;
+
+            /// <inheritdoc/>
             public FlightCommand ReadTick(int tick) => command(tick);
         }
 
+        /// <summary>Replays a hit or near miss three times and compares its tick and damage receipts.</summary>
         [TestCase(0, 2)]
         [TestCase(2, 3)]
         [TestCase(15, 3)]
@@ -48,6 +54,7 @@ namespace SpaceGirl.Tests
             }
         }
 
+        /// <summary>Checks that one collected green Prism changes the HUD and both forward bolts together.</summary>
         [Test]
         public void PickupUpgradesBothBoltsAndReadoutOnce()
         {
@@ -61,6 +68,7 @@ namespace SpaceGirl.Tests
             Assert.That(Math.Abs(bolts[0].Position.Y - bolts[1].Position.Y), Is.EqualTo(10));
         }
 
+        /// <summary>Flies into bombing range and defeats the Snaptrap before its first volley.</summary>
         [Test]
         public void StarterBombCanDestroySnaptrapBeforeItsFirstRing()
         {
@@ -74,6 +82,7 @@ namespace SpaceGirl.Tests
             Assert.That(run.Cleared, Is.True);
         }
 
+        /// <summary>Checks that a stationary pilot survives the gap in the Snaptrap’s ring.</summary>
         [Test]
         public void AimedGapIsSafeOnStarterKit()
         {
@@ -85,6 +94,7 @@ namespace SpaceGirl.Tests
             Assert.That(run.Cleared, Is.True);
         }
 
+        /// <summary>Replays the complete short route three times from a clean loadout and compares events.</summary>
         [Test]
         public void CompleteRouteStartsCleanAndRepeats()
         {
@@ -107,6 +117,7 @@ namespace SpaceGirl.Tests
             }
         }
 
+        /// <summary>Checks independent Fire and Ground Bomb cadences and their release behavior.</summary>
         [Test]
         public void WeaponsRepeatSeparatelyAndStopOnRelease()
         {
@@ -118,6 +129,7 @@ namespace SpaceGirl.Tests
                 events.Where(e => e.Contains(":Bomb:")));
         }
 
+        /// <summary>Checks normalized diagonal speed, stopping, reversal, and playfield bounds.</summary>
         [Test]
         public void FlightStopsReversesAndClampsDiagonals()
         {
@@ -134,6 +146,7 @@ namespace SpaceGirl.Tests
             Assert.That(run.Torso, Is.EqualTo(new Vector2(64, 33)));
         }
 
+        /// <summary>Steps a route until its deadline or a terminal outcome and records tick-stamped cues.</summary>
         private static List<string> Advance(GardenEncounter run, IFlightInput input, int until)
         {
             var events = new List<string>();

@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 
 namespace SpaceGirl
 {
-    /// <summary>Player entry point for Garden and its developer routes. Owns one disposable run at a time.</summary>
+    /// <summary>Owns scene adapters and the active Garden run for the player and development routes.</summary>
     [RequireComponent(typeof(UIDocument), typeof(Camera))]
     internal sealed class GardenGame : MonoBehaviour
     {
@@ -22,14 +22,13 @@ namespace SpaceGirl
         [SerializeField] private GardenArt art;
         [SerializeField] private GardenClips clips;
 
-        private GardenInput input;
-        private GardenMenu menu;
-        private GardenField field;
-        private GardenAudio sound;
+        private IGardenControls input;
+        private IGardenMenu menu;
+        private IGardenField field;
+        private IGardenAudio sound;
         private GardenStageData stageData;
         private GardenStageData activeStage, shortStageData, prismTestData;
-        private GardenEncounter run;
-        private PanelSettings panel;
+        private IGardenRun run;
         private bool flying;
         private bool captureSceneryJoins;
         private int nextSceneryCapture;
@@ -39,11 +38,10 @@ namespace SpaceGirl
         private float? timeScaleBeforePause;
         private int width, height, enteredFrame;
 
+        /// <summary>Loads the authored routes, wires the scene adapters, and opens the main menu.</summary>
         private void Start()
         {
             var document = GetComponent<UIDocument>();
-            panel = document.panelSettings;
-            var root = document.rootVisualElement;
             stageData = JsonUtility.FromJson<GardenStageData>(stage.text);
             var args = Environment.GetCommandLineArgs();
             if (Debug.isDebugBuild && Array.IndexOf(args, "-sg-scenery-tour") >= 0)
@@ -52,7 +50,7 @@ namespace SpaceGirl
                 {
                     seed = stageData.seed,
                     sections = stageData.sections,
-                    minimumTicks = 280 * GardenEncounter.Hz
+                    minimumTicks = 280 * GardenTuning.Hz
                 };
                 Application.runInBackground = true;
                 captureSceneryJoins = Array.IndexOf(args, "-sg-scenery-captures") >= 0;
@@ -61,13 +59,14 @@ namespace SpaceGirl
             prismTestData = prismTest ? JsonUtility.FromJson<GardenStageData>(prismTest.text) : null;
             activeStage = stageData;
             input = new GardenInput(controls);
-            menu = new GardenMenu(root);
+            menu = new GardenMenu(document);
             field = new GardenField(GetComponent<Camera>(), art);
             sound = new GardenAudio(gameObject, clips);
             Resize();
             MainMenu();
         }
 
+        /// <summary>Ends the current run and restores the Garden title screen.</summary>
         private void MainMenu()
         {
             RestoreClock();
@@ -75,29 +74,32 @@ namespace SpaceGirl
             sound.Section(null);
             run = null;
             field.Attract();
-            const string help = "Move   WASD / arrows / stick    •    Fire   Z / A    •    Bomb   X / pad west\nPrism   C / pad north    •    Select   Enter / pad south    •    Pause   Esc / Start";
-            if (Debug.isDebugBuild && prismTestData != null)
-                menu.Show("MIDNIGHT GARDEN", "Space Girl", help, null,
-                    ("Play", StartGarden), ("Short Garden", StartShortGarden),
-                    ("Prism Test", StartPrismTest), ("Quit", Application.Quit));
-            else
-                menu.Show("MIDNIGHT GARDEN", "Space Girl", help, null,
-                    ("Play", StartGarden), ("Quit", Application.Quit));
+            menu.MainMenu(StartGarden,
+                Debug.isDebugBuild && shortStageData != null ? StartShortGarden : null,
+                Debug.isDebugBuild && prismTestData != null ? StartPrismTest : null,
+                Application.Quit);
         }
 
+        /// <summary>Starts a fresh run on the full Midnight Garden route.</summary>
         private void StartGarden() { activeStage = stageData; NewRun(); }
+
+        /// <summary>Starts the short development encounter with its own timeline.</summary>
         private void StartShortGarden() { activeStage = shortStageData; NewRun(); }
+
+        /// <summary>Starts the development route for exercising Prism progression.</summary>
         private void StartPrismTest() { activeStage = prismTestData; NewRun(); }
 
+        /// <summary>Resets the simulation, scenery, and camera bank for the selected route.</summary>
         private void NewRun()
         {
             run = new GardenEncounter(activeStage);
-            field.BeginRun(activeStage);
+            field.BeginRun(activeStage.sections);
             nextSceneryCapture = 0;
             bank = 0;
             Resume();
         }
 
+        /// <summary>Returns control to the pilot and discards accumulated menu time.</summary>
         private void Resume()
         {
             RestoreClock();
@@ -107,11 +109,12 @@ namespace SpaceGirl
             input.EnterFlight();
             menu.Flight();
             menu.Read(run);
-            field.Render(run, bank);
+            field.Render(run.World, bank);
             sound.Mix(true);
-            sound.Section(run.Section?.id);
+            sound.Section(run.World.Section?.Id);
         }
 
+        /// <summary>Disables gameplay input and switches to the menu music level.</summary>
         private void StopFlight()
         {
             flying = false;
@@ -119,32 +122,32 @@ namespace SpaceGirl
             sound.Mix(false);
         }
 
+        /// <summary>Freezes the clock and opens the in-flight menu.</summary>
         private void Pause()
         {
             StopFlight();
             timeScaleBeforePause = Time.timeScale;
             Time.timeScale = 0;
-            menu.Show("MIDNIGHT GARDEN", "Paused", "Move   WASD / arrows / stick   •   Fire   Z / A   •   Bomb   X / pad west   •   Prism   C / pad north",
-                Resume, ("Resume", Resume), ("Retry", NewRun), ("Main Menu", MainMenu));
+            menu.Pause(Resume, NewRun, MainMenu);
         }
 
+        /// <summary>Shows the final score and loadout after defeat or stage clear.</summary>
         private void Finish()
         {
             StopFlight();
-            int seconds = run.Tick / GardenEncounter.Hz;
-            menu.Show("MIDNIGHT GARDEN", run.Cleared ? "Garden clear" : "Flight ended",
-                $"Score  {run.Score:000000}   •   Time  {seconds / 60}:{seconds % 60:00}\nPower  {run.Power} / 3   •   Kittens  {run.Kittens}   •   Prism  {run.Charges}", MainMenu,
-                ("Retry", NewRun), ("Main Menu", MainMenu));
+            menu.Results(run, run.Cleared, run.World.Tick, NewRun, MainMenu);
         }
 
+        /// <summary>Fits the world camera and UI frame to the current window.</summary>
         private void Resize()
         {
             width = Mathf.Max(1, Screen.width);
             height = Mathf.Max(1, Screen.height);
             field.Layout(width, height);
-            menu.Layout(width, height, panel);
+            menu.Layout(width, height);
         }
 
+        /// <summary>Samples one frame of input and presents the results of each elapsed simulation tick.</summary>
         private void Update()
         {
             if (width != Screen.width || height != Screen.height) Resize();
@@ -157,29 +160,23 @@ namespace SpaceGirl
             }
             if (input.CapturePressed) StartCoroutine(Capture());
             remainder += Math.Min(Time.unscaledDeltaTime, 0.2f);
-            const double step = 1.0 / GardenEncounter.Hz;
+            const double step = 1.0 / GardenTuning.Hz;
             while (remainder >= step)
             {
                 remainder -= step;
-                float y = run.Torso.Y;
+                float y = run.World.Torso.Y;
                 run.Step(input);
-                bank = Mathf.Lerp(bank, (run.Torso.Y - y) * 1.65f, 0.25f);
+                bank = Mathf.Lerp(bank, (run.World.Torso.Y - y) * 1.65f, 0.25f);
                 foreach (var evt in run.Events)
                 {
                     sound.Play(evt.Cue);
-                    field.Feedback(evt, run.Tick);
-                    if (evt.Cue == Cue.Power)
-                        menu.Notify(evt.Source == "green-power" ? $"POWER UP  •  TIER {run.Power}" :
-                            $"{evt.Source.ToUpperInvariant()} CHARGE");
-                    if (evt.Cue == Cue.PrismCycle) menu.Notify($"PRISM  •  {evt.Source.ToUpperInvariant()}");
-                    if (evt.Cue == Cue.PrismRelease) menu.Notify($"{evt.Source.ToUpperInvariant()} RELEASED");
-                    if (evt.Cue == Cue.Rescue) menu.Notify("KITTEN RESCUED");
-                    if (evt.Cue == Cue.Section || evt.Cue == Cue.BossPhase) menu.Notify(evt.Source.ToUpperInvariant());
-                    if (evt.Cue == Cue.Section) sound.Section(run.Section.id);
+                    field.Feedback(evt, run.World.Tick);
+                    menu.Feedback(evt, run);
+                    if (evt.Cue == Cue.Section) sound.Section(run.World.Section.Id);
                 }
                 if (run.Cleared || run.Hearts == 0) break;
             }
-            field.Render(run, bank);
+            field.Render(run.World, bank);
             menu.Read(run);
             if (captureSceneryJoins && activeStage == stageData) CaptureSceneryJoin();
             if (run.Cleared || run.Hearts == 0) Finish();
@@ -193,16 +190,16 @@ namespace SpaceGirl
             if (join >= field.PanoramaJoins.Count)
             {
                 if (join == field.PanoramaJoins.Count && sample == 0 &&
-                    run.Tick >= stageData.minimumTicks - 12)
+                    run.World.Tick >= stageData.minimumTicks - 12)
                 {
                     nextSceneryCapture++;
                     StartCoroutine(Capture("GardenScenery-Clearing"));
                 }
                 return;
             }
-            if (run.MiddleScroll < field.PanoramaJoins[join] + SceneryOffsets[sample]) return;
+            if (run.World.MiddleScroll < field.PanoramaJoins[join] + SceneryOffsets[sample]) return;
             nextSceneryCapture++;
-            StartCoroutine(Capture($"GardenScenery-{join + 1}-{sample + 1}-tick{run.Tick:00000}"));
+            StartCoroutine(Capture($"GardenScenery-{join + 1}-{sample + 1}-tick{run.World.Tick:00000}"));
         }
 
         /// <summary>Wait for the HUD to render before encoding. Only the next frame shows confirmation.</summary>
@@ -227,12 +224,14 @@ namespace SpaceGirl
             finally { Destroy(texture); }
         }
 
+        /// <summary>Restores the time scale saved when this run entered pause.</summary>
         private void RestoreClock()
         {
             if (timeScaleBeforePause.HasValue) Time.timeScale = timeScaleBeforePause.Value;
             timeScaleBeforePause = null;
         }
 
+        /// <summary>Restores the clock and releases the input and rendering resources owned by this scene.</summary>
         private void OnDestroy()
         {
             RestoreClock();

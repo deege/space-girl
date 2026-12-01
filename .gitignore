@@ -44,6 +44,9 @@
 ExportedObj/
 .consulo/
 *.csproj
+!/Tools/MethodDocs/MethodDocs.csproj
+/Tools/MethodDocs/bin/
+/Tools/MethodDocs/obj/
 *.unityproj
 *.sln
 *.slnx

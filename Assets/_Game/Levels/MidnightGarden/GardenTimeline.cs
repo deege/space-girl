@@ -12,6 +12,9 @@ namespace SpaceGirl
         public GardenSection[] sections;
         public int kittenCap, kittenLossPerHit, kittenFireCadence;
         public int minimumTicks;
+
+        /// <summary>Opens a fresh seeded timeline with independent cursors for this stage's tracks.</summary>
+        internal IGardenTimeline OpenTimeline() => new GardenTimeline(this);
     }
 
     // Distances use Deck playfield pixels. Timings use 60 Hz simulation ticks.
@@ -40,22 +43,58 @@ namespace SpaceGirl
         public int tick, y, speed;
     }
 
+    /// <summary>Read-only timing, music identity, and scenery values for one authored section.</summary>
+    internal interface IGardenSection
+    {
+        string Id { get; }
+        string Title { get; }
+        float SkyRate { get; }
+        int StartTick { get; }
+        int LandmarkY { get; }
+        int LandmarkSize { get; }
+        float LandmarkRate { get; }
+    }
+
     [Serializable]
-    internal sealed class GardenSection
+    internal sealed class GardenSection : IGardenSection
     {
         public string id, title;
         public int tick, landmarkY, landmarkSize;
         public float skyRate, landmarkRate;
+
+        string IGardenSection.Id => id;
+        string IGardenSection.Title => title;
+        float IGardenSection.SkyRate => skyRate;
+        int IGardenSection.StartTick => tick;
+        int IGardenSection.LandmarkY => landmarkY;
+        int IGardenSection.LandmarkSize => landmarkSize;
+        float IGardenSection.LandmarkRate => landmarkRate;
     }
 
+    /// <summary>Accepts stage spawns into the encounter that will own their movement and collisions.</summary>
     internal interface IGardenSpawns
     {
+        /// <summary>Admits a flower from its authored wave with a seeded movement phase in radians.</summary>
         void Spawn(Wave wave, float phase);
+
+        /// <summary>Admits a solid island at its authored entry point.</summary>
         void Spawn(GardenIslandData island);
+
+        /// <summary>Admits a kitten pickup on its authored flight lane.</summary>
         void Spawn(GardenRescueData rescue);
     }
 
-    internal sealed class GardenTimeline
+    /// <summary>Tick-driven stage schedule consumed by an encounter.</summary>
+    internal interface IGardenTimeline
+    {
+        bool Finished { get; }
+        IGardenSection Section { get; }
+
+        /// <summary>Dispatches all spawns and section changes due through the given simulation tick.</summary>
+        void Advance(int tick, IGardenSpawns spawns);
+    }
+
+    internal sealed class GardenTimeline : IGardenTimeline
     {
         private readonly Wave[] waves;
         private readonly GardenIslandData[] islands;
@@ -64,6 +103,7 @@ namespace SpaceGirl
         private readonly Random random;
         private int next, nextIsland, nextRescue, nextSection;
 
+        /// <summary>Starts independent cursors over the stage tracks and initializes seeded wave variation.</summary>
         internal GardenTimeline(GardenStageData stage)
         {
             waves = stage.waves ?? Array.Empty<Wave>();
@@ -73,11 +113,12 @@ namespace SpaceGirl
             random = new Random(stage.seed);
         }
 
-        internal bool Finished => next == waves.Length && nextIsland == islands.Length &&
-            nextRescue == rescues.Length;
-        internal GardenSection Section { get; private set; }
+        public bool Finished => next == waves.Length && nextIsland == islands.Length &&
+            nextRescue == rescues.Length && nextSection == sections.Length;
+        public IGardenSection Section { get; private set; }
 
-        internal void Advance(int tick, IGardenSpawns spawns)
+        /// <inheritdoc/>
+        public void Advance(int tick, IGardenSpawns spawns)
         {
             while (next < waves.Length && waves[next].tick <= tick)
                 spawns.Spawn(waves[next++], (float)(random.NextDouble() * Math.PI * 2));

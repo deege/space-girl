@@ -14,13 +14,55 @@ namespace SpaceGirl.Tests
         private sealed class Route : IFlightInput
         {
             private readonly Func<int, FlightCommand> command;
+
+            /// <summary>Binds a scripted command sequence to the normal flight input contract.</summary>
             internal Route(Func<int, FlightCommand> command) => this.command = command;
+
+            /// <inheritdoc/>
             public FlightCommand ReadTick(int tick) => command(tick);
         }
 
+        /// <summary>Loads the same full Garden timeline selected by Play.</summary>
         private static GardenStageData FullStage() => JsonUtility.FromJson<GardenStageData>(
             File.ReadAllText("Assets/_Game/Levels/MidnightGarden/MidnightGardenFull.json"));
 
+        /// <summary>Checks that an undefeated boss stays in range after its wave lifetime and clears only on a kill.</summary>
+        [TestCase(0)]
+        [TestCase(900)]
+        public void BossRemainsUntilDefeated(int holdX)
+        {
+            var wave = new Wave { id = "boss", enemy = "SolarBloom", y = 360, speed = 600,
+                holdX = holdX, health = 12, firstVolley = 999, lifetime = 2 };
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { wave } });
+            var idle = new Route(t => default);
+            for (int tick = 0; tick < 180; tick++) run.Step(idle);
+
+            Assert.That(run.Cleared, Is.False);
+            Assert.That(run.BossHealth, Is.EqualTo(wave.health));
+            Assert.That(run.World.Flowers.Single().Position.X, Is.EqualTo(holdX > 0 ? holdX : 1050));
+            var fire = new Route(t => new FlightCommand(Vector2.Zero, fire: true));
+            while (run.Tick < 300 && !run.Cleared) run.Step(fire);
+            Assert.That(run.Cleared, Is.True);
+            Assert.That(run.Events.Any(e => e.Cue == Cue.Burst && e.Source == wave.id), Is.True);
+            Assert.That(run.Score, Is.EqualTo(5000));
+        }
+
+        /// <summary>Checks that an empty combat track waits for its final authored section before clearing.</summary>
+        [Test]
+        public void ClearWaitsForLastSection()
+        {
+            var section = new GardenSection { id = "clearing", title = "Clearing", tick = 2 };
+            var run = new GardenEncounter(new GardenStageData { sections = new[] { section } });
+            var idle = new Route(t => default);
+            run.Step(idle);
+            run.Step(idle);
+            Assert.That(run.Cleared, Is.False);
+            run.Step(idle);
+            Assert.That(run.Events.Single().Source, Is.EqualTo(section.title));
+            Assert.That(run.Cleared, Is.True);
+        }
+
+        /// <summary>Checks the five ordered sections, obstacles, rescues, and final boss in the authored stage.</summary>
         [Test]
         public void FullScoreHasFiveDifferentJobsAndAReadableBoss()
         {
@@ -34,6 +76,7 @@ namespace SpaceGirl.Tests
             Assert.That(stage.waves.Last().health, Is.GreaterThan(1000));
         }
 
+        /// <summary>Compares an island collision with an open-lane route and checks for a single contact hit.</summary>
         [Test]
         public void IslandHasAnOpenLaneAndOneContactPerOverlap()
         {
@@ -54,6 +97,7 @@ namespace SpaceGirl.Tests
             Assert.That(contact.Islands.Single().Position.X, Is.LessThan(contact.Torso.X));
         }
 
+        /// <summary>Verifies that a solid island intercepts forward bolts and ground bombs.</summary>
         [Test]
         public void BoltsAndBombsImpactSolidIsland()
         {
@@ -78,6 +122,7 @@ namespace SpaceGirl.Tests
             Assert.That(run.Shots.Any(s => s.Kind == ShotKind.Bolt || s.Kind == ShotKind.Bomb), Is.False);
         }
 
+        /// <summary>Verifies that an island between the torso and an enemy intercepts its hostile seed.</summary>
         [Test]
         public void SolidIslandAlsoBlocksHostileSeedsAsCover()
         {
@@ -99,6 +144,7 @@ namespace SpaceGirl.Tests
             Assert.That(run.Hearts, Is.EqualTo(3));
         }
 
+        /// <summary>Checks continuous scroll distance and bounded speed changes across authored section markers.</summary>
         [Test]
         public void ParallaxRunsForManyScreensWithoutJumpingAtSectionChanges()
         {
@@ -124,6 +170,7 @@ namespace SpaceGirl.Tests
             Assert.That(run.MiddleScroll, Is.LessThan(run.GroundScroll));
         }
 
+        /// <summary>Checks that the final panorama eases to a stop before the artwork ends.</summary>
         [Test]
         public void CompletePanoramaSettlesBeforeItRunsOutOfArtwork()
         {
@@ -137,6 +184,7 @@ namespace SpaceGirl.Tests
             Assert.That(GardenField.PanoramaTravel(edge + 12000, panels), Is.EqualTo(edge));
         }
 
+        /// <summary>Checks follower fire against its moving muzzle and the configured loss on damage.</summary>
         [Test]
         public void RescueFiresFromItsOwnMovingOriginAndLosesOneOnDamage()
         {
@@ -151,14 +199,14 @@ namespace SpaceGirl.Tests
             while (run.Kittens == 0 && run.Tick < 800) run.Step(new Route(t => default));
             Assert.That(run.Kittens, Is.EqualTo(1));
             var origins = new List<Vector2>();
-            var seen = new HashSet<Shot>();
+            var seen = new HashSet<IShotView>();
             while (run.Tick < 735 && run.Hearts == 3)
             {
                 run.Step(new Route(t => new FlightCommand(t % 24 < 12 ? Vector2.UnitX :
                     -Vector2.UnitX, fire: true)));
                 foreach (var shot in run.Shots.Where(s => s.Kind == ShotKind.KittenBolt && seen.Add(s)))
                 {
-                    var origin = shot.Position - shot.Velocity / GardenEncounter.Hz;
+                    var origin = shot.Position - shot.Velocity / GardenTuning.Hz;
                     Assert.That(Vector2.Distance(origin, run.KittenPosition(0)), Is.LessThan(.01f));
                     origins.Add(origin);
                 }
@@ -170,6 +218,7 @@ namespace SpaceGirl.Tests
             Assert.That(run.Kittens, Is.Zero);
         }
 
+        /// <summary>Replays a starter-loadout clear through all five sections and one boss phase change.</summary>
         [Test]
         public void StarterKitCanClearSolarBloomWithoutRescuesOrPrisms()
         {

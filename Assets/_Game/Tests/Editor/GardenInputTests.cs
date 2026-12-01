@@ -7,6 +7,7 @@ namespace SpaceGirl.Tests
     /// <summary>Exercises the imported gameplay map through synthetic Input System devices.</summary>
     internal sealed class GardenInputTests : InputTestFixture
     {
+        /// <summary>Checks that holding or releasing the screenshot key produces no additional capture.</summary>
         [Test]
         public void TopRowZeroOnlyRequestsCaptureOnPress()
         {
@@ -24,6 +25,7 @@ namespace SpaceGirl.Tests
             Assert.That(input.CapturePressed, Is.True);
         }
 
+        /// <summary>Checks that a quick Prism press survives between ticks and is consumed exactly once.</summary>
         [TestCase(true)]
         [TestCase(false)]
         public void PrismReleaseUsesOneBufferedPress(bool controller)
@@ -46,6 +48,7 @@ namespace SpaceGirl.Tests
             Assert.That(input.ReadTick(3).Release, Is.False);
         }
 
+        /// <summary>Checks menu input gating, buffered taps, held weapons, and re-entry with either device.</summary>
         [TestCase(true)]
         [TestCase(false)]
         public void HeldSubmitIsGatedAndNewPressFires(bool controller)

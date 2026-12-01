@@ -10,6 +10,7 @@ namespace SpaceGirl
         internal readonly bool Bomb;
         internal readonly bool Release;
 
+        /// <summary>Captures movement and weapon intent, clamping diagonal input to unit length.</summary>
         internal FlightCommand(Vector2 movement, bool fire = false, bool bomb = false, bool release = false)
         {
             Movement = movement.LengthSquared() > 1 ? Vector2.Normalize(movement) : movement;
@@ -19,8 +20,10 @@ namespace SpaceGirl
         }
     }
 
+    /// <summary>Produces the same tick-level commands from physical controls or a recorded route.</summary>
     internal interface IFlightInput
     {
+        /// <summary>Returns the pilot command for the given zero-based simulation tick.</summary>
         FlightCommand ReadTick(int tick);
     }
 }

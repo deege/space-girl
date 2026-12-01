@@ -39,13 +39,35 @@ namespace SpaceGirl
         [Tooltip("Optional animated 3D heroine shader for the Garden playtest.")]
         public Shader flightInk;
 
+        /// <summary>Selects the painted flight frame for the current simulation tick.</summary>
         internal Sprite FlightFrame(int tick) => flightFrames is { Length: > 0 }
-            ? flightFrames[tick / (GardenEncounter.Hz / 15) % flightFrames.Length]
+            ? flightFrames[tick / (GardenTuning.Hz / 15) % flightFrames.Length]
             : null;
     }
 
+    /// <summary>World rendering and visual feedback for the Garden scene.</summary>
+    internal interface IGardenField : IDisposable
+    {
+        IReadOnlyList<float> PanoramaJoins { get; }
+
+        /// <summary>Resets actors, scenery, and pilot pose for the title screen.</summary>
+        void Attract();
+
+        /// <summary>Builds the scenery route once so section changes never reset the scroll or swap visible panels.</summary>
+        void BeginRun(IReadOnlyList<IGardenSection> sections);
+
+        /// <summary>Fits the orthographic camera to the centered 1280 × 720 playfield.</summary>
+        void Layout(int width, int height);
+
+        /// <summary>Draws the latest simulation state and retires actor visuals that have left the playfield.</summary>
+        void Render(IGardenWorldView run, float bank);
+
+        /// <summary>Creates a short-lived visual at the position of a confirmed encounter cue.</summary>
+        void Feedback(GardenEvent hit, int tick);
+    }
+
     /// <summary>Renders the Garden simulation in world space at 100 playfield pixels per Unity unit.</summary>
-    internal sealed class GardenField : IDisposable
+    internal sealed class GardenField : IGardenField
     {
         private const float Ppu = 100;
         private const int TileWidth = 640, PanoramaHeight = 540, PlayfieldWidth = 1280;
@@ -68,8 +90,9 @@ namespace SpaceGirl
         private readonly List<(SpriteRenderer mark, Vector3 size, int start, int ticks)> effects =
             new List<(SpriteRenderer, Vector3, int, int)>();
 
-        internal IReadOnlyList<float> PanoramaJoins => panoramaJoins;
+        public IReadOnlyList<float> PanoramaJoins => panoramaJoins;
 
+        /// <summary>Builds the Garden scenery, actor layers, and pilot visuals under the scene camera.</summary>
         internal GardenField(Camera camera, GardenArt art)
         {
             this.camera = camera;
@@ -104,13 +127,15 @@ namespace SpaceGirl
             Attract();
         }
 
-        internal void Layout(int width, int height)
+        /// <inheritdoc/>
+        public void Layout(int width, int height)
         {
             float scale = Mathf.Min(width / 1280f, height / 720f);
             camera.orthographicSize = height / (2f * scale * Ppu);
         }
 
-        internal void Attract()
+        /// <inheritdoc/>
+        public void Attract()
         {
             ClearActors();
             panoramaPanels.Clear();
@@ -133,31 +158,32 @@ namespace SpaceGirl
             pulse.gameObject.SetActive(false);
         }
 
-        /// <summary>Builds the scenery route once so section changes never reset the scroll or swap visible panels.</summary>
-        internal void BeginRun(GardenStageData stage)
+        /// <inheritdoc/>
+        public void BeginRun(IReadOnlyList<IGardenSection> sections)
         {
             ClearActors();
             panoramaPanels.Clear();
             panoramaJoins.Clear();
             panoramaSections.Clear();
-            if (stage.sections != null && art.panoramas != null)
+            if (sections != null && art.panoramas != null)
             {
-                foreach (var section in stage.sections)
+                foreach (var section in sections)
                 {
-                    var panorama = Array.Find(art.panoramas, candidate => candidate.sectionId == section.id);
+                    var panorama = Array.Find(art.panoramas, candidate => candidate.sectionId == section.Id);
                     if (panorama?.panels is not { Length: > 0 }) break;
                     if (panoramaPanels.Count > 0)
                         panoramaJoins.Add(panoramaPanels.Count * TileWidth - PlayfieldWidth / 2);
-                    panoramaSections.Add(section.id);
+                    panoramaSections.Add(section.Id);
                     panoramaPanels.AddRange(panorama.panels);
                 }
             }
-            completePanorama = panoramaPanels.Count > 0 && panoramaSections.Count == stage.sections.Length;
+            completePanorama = panoramaPanels.Count > 0 && panoramaSections.Count == sections.Count;
             var backdrop = panoramaPanels.Count > 0 && art.sky ? art.sky : art.landscape;
             scenery.sprite = backdrop ? backdrop : square;
         }
 
-        internal void ClearActors()
+        /// <summary>Removes actor and impact visuals and resets the cape for a fresh run.</summary>
+        private void ClearActors()
         {
             foreach (var actor in actors.Values) Remove(actor);
             actors.Clear();
@@ -166,19 +192,21 @@ namespace SpaceGirl
             flightCape.Clear();
         }
 
+        /// <summary>Places and banks the pilot around the torso pivot and samples the current flight pose.</summary>
         private void SetPilot(float x, float y, float bank, int tick, bool blink = false)
         {
             pilot.localPosition = At(x, y);
             pilot.localRotation = Quaternion.Euler(0, 0, -bank);
-            flightRig?.Pose(tick, bank);
+            flightRig?.Pose(tick, bank, visible: !blink);
             var frame = art.FlightFrame(tick);
             player.sprite = frame ? frame : square;
         }
 
-        internal void Render(GardenEncounter run, float bank)
+        /// <inheritdoc/>
+        public void Render(IGardenWorldView run, float bank)
         {
             // The camera carries the playfield forward through world space.
-            camera.transform.position = cameraStart + Vector3.right * (run.Tick * 4.4f / GardenEncounter.Hz);
+            camera.transform.position = cameraStart + Vector3.right * (run.Tick * 4.4f / GardenTuning.Hz);
             hitbox.enabled = true;
             visible.Clear();
             var section = run.Section;
@@ -187,13 +215,13 @@ namespace SpaceGirl
             ScrollTiles(middleTiles, 600, run.MiddleScroll);
             ScrollPanorama(completePanorama ? PanoramaTravel(run.MiddleScroll, panoramaPanels.Count) : run.MiddleScroll);
             ScrollTiles(groundTiles, 675, run.GroundScroll);
-            bool showLandmark = section != null && !panoramaSections.Contains(section.id);
+            bool showLandmark = section != null && !panoramaSections.Contains(section.Id);
             landmark.gameObject.SetActive(showLandmark);
             if (showLandmark)
             {
-                landmark.transform.localPosition = At(1320 - (run.Tick - section.tick) * section.landmarkRate * 2.5f,
-                    section.landmarkY);
-                Size(landmark, section.landmarkSize, section.landmarkSize * 3 / 5);
+                landmark.transform.localPosition = At(1320 - (run.Tick - section.StartTick) * section.LandmarkRate * 2.5f,
+                    section.LandmarkY);
+                Size(landmark, section.LandmarkSize, section.LandmarkSize * 3 / 5);
             }
             bool blink = run.Protected && run.Tick % 16 < 8;
             SetPilot(run.Torso.X, run.Torso.Y, bank, run.Tick, blink);
@@ -203,19 +231,19 @@ namespace SpaceGirl
             player.color = tint;
             foreach (var flower in run.Flowers)
             {
-                int remaining = flower.NextVolley - flower.Age;
+                int remaining = flower.TicksUntilVolley;
                 float tell = Mathf.Clamp01(1 - remaining / 30f);
-                bool biting = remaining <= 30 || flower.Age >= flower.Wave.firstVolley && remaining > flower.Wave.repeat - 12;
+                bool biting = remaining <= 30 || flower.TicksSinceVolley < 12;
                 Sprite sprite = flower.Boss ? art.solarBloom : flower.Rooted ?
                     (biting || !art.snaptrapRest ? art.snaptrap : art.snaptrapRest) : art.petal;
-                var mark = Actor(flower, flower.Wave.enemy, sprite, flower.Rooted ? 93 : 60,
+                var mark = Actor(flower, flower.Enemy, sprite, flower.Rooted ? 93 : 60,
                     flower.Rooted ? 104 : 57, 10, flower.Rooted ? new Color32(250, 135, 98, 255) : new Color32(255, 197, 55, 255));
                 mark.transform.localPosition = At(flower.Position.X, flower.Position.Y);
                 if (flower.Boss)
                 {
                     mark.sprite = sprite ? sprite : square;
-                    Size(mark, 190, 190, flower.Health <= flower.MaxHealth / 2 ? 1.12f : 1);
-                    mark.color = flower.Health <= flower.MaxHealth / 2 ? new Color32(255, 210, 168, 255) : Color.white;
+                    Size(mark, 190, 190, flower.InSecondPhase ? 1.12f : 1);
+                    mark.color = flower.InSecondPhase ? new Color32(255, 210, 168, 255) : Color.white;
                 }
                 else if (flower.Rooted) mark.sprite = sprite ? sprite : square;
                 else
@@ -226,8 +254,8 @@ namespace SpaceGirl
             }
             foreach (var island in run.Islands)
             {
-                var mark = Actor(island, "Solid floating island", art.island, island.Data.width,
-                    island.Data.height, 12, new Color32(230, 222, 184, 255));
+                var mark = Actor(island, "Solid floating island", art.island, island.Width,
+                    island.Height, 12, new Color32(230, 222, 184, 255));
                 mark.transform.localPosition = At(island.Position.X, island.Position.Y);
             }
             foreach (var rescue in run.Rescues)
@@ -304,7 +332,8 @@ namespace SpaceGirl
             }
         }
 
-        internal void Feedback(GardenEvent hit, int tick)
+        /// <inheritdoc/>
+        public void Feedback(GardenEvent hit, int tick)
         {
             if (hit.Cue == Cue.Fire || hit.Cue == Cue.Bomb || hit.Cue == Cue.Volley || hit.Cue == Cue.PrismCycle) return;
             int size = hit.Cue == Cue.Impact ? 26 : hit.Cue == Cue.Land ? 110 : hit.Cue == Cue.Terrain ? 46 : 65;
@@ -315,6 +344,7 @@ namespace SpaceGirl
             effects.Add((mark, mark.transform.localScale, tick, hit.Cue == Cue.Impact ? 9 : 16));
         }
 
+        /// <summary>Reuses the sprite for a live actor identity or creates it on first appearance.</summary>
         private SpriteRenderer Actor(object key, string name, Sprite sprite, int w, int h, int order, Color fallback)
         {
             visible.Add(key);
@@ -324,6 +354,7 @@ namespace SpaceGirl
             return mark;
         }
 
+        /// <summary>Creates the reusable sprite strip for one scrolling scenery layer.</summary>
         private SpriteRenderer[] CreateTiles(string name, Sprite sprite, int height, int order)
         {
             var tiles = new SpriteRenderer[4];
@@ -333,6 +364,7 @@ namespace SpaceGirl
             return tiles;
         }
 
+        /// <summary>Positions the reusable tiles at the layer’s wrapped horizontal offset.</summary>
         private static void ScrollTiles(SpriteRenderer[] tiles, float y, float scroll)
         {
             float wrapped = scroll % TileWidth;
@@ -370,6 +402,7 @@ namespace SpaceGirl
             return start + ease * fraction * (2 - fraction);
         }
 
+        /// <summary>Creates a sized sprite with the requested sorting order and a fallback for missing artwork.</summary>
         private SpriteRenderer Mark(Transform parent, string name, Sprite sprite, int w, int h, int order, Color fallback)
         {
             var mark = Child(parent, name).gameObject.AddComponent<SpriteRenderer>();
@@ -381,6 +414,7 @@ namespace SpaceGirl
             return mark;
         }
 
+        /// <summary>Scales a sprite to its target dimensions in playfield pixels.</summary>
         private static void Size(SpriteRenderer mark, int w, int h, float scale = 1)
         {
             var sprite = mark.sprite;
@@ -388,6 +422,7 @@ namespace SpaceGirl
             mark.transform.localScale = new Vector3(w * units / sprite.rect.width, h * units / sprite.rect.height, 1);
         }
 
+        /// <summary>Creates a named child using the parent’s local coordinate system.</summary>
         private static Transform Child(Transform parent, string name)
         {
             var child = new GameObject(name).transform;
@@ -395,14 +430,17 @@ namespace SpaceGirl
             return child;
         }
 
+        /// <summary>Converts top-left playfield pixels to centered Unity world units.</summary>
         private static Vector3 At(float x, float y) => new Vector3((x - 640) / Ppu, (360 - y) / Ppu);
 
+        /// <summary>Hides a sprite immediately and schedules its GameObject for destruction.</summary>
         private static void Remove(SpriteRenderer mark)
         {
             mark.gameObject.SetActive(false);
             Object.Destroy(mark.gameObject);
         }
 
+        /// <summary>Releases the meshes, material, and fallback sprite created for this field.</summary>
         public void Dispose()
         {
             flightRig?.Dispose();

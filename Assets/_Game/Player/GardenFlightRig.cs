@@ -20,6 +20,7 @@ namespace SpaceGirl
         private readonly Material material;
         private readonly MaterialPropertyBlock tint = new();
 
+        /// <summary>Builds the articulated pilot around the torso pivot with shared meshes and ink material.</summary>
         internal GardenFlightRig(Transform parent, Shader shader)
         {
             root = Joint(parent, "Garden 3D flight rig", Vector3.zero);
@@ -41,6 +42,7 @@ namespace SpaceGirl
             Arm(farArm, 1);
         }
 
+        /// <summary>Builds the suit, collar, and chest badge around the torso.</summary>
         private void MakeSuit()
         {
             Part(root, "Teal flight suit", Teal, V(-.125f, -.012f), V(.275f, .121f, .106f), -10);
@@ -53,6 +55,7 @@ namespace SpaceGirl
             Part(root, "Ivory exhaust cuff", Cream, V(-.36f, .122f, .035f), V(.038f, .057f, .093f), -14);
         }
 
+        /// <summary>Attaches facial details and helmet parts to the animated head pivot.</summary>
         private void MakeHead()
         {
             Part(head, "Face", Skin, V(.044f, .016f, -.018f), V(.115f, .118f, .090f), -22);
@@ -66,6 +69,7 @@ namespace SpaceGirl
             Part(head, "Copper ear cap", Coral, V(-.075f, .026f, -.110f), V(.035f, .045f, .026f), 12);
         }
 
+        /// <summary>Builds the glove and sleeve along the chosen shoulder direction.</summary>
         private void Arm(Transform shoulder, int direction)
         {
             Limb(shoulder, "Shirt sleeve", Teal, V(0, 0), V(.16f * direction, .01f), .058f);
@@ -75,6 +79,7 @@ namespace SpaceGirl
                 -8 * direction);
         }
 
+        /// <summary>Builds a leg and returns its knee pivot for flight animation.</summary>
         private Transform Leg(bool near)
         {
             float z = near ? -.054f : .054f;
@@ -89,7 +94,8 @@ namespace SpaceGirl
             return joint;
         }
 
-        internal void Pose(int tick, float bank, bool visible = true)
+        /// <summary>Samples the flight pose at the given tick and applies bank and visibility to the rig.</summary>
+        internal void Pose(int tick, float bank, bool visible)
         {
             root.gameObject.SetActive(visible);
             float beat = tick * .075f;
@@ -103,6 +109,7 @@ namespace SpaceGirl
             farKnee.localRotation = Quaternion.Euler(0, follow * 5, drift * 5);
         }
 
+        /// <summary>Places a rounded limb segment between two local-space endpoints.</summary>
         private void Limb(Transform parent, string name, Color32 color, Vector3 a, Vector3 b, float width)
         {
             var d = b - a;
@@ -110,6 +117,7 @@ namespace SpaceGirl
                 Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg);
         }
 
+        /// <summary>Creates a colored mesh part that shares the rig material.</summary>
         private Transform Part(Transform parent, string name, Color32 color, Vector3 point,
             Vector3 size, float angle = 0, Mesh shape = null)
         {
@@ -127,6 +135,7 @@ namespace SpaceGirl
             return part;
         }
 
+        /// <summary>Builds the rounded body mesh or the tubular helmet rim.</summary>
         private static Mesh RoundMesh(bool ring)
         {
             const int u = 32, v = 16;
@@ -151,6 +160,7 @@ namespace SpaceGirl
             return mesh;
         }
 
+        /// <summary>Builds the five-point chest badge as a triangle fan.</summary>
         private static Mesh BadgeMesh()
         {
             var points = new Vector3[11];
@@ -167,6 +177,7 @@ namespace SpaceGirl
             return mesh;
         }
 
+        /// <summary>Creates a named local-space pivot for articulated parts.</summary>
         private static Transform Joint(Transform parent, string name, Vector3 offset)
         {
             var node = new GameObject(name).transform;
@@ -175,8 +186,10 @@ namespace SpaceGirl
             return node;
         }
 
+        /// <summary>Creates a rig-space point with an optional depth offset.</summary>
         private static Vector3 V(float x, float y, float z = 0) => new(x, y, z);
 
+        /// <summary>Destroys the rig hierarchy and the runtime meshes and ink material it owns.</summary>
         public void Dispose()
         {
             Object.Destroy(root.gameObject);
