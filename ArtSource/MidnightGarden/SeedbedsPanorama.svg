@@ -2,7 +2,7 @@
   <title>Open Seedbeds panorama</title>
   <desc>Six consecutive 640 pixel panels. Long terraces lead through the Moon Gate to the suspended gardens.</desc>
   <defs>
-    <linearGradient id="low-ink" x2="0" y2="1">
+    <linearGradient id="low-ink" x1="0" x2="0" y1="375" y2="540" gradientUnits="userSpaceOnUse">
       <stop stop-color="#35384f"/>
       <stop offset="1" stop-color="#233b47"/>
     </linearGradient>

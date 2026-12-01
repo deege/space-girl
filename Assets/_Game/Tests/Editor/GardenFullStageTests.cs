@@ -106,16 +106,35 @@ namespace SpaceGirl.Tests
                 waves = new[] { new Wave { id = "keep-alive", tick = 18000, enemy = "PetalPunk",
                     y = 620, speed = 120, firstVolley = 999, repeat = 999, lifetime = 500 } } };
             var run = new GardenEncounter(stage);
-            float previous = 0;
+            float previous = 0, speed = 0, skyPhase = 0;
+            var input = new Route(t => default);
             while (run.Tick < 16800)
             {
-                run.Step(new Route(t => default));
-                Assert.That(run.MiddleScroll - previous, Is.InRange(.8f, 1.3f));
+                run.Step(input);
+                float step = run.MiddleScroll - previous;
+                Assert.That(step, Is.InRange(.8f, 1.3f));
+                if (run.Tick > 1) Assert.That(Math.Abs(step - speed), Is.LessThan(.008f));
+                Assert.That(run.SkyPhase - skyPhase, Is.InRange(.001f, .006f));
+                speed = step;
+                skyPhase = run.SkyPhase;
                 previous = run.MiddleScroll;
             }
             Assert.That(run.GroundScroll, Is.GreaterThan(1280 * 30));
             Assert.That(run.FarScroll, Is.LessThan(run.MiddleScroll));
             Assert.That(run.MiddleScroll, Is.LessThan(run.GroundScroll));
+        }
+
+        [Test]
+        public void CompletePanoramaSettlesBeforeItRunsOutOfArtwork()
+        {
+            const int panels = 30;
+            const float edge = 17920;
+            float before = GardenField.PanoramaTravel(edge - 640, panels);
+            float middle = GardenField.PanoramaTravel(edge, panels);
+            Assert.That(before, Is.EqualTo(edge - 640));
+            Assert.That(middle, Is.InRange(before, edge - 1));
+            Assert.That(GardenField.PanoramaTravel(edge + 640, panels), Is.EqualTo(edge));
+            Assert.That(GardenField.PanoramaTravel(edge + 12000, panels), Is.EqualTo(edge));
         }
 
         [Test]

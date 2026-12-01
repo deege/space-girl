@@ -32,11 +32,13 @@ namespace SpaceGirl
         private int lastPrismCycleTick = -1;
         private int pulseStarted = -1;
         private Vector2 pulseOrigin;
+        private float middleRate, groundStep = 2.5f;
 
         internal GardenEncounter(GardenStageData stage)
         {
             this.stage = stage;
             timeline = new GardenTimeline(stage);
+            middleRate = Math.Max(.35f, stage.sections is { Length: > 0 } ? stage.sections[0].landmarkRate : .4f);
         }
         internal IReadOnlyList<Flower> Flowers => flowers;
         internal IReadOnlyList<Shot> Shots => shots;
@@ -57,6 +59,7 @@ namespace SpaceGirl
         internal float FarScroll { get; private set; }
         internal float MiddleScroll { get; private set; }
         internal float GroundScroll { get; private set; }
+        internal float SkyPhase { get; private set; }
         internal bool Protected => Tick < protectedUntil;
         internal bool Cleared { get; private set; }
         public int Hearts { get; private set; } = 3;
@@ -77,10 +80,7 @@ namespace SpaceGirl
             timeline.Advance(Tick, this);
             if (timeline.Section != previousSection && timeline.Section != null)
                 CueAt(Cue.Section, Torso, timeline.Section.title);
-            float middleRate = Math.Max(.35f, timeline.Section?.landmarkRate ?? .4f);
-            FarScroll += 2.5f * Math.Max(.15f, middleRate * .45f);
-            MiddleScroll += 2.5f * middleRate;
-            GroundScroll += Boss != null ? .35f : 2.5f;
+            AdvanceScenery();
             Torso = Vector2.Clamp(Torso + command.Movement * (430f / Hz),
                 new Vector2(64, 33), new Vector2(1237, 686));
             FireWeapons(command);
@@ -90,9 +90,23 @@ namespace SpaceGirl
             MoveShots();
             MovePrism();
             MoveRescues();
-            Cleared = Hearts > 0 && timeline.Finished && flowers.Count == 0 &&
+            Cleared = Hearts > 0 && Tick >= stage.minimumTicks - 1 && timeline.Finished && flowers.Count == 0 &&
                 !shots.Exists(s => s.Kind == ShotKind.Seed) && !Prism.HasValue;
             Tick++;
+        }
+
+        /// <summary>Accumulates visual travel and changes layer speeds gradually across stage markers.</summary>
+        private void AdvanceScenery()
+        {
+            float targetRate = Math.Max(.35f, timeline.Section?.landmarkRate ?? .4f);
+            middleRate += Math.Clamp(targetRate - middleRate, -.002f, .002f);
+            FarScroll += 2.5f * Math.Max(.15f, middleRate * .45f);
+            MiddleScroll += 2.5f * middleRate;
+            SkyPhase += (timeline.Section?.skyRate ?? .02f) / 7f;
+
+            float targetGroundStep = Boss != null ? .35f : 2.5f;
+            groundStep += Math.Clamp(targetGroundStep - groundStep, -.04f, .04f);
+            GroundScroll += groundStep;
         }
 
         void IGardenSpawns.Spawn(Wave wave, float phase) => flowers.Add(new Flower(wave, phase));

@@ -48,13 +48,15 @@ namespace SpaceGirl
     internal sealed class GardenField : IDisposable
     {
         private const float Ppu = 100;
-        private const int TileWidth = 640, PanoramaHeight = 540;
+        private const int TileWidth = 640, PanoramaHeight = 540, PlayfieldWidth = 1280;
         private readonly Camera camera;
         private readonly Transform world, pilot;
         private readonly SpriteRenderer player, prize, scenery, landmark, hitbox, pulse;
         private readonly SpriteRenderer[] farTiles, middleTiles, panoramaTiles, groundTiles;
         private readonly List<Sprite> panoramaPanels = new List<Sprite>();
+        private readonly List<float> panoramaJoins = new List<float>();
         private readonly HashSet<string> panoramaSections = new HashSet<string>();
+        private bool completePanorama;
         private readonly GardenArt art;
         private readonly Sprite square;
         private readonly FlightCape flightCape;
@@ -65,6 +67,8 @@ namespace SpaceGirl
         private readonly List<object> expired = new List<object>();
         private readonly List<(SpriteRenderer mark, Vector3 size, int start, int ticks)> effects =
             new List<(SpriteRenderer, Vector3, int, int)>();
+
+        internal IReadOnlyList<float> PanoramaJoins => panoramaJoins;
 
         internal GardenField(Camera camera, GardenArt art)
         {
@@ -110,7 +114,9 @@ namespace SpaceGirl
         {
             ClearActors();
             panoramaPanels.Clear();
+            panoramaJoins.Clear();
             panoramaSections.Clear();
+            completePanorama = false;
             ScrollPanorama(0);
             camera.transform.position = cameraStart;
             scenery.sprite = art.landscape ? art.landscape : square;
@@ -132,6 +138,7 @@ namespace SpaceGirl
         {
             ClearActors();
             panoramaPanels.Clear();
+            panoramaJoins.Clear();
             panoramaSections.Clear();
             if (stage.sections != null && art.panoramas != null)
             {
@@ -139,10 +146,13 @@ namespace SpaceGirl
                 {
                     var panorama = Array.Find(art.panoramas, candidate => candidate.sectionId == section.id);
                     if (panorama?.panels is not { Length: > 0 }) break;
+                    if (panoramaPanels.Count > 0)
+                        panoramaJoins.Add(panoramaPanels.Count * TileWidth - PlayfieldWidth / 2);
                     panoramaSections.Add(section.id);
                     panoramaPanels.AddRange(panorama.panels);
                 }
             }
+            completePanorama = panoramaPanels.Count > 0 && panoramaSections.Count == stage.sections.Length;
             var backdrop = panoramaPanels.Count > 0 && art.sky ? art.sky : art.landscape;
             scenery.sprite = backdrop ? backdrop : square;
         }
@@ -172,10 +182,10 @@ namespace SpaceGirl
             hitbox.enabled = true;
             visible.Clear();
             var section = run.Section;
-            scenery.transform.localPosition = At(640 - 11 * Mathf.Sin(run.Tick * (section?.skyRate ?? .02f) / 7f), 360);
+            scenery.transform.localPosition = At(640 - 11 * Mathf.Sin(run.SkyPhase), 360);
             ScrollTiles(farTiles, 560, run.FarScroll);
             ScrollTiles(middleTiles, 600, run.MiddleScroll);
-            ScrollPanorama(run.MiddleScroll);
+            ScrollPanorama(completePanorama ? PanoramaTravel(run.MiddleScroll, panoramaPanels.Count) : run.MiddleScroll);
             ScrollTiles(groundTiles, 675, run.GroundScroll);
             bool showLandmark = section != null && !panoramaSections.Contains(section.id);
             landmark.gameObject.SetActive(showLandmark);
@@ -346,6 +356,18 @@ namespace SpaceGirl
                 tile.color = Color.white;
                 Size(tile, TileWidth, PanoramaHeight);
             }
+        }
+
+        /// <summary>Eases onto the final vista and keeps it framed during a long boss fight.</summary>
+        internal static float PanoramaTravel(float scroll, int panelCount)
+        {
+            int limit = Mathf.Max(0, panelCount * TileWidth - PlayfieldWidth);
+            float ease = Mathf.Min(TileWidth, limit);
+            if (ease == 0) return 0;
+            float start = limit - ease;
+            if (scroll <= start) return scroll;
+            float fraction = Mathf.Clamp01((scroll - start) / (2 * ease));
+            return start + ease * fraction * (2 - fraction);
         }
 
         private SpriteRenderer Mark(Transform parent, string name, Sprite sprite, int w, int h, int order, Color fallback)

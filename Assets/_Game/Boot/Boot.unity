@@ -346,6 +346,31 @@ MonoBehaviour:
       - {fileID: 21300000, guid: 95ff7f15b6c741f6a5930e4b80814295, type: 3}
       - {fileID: 21300000, guid: 88f5feafbfec46898529fd7de81ab1f4, type: 3}
       - {fileID: 21300000, guid: 6004ae8faa6d4586a17becfc34d91d47, type: 3}
+    - sectionId: canopy
+      panels:
+      - {fileID: 21300000, guid: 1a0e29085e1b422592776f962d35b837, type: 3}
+      - {fileID: 21300000, guid: 14f21579900d49a0b6b041e4aba7f73a, type: 3}
+      - {fileID: 21300000, guid: 2381c3d8283942bf93c12cf8e546883c, type: 3}
+      - {fileID: 21300000, guid: a07cbebf21384c2bb37f427e2e8add22, type: 3}
+      - {fileID: 21300000, guid: 4e11778ab2bd43d1ba56a340fcc68845, type: 3}
+    - sectionId: fissure
+      panels:
+      - {fileID: 21300000, guid: cfdfba9f21944687810208f95d75e750, type: 3}
+      - {fileID: 21300000, guid: fc0990ad673b4422b240161d6980e7dc, type: 3}
+      - {fileID: 21300000, guid: 39db92400f9c4f22867273adc34d4a7a, type: 3}
+      - {fileID: 21300000, guid: 3adb46ca90904057a63585ef85702cd8, type: 3}
+      - {fileID: 21300000, guid: 24fadd7013214f7db89a7c6739e6a399, type: 3}
+      - {fileID: 21300000, guid: 7492622ee85146fb945fbb75d02ec783, type: 3}
+      - {fileID: 21300000, guid: 500b69fd693a4c32be22381884c00737, type: 3}
+    - sectionId: clearing
+      panels:
+      - {fileID: 21300000, guid: 55d20fea8bc7481e9c0eb81712bc58c6, type: 3}
+      - {fileID: 21300000, guid: 6f24711556ad40118abffd8c4e73c61d, type: 3}
+      - {fileID: 21300000, guid: 0b2469a55bc84971a3a7def6cab17f1d, type: 3}
+      - {fileID: 21300000, guid: cdfa05112ddb48df9b3681576592b20d, type: 3}
+      - {fileID: 21300000, guid: 365c6104339042efa5655a03127bfb8d, type: 3}
+      - {fileID: 21300000, guid: f69421a3148b45428c254aa78daf1251, type: 3}
+      - {fileID: 21300000, guid: fb18466c032b47c897afe180dc497dca, type: 3}
     bolt: {fileID: 21300000, guid: b4aaf376757c4c048c9c2906c360132c, type: 3}
     bomb: {fileID: 21300000, guid: 4ec8a94d15dd46699c3599c3c1c82a3d, type: 3}
     seed: {fileID: 21300000, guid: 67caca6c012a4b81984b5c46dd65debc, type: 3}

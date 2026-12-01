@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4480" height="540" viewBox="0 0 4480 540">
+  <title>Solar Bloom Clearing panorama</title>
+  <desc>Seven panels. Pale terraces open into a broad sunken garden with a carved solar dais and a quiet landing view.</desc>
+  <defs>
+    <linearGradient id="ink" x1="0" x2="0" y1="375" y2="540" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#35384f"/><stop offset="1" stop-color="#233b47"/>
+    </linearGradient>
+    <g id="bloom-column">
+      <path d="M-61 0h122l-14-16H34L22-99l13-20-22-19h-26l-22 19 13 20-12 83h-13Z" fill="#4a4a60"/>
+      <path d="M-28-16 0-98l28 82m-15-94h-26m-14 30h54m-70 62h86" stroke="#656074" stroke-width="3" fill="none"/>
+      <path d="M-24-123q9-26 24-30 15 4 24 30l-24 16Z" fill="#625768"/>
+    </g>
+    <g id="petal-window">
+      <path d="M0 0q-28-22-27-55 4-30 27-54 23 24 27 54 1 33-27 55Z" fill="#525367"/>
+      <path d="M0-4v-93M0-15l-16-28M0-30l17-34" stroke="#777184" stroke-width="2" fill="none" opacity=".7"/>
+    </g>
+  </defs>
+  <path d="M0 330Q167 312 320 329T640 356Q778 368 960 344T1280 345Q1446 350 1600 335T1920 353Q2105 364 2240 351T2560 350Q2718 339 2880 360T3200 365Q3348 367 3520 348T3840 348Q3982 339 4160 348T4480 339V540H0Z" fill="#33364d" opacity=".88"/>
+  <path d="M0 415Q173 438 320 410T640 405Q815 412 960 393T1280 418Q1455 437 1600 425T1920 411Q2069 412 2240 428T2560 438Q2746 427 2880 423T3200 431Q3370 440 3520 431T3840 427Q3990 424 4160 425T4480 428V540H0Z" fill="url(#ink)"/>
+  <g id="entrance-terraces">
+    <path d="M297 482q178-54 309-49 148 7 298-34 108-27 250-29l43 15q-148 3-275 34-171 38-307 30-111 1-264 48Z" fill="#4e4a62"/>
+    <path d="M467 498q107-29 210-24 132 1 267-44 144-42 347-23l50 17q-221-17-371 23-170 47-282 39-125 0-171 19Z" fill="#485264"/>
+    <path d="M346 480q139-43 251-40m243 1q175-53 351-57m-161 67q152-55 313-23" fill="none" stroke="#6a657c" stroke-width="3" opacity=".72"/>
+    <use href="#bloom-column" transform="translate(823 430) scale(.81)"/>
+    <use href="#bloom-column" transform="translate(1154 389) scale(.67)"/>
+    <use href="#bloom-column" transform="translate(1382 432) scale(.9)"/>
+  </g>
+  <g id="solar-dais" transform="translate(2425 451)">
+    <ellipse rx="418" ry="50" fill="#414a60"/>
+    <ellipse rx="359" ry="37" fill="#535166"/>
+    <ellipse rx="304" ry="28" fill="#403f55" stroke="#696278" stroke-width="3"/>
+    <ellipse rx="202" ry="18" fill="none" stroke="#6e6172" stroke-width="2"/>
+    <path d="M-351 8q151 39 351 37T339 9M-244 9Q-105 35 0 34T245 9M-109-5 0-19l109 14L0 6Z" stroke="#75697a" stroke-width="2.5" fill="none" opacity=".7"/>
+    <path d="M-351-5q24-44 73-82m-27 65q-7-40 18-68m633 89q-18-46-63-84m22 64q9-40-17-76" stroke="#4c5968" stroke-width="4" fill="none"/>
+    <use href="#petal-window" transform="translate(-264 -8) rotate(-22) scale(.58)"/>
+    <use href="#petal-window" transform="translate(265 -7) rotate(22) scale(.58)"/>
+  </g>
+  <g id="resting-banks">
+    <path d="M3020 476q233-19 346-72 84-33 174-29l124 19q-175 2-270 51-127 46-307 50Z" fill="#464d62"/>
+    <path d="M3568 475q221-21 370-61 93-20 236 2l129 49q-167-31-301-24-130 44-293 54Z" fill="#454f60"/>
+    <path d="M3199 461q149-23 266-73m162 88q187-24 324-47m102-9q124 0 226 35" fill="none" stroke="#656476" stroke-width="2.8"/>
+    <use href="#bloom-column" transform="translate(3483 409) scale(.82)"/>
+    <use href="#bloom-column" transform="translate(3816 460) scale(.61)"/>
+    <use href="#petal-window" transform="translate(4034 446) rotate(15) scale(.68)"/>
+  </g>
+  <path d="M0 499Q164 501 320 484T640 499Q840 489 960 502T1280 493Q1437 486 1600 502T1920 502Q2091 488 2240 510T2560 504Q2730 509 2880 498T3200 504Q3351 505 3520 496T3840 493Q3995 489 4160 502T4480 499V540H0Z" fill="#233d48"/>
+</svg>

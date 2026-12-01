@@ -31,6 +31,9 @@ namespace SpaceGirl
         private GardenEncounter run;
         private PanelSettings panel;
         private bool flying;
+        private bool captureSceneryJoins;
+        private int nextSceneryCapture;
+        private static readonly int[] SceneryOffsets = { -160, 0, 160 };
         private double remainder;
         private float bank;
         private float? timeScaleBeforePause;
@@ -42,6 +45,18 @@ namespace SpaceGirl
             panel = document.panelSettings;
             var root = document.rootVisualElement;
             stageData = JsonUtility.FromJson<GardenStageData>(stage.text);
+            var args = Environment.GetCommandLineArgs();
+            if (Debug.isDebugBuild && Array.IndexOf(args, "-sg-scenery-tour") >= 0)
+            {
+                stageData = new GardenStageData
+                {
+                    seed = stageData.seed,
+                    sections = stageData.sections,
+                    minimumTicks = 280 * GardenEncounter.Hz
+                };
+                Application.runInBackground = true;
+                captureSceneryJoins = Array.IndexOf(args, "-sg-scenery-captures") >= 0;
+            }
             shortStageData = shortStage ? JsonUtility.FromJson<GardenStageData>(shortStage.text) : null;
             prismTestData = prismTest ? JsonUtility.FromJson<GardenStageData>(prismTest.text) : null;
             activeStage = stageData;
@@ -78,6 +93,7 @@ namespace SpaceGirl
         {
             run = new GardenEncounter(activeStage);
             field.BeginRun(activeStage);
+            nextSceneryCapture = 0;
             bank = 0;
             Resume();
         }
@@ -165,11 +181,32 @@ namespace SpaceGirl
             }
             field.Render(run, bank);
             menu.Read(run);
+            if (captureSceneryJoins && activeStage == stageData) CaptureSceneryJoin();
             if (run.Cleared || run.Hearts == 0) Finish();
         }
 
+        /// <summary>Saves the approach, center, and exit of each authored panorama join in a scenery tour.</summary>
+        private void CaptureSceneryJoin()
+        {
+            int join = nextSceneryCapture / SceneryOffsets.Length;
+            int sample = nextSceneryCapture % SceneryOffsets.Length;
+            if (join >= field.PanoramaJoins.Count)
+            {
+                if (join == field.PanoramaJoins.Count && sample == 0 &&
+                    run.Tick >= stageData.minimumTicks - 12)
+                {
+                    nextSceneryCapture++;
+                    StartCoroutine(Capture("GardenScenery-Clearing"));
+                }
+                return;
+            }
+            if (run.MiddleScroll < field.PanoramaJoins[join] + SceneryOffsets[sample]) return;
+            nextSceneryCapture++;
+            StartCoroutine(Capture($"GardenScenery-{join + 1}-{sample + 1}-tick{run.Tick:00000}"));
+        }
+
         /// <summary>Wait for the HUD to render before encoding. Only the next frame shows confirmation.</summary>
-        private IEnumerator Capture()
+        private IEnumerator Capture(string sceneryCapture = null)
         {
             yield return new WaitForEndOfFrame();
             var texture = ScreenCapture.CaptureScreenshotAsTexture();
@@ -177,9 +214,10 @@ namespace SpaceGirl
             {
                 var folder = Path.Combine(Application.persistentDataPath, "Screenshots");
                 Directory.CreateDirectory(folder);
-                var filename = $"MidnightGarden-{DateTime.Now:yyyyMMdd-HHmmss-fff}-{Time.frameCount}.png";
+                var prefix = sceneryCapture ?? "MidnightGarden";
+                var filename = $"{prefix}-{DateTime.Now:yyyyMMdd-HHmmss-fff}-{Time.frameCount}.png";
                 File.WriteAllBytes(Path.Combine(folder, filename), texture.EncodeToPNG());
-                menu.Notify("SCREENSHOT SAVED");
+                if (sceneryCapture == null) menu.Notify("SCREENSHOT SAVED");
             }
             catch (Exception error)
             {

@@ -1,6 +1,6 @@
 # Midnight Garden playtest
 
-Open `Assets/_Game/Boot/Boot.unity` in Unity 6000.6.10f1 and press Play. For the macOS development player, use **Space Girl → Build macOS Playtest**. It writes `Builds/GardenPanorama/Space Girl.app` and reports build size in the Console. The previous verified short encounter remains in `Builds/PrismPrototype/Space Girl.app`.
+Open `Assets/_Game/Boot/Boot.unity` in Unity 6000.6.10f1 and press Play. For the macOS development player, use **Space Girl → Build macOS Playtest**. It writes `Builds/GardenScenery/Space Girl.app` and reports build size in the Console. The previous verified short encounter remains in `Builds/PrismPrototype/Space Girl.app`.
 
 ## Play
 
@@ -14,7 +14,7 @@ The full stage has two optional kitten rescues. A rescued kitten follows the pla
 
 ## Playtest artwork
 
-See [Art and stage handoff](ArtAndStageHandoff.md) for how to supply art, level sketches, and wave charts, and how to extend the Seedbeds and Floating Planters panoramas.
+See [Art and stage handoff](ArtAndStageHandoff.md) for how to supply art, level sketches, and wave charts, and how to preview the joins across all five Garden panoramas.
 
 The heroine, Garden, flowers and green Prism are provisional milestone 1 art. The new island, distant planter, kitten, Solar Bloom and three looping scenery strips have original SVG masters under `ArtSource/MidnightGarden/` and one transparent PNG set in the level's `Art/` folder. The bent-knee heroine uses `Player/HeroineFlight.png`, a 6 × 6 sheet of 228 × 112 px sprites. Frames run left to right from the top row at 15 fps. Each frame pivots on the chest star at (144, 56) in sprite pixels and draws on a 171 × 84 px canvas at the 1280 × 800 target resolution.
 

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3200" height="540" viewBox="0 0 3200 540">
+  <title>Low Canopy panorama</title>
+  <desc>Five consecutive panels. Crooked trunks and a suspended fern canopy open onto fractured ground.</desc>
+  <defs>
+    <linearGradient id="ink" x1="0" x2="0" y1="375" y2="540" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#35384f"/><stop offset="1" stop-color="#233b47"/>
+    </linearGradient>
+    <g id="fan">
+      <path d="M0 0Q-17-43-71-75-42-83-18-52-40-97-31-126-7-103 0-51 8-121 30-137 38-116 19-61 48-108 73-98 66-74 33-43 87-78 101-55 68-20 0 0Z" fill="#364d58"/>
+      <path d="M0 0-34-72M0 0-18-101M0 0 23-110M0 0 61-76M0 0 76-50" stroke="#4a6068" stroke-width="2.7" fill="none"/>
+    </g>
+    <g id="hanging-fern">
+      <path d="M0 0Q-7 43 26 98M10 51q-22-26-38-17 5 16 38 17m3 3q22-41 42-46-2 24-42 46m7 22q-18-20-39-13 9 19 39 13m3 5q24-31 41-28-6 22-41 28" fill="#44505e" stroke="#44505e" stroke-width="3"/>
+    </g>
+  </defs>
+  <path d="M0 318Q144 280 320 291T636 344Q797 374 954 320T1280 270Q1434 212 1600 253T1920 285Q2080 265 2240 338T2560 351Q2710 319 2860 336T3200 307V540H0Z" fill="#33364d" opacity=".88"/>
+  <path d="M0 386Q150 355 320 323T640 372Q791 397 960 355T1280 369Q1435 393 1600 337T1920 329Q2070 327 2240 384T2560 394Q2720 370 2880 395T3200 365V540H0Z" fill="url(#ink)"/>
+  <g id="crooked-trunks">
+    <path d="M81 486Q299 425 292 294T353 114Q390 40 496 0h177q-116 36-176 112-71 80-62 157 16 140-93 208l-71 12q87-104 66-185 8 84-128 160Z" fill="#303f4e"/>
+    <path d="M185 447q188-106 169-222-3-103 159-213m-243 438q106-103 96-167t35-151m56-17q46-60 117-91" fill="none" stroke="#4a5061" stroke-width="4" opacity=".7"/>
+    <path d="M619 0q139 53 327 40 90-2 182-40h169q-151 88-348 66Q773 98 619 0Z" fill="#353b50"/>
+    <path d="M1290 0h186q53 41 104 82 46-16 113-28 84-26 141-54h141q-126 61-223 83-113 24-171 37-86-47-151-94-53-4-140-26Z" fill="#37374e"/>
+    <path d="M1701 468q182-75 182-179-1-117 118-209 61-50 210-80h138q-127 49-198 98-106 83-111 178-9 111-73 156l-109 35q54-57 63-101-73 76-167 91Z" fill="#35434f"/>
+    <path d="M1843 436q108-90 112-189 4-118 162-215m-59 86q-51 45-62 96m-69 211q55-62 54-111" fill="none" stroke="#525967" stroke-width="4" opacity=".7"/>
+  </g>
+  <g id="suspended-leaves">
+    <use href="#hanging-fern" transform="translate(698 37) scale(1.18)"/>
+    <use href="#hanging-fern" transform="translate(937 60) scale(-1.06 1.06)"/>
+    <use href="#hanging-fern" transform="translate(1114 45) scale(.78)"/>
+    <use href="#hanging-fern" transform="translate(1592 107) scale(.82)"/>
+    <use href="#hanging-fern" transform="translate(1767 69) scale(-.76 .76)"/>
+    <use href="#hanging-fern" transform="translate(2124 45) scale(1.24)"/>
+  </g>
+  <g id="fern-bank">
+    <use href="#fan" transform="translate(685 471) scale(1.14)"/>
+    <use href="#fan" transform="translate(889 451) scale(-.81 .81)"/>
+    <use href="#fan" transform="translate(1148 467) scale(1.45)"/>
+    <use href="#fan" transform="translate(1442 465) scale(-1.13 1.13)"/>
+    <use href="#fan" transform="translate(2266 449) scale(.78)"/>
+    <use href="#fan" transform="translate(2456 477) scale(-1.14 1.14)"/>
+    <use href="#fan" transform="translate(2645 478) scale(.66)"/>
+  </g>
+  <path d="M2631 476q142-30 235-107 91-33 239 10l-64 60-108 25-121 37Z" fill="#414354"/>
+  <path d="m2710 463 142-68 48-5 70 11m-97 31 88-10 92-37" stroke="#565264" stroke-width="3" fill="none" opacity=".62"/>
+  <path d="M0 486Q163 481 320 491T646 488Q787 475 956 486T1274 481Q1480 463 1600 483T1920 486Q2090 471 2240 491T2560 488Q2740 472 2880 493T3200 490V540H0Z" fill="#233d48"/>
+</svg>

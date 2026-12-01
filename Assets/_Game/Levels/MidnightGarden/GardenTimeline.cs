@@ -11,6 +11,7 @@ namespace SpaceGirl
         public GardenRescueData[] rescues;
         public GardenSection[] sections;
         public int kittenCap, kittenLossPerHit, kittenFireCadence;
+        public int minimumTicks;
     }
 
     // Distances use Deck playfield pixels. Timings use 60 Hz simulation ticks.
