@@ -139,3 +139,24 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+.fake
+
+Assets/Plugins/ 
+Media/YouTube/*.mov 
+
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+.DS_Store
+
+/.codex/config.toml
+
+# Unity Package Manager (UPM)
+# Track the package list + lockfile, but do not commit embedded/local package contents.
+/Packages/*
+!/Packages/manifest.json
+!/Packages/packages-lock.json
