@@ -11,6 +11,7 @@ namespace SpaceGirl
         bool Protected { get; }
         IGardenSection Section { get; }
         float SkyPhase { get; }
+        System.Numerics.Vector2? CameraTravel { get; }
         float FarScroll { get; }
         float MiddleScroll { get; }
         float GroundScroll { get; }
@@ -24,7 +25,7 @@ namespace SpaceGirl
         Vector2 PulseOrigin { get; }
         float PulseRadius { get; }
 
-        /// <summary>Returns the playfield position shared by a following kitten and its weapon muzzle.</summary>
+        /// <summary>Returns the playfield position shared by an orbiting kitten and its weapon muzzle.</summary>
         Vector2 KittenPosition(int index);
     }
 
@@ -63,7 +64,6 @@ namespace SpaceGirl
     internal interface IGardenRun : IGardenReadout
     {
         IGardenWorldView World { get; }
-        CanyonHint Hint { get; }
         bool Cleared { get; }
         StageResult Result { get; }
         IReadOnlyList<GardenEvent> Events { get; }

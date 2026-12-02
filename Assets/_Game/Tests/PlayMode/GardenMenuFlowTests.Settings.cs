@@ -30,7 +30,7 @@ namespace SpaceGirl.Tests
         {
             yield return PadChoose("Settings");
             yield return PadChoose("Audio");
-            var sliders = canvas.GetComponentsInChildren<GardenVolumeSlider>();
+            var sliders = canvas.GetComponentsInChildren<GardenPercentSlider>();
             Assert.That(sliders.Select(s => s.Percent), Is.EqualTo(new[] { 100, 100, 100 }));
             var sources = Game.GetComponents<AudioSource>();
             var music = sources.Single(source => source.loop);
@@ -69,10 +69,74 @@ namespace SpaceGirl.Tests
             yield return Tap(true, Key.None, GamepadButton.Start);
             yield return PadChoose("Settings");
             yield return PadChoose("Audio");
-            sliders = canvas.GetComponentsInChildren<GardenVolumeSlider>();
+            sliders = canvas.GetComponentsInChildren<GardenPercentSlider>();
             Assert.That(sliders.Select(s => s.Percent), Is.EqualTo(new[] { 95, 85, 90 }));
             sliders[0].value = 0;
             Assert.That(restored.All(source => source.volume == 0), Is.True);
+        }
+
+        /// <summary>Changes display options with the D-pad, reloads them, then observes two real player hits.</summary>
+        [UnityTest]
+        public IEnumerator DisplayControllerSettingsPersistAndApplyToFlight()
+        {
+            yield return PadChoose("Settings");
+            yield return PadChoose("Display");
+            var slider = canvas.GetComponentInChildren<GardenPercentSlider>();
+            Assert.That(slider.Percent, Is.EqualTo(100));
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(slider.gameObject));
+            yield return Tap(true, Key.None, GamepadButton.DpadLeft);
+            Assert.That(slider.Percent, Is.EqualTo(95));
+            yield return Tap(true, Key.None, GamepadButton.DpadDown);
+            yield return Tap(true, Key.None, GamepadButton.South);
+            yield return Tap(true, Key.None, GamepadButton.DpadDown);
+            yield return Tap(true, Key.None, GamepadButton.South);
+            Assert.That(File.Exists(Path.Combine(profile, "Display.es3")), Is.True);
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            yield return PadChoose("Play");
+            var hud = canvas.GetComponentsInChildren<RectTransform>().Single(r => r.name == "Flight HUD");
+            Assert.That(hud.localScale.x, Is.EqualTo(.95f).Within(.0001f));
+            Assert.That(hud.rect.width * hud.localScale.x,
+                Is.EqualTo(((RectTransform)hud.parent).rect.width).Within(.1f));
+            yield return CheckReducedFlashHit(true);
+            yield return Tap(true, Key.None, GamepadButton.Start);
+            yield return PadChoose("Settings");
+            yield return PadChoose("Display");
+            Assert.That(canvas.GetComponentInChildren<GardenPercentSlider>().Percent, Is.EqualTo(95));
+            yield return Tap(true, Key.None, GamepadButton.DpadDown);
+            Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Does.EndWith("On"));
+            yield return Tap(true, Key.None, GamepadButton.DpadDown);
+            Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Does.EndWith("On"));
+            yield return Tap(true, Key.None, GamepadButton.South);
+            yield return Tap(true, Key.None, GamepadButton.East);
+            yield return Tap(true, Key.None, GamepadButton.East);
+            yield return PadChoose("Retry");
+            yield return CheckReducedFlashHit(false);
+        }
+
+        /// <summary>Waits for the first aimed seed and samples the pilot, hit marker, and playfield until shake settles.</summary>
+        private IEnumerator CheckReducedFlashHit(bool shakeExpected)
+        {
+            var world = Game.transform.Find("Midnight Garden");
+            var pilot = world.Find("Space Girl");
+            var rig = pilot.Find("Flight art/Garden 3D flight rig");
+            var hitbox = pilot.Find("Torso hitbox").GetComponent<SpriteRenderer>();
+            var hearts = Label("hearts");
+            float deadline = Time.realtimeSinceStartup + 15;
+            while (!hearts.text.Contains("2 / 3") && Time.realtimeSinceStartup < deadline)
+                yield return null;
+            Assert.That(hearts.text, Does.Contain("2 / 3"));
+            bool moved = false;
+            float until = Time.time + .45f;
+            do
+            {
+                moved |= ((Vector2)world.localPosition).sqrMagnitude > .000001f;
+                Assert.That(rig.gameObject.activeSelf && hitbox.enabled, Is.True);
+                Assert.That(hitbox.color.g, Is.GreaterThan(hitbox.color.r));
+                yield return null;
+            } while (Time.time < until);
+            Assert.That(moved, Is.EqualTo(shakeExpected));
+            Assert.That((Vector2)world.localPosition, Is.EqualTo(Vector2.zero));
         }
 
         /// <summary>Rebinds both devices, reopens Boot from disk and pauses flight with each new binding.</summary>

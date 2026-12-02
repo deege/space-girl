@@ -49,6 +49,12 @@ namespace SpaceGirl
         /// <summary>Builds the scenery route once so section changes never reset the scroll or swap visible panels.</summary>
         void BeginRun(IReadOnlyList<IGardenSection> sections, StageArt sceneryArt);
 
+        /// <summary>Applies player preferences to hit and encounter visuals.</summary>
+        void SetDisplay(DisplayPreferences preferences);
+
+        /// <summary>Centers the playfield immediately when flight stops.</summary>
+        void ClearShake();
+
         /// <summary>Fits the orthographic camera to the centered 1280 × 720 playfield.</summary>
         void Layout(int width, int height);
 
@@ -62,10 +68,13 @@ namespace SpaceGirl
     /// <summary>Renders the Garden simulation in world space at 100 playfield pixels per Unity unit.</summary>
     internal sealed class GardenField : IGardenField
     {
+        private const int ShakeTicks = 12;
+        private int shakeUntil;
+        private bool reduceFlashes, screenShake;
         private const float Ppu = 100;
         private const int TileWidth = 640, PanoramaHeight = 540, PlayfieldWidth = 1280;
         private readonly Camera camera;
-        private readonly Transform world, pilot;
+        private readonly Transform world, pilot, routeScenery;
         private readonly SpriteRenderer player, prize, scenery, landmark, hitbox, pulse;
         private readonly SpriteRenderer railBand, railCore;
         private readonly SpriteRenderer[] farTiles, middleTiles, panoramaTiles, groundTiles;
@@ -73,6 +82,7 @@ namespace SpaceGirl
         private readonly List<float> panoramaJoins = new List<float>();
         private readonly HashSet<string> panoramaSections = new HashSet<string>();
         private bool completePanorama;
+        private readonly List<SpriteRenderer> routeLandmarks = new();
         private readonly GardenArt art;
         private StageArt theme;
         private readonly Sprite square;
@@ -95,7 +105,7 @@ namespace SpaceGirl
             this.art = art;
             theme = sceneryArt;
             world = Child(camera.transform, "Midnight Garden");
-            world.localPosition = Vector3.forward * 10;
+            routeScenery = Child(world, "Route scenery");
             square = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 1, 1), Vector2.one * .5f, Ppu);
             scenery = Mark(world, "Garden", theme.landscape, 1304, 720, -20, new Color32(16, 20, 34, 255));
             farTiles = CreateTiles("Far hills", theme.farHills, 220, -15);
@@ -123,6 +133,33 @@ namespace SpaceGirl
             railBand = Mark(world, "Marked rail lane", null, 1, 1, 8, Color.white);
             railCore = Mark(world, "Railgun center", null, 1, 1, 9, Color.white);
             Attract(sceneryArt);
+        }
+
+        /// <inheritdoc/>
+        public void SetDisplay(DisplayPreferences preferences)
+        {
+            reduceFlashes = preferences.reduceFlashes;
+            screenShake = preferences.screenShake;
+            if (!screenShake) ClearShake();
+        }
+
+        /// <inheritdoc/>
+        public void ClearShake()
+        {
+            shakeUntil = 0;
+            world.localPosition = Vector3.forward * 10;
+        }
+
+        /// <summary>Moves the rendered playfield for a brief, decaying hit reaction.</summary>
+        private void UpdateShake(int tick)
+        {
+            if (shakeUntil == 0) return;
+            int remaining = shakeUntil - tick;
+            if (remaining <= 0) { ClearShake(); return; }
+            int age = ShakeTicks - remaining;
+            float strength = .035f * remaining / ShakeTicks;
+            world.localPosition = new Vector3(Mathf.Cos(age * 1.7f) * strength,
+                Mathf.Sin(age * 1.15f) * strength * .65f, 10);
         }
 
         /// <inheritdoc/>
@@ -179,6 +216,16 @@ namespace SpaceGirl
                 }
             }
             completePanorama = panoramaPanels.Count > 0 && panoramaSections.Count == sections.Count;
+            if (theme.cameraPath)
+                foreach (var item in theme.cameraPath.landmarks)
+                {
+                    if (!item.sprite) continue;
+                    var mark = Mark(routeScenery, item.sprite.name, item.sprite, Mathf.RoundToInt(item.size.x * Ppu),
+                        Mathf.RoundToInt(item.size.y * Ppu), -10 + item.layer, Color.white);
+                    // World-space props stand still while the camera and its combat plane travel past them.
+                    mark.transform.localPosition = item.position;
+                    routeLandmarks.Add(mark);
+                }
             var backdrop = panoramaPanels.Count > 0 && theme.sky ? theme.sky : theme.landscape;
             scenery.sprite = backdrop ? backdrop : square;
             Size(scenery, 1304, 720);
@@ -209,6 +256,9 @@ namespace SpaceGirl
         /// <summary>Removes actor and impact visuals and resets the cape for a fresh run.</summary>
         private void ClearActors()
         {
+            ClearShake();
+            foreach (var mark in routeLandmarks) Remove(mark);
+            routeLandmarks.Clear();
             foreach (var actor in actors.Values) Remove(actor);
             actors.Clear();
             foreach (var effect in effects) Remove(effect.mark);
@@ -231,16 +281,27 @@ namespace SpaceGirl
         public void Render(IGardenWorldView run, float bank)
         {
             // The camera carries the playfield forward through world space.
-            camera.transform.position = cameraStart + Vector3.right * (run.Tick * 4.4f / GardenTuning.Hz);
+            var travel = run.CameraTravel;
+            if (travel is Point center)
+            {
+                var offset = new Vector3(center.X, center.Y);
+                camera.transform.position = cameraStart + offset;
+                routeScenery.localPosition = -offset;
+            }
+            else camera.transform.position = cameraStart + Vector3.right * (run.Tick * 4.4f / GardenTuning.Hz);
+            UpdateShake(run.Tick);
             hitbox.enabled = true;
+            hitbox.color = reduceFlashes && run.Protected ? new Color32(95, 211, 194, 255) :
+                art.torsoMark ? Color.white : Color.clear;
             visible.Clear();
             var section = run.Section;
             scenery.transform.localPosition = At(640 - 11 * Mathf.Sin(run.SkyPhase), 360);
-            ScrollTiles(farTiles, 560, run.FarScroll);
-            ScrollTiles(middleTiles, 600, run.MiddleScroll);
+            float depthY = (travel?.Y ?? 0) * Ppu;
+            ScrollTiles(farTiles, 560 + depthY * .18f, travel.HasValue ? travel.Value.X * Ppu * .18f : run.FarScroll);
+            ScrollTiles(middleTiles, 600 + depthY * .48f, travel.HasValue ? travel.Value.X * Ppu * .48f : run.MiddleScroll);
             ScrollPanorama(completePanorama ? PanoramaTravel(run.MiddleScroll, panoramaPanels.Count) : run.MiddleScroll);
-            ScrollTiles(groundTiles, 675, run.GroundScroll);
-            bool showLandmark = section != null && !panoramaSections.Contains(section.Id);
+            ScrollTiles(groundTiles, 675 + depthY, travel.HasValue ? travel.Value.X * Ppu : run.GroundScroll);
+            bool showLandmark = !travel.HasValue && section != null && !panoramaSections.Contains(section.Id);
             landmark.gameObject.SetActive(showLandmark);
             if (showLandmark)
             {
@@ -248,7 +309,7 @@ namespace SpaceGirl
                     section.LandmarkY);
                 Size(landmark, section.LandmarkSize, section.LandmarkSize * 3 / 5);
             }
-            bool blink = run.Protected && run.Tick % 16 < 8;
+            bool blink = !reduceFlashes && run.Protected && run.Tick % 16 < 8;
             SetPilot(run.Torso.X, run.Torso.Y, bank, run.Tick, blink);
             flightCape.Render(run.Tick);
             var tint = player.color;
@@ -261,16 +322,18 @@ namespace SpaceGirl
                 float tell = Mathf.Clamp01(1 - remaining / 30f);
                 bool biting = remaining <= 30 || flower.TicksSinceVolley < 12;
                 Sprite sprite = flower.Boss ? theme.boss : flower.Rooted ?
-                    (biting || !theme.turretRest ? theme.turret : theme.turretRest) : theme.flyer;
+                    (biting || !theme.turretRest ? theme.turret : theme.turretRest) :
+                    flower.Enemy == GardenPatrol.Enemy && theme.patrol ? theme.patrol : theme.flyer;
                 var mark = Actor(flower, flower.Enemy, sprite, flower.Rooted ? 93 : 60,
                     flower.Rooted ? 104 : 57, 10, flower.Rooted ? new Color32(250, 135, 98, 255) : new Color32(255, 197, 55, 255));
                 mark.transform.localPosition = At(flower.Position.X, flower.Position.Y);
                 if (flower.Boss)
                 {
                     if (flower.RailLaneY is float y) DrawRail(flower, y);
-                    mark.sprite = sprite ? sprite : square;
+                    bool broken = flower.InSecondPhase && theme.bossPhaseTwo;
+                    mark.sprite = broken ? theme.bossPhaseTwo : sprite ? sprite : square;
                     Size(mark, 190, 190, flower.InSecondPhase ? 1.12f : 1);
-                    mark.color = flower.InSecondPhase ? new Color32(255, 210, 168, 255) : Color.white;
+                    mark.color = flower.InSecondPhase && !broken ? new Color32(255, 210, 168, 255) : Color.white;
                 }
                 else if (flower.Rooted) mark.sprite = sprite ? sprite : square;
                 else
@@ -332,7 +395,7 @@ namespace SpaceGirl
             {
                 pulse.transform.localPosition = At(run.PulseOrigin.X, run.PulseOrigin.Y);
                 Size(pulse, (int)(run.PulseRadius * 2), (int)(run.PulseRadius * 2));
-                pulse.color = new Color32(255, 184, 66, 95);
+                pulse.color = new Color32(255, 184, 66, (byte)(reduceFlashes ? 35 : 95));
             }
             expired.Clear();
             foreach (var key in actors.Keys)
@@ -353,7 +416,7 @@ namespace SpaceGirl
                     continue;
                 }
                 var c = fx.mark.color;
-                c.a = 1 - age;
+                c.a = (1 - age) * (reduceFlashes ? .30f : 1f);
                 fx.mark.color = c;
                 fx.mark.transform.localScale = fx.size * (.45f + age);
             }
@@ -362,6 +425,7 @@ namespace SpaceGirl
         /// <inheritdoc/>
         public void Feedback(GardenEvent hit, int tick)
         {
+            if (screenShake && hit.Cue == Cue.Hurt) shakeUntil = tick + ShakeTicks;
             if (hit.Cue == Cue.Fire || hit.Cue == Cue.Bomb || hit.Cue == Cue.Volley || hit.Cue == Cue.PrismCycle) return;
             int size = hit.Cue == Cue.Impact ? 26 : hit.Cue == Cue.Land ? 110 : hit.Cue == Cue.Terrain ? 46 : 65;
             var mark = Mark(world, "Impact", art.impact, size, size, 28, Color.white);
@@ -394,7 +458,7 @@ namespace SpaceGirl
         /// <summary>Positions the reusable tiles at the layer’s wrapped horizontal offset.</summary>
         private static void ScrollTiles(SpriteRenderer[] tiles, float y, float scroll)
         {
-            float wrapped = scroll % TileWidth;
+            float wrapped = Mathf.Repeat(scroll, TileWidth);
             for (int index = 0; index < tiles.Length; index++)
                 tiles[index].transform.localPosition = At(-TileWidth / 2 + index * TileWidth - wrapped, y);
         }
@@ -469,9 +533,9 @@ namespace SpaceGirl
             Size(railBand, width, 2 * GardenTuning.RailHalfHeight);
             Size(railCore, width, warden.RailLive ? 7 : 2);
             float charge = 1f - Mathf.Clamp01((float)warden.TicksUntilVolley / GardenTuning.RailChargeTicks);
-            railBand.color = warden.RailLive ? new Color32(255, 102, 60, 245) :
+            railBand.color = warden.RailLive ? new Color32(255, 102, 60, (byte)(reduceFlashes ? 150 : 245)) :
                 Color.Lerp(new Color32(243, 148, 54, 55), new Color32(255, 159, 64, 135), charge);
-            railCore.color = warden.RailLive ? Color.white : new Color32(255, 196, 90, 235);
+            railCore.color = warden.RailLive && !reduceFlashes ? Color.white : new Color32(255, 196, 90, 235);
         }
 
         /// <summary>Hides a sprite immediately and schedules its GameObject for destruction.</summary>

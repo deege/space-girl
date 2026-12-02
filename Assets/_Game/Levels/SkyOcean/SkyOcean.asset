@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5307fb1fadee4fc4a9e9512fd84ec2dc, type: 3}
+  m_Name: SkyOcean
+  m_EditorClassIdentifier:
+  stageId: sky-ocean
+  title: The Sky Is an Ocean
+  bossTitle: Tidekeeper Ray
+  timeline: {fileID: 4900000, guid: 07a9a50e665d4ee9b743d935f23e9db5, type: 3}
+  musicPlaylist:
+  - {fileID: 8300000, guid: fdb06fe030a3569da915bc77b05e265c, type: 3}
+  practicePower: 2
+  practicePrism: 3
+  scenery:
+    landscape: {fileID: 21300000, guid: eb2891bd0db742f4bb51cc66bc6b9425, type: 3}
+    farHills: {fileID: 21300000, guid: 704e3df19d594e42bbdf150553b4ee31, type: 3}
+    midCanopy: {fileID: 21300000, guid: 82e5edbac13a40fb8f8b6238beac8062, type: 3}
+    groundEdge: {fileID: 21300000, guid: f51d0de378684d9c9e9bd3ec22b2f584, type: 3}
+    island: {fileID: 21300000, guid: 7f6942d8b0d140c7b21f997d862f0ab9, type: 3}
+    distantPlanter: {fileID: 21300000, guid: 694ec74954e14d69a7156a67dc02161c, type: 3}
+    patrol: {fileID: 21300000, guid: 9829707e6ee140efafba0701d26a416c, type: 3}
+    flyer: {fileID: 21300000, guid: 323627899ac24f1aae71b342f4586ec5, type: 3}
+    boss: {fileID: 21300000, guid: 807091f34b0a454c9a0ea5961be632a7, type: 3}

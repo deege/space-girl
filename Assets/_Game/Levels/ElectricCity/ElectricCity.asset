@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5307fb1fadee4fc4a9e9512fd84ec2dc, type: 3}
+  m_Name: ElectricCity
+  m_EditorClassIdentifier:
+  stageId: electric-city
+  title: The Electric City
+  bossTitle: Grid Conductor
+  timeline: {fileID: 4900000, guid: 80e72ec5c8cf41c2bd783b90a5ba255e, type: 3}
+  musicPlaylist:
+  - {fileID: 8300000, guid: fdb06fe030a3569da915bc77b05e265c, type: 3}
+  practicePower: 2
+  practicePrism: 1
+  scenery:
+    landscape: {fileID: 21300000, guid: e7c716e537c84edf93d31a58879175a2, type: 3}
+    farHills: {fileID: 21300000, guid: 643730ae5ec9482383f44159cd71ef4d, type: 3}
+    midCanopy: {fileID: 21300000, guid: 5c3df9b31f214f32a36e49dc5f98de27, type: 3}
+    groundEdge: {fileID: 21300000, guid: b47ea036f54a4a64bbc0e8592596ef17, type: 3}
+    island: {fileID: 21300000, guid: 0d0414a26f9d4df084fc18d068289fed, type: 3}
+    distantPlanter: {fileID: 21300000, guid: 771c515bdf0742c482b518545e512454, type: 3}
+    patrol: {fileID: 21300000, guid: 6a12392bb0e2480294a50ffa99ce33b6, type: 3}
+    flyer: {fileID: 21300000, guid: 2c0bc409e4864df5a3598cb4f59ca6cf, type: 3}
+    turret: {fileID: 21300000, guid: 2fa049323a174c0db786ad935f39ca34, type: 3}
+    boss: {fileID: 21300000, guid: f805c2980ef64afda2e1d0010098dcfa, type: 3}

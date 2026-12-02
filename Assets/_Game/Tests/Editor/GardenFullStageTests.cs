@@ -184,6 +184,32 @@ namespace SpaceGirl.Tests
             Assert.That(GardenField.PanoramaTravel(edge + 12000, panels), Is.EqualTo(edge));
         }
 
+        /// <summary>Checks a full orbit around a steering pilot and a separate, stable position for each companion.</summary>
+        [TestCase(1)]
+        [TestCase(3)]
+        public void KittensOrbitThePilot(int count)
+        {
+            var save = StageEntry.Starter.Checkpoint("sky-ocean");
+            save.kittens = count;
+            Assert.That(StageEntry.TryRestore(save, out var entry), Is.True);
+            var run = new GardenEncounter(new GardenStageData { minimumTicks = 240, kittenCap = 3 }, entry);
+            var controls = new Route(t => new FlightCommand(t < 30 ? Vector2.UnitX : Vector2.Zero));
+            var offsets = new List<Vector2>();
+            for (int tick = 0; tick <= GardenEncounter.KittenOrbitTicks; tick++)
+            {
+                var first = run.KittenPosition(0) - run.Torso;
+                if (tick % (GardenEncounter.KittenOrbitTicks / 4) == 0) offsets.Add(first);
+                for (int index = 1; index < count; index++)
+                    Assert.That(Vector2.Distance(run.KittenPosition(index), run.KittenPosition(index - 1)), Is.GreaterThan(38));
+                run.Step(controls);
+            }
+            Assert.That(offsets[0].X, Is.LessThan(-50));
+            Assert.That(offsets[1].Y, Is.LessThan(-40));
+            Assert.That(offsets[2].X, Is.GreaterThan(50));
+            Assert.That(offsets[3].Y, Is.GreaterThan(40));
+            Assert.That(Vector2.Distance(offsets[0], offsets[4]), Is.LessThan(.01f));
+        }
+
         /// <summary>Checks follower fire against its moving muzzle and the configured loss on damage.</summary>
         [Test]
         public void RescueFiresFromItsOwnMovingOriginAndLosesOneOnDamage()

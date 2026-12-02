@@ -4,7 +4,7 @@ Working name for a horizontal arcade shooter. This checkout is the Unity Univers
 
 ## Play the campaign
 
-Open `Assets/_Game/Boot/Boot.unity` and press Play, or launch the macOS development build from `Builds/TwoStageCampaign/Space Girl.app`. Choose **Play** to fly Midnight Garden. Defeat Solar Bloom and review **Level stats**. **Next Level** enters Chrome Canyon immediately. **Quit Game** lets you leave and choose **Continue** on the next launch with the same score, hearts and loadout. Defeat the Switchyard Warden to finish the current campaign.
+Open `Assets/_Game/Boot/Boot.unity` and press Play, or launch the macOS development build from `Builds/TwoStageCampaign/Space Girl.app`. Choose **Play** to fly Midnight Garden. Defeat Solar Bloom and review **Level stats**. **Next Level** enters Chrome Canyon immediately. **Quit Game** lets you leave and choose **Continue** on the next launch with the same score, hearts and loadout. Defeat the Switchyard Warden to save the entrance to **Level 3 · The Sky Is an Ocean**. Defeat the Tidekeeper Ray to reach **Level 4 · The Electric City**. Rescue the rooftop kitten, collect the obsidian Prism, and use Spectrum Break to turn hostile bullets into points. Defeat the Grid Conductor to save the entrance to **Level 5 · Inside the Prism**. Defeat the Hollow Sun for final level and cumulative campaign stats.
 
 Choose **Practice** to replay a reached level on Easy, Normal, or Hard with its fixed starting kit. Practice unlocks survive campaign completion.
 

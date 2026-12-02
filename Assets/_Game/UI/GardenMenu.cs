@@ -9,8 +9,8 @@ namespace SpaceGirl
     /// <summary>Navigation and HUD operations requested by the scene host.</summary>
     internal interface IGardenMenu
     {
-        /// <summary>Connects the settings presenter to the gameplay bindings and live audio controls.</summary>
-        void SetSettings(IControlBindings bindings, IAudioSettings audio);
+        /// <summary>Connects the settings presenter to the gameplay bindings, audio mix, and display preferences.</summary>
+        void SetSettings(IControlBindings bindings, IAudioSettings audio, IDisplaySettings display);
 
         /// <summary>Displays Play, the available development routes, and Quit in navigation order.</summary>
         void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action shortGarden, Action prismTest, Action quit);
@@ -29,6 +29,9 @@ namespace SpaceGirl
 
         /// <summary>Identifies the active level and boss throughout the HUD, pause, and stats screens.</summary>
         void SetStage(string stageName, string bossName);
+
+        /// <summary>Scales HUD content while keeping the edges anchored to the playfield.</summary>
+        void ScaleHud(int percent);
 
         /// <summary>Centers the HUD and matte around the active playfield at the current window size.</summary>
         void Layout(int width, int height);
@@ -52,16 +55,16 @@ namespace SpaceGirl
         private Color menuTint;
         [SerializeField] private EventSystem navigation;
         [SerializeField] private GardenMenuButton firstChoice;
-        [SerializeField] private Text kicker, title, hint, stageLabel, encounterHint, boss, notice;
+        [SerializeField] private Text kicker, title, hint, stageLabel, boss, notice;
         [SerializeField] private Text power, prism, hearts, score, kittens;
         [SerializeField] private Text statLabels, levelStats, campaignStats;
         private readonly List<GardenMenuButton> buttons = new();
-        private CanyonHint lastHint;
         private string bossName;
         private int lastHealth = -1, lastPower = -1, lastScore = -1, lastKittens = -1, lastCharges = -1;
         private PrismKind? lastKind;
         private float noticeUntil;
         private int menuFrame;
+        private int hudPercent = 100;
 
         /// <summary>Remembers the authored backdrop tint for ordinary menu screens.</summary>
         private void Awake()
@@ -77,6 +80,17 @@ namespace SpaceGirl
             // The CanvasScaler fits the 1280 × 720 playfield. At 16:10 the HUD occupies the extra 40px bands.
             float scale = Mathf.Min(width / 1280f, height / 720f);
             frame.sizeDelta = new Vector2(1280, Mathf.Min(800, height / scale));
+            ScaleHud(hudPercent);
+        }
+
+        /// <inheritdoc/>
+        public void ScaleHud(int percent)
+        {
+            hudPercent = percent;
+            float factor = percent / 100f;
+            var rect = (RectTransform)hud.transform;
+            rect.localScale = Vector3.one * factor;
+            rect.sizeDelta = frame.rect.size * (1f / factor - 1f);
         }
 
         /// <inheritdoc/>
@@ -164,11 +178,10 @@ namespace SpaceGirl
         private void Show(string eyebrow, string heading, string help, Action cancel,
             IReadOnlyList<(string text, Action action)> options, bool showStats = false, bool settings = false, int focus = 0)
         {
+            if (hudSlider) hudSlider.gameObject.SetActive(false);
             foreach (var slider in volumeSliders)
                 slider.gameObject.SetActive(false);
             menuFrame = Time.frameCount;
-            lastHint = CanyonHint.None;
-            encounterHint.transform.parent.gameObject.SetActive(false);
             statLabels.gameObject.SetActive(showStats);
             overlay.color = showStats ? Color.Lerp(menuTint, Color.black, .72f) : menuTint;
             overlay.gameObject.SetActive(true);
@@ -216,7 +229,6 @@ namespace SpaceGirl
         /// <inheritdoc/>
         public void Read(IGardenRun state)
         {
-            SetHint(state.Hint);
             if (lastHealth != state.Hearts) hearts.text = $"HEARTS   {state.Hearts} / 3";
             if (lastPower != state.Power) power.text = $"POWER   {state.Power} / 3";
             if (lastCharges != state.Charges || lastKind != state.ChargeKind)
@@ -241,28 +253,17 @@ namespace SpaceGirl
             }
         }
 
-        /// <summary>Shows the contextual instruction while its target or marked lane is present.</summary>
-        private void SetHint(CanyonHint hint)
-        {
-            if (lastHint == hint) return;
-            lastHint = hint;
-            string tip = hint switch
-            {
-                CanyonHint.CollectCyan => "Collect the cyan Prism • Save Groundwave for the rail batteries",
-                CanyonHint.ReleaseGroundwave => $"Rail batteries aligned • Release Groundwave: {BindingHint("Prism Release")}",
-                CanyonHint.BombBatteries => "Rail batteries ahead • Hold Ground Bomb",
-                CanyonHint.DodgeRail => "Railgun locked • Move above or below the marked lane",
-                _ => null
-            };
-            encounterHint.transform.parent.gameObject.SetActive(tip != null);
-            encounterHint.text = tip;
-        }
-
         /// <inheritdoc/>
         public void Feedback(GardenEvent evt, IGardenReadout state)
         {
             switch (evt.Cue)
             {
+                case Cue.Power when evt.Source == nameof(PrismKind.SpectrumBreak):
+                    Notify("SPECTRUM BREAK CHARGED");
+                    break;
+                case Cue.PrismRelease when evt.Source == nameof(PrismKind.SpectrumBreak):
+                    Notify($"SPECTRUM BREAK  +{evt.ScoreAwarded}");
+                    break;
                 case Cue.Power:
                     Notify(evt.Source == "green-power" ? $"POWER UP  •  TIER {state.Power}" :
                         $"{evt.Source.ToUpperInvariant()} CHARGE");

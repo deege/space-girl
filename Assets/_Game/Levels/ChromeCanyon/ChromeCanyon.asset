@@ -21,12 +21,14 @@ MonoBehaviour:
   practicePower: 2
   practicePrism: 2
   scenery:
+    cameraPath: {fileID: 11400000, guid: 17433b8ed6594a4f95399c0698f66587, type: 2}
     landscape: {fileID: 21300000, guid: cba7ae6d121f4d3f952e920379d10013, type: 3}
     farHills: {fileID: 21300000, guid: 696955cc815743b0b02936814efad2c3, type: 3}
     midCanopy: {fileID: 21300000, guid: 45d8da23000e47cdbd4aabee7fe941ea, type: 3}
     groundEdge: {fileID: 21300000, guid: 0435031764294ef397559886549b584a, type: 3}
     island: {fileID: 21300000, guid: 02ca6307bb2e49a2adde990c713da666, type: 3}
     distantPlanter: {fileID: 21300000, guid: 0848aa8f2b234ec4b17a4408f40978a1, type: 3}
+    patrol: {fileID: 21300000, guid: 6e8102fad7b9418ab39764f23a29c3f2, type: 3}
     flyer: {fileID: 21300000, guid: 5d7e5616bd96486996c07d107a910090, type: 3}
     turret: {fileID: 21300000, guid: 432cad9c764e47d0bc8e2c491563934b, type: 3}
     boss: {fileID: 21300000, guid: 676d1e3fffb54f48beecde8e803cf628, type: 3}

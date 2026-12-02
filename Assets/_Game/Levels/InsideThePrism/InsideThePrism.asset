@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5307fb1fadee4fc4a9e9512fd84ec2dc, type: 3}
+  m_Name: InsideThePrism
+  m_EditorClassIdentifier:
+  stageId: inside-the-prism
+  title: Inside the Prism
+  bossTitle: Hollow Sun
+  timeline: {fileID: 4900000, guid: 020bd5f7bb9b4daf8d81fd0440f7f39c, type: 3}
+  musicPlaylist:
+  - {fileID: 8300000, guid: fdb06fe030a3569da915bc77b05e265c, type: 3}
+  practicePower: 2
+  practicePrism: 3
+  scenery:
+    landscape: {fileID: 21300000, guid: 5f373cb691f6457ba58ef283dff21aec, type: 3}
+    farHills: {fileID: 21300000, guid: 739e13b7724e477dbc76ece2b3d8da6d, type: 3}
+    midCanopy: {fileID: 21300000, guid: fa42810be38c4d62b858bcde8672da7a, type: 3}
+    groundEdge: {fileID: 21300000, guid: 8fe48d5a288a4006be2940c1d267381d, type: 3}
+    island: {fileID: 21300000, guid: c185b96cdaec459cb7b1a2219bb88299, type: 3}
+    distantPlanter: {fileID: 21300000, guid: 7e8096b717c84f00bdb3df327878d111, type: 3}
+    patrol: {fileID: 21300000, guid: a048387efce04f28af4b1c5af1cbce90, type: 3}
+    flyer: {fileID: 21300000, guid: 11fda8f50518431690de68c9cd78c325, type: 3}
+    turret: {fileID: 21300000, guid: 98178ea3d2bc4c08985934af3888353c, type: 3}
+    boss: {fileID: 21300000, guid: 0c2690b862324f1f9ff84e75cc17727e, type: 3}
+    bossPhaseTwo: {fileID: 21300000, guid: 7f6aa5e0318249b6bde3bc493fab4437, type: 3}

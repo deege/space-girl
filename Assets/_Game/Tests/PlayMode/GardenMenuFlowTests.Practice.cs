@@ -93,8 +93,8 @@ namespace SpaceGirl.Tests
             yield return PadChoose("Chrome Canyon");
             yield return PadChoose("Normal");
             AssertFreshPracticeKit();
-            string path = Application.isEditor ? "Tools/Playtests/TwoStageCampaign.json" :
-                Path.Combine(Application.streamingAssetsPath, "TwoStageCampaign.json");
+            string path = Application.isEditor ? "Tools/Playtests/Campaign.json" :
+                Path.Combine(Application.streamingAssetsPath, "Campaign.json");
             var track = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(path)).stages.Single(s => s.stageId == "chrome-canyon");
             yield return FlyWithGamepad(Game.GetComponent<GardenGame>(), track, true);
             Assert.That(Label("kicker").text, Is.EqualTo("PRACTICE CLEAR · NORMAL"));

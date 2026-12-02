@@ -91,6 +91,7 @@ namespace SpaceGirl.Tests
             var host = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<GardenGame>()).Single();
             host.SaveStore = campaignStore ?? slot;
             host.PracticeStore = new EasySavePracticeStore(profile);
+            host.DisplayStore = new EasySaveDisplayStore(profile);
             host.AudioStore = new EasySaveAudioStore(profile);
             host.BindingStore = new EasySaveBindingStore(profile);
         }

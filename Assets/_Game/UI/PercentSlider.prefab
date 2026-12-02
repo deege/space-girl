@@ -113,7 +113,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 70ada504ad9940aabfb70ddd6de10f93, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: SpaceGirl::SpaceGirl.GardenVolumeSlider
+  m_EditorClassIdentifier: SpaceGirl::SpaceGirl.GardenPercentSlider
   m_Navigation:
     m_Mode: 2
     m_WrapAround: 0

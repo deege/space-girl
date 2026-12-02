@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace SpaceGirl.Tests
 {
-    /// <summary>Runs both shipped stage definitions through the same pilot commands as the desktop playtest.</summary>
+    /// <summary>Runs the shipped stage definitions through the same pilot commands as the desktop playtest.</summary>
     internal sealed class CampaignStageTests
     {
         /// <summary>Loads the stage-owned timeline, boss name, and visual references used by Boot.</summary>
@@ -17,7 +17,7 @@ namespace SpaceGirl.Tests
 
         /// <summary>Loads tick-stamped movement and weapon inputs from the checked-in campaign route.</summary>
         private static FlightReplay Pilot() => JsonUtility.FromJson<FlightReplay>(
-            File.ReadAllText("Tools/Playtests/TwoStageCampaign.json"));
+            File.ReadAllText("Tools/Playtests/Campaign.json"));
 
         /// <summary>Reads the campaign order from the enabled player entry scene without changing the open editor scene.</summary>
         private static CampaignStage[] Campaign()
@@ -35,6 +35,53 @@ namespace SpaceGirl.Tests
             finally
             {
                 EditorSceneManager.ClosePreviewScene(preview);
+            }
+        }
+
+        /// <summary>Checks the authored descent, camera hold, and shared projection of a solid girder.</summary>
+        [Test]
+        public void CanyonRouteDescendsThroughFixedTerrainAndHoldsAtTheArena()
+        {
+            var data = Stage("ChromeCanyon").Load();
+            var route = data.cameraPath;
+            Assert.That(new GardenEncounter(data).CameraTravel, Is.EqualTo(route.PositionAt(0)));
+            var lip = route.PositionAt(2350);
+            var floor = route.PositionAt(3450);
+            Assert.That(floor.X, Is.GreaterThan(lip.X));
+            Assert.That(floor.Y, Is.LessThan(lip.Y - 5));
+            Assert.That(route.PositionAt(8000), Is.EqualTo(route.PositionAt(5510)));
+            var beam = data.islands.Single(island => island.id == "trestle-crossbeam");
+            var start = route.PositionAt(beam.tick);
+            var girder = new GardenIsland(beam, start);
+            var next = route.PositionAt(3000);
+            girder.Fly(next);
+            Assert.That(girder.Position.X, Is.EqualTo(beam.startX - (next.X - start.X) * 100).Within(.01));
+            Assert.That(girder.Position.Y, Is.EqualTo(beam.y + (next.Y - start.Y) * 100).Within(.01));
+            Assert.That(girder.Position.Y, Is.InRange(0f, 720f));
+        }
+
+        /// <summary>Moves a waypoint through Unity serialization and checks that the path sampler observes the edit.</summary>
+        [Test]
+        public void CameraWaypointIsEditableWithoutRebuildingTheTimeline()
+        {
+            var route = Object.Instantiate(Stage("ChromeCanyon").scenery.cameraPath);
+            var inspector = UnityEditor.Editor.CreateEditor(route);
+            try
+            {
+                Assert.That(inspector.GetType().Name, Is.EqualTo("StageCameraPathEditor"));
+                using var editor = new SerializedObject(route);
+                var point = editor.FindProperty("waypoints").GetArrayElementAtIndex(3);
+                var position = point.FindPropertyRelative("position");
+                var changed = position.vector2Value + Vector2.down;
+                int tick = point.FindPropertyRelative("tick").intValue;
+                position.vector2Value = changed;
+                editor.ApplyModifiedProperties();
+                Assert.That(route.Sample(tick), Is.EqualTo(changed));
+            }
+            finally
+            {
+                Object.DestroyImmediate(inspector);
+                Object.DestroyImmediate(route);
             }
         }
 
@@ -73,28 +120,37 @@ namespace SpaceGirl.Tests
             Assert.That(run.Cleared, Is.True, $"Stopped at tick {run.Tick} with {run.Hearts} hearts.");
         }
 
-        /// <summary>Checks both boss kills, per-level stats, and carryover at the actual campaign boundary.</summary>
+        /// <summary>Checks all boss kills, per-level stats, and carryover at the actual campaign boundary.</summary>
         [Test]
-        public void BothStageBossesClearWithOneCarryover()
+        public void CampaignBossesClearWithCarryover()
         {
             var entry = StageEntry.Starter;
             var pilot = Pilot();
             var stages = Campaign();
-            Assert.That(stages.Select(stage => stage.stageId), Is.EqualTo(new[] { "midnight-garden", "chrome-canyon" }));
+            Assert.That(stages.Select(stage => stage.stageId), Is.EqualTo(new[] { "midnight-garden", "chrome-canyon", "sky-ocean", "electric-city", "inside-the-prism" }));
+            double previousArrivalRate = 0;
             foreach (var stage in stages)
             {
                 var data = stage.Load();
-                var boss = data.waves.Last();
+                var boss = data.waves.Single(wave => wave.boss || wave.enemy == "SolarBloom");
                 var run = new GardenEncounter(data, entry);
                 var controls = pilot.Open(stage.stageId);
                 Assert.That(controls, Is.Not.Null);
                 Assert.That(run.Score, Is.EqualTo(entry.Score));
                 Assert.That(run.Hearts, Is.EqualTo(entry.Hearts));
                 Assert.That(run.Result.ScoreEarned, Is.Zero);
+                int emptyTicks = 0, longestGap = 0, visibleTicks = 0;
                 int kills = 0, sections = 0, hits = 0, bossKills = 0, phases = 0;
                 while (run.Tick < 20000 && !run.Cleared && run.Hearts > 0)
                 {
                     run.Step(controls);
+                    if (run.Tick <= boss.tick)
+                    {
+                        bool visible = run.Flowers.Any(f => f.Position.X >= 0 && f.Position.X <= 1280);
+                        if (visible) visibleTicks++;
+                        emptyTicks = visible ? 0 : emptyTicks + 1;
+                        longestGap = System.Math.Max(longestGap, emptyTicks);
+                    }
                     foreach (var evt in run.Events)
                     {
                         if (evt.Cue == Cue.Burst) kills++;
@@ -109,7 +165,16 @@ namespace SpaceGirl.Tests
                     }
                 }
                 var stats = run.Result;
-                Assert.That(run.Cleared, Is.True, stage.title);
+                int arrivals = data.waves.Count(wave => wave.tick < boss.tick) +
+                    data.patrols.SelectMany(patrol => patrol.Members()).Count(member => member.tick < boss.tick);
+                double arrivalRate = arrivals * 60.0 * GardenTuning.Hz / boss.tick;
+                TestContext.WriteLine($"{stage.title}: {arrivalRate:F1} enemies/min before the boss, " +
+                    $"{100f * visibleTicks / boss.tick:F0}% occupied, longest empty stretch {longestGap / 60f:F1}s.");
+                Assert.That(run.Cleared, Is.True, $"{stage.title}, tick {run.Tick}, hearts {run.Hearts}");
+                Assert.That(arrivalRate, Is.GreaterThan(previousArrivalRate), stage.title);
+                Assert.That(visibleTicks, Is.GreaterThanOrEqualTo(boss.tick * .7), stage.title);
+                Assert.That(longestGap, Is.LessThanOrEqualTo(6 * GardenTuning.Hz), stage.title);
+                previousArrivalRate = arrivalRate;
                 Assert.That(bossKills, Is.EqualTo(1));
                 Assert.That(phases, Is.EqualTo(1));
                 Assert.That(sections, Is.EqualTo(data.sections.Length));
@@ -179,7 +244,6 @@ namespace SpaceGirl.Tests
                 if (warden.RailLaneY.HasValue && !warden.RailLive)
                 {
                     Assert.That(warden.RailLaneY, Is.EqualTo(360f));
-                    Assert.That(run.Hint, Is.EqualTo(CanyonHint.DodgeRail));
                     warned++;
                 }
                 if (run.Events.Any(evt => evt.Cue == Cue.Hurt))
@@ -203,12 +267,10 @@ namespace SpaceGirl.Tests
             var run = new GardenEncounter(data);
             var controls = new LanePilot(bomb: false, releaseTick: formation + 80);
             var defeated = new List<string>();
-            bool collected = false, released = false, sawCollect = false, sawRelease = false;
+            bool collected = false, released = false;
             while (run.Hearts > 0 && run.Tick < formation + 220)
             {
                 run.Step(controls);
-                sawCollect |= run.Hint == CanyonHint.CollectCyan;
-                sawRelease |= run.Hint == CanyonHint.ReleaseGroundwave;
                 foreach (var evt in run.Events)
                 {
                     if (evt.Cue == Cue.Power && evt.Source == "Groundwave" && run.Tick > courier) collected = true;
@@ -216,8 +278,104 @@ namespace SpaceGirl.Tests
                     if (released && evt.Cue == Cue.Burst) defeated.Add(evt.Source);
                 }
             }
-            Assert.That(sawCollect && collected && sawRelease && released, Is.True);
+            Assert.That(collected && released, Is.True);
             Assert.That(defeated, Is.EquivalentTo(new[] { "low-battery-a", "low-battery-b" }));
+        }
+
+        /// <summary>Verifies one violet charge pierces all three first-shoal rays along a single firing lane.</summary>
+        [Test]
+        public void StarLancePiercesTheFirstShoal()
+        {
+            var stage = Stage("SkyOcean");
+            var run = new GardenEncounter(stage.Load());
+            var pilot = Pilot().Open(stage.stageId);
+            var defeated = new List<string>();
+            bool collected = false;
+            int releases = 0;
+            while (run.Tick < 790 && run.Hearts > 0)
+            {
+                run.Step(pilot);
+                foreach (var evt in run.Events)
+                {
+                    if (evt.Cue == Cue.Power && evt.Source == "StarLance") collected = true;
+                    if (evt.Cue == Cue.PrismRelease && evt.Source == "StarLance") releases++;
+                    if (evt.Cue == Cue.Burst && evt.Source.StartsWith("pearl-")) defeated.Add(evt.Source);
+                }
+            }
+            Assert.That(collected, Is.True);
+            Assert.That(releases, Is.EqualTo(1));
+            Assert.That(defeated, Is.EquivalentTo(new[] { "pearl-1", "pearl-2", "pearl-3" }));
+        }
+
+        /// <summary>Clears the Ocean with starter fire, missed pickups and no Prism release.</summary>
+        [Test]
+        public void SkyOceanCanClearWithoutPrisms()
+        {
+            var data = Stage("SkyOcean").Load();
+            foreach (var wave in data.waves) wave.prism = false;
+            var run = new GardenEncounter(data);
+            var controls = new LanePilot(false);
+            while (run.Tick < 6000 && run.Hearts > 0 && !run.Cleared) run.Step(controls);
+            Assert.That(run.Cleared, Is.True, $"Stopped at {run.Tick} with {run.BossHealth} boss health.");
+            Assert.That((run.Power, run.Charges), Is.EqualTo((1, 0)));
+        }
+
+        /// <summary>Rescues the rooftop kitten and converts the authored crossfire with the collected obsidian Prism.</summary>
+        [Test]
+        public void CityIntroducesSpectrumBreakAndRescue()
+        {
+            var stage = Stage("ElectricCity");
+            var run = new GardenEncounter(stage.Load());
+            var route = Pilot().Open(stage.stageId);
+            bool collected = false;
+            int award = 0;
+            while (run.Tick < 1650 && run.Hearts > 0)
+            {
+                run.Step(route);
+                foreach (var evt in run.Events)
+                {
+                    if (evt.Cue == Cue.Power && evt.Source == "SpectrumBreak") collected = true;
+                    if (evt.Cue == Cue.PrismRelease) award += evt.ScoreAwarded;
+                }
+            }
+            Assert.That(collected, Is.True);
+            Assert.That(run.Result.Level.Rescues, Is.EqualTo(1));
+            Assert.That(award, Is.GreaterThanOrEqualTo(8 * GardenTuning.SpectrumBulletScore));
+            Assert.That(run.Charges, Is.Zero);
+        }
+
+        /// <summary>Clears the Grid Conductor using baseline weapons without a kitten or Prism pickup.</summary>
+        [Test]
+        public void CityCanClearWithoutTheRareCharge()
+        {
+            var data = Stage("ElectricCity").Load();
+            foreach (var wave in data.waves) wave.prism = false;
+            data.rescues = System.Array.Empty<GardenRescueData>();
+            var run = new GardenEncounter(data);
+            var pilot = new LanePilot(true);
+            while (!run.Cleared && run.Tick < 7000 && run.Hearts > 0) run.Step(pilot);
+            Assert.That(run.Cleared, Is.True);
+            Assert.That((run.Kittens, run.Charges, run.Power), Is.EqualTo((0, 0, 1)));
+        }
+
+        /// <summary>Clears both Hollow Sun phases with starter fire, no kitten and no Prism charges on every difficulty.</summary>
+        [TestCase(PracticeDifficulty.Easy)]
+        [TestCase(PracticeDifficulty.Normal)]
+        [TestCase(PracticeDifficulty.Hard)]
+        public void FinaleClearsWithStarterWeapons(PracticeDifficulty difficulty)
+        {
+            var data = Stage("InsideThePrism").Load();
+            foreach (var wave in data.waves) wave.prism = false;
+            var run = new GardenEncounter(data, StageEntry.Starter, difficulty);
+            var pilot = new LanePilot(true);
+            bool fractured = false;
+            while (!run.Cleared && run.Hearts > 0 && run.Tick < 10000)
+            {
+                run.Step(pilot);
+                fractured |= run.Events.Any(evt => evt.Cue == Cue.BossPhase);
+            }
+            Assert.That(fractured && run.Cleared, Is.True, $"Tick {run.Tick}, hearts {run.Hearts}, boss HP {run.BossHealth}.");
+            Assert.That((run.Power, run.Charges, run.Kittens), Is.EqualTo((1, 0, 0)));
         }
 
         private sealed class LanePilot : IFlightInput

@@ -1,6 +1,6 @@
 # Space Girl application design
 
-Play in the Boot scene starts Midnight Garden. Its boss clear opens level stats, where Next Level starts Chrome Canyon. The development routes Short Garden and Prism Test use the same combat simulation and end at their own results.
+Play in the Boot scene starts Midnight Garden. Its boss clear opens level stats, where Next Level starts Chrome Canyon. The Warden clear leads to The Sky Is an Ocean, and the Tidekeeper clear leads to The Electric City. The Grid Conductor clear saves the entrance to Inside the Prism, where defeating the Hollow Sun completes the campaign. The development routes Short Garden and Prism Test use the same combat simulation and end at their own results.
 
 ## Who owns what
 
@@ -13,15 +13,16 @@ Play in the Boot scene starts Midnight Garden. Its boss clear opens level stats,
 | Combat | `IGardenRun` | One encounter owns movement, collisions, pickups, score, boss defeat, and completion. `StageResult` records elapsed ticks, kills, hits, rescues, score earned and exit loadout. Retry creates a fresh encounter from the original `StageEntry`. |
 | World presentation | `IGardenField`, `IGardenWorldView` | The field reads positions, poses, section landmarks, and stable actor identities. It owns the camera, scenery, rig, and effects. Actor views expose observations in playfield pixels. |
 | HUD and audio | `IGardenMenu`, `IGardenReadout`, `IGardenAudio` | The uGUI Canvas prefab presents the title, pause, results, flight counters and encounter notices. Audio maps cues to clips and section changes to music. Both consume outcomes already resolved by combat. |
+| Display settings | `IDisplaySettings`, `IDisplaySettingsStore` | The uGUI menu edits the local display profile. Boot applies HUD scale to the canvas and flash and shake preferences to the world renderer. Easy Save persists them together in `Display.es3`. |
 | Persistence | `IRunSaveStore` | Reads, replaces, or clears the campaign checkpoint. The Easy Save adapter owns the file format and location. |
 
 The run advances at 60 ticks per second. A frame can advance zero or several ticks. Boot delivers each tick’s events before the next step reuses the list, then renders the latest world and HUD once. Subscribers that need history must copy the event values they keep. The clock, actor collections, and score have one writer. This lets a seeded route run through the same combat code in a player, a replay, or a test.
 
 ## Stage boundaries
 
-The Boot scene references the two stage assets in play order. Garden’s five panorama sections and Canyon’s four sections share a renderer that switches the backdrop, terrain, enemies and boss when a stage starts. Player sprites, shots and sound effects are shared. Each stage owns an ordered music playlist. Boot selects it on entry or retry, and the audio adapter handles playback and looping.
+The Boot scene references the five stage assets in play order. Garden, Canyon, Ocean, City, and Prism share a renderer that switches the backdrop, terrain, enemies and boss when a stage starts. Player sprites, shots and sound effects are shared. Each stage owns an ordered music playlist. Boot selects it on entry or retry, and the audio adapter handles playback and looping.
 
-A clear freezes the stage result and presents it for review. Next Level copies the exit score, hearts, Power, Prism kind and stock, and surviving kittens into a new encounter. Time, actors, shots and per-stage counters start fresh. Each stage entrance also carries prior flight ticks, defeats, hits and rescues for cumulative results. Retry starts from that same snapshot, so discarded attempts do not add to the totals. Retry reuses that stage’s entry snapshot. Main Menu → Play restores the starter kit. The final clear focuses Main Menu. The checked-in two-stage pilot exercises the complete route through the ordinary flight-input interface.
+A clear freezes the stage result and presents it for review. Next Level copies the exit score, hearts, Power, Prism kind and stock, and surviving kittens into a new encounter. Time, actors, shots and per-stage counters start fresh. Each stage entrance also carries prior flight ticks, defeats, hits and rescues for cumulative results. Retry starts from that same snapshot, so discarded attempts do not add to the totals. Retry reuses that stage’s entry snapshot. Main Menu → Play restores the starter kit. The final clear focuses Main Menu. The checked-in five-stage pilot exercises the complete route through the ordinary flight-input interface.
 
 ## Saved campaign entrance
 
@@ -37,12 +38,12 @@ Practice uses the same stage asset and simulation as Campaign. Each stage define
 
 | Change | Design | Acceptance check |
 | --- | --- | --- |
-| Canyon production pass | Review the battery prompt, the Warden’s locked lane, and scenery contrast on a physical controller with the current placeholder layout. Replace sprites through the stage asset and assign the first Canyon track to its playlist when ready. | Clear the Warden with the starter kit, compare both salvo phases at 1280 × 800, and verify controller readability on hardware. |
+| Canyon production pass | Review the paired battery formation, the Warden’s locked lane, and scenery contrast on a physical controller with the current placeholder layout. Replace sprites through the stage asset and assign the first Canyon track to its playlist when ready. | Clear the Warden with the starter kit, compare both salvo phases at 1280 × 800, and verify controller readability on hardware. |
 | One-stage demo | Select one stage by ID at build time and package only its dependencies and shared assets. The Full build owns the ordered Campaign catalog. | Build a Garden-only and a Canyon-only demo from the same revision. Inspect packed assets and install size, then play each selected stage offline to results. |
 
-## After the two-stage run
+## After the five-stage run
 
-Add one stage at a time using the same stage definition and transition tests. The working sequence continues through The Sky Is an Ocean, Electric City, and the Prism. Confirm stage order and pacing during playable reviews. Keep Prism capacity, kitten loss, and Continue equipment rules adjustable until those reviews settle them.
+Review pacing across the five stages and both Hollow Sun phases with the existing transition tests and controller route. Keep Prism capacity, kitten loss, and Continue equipment rules adjustable until those reviews settle them.
 
 Add local metrics when a stage summary can identify the run, mode, stage, difficulty, and confirmed award source. Evaluate achievements from eligible Campaign outcomes. Put Steam achievement and leaderboard delivery behind separate adapters so an offline retry can use the same local record. Final ranking rules and demo eligibility still need a product decision.
 
@@ -53,4 +54,4 @@ Add local metrics when a stage summary can identify the run, mode, stage, diffic
 - Run the method documentation check from the repository root with `dotnet run --project Tools/MethodDocs` using .NET SDK 8. The check includes editor and player methods. The pinned macOS Unity installation includes that SDK at `/Applications/Unity/Hub/Editor/6000.6.10f1/Unity.app/Contents/Resources/Scripting/DotNetSdk/dotnet`.
 - Pair changes to simulation rules with a seeded input regression. For scene wiring, use the Boot → Play → Pause → Retry → Main Menu path with keyboard and controller. Check desktop at 1280 × 800 with the 1280 × 720 playfield, and record physical Steam Deck results separately.
 
-The local planning folder holds the design brief, milestone handoff, input and Practice rules, weapon progression, metrics, and packaging policy. The tracked playtest guide lists the current entry points and player checks. [Two-stage playtest](FirstPlayable.md)
+The local planning folder holds the design brief, milestone handoff, input and Practice rules, weapon progression, metrics, and packaging policy. The tracked playtest guide lists the current entry points and player checks. [Campaign playtest](FirstPlayable.md)

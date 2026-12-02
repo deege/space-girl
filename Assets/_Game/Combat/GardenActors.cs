@@ -29,7 +29,7 @@ namespace SpaceGirl
         {
             Wave = wave;
             Phase = phase;
-            Position = new Vector2(1330, wave.y);
+            Position = new Vector2(1330, wave.y + (wave.riseTicks > 0 ? wave.risePixels : 0));
             MaxHealth = wave.health > 0 ? wave.health : Rooted ? 60 : 24;
             Health = MaxHealth;
             NextVolley = firstVolley;
@@ -44,6 +44,11 @@ namespace SpaceGirl
             int holdX = Wave.holdX > 0 ? Wave.holdX : Boss ? 1050 : 0;
             if (holdX > 0) Position.X = Math.Max(holdX, Position.X);
             Position.Y = Wave.y + Wave.sway * (float)Math.Sin(Age / 45f + Phase);
+            if (Age < Wave.riseTicks)
+            {
+                float remaining = 1f - (float)Age / Wave.riseTicks;
+                Position.Y += Wave.risePixels * remaining * remaining;
+            }
         }
     }
 
@@ -53,21 +58,29 @@ namespace SpaceGirl
         Vector2 IGardenActorView.Position => Position;
         internal Vector2 Position;
         internal int Age;
+        private readonly Vector2? entryCamera;
         internal bool Touching;
         public int Width => Data.width;
         public int Height => Data.height;
 
         /// <summary>Places a solid island at its authored entry point or the default right edge.</summary>
-        internal GardenIsland(GardenIslandData data)
+        internal GardenIsland(GardenIslandData data, Vector2? cameraTravel)
         {
             Data = data;
+            entryCamera = data.anchoredToRoute ? cameraTravel : null;
             Position = new Vector2(data.startX > 0 ? data.startX : 1390, data.y);
         }
 
-        /// <summary>Advances horizontal travel and vertical bob for one simulation tick.</summary>
-        internal void Fly()
+        /// <summary>Projects fixed route terrain into playfield pixels, or advances an independently drifting island.</summary>
+        internal void Fly(Vector2? cameraTravel)
         {
             Age++;
+            if (entryCamera.HasValue && cameraTravel.HasValue)
+            {
+                var delta = (cameraTravel.Value - entryCamera.Value) * 100;
+                Position = new Vector2((Data.startX > 0 ? Data.startX : 1390) - delta.X, Data.y + delta.Y);
+                return;
+            }
             Position.X -= Data.speed / (float)GardenTuning.Hz;
             Position.Y = Data.y + Data.bob * (float)Math.Sin(Age / 70f);
         }
@@ -114,21 +127,21 @@ namespace SpaceGirl
         }
     }
 
-    // Display tags for an immediately actionable encounter hint.
-    internal enum CanyonHint { None, CollectCyan, ReleaseGroundwave, BombBatteries, DodgeRail }
     internal enum Cue { Fire, Bomb, Volley, Impact, Burst, Hurt, Power, Land, Terrain, PrismCycle, PrismRelease, Rescue, Section, BossPhase }
     internal readonly struct GardenEvent
     {
         internal readonly Cue Cue;
         internal readonly Vector2 Position;
         internal readonly string Source;
+        internal readonly int ScoreAwarded;
 
         /// <summary>Records a confirmed cue and its playfield location for presentation and replay.</summary>
-        internal GardenEvent(Cue cue, Vector2 position, string source)
+        internal GardenEvent(Cue cue, Vector2 position, string source, int scoreAwarded = 0)
         {
             Cue = cue;
             Position = position;
             Source = source;
+            ScoreAwarded = scoreAwarded;
         }
     }
 

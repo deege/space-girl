@@ -1,0 +1,42 @@
+{
+  "seed": 1973,
+  "kittenCap": 3,
+  "kittenLossPerHit": 1,
+  "kittenFireCadence": 36,
+  "sections": [
+    {"id": "shoal", "title": "Violet Shoal", "tick": 0, "landmarkY": 470, "landmarkSize": 135, "landmarkRate": 0.42, "skyRate": 0.021},
+    {"id": "reef", "title": "Drifting Reef", "tick": 915, "landmarkY": 492, "landmarkSize": 135, "landmarkRate": 0.55, "skyRate": 0.021},
+    {"id": "tide", "title": "The Tide Line", "tick": 2220, "landmarkY": 500, "landmarkSize": 135, "landmarkRate": 0.37, "skyRate": 0.021}
+  ],
+  "islands": [
+    {"id": "high-reef", "tick": 960, "y": 177, "width": 160, "height": 72, "speed": 150, "bob": 8},
+    {"id": "low-reef", "tick": 1600, "y": 553, "width": 166, "height": 70, "speed": 145, "bob": 9}
+  ],
+  "patrols": [
+    {"id": "shoal-flight-1", "tick": 125, "spacing": 32, "speed": 248, "sway": 14, "lanes": [150, 195, 235]},
+    {"id": "shoal-flight-2", "tick": 395, "spacing": 32, "speed": 248, "sway": 14, "lanes": [503, 460, 415]},
+    {"id": "shoal-flight-3", "tick": 665, "spacing": 32, "speed": 248, "sway": 14, "lanes": [200, 253, 205]},
+    {"id": "shoal-flight-4", "tick": 935, "spacing": 32, "speed": 248, "sway": 14, "lanes": [150, 195, 235]},
+    {"id": "current-flight-1", "tick": 1180, "spacing": 30, "speed": 257, "sway": 17, "lanes": [483, 440, 395, 435]},
+    {"id": "current-flight-2", "tick": 1417, "spacing": 30, "speed": 257, "sway": 17, "lanes": [143, 195, 245, 202]},
+    {"id": "current-flight-3", "tick": 1654, "spacing": 30, "speed": 257, "sway": 17, "lanes": [520, 455, 400]},
+    {"id": "current-flight-4", "tick": 1891, "spacing": 30, "speed": 257, "sway": 17, "lanes": [483, 440, 395, 435]},
+    {"id": "current-flight-5", "tick": 2128, "spacing": 30, "speed": 257, "sway": 17, "lanes": [143, 195, 245, 202]}
+  ],
+  "waves": [
+    {"id": "violet-guide", "tick": 35, "enemy": "RibbonRay", "attack": "fork", "y": 352, "speed": 145, "sway": 0, "firstVolley": 240, "repeat": 240, "lifetime": 590, "prism": true, "prismColor": "StarLance", "prismLocked": true},
+    {"id": "pearl-1", "tick": 555, "enemy": "RibbonRay", "attack": "fork", "y": 278, "speed": 145, "sway": 0, "firstVolley": 240, "repeat": 240, "lifetime": 590, "health": 72},
+    {"id": "pearl-2", "tick": 604, "enemy": "RibbonRay", "attack": "fork", "y": 278, "speed": 145, "sway": 0, "firstVolley": 240, "repeat": 240, "lifetime": 590, "health": 72},
+    {"id": "pearl-3", "tick": 653, "enemy": "RibbonRay", "attack": "fork", "y": 278, "speed": 145, "sway": 0, "firstVolley": 240, "repeat": 240, "lifetime": 590, "health": 72},
+    {"id": "green-guide", "tick": 920, "enemy": "RibbonRay", "attack": "fork", "y": 350, "speed": 145, "sway": 0, "firstVolley": 240, "repeat": 240, "lifetime": 590, "prism": true, "prismLocked": true},
+    {"id": "violet-escort", "tick": 1110, "enemy": "RibbonRay", "attack": "fork", "y": 350, "speed": 145, "sway": 0, "firstVolley": 240, "repeat": 240, "lifetime": 590, "prism": true, "prismColor": "StarLance", "prismLocked": true},
+    {"id": "high-drifter", "tick": 1440, "enemy": "RibbonRay", "attack": "fork", "y": 160, "speed": 145, "sway": 16, "firstVolley": 240, "repeat": 240, "lifetime": 590},
+    {"id": "coral-1", "tick": 1560, "enemy": "RibbonRay", "attack": "fork", "y": 300, "speed": 145, "sway": 0, "firstVolley": 240, "repeat": 240, "lifetime": 590, "health": 72},
+    {"id": "coral-2", "tick": 1609, "enemy": "RibbonRay", "attack": "fork", "y": 300, "speed": 145, "sway": 0, "firstVolley": 240, "repeat": 240, "lifetime": 590, "health": 72},
+    {"id": "coral-3", "tick": 1658, "enemy": "RibbonRay", "attack": "fork", "y": 300, "speed": 145, "sway": 0, "firstVolley": 240, "repeat": 240, "lifetime": 590, "health": 72},
+    {"id": "sunset-guide", "tick": 1890, "enemy": "RibbonRay", "attack": "fork", "y": 350, "speed": 145, "sway": 0, "firstVolley": 240, "repeat": 240, "lifetime": 590, "prism": true, "prismColor": "StarLance", "prismLocked": true},
+    {"id": "tidekeeper", "tick": 2350, "enemy": "Tidekeeper", "attack": "tide-wall", "y": 350, "speed": 145, "sway": 24, "firstVolley": 136, "repeat": 240, "lifetime": 99999, "boss": true, "holdX": 1000, "health": 760, "phaseTitle": "Tidekeeper \u2022 rising tide"},
+    {"id": "royal-escort-a", "tick": 2400, "enemy": "RibbonRay", "attack": "fork", "y": 350, "speed": 145, "sway": 0, "firstVolley": 240, "repeat": 240, "lifetime": 590, "health": 72},
+    {"id": "royal-escort-b", "tick": 2460, "enemy": "RibbonRay", "attack": "fork", "y": 350, "speed": 145, "sway": 0, "firstVolley": 240, "repeat": 240, "lifetime": 590, "health": 72}
+  ]
+}

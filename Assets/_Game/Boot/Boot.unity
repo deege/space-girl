@@ -257,6 +257,9 @@ MonoBehaviour:
   campaign:
   - {fileID: 11400000, guid: d925eb8834774d7096fd5b491bde77f9, type: 2}
   - {fileID: 11400000, guid: 293e56599a8c4f709ab1077cd0e728ab, type: 2}
+  - {fileID: 11400000, guid: 59056d76ee2446cea8ca2325d310d75d, type: 2}
+  - {fileID: 11400000, guid: cea3eb75411c472f9a7a3506830e6956, type: 2}
+  - {fileID: 11400000, guid: e837525faab5441696f300c5562e8758, type: 2}
   shortStage: {fileID: 4900000, guid: b394d83b191c58e59c0b07c2d648598d, type: 3}
   prismTest: {fileID: 4900000, guid: b99d839042ac445a8e9a43472b7b7b7b, type: 3}
   menuView: {fileID: 384121779}

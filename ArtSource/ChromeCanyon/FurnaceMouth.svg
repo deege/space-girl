@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="590" viewBox="0 0 760 590">
+<defs><linearGradient id="heat" x2="0" y2="1"><stop stop-color="#553e42"/><stop offset=".7" stop-color="#b96d4e"/><stop offset="1" stop-color="#e5a064"/></linearGradient></defs>
+<g id="smokestacks" fill="#3a4046" stroke="#605250" stroke-width="7"><path d="M100 323l13-259h54l16 259zM183 314l10-288h40l16 288zM572 335l14-202h46l17 202z"/></g>
+<path d="M60 572V357l93-29 67-113 73-37 190 2 78 39 68 114 74 29v210Z" fill="#554b4b" stroke="#786157" stroke-width="12"/>
+<path d="M219 559V359l38-75 64-41h121l67 44 38 70v202Z" fill="#34373c" stroke="#a07359" stroke-width="17"/>
+<path d="M249 550V369l32-60 52-34h97l53 35 30 60v180Z" fill="url(#heat)"/>
+<g stroke="#604742" stroke-width="10"><path d="M280 318v243m53-286v286m51-286v286m51-285v285m48-249v249"/></g>
+<path d="M82 401h88v23H82zm505 0h88v23h-88z" fill="#866252"/><path d="M43 567h677" stroke="#343b42" stroke-width="23"/>
+</svg>

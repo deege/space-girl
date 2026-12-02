@@ -1,12 +1,16 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace SpaceGirl
 {
     [Serializable]
     internal sealed class GardenStageData
     {
+        [NonSerialized] internal IStageCameraPath cameraPath;
         public int seed;
         public Wave[] waves;
+        public GardenPatrol[] patrols;
         public GardenIslandData[] islands;
         public GardenRescueData[] rescues;
         public GardenSection[] sections;
@@ -22,12 +26,36 @@ namespace SpaceGirl
     internal sealed class Wave
     {
         public string id, enemy, attack, phaseTitle;
-        public bool boss, rooted, groundwaveTarget;
+        public bool boss, rooted;
         public int tick, y, speed, sway, firstVolley, repeat, lifetime;
         public bool prism;
         public string prismColor;
         public bool prismLocked;
         public int health, holdX;
+        public int risePixels, riseTicks;
+    }
+
+    /// <summary>A staggered flight of light enemies. Lanes use playfield pixels and spacing uses simulation ticks.</summary>
+    [Serializable]
+    internal sealed class GardenPatrol
+    {
+        internal const string Enemy = "Patrol";
+        public string id;
+        public int tick, spacing, speed, sway;
+        public int[] lanes;
+
+        /// <summary>Schedules one lane-firing enemy per position in the formation.</summary>
+        internal IEnumerable<Wave> Members()
+        {
+            if (lanes == null) yield break;
+            for (int index = 0; index < lanes.Length; index++)
+                yield return new Wave
+                {
+                    id = $"{id}-{index + 1}", enemy = Enemy, attack = "lane-shot",
+                    tick = tick + index * spacing, y = lanes[index], speed = speed, sway = sway,
+                    health = 12, firstVolley = 95, repeat = 155, lifetime = int.MaxValue
+                };
+        }
     }
 
     [Serializable]
@@ -35,6 +63,7 @@ namespace SpaceGirl
     {
         public string id;
         public int tick, y, speed, width, height, bob, startX;
+        public bool anchoredToRoute;
     }
 
     [Serializable]
@@ -97,24 +126,26 @@ namespace SpaceGirl
 
     internal sealed class GardenTimeline : IGardenTimeline
     {
-        private readonly Wave[] waves;
+        private readonly Wave[] waves, patrolMembers;
         private readonly GardenIslandData[] islands;
         private readonly GardenRescueData[] rescues;
         private readonly GardenSection[] sections;
         private readonly Random random;
-        private int next, nextIsland, nextRescue, nextSection;
+        private int next, nextPatrolMember, nextIsland, nextRescue, nextSection;
 
         /// <summary>Starts independent cursors over the stage tracks and initializes seeded wave variation.</summary>
         internal GardenTimeline(GardenStageData stage)
         {
             waves = stage.waves ?? Array.Empty<Wave>();
+            patrolMembers = stage.patrols == null ? Array.Empty<Wave>() :
+                stage.patrols.SelectMany(patrol => patrol.Members()).OrderBy(member => member.tick).ToArray();
             islands = stage.islands ?? Array.Empty<GardenIslandData>();
             rescues = stage.rescues ?? Array.Empty<GardenRescueData>();
             sections = stage.sections ?? Array.Empty<GardenSection>();
             random = new Random(stage.seed);
         }
 
-        public bool Finished => next == waves.Length && nextIsland == islands.Length &&
+        public bool Finished => next == waves.Length && nextPatrolMember == patrolMembers.Length && nextIsland == islands.Length &&
             nextRescue == rescues.Length && nextSection == sections.Length;
         public IGardenSection Section { get; private set; }
 
@@ -123,6 +154,9 @@ namespace SpaceGirl
         {
             while (next < waves.Length && waves[next].tick <= tick)
                 spawns.Spawn(waves[next++], (float)(random.NextDouble() * Math.PI * 2));
+            // A common flight phase keeps patrol shapes readable and preserves the authored waves' random sequence.
+            while (nextPatrolMember < patrolMembers.Length && patrolMembers[nextPatrolMember].tick <= tick)
+                spawns.Spawn(patrolMembers[nextPatrolMember++], 0f);
             while (nextIsland < islands.Length && islands[nextIsland].tick <= tick)
                 spawns.Spawn(islands[nextIsland++]);
             while (nextRescue < rescues.Length && rescues[nextRescue].tick <= tick)

@@ -23,6 +23,7 @@ namespace SpaceGirl
     {
         internal const int Ground = 673;
         internal const float TorsoRadius = 6.5f;
+        internal const int KittenOrbitTicks = GardenTuning.Hz * 3;
         private readonly IGardenTimeline timeline;
         private readonly GardenStageData stage;
         private readonly List<Flower> flowers = new List<Flower>();
@@ -59,6 +60,7 @@ namespace SpaceGirl
             ChargeKind = entry.ChargeKind;
             Kittens = entry.Kittens;
             this.stage = stage;
+            CameraTravel = stage.cameraPath?.PositionAt(0);
             Events = events.AsReadOnly();
             Flowers = flowers.AsReadOnly();
             Shots = shots.AsReadOnly();
@@ -85,6 +87,7 @@ namespace SpaceGirl
             GardenTuning.SunburstStartRadius + (Tick - pulseStarted) * GardenTuning.SunburstGrowth);
         public Vector2 PulseOrigin => pulseOrigin;
         public int Tick { get; private set; }
+        public Vector2? CameraTravel { get; private set; }
         public float FarScroll { get; private set; }
         public float MiddleScroll { get; private set; }
         public float GroundScroll { get; private set; }
@@ -100,26 +103,17 @@ namespace SpaceGirl
         public int BossHealth => Boss?.Health ?? 0;
         public int BossMaxHealth => Boss?.MaxHealth ?? 0;
 
-        public CanyonHint Hint
-        {
-            get
-            {
-                if (Boss?.RailLaneY != null) return CanyonHint.DodgeRail;
-                if (Prism.HasValue && Prism.Value.X <= 1250 && PrismColor == PrismKind.Groundwave && !PrismCanCycle)
-                    return CanyonHint.CollectCyan;
-                int targets = 0;
-                foreach (var flower in flowers)
-                {
-                    if (flower.Wave.groundwaveTarget && flower.Position.X > Torso.X + 50 && flower.Position.X <= 1230)
-                        targets++;
-                }
-                if (targets < 2 || shots.Exists(shot => shot.Kind == ShotKind.Groundwave)) return CanyonHint.None;
-                return ChargeKind == PrismKind.Groundwave && Charges > 0 ? CanyonHint.ReleaseGroundwave : CanyonHint.BombBatteries;
-            }
-        }
-
         /// <inheritdoc/>
-        public Vector2 KittenPosition(int index) => Torso + new Vector2(-58 - index * 29, 34 + index * 17);
+        public Vector2 KittenPosition(int index) => KittenPositionAt(index, Tick);
+
+        /// <summary>Places each companion on its own part of a clockwise orbit around the pilot’s torso.</summary>
+        private Vector2 KittenPositionAt(int index, int tick)
+        {
+            int slots = Math.Max(3, stage.kittenCap);
+            double turn = (tick % KittenOrbitTicks) / (double)KittenOrbitTicks + index / (double)slots;
+            double angle = Math.PI * (1 + 2 * turn);
+            return Torso + new Vector2(94 * (float)Math.Cos(angle), 55 * (float)Math.Sin(angle));
+        }
 
         /// <inheritdoc/>
         public void Step(IFlightInput input)
@@ -128,6 +122,7 @@ namespace SpaceGirl
             if (Hearts == 0 || Cleared) return;
             var command = input.ReadTick(Tick);
             var previousSection = timeline.Section;
+            CameraTravel = stage.cameraPath?.PositionAt(Tick);
             timeline.Advance(Tick, this);
             if (timeline.Section != previousSection && timeline.Section != null)
                 CueAt(Cue.Section, Torso, timeline.Section.Title);
@@ -167,7 +162,7 @@ namespace SpaceGirl
         private int VolleyInterval(int ticks) => (int)Math.Round(ticks * volleyIntervalScale);
 
         /// <inheritdoc/>
-        void IGardenSpawns.Spawn(GardenIslandData island) => islands.Add(new GardenIsland(island));
+        void IGardenSpawns.Spawn(GardenIslandData island) => islands.Add(new GardenIsland(island, CameraTravel));
 
         /// <inheritdoc/>
         void IGardenSpawns.Spawn(GardenRescueData rescue) => rescues.Add(new GardenRescue(rescue));
@@ -205,7 +200,8 @@ namespace SpaceGirl
                 nextKittenFire = Tick + (stage.kittenFireCadence > 0 ? stage.kittenFireCadence : 30);
                 for (int index = 0; index < Kittens; index++)
                 {
-                    var origin = KittenPosition(index);
+                    // The frame presented after this step shows the orbit at Tick + 1.
+                    var origin = KittenPositionAt(index, Tick + 1);
                     shots.Add(new Shot(ShotKind.KittenBolt, origin, new Vector2(760, 0), 4, "kitten"));
                 }
             }
@@ -217,12 +213,17 @@ namespace SpaceGirl
         private void Bolt(Vector2 position, int damage, float verticalSpeed = 0) =>
             shots.Add(new Shot(ShotKind.Bolt, position, new Vector2(840, verticalSpeed), damage, "forward-fire"));
 
+        /// <summary>Identifies hostile projectiles inside the visible playfield.</summary>
+        private static bool VisibleHostile(Shot shot) => shot.Kind == ShotKind.Seed &&
+            shot.Position.X >= 0 && shot.Position.X <= 1280 && shot.Position.Y >= 0 && shot.Position.Y <= 720;
+
         /// <summary>Consumes one stored charge and applies its effect at the firing position.</summary>
         private void ReleaseCharge(Vector2 muzzle)
         {
             var kind = ChargeKind.Value;
             Charges--;
             if (Charges == 0) ChargeKind = null;
+            int award = 0;
             switch (kind)
             {
                 case PrismKind.Sunburst:
@@ -237,11 +238,11 @@ namespace SpaceGirl
                     shots.Add(new Shot(ShotKind.Lance, muzzle, new Vector2(1000, 0), GardenTuning.LanceDamage, "star-lance"));
                     break;
                 case PrismKind.SpectrumBreak:
-                    int cleared = shots.RemoveAll(s => s.Kind == ShotKind.Seed);
-                    Score += cleared * GardenTuning.SpectrumBulletScore;
+                    award = shots.RemoveAll(VisibleHostile) * GardenTuning.SpectrumBulletScore;
+                    Score += award;
                     break;
             }
-            CueAt(Cue.PrismRelease, muzzle, kind.ToString());
+            events.Add(new GardenEvent(Cue.PrismRelease, muzzle, kind.ToString(), award));
         }
 
         /// <summary>Clears hostile seeds reached by the expanding Sunburst and retires it at full radius.</summary>
@@ -286,6 +287,9 @@ namespace SpaceGirl
                         shots.Add(new Shot(ShotKind.Seed, origin, new Vector2(-265, 0), 1, flower.Wave.id));
                     }
                 }
+                else if (flower.Wave.attack == "tide-wall") TideVolley(flower);
+                else if (flower.Wave.attack == "diamond-bloom") DiamondVolley(flower);
+                else if (flower.Wave.attack == "split-coil") CoilVolley(flower);
                 else if (flower.Boss)
                 {
                     int rays = flower.Health <= flower.MaxHealth / 2 ? 4 : 2;
@@ -299,6 +303,8 @@ namespace SpaceGirl
                     for (int ray = 1; ray < 16; ray++)
                         Seed(flower, angle + ray * (float)Math.PI / 8, 190);
                 }
+                else if (flower.Wave.attack == "lane-shot")
+                    shots.Add(new Shot(ShotKind.Seed, flower.Position, new Vector2(-285, 0), 1, flower.Wave.id));
                 else if (flower.Wave.attack == "fork")
                 {
                     Seed(flower, angle - .31f, 205);
@@ -324,7 +330,7 @@ namespace SpaceGirl
         {
             foreach (var island in islands)
             {
-                island.Fly();
+                island.Fly(CameraTravel);
                 bool touching = Math.Abs(island.Position.X - Torso.X) < island.Data.width / 2f - 10 + TorsoRadius &&
                     Math.Abs(island.Position.Y - Torso.Y) < island.Data.height / 2f - 10 + TorsoRadius;
                 if (touching && !island.Touching) Hurt(island.Data.id);
@@ -349,6 +355,50 @@ namespace SpaceGirl
                     rescues.RemoveAt(index);
                 }
                 else if (rescue.Position.X < -30) rescues.RemoveAt(index);
+            }
+        }
+
+        /// <summary>Sends two hollow diamonds past the core. The broken corona doubles their facets and narrows the lane between them.</summary>
+        private void DiamondVolley(Flower sun)
+        {
+            int facets = sun.InSecondPhase ? 8 : 4;
+            float separation = sun.InSecondPhase ? 81 : 112;
+            for (int bank = -1; bank <= 1; bank += 2)
+            {
+                var center = sun.Position + new Vector2(-54, bank * separation);
+                for (int facet = 0; facet < facets; facet++)
+                {
+                    double angle = 2 * Math.PI * facet / facets;
+                    var offset = new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle));
+                    offset /= Math.Abs(offset.X) + Math.Abs(offset.Y);
+                    var origin = center + new Vector2(46 * offset.X, 39 * offset.Y);
+                    shots.Add(new Shot(ShotKind.Seed, origin, new Vector2(-265, bank * 7), 1, sun.Wave.id));
+                }
+            }
+        }
+
+        /// <summary>Fires from the high coil, adding its mirrored lower fan at half health.</summary>
+        private void CoilVolley(Flower conductor)
+        {
+            for (int bank = -1; bank <= (conductor.InSecondPhase ? 1 : -1); bank += 2)
+            {
+                var origin = conductor.Position + new Vector2(-55, bank * 49);
+                for (int ray = -2; ray <= 2; ray++)
+                    shots.Add(new Shot(ShotKind.Seed, origin, new Vector2(-250, bank * (32 + ray * 36)),
+                        1, conductor.Wave.id));
+            }
+        }
+
+        /// <summary>Sends a curtain of seeds with an opening that shifts between volleys and narrows in phase two.</summary>
+        private void TideVolley(Flower ray)
+        {
+            float gapY = ray.Position.Y + 80 * (float)Math.Sin(ray.Age / 95f);
+            float halfGap = ray.InSecondPhase ? 55 : 76;
+            for (int y = 24; y < 720; y += 32)
+            {
+                if (Math.Abs(y - gapY) <= halfGap) continue;
+                shots.Add(new Shot(ShotKind.Seed, new Vector2(ray.Position.X - 40, y),
+                    new Vector2(-255, 0), 1, ray.Wave.id));
             }
         }
 

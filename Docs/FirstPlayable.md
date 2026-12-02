@@ -1,4 +1,4 @@
-# Two-stage campaign playtest
+# Five-stage campaign playtest
 
 Open `Assets/_Game/Boot/Boot.unity` in Unity 6000.6.10f1 and press Play. For the macOS development player, use **Space Girl → Build macOS Playtest**. It writes `Builds/TwoStageCampaign/Space Girl.app` and reports build size in the Console.
 
@@ -10,29 +10,63 @@ Open **Settings** from the main menu or Pause. Choose **Keyboard** or **Controll
 
 Under **Settings → Audio**, use up/down to choose Master, Music, or Sound effects and left/right to adjust by 5%. Changes take effect immediately. Easy Save keeps the three percentages in `Audio.es3` across launches.
 
+Under **Settings → Display**, use left/right to scale the flight HUD from 80% to 115% in 5% steps. Use up/down and the confirm button to switch **Reduce flashes** and **Screen shake** independently. Reduced flashes keeps the pilot visible after damage and dims impacts, Sunburst, and the Warden’s rail shot. Screen shake adds a brief movement on player damage. Both switches start off, and the HUD starts at 100%. Changes save immediately in `Display.es3`.
+
 **Play** starts the full Midnight Garden. Destroy the first Petal Punk and collect its green Prism for two close-set forward bolts. The five authored sections teach open fire, a lone floating island, canopy routing, combined threats, then Solar Bloom. Solid islands have a bright rim, damage the torso once per continuous overlap, and stop friendly shots and hostile seeds. Dim planters and the scrolling hill strips are decorative. Bomb the rooted Snaptraps or fly through the gap in their rings. Defeat Solar Bloom to reach results; the starter kit is sufficient in the seeded replay. Top-row **0** saves one PNG per press under the player's persistent data directory in `Screenshots/`.
 
 Development builds also show **Short Garden** (the earlier one-minute encounter) and **Prism Test** on the Main Menu. Prism Test uses the same playfield with a separate authored wave. The first green Prism is a fixed tutorial upgrade; later ordinary Prisms cycle Power → Sunburst → Groundwave → Star Lance → Power when struck by player bolts. The rare dark Spectrum Break Prism stays fixed. Green raises regular Power to a maximum of 3. Other colors store a charge; press Prism Release to spend one. The current prototype holds up to two charges of one type. A different type replaces the stock, and the HUD shows the active type and count. These capacity and replacement rules are provisional.
 
-Midnight Garden has two optional kitten rescues. A rescued kitten follows the player and emits a small bolt from its visible position while Fire is held. Kitten shots cannot cycle a Prism. Current configurable defaults in `MidnightGardenFull.json` are a three-kitten cap, one lost per damaging hit, and one support volley every 36 ticks. These are prototype choices, not settled loss or balance rules.
+Midnight Garden has two optional kitten rescues. A rescued kitten orbits the pilot every three seconds and emits a small bolt from its visible position while Fire is held. Kitten shots cannot cycle a Prism. Current configurable defaults in `MidnightGardenFull.json` are a three-kitten cap, one lost per damaging hit, and one support volley every 36 ticks. These are prototype choices, not settled loss or balance rules.
+
+## Enemy formations
+
+Each campaign timeline has a `patrols` track alongside its hand-placed enemies. A patrol's `tick` starts the formation, `lanes` lists entry heights measured in pixels from the top of the playfield, and `spacing` sets the delay between members in 60 Hz ticks. The list order determines who enters first. Each member fires along its own lane and takes one direct Power 1 bolt to defeat. Campaign and Practice share these formations.
+
+| Stage | Patrol enemy | All enemy arrivals per minute before the boss |
+| --- | --- | ---: |
+| Midnight Garden | Lantern Midge | 31 |
+| Chrome Canyon | Copper Hornet | 41 |
+| The Sky Is an Ocean | Kite Eel | 64 |
+| The Electric City | Arc Cicada | 73 |
+| Inside the Prism | Splinter Wasp | 98 |
+
+The five-stage desktop controller run cleared in 9:04 with 275 defeats and two hearts remaining. On the recorded Garden route, the longest pre-boss stretch without a visible enemy fell from 30.6 to 3.4 seconds.
 
 ## From Garden to Chrome Canyon
 
 After each boss falls, the results screen names the level and compares **This level** with **Campaign total** for score, flight time, enemies defeated, hits taken and rescues. The loadout is shown separately. **Next Level** has initial focus. Press Enter or the controller’s south button to enter **Level 2 · Chrome Canyon**. Score, remaining hearts, Power, stored Prism charges and surviving kittens carry over.
 
-Canyon opens with Rivet Skimmers in **The Chrome Cut**. **Copper Viaduct** introduces high and low rail platforms, a rescue and a fixed cyan Groundwave courier. Collect the fixed cyan Prism and keep it until both rail batteries are visible ahead in **Switchback Foundry**. The HUD calls “Rail batteries aligned” when a single Groundwave can reach the pair. Press Y on Xbox, Triangle on PlayStation, or C on keyboard. If you miss the pickup, use Ground Bomb.
+Canyon opens with Rivet Skimmers in **The Chrome Cut**. **Copper Viaduct** introduces high and low rail platforms, a rescue and a fixed cyan Groundwave courier. Collect the fixed cyan Prism and keep it until both rail batteries are visible ahead in **Switchback Foundry**. Press Y on Xbox, Triangle on PlayStation, or C on keyboard. If you miss the pickup, use Ground Bomb.
 
-In **The Switchyard**, an amber horizontal strip marks your current lane. The aim locks for 0.8 seconds. Move above or below the strip before it brightens, and wait for the beam to disappear before crossing back. Below half health the Warden adds flanking shots. Its defeat opens the final stats with **Main Menu** selected.
+In **The Switchyard**, an amber horizontal strip marks your current lane. The aim locks for 0.8 seconds. Move above or below the strip before it brightens, and wait for the beam to disappear before crossing back. Below half health the Warden adds flanking shots. Its defeat saves the entrance to Level 3 and opens the Canyon results with **Next Level** selected.
+
+### Edit the Canyon descent
+
+Select `Assets/_Game/Levels/ChromeCanyon/ChromeCanyonRoute.asset` in the Project window and click **Frame route in 2D**. Drag the cyan waypoints in the Scene view. The yellow rectangle previews the 1280 × 720 playfield at the Inspector’s **Preview tick**. Edit arrival ticks under **Waypoints** at 60 ticks per second. **Landmarks** holds the decorative scenery sprites, their positions, dimensions and draw layers. One Unity unit is 100 playfield pixels.
+
+The bridge lip is at 39 seconds. The camera drops ten units into the foundry by 57.5 seconds and settles at the Warden arena. The crossbeam and sill are solid platforms in `ChromeCanyon.json`. Their entry coordinates and sizes use playfield pixels, and `anchoredToRoute` makes their collisions and sprites follow the same camera displacement. The two low batteries rise into their firing lanes on entry.
+
+## The Sky Is an Ocean
+
+Collect the violet spear in **Violet Shoal**, then line up your firing hand with the row of ribbon rays. With two or more rays on your firing line, press your Prism Release binding to pierce the formation. **Drifting Reef** offers another charge and a differently placed row. During the Tidekeeper Ray fight, fly through the moving opening in each curtain of shots. The gap narrows at half health. Defeating the Ray saves the City entrance and opens the Ocean results.
+
+## The Electric City
+
+In **Last Tram Home**, fly into the rooftop kitten’s bubble to rescue it. In **Blackout Arcade**, shoot the courier on the center lane and collect the black Prism with the rainbow rim. Its color is fixed. When the switchbanks fill the screen with shots, press Prism Release. Spectrum Break removes visible hostile bullets and awards 10 points per bullet. The HUD shows the points you actually earned. At the **Live Grid**, the Grid Conductor opens with its upper coil and brings the lower coil online at half health. Its defeat opens City stats and saves the entrance to Inside the Prism.
+
+## Inside the Prism
+
+The Cut Door, Mirror Gallery and Blind Iris bring back the five Prism colors before the Heart of the Prism. The Hollow Sun sends paired diamond volleys down the hall. At half health its corona opens, turns gold and fires denser diamonds with a narrower central gap. Defeating it shows Level 5 stats and cumulative campaign totals. Editable art lives in `ArtSource/InsideThePrism/`.
 
 ## Practice a reached level
 
 Choose **Main Menu → Practice**, select a level, and choose **Easy**, **Normal**, or **Hard**. A level unlocks on its first campaign visit, including arrival through Continue. Unlocks persist after quitting or finishing the campaign. A fresh profile opens its first level by choosing Play. Older checkpoints recover the preceding stages. For campaigns completed before unlock tracking, revisit each level once if the checkpoint has already been cleared.
 
-Every attempt starts with zero score, three hearts, and no kittens. Midnight Garden starts at Power 1. Chrome Canyon starts at Power 2 with one Groundwave charge. Normal uses campaign attack timings. Easy makes the intervals between enemy volleys 25% longer, and Hard makes them 20% shorter. Retry restores the same kit and difficulty. Results show the current attempt and offer **Practice Levels** to choose another.
+Every attempt starts with zero score, three hearts, and no kittens. Midnight Garden starts at Power 1. Chrome Canyon starts at Power 2 with one Groundwave charge. The Sky Is an Ocean starts at Power 2 with one Star Lance. The Electric City starts at Power 2 with one Sunburst and offers the obsidian pickup along the route. Inside the Prism starts at Power 2 with one Star Lance. Normal uses campaign attack timings. Easy makes the intervals between enemy volleys 25% longer, and Hard makes them 20% shorter. Retry restores the same kit and difficulty. Results show the current attempt and offer **Practice Levels** to choose another.
 
 ## Quit at a stage boundary
 
-Clearing Midnight Garden writes the next stage entrance before the Garden results appear. Once the screen says **Checkpoint saved**, choose **Quit Game** or close the player. Relaunch and choose **Continue** to start Chrome Canyon with the previous score, hearts, Power, Prism type, charge count and surviving kittens. Retry uses that same entrance. A fresh Play run keeps the previous checkpoint until it earns a new one. Clearing the final stage removes the checkpoint. Short Garden, Prism Test and the scenery tour use separate development routes.
+Clearing Midnight Garden writes the next stage entrance before the Garden results appear. Once the screen says **Checkpoint saved**, choose **Quit Game** or close the player. Relaunch and choose **Continue** to start Chrome Canyon with the previous score, hearts, Power, Prism type, charge count and surviving kittens. Clearing Chrome Canyon saves The Sky Is an Ocean, clearing the Ocean saves The Electric City, and clearing the City saves Inside the Prism. Retry uses that same entrance. A fresh Play run keeps the previous checkpoint until it earns a new one. Clearing the final stage removes the checkpoint. Short Garden, Prism Test and the scenery tour use separate development routes.
 
 The desktop profile has one `Campaign.es3` file under Unity’s persistent data directory. A development player can use a scratch directory via `SPACE_GIRL_SAVE_DIRECTORY` for playtests.
 
@@ -40,7 +74,7 @@ The desktop profile has one `Campaign.es3` file under Unity’s persistent data 
 
 See [Art and stage handoff](ArtAndStageHandoff.md) for how to supply art, level sketches, and wave charts, and how to preview the joins across all five Garden panoramas.
 
-Chrome Canyon uses editable placeholder sprites and scenery in `ArtSource/ChromeCanyon/` with gameplay exports in `Assets/_Game/Levels/ChromeCanyon/Art/`. To set level music, select its Campaign Stage asset and drag AudioClips into **Music Playlist** in the Inspector. Drag entries to reorder them. Playback starts at the first clip on level entry or retry, skips empty slots, and loops after the last clip. An empty playlist gives the level silence. Both stages start with Garden Groove assigned. The heroine, Garden, flowers and green Prism are provisional milestone 1 art. The new island, distant planter, kitten, Solar Bloom and three looping scenery strips have original SVG masters under `ArtSource/MidnightGarden/` and one transparent PNG set in the level's `Art/` folder. The bent-knee heroine uses `Player/HeroineFlight.png`, a 6 × 6 sheet of 228 × 112 px sprites. Frames run left to right from the top row at 15 fps. Each frame pivots on the chest star at (144, 56) in sprite pixels and draws on a 171 × 84 px canvas at the 1280 × 800 target resolution.
+Chrome Canyon uses editable placeholder sprites and scenery in `ArtSource/ChromeCanyon/` with gameplay exports in `Assets/_Game/Levels/ChromeCanyon/Art/`. To set level music, select its Campaign Stage asset and drag AudioClips into **Music Playlist** in the Inspector. Drag entries to reorder them. Playback starts at the first clip on level entry or retry, skips empty slots, and loops after the last clip. An empty playlist gives the level silence. All five stages currently use Garden Groove. The City’s editable placeholder art is in `ArtSource/ElectricCity/`. The Ocean’s editable placeholder art is in `ArtSource/SkyOcean/`. The heroine, Garden, flowers and green Prism are provisional milestone 1 art. The new island, distant planter, kitten, Solar Bloom and three looping scenery strips have original SVG masters under `ArtSource/MidnightGarden/` and one transparent PNG set in the level's `Art/` folder. The bent-knee heroine uses `Player/HeroineFlight.png`, a 6 × 6 sheet of 228 × 112 px sprites. Frames run left to right from the top row at 15 fps. Each frame pivots on the chest star at (144, 56) in sprite pixels and draws on a 171 × 84 px canvas at the 1280 × 800 target resolution.
 
 The star marks the center of the 13 px circular hitbox. In level flight the forward hand fires 50 playfield pixels ahead and 10 above it. The rainbow cape attaches to the rear collar and has about 97 px of fabric. Its native TrailRenderer sends folds toward the hem, lets the cloth brush her back, and limits its drop along the trailing leg and boot.
 
@@ -61,15 +95,27 @@ In Prefab Mode, the Canvas opens on the title layout. To preview the HUD, hide *
 
 ## Verify
 
-In Test Runner, run the **SpaceGirl.EditorTests** Edit Mode assembly. Replay tests exercise tick-stamped movement and weapon commands, including hits, safe gaps, bomb kills and clean resets. Full-stage tests cover a starter-kit Solar Bloom clear, island contact and shot blocking, kitten support and loss, and continuous parallax over more than thirty screens. Prism tests exercise Power 3, charges and moving fire origins. The Input System fixture exercises keyboard and gamepad bindings with synthetic devices. Run **SpaceGirl.PlayModeTests** for the Boot → Play → Pause → Main Menu → Play route on both device types. The uGUI tests also exercise pointer clicks, Cancel and initial Continue focus. Campaign Edit Mode tests read the stage order from the Boot scene, clear both bosses, check carryover and retry state, and spend one collected cyan charge against the two low batteries. A separate route clears Canyon with only the starter weapons.
+In Test Runner, run the **SpaceGirl.EditorTests** Edit Mode assembly. Replay tests exercise tick-stamped movement and weapon commands, including hits, safe gaps, bomb kills and clean resets. Full-stage tests cover a starter-kit Solar Bloom clear, island contact and shot blocking, kitten support and loss, and continuous parallax over more than thirty screens. Prism tests exercise Power 3, charges and moving fire origins. The Input System fixture exercises keyboard and gamepad bindings with synthetic devices. Run **SpaceGirl.PlayModeTests** for the Boot → Play → Pause → Main Menu → Play route on both device types. The uGUI tests also exercise pointer clicks, Cancel and initial Continue focus. Campaign Edit Mode tests read the stage order from the Boot scene, clear all five bosses, check carryover and retry state, and spend one collected cyan charge against the two low batteries. Starter-weapon tests also clear Canyon and both Hollow Sun phases. The finale runs on Easy, Normal and Hard with no charges or kittens.
 
 For desktop review, launch the development player at 1280 × 800. Check short taps, reversals and diagonal flight on a physical controller. Hold each weapon, collect Power, pause, return to the menu and play again. Hold 0 during flight and check for one capture. At ultrawide resolution the combat area should keep the same proportions and the HUD should remain inside it. Record hardware, build size and any timing or readability issues with the playtest.
 
-To repeat the recorded two-stage flight on macOS, run this command from the project root after building. Press Enter on **Play** and again on **Next Level**. The development player replays movement and weapons through the same input contract used for live flight. Launch the app normally for manual control.
+To repeat the recorded five-stage flight on macOS, run this command from the project root after building. Press Enter on **Play** and again on **Next Level**. The development player replays movement and weapons through the same input contract used for live flight. Launch the app normally for manual control.
 
 ```sh
-open -n 'Builds/TwoStageCampaign/Space Girl.app' --args -screen-width 1280 -screen-height 800 -screen-fullscreen 0 -sg-replay "$PWD/Tools/Playtests/TwoStageCampaign.json"
+open -n 'Builds/TwoStageCampaign/Space Girl.app' --args -screen-width 1280 -screen-height 800 -screen-fullscreen 0 -sg-replay "$PWD/Tools/Playtests/Campaign.json"
 ```
+
+### Level 5 desktop playtest, 2 December 2026
+
+At 1280 × 800 on macOS, a virtual controller cleared Electric City and selected **Quit Game** from its stats screen. **Continue** in a fresh process restored 26,330 points, one heart, Power 3, one Groundwave and one kitten at the Prism entrance. The Hollow Sun clear earned 6,710 points with zero hits and brought the campaign total to 33,040. Normal Practice cleared for 6,510 points from its fixed kit and left the campaign slot empty.
+
+### Level 4 desktop playtest, 2 December 2026
+
+A virtual gamepad cleared the Tidekeeper Ray and selected **Quit Game** from Ocean stats at 1280 × 800 on macOS. In a new process, **Continue** restored 20,150 points, two hearts, Power 3 and one kitten at the City entrance. The rooftop rescue brought the team to two kittens. Spectrum Break converted 13 bullets for 130 points, and the Grid Conductor clear brought the campaign to 26,330 points. Normal Practice started from its fixed kit and cleared for 5,980 points. The completed campaign slot stayed empty. Both runs used the HUD without instructional banners.
+
+### Level 3 desktop playtest, 2 December 2026
+
+At 1280 × 800 on macOS, a virtual gamepad cleared the Warden and selected **Quit Game** from Canyon stats. A second process loaded the same test profile. **Continue** restored 13,950 points, two hearts, Power 2, one Groundwave, and one orbiting kitten in The Sky Is an Ocean. Star Lance pierced the ray formation and the Tidekeeper clear brought the campaign to 20,150 points. Normal Practice started at zero with three hearts, Power 2 and one Star Lance, and cleared for 6,200 points. The completed campaign slot stayed empty.
 
 ### Desktop playtest, 1 December 2026
 

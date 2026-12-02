@@ -24,16 +24,24 @@ namespace SpaceGirl
         internal StageEntry PracticeEntry => StageEntry.Practice(practicePower, practicePrism);
 
         /// <summary>Loads this stage's authored tracks into a fresh, scene-independent definition.</summary>
-        internal GardenStageData Load() => JsonUtility.FromJson<GardenStageData>(timeline.text);
+        internal GardenStageData Load()
+        {
+            var data = JsonUtility.FromJson<GardenStageData>(timeline.text);
+            data.cameraPath = scenery?.cameraPath;
+            return data;
+        }
     }
 
     [Serializable]
     internal sealed class StageArt
     {
+        [Tooltip("Optional timed camera route with world-space scenery.")] public StageCameraPath cameraPath;
         [Tooltip("Backdrop and optional sky used behind complete panoramas.")] public Sprite landscape, sky;
         [Tooltip("Repeating far, middle, and ground scenery strips.")] public Sprite farHills, midCanopy, groundEdge;
         [Tooltip("Solid obstacle and non-colliding section landmark.")] public Sprite island, distantPlanter;
         [Tooltip("Airborne enemy, attacking and resting turret, and boss sprites.")] public Sprite flyer, turret, turretRest, boss;
+        [Tooltip("Light enemy that flies in staggered patrols and fires along its lane.")] public Sprite patrol;
+        [Tooltip("Optional boss sprite displayed at half health.")] public Sprite bossPhaseTwo;
         [Tooltip("Optional ordered scenery panels indexed by section ID.")] public GardenPanorama[] panoramas;
     }
 }

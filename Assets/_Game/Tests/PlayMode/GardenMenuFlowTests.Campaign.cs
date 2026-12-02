@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.TestTools;
+using UnityEngine.SceneManagement;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
@@ -14,85 +15,76 @@ namespace SpaceGirl.Tests
 {
     internal sealed partial class GardenMenuFlowTests
     {
-        /// <summary>Flies both authored stages using virtual stick and button reports and submits both menus with the south button.</summary>
-        [UnityTest, Timeout(540000)]
-        public IEnumerator GamepadFliesFromTitleThroughCanyon()
+        /// <summary>Flies the campaign by gamepad, reloads the Prism checkpoint, and checks the final clear and Practice kit.</summary>
+        [UnityTest, Timeout(660000)]
+        public IEnumerator GamepadFliesCampaignAcrossSavedPrismEntrance()
         {
-            var game = boot.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<GardenGame>()).Single();
-            string path = Application.isEditor ? "Tools/Playtests/TwoStageCampaign.json" :
-                Path.Combine(Application.streamingAssetsPath, "TwoStageCampaign.json");
-            var replay = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(path));
-            bool previousBackground = Application.runInBackground;
-            try
+            if (!Application.isEditor) Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
+            campaignStore = new EasySaveRunStore(profile);
+            Game.GetComponent<GardenGame>().SaveStore = campaignStore;
+            string path = Application.isEditor ? "Tools/Playtests/Campaign.json" :
+                Path.Combine(Application.streamingAssetsPath, "Campaign.json");
+            var tracks = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(path)).stages;
+            string[] names = { "Midnight Garden", "Chrome Canyon", "The Sky Is an Ocean", "The Electric City", "Inside the Prism" };
+            var reached = new List<string>();
+            string[] previousHud = null;
+            for (int index = 0; index < tracks.Length; index++)
             {
-                Application.runInBackground = true;
-                if (!Application.isEditor) Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
-                var title = Label("title");
-                Assert.That(title.text, Is.EqualTo("Space Girl"));
-                string carriedScore = null, carriedHearts = null, carriedKittens = null;
-                foreach (var track in replay.stages)
+                var track = tracks[index];
+                bool final = index == tracks.Length - 1;
+                if (final)
                 {
-                    bool canyon = track.stageId == "chrome-canyon";
-                    var first = FirstChoice;
-                    Assert.That(first.GetComponentInChildren<Text>().text, Is.EqualTo(canyon ? "Next Level" : "Play"));
-                    Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(first.gameObject));
-                    SaveFrame(canyon ? "garden-stats" : "main-menu");
-                    InputSystem.QueueStateEvent(gamepad, new GamepadState().WithButton(GamepadButton.South));
-                    yield return null;
-                    yield return null;
-                    InputSystem.QueueStateEvent(gamepad, new GamepadState());
-                    yield return null;
-                    yield return null;
-                    Assert.That(Label("stage-name").text, Is.EqualTo(canyon ? "LEVEL 2 · CHROME CANYON" : "LEVEL 1 · MIDNIGHT GARDEN"));
-                    if (canyon)
-                    {
-                        Assert.That(Label("score").text, Is.EqualTo(carriedScore));
-                        Assert.That(Label("hearts").text, Is.EqualTo(carriedHearts));
-                        Assert.That(Label("kittens").text, Is.EqualTo(carriedKittens));
-                    }
-                    SaveFrame(track.stageId);
-                    yield return FlyWithGamepad(game, track, canyon);
-                    Assert.That(title.text, Is.EqualTo(canyon ? "Chrome Canyon" : "Midnight Garden"));
-                    Assert.That(Label("kicker").text, Is.EqualTo(canyon ? "CAMPAIGN CLEAR" : "LEVEL CLEAR"));
-                    var levelRows = Label("levelStats").text.Split('\n');
-                    var campaignRows = Label("campaignStats").text.Split('\n');
-                    Assert.That(Label("campaignStats").isActiveAndEnabled, Is.True);
-                    Assert.That(campaignRows.Length, Is.EqualTo(6));
-                    if (canyon)
-                        Assert.That(campaignRows[1], Is.Not.EqualTo(levelRows[1]));
-                    else
-                        Assert.That(campaignRows.Skip(1), Is.EqualTo(levelRows.Skip(1)));
-                    if (canyon) Assert.That(slot.Current, Is.Null, "Finishing the campaign retires its checkpoint.");
-                    else Assert.That(slot.Current?.stageId, Is.EqualTo("chrome-canyon"), "Save before Next Level or Quit.");
-                    var reached = new EasySavePracticeStore(profile).Load();
-                    Assert.That(reached, Is.EquivalentTo(canyon ? new[] { "midnight-garden", "chrome-canyon" } :
-                        new[] { "midnight-garden" }), "Unlock stages on entry and retain them after campaign completion.");
-                    carriedScore = Label("score").text;
-                    carriedHearts = Label("hearts").text;
-                    carriedKittens = Label("kittens").text;
-                    TestContext.WriteLine($"{track.stageId} level {string.Join(" / ", levelRows)}, campaign {string.Join(" / ", campaignRows)}");
-                    InputSystem.QueueStateEvent(gamepad, new GamepadState());
-                    yield return null;
-                    yield return null;
+                    yield return SceneManager.UnloadSceneAsync(boot);
+                    yield return LoadBoot();
                 }
-                SaveFrame("canyon-stats");
-                Assert.That(FirstChoice.GetComponentInChildren<Text>().text, Is.EqualTo("Main Menu"));
+                string button = index == 0 ? "Play" : final ? "Continue" : "Next Level";
+                Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo(button));
+                yield return PadChoose(button);
+                Assert.That(Label("stage-name").text, Is.EqualTo($"LEVEL {index + 1} · {names[index].ToUpperInvariant()}"));
+                if (previousHud != null) Assert.That(FlightCounters(), Is.EqualTo(previousHud));
+                SaveFrame(track.stageId);
+                yield return FlyWithGamepad(Game.GetComponent<GardenGame>(), track, track.stageId == "chrome-canyon");
+                Assert.That(Label("title").text, Is.EqualTo(names[index]));
+                Assert.That(Label("kicker").text, Is.EqualTo(final ? "CAMPAIGN CLEAR" : "LEVEL CLEAR"));
+                var levelRows = Label("levelStats").text.Split('\n');
+                var campaignRows = Label("campaignStats").text.Split('\n');
+                Assert.That(Label("campaignStats").isActiveAndEnabled, Is.True);
+                Assert.That(campaignRows.Length, Is.EqualTo(6));
+                if (index == 0) Assert.That(campaignRows.Skip(1), Is.EqualTo(levelRows.Skip(1)));
+                else Assert.That(campaignRows[1], Is.Not.EqualTo(levelRows[1]));
+                Assert.That(campaignStore.Load()?.stageId, Is.EqualTo(final ? null : tracks[index + 1].stageId));
+                reached.Add(track.stageId);
+                Assert.That(new EasySavePracticeStore(profile).Load(), Is.EquivalentTo(reached));
+                SaveFrame(track.stageId + "-stats");
+                previousHud = FlightCounters();
+                InputSystem.QueueStateEvent(gamepad, new GamepadState());
+                yield return null;
+                yield return null;
             }
-            finally
-            {
-                Application.runInBackground = previousBackground;
-            }
+            yield return PadChoose("Main Menu");
+            yield return PadChoose("Practice");
+            yield return PadChoose("Inside the Prism");
+            yield return PadChoose("Normal");
+            Assert.That(Label("stage-name").text, Is.EqualTo("PRACTICE · NORMAL · INSIDE THE PRISM"));
+            Assert.That(Label("prism").text, Does.Contain("StarLance × 1"));
+            Assert.That(Label("score").text, Does.Contain("000000"));
         }
+
+        /// <summary>Reads the exact HUD values that must survive a stage change or a disk checkpoint.</summary>
+        private string[] FlightCounters() => new[] { "score", "hearts", "power", "prism", "kittens" }
+            .Select(name => Label(name).text).ToArray();
 
         /// <summary>Queues real gamepad states through the gameplay action map and verifies the rendered Canyon cues.</summary>
         private IEnumerator FlyWithGamepad(GardenGame game, FlightReplay.Track track, bool canyon)
         {
-            var tip = Label("encounter-hint");
-            var seen = new HashSet<string>();
             var notice = Label("notice");
             var rail = game.transform.Find("Midnight Garden/Railgun center").GetComponent<SpriteRenderer>();
             var pilot = game.transform.Find("Midnight Garden/Space Girl");
-            bool released = false, dodged = false;
+            var camera = game.GetComponent<Camera>();
+            Vector3? viaduct = null, shaft = null, foundry = null, arena = null;
+            bool ocean = track.stageId == "sky-ocean";
+            bool city = track.stageId == "electric-city";
+            bool released = false, dodged = false, rescued = false, sawPatrol = false;
             int index = -1;
             while (game.FlightTick is int tick)
             {
@@ -109,9 +101,28 @@ namespace SpaceGirl.Tests
                     if (cmd.bomb) state = state.WithButton(GamepadButton.West);
                     if (release) state = state.WithButton(GamepadButton.North);
                 }
-                if (canyon && tip.gameObject.activeInHierarchy && !string.IsNullOrEmpty(tip.text) && seen.Add(tip.text))
-                    SaveFrame("canyon-hint-" + seen.Count);
-                released |= notice.text == "GROUNDWAVE RELEASED";
+                if (canyon)
+                {
+                    var center = camera.transform.position;
+                    if (!viaduct.HasValue && tick >= 2320) { viaduct = center; SaveFrame("viaduct"); }
+                    if (!shaft.HasValue && tick >= 2950) { shaft = center; SaveFrame("descent"); }
+                    if (!foundry.HasValue && tick >= 3440) { foundry = center; SaveFrame("foundry"); }
+                    if (!arena.HasValue && tick >= 5520) arena = center;
+                    if (arena.HasValue) Assert.That(center, Is.EqualTo(arena.Value), "Camera drifted during the Warden fight.");
+                }
+                if (!sawPatrol && tick >= 320)
+                {
+                    var patrol = game.transform.Find("Midnight Garden/Patrol");
+                    if (patrol && Camera.main.WorldToViewportPoint(patrol.position).x is > .05f and < .85f)
+                    {
+                        Assert.That(patrol.GetComponent<SpriteRenderer>().sprite, Is.Not.Null);
+                        sawPatrol = true;
+                        SaveFrame(track.stageId + "-patrol");
+                    }
+                }
+                rescued |= notice.text == "KITTEN RESCUED";
+                if (city) released |= notice.text.StartsWith("SPECTRUM BREAK  +") && !notice.text.EndsWith("+0");
+                else released |= notice.text == (ocean ? "STARLANCE RELEASED" : "GROUNDWAVE RELEASED");
                 if (!dodged && rail.enabled && rail.color == Color.white &&
                     Mathf.Abs(pilot.position.y - rail.transform.position.y) > .18f)
                 {
@@ -121,12 +132,18 @@ namespace SpaceGirl.Tests
                 InputSystem.QueueStateEvent(gamepad, state);
                 yield return null;
             }
+            Assert.That(sawPatrol, Is.True, track.stageId);
+            if (city)
+                Assert.That(rescued && released, Is.True, "Rescue the kitten and convert a volley with the gamepad.");
+            if (ocean)
+                Assert.That(released, Is.True, "The gamepad north button must release a Star Lance.");
             if (!canyon) yield break;
+            Assert.That(arena.HasValue && viaduct.HasValue && shaft.HasValue && foundry.HasValue, Is.True);
+            Assert.That(shaft.Value.y, Is.LessThan(viaduct.Value.y));
+            Assert.That(foundry.Value.y, Is.LessThan(shaft.Value.y));
+            Assert.That(foundry.Value.x, Is.GreaterThan(viaduct.Value.x));
             Assert.That(released, Is.True, "The gamepad north button must spend a Groundwave charge.");
             Assert.That(dodged, Is.True, "The pilot must leave a locked lane before the shot ends.");
-            Assert.That(seen.Any(s => s.StartsWith("Collect the cyan")), Is.True);
-            Assert.That(seen.Any(s => s.StartsWith("Rail batteries aligned")), Is.True);
-            Assert.That(seen.Any(s => s.StartsWith("Railgun locked")), Is.True);
         }
 
         /// <summary>Saves a rendered test-player frame for visual review of the campaign flow.</summary>

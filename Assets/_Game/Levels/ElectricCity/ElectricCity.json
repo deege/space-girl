@@ -1,0 +1,46 @@
+{
+  "seed": 1974,
+  "kittenCap": 3,
+  "kittenLossPerHit": 1,
+  "kittenFireCadence": 36,
+  "sections": [
+    {"id": "tram", "title": "Last Tram Home", "tick": 0, "landmarkY": 493, "landmarkSize": 144, "landmarkRate": 0.4, "skyRate": 0.02},
+    {"id": "arcade", "title": "Blackout Arcade", "tick": 690, "landmarkY": 510, "landmarkSize": 144, "landmarkRate": 0.55, "skyRate": 0.02},
+    {"id": "exchange", "title": "Relay Exchange", "tick": 1800, "landmarkY": 450, "landmarkSize": 144, "landmarkRate": 0.48, "skyRate": 0.02},
+    {"id": "grid", "title": "The Live Grid", "tick": 2680, "landmarkY": 480, "landmarkSize": 144, "landmarkRate": 0.38, "skyRate": 0.02}
+  ],
+  "islands": [
+    {"id": "overhead-tram", "tick": 360, "y": 160, "width": 182, "height": 64, "speed": 137, "bob": 5},
+    {"id": "substation", "tick": 1700, "y": 544, "width": 156, "height": 74, "speed": 140, "bob": 9}
+  ],
+  "rescues": [
+    {"id": "tram-kitten", "tick": 80, "y": 430, "speed": 135}
+  ],
+  "patrols": [
+    {"id": "tram-flight-1", "tick": 105, "spacing": 27, "speed": 257, "sway": 14, "lanes": [160, 217, 269]},
+    {"id": "tram-flight-2", "tick": 323, "spacing": 27, "speed": 257, "sway": 14, "lanes": [520, 465, 405, 350]},
+    {"id": "tram-flight-3", "tick": 541, "spacing": 27, "speed": 257, "sway": 14, "lanes": [180, 242, 304, 241]},
+    {"id": "tram-flight-4", "tick": 759, "spacing": 27, "speed": 257, "sway": 14, "lanes": [160, 217, 269]},
+    {"id": "tram-flight-5", "tick": 977, "spacing": 27, "speed": 257, "sway": 14, "lanes": [520, 465, 405, 350]},
+    {"id": "relay-flight-1", "tick": 1240, "spacing": 27, "speed": 266, "sway": 19, "lanes": [188, 248, 310, 251]},
+    {"id": "relay-flight-2", "tick": 1458, "spacing": 27, "speed": 266, "sway": 19, "lanes": [518, 458, 400, 345]},
+    {"id": "relay-flight-3", "tick": 1676, "spacing": 27, "speed": 266, "sway": 19, "lanes": [206, 270, 205, 150]},
+    {"id": "relay-flight-4", "tick": 1894, "spacing": 27, "speed": 266, "sway": 19, "lanes": [188, 248, 310, 251]},
+    {"id": "relay-flight-5", "tick": 2112, "spacing": 27, "speed": 266, "sway": 19, "lanes": [518, 458, 400, 345]},
+    {"id": "relay-flight-6", "tick": 2330, "spacing": 27, "speed": 266, "sway": 19, "lanes": [206, 270, 205, 150]},
+    {"id": "grid-flight-1", "tick": 2520, "spacing": 24, "speed": 270, "sway": 15, "lanes": [490, 435, 475]}
+  ],
+  "waves": [
+    {"id": "ticket-courier", "tick": 36, "enemy": "SwitchDrone", "attack": "fork", "y": 350, "speed": 142, "sway": 0, "firstVolley": 215, "repeat": 210, "lifetime": 575, "prism": true, "prismLocked": true},
+    {"id": "upper-tram", "tick": 290, "enemy": "SwitchDrone", "attack": "fork", "y": 192, "speed": 142, "sway": 12, "firstVolley": 215, "repeat": 210, "lifetime": 575},
+    {"id": "blackout-courier", "tick": 720, "enemy": "SwitchDrone", "attack": "fork", "y": 350, "speed": 142, "sway": 0, "firstVolley": 215, "repeat": 210, "lifetime": 575, "prism": true, "prismColor": "SpectrumBreak", "prismLocked": true},
+    {"id": "switchbank-low", "tick": 1230, "enemy": "CoilTurret", "attack": "gap-ring", "y": 590, "speed": 95, "sway": 0, "firstVolley": 145, "repeat": 185, "lifetime": 575, "rooted": true},
+    {"id": "switchbank-high", "tick": 1255, "enemy": "SwitchDrone", "attack": "gap-ring", "y": 172, "speed": 142, "sway": 0, "firstVolley": 120, "repeat": 185, "lifetime": 575},
+    {"id": "tram-escort", "tick": 1550, "enemy": "SwitchDrone", "attack": "fork", "y": 350, "speed": 142, "sway": 9, "firstVolley": 215, "repeat": 210, "lifetime": 575},
+    {"id": "amber-express", "tick": 1820, "enemy": "SwitchDrone", "attack": "fork", "y": 350, "speed": 142, "sway": 0, "firstVolley": 215, "repeat": 210, "lifetime": 575, "prism": true, "prismColor": "Sunburst"},
+    {"id": "west-relay", "tick": 2025, "enemy": "CoilTurret", "attack": "gap-ring", "y": 620, "speed": 95, "sway": 0, "firstVolley": 175, "repeat": 210, "lifetime": 575, "rooted": true},
+    {"id": "relay-pair-a", "tick": 2210, "enemy": "SwitchDrone", "attack": "fork", "y": 300, "speed": 142, "sway": 0, "firstVolley": 215, "repeat": 210, "lifetime": 575, "health": 55},
+    {"id": "relay-pair-b", "tick": 2260, "enemy": "SwitchDrone", "attack": "fork", "y": 300, "speed": 142, "sway": 0, "firstVolley": 215, "repeat": 210, "lifetime": 575, "health": 55},
+    {"id": "grid-conductor", "tick": 2730, "enemy": "GridConductor", "attack": "split-coil", "y": 350, "speed": 142, "sway": 21, "firstVolley": 110, "repeat": 210, "lifetime": 99999, "boss": true, "health": 890, "holdX": 985, "phaseTitle": "Grid Conductor • both coils live"}
+  ]
+}

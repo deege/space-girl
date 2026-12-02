@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#1e152b"/><stop offset=".62" stop-color="#43344e"/><stop offset="1" stop-color="#73455e"/></linearGradient><pattern id="stars" width="181" height="121" patternUnits="userSpaceOnUse"><circle cx="31" cy="48" r="1" fill="#94798c"/><circle cx="138" cy="81" r="1.2" fill="#81667f"/></pattern></defs>
+<rect width="1280" height="720" fill="url(#sky)"/><rect width="1280" height="490" fill="url(#stars)"/>
+<g fill="none" stroke="#71506d" stroke-width="2"><ellipse cx="950" cy="260" rx="183" ry="170"/><ellipse cx="950" cy="260" rx="168" ry="159" stroke-dasharray="2 12"/></g>
+<path d="M795 580V315L883 255v-48l68-126 68 126v49l86 61v263Z" fill="#392d49"/><path d="M935 245V202l16-48 16 48v43Z" fill="#916379"/><path d="M808 327l98-58m94 0l90 59m-190-42v94m110-94v94" stroke="#66506c" fill="none" stroke-width="4"/>
+</svg>

@@ -9,7 +9,7 @@ namespace SpaceGirl.Tests
         public override void PrepareForBuild(BuildPlayerContext context)
         {
             if ((context.BuildPlayerOptions.options & BuildOptions.IncludeTestAssemblies) != 0)
-                context.AddAdditionalPathToStreamingAssets("Tools/Playtests/TwoStageCampaign.json", "TwoStageCampaign.json");
+                context.AddAdditionalPathToStreamingAssets("Tools/Playtests/Campaign.json", "Campaign.json");
         }
     }
 }

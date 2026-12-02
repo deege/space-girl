@@ -10,9 +10,11 @@ namespace SpaceGirl
     {
         private IControlBindings controls;
         private IAudioSettings audioSettings;
-        [SerializeField, Tooltip("Reusable slider row for the audio settings page.")]
-        private GardenVolumeSlider volumeSliderPrefab;
-        private readonly List<GardenVolumeSlider> volumeSliders = new();
+        private IDisplaySettings displaySettings;
+        private GardenPercentSlider hudSlider;
+        [SerializeField, Tooltip("Reusable percentage slider for audio and display settings.")]
+        private GardenPercentSlider volumeSliderPrefab;
+        private readonly List<GardenPercentSlider> volumeSliders = new();
         private const string AudioHelp = "Up / down to choose   •   Left / right to adjust";
         [SerializeField, Tooltip("Width of control-binding rows in reference pixels.")] private float settingsButtonWidth = 530;
         [SerializeField, Tooltip("Heading size for the denser control-binding pages.")] private int settingsTitleSize = 64;
@@ -20,10 +22,11 @@ namespace SpaceGirl
         private float buttonWidth;
 
         /// <inheritdoc/>
-        public void SetSettings(IControlBindings bindings, IAudioSettings audio)
+        public void SetSettings(IControlBindings bindings, IAudioSettings audio, IDisplaySettings display)
         {
             controls = bindings;
             audioSettings = audio;
+            displaySettings = display;
         }
 
         /// <summary>Shows both primary device bindings in gameplay prompts.</summary>
@@ -47,7 +50,53 @@ namespace SpaceGirl
             }
             Show("OPTIONS", "Settings", controls.LoadMessage ?? "Choose what to adjust.", Back,
                 new (string, Action)[] { ("Keyboard", () => BindingPage(false, false, leave)),
-                    ("Controller", () => BindingPage(true, false, leave)), ("Audio", () => AudioPage(leave)), ("Back", Back) }, settings: true, focus: focus);
+                    ("Controller", () => BindingPage(true, false, leave)), ("Audio", () => AudioPage(leave)),
+                    ("Display", () => DisplayPage(leave)), ("Back", Back) }, settings: true, focus: focus);
+        }
+
+        /// <summary>Shows the HUD scale slider and two independent effects switches.</summary>
+        private void DisplayPage(Action leave, int focus = 0)
+        {
+            var prefs = displaySettings.Current;
+            Action back = () => Settings(leave, 3);
+            Show("SETTINGS", "Display", displaySettings.Message ?? DisplayHelp, back,
+                new (string, Action)[] {
+                    ($"Reduce flashes    ·    {(prefs.reduceFlashes ? "On" : "Off")}", () =>
+                    {
+                        var current = displaySettings.Current;
+                        current.reduceFlashes = !current.reduceFlashes;
+                        displaySettings.Change(current);
+                        DisplayPage(leave, 1);
+                    }),
+                    ($"Screen shake    ·    {(prefs.screenShake ? "On" : "Off")}", () =>
+                    {
+                        var current = displaySettings.Current;
+                        current.screenShake = !current.screenShake;
+                        displaySettings.Change(current);
+                        DisplayPage(leave, 2);
+                    }),
+                    ("Back", back)
+                }, settings: true, focus: Math.Max(0, focus - 1));
+            if (!hudSlider)
+            {
+                hudSlider = Instantiate(volumeSliderPrefab, firstChoice.transform.parent);
+                hudSlider.Initialize("HUD scale", settingsButtonWidth, DisplayPreferences.MinScale, DisplayPreferences.MaxScale);
+                hudSlider.transform.SetAsFirstSibling();
+            }
+            hudSlider.Open(prefs.hudPercent, back, ChangeHudScale);
+            LayoutRebuilder.ForceRebuildLayoutImmediate(card);
+            if (focus == 0) navigation.SetSelectedGameObject(hudSlider.gameObject);
+        }
+
+        private const string DisplayHelp = "Left / right to resize   •   Select to switch on or off";
+
+        /// <summary>Applies the slider's percentage while preserving the two current effects switches.</summary>
+        private void ChangeHudScale()
+        {
+            var current = displaySettings.Current;
+            current.hudPercent = hudSlider.Percent;
+            displaySettings.Change(current);
+            hint.text = displaySettings.Message ?? DisplayHelp;
         }
 
         /// <summary>Opens the three volume rows above Back and focuses the master slider.</summary>

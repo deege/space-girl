@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="520" viewBox="0 0 940 520">
+<defs><pattern id="truss" width="94" height="66" patternUnits="userSpaceOnUse"><path d="M0 62l47-56 47 56" fill="none" stroke="#75615b" stroke-width="8"/></pattern></defs>
+<path d="M54 508l24-363 64-30-11 393zm744 0l-9-389 65 22 28 367z" fill="#41494c" stroke="#745f58" stroke-width="7"/><path d="M31 140L134 64h644l124 76v23H31Z" fill="#46484a"/><rect x="93" y="75" width="744" height="65" fill="url(#truss)"/><path d="M31 140h871M141 62h639" stroke="#95735e" stroke-width="7"/>
+<g fill="#515153" stroke="#816c60" stroke-width="3"><path d="M232 153h87v36h-87zM405 153h92v36h-92zM613 153h78v36h-78z"/></g>
+<path d="M250 172h50m123 0h53m155 0h43" stroke="#b39263" stroke-width="5"/><path d="M0 503h940" stroke="#635653" stroke-width="14"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs><radialGradient id="vault" cx="73%" cy="48%" r="81%"><stop stop-color="#362845"/><stop offset=".58" stop-color="#1e182f"/><stop offset="1" stop-color="#100e19"/></radialGradient></defs>
+<rect width="1280" height="720" fill="url(#vault)"/>
+<g fill="none" stroke="#493653" stroke-width="2"><path d="M-40 0l650 269 255 13 415-282M45 720l566-294 254-27 415 321M340 0l308 251 206 24L1130 0M385 720l270-283 210-29 256 312"/><path d="M904 164l178 159-178 155-178-155z" fill="#292035"/><path d="M904 196l141 127-141 125-141-125zM904 244l84 79-84 74-84-74z"/><path d="M904 257l38 67-38 59-39-59z" fill="#4d3657"/></g>
+<g fill="#7d648b"><circle cx="349" cy="160" r="2"/><circle cx="527" cy="390" r="1.4"/><circle cx="1065" cy="444" r="1.6"/><circle cx="134" cy="440" r="1.7"/></g>
+</svg>

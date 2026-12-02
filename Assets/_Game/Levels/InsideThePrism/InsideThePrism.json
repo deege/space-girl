@@ -1,0 +1,50 @@
+{
+  "seed": 1975,
+  "kittenCap": 3,
+  "kittenLossPerHit": 1,
+  "kittenFireCadence": 36,
+  "sections": [
+    {"id": "threshold", "title": "The Cut Door", "tick": 0, "landmarkY": 470, "landmarkSize": 165, "landmarkRate": 0.4, "skyRate": 0.02},
+    {"id": "gallery", "title": "Mirror Gallery", "tick": 960, "landmarkY": 494, "landmarkSize": 165, "landmarkRate": 0.54, "skyRate": 0.02},
+    {"id": "iris", "title": "The Blind Iris", "tick": 1920, "landmarkY": 425, "landmarkSize": 165, "landmarkRate": 0.43, "skyRate": 0.02},
+    {"id": "heart", "title": "Heart of the Prism", "tick": 2930, "landmarkY": 470, "landmarkSize": 165, "landmarkRate": 0.3, "skyRate": 0.02}
+  ],
+  "islands": [
+    {"id": "hanging-glass", "tick": 230, "y": 145, "width": 180, "height": 68, "speed": 148, "bob": 4},
+    {"id": "lower-facet", "tick": 1600, "y": 558, "width": 160, "height": 70, "speed": 147, "bob": 7}
+  ],
+  "rescues": [],
+  "patrols": [
+    {"id": "threshold-flight-1", "tick": 95, "spacing": 24, "speed": 270, "sway": 18, "lanes": [150, 213, 270, 328]},
+    {"id": "threshold-flight-2", "tick": 305, "spacing": 24, "speed": 270, "sway": 18, "lanes": [530, 460, 398, 346, 402]},
+    {"id": "threshold-flight-3", "tick": 515, "spacing": 24, "speed": 270, "sway": 18, "lanes": [190, 253, 312, 251, 190]},
+    {"id": "threshold-flight-4", "tick": 725, "spacing": 24, "speed": 270, "sway": 18, "lanes": [150, 213, 270, 328]},
+    {"id": "threshold-flight-5", "tick": 935, "spacing": 24, "speed": 270, "sway": 18, "lanes": [530, 460, 398, 346, 402]},
+    {"id": "gallery-flight-1", "tick": 1140, "spacing": 23, "speed": 280, "sway": 20, "lanes": [535, 471, 410, 350, 417]},
+    {"id": "gallery-flight-2", "tick": 1336, "spacing": 23, "speed": 280, "sway": 20, "lanes": [148, 210, 274, 333, 270]},
+    {"id": "gallery-flight-3", "tick": 1532, "spacing": 23, "speed": 280, "sway": 20, "lanes": [496, 436, 382, 434, 498]},
+    {"id": "gallery-flight-4", "tick": 1728, "spacing": 23, "speed": 280, "sway": 20, "lanes": [535, 471, 410, 350, 417]},
+    {"id": "gallery-flight-5", "tick": 1924, "spacing": 23, "speed": 280, "sway": 20, "lanes": [148, 210, 274, 333, 270]},
+    {"id": "iris-flight-1", "tick": 2130, "spacing": 22, "speed": 288, "sway": 21, "lanes": [184, 242, 302, 246, 184]},
+    {"id": "iris-flight-2", "tick": 2319, "spacing": 22, "speed": 288, "sway": 21, "lanes": [530, 470, 411, 347, 408]},
+    {"id": "iris-flight-3", "tick": 2508, "spacing": 22, "speed": 288, "sway": 21, "lanes": [184, 242, 302, 246, 184]},
+    {"id": "iris-flight-4", "tick": 2697, "spacing": 22, "speed": 288, "sway": 21, "lanes": [530, 470, 411, 347, 408]}
+  ],
+  "waves": [
+    {"id": "green-facet", "tick": 32, "enemy": "GlassMoth", "attack": "fork", "y": 350, "speed": 160, "sway": 0, "firstVolley": 210, "repeat": 210, "lifetime": 510, "prism": true, "prismLocked": true, "prismColor": "Power"},
+    {"id": "glass-wing", "tick": 290, "enemy": "GlassMoth", "attack": "fork", "y": 208, "speed": 160, "sway": 18, "firstVolley": 210, "repeat": 210, "lifetime": 510},
+    {"id": "amber-facet", "tick": 570, "enemy": "GlassMoth", "attack": "fork", "y": 350, "speed": 160, "sway": 0, "firstVolley": 210, "repeat": 210, "lifetime": 510, "prism": true, "prismLocked": true, "prismColor": "Sunburst"},
+    {"id": "south-mirror", "tick": 785, "enemy": "ShardObelisk", "attack": "gap-ring", "y": 596, "speed": 105, "sway": 0, "firstVolley": 140, "repeat": 210, "lifetime": 510, "rooted": true},
+    {"id": "cyan-facet", "tick": 1100, "enemy": "GlassMoth", "attack": "fork", "y": 350, "speed": 160, "sway": 0, "firstVolley": 210, "repeat": 210, "lifetime": 510, "prism": true, "prismLocked": true, "prismColor": "Groundwave"},
+    {"id": "lower-lens", "tick": 1420, "enemy": "ShardObelisk", "attack": "gap-ring", "y": 610, "speed": 105, "sway": 0, "firstVolley": 140, "repeat": 210, "lifetime": 510, "rooted": true},
+    {"id": "lower-twin", "tick": 1490, "enemy": "ShardObelisk", "attack": "gap-ring", "y": 585, "speed": 105, "sway": 0, "firstVolley": 140, "repeat": 210, "lifetime": 510, "rooted": true},
+    {"id": "violet-facet", "tick": 1630, "enemy": "GlassMoth", "attack": "fork", "y": 350, "speed": 160, "sway": 0, "firstVolley": 210, "repeat": 210, "lifetime": 510, "prism": true, "prismLocked": true, "prismColor": "StarLance"},
+    {"id": "mirror-a", "tick": 1985, "enemy": "GlassMoth", "attack": "fork", "y": 307, "speed": 160, "sway": 0, "firstVolley": 210, "repeat": 210, "lifetime": 510},
+    {"id": "mirror-b", "tick": 2030, "enemy": "GlassMoth", "attack": "fork", "y": 307, "speed": 160, "sway": 0, "firstVolley": 210, "repeat": 210, "lifetime": 510},
+    {"id": "mirror-c", "tick": 2075, "enemy": "GlassMoth", "attack": "fork", "y": 307, "speed": 160, "sway": 0, "firstVolley": 210, "repeat": 210, "lifetime": 510},
+    {"id": "black-facet", "tick": 2190, "enemy": "GlassMoth", "attack": "fork", "y": 350, "speed": 160, "sway": 0, "firstVolley": 210, "repeat": 210, "lifetime": 510, "prism": true, "prismLocked": true, "prismColor": "SpectrumBreak"},
+    {"id": "outer-ring", "tick": 2570, "enemy": "GlassMoth", "attack": "gap-ring", "y": 178, "speed": 160, "sway": 0, "firstVolley": 120, "repeat": 210, "lifetime": 510},
+    {"id": "inner-ring", "tick": 2600, "enemy": "GlassMoth", "attack": "gap-ring", "y": 544, "speed": 160, "sway": 0, "firstVolley": 120, "repeat": 210, "lifetime": 510},
+    {"id": "hollow-sun", "tick": 3010, "enemy": "HollowSun", "attack": "diamond-bloom", "y": 350, "speed": 160, "sway": 22, "firstVolley": 100, "repeat": 210, "lifetime": 99999, "boss": true, "health": 1580, "holdX": 980, "phaseTitle": "Hollow Sun • broken corona"}
+  ]
+}

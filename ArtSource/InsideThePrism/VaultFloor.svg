@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="100" viewBox="0 0 640 100">
+<defs><pattern id="cut" width="160" height="90" patternUnits="userSpaceOnUse"><path d="M0 8h160v82H0z" fill="#211929"/><path d="M0 9l64 58L90 9l44 26 26-26" stroke="#503954" fill="none" stroke-width="3"/><path d="M0 9h160" stroke="#926d98" stroke-width="4"/></pattern></defs><rect width="640" height="100" fill="url(#cut)"/>
+</svg>

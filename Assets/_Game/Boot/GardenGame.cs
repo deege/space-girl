@@ -26,6 +26,7 @@ namespace SpaceGirl
 
         // Tests supply an isolated slot before Start. A standalone player uses its local profile.
         internal IRunSaveStore SaveStore { private get; set; }
+        internal IDisplaySettingsStore DisplayStore { private get; set; }
         internal IAudioSettingsStore AudioStore { private get; set; }
         internal IBindingStore BindingStore { private get; set; }
         private IGardenControls input;
@@ -65,6 +66,7 @@ namespace SpaceGirl
             string scratch = Debug.isDebugBuild ? Environment.GetEnvironmentVariable("SPACE_GIRL_SAVE_DIRECTORY") : null;
             string directory = string.IsNullOrEmpty(scratch) ? Application.persistentDataPath : scratch;
             SaveStore ??= new EasySaveRunStore(directory);
+            DisplayStore ??= new EasySaveDisplayStore(directory);
             AudioStore ??= new EasySaveAudioStore(directory);
             BindingStore ??= new EasySaveBindingStore(directory);
             PracticeStore ??= new EasySavePracticeStore(directory);
@@ -109,7 +111,11 @@ namespace SpaceGirl
             menu = menuView;
             field = new GardenField(GetComponent<Camera>(), art, campaign[0].scenery);
             sound = new GardenAudio(gameObject, clips, AudioStore);
-            menu.SetSettings(input.Bindings, sound);
+            menu.SetSettings(input.Bindings, sound, new DisplaySettings(DisplayStore, prefs =>
+            {
+                menu.ScaleHud(prefs.hudPercent);
+                field.SetDisplay(prefs);
+            }));
             Resize();
             MainMenu();
         }
@@ -280,6 +286,7 @@ namespace SpaceGirl
         {
             flying = false;
             input.LeaveFlight();
+            field.ClearShake();
             sound.Mix(false);
         }
 

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540">
+<defs><pattern id="braces" width="100" height="85" patternUnits="userSpaceOnUse"><path d="M0 8l50 68L100 8m-100 68L50 8l50 68" stroke="#675957" stroke-width="10" fill="none"/></pattern></defs>
+<g id="pier-legs" fill="#37434a" stroke="#4e5355" stroke-width="6"><path d="M80 103h68l28 430H52zM474 103h54l22 430h-98zM858 103h62l27 430H832z"/></g>
+<g fill="none" stroke="#77605a" stroke-width="7"><path d="M100 128l40 75-43 70 52 80-60 100m390-319l31 75-31 70 37 83-42 102m390-330l32 74-35 72 43 82-48 101"/></g>
+<path d="M0 28h1000v19H0zM0 119h1000v13H0z" fill="#665956"/><rect y="45" width="1000" height="78" fill="url(#braces)"/><path d="M0 26h1000M0 121h1000" fill="none" stroke="#a27b65" stroke-width="4"/>
+<path d="M0 7h1000m-960 20V5m93 22V5m93 22V5m93 22V5m93 22V5m93 22V5m93 22V5m93 22V5m93 22V5m93 22V5" fill="none" stroke="#685c58" stroke-width="4"/>
+</svg>
