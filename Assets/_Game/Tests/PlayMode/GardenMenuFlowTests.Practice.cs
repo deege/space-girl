@@ -1,0 +1,129 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using UnityEngine.UI;
+
+namespace SpaceGirl.Tests
+{
+    internal sealed partial class GardenMenuFlowTests
+    {
+        /// <summary>Navigates from the actual focus to a visible menu choice using only D-pad and south button reports.</summary>
+        private IEnumerator PadChoose(string label)
+        {
+            var buttons = canvas.GetComponentsInChildren<Button>();
+            var target = Array.FindIndex(buttons, b => b.GetComponentInChildren<Text>().text == label);
+            Assert.That(target, Is.GreaterThanOrEqualTo(0), label);
+            var from = Array.FindIndex(buttons, b => b.gameObject == EventSystem.current.currentSelectedGameObject);
+            Assert.That(from, Is.GreaterThanOrEqualTo(0), "Expected visible controller focus.");
+            var direction = target < from ? GamepadButton.DpadUp : GamepadButton.DpadDown;
+            for (int taps = Math.Abs(target - from); taps > 0; taps--)
+                yield return Tap(true, Key.None, direction);
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(buttons[target].gameObject), label);
+            yield return Tap(true, Key.None, GamepadButton.South);
+        }
+
+        /// <summary>Shows an empty Practice list on first launch and unlocks only Garden on its first campaign entry.</summary>
+        [UnityTest]
+        public IEnumerator PracticeRequiresCampaignArrival()
+        {
+            var unlocks = new EasySavePracticeStore(profile);
+            yield return PadChoose("Practice");
+            Assert.That(Label("hint").text, Does.Contain("Play a level in Campaign"));
+            yield return PadChoose("Back");
+            yield return PadChoose("Play");
+            Assert.That(unlocks.Load(), Is.EqualTo(new[] { "midnight-garden" }));
+            yield return Tap(true, Key.None, GamepadButton.Start);
+            yield return PadChoose("Main Menu");
+            yield return PadChoose("Practice");
+            Assert.That(canvas.GetComponentsInChildren<Button>().Select(b => b.GetComponentInChildren<Text>().text),
+                Is.EqualTo(new[] { "Midnight Garden", "Back" }));
+            yield return PadChoose("Midnight Garden");
+            yield return PadChoose("Easy");
+            AssertFreshHud();
+            Assert.That(Label("stage-name").text, Is.EqualTo("PRACTICE · EASY · MIDNIGHT GARDEN"));
+            Assert.That(unlocks.Load(), Is.EqualTo(new[] { "midnight-garden" }));
+            Assert.That(slot.Current, Is.Null);
+        }
+
+        /// <summary>Resumes a real checkpoint, reloads unlocks, retries and clears Canyon in Practice, then rechecks the saved file and HUD.</summary>
+        [UnityTest, Timeout(240000)]
+        public IEnumerator PracticeControllerPreservesCampaign()
+        {
+            if (!Application.isEditor) Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
+            campaignStore = new EasySaveRunStore(profile);
+            campaignStore.Save(new RunCheckpoint
+            {
+                version = RunCheckpoint.CurrentVersion, stageId = "chrome-canyon", score = 7450, hearts = 2,
+                power = 3, chargeKind = "StarLance", charges = 2, kittens = 1, ticks = 16080,
+                enemiesDefeated = 18, hitsTaken = 1, rescues = 1
+            });
+            var checkpoint = Path.Combine(profile, "Campaign.es3");
+            var original = File.ReadAllBytes(checkpoint);
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            var unlocks = new EasySavePracticeStore(profile);
+            Assert.That(unlocks.Load(), Is.EquivalentTo(new[] { "midnight-garden" }), "A destination checkpoint proves the preceding level was reached.");
+            yield return PadChoose("Continue");
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            Assert.That(unlocks.Load(), Is.EquivalentTo(new[] { "midnight-garden", "chrome-canyon" }));
+            yield return PadChoose("Practice");
+            SaveFrame("practice-levels");
+            yield return PadChoose("Chrome Canyon");
+            Assert.That(Label("hint").text, Does.Contain("Power 2").And.Contain("Groundwave"));
+            SaveFrame("practice-difficulty");
+            yield return PadChoose("Hard");
+            Assert.That(Label("stage-name").text, Is.EqualTo("PRACTICE · HARD · CHROME CANYON"));
+            yield return Tap(true, Key.None, GamepadButton.North);
+            Assert.That(Label("prism").text, Does.Not.Contain("Groundwave"));
+            yield return Tap(true, Key.None, GamepadButton.Start);
+            yield return PadChoose("Retry");
+            AssertFreshPracticeKit();
+            yield return Tap(true, Key.None, GamepadButton.Start);
+            yield return PadChoose("Main Menu");
+            yield return PadChoose("Practice");
+            yield return PadChoose("Chrome Canyon");
+            yield return PadChoose("Normal");
+            AssertFreshPracticeKit();
+            string path = Application.isEditor ? "Tools/Playtests/TwoStageCampaign.json" :
+                Path.Combine(Application.streamingAssetsPath, "TwoStageCampaign.json");
+            var track = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(path)).stages.Single(s => s.stageId == "chrome-canyon");
+            yield return FlyWithGamepad(Game.GetComponent<GardenGame>(), track, true);
+            Assert.That(Label("kicker").text, Is.EqualTo("PRACTICE CLEAR · NORMAL"));
+            Assert.That(Label("levelStats").text, Does.Contain("This level"));
+            Assert.That(Label("campaignStats").isActiveAndEnabled, Is.False);
+            SaveFrame("practice-clear");
+            // Release held Fire (also menu Submit) before pressing it again on results.
+            InputSystem.QueueStateEvent(gamepad, new GamepadState());
+            yield return null;
+            yield return null;
+            yield return PadChoose("Practice Levels");
+            yield return PadChoose("Back");
+            Assert.That(File.ReadAllBytes(checkpoint), Is.EqualTo(original), "Practice changed the campaign checkpoint or historical stats.");
+            yield return PadChoose("Continue");
+            Assert.That(Label("score").text, Does.Contain("007450"));
+            Assert.That(Label("hearts").text, Does.Contain("2 / 3"));
+            Assert.That(Label("power").text, Does.Contain("3 / 3"));
+            Assert.That(Label("prism").text, Does.Contain("StarLance × 2"));
+            Assert.That(Label("kittens").text, Does.EndWith("1"));
+        }
+
+        /// <summary>Verifies Canyon's Practice entrance after starting or retrying a difficulty.</summary>
+        private void AssertFreshPracticeKit()
+        {
+            Assert.That(Label("score").text, Does.Contain("000000"));
+            Assert.That(Label("hearts").text, Does.Contain("3 / 3"));
+            Assert.That(Label("power").text, Does.Contain("2 / 3"));
+            Assert.That(Label("prism").text, Does.Contain("Groundwave × 1"));
+            Assert.That(Label("kittens").text, Does.EndWith("0"));
+        }
+    }
+}

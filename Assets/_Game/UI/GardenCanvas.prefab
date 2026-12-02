@@ -1341,6 +1341,8 @@ MonoBehaviour:
   overlay: {fileID: 5546592433325424874}
   hud: {fileID: 82537058816335355}
   navigation: {fileID: 5771431233935873313}
+  settingsButtonWidth: 530
+  settingsTitleSize: 64
   firstChoice: {fileID: 7802608663546794120}
   kicker: {fileID: 477355067780661725}
   title: {fileID: 8461450734166422319}

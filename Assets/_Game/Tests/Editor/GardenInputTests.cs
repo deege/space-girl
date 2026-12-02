@@ -1,3 +1,4 @@
+using System.Linq;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine.InputSystem;
@@ -7,6 +8,54 @@ namespace SpaceGirl.Tests
     /// <summary>Exercises the imported gameplay map through synthetic Input System devices.</summary>
     internal sealed class GardenInputTests : InputTestFixture
     {
+        /// <summary>Captures movement on each device, reconnects a gamepad and resets just the keyboard layout.</summary>
+        [Test]
+        public void MovementRebindsSurviveGamepadReplacementAndDeviceReset()
+        {
+            var keyboard = InputSystem.AddDevice<Keyboard>();
+            var pad = InputSystem.AddDevice<Gamepad>();
+            using var input = new GardenInput(AssetDatabase.LoadAssetAtPath<InputActionAsset>(
+                "Assets/_Game/Input/GardenControls.inputactions"));
+            var controls = input.Bindings;
+            var up = controls.Rows.Single(row => row.Path == "<Keyboard>/w");
+            var stick = controls.Rows.Single(row => row.Path == "<Gamepad>/leftStick");
+
+            string captured = null;
+            controls.Listen(up, path => captured = path);
+            Press(keyboard.iKey);
+            currentTime += .2;
+            InputSystem.Update();
+            Assert.That(captured, Is.EqualTo("<Keyboard>/i"));
+            controls.Apply(up, captured, null);
+            Release(keyboard.iKey);
+
+            captured = null;
+            controls.Listen(stick, path => captured = path);
+            Set(pad.rightStick, UnityEngine.Vector2.right);
+            currentTime += .2;
+            InputSystem.Update();
+            Assert.That(captured, Is.EqualTo("<Gamepad>/rightStick"));
+            controls.Apply(stick, captured, null);
+            InputSystem.RemoveDevice(pad);
+            pad = InputSystem.AddDevice<Gamepad>();
+
+            input.EnterFlight();
+            Press(keyboard.iKey);
+            Assert.That(input.ReadTick(0).Movement.Y, Is.LessThan(0));
+            Release(keyboard.iKey);
+            input.LeaveFlight();
+            controls.Reset(false);
+            input.EnterFlight();
+            Press(keyboard.iKey);
+            Assert.That(input.ReadTick(1).Movement.Y, Is.Zero);
+            Release(keyboard.iKey);
+            Press(keyboard.wKey);
+            Assert.That(input.ReadTick(2).Movement.Y, Is.LessThan(0));
+            Release(keyboard.wKey);
+            Set(pad.rightStick, UnityEngine.Vector2.right);
+            Assert.That(input.ReadTick(3).Movement.X, Is.GreaterThan(0));
+        }
+
         /// <summary>Checks that holding or releasing the screenshot key produces no additional capture.</summary>
         [Test]
         public void TopRowZeroOnlyRequestsCaptureOnPress()

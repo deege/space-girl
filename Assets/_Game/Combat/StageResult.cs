@@ -39,6 +39,10 @@ namespace SpaceGirl
             Kittens = kittens;
         }
 
+        /// <summary>Starts an isolated attempt with the authored equipment and no campaign history.</summary>
+        internal static StageEntry Practice(int power, PrismKind prism) => new StageEntry(0, Starter.Hearts, power,
+            prism == PrismKind.Power ? null : prism, prism == PrismKind.Power ? 0 : 1, 0, null);
+
         /// <summary>Creates the portable save record for the stage that follows this exit.</summary>
         internal RunCheckpoint Checkpoint(string nextStageId) => new RunCheckpoint
         {

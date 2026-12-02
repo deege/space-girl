@@ -8,6 +8,7 @@ Play in the Boot scene starts Midnight Garden. Its boss clear opens level stats,
 | --- | --- | --- |
 | Boot | `GardenGame` | Constructs the scene adapters, owns the campaign order, and starts each stage from a fresh, carried, or saved entrance. |
 | Controls | `IGardenControls`, `IFlightInput` | The host samples devices once per frame. The encounter asks for one command per simulation tick. Held weapons can repeat. A buffered Prism press is consumed once. A replay implements the same tick contract. |
+| Control bindings | `IControlBindings`, `IBindingStore` | Settings edits the live gameplay map. Its binding IDs match the authored asset across launches. Easy Save stores keyboard and gamepad overrides in `Controls.es3`, independently of the campaign checkpoint. |
 | Stage | `IGardenTimeline`, `IGardenSpawns` | Each `CampaignStage` asset binds a stable ID, title, boss name, timeline and scenery. The timeline reads tracks in tick order, seeds enemy movement and requests spawns. Combat owns the actors from admission to defeat or despawn. |
 | Combat | `IGardenRun` | One encounter owns movement, collisions, pickups, score, boss defeat, and completion. `StageResult` records elapsed ticks, kills, hits, rescues, score earned and exit loadout. Retry creates a fresh encounter from the original `StageEntry`. |
 | World presentation | `IGardenField`, `IGardenWorldView` | The field reads positions, poses, section landmarks, and stable actor identities. It owns the camera, scenery, rig, and effects. Actor views expose observations in playfield pixels. |
@@ -26,12 +27,17 @@ A clear freezes the stage result and presents it for review. Next Level copies t
 
 Boot commits a versioned `RunCheckpoint` at a non-final campaign clear. Continue resolves its stable stage ID against the campaign catalog and uses the same stage-entry code as Next Level. The record contains score, remaining hearts, Power, Prism kind and stock, and surviving kittens. Combat and UI depend on game-owned types. `IRunSaveStore` owns loading, saving and clearing a single slot. Its Easy Save adapter writes to a staging file alongside the slot and replaces the previous checkpoint after serialization succeeds. Version-one checkpoints retain their score and loadout. Results mark their missing historical counters with a dash. An unsupported record or unknown stage leaves Play available. A save error is reported on results so the player can still advance in the current session.
 
+## Practice
+
+The campaign records a stable stage ID on entry through `IPracticeUnlockStore`. Easy Save keeps those permanent unlocks in `Practice.es3`. An existing valid checkpoint establishes that earlier levels were visited, and Continue records arrival at its destination. Practice and development runs cannot grant unlocks.
+
+Practice uses the same stage asset and simulation as Campaign. Each stage defines its Practice starting Power and optional Prism charge. The selected difficulty scales enemy volley intervals in the encounter. Retry rebuilds the encounter from the same preset. Only campaign clears update the campaign checkpoint and only campaign results display cumulative stats.
+
 ## Going forward
 
 | Change | Design | Acceptance check |
 | --- | --- | --- |
 | Canyon production pass | Review the battery prompt, the Warden’s locked lane, and scenery contrast on a physical controller with the current placeholder layout. Replace sprites through the stage asset and add a stage-owned music reference when the first Canyon track is ready. | Clear the Warden with the starter kit, compare both salvo phases at 1280 × 800, and verify controller readability on hardware. |
-| Settings and Practice | Add controller-navigable settings and separate keyboard/gamepad binding profiles through the input adapter. Practice unlocks on first Campaign arrival, uses its own standard loadout, and offers Easy, Normal, and Hard. | Relaunch with a remap. Verify that Practice Retry restores its preset and that Practice cannot advance Campaign achievements. |
 | One-stage demo | Select one stage by ID at build time and package only its dependencies and shared assets. The Full build owns the ordered Campaign catalog. | Build a Garden-only and a Canyon-only demo from the same revision. Inspect packed assets and install size, then play each selected stage offline to results. |
 
 ## After the two-stage run

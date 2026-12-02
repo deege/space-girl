@@ -25,14 +25,14 @@ namespace SpaceGirl
         internal int MaxHealth { get; }
 
         /// <summary>Places a flower on its entry lane and initializes health and the first volley from its wave.</summary>
-        internal Flower(Wave wave, float phase)
+        internal Flower(Wave wave, float phase, int firstVolley)
         {
             Wave = wave;
             Phase = phase;
             Position = new Vector2(1330, wave.y);
             MaxHealth = wave.health > 0 ? wave.health : Rooted ? 60 : 24;
             Health = MaxHealth;
-            NextVolley = wave.firstVolley;
+            NextVolley = firstVolley;
         }
 
         /// <summary>Advances the flower along its approach and sinusoidal flight path by one tick.</summary>

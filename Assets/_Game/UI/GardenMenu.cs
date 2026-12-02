@@ -9,14 +9,20 @@ namespace SpaceGirl
     /// <summary>Navigation and HUD operations requested by the scene host.</summary>
     internal interface IGardenMenu
     {
+        /// <summary>Connects the settings presenter to the active gameplay profile.</summary>
+        void SetBindings(IControlBindings bindings);
+
         /// <summary>Displays Play, the available development routes, and Quit in navigation order.</summary>
-        void MainMenu(Action play, Action resume, string slotMessage, Action shortGarden, Action prismTest, Action quit);
+        void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action shortGarden, Action prismTest, Action quit);
+
+        /// <summary>Lists reached stages and lets the pilot choose a Practice difficulty before starting.</summary>
+        void Practice(IReadOnlyList<CampaignStage> stages, Action<CampaignStage, PracticeDifficulty> start, Action back, string message);
 
         /// <summary>Offers resume, retry, and return to title while gameplay is paused.</summary>
         void Pause(Action resume, Action retry, Action mainMenu);
 
         /// <summary>Displays the terminal outcome, elapsed flight time, and final loadout.</summary>
-        void Results(StageResult result, bool cleared, bool campaign, string stageTitle, string destination, Action next, Action retry, Action mainMenu, Action quit, string saveMessage);
+        void Results(StageResult result, bool cleared, bool campaign, string stageTitle, string destination, Action next, Action retry, Action mainMenu, Action quit, string saveMessage, Action practice, PracticeDifficulty difficulty);
 
         /// <summary>Shows the flight HUD and clears any notice left by the preceding screen.</summary>
         void Flight();
@@ -38,7 +44,7 @@ namespace SpaceGirl
     }
 
     /// <summary>Presents the campaign screens and flight readout on Boot’s screen-space Canvas.</summary>
-    internal sealed class GardenMenu : MonoBehaviour, IGardenMenu
+    internal sealed partial class GardenMenu : MonoBehaviour, IGardenMenu
     {
         [SerializeField] private RectTransform frame, card;
         [SerializeField] private GameObject hud;
@@ -58,7 +64,12 @@ namespace SpaceGirl
         private int menuFrame;
 
         /// <summary>Remembers the authored backdrop tint for ordinary menu screens.</summary>
-        private void Awake() => menuTint = overlay.color;
+        private void Awake()
+        {
+            menuTint = overlay.color;
+            titleSize = title.fontSize;
+            buttonWidth = firstChoice.GetComponent<LayoutElement>().preferredWidth;
+        }
 
         /// <inheritdoc/>
         public void Layout(int width, int height)
@@ -69,30 +80,60 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void MainMenu(Action play, Action resume, string slotMessage, Action shortGarden, Action prismTest, Action quit)
+        public void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action shortGarden, Action prismTest, Action quit)
         {
-            const string help = "Move   WASD / arrows / stick    •    Fire   Z / A    •    Bomb   X / pad west\nPrism   C / pad north    •    Select   Enter / pad south    •    Pause   Esc / Start";
+            string help = ControlHelp();
             var options = new List<(string, Action)>();
             if (resume != null) options.Add(("Continue", resume));
             options.Add(("Play", play));
+            options.Add(("Practice", practice));
             if (shortGarden != null) options.Add(("Short Garden", shortGarden));
             if (prismTest != null) options.Add(("Prism Test", prismTest));
+            options.Add(("Settings", () => Settings(() => MainMenu(play, resume, slotMessage, practice, shortGarden, prismTest, quit))));
             options.Add(("Quit", quit));
             Show("CAMPAIGN", "Space Girl", slotMessage == null ? help : slotMessage + "\n" + help, null, options);
         }
 
         /// <inheritdoc/>
-        public void Pause(Action resume, Action retry, Action mainMenu)
+        public void Practice(IReadOnlyList<CampaignStage> stages, Action<CampaignStage, PracticeDifficulty> start, Action back, string message)
         {
-            Show(stageLabel.text, "Paused", "Move   WASD / arrows / stick   •   Fire   Z / A   •   Bomb   X / pad west   •   Prism   C / pad north",
-                resume, new[] { ("Resume", resume), ("Retry", retry), ("Main Menu", mainMenu) });
+            var options = new List<(string, Action)>();
+            foreach (var stage in stages)
+                options.Add((stage.title, () => ChooseDifficulty(stage, start, () => Practice(stages, start, back, message))));
+            options.Add(("Back", back));
+            string help = stages.Count == 0 ? "Play a level in Campaign to unlock it here." : "Choose a level to replay.";
+            Show("STAGE SELECT", "Practice", message == null ? help : help + "\n" + message, back, options, settings: true);
+        }
+
+        /// <summary>Previews the stage preset and focuses Normal on the difficulty menu.</summary>
+        private void ChooseDifficulty(CampaignStage stage, Action<CampaignStage, PracticeDifficulty> start, Action back)
+        {
+            var kit = stage.PracticeEntry;
+            string charge = kit.Charges == 0 ? "No Prism charge" : $"{kit.ChargeKind} × {kit.Charges}";
+            string help = $"Starting kit   •   {kit.Hearts} hearts   •   Power {kit.Power}   •   {charge}   •   No kittens\nDifficulty changes how often enemies fire.";
+            Show("PRACTICE  /  DIFFICULTY", stage.title, help, back, new (string, Action)[]
+            {
+                ("Easy", () => start(stage, PracticeDifficulty.Easy)),
+                ("Normal", () => start(stage, PracticeDifficulty.Normal)),
+                ("Hard", () => start(stage, PracticeDifficulty.Hard)),
+                ("Back", back)
+            }, settings: true, focus: 1);
         }
 
         /// <inheritdoc/>
-        public void Results(StageResult result, bool cleared, bool campaign, string stageTitle, string destination, Action next, Action retry, Action mainMenu, Action quit, string saveMessage)
+        public void Pause(Action resume, Action retry, Action mainMenu)
+        {
+            Show(stageLabel.text, "Paused", ControlHelp(), resume,
+                new (string, Action)[] { ("Resume", resume), ("Retry", retry), ("Main Menu", mainMenu),
+                    ("Settings", () => Settings(() => Pause(resume, retry, mainMenu))) });
+        }
+
+        /// <inheritdoc/>
+        public void Results(StageResult result, bool cleared, bool campaign, string stageTitle, string destination, Action next, Action retry, Action mainMenu, Action quit, string saveMessage, Action practice, PracticeDifficulty difficulty)
         {
             var options = new List<(string, Action)>();
             if (next != null) options.Add(("Next Level", next));
+            if (practice != null) options.Add(("Practice Levels", practice));
             if (cleared && next == null) options.Add(("Main Menu", mainMenu));
             options.Add(("Retry Level", retry));
             if (!cleared || next != null) options.Add(("Main Menu", mainMenu));
@@ -106,6 +147,7 @@ namespace SpaceGirl
             if (next != null) details += $"\nNext   {destination}";
             if (saveMessage != null) details += "\n" + saveMessage;
             string outcome = cleared ? (campaign && next == null ? "CAMPAIGN CLEAR" : "LEVEL CLEAR") : "FLIGHT ENDED";
+            if (practice != null) outcome = $"PRACTICE {(cleared ? "CLEAR" : "ENDED")} · {difficulty.ToString().ToUpperInvariant()}";
             Show(outcome, stageTitle, details, mainMenu, options, showStats: true);
         }
 
@@ -120,7 +162,7 @@ namespace SpaceGirl
 
         /// <summary>Displays a menu, wires its choices and cancel action, and focuses the first button.</summary>
         private void Show(string eyebrow, string heading, string help, Action cancel,
-            IReadOnlyList<(string text, Action action)> options, bool showStats = false)
+            IReadOnlyList<(string text, Action action)> options, bool showStats = false, bool settings = false, int focus = 0)
         {
             menuFrame = Time.frameCount;
             lastHint = CanyonHint.None;
@@ -130,6 +172,7 @@ namespace SpaceGirl
             overlay.gameObject.SetActive(true);
             hud.SetActive(false);
             kicker.text = eyebrow;
+            title.fontSize = settings ? settingsTitleSize : titleSize;
             title.text = heading;
             hint.text = help;
 
@@ -140,6 +183,7 @@ namespace SpaceGirl
             for (int index = 0; index < buttons.Count; index++)
             {
                 var button = buttons[index];
+                button.GetComponent<LayoutElement>().preferredWidth = settings ? settingsButtonWidth : buttonWidth;
                 button.gameObject.SetActive(index < options.Count);
                 if (index >= options.Count) continue;
                 var option = options[index];
@@ -147,7 +191,7 @@ namespace SpaceGirl
                     () => { if (Time.frameCount > menuFrame) cancel?.Invoke(); });
             }
             LayoutRebuilder.ForceRebuildLayoutImmediate(card);
-            navigation.SetSelectedGameObject(firstChoice.gameObject);
+            navigation.SetSelectedGameObject(buttons[focus].gameObject);
         }
 
         /// <inheritdoc/>
@@ -203,7 +247,7 @@ namespace SpaceGirl
             string tip = hint switch
             {
                 CanyonHint.CollectCyan => "Collect the cyan Prism • Save Groundwave for the rail batteries",
-                CanyonHint.ReleaseGroundwave => "Rail batteries aligned • Release Groundwave: Y / Triangle / C",
+                CanyonHint.ReleaseGroundwave => $"Rail batteries aligned • Release Groundwave: {BindingHint("Prism Release")}",
                 CanyonHint.BombBatteries => "Rail batteries ahead • Hold Ground Bomb",
                 CanyonHint.DodgeRail => "Railgun locked • Move above or below the marked lane",
                 _ => null

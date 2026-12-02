@@ -4,7 +4,9 @@ Open `Assets/_Game/Boot/Boot.unity` in Unity 6000.6.10f1 and press Play. For the
 
 ## Play
 
-Choose **Play** with Enter or the controller's south button. Move with WASD, arrows, D-pad or the left stick. Hold Z, Space or the south button for forward fire. Hold X or the west button for Ground Bomb. Press C or the north button to spend a stored Prism charge. Esc or Start opens Pause. Retry Level restarts the current stage with the score and equipment you had on entry. Main Menu → Play starts with three hearts, zero score and Power 1.
+Choose **Play** with Enter or the controller's south button. By default, move with WASD, arrows, D-pad or the left stick. Hold Z, Space or the south button for forward fire. Hold X or the west button for Ground Bomb. Press C or the north button to spend a stored Prism charge. Esc or Start opens Pause. Retry Level restarts the current stage with the score and equipment you had on entry. Main Menu → Play starts with three hearts, zero score and Power 1.
+
+Open **Settings** from the main menu or Pause. Choose **Keyboard** or **Controller**, select an action (or **Movement**), then press the new control. A duplicate offers **Swap** or **Cancel**. Changes save immediately and apply across launches. **Restore defaults** resets the selected device. Menu navigation always uses its original controls.
 
 **Play** starts the full Midnight Garden. Destroy the first Petal Punk and collect its green Prism for two close-set forward bolts. The five authored sections teach open fire, a lone floating island, canopy routing, combined threats, then Solar Bloom. Solid islands have a bright rim, damage the torso once per continuous overlap, and stop friendly shots and hostile seeds. Dim planters and the scrolling hill strips are decorative. Bomb the rooted Snaptraps or fly through the gap in their rings. Defeat Solar Bloom to reach results; the starter kit is sufficient in the seeded replay. Top-row **0** saves one PNG per press under the player's persistent data directory in `Screenshots/`.
 
@@ -19,6 +21,12 @@ After each boss falls, the results screen names the level and compares **This le
 Canyon opens with Rivet Skimmers in **The Chrome Cut**. **Copper Viaduct** introduces high and low rail platforms, a rescue and a fixed cyan Groundwave courier. Collect the fixed cyan Prism and keep it until both rail batteries are visible ahead in **Switchback Foundry**. The HUD calls “Rail batteries aligned” when a single Groundwave can reach the pair. Press Y on Xbox, Triangle on PlayStation, or C on keyboard. If you miss the pickup, use Ground Bomb.
 
 In **The Switchyard**, an amber horizontal strip marks your current lane. The aim locks for 0.8 seconds. Move above or below the strip before it brightens, and wait for the beam to disappear before crossing back. Below half health the Warden adds flanking shots. Its defeat opens the final stats with **Main Menu** selected.
+
+## Practice a reached level
+
+Choose **Main Menu → Practice**, select a level, and choose **Easy**, **Normal**, or **Hard**. A level unlocks on its first campaign visit, including arrival through Continue. Unlocks persist after quitting or finishing the campaign. A fresh profile opens its first level by choosing Play. Older checkpoints recover the preceding stages. For campaigns completed before unlock tracking, revisit each level once if the checkpoint has already been cleared.
+
+Every attempt starts with zero score, three hearts, and no kittens. Midnight Garden starts at Power 1. Chrome Canyon starts at Power 2 with one Groundwave charge. Normal uses campaign attack timings. Easy makes the intervals between enemy volleys 25% longer, and Hard makes them 20% shorter. Retry restores the same kit and difficulty. Results show the current attempt and offer **Practice Levels** to choose another.
 
 ## Quit at a stage boundary
 

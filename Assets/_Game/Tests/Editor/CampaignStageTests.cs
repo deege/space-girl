@@ -38,6 +38,41 @@ namespace SpaceGirl.Tests
             }
         }
 
+        /// <summary>Verifies the authored kits and actual enemy volleys on each Practice difficulty.</summary>
+        [TestCase(PracticeDifficulty.Easy, 100)]
+        [TestCase(PracticeDifficulty.Normal, 80)]
+        [TestCase(PracticeDifficulty.Hard, 64)]
+        public void PracticeChangesVolleyTimingAndKeepsStageKit(PracticeDifficulty difficulty, int firstVolley)
+        {
+            var garden = Stage("MidnightGarden").PracticeEntry;
+            Assert.That((garden.Hearts, garden.Power, garden.Charges), Is.EqualTo((3, 1, 0)));
+            var canyon = Stage("ChromeCanyon").PracticeEntry;
+            var wave = new Wave { id = "flower", firstVolley = 80, repeat = 80, lifetime = 500 };
+            var data = new GardenStageData { waves = new[] { wave } };
+            var run = new GardenEncounter(data, canyon, difficulty);
+            Assert.That((run.Score, run.Hearts, run.Power, run.ChargeKind, run.Charges, run.Kittens),
+                Is.EqualTo((0, 3, 2, (PrismKind?)PrismKind.Groundwave, 1, 0)));
+            var volleys = new List<int>();
+            var input = new LanePilot(false);
+            while (run.Tick < firstVolley * 2)
+            {
+                run.Step(input);
+                if (run.Events.Any(evt => evt.Cue == Cue.Volley)) volleys.Add(run.Tick);
+            }
+            Assert.That(volleys, Is.EqualTo(new[] { firstVolley, firstVolley * 2 }));
+        }
+
+        /// <summary>Clears the authored Canyon with the Practice kit and the controller route used in the desktop test.</summary>
+        [Test]
+        public void NormalPracticeCanyonClearsFromPreset()
+        {
+            var stage = Stage("ChromeCanyon");
+            var run = new GardenEncounter(stage.Load(), stage.PracticeEntry);
+            var input = Pilot().Open(stage.stageId);
+            while (!run.Cleared && run.Hearts > 0 && run.Tick < 15000) run.Step(input);
+            Assert.That(run.Cleared, Is.True, $"Stopped at tick {run.Tick} with {run.Hearts} hearts.");
+        }
+
         /// <summary>Checks both boss kills, per-level stats, and carryover at the actual campaign boundary.</summary>
         [Test]
         public void BothStageBossesClearWithOneCarryover()

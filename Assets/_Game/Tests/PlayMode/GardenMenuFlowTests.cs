@@ -1,4 +1,5 @@
 using System.Collections;
+using System.IO;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
@@ -26,6 +27,8 @@ namespace SpaceGirl.Tests
         }
 
         private MemorySaveStore slot;
+        private IRunSaveStore campaignStore;
+        private string profile;
         private Scene boot;
         private Keyboard keyboard;
         private Gamepad gamepad;
@@ -36,17 +39,16 @@ namespace SpaceGirl.Tests
         /// <summary>Finds an authored HUD or menu label even when its screen is hidden.</summary>
         private Text Label(string name) =>
             canvas.GetComponentsInChildren<Text>(true).Single(label => label.name == name);
-#if UNITY_EDITOR
+        private bool previousRunInBackground;
         private InputSettings.BackgroundBehavior previousBackgroundBehavior;
+#if UNITY_EDITOR
         private InputSettings.EditorInputBehaviorInPlayMode previousEditorBehavior;
 
         /// <summary>Allows the Input System to deliver synthetic devices to a batch editor without a focused Game view.</summary>
         private void EnableBatchInput()
         {
             if (!Application.isBatchMode) return;
-            previousBackgroundBehavior = InputSystem.settings.backgroundBehavior;
             previousEditorBehavior = InputSystem.settings.editorInputBehaviorInPlayMode;
-            InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
             InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
         }
 #endif
@@ -55,16 +57,17 @@ namespace SpaceGirl.Tests
         [UnitySetUp]
         public IEnumerator OpenBoot()
         {
-            if (!Application.isEditor)
-            {
-                float deadline = Time.realtimeSinceStartup + 25;
-                while (!Application.isFocused && Time.realtimeSinceStartup < deadline) yield return null;
-            }
+            previousRunInBackground = Application.runInBackground;
+            previousBackgroundBehavior = InputSystem.settings.backgroundBehavior;
+            Application.runInBackground = true;
+            InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
 #if UNITY_EDITOR
             EnableBatchInput();
 #endif
             keyboard = InputSystem.AddDevice<Keyboard>();
             gamepad = InputSystem.AddDevice<Gamepad>();
+            profile = Path.Combine(Application.temporaryCachePath, "TestControls-" + System.Guid.NewGuid().ToString("N"));
+            campaignStore = null;
             slot = new MemorySaveStore();
             yield return LoadBoot();
         }
@@ -84,8 +87,11 @@ namespace SpaceGirl.Tests
         /// <summary>Wires the test profile before Boot reads its main-menu checkpoint.</summary>
         private void UseTestSlot(Scene scene, LoadSceneMode mode)
         {
-            if (scene.name == "Boot")
-                scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<GardenGame>()).Single().SaveStore = slot;
+            if (scene.name != "Boot") return;
+            var host = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<GardenGame>()).Single();
+            host.SaveStore = campaignStore ?? slot;
+            host.PracticeStore = new EasySavePracticeStore(profile);
+            host.BindingStore = new EasySaveBindingStore(profile);
         }
 
         /// <summary>Unloads the test scene and removes both synthetic input devices.</summary>
@@ -93,13 +99,15 @@ namespace SpaceGirl.Tests
         public IEnumerator CloseBoot()
         {
             if (boot.IsValid() && boot.isLoaded) yield return SceneManager.UnloadSceneAsync(boot);
+            if (Directory.Exists(profile)) Directory.Delete(profile, true);
             if (keyboard != null) InputSystem.RemoveDevice(keyboard);
             if (gamepad != null) InputSystem.RemoveDevice(gamepad);
+            InputSystem.settings.backgroundBehavior = previousBackgroundBehavior;
+            Application.runInBackground = previousRunInBackground;
 #if UNITY_EDITOR
             if (Application.isBatchMode)
             {
                 InputSystem.settings.editorInputBehaviorInPlayMode = previousEditorBehavior;
-                InputSystem.settings.backgroundBehavior = previousBackgroundBehavior;
             }
 #endif
         }

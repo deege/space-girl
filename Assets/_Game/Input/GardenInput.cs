@@ -7,6 +7,7 @@ namespace SpaceGirl
     /// <summary>Frame-level controls owned by the host, alongside tick-level pilot commands.</summary>
     internal interface IGardenControls : IFlightInput, IDisposable
     {
+        IControlBindings Bindings { get; }
         bool PausePressed { get; }
         bool CapturePressed { get; }
 
@@ -26,13 +27,17 @@ namespace SpaceGirl
         private readonly InputActionMap gameplay;
         private readonly InputAction move, fire, bomb, release, pause, capture;
         private bool fireTap, bombTap, releaseTap, blockFire, blockBomb, blockRelease, blockPause;
+        private readonly ControlBindings bindings;
+        public IControlBindings Bindings => bindings;
         public bool PausePressed => !blockPause && pause.WasPressedThisFrame();
         public bool CapturePressed => capture.WasPressedThisFrame();
 
         /// <summary>Clones the gameplay action map so its lifetime is independent of menu input.</summary>
-        internal GardenInput(InputActionAsset bindings)
+        internal GardenInput(InputActionAsset asset, IBindingStore store = null)
         {
-            gameplay = bindings.FindActionMap("Gameplay", true).Clone();
+            // Clone() regenerates binding IDs, which would invalidate saved overrides on the next launch.
+            gameplay = InputActionMap.FromJson(asset.FindActionMap("Gameplay", true).ToJson())[0];
+            bindings = new ControlBindings(gameplay, store);
             move = gameplay.FindAction("Move", true);
             fire = gameplay.FindAction("Fire", true);
             bomb = gameplay.FindAction("Ground Bomb", true);
@@ -92,6 +97,10 @@ namespace SpaceGirl
         }
 
         /// <summary>Releases the cloned gameplay action map.</summary>
-        public void Dispose() => gameplay.Dispose();
+        public void Dispose()
+        {
+            bindings.Dispose();
+            gameplay.Dispose();
+        }
     }
 }

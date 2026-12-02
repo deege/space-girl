@@ -64,6 +64,9 @@ namespace SpaceGirl.Tests
                         Assert.That(campaignRows.Skip(1), Is.EqualTo(levelRows.Skip(1)));
                     if (canyon) Assert.That(slot.Current, Is.Null, "Finishing the campaign retires its checkpoint.");
                     else Assert.That(slot.Current?.stageId, Is.EqualTo("chrome-canyon"), "Save before Next Level or Quit.");
+                    var reached = new EasySavePracticeStore(profile).Load();
+                    Assert.That(reached, Is.EquivalentTo(canyon ? new[] { "midnight-garden", "chrome-canyon" } :
+                        new[] { "midnight-garden" }), "Unlock stages on entry and retain them after campaign completion.");
                     carriedScore = Label("score").text;
                     carriedHearts = Label("hearts").text;
                     carriedKittens = Label("kittens").text;

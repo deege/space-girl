@@ -1,0 +1,98 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace SpaceGirl
+{
+    internal sealed partial class GardenMenu
+    {
+        private IControlBindings controls;
+        [SerializeField, Tooltip("Width of control-binding rows in reference pixels.")] private float settingsButtonWidth = 530;
+        [SerializeField, Tooltip("Heading size for the denser control-binding pages.")] private int settingsTitleSize = 64;
+        private int titleSize;
+        private float buttonWidth;
+
+        /// <inheritdoc/>
+        public void SetBindings(IControlBindings bindings) => controls = bindings;
+
+        /// <summary>Shows both primary device bindings in gameplay prompts.</summary>
+        private string BindingHint(string action) => string.Join(" / ", controls.Rows
+            .Where(row => row.ActionName == action).GroupBy(row => row.Gamepad).Select(group => group.First().Display));
+
+        /// <summary>Displays current gameplay assignments alongside the fixed menu controls.</summary>
+        private string ControlHelp() =>
+            $"Fire  {BindingHint("Fire")}    •    Ground Bomb  {BindingHint("Ground Bomb")}    •    Prism  {BindingHint("Prism Release")}\n" +
+            $"Pause  {BindingHint("Pause")}    •    Select  Enter / pad south    •    Settings for movement and bindings";
+
+        /// <summary>Offers independent keyboard and controller profiles and returns focus to Settings on exit.</summary>
+        private void Settings(Action leave, int focus = 0)
+        {
+            /// <summary>Returns to the originating menu with its Settings button selected.</summary>
+            void Back()
+            {
+                leave();
+                var settings = buttons.Find(button => button.gameObject.activeSelf && button.GetComponentInChildren<UnityEngine.UI.Text>().text == "Settings");
+                if (settings) navigation.SetSelectedGameObject(settings.gameObject);
+            }
+            Show("CONTROLS", "Settings", controls.LoadMessage ?? "Choose a device to edit its gameplay controls.", Back,
+                new (string, Action)[] { ("Keyboard", () => BindingPage(false, false, leave)),
+                    ("Controller", () => BindingPage(true, false, leave)), ("Back", Back) }, settings: true, focus: focus);
+        }
+
+        /// <summary>Shows the current assignments for a single device and group of actions.</summary>
+        private void BindingPage(bool pad, bool movement, Action leave, string message = null, int focus = 0)
+        {
+            var options = new List<(string, Action)>();
+            Action back = movement ? () => BindingPage(pad, false, leave, focus: ActionCount(pad)) : () => Settings(leave, pad ? 1 : 0);
+            foreach (var row in controls.Rows)
+            {
+                if (row.Gamepad != pad || row.Movement != movement) continue;
+                int index = options.Count;
+                options.Add(($"{row.Label}    ·    {row.Display}", () => Listen(row,
+                    status => BindingPage(pad, movement, leave, status, index))));
+            }
+            if (!movement)
+            {
+                options.Add(("Movement", () => BindingPage(pad, true, leave)));
+                int resetIndex = options.Count;
+                options.Add(("Restore defaults", () => ConfirmReset(pad, status => BindingPage(pad, false, leave, status, resetIndex))));
+            }
+            options.Add(("Back", back));
+            Show(pad ? "CONTROLLER" : "KEYBOARD", movement ? "Movement" : "Gameplay controls",
+                message ?? "Select a binding to change it.", back, options, settings: true, focus: focus);
+        }
+
+        /// <summary>Locates the movement button after this device's gameplay actions.</summary>
+        private int ActionCount(bool pad) => controls.Rows.Count(row => row.Gamepad == pad && !row.Movement);
+
+        /// <summary>Captures one input while suspending menu navigation and keeping pointer Cancel available.</summary>
+        private void Listen(ControlBinding row, Action<string> back)
+        {
+            string device = row.Gamepad ? "controller" : "keyboard";
+            string cancel = row.Gamepad ? "View / Select" : "Esc";
+            string prompt = row.Gamepad && row.Movement ? "Move a stick or press the D-pad" : $"Press a new {device} control";
+            Show(row.Label.ToUpperInvariant(), "Listening…", $"{prompt}. {cancel} cancels. Listening for 10 seconds.",
+                controls.Cancel, new (string, Action)[] { ("Cancel", controls.Cancel) }, settings: true);
+            navigation.sendNavigationEvents = false;
+            controls.Listen(row, path =>
+            {
+                navigation.sendNavigationEvents = true;
+                if (path == null) { back("Binding unchanged."); return; }
+                var other = controls.Conflict(row, path);
+                if (other == null) { back(controls.Apply(row, path, null)); return; }
+                Action keep = () => back("Binding unchanged.");
+                Show("BINDING CONFLICT", "Swap controls?", $"{other.Display} is assigned to {other.Label}. Swap it with {row.Display}?",
+                    keep, new (string, Action)[] { ("Cancel", keep), ("Swap", () => back(controls.Apply(row, path, other))) }, settings: true);
+            });
+        }
+
+        /// <summary>Confirms a device-scoped reset and keeps the other device's bindings intact.</summary>
+        private void ConfirmReset(bool pad, Action<string> back)
+        {
+            Action keep = () => back("Bindings unchanged.");
+            Show(pad ? "CONTROLLER" : "KEYBOARD", "Restore defaults?", "Restore the factory bindings for this device?",
+                keep, new (string, Action)[] { ("Cancel", keep), ("Restore defaults", () => back(controls.Reset(pad))) }, settings: true);
+        }
+    }
+}

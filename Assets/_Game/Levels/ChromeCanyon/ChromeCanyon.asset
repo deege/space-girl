@@ -16,6 +16,8 @@ MonoBehaviour:
   title: Chrome Canyon
   bossTitle: Switchyard Warden
   timeline: {fileID: 4900000, guid: d9fd645982d248bc9c98dc66264e9a1c, type: 3}
+  practicePower: 2
+  practicePrism: 2
   scenery:
     landscape: {fileID: 21300000, guid: cba7ae6d121f4d3f952e920379d10013, type: 3}
     farHills: {fileID: 21300000, guid: 696955cc815743b0b02936814efad2c3, type: 3}

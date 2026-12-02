@@ -31,6 +31,7 @@ namespace SpaceGirl
         private readonly List<GardenRescue> rescues = new List<GardenRescue>();
         private readonly List<GardenEvent> events = new List<GardenEvent>();
         private readonly StageEntry entrance;
+        private readonly float volleyIntervalScale;
         private int defeated, hitsTaken, collectedRescues;
         private int nextFire, nextBomb, nextKittenFire, protectedUntil;
         private int lastPrismCycleTick = -1;
@@ -42,8 +43,14 @@ namespace SpaceGirl
         internal GardenEncounter(GardenStageData stage) : this(stage, StageEntry.Starter) { }
 
         /// <summary>Starts a fresh simulation from the campaign loadout captured at this stage entrance.</summary>
-        internal GardenEncounter(GardenStageData stage, StageEntry entry)
+        internal GardenEncounter(GardenStageData stage, StageEntry entry, PracticeDifficulty difficulty = PracticeDifficulty.Normal)
         {
+            volleyIntervalScale = difficulty switch
+            {
+                PracticeDifficulty.Easy => 1.25f,
+                PracticeDifficulty.Hard => .8f,
+                _ => 1f
+            };
             entrance = entry;
             Score = entry.Score;
             Hearts = entry.Hearts;
@@ -154,7 +161,10 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        void IGardenSpawns.Spawn(Wave wave, float phase) => flowers.Add(new Flower(wave, phase));
+        void IGardenSpawns.Spawn(Wave wave, float phase) => flowers.Add(new Flower(wave, phase, VolleyInterval(wave.firstVolley)));
+
+        /// <summary>Scales enemy firing intervals in simulation ticks, preserving authored timing on Normal.</summary>
+        private int VolleyInterval(int ticks) => (int)Math.Round(ticks * volleyIntervalScale);
 
         /// <inheritdoc/>
         void IGardenSpawns.Spawn(GardenIslandData island) => islands.Add(new GardenIsland(island));
@@ -260,8 +270,8 @@ namespace SpaceGirl
                     continue;
                 }
                 flower.LastVolleyAge = flower.Age;
-                flower.NextVolley += flower.Boss ? flower.Health <= flower.MaxHealth / 2 ? 95 : 135 :
-                    flower.Wave.repeat;
+                int interval = flower.Boss ? (flower.InSecondPhase ? 95 : 135) : flower.Wave.repeat;
+                flower.NextVolley += VolleyInterval(interval);
                 var aim = Torso - flower.Position;
                 if (aim.LengthSquared() < 1) aim = -Vector2.UnitX;
                 float angle = (float)Math.Atan2(aim.Y, aim.X);

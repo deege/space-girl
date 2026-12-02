@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -25,6 +26,7 @@ namespace SpaceGirl
 
         // Tests supply an isolated slot before Start. A standalone player uses its local profile.
         internal IRunSaveStore SaveStore { private get; set; }
+        internal IBindingStore BindingStore { private get; set; }
         private IGardenControls input;
         private IFlightInput pilot;
         private FlightReplay replay;
@@ -34,7 +36,15 @@ namespace SpaceGirl
         private GardenStageData stageData;
         private StageEntry stageEntry;
         private int stageIndex;
-        private bool campaignRun, sceneryTour;
+        private enum RunKind { Campaign, Practice, Development }
+        private RunKind runKind;
+        private bool CampaignRun => runKind == RunKind.Campaign;
+        private PracticeDifficulty difficulty;
+        private bool sceneryTour;
+        internal IPracticeUnlockStore PracticeStore { private get; set; }
+        private readonly HashSet<string> reached = new();
+        private readonly HashSet<string> savedUnlocks = new();
+        private string unlockMessage;
         private GardenStageData activeStage, shortStageData, prismTestData;
         private IGardenRun run;
         private bool flying;
@@ -52,7 +62,20 @@ namespace SpaceGirl
         private void Start()
         {
             string scratch = Debug.isDebugBuild ? Environment.GetEnvironmentVariable("SPACE_GIRL_SAVE_DIRECTORY") : null;
-            SaveStore ??= new EasySaveRunStore(string.IsNullOrEmpty(scratch) ? Application.persistentDataPath : scratch);
+            string directory = string.IsNullOrEmpty(scratch) ? Application.persistentDataPath : scratch;
+            SaveStore ??= new EasySaveRunStore(directory);
+            BindingStore ??= new EasySaveBindingStore(directory);
+            PracticeStore ??= new EasySavePracticeStore(directory);
+            try
+            {
+                savedUnlocks.UnionWith(PracticeStore.Load());
+                reached.UnionWith(savedUnlocks);
+            }
+            catch (Exception error)
+            {
+                unlockMessage = "Previously saved Practice levels could not be loaded.";
+                Debug.LogWarning($"{unlockMessage} {error.Message}");
+            }
             stageData = campaign[0].Load();
             var args = Environment.GetCommandLineArgs();
             if (Debug.isDebugBuild && Array.IndexOf(args, "-sg-scenery-tour") >= 0)
@@ -80,8 +103,9 @@ namespace SpaceGirl
             shortStageData = shortStage ? JsonUtility.FromJson<GardenStageData>(shortStage.text) : null;
             prismTestData = prismTest ? JsonUtility.FromJson<GardenStageData>(prismTest.text) : null;
             activeStage = stageData;
-            input = new GardenInput(controls);
+            input = new GardenInput(controls, BindingStore);
             menu = menuView;
+            menu.SetBindings(input.Bindings);
             field = new GardenField(GetComponent<Camera>(), art, campaign[0].scenery);
             sound = new GardenAudio(gameObject, clips);
             Resize();
@@ -108,6 +132,8 @@ namespace SpaceGirl
                         int index = Array.FindIndex(campaign, stage => stage.stageId == save.stageId);
                         if (index > 0 && StageEntry.TryRestore(save, out var entry) && HasValidAllies(index, entry.Kittens))
                         {
+                            // An older checkpoint proves arrival at every preceding stage.
+                            for (int prior = 0; prior < index; prior++) RememberStage(campaign[prior].stageId);
                             resume = () => EnterStage(index, entry);
                             slotMessage = $"Continue  •  {campaign[index].title}";
                         }
@@ -120,10 +146,43 @@ namespace SpaceGirl
                     slotMessage = "Checkpoint unreadable. Play starts a new campaign.";
                 }
             }
-            menu.MainMenu(StartGarden, resume, slotMessage,
+            menu.MainMenu(StartGarden, resume, slotMessage, ShowPractice,
                 Debug.isDebugBuild && shortStageData != null ? StartShortGarden : null,
                 Debug.isDebugBuild && prismTestData != null ? StartPrismTest : null,
                 Application.Quit);
+        }
+
+        /// <summary>Records a campaign arrival once and keeps the stage available this session if writing fails.</summary>
+        private void RememberStage(string id)
+        {
+            reached.Add(id);
+            if (savedUnlocks.Contains(id)) return;
+            try
+            {
+                PracticeStore.Unlock(id);
+                savedUnlocks.Add(id);
+            }
+            catch (Exception error)
+            {
+                unlockMessage = "A Practice unlock could not be saved for the next launch.";
+                Debug.LogWarning($"{unlockMessage} {error.Message}");
+            }
+        }
+
+        /// <summary>Offers the reached stages in campaign order with the local unlock status.</summary>
+        private void ShowPractice() => menu.Practice(Array.FindAll(campaign, stage => reached.Contains(stage.stageId)),
+            StartPractice, MainMenu, unlockMessage);
+
+        /// <summary>Starts a single-stage attempt from its authored kit on the selected difficulty.</summary>
+        private void StartPractice(CampaignStage stage, PracticeDifficulty selected)
+        {
+            if (!reached.Contains(stage.stageId)) return;
+            stageIndex = Array.IndexOf(campaign, stage);
+            stageEntry = stage.PracticeEntry;
+            activeStage = stage.Load();
+            runKind = RunKind.Practice;
+            difficulty = selected;
+            NewRun();
         }
 
         /// <summary>Checks the saved allies against the rescue capacity of the stages already cleared.</summary>
@@ -139,35 +198,42 @@ namespace SpaceGirl
         }
 
         /// <summary>Starts a fresh run on the full Midnight Garden route.</summary>
-        private void StartGarden() => StartRoute(stageData, !sceneryTour);
+        private void StartGarden()
+        {
+            if (sceneryTour) StartRoute(stageData);
+            else EnterStage(0, StageEntry.Starter);
+        }
 
         /// <summary>Starts the short development encounter with its own timeline.</summary>
-        private void StartShortGarden() => StartRoute(shortStageData, false);
+        private void StartShortGarden() => StartRoute(shortStageData);
 
         /// <summary>Starts the development route for exercising Prism progression.</summary>
-        private void StartPrismTest() => StartRoute(prismTestData, false);
+        private void StartPrismTest() => StartRoute(prismTestData);
 
-        /// <summary>Starts at level one with a fresh loadout and selects campaign or single-route progression.</summary>
-        private void StartRoute(GardenStageData route, bool isCampaign)
+        /// <summary>Starts a development route with a fresh loadout and the authored enemy timing.</summary>
+        private void StartRoute(GardenStageData route)
         {
             stageIndex = 0;
             stageEntry = StageEntry.Starter;
             activeStage = route;
-            campaignRun = isCampaign;
+            runKind = RunKind.Development;
+            difficulty = PracticeDifficulty.Normal;
             NewRun();
         }
 
         /// <summary>Transfers the cleared stage's exit loadout once and starts the next authored encounter.</summary>
         private void NextStage()
         {
-            if (flying || !campaignRun || !run.Cleared || stageIndex + 1 >= campaign.Length) return;
+            if (flying || !CampaignRun || !run.Cleared || stageIndex + 1 >= campaign.Length) return;
             EnterStage(stageIndex + 1, run.Result.Exit);
         }
 
         /// <summary>Starts Next Level or Continue from the same entrance snapshot and resets the retry point.</summary>
         private void EnterStage(int index, StageEntry entry)
         {
-            campaignRun = true;
+            runKind = RunKind.Campaign;
+            difficulty = PracticeDifficulty.Normal;
+            RememberStage(campaign[index].stageId);
             stageEntry = entry;
             stageIndex = index;
             activeStage = campaign[index].Load();
@@ -178,10 +244,12 @@ namespace SpaceGirl
         private void NewRun()
         {
             var stage = campaign[stageIndex];
-            pilot = (campaignRun ? replay?.Open(stage.stageId) : null) ?? input;
-            run = new GardenEncounter(activeStage, stageEntry);
+            pilot = (CampaignRun ? replay?.Open(stage.stageId) : null) ?? input;
+            run = new GardenEncounter(activeStage, stageEntry, difficulty);
             if (pilot != input) Debug.Log($"Replay entered {stage.stageId} at score {run.Score}, hearts {run.Hearts}.");
-            menu.SetStage(campaignRun ? $"Level {stageIndex + 1} · {stage.title}" : stage.title, stage.bossTitle);
+            string label = CampaignRun ? $"Level {stageIndex + 1} · {stage.title}" : stage.title;
+            if (runKind == RunKind.Practice) label = $"Practice · {difficulty} · {stage.title}";
+            menu.SetStage(label, stage.bossTitle);
             field.BeginRun(activeStage.sections, stage.scenery);
             nextSceneryCapture = 0;
             bank = 0;
@@ -224,10 +292,10 @@ namespace SpaceGirl
         private void Finish()
         {
             StopFlight();
-            bool hasNext = run.Cleared && campaignRun && stageIndex + 1 < campaign.Length;
+            bool hasNext = run.Cleared && CampaignRun && stageIndex + 1 < campaign.Length;
             if (pilot != input) Debug.Log($"Replay result {campaign[stageIndex].stageId} clear={run.Cleared} tick={run.World.Tick} score={run.Score} hits={run.Result.Level.HitsTaken}.");
             string saveMessage = null;
-            if (campaignRun && run.Cleared)
+            if (CampaignRun && run.Cleared)
             {
                 try
                 {
@@ -245,8 +313,9 @@ namespace SpaceGirl
                         : "Could not remove the previous checkpoint.";
                 }
             }
-            menu.Results(run.Result, run.Cleared, campaignRun, campaign[stageIndex].title, hasNext ? campaign[stageIndex + 1].title : null,
-                hasNext ? NextStage : null, NewRun, MainMenu, hasNext ? Application.Quit : null, saveMessage);
+            menu.Results(run.Result, run.Cleared, CampaignRun, campaign[stageIndex].title, hasNext ? campaign[stageIndex + 1].title : null,
+                hasNext ? NextStage : null, NewRun, MainMenu, hasNext ? Application.Quit : null, saveMessage,
+                runKind == RunKind.Practice ? ShowPractice : null, difficulty);
         }
 
         /// <summary>Fits the world camera and UI frame to the current window.</summary>
