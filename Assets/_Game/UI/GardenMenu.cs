@@ -9,8 +9,8 @@ namespace SpaceGirl
     /// <summary>Navigation and HUD operations requested by the scene host.</summary>
     internal interface IGardenMenu
     {
-        /// <summary>Connects the settings presenter to the active gameplay profile.</summary>
-        void SetBindings(IControlBindings bindings);
+        /// <summary>Connects the settings presenter to the gameplay bindings and live audio controls.</summary>
+        void SetSettings(IControlBindings bindings, IAudioSettings audio);
 
         /// <summary>Displays Play, the available development routes, and Quit in navigation order.</summary>
         void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action shortGarden, Action prismTest, Action quit);
@@ -164,6 +164,8 @@ namespace SpaceGirl
         private void Show(string eyebrow, string heading, string help, Action cancel,
             IReadOnlyList<(string text, Action action)> options, bool showStats = false, bool settings = false, int focus = 0)
         {
+            foreach (var slider in volumeSliders)
+                slider.gameObject.SetActive(false);
             menuFrame = Time.frameCount;
             lastHint = CanyonHint.None;
             encounterHint.transform.parent.gameObject.SetActive(false);

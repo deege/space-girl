@@ -91,6 +91,7 @@ namespace SpaceGirl.Tests
             var host = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<GardenGame>()).Single();
             host.SaveStore = campaignStore ?? slot;
             host.PracticeStore = new EasySavePracticeStore(profile);
+            host.AudioStore = new EasySaveAudioStore(profile);
             host.BindingStore = new EasySaveBindingStore(profile);
         }
 
@@ -145,6 +146,65 @@ namespace SpaceGirl.Tests
             yield return LoadBoot();
             Assert.That(FirstChoice.GetComponentInChildren<Text>().text, Is.EqualTo("Play"));
             Assert.That(Label("hint").text, Does.Contain("incompatible"));
+        }
+
+        /// <summary>Plays an ordered level playlist through Boot, including pause, wraparound and retry.</summary>
+        [UnityTest]
+        public IEnumerator LevelMusicLoopsInInspectorOrder()
+        {
+            var stage = Resources.FindObjectsOfTypeAll<CampaignStage>().First(s => s.stageId == "midnight-garden");
+            var authored = stage.musicPlaylist;
+            var music = Game.GetComponents<AudioSource>().Single(source => source.loop);
+            var menuClip = music.clip;
+            var first = AudioClip.Create("First", 22050, 1, 22050, false);
+            var second = AudioClip.Create("Second", 22050, 1, 22050, false);
+            var third = AudioClip.Create("Third", 22050, 1, 22050, false);
+            try
+            {
+                stage.musicPlaylist = new[] { first, null, second, third };
+                yield return Choose("Play");
+                Assert.That(music.clip, Is.SameAs(first));
+                Assert.That(music.loop, Is.False);
+                yield return WaitForTrack(music, second);
+                yield return Tap(false, Key.Escape, GamepadButton.Start);
+                yield return WaitForTrack(music, third);
+                yield return WaitForTrack(music, first);
+                yield return WaitForTrack(music, second);
+                yield return Choose("Retry");
+                Assert.That(music.clip, Is.SameAs(first));
+
+                stage.musicPlaylist = new[] { null, third };
+                yield return Tap(false, Key.Escape, GamepadButton.Start);
+                yield return Choose("Retry");
+                Assert.That(music.clip, Is.SameAs(third));
+                Assert.That(music.loop && music.isPlaying, Is.True);
+
+                stage.musicPlaylist = System.Array.Empty<AudioClip>();
+                yield return Tap(false, Key.Escape, GamepadButton.Start);
+                yield return Choose("Retry");
+                Assert.That(music.clip, Is.Null);
+                Assert.That(music.isPlaying, Is.False);
+                yield return Tap(false, Key.Escape, GamepadButton.Start);
+                yield return Choose("Main Menu");
+                Assert.That(music.clip, Is.SameAs(menuClip));
+                Assert.That(music.loop, Is.True);
+            }
+            finally
+            {
+                stage.musicPlaylist = authored;
+                Object.Destroy(first);
+                Object.Destroy(second);
+                Object.Destroy(third);
+            }
+        }
+
+        /// <summary>Waits in real time for the audio source to start the expected clip, including while flight is paused.</summary>
+        private static IEnumerator WaitForTrack(AudioSource music, AudioClip expected)
+        {
+            float deadline = Time.realtimeSinceStartup + 3;
+            while (music.clip != expected && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(music.clip, Is.SameAs(expected));
+            Assert.That(music.isPlaying, Is.True);
         }
 
         /// <summary>Checks a keyboard round trip through flight, pause, the menu, and a fresh run.</summary>

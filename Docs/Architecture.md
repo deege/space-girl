@@ -19,7 +19,7 @@ The run advances at 60 ticks per second. A frame can advance zero or several tic
 
 ## Stage boundaries
 
-The Boot scene references the two stage assets in play order. Garden’s five panorama sections and Canyon’s four sections share a renderer that switches the backdrop, terrain, enemies and boss when a stage starts. Shared player sprites, shots and audio are wired once. Canyon uses the existing soundtrack while its art and pacing are being reviewed.
+The Boot scene references the two stage assets in play order. Garden’s five panorama sections and Canyon’s four sections share a renderer that switches the backdrop, terrain, enemies and boss when a stage starts. Player sprites, shots and sound effects are shared. Each stage owns an ordered music playlist. Boot selects it on entry or retry, and the audio adapter handles playback and looping.
 
 A clear freezes the stage result and presents it for review. Next Level copies the exit score, hearts, Power, Prism kind and stock, and surviving kittens into a new encounter. Time, actors, shots and per-stage counters start fresh. Each stage entrance also carries prior flight ticks, defeats, hits and rescues for cumulative results. Retry starts from that same snapshot, so discarded attempts do not add to the totals. Retry reuses that stage’s entry snapshot. Main Menu → Play restores the starter kit. The final clear focuses Main Menu. The checked-in two-stage pilot exercises the complete route through the ordinary flight-input interface.
 
@@ -37,7 +37,7 @@ Practice uses the same stage asset and simulation as Campaign. Each stage define
 
 | Change | Design | Acceptance check |
 | --- | --- | --- |
-| Canyon production pass | Review the battery prompt, the Warden’s locked lane, and scenery contrast on a physical controller with the current placeholder layout. Replace sprites through the stage asset and add a stage-owned music reference when the first Canyon track is ready. | Clear the Warden with the starter kit, compare both salvo phases at 1280 × 800, and verify controller readability on hardware. |
+| Canyon production pass | Review the battery prompt, the Warden’s locked lane, and scenery contrast on a physical controller with the current placeholder layout. Replace sprites through the stage asset and assign the first Canyon track to its playlist when ready. | Clear the Warden with the starter kit, compare both salvo phases at 1280 × 800, and verify controller readability on hardware. |
 | One-stage demo | Select one stage by ID at build time and package only its dependencies and shared assets. The Full build owns the ordered Campaign catalog. | Build a Garden-only and a Canyon-only demo from the same revision. Inspect packed assets and install size, then play each selected stage offline to results. |
 
 ## After the two-stage run

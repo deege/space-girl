@@ -16,6 +16,8 @@ MonoBehaviour:
   title: Midnight Garden
   bossTitle: Solar Bloom
   timeline: {fileID: 4900000, guid: 41d2df84415c452da32cbd6d7aeeae28, type: 3}
+  musicPlaylist:
+  - {fileID: 8300000, guid: fdb06fe030a3569da915bc77b05e265c, type: 3}
   practicePower: 1
   practicePrism: 0
   scenery:

@@ -13,6 +13,8 @@ namespace SpaceGirl
         [Tooltip("Stage name used by the HUD and results.")] public string title;
         [Tooltip("Name displayed above the boss health bar.")] public string bossTitle;
         [Tooltip("Seeded section, wave, terrain and rescue tracks.")] public TextAsset timeline;
+        [Tooltip("Music clips in playback order. The list repeats after the last clip. Leave empty for silence.")]
+        public AudioClip[] musicPlaylist = Array.Empty<AudioClip>();
         [SerializeField, Range(1, GardenTuning.MaxPower), Tooltip("Regular weapon power on every Practice attempt.")]
         private int practicePower = 1;
         [SerializeField, Tooltip("One starting charge in Practice. Power means no stored charge.")]

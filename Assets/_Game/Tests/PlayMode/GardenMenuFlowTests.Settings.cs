@@ -24,6 +24,57 @@ namespace SpaceGirl.Tests
             yield return Tap(pad, Key.Enter, GamepadButton.South);
         }
 
+        /// <summary>Adjusts each channel using the D-pad, reloads the disk profile, and checks menu and flight gains.</summary>
+        [UnityTest]
+        public IEnumerator AudioSlidersPersistControllerMix()
+        {
+            yield return PadChoose("Settings");
+            yield return PadChoose("Audio");
+            var sliders = canvas.GetComponentsInChildren<GardenVolumeSlider>();
+            Assert.That(sliders.Select(s => s.Percent), Is.EqualTo(new[] { 100, 100, 100 }));
+            var sources = Game.GetComponents<AudioSource>();
+            var music = sources.Single(source => source.loop);
+            var effects = sources.Single(source => source != music);
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.EqualTo(sliders[0].gameObject));
+            yield return Tap(true, Key.None, GamepadButton.DpadLeft);
+            Assert.That(music.volume, Is.EqualTo(.24f * .95f).Within(.0001f));
+            Assert.That(effects.volume, Is.EqualTo(.95f).Within(.0001f));
+            yield return Tap(true, Key.None, GamepadButton.DpadDown);
+            yield return Tap(true, Key.None, GamepadButton.DpadLeft);
+            yield return Tap(true, Key.None, GamepadButton.DpadLeft);
+            Assert.That(music.volume, Is.EqualTo(.24f * .95f * .9f).Within(.0001f));
+            Assert.That(effects.volume, Is.EqualTo(.95f).Within(.0001f));
+            yield return Tap(true, Key.None, GamepadButton.DpadDown);
+            yield return Tap(true, Key.None, GamepadButton.DpadLeft);
+            yield return Tap(true, Key.None, GamepadButton.DpadLeft);
+            Assert.That(effects.volume, Is.EqualTo(.95f * .9f).Within(.0001f));
+            Assert.That(music.volume, Is.EqualTo(.24f * .95f * .9f).Within(.0001f));
+            yield return Tap(true, Key.None, GamepadButton.DpadUp);
+            yield return Tap(true, Key.None, GamepadButton.DpadRight);
+            Assert.That(sliders[1].Percent, Is.EqualTo(95));
+            yield return Tap(true, Key.None, GamepadButton.DpadLeft);
+            yield return Tap(true, Key.None, GamepadButton.DpadLeft);
+            Assert.That(sliders.Select(s => s.Percent), Is.EqualTo(new[] { 95, 85, 90 }));
+            yield return Tap(true, Key.None, GamepadButton.East);
+            Assert.That(Label("title").text, Is.EqualTo("Settings"));
+            Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo("Audio"));
+
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            var restored = Game.GetComponents<AudioSource>();
+            music = restored.Single(source => source.loop);
+            Assert.That(music.volume, Is.EqualTo(.24f * .95f * .85f).Within(.0001f));
+            yield return PadChoose("Play");
+            Assert.That(music.volume, Is.EqualTo(.43f * .95f * .85f).Within(.0001f));
+            yield return Tap(true, Key.None, GamepadButton.Start);
+            yield return PadChoose("Settings");
+            yield return PadChoose("Audio");
+            sliders = canvas.GetComponentsInChildren<GardenVolumeSlider>();
+            Assert.That(sliders.Select(s => s.Percent), Is.EqualTo(new[] { 95, 85, 90 }));
+            sliders[0].value = 0;
+            Assert.That(restored.All(source => source.volume == 0), Is.True);
+        }
+
         /// <summary>Rebinds both devices, reopens Boot from disk and pauses flight with each new binding.</summary>
         [UnityTest]
         public IEnumerator SettingsPersistBothDevicesAcrossBoot()

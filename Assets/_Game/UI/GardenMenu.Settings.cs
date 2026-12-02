@@ -2,19 +2,29 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace SpaceGirl
 {
     internal sealed partial class GardenMenu
     {
         private IControlBindings controls;
+        private IAudioSettings audioSettings;
+        [SerializeField, Tooltip("Reusable slider row for the audio settings page.")]
+        private GardenVolumeSlider volumeSliderPrefab;
+        private readonly List<GardenVolumeSlider> volumeSliders = new();
+        private const string AudioHelp = "Up / down to choose   •   Left / right to adjust";
         [SerializeField, Tooltip("Width of control-binding rows in reference pixels.")] private float settingsButtonWidth = 530;
         [SerializeField, Tooltip("Heading size for the denser control-binding pages.")] private int settingsTitleSize = 64;
         private int titleSize;
         private float buttonWidth;
 
         /// <inheritdoc/>
-        public void SetBindings(IControlBindings bindings) => controls = bindings;
+        public void SetSettings(IControlBindings bindings, IAudioSettings audio)
+        {
+            controls = bindings;
+            audioSettings = audio;
+        }
 
         /// <summary>Shows both primary device bindings in gameplay prompts.</summary>
         private string BindingHint(string action) => string.Join(" / ", controls.Rows
@@ -35,9 +45,40 @@ namespace SpaceGirl
                 var settings = buttons.Find(button => button.gameObject.activeSelf && button.GetComponentInChildren<UnityEngine.UI.Text>().text == "Settings");
                 if (settings) navigation.SetSelectedGameObject(settings.gameObject);
             }
-            Show("CONTROLS", "Settings", controls.LoadMessage ?? "Choose a device to edit its gameplay controls.", Back,
+            Show("OPTIONS", "Settings", controls.LoadMessage ?? "Choose what to adjust.", Back,
                 new (string, Action)[] { ("Keyboard", () => BindingPage(false, false, leave)),
-                    ("Controller", () => BindingPage(true, false, leave)), ("Back", Back) }, settings: true, focus: focus);
+                    ("Controller", () => BindingPage(true, false, leave)), ("Audio", () => AudioPage(leave)), ("Back", Back) }, settings: true, focus: focus);
+        }
+
+        /// <summary>Opens the three volume rows above Back and focuses the master slider.</summary>
+        private void AudioPage(Action leave)
+        {
+            Action back = () => Settings(leave, 2);
+            Show("SETTINGS", "Audio", audioSettings.SettingsMessage ?? AudioHelp, back,
+                new (string, Action)[] { ("Back", back) }, settings: true);
+            if (volumeSliders.Count == 0)
+            {
+                foreach (string label in new[] { "Master", "Music", "Sound effects" })
+                {
+                    var slider = Instantiate(volumeSliderPrefab, firstChoice.transform.parent);
+                    slider.Initialize(label, settingsButtonWidth);
+                    slider.transform.SetSiblingIndex(volumeSliders.Count);
+                    volumeSliders.Add(slider);
+                }
+            }
+            var levels = audioSettings.Levels;
+            volumeSliders[0].Open(levels.master, back, ChangeVolume);
+            volumeSliders[1].Open(levels.music, back, ChangeVolume);
+            volumeSliders[2].Open(levels.effects, back, ChangeVolume);
+            LayoutRebuilder.ForceRebuildLayoutImmediate(card);
+            navigation.SetSelectedGameObject(volumeSliders[0].gameObject);
+        }
+
+        /// <summary>Updates the mix and reports a persistence error beside the sliders when needed.</summary>
+        private void ChangeVolume()
+        {
+            audioSettings.SetLevels(new AudioLevels(volumeSliders[0].Percent, volumeSliders[1].Percent, volumeSliders[2].Percent));
+            hint.text = audioSettings.SettingsMessage ?? AudioHelp;
         }
 
         /// <summary>Shows the current assignments for a single device and group of actions.</summary>

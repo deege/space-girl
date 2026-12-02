@@ -26,6 +26,7 @@ namespace SpaceGirl
 
         // Tests supply an isolated slot before Start. A standalone player uses its local profile.
         internal IRunSaveStore SaveStore { private get; set; }
+        internal IAudioSettingsStore AudioStore { private get; set; }
         internal IBindingStore BindingStore { private get; set; }
         private IGardenControls input;
         private IFlightInput pilot;
@@ -64,6 +65,7 @@ namespace SpaceGirl
             string scratch = Debug.isDebugBuild ? Environment.GetEnvironmentVariable("SPACE_GIRL_SAVE_DIRECTORY") : null;
             string directory = string.IsNullOrEmpty(scratch) ? Application.persistentDataPath : scratch;
             SaveStore ??= new EasySaveRunStore(directory);
+            AudioStore ??= new EasySaveAudioStore(directory);
             BindingStore ??= new EasySaveBindingStore(directory);
             PracticeStore ??= new EasySavePracticeStore(directory);
             try
@@ -105,9 +107,9 @@ namespace SpaceGirl
             activeStage = stageData;
             input = new GardenInput(controls, BindingStore);
             menu = menuView;
-            menu.SetBindings(input.Bindings);
             field = new GardenField(GetComponent<Camera>(), art, campaign[0].scenery);
-            sound = new GardenAudio(gameObject, clips);
+            sound = new GardenAudio(gameObject, clips, AudioStore);
+            menu.SetSettings(input.Bindings, sound);
             Resize();
             MainMenu();
         }
@@ -117,6 +119,7 @@ namespace SpaceGirl
         {
             RestoreClock();
             StopFlight();
+            sound.StartPlaylist(clips.groove);
             sound.Section(null);
             run = null;
             field.Attract(campaign[0].scenery);
@@ -244,6 +247,7 @@ namespace SpaceGirl
         private void NewRun()
         {
             var stage = campaign[stageIndex];
+            sound.StartPlaylist(stage.musicPlaylist);
             pilot = (CampaignRun ? replay?.Open(stage.stageId) : null) ?? input;
             run = new GardenEncounter(activeStage, stageEntry, difficulty);
             if (pilot != input) Debug.Log($"Replay entered {stage.stageId} at score {run.Score}, hearts {run.Hearts}.");
@@ -330,6 +334,7 @@ namespace SpaceGirl
         /// <summary>Samples one frame of input and presents the results of each elapsed simulation tick.</summary>
         private void Update()
         {
+            sound.UpdateMusic();
             if (width != Screen.width || height != Screen.height) Resize();
             if (!flying || Time.frameCount == enteredFrame) return;
             input.Sample();

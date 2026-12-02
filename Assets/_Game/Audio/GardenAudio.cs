@@ -6,13 +6,29 @@ namespace SpaceGirl
     [Serializable]
     internal sealed class GardenClips
     {
-        [Tooltip("Original Garden loop and one-shot cues for the encounter.")]
+        [Tooltip("Main menu music and shared one-shot cues. Level music is assigned on each Campaign Stage.")]
         public AudioClip groove, shot, bomb, impact, burst, hurt, power;
     }
 
-    /// <summary>Music transitions and one-shot cues requested by the scene host.</summary>
-    internal interface IGardenAudio
+    /// <summary>Exposes the live audio preferences to the settings screen.</summary>
+    internal interface IAudioSettings
     {
+        AudioLevels Levels { get; }
+        string SettingsMessage { get; }
+
+        /// <summary>Applies all gains immediately and saves the new preferences.</summary>
+        void SetLevels(AudioLevels levels);
+    }
+
+    /// <summary>Music transitions and one-shot cues requested by the scene host.</summary>
+    internal interface IGardenAudio : IAudioSettings
+    {
+        /// <summary>Starts the first assigned track and repeats the playlist in order.</summary>
+        void StartPlaylist(params AudioClip[] tracks);
+
+        /// <summary>Advances to the next track when the current one finishes.</summary>
+        void UpdateMusic();
+
         /// <summary>Sets the music level for flight or menu navigation.</summary>
         void Mix(bool inFlight);
 
@@ -28,20 +44,84 @@ namespace SpaceGirl
         private readonly AudioSource music, effects;
         private readonly GardenClips clips;
 
-        /// <summary>Starts the Garden music loop and creates a separate source for overlapping one-shot effects.</summary>
-        internal GardenAudio(GameObject host, GardenClips clips)
+        private AudioClip[] playlist = Array.Empty<AudioClip>();
+        private int trackIndex;
+        private readonly IAudioSettingsStore store;
+        private float musicMix = .24f;
+        public AudioLevels Levels { get; private set; }
+        public string SettingsMessage { get; private set; }
+
+        /// <summary>Creates independent sources for music and overlapping one-shot effects.</summary>
+        internal GardenAudio(GameObject host, GardenClips clips, IAudioSettingsStore store)
         {
+            this.store = store;
             this.clips = clips;
+            try { Levels = store.Load(); }
+            catch (Exception error)
+            {
+                Levels = AudioLevels.Full;
+                SettingsMessage = "Could not load saved volumes. Using defaults.";
+                Debug.LogWarning($"{SettingsMessage} {error.Message}");
+            }
             music = host.AddComponent<AudioSource>();
             effects = host.AddComponent<AudioSource>();
-            music.loop = true;
-            music.clip = clips.groove;
-            music.volume = 0.32f;
+            ApplyGains();
+        }
+
+        /// <inheritdoc/>
+        public void StartPlaylist(params AudioClip[] tracks)
+        {
+            music.Stop();
+            playlist = tracks == null ? Array.Empty<AudioClip>() : Array.FindAll(tracks, clip => clip != null);
+            trackIndex = 0;
+            music.loop = playlist.Length == 1;
+            music.clip = playlist.Length == 0 ? null : playlist[0];
+            if (music.clip) music.Play();
+        }
+
+        /// <inheritdoc/>
+        public void UpdateMusic()
+        {
+            if (playlist.Length < 2 || music.isPlaying || AudioListener.pause ||
+                music.clip.loadState == AudioDataLoadState.Loading) return;
+            trackIndex = (trackIndex + 1) % playlist.Length;
+            music.clip = playlist[trackIndex];
             music.Play();
         }
 
         /// <inheritdoc/>
-        public void Mix(bool inFlight) => music.volume = inFlight ? 0.43f : 0.24f;
+        public void Mix(bool inFlight)
+        {
+            musicMix = inFlight ? .43f : .24f;
+            ApplyGains();
+        }
+
+        /// <inheritdoc/>
+        public void SetLevels(AudioLevels levels)
+        {
+            bool preview = levels.effects != Levels.effects;
+            Levels = levels;
+            ApplyGains();
+            if (preview && effects.volume > 0 && !effects.isPlaying) Play(Cue.Impact);
+            try
+            {
+                store.Save(levels);
+                SettingsMessage = null;
+            }
+            catch (Exception error)
+            {
+                SettingsMessage = "Volume changed for this session. Could not save.";
+                Debug.LogWarning($"{SettingsMessage} {error.Message}");
+            }
+        }
+
+        /// <summary>Combines master and channel levels with the menu or flight music balance.</summary>
+        private void ApplyGains()
+        {
+            float master = Levels.master / 100f;
+            music.volume = musicMix * master * (Levels.music / 100f);
+            effects.volume = master * (Levels.effects / 100f);
+        }
 
         /// <inheritdoc/>
         public void Section(string id) => music.pitch = id == "clearing" ? 1.06f :

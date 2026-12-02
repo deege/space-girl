@@ -1343,6 +1343,7 @@ MonoBehaviour:
   navigation: {fileID: 5771431233935873313}
   settingsButtonWidth: 530
   settingsTitleSize: 64
+  volumeSliderPrefab: {fileID: 105, guid: 694ad38fb83b49fcb7a355c784d8a462, type: 3}
   firstChoice: {fileID: 7802608663546794120}
   kicker: {fileID: 477355067780661725}
   title: {fileID: 8461450734166422319}
