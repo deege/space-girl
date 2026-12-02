@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UIElements;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace SpaceGirl
 {
@@ -9,13 +10,13 @@ namespace SpaceGirl
     internal interface IGardenMenu
     {
         /// <summary>Displays Play, the available development routes, and Quit in navigation order.</summary>
-        void MainMenu(Action play, Action shortGarden, Action prismTest, Action quit);
+        void MainMenu(Action play, Action resume, string slotMessage, Action shortGarden, Action prismTest, Action quit);
 
         /// <summary>Offers resume, retry, and return to title while gameplay is paused.</summary>
         void Pause(Action resume, Action retry, Action mainMenu);
 
         /// <summary>Displays the terminal outcome, elapsed flight time, and final loadout.</summary>
-        void Results(StageResult result, bool cleared, string destination, Action next, Action retry, Action mainMenu);
+        void Results(StageResult result, bool cleared, bool campaign, string stageTitle, string destination, Action next, Action retry, Action mainMenu, Action quit, string saveMessage);
 
         /// <summary>Shows the flight HUD and clears any notice left by the preceding screen.</summary>
         void Flight();
@@ -27,7 +28,7 @@ namespace SpaceGirl
         void Layout(int width, int height);
 
         /// <summary>Updates the visible run counters, boss health, and expiring notice.</summary>
-        void Read(IGardenReadout state);
+        void Read(IGardenRun state);
 
         /// <summary>Displays a notice for a pickup, Prism action, rescue, or stage transition.</summary>
         void Feedback(GardenEvent evt, IGardenReadout state);
@@ -36,72 +37,48 @@ namespace SpaceGirl
         void Notify(string message);
     }
 
-    internal sealed class GardenMenu : IGardenMenu
+    /// <summary>Presents the campaign screens and flight readout on Boot’s screen-space Canvas.</summary>
+    internal sealed class GardenMenu : MonoBehaviour, IGardenMenu
     {
-        private readonly PanelSettings panel;
-        private readonly Label stageLabel;
+        [SerializeField] private RectTransform frame, card;
+        [SerializeField] private GameObject hud;
+        [SerializeField] private Image overlay;
+        private Color menuTint;
+        [SerializeField] private EventSystem navigation;
+        [SerializeField] private GardenMenuButton firstChoice;
+        [SerializeField] private Text kicker, title, hint, stageLabel, encounterHint, boss, notice;
+        [SerializeField] private Text power, prism, hearts, score, kittens;
+        [SerializeField] private Text statLabels, levelStats, campaignStats;
+        private readonly List<GardenMenuButton> buttons = new();
+        private CanyonHint lastHint;
         private string bossName;
-        private readonly VisualElement frame, matte, overlay, choices, top, bottom;
-        private readonly Label kicker, title, hint, power, prism, hearts, score, kittens, boss, notice;
-        private int lastHealth = -1, lastPower = -1, lastScore = -1;
+        private int lastHealth = -1, lastPower = -1, lastScore = -1, lastKittens = -1, lastCharges = -1;
+        private PrismKind? lastKind;
         private float noticeUntil;
         private int menuFrame;
-        private Action back;
 
-        /// <summary>Binds the Boot UI elements and installs controller and keyboard cancel handling.</summary>
-        internal GardenMenu(UIDocument document)
-        {
-            panel = document.panelSettings;
-            var root = document.rootVisualElement;
-            stageLabel = root.Q<Label>("stage-name");
-            frame = root.Q("frame");
-            matte = root.Q("matte");
-            overlay = root.Q("overlay");
-            choices = root.Q("choices");
-            top = root.Q("top");
-            bottom = root.Q("bottom");
-            kicker = root.Q<Label>("kicker");
-            title = root.Q<Label>("title");
-            hint = root.Q<Label>("hint");
-            power = root.Q<Label>("power");
-            prism = root.Q<Label>("prism");
-            hearts = root.Q<Label>("hearts");
-            score = root.Q<Label>("score");
-            kittens = root.Q<Label>("kittens");
-            boss = root.Q<Label>("boss");
-            notice = root.Q<Label>("notice");
-            overlay.RegisterCallback<NavigationCancelEvent>(e =>
-            {
-                e.StopPropagation();
-                if (Time.frameCount > menuFrame) back?.Invoke();
-            });
-        }
+        /// <summary>Remembers the authored backdrop tint for ordinary menu screens.</summary>
+        private void Awake() => menuTint = overlay.color;
 
         /// <inheritdoc/>
         public void Layout(int width, int height)
         {
+            // The CanvasScaler fits the 1280 × 720 playfield. At 16:10 the HUD occupies the extra 40px bands.
             float scale = Mathf.Min(width / 1280f, height / 720f);
-            panel.scale = scale;
-            float frameHeight = Mathf.Min(800, height / scale);
-            frame.style.width = 1280;
-            frame.style.height = frameHeight;
-            frame.style.left = (width / scale - 1280) / 2;
-            frame.style.top = (height / scale - frameHeight) / 2;
-            matte.style.width = width / scale;
-            matte.style.height = height / scale;
-            matte.style.borderLeftWidth = matte.style.borderRightWidth = Mathf.Max(0, (width / scale - 1280) / 2);
-            matte.style.borderTopWidth = matte.style.borderBottomWidth = Mathf.Max(0, (height / scale - 720) / 2);
+            frame.sizeDelta = new Vector2(1280, Mathf.Min(800, height / scale));
         }
 
         /// <inheritdoc/>
-        public void MainMenu(Action play, Action shortGarden, Action prismTest, Action quit)
+        public void MainMenu(Action play, Action resume, string slotMessage, Action shortGarden, Action prismTest, Action quit)
         {
             const string help = "Move   WASD / arrows / stick    •    Fire   Z / A    •    Bomb   X / pad west\nPrism   C / pad north    •    Select   Enter / pad south    •    Pause   Esc / Start";
-            var options = new List<(string, Action)> { ("Play", play) };
+            var options = new List<(string, Action)>();
+            if (resume != null) options.Add(("Continue", resume));
+            options.Add(("Play", play));
             if (shortGarden != null) options.Add(("Short Garden", shortGarden));
             if (prismTest != null) options.Add(("Prism Test", prismTest));
             options.Add(("Quit", quit));
-            Show("CAMPAIGN", "Space Girl", help, null, options);
+            Show("CAMPAIGN", "Space Girl", slotMessage == null ? help : slotMessage + "\n" + help, null, options);
         }
 
         /// <inheritdoc/>
@@ -112,48 +89,65 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void Results(StageResult result, bool cleared, string destination, Action next, Action retry, Action mainMenu)
+        public void Results(StageResult result, bool cleared, bool campaign, string stageTitle, string destination, Action next, Action retry, Action mainMenu, Action quit, string saveMessage)
         {
-            int seconds = result.Ticks / GardenTuning.Hz;
             var options = new List<(string, Action)>();
             if (next != null) options.Add(("Next Level", next));
             if (cleared && next == null) options.Add(("Main Menu", mainMenu));
             options.Add(("Retry Level", retry));
             if (!cleared || next != null) options.Add(("Main Menu", mainMenu));
+            if (quit != null) options.Add(("Quit Game", quit));
             var kit = result.Exit;
-            string stats = $"Level score  {result.ScoreEarned:000000}    •    Total  {kit.Score:000000}    •    Time  {seconds / 60}:{seconds % 60:00}\n" +
-                $"Enemies defeated  {result.EnemiesDefeated}    •    Hits taken  {result.HitsTaken}    •    Rescues  {result.Rescues}\n" +
-                $"Power  {kit.Power} / 3    •    Hearts  {kit.Hearts} / 3    •    Kittens  {kit.Kittens}    •    Charges  {kit.Charges}";
-            if (next != null) stats += $"\nNext   {destination}";
-            Show(cleared ? $"{stageLabel.text}  ·  CLEAR" : stageLabel.text,
-                cleared ? "Level stats" : "Flight ended", stats, mainMenu, options);
+            levelStats.text = FormatStats("This level", result.ScoreEarned, result.Level);
+            campaignStats.gameObject.SetActive(campaign);
+            if (campaign) campaignStats.text = FormatStats("Campaign total", kit.Score, kit.History);
+            string details = $"Power  {kit.Power} / 3    •    Hearts  {kit.Hearts} / 3    •    Kittens  {kit.Kittens}    •    Charges  {kit.Charges}";
+            if (campaign && !kit.History.HasValue) details += "\nEarlier levels in this save recorded score only.";
+            if (next != null) details += $"\nNext   {destination}";
+            if (saveMessage != null) details += "\n" + saveMessage;
+            string outcome = cleared ? (campaign && next == null ? "CAMPAIGN CLEAR" : "LEVEL CLEAR") : "FLIGHT ENDED";
+            Show(outcome, stageTitle, details, mainMenu, options, showStats: true);
+        }
+
+        /// <summary>Formats one comparison column. Older checkpoints have only a cumulative score.</summary>
+        private static string FormatStats(string heading, int points, FlightStats? counts)
+        {
+            string firstRows = $"<b>{heading}</b>\n{points:N0}";
+            if (counts is not FlightStats stats) return firstRows + "\n—\n—\n—\n—";
+            long seconds = stats.Ticks / GardenTuning.Hz;
+            return $"{firstRows}\n{seconds / 60}:{seconds % 60:00}\n{stats.EnemiesDefeated}\n{stats.HitsTaken}\n{stats.Rescues}";
         }
 
         /// <summary>Displays a menu, wires its choices and cancel action, and focuses the first button.</summary>
         private void Show(string eyebrow, string heading, string help, Action cancel,
-            IReadOnlyList<(string text, Action action)> options)
+            IReadOnlyList<(string text, Action action)> options, bool showStats = false)
         {
             menuFrame = Time.frameCount;
-            back = cancel;
-            overlay.style.display = DisplayStyle.Flex;
-            top.style.display = bottom.style.display = DisplayStyle.None;
-            boss.style.display = DisplayStyle.None;
+            lastHint = CanyonHint.None;
+            encounterHint.transform.parent.gameObject.SetActive(false);
+            statLabels.gameObject.SetActive(showStats);
+            overlay.color = showStats ? Color.Lerp(menuTint, Color.black, .72f) : menuTint;
+            overlay.gameObject.SetActive(true);
+            hud.SetActive(false);
             kicker.text = eyebrow;
             title.text = heading;
             hint.text = help;
-            choices.Clear();
-            foreach (var option in options)
+
+            if (buttons.Count == 0) buttons.Add(firstChoice);
+            while (buttons.Count < options.Count)
+                buttons.Add(Instantiate(firstChoice, firstChoice.transform.parent));
+
+            for (int index = 0; index < buttons.Count; index++)
             {
-                var button = new Button(() =>
-                {
-                    if (Time.frameCount > menuFrame) option.action();
-                }) { text = option.text };
-                button.AddToClassList("menu-button");
-                choices.Add(button);
+                var button = buttons[index];
+                button.gameObject.SetActive(index < options.Count);
+                if (index >= options.Count) continue;
+                var option = options[index];
+                button.Bind(option.text, () => { if (Time.frameCount > menuFrame) option.action(); },
+                    () => { if (Time.frameCount > menuFrame) cancel?.Invoke(); });
             }
-            var first = choices[0];
-            first.Focus();
-            first.schedule.Execute(() => first.Focus());
+            LayoutRebuilder.ForceRebuildLayoutImmediate(card);
+            navigation.SetSelectedGameObject(firstChoice.gameObject);
         }
 
         /// <inheritdoc/>
@@ -166,22 +160,28 @@ namespace SpaceGirl
         /// <inheritdoc/>
         public void Flight()
         {
-            overlay.style.display = DisplayStyle.None;
-            top.style.display = bottom.style.display = DisplayStyle.Flex;
+            navigation.SetSelectedGameObject(null);
+            overlay.gameObject.SetActive(false);
+            hud.SetActive(true);
             notice.text = "";
             noticeUntil = 0;
         }
 
         /// <inheritdoc/>
-        public void Read(IGardenReadout state)
+        public void Read(IGardenRun state)
         {
+            SetHint(state.Hint);
             if (lastHealth != state.Hearts) hearts.text = $"HEARTS   {state.Hearts} / 3";
             if (lastPower != state.Power) power.text = $"POWER   {state.Power} / 3";
-            prism.text = state.ChargeKind.HasValue
-                ? $"PRISM   {state.ChargeKind.Value} × {state.Charges}"
-                : "PRISM   —";
-            kittens.text = $"KITTENS   {state.Kittens}";
-            boss.style.display = state.BossMaxHealth > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            if (lastCharges != state.Charges || lastKind != state.ChargeKind)
+            {
+                prism.text = state.ChargeKind.HasValue ? $"PRISM   {state.ChargeKind.Value} × {state.Charges}" : "PRISM   —";
+                lastCharges = state.Charges;
+                lastKind = state.ChargeKind;
+            }
+            if (lastKittens != state.Kittens) kittens.text = $"KITTENS   {state.Kittens}";
+            lastKittens = state.Kittens;
+            boss.transform.parent.gameObject.SetActive(state.BossMaxHealth > 0);
             if (state.BossMaxHealth > 0)
                 boss.text = $"{bossName}   {Mathf.CeilToInt(100f * state.BossHealth / state.BossMaxHealth)}%";
             if (lastScore != state.Score) score.text = $"SCORE   {state.Score:000000}";
@@ -193,6 +193,23 @@ namespace SpaceGirl
                 notice.text = "";
                 noticeUntil = 0;
             }
+        }
+
+        /// <summary>Shows the contextual instruction while its target or marked lane is present.</summary>
+        private void SetHint(CanyonHint hint)
+        {
+            if (lastHint == hint) return;
+            lastHint = hint;
+            string tip = hint switch
+            {
+                CanyonHint.CollectCyan => "Collect the cyan Prism • Save Groundwave for the rail batteries",
+                CanyonHint.ReleaseGroundwave => "Rail batteries aligned • Release Groundwave: Y / Triangle / C",
+                CanyonHint.BombBatteries => "Rail batteries ahead • Hold Ground Bomb",
+                CanyonHint.DodgeRail => "Railgun locked • Move above or below the marked lane",
+                _ => null
+            };
+            encounterHint.transform.parent.gameObject.SetActive(tip != null);
+            encounterHint.text = tip;
         }
 
         /// <inheritdoc/>

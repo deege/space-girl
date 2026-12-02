@@ -1,0 +1,4 @@
+{
+    "name": "SpaceGirl.Persistence",
+    "references": ["EasySave3"]
+}

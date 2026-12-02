@@ -8,6 +8,7 @@ namespace SpaceGirl
     internal static class GardenTuning
     {
         internal const int Hz = 60;
+        internal const int RailChargeTicks = 48, RailLiveTicks = 12, RailHalfHeight = 11;
         internal const int MaxPower = 3, ChargeCap = 2;
         internal const int FireCadence = 9, BombCadence = 28;
         internal const int Power1Damage = 12, Power2BoltDamage = 8;
@@ -29,7 +30,7 @@ namespace SpaceGirl
         private readonly List<GardenIsland> islands = new List<GardenIsland>();
         private readonly List<GardenRescue> rescues = new List<GardenRescue>();
         private readonly List<GardenEvent> events = new List<GardenEvent>();
-        private readonly int entryScore;
+        private readonly StageEntry entrance;
         private int defeated, hitsTaken, collectedRescues;
         private int nextFire, nextBomb, nextKittenFire, protectedUntil;
         private int lastPrismCycleTick = -1;
@@ -43,7 +44,8 @@ namespace SpaceGirl
         /// <summary>Starts a fresh simulation from the campaign loadout captured at this stage entrance.</summary>
         internal GardenEncounter(GardenStageData stage, StageEntry entry)
         {
-            Score = entryScore = entry.Score;
+            entrance = entry;
+            Score = entry.Score;
             Hearts = entry.Hearts;
             Power = entry.Power;
             Charges = entry.Charges;
@@ -59,7 +61,7 @@ namespace SpaceGirl
             middleRate = Math.Max(.35f, stage.sections is { Length: > 0 } ? stage.sections[0].landmarkRate : .4f);
         }
 
-        public StageResult Result => new StageResult(new StageEntry(this), entryScore, Tick, defeated, hitsTaken, collectedRescues);
+        public StageResult Result => new StageResult(this, entrance, new FlightStats(Tick, defeated, hitsTaken, collectedRescues));
         public IGardenWorldView World => this;
         public IReadOnlyList<IFlowerView> Flowers { get; }
         public IReadOnlyList<IShotView> Shots { get; }
@@ -90,6 +92,24 @@ namespace SpaceGirl
         public int Kittens { get; private set; }
         public int BossHealth => Boss?.Health ?? 0;
         public int BossMaxHealth => Boss?.MaxHealth ?? 0;
+
+        public CanyonHint Hint
+        {
+            get
+            {
+                if (Boss?.RailLaneY != null) return CanyonHint.DodgeRail;
+                if (Prism.HasValue && Prism.Value.X <= 1250 && PrismColor == PrismKind.Groundwave && !PrismCanCycle)
+                    return CanyonHint.CollectCyan;
+                int targets = 0;
+                foreach (var flower in flowers)
+                {
+                    if (flower.Wave.groundwaveTarget && flower.Position.X > Torso.X + 50 && flower.Position.X <= 1230)
+                        targets++;
+                }
+                if (targets < 2 || shots.Exists(shot => shot.Kind == ShotKind.Groundwave)) return CanyonHint.None;
+                return ChargeKind == PrismKind.Groundwave && Charges > 0 ? CanyonHint.ReleaseGroundwave : CanyonHint.BombBatteries;
+            }
+        }
 
         /// <inheritdoc/>
         public Vector2 KittenPosition(int index) => Torso + new Vector2(-58 - index * 29, 34 + index * 17);
@@ -231,17 +251,24 @@ namespace SpaceGirl
                 flower.Fly();
                 if (Overlaps(flower.Position, Torso, flower.Radius + TorsoRadius))
                     Hurt(flower.Wave.id);
-                if (flower.Age != flower.NextVolley) continue;
+                bool rail = flower.Wave.attack == "rail-salvo";
+                if (rail && flower.TicksUntilVolley == GardenTuning.RailChargeTicks) flower.RailLaneY = Torso.Y;
+                if (rail && flower.TicksSinceVolley == GardenTuning.RailLiveTicks) flower.RailLaneY = null;
+                if (flower.TicksUntilVolley != 0)
+                {
+                    if (flower.RailLive) HitRail(flower);
+                    continue;
+                }
                 flower.LastVolleyAge = flower.Age;
                 flower.NextVolley += flower.Boss ? flower.Health <= flower.MaxHealth / 2 ? 95 : 135 :
                     flower.Wave.repeat;
                 var aim = Torso - flower.Position;
                 if (aim.LengthSquared() < 1) aim = -Vector2.UnitX;
                 float angle = (float)Math.Atan2(aim.Y, aim.X);
-                if (flower.Wave.attack == "rail-salvo")
+                if (rail)
                 {
-                    // Pairs of parallel rails leave the center lane open. The second phase adds outer rails.
-                    int lanes = flower.InSecondPhase ? 4 : 2;
+                    HitRail(flower);
+                    int lanes = flower.InSecondPhase ? 3 : 1;
                     for (int lane = -lanes; lane <= lanes; lane++)
                     {
                         if (lane == 0) continue;
@@ -272,6 +299,14 @@ namespace SpaceGirl
             }
             // Boss waves end on defeat. Ordinary flowers may leave the encounter alive.
             flowers.RemoveAll(f => !f.Boss && (f.Age >= f.Wave.lifetime || f.Position.X < -60));
+        }
+
+        /// <summary>Checks the torso against the horizontal strip the Warden marked before firing.</summary>
+        private void HitRail(Flower warden)
+        {
+            if (warden.RailLaneY is float y && Torso.X - TorsoRadius <= warden.RailMuzzleX &&
+                Math.Abs(Torso.Y - y) <= GardenTuning.RailHalfHeight + TorsoRadius)
+                Hurt(warden.Wave.id);
         }
 
         /// <summary>Advances islands and applies damage on entry into a continuous torso overlap.</summary>

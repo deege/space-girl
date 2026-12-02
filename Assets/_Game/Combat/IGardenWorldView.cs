@@ -40,6 +40,9 @@ namespace SpaceGirl
         bool Boss { get; }
         bool Rooted { get; }
         bool InSecondPhase { get; }
+        float? RailLaneY { get; }
+        bool RailLive { get; }
+        float RailMuzzleX { get; }
         int TicksUntilVolley { get; }
         int TicksSinceVolley { get; }
     }
@@ -60,6 +63,7 @@ namespace SpaceGirl
     internal interface IGardenRun : IGardenReadout
     {
         IGardenWorldView World { get; }
+        CanyonHint Hint { get; }
         bool Cleared { get; }
         StageResult Result { get; }
         IReadOnlyList<GardenEvent> Events { get; }

@@ -16,6 +16,7 @@ var profiles = new[] { player, player.WithPreprocessorSymbols("UNITY_EDITOR") };
 int total = 0, missing = 0;
 foreach (string path in Directory.EnumerateFiles("Assets", "*.cs", SearchOption.AllDirectories).OrderBy(p => p))
 {
+    if (path.StartsWith(Path.Combine("Assets", "Plugins", "Easy Save 3") + Path.DirectorySeparatorChar, StringComparison.Ordinal)) continue;
     string source = File.ReadAllText(path);
     var methods = profiles.SelectMany(profile => CSharpSyntaxTree.ParseText(source, profile)
         .GetRoot().DescendantNodes().Where(node => node is BaseMethodDeclarationSyntax or LocalFunctionStatementSyntax))

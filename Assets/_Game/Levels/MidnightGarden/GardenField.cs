@@ -67,6 +67,7 @@ namespace SpaceGirl
         private readonly Camera camera;
         private readonly Transform world, pilot;
         private readonly SpriteRenderer player, prize, scenery, landmark, hitbox, pulse;
+        private readonly SpriteRenderer railBand, railCore;
         private readonly SpriteRenderer[] farTiles, middleTiles, panoramaTiles, groundTiles;
         private readonly List<Sprite> panoramaPanels = new List<Sprite>();
         private readonly List<float> panoramaJoins = new List<float>();
@@ -119,6 +120,8 @@ namespace SpaceGirl
             prize = Mark(world, "Power Prism", art.power, 40, 40, 22, new Color32(180, 229, 100, 255));
             pulse = Mark(world, "Sunburst radius", art.impact, 1, 1, 23, new Color32(255, 184, 66, 100));
             pulse.gameObject.SetActive(false);
+            railBand = Mark(world, "Marked rail lane", null, 1, 1, 8, Color.white);
+            railCore = Mark(world, "Railgun center", null, 1, 1, 9, Color.white);
             Attract(sceneryArt);
         }
 
@@ -210,6 +213,7 @@ namespace SpaceGirl
             actors.Clear();
             foreach (var effect in effects) Remove(effect.mark);
             effects.Clear();
+            railBand.enabled = railCore.enabled = false;
             flightCape.Clear();
         }
 
@@ -250,6 +254,7 @@ namespace SpaceGirl
             var tint = player.color;
             tint.a = blink ? .48f : 1;
             player.color = tint;
+            railBand.enabled = railCore.enabled = false;
             foreach (var flower in run.Flowers)
             {
                 int remaining = flower.TicksUntilVolley;
@@ -262,6 +267,7 @@ namespace SpaceGirl
                 mark.transform.localPosition = At(flower.Position.X, flower.Position.Y);
                 if (flower.Boss)
                 {
+                    if (flower.RailLaneY is float y) DrawRail(flower, y);
                     mark.sprite = sprite ? sprite : square;
                     Size(mark, 190, 190, flower.InSecondPhase ? 1.12f : 1);
                     mark.color = flower.InSecondPhase ? new Color32(255, 210, 168, 255) : Color.white;
@@ -453,6 +459,20 @@ namespace SpaceGirl
 
         /// <summary>Converts top-left playfield pixels to centered Unity world units.</summary>
         private static Vector3 At(float x, float y) => new Vector3((x - 640) / Ppu, (360 - y) / Ppu);
+
+        /// <summary>Draws the locked lane at its collision width, then lights the full strip for the live shot.</summary>
+        private void DrawRail(IFlowerView warden, float lane)
+        {
+            int width = Mathf.CeilToInt(warden.RailMuzzleX);
+            railBand.enabled = railCore.enabled = true;
+            railBand.transform.localPosition = railCore.transform.localPosition = At(width / 2f, lane);
+            Size(railBand, width, 2 * GardenTuning.RailHalfHeight);
+            Size(railCore, width, warden.RailLive ? 7 : 2);
+            float charge = 1f - Mathf.Clamp01((float)warden.TicksUntilVolley / GardenTuning.RailChargeTicks);
+            railBand.color = warden.RailLive ? new Color32(255, 102, 60, 245) :
+                Color.Lerp(new Color32(243, 148, 54, 55), new Color32(255, 159, 64, 135), charge);
+            railCore.color = warden.RailLive ? Color.white : new Color32(255, 196, 90, 235);
+        }
 
         /// <summary>Hides a sprite immediately and schedules its GameObject for destruction.</summary>
         private static void Remove(SpriteRenderer mark)

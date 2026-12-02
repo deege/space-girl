@@ -6,12 +6,13 @@ Play in the Boot scene starts Midnight Garden. Its boss clear opens level stats,
 
 | Owner | Contract | Responsibility |
 | --- | --- | --- |
-| Boot | `GardenGame` | Constructs the scene adapters and owns the ordered campaign, stage index and immutable entry state. Advances only on Next Level. |
+| Boot | `GardenGame` | Constructs the scene adapters, owns the campaign order, and starts each stage from a fresh, carried, or saved entrance. |
 | Controls | `IGardenControls`, `IFlightInput` | The host samples devices once per frame. The encounter asks for one command per simulation tick. Held weapons can repeat. A buffered Prism press is consumed once. A replay implements the same tick contract. |
 | Stage | `IGardenTimeline`, `IGardenSpawns` | Each `CampaignStage` asset binds a stable ID, title, boss name, timeline and scenery. The timeline reads tracks in tick order, seeds enemy movement and requests spawns. Combat owns the actors from admission to defeat or despawn. |
 | Combat | `IGardenRun` | One encounter owns movement, collisions, pickups, score, boss defeat, and completion. `StageResult` records elapsed ticks, kills, hits, rescues, score earned and exit loadout. Retry creates a fresh encounter from the original `StageEntry`. |
 | World presentation | `IGardenField`, `IGardenWorldView` | The field reads positions, poses, section landmarks, and stable actor identities. It owns the camera, scenery, rig, and effects. Actor views expose observations in playfield pixels. |
-| HUD and audio | `IGardenMenu`, `IGardenReadout`, `IGardenAudio` | The HUD formats counters, notices, and results. Audio maps cues to clips and section changes to music. Both consume outcomes already resolved by combat. |
+| HUD and audio | `IGardenMenu`, `IGardenReadout`, `IGardenAudio` | The uGUI Canvas prefab presents the title, pause, results, flight counters and encounter notices. Audio maps cues to clips and section changes to music. Both consume outcomes already resolved by combat. |
+| Persistence | `IRunSaveStore` | Reads, replaces, or clears the campaign checkpoint. The Easy Save adapter owns the file format and location. |
 
 The run advances at 60 ticks per second. A frame can advance zero or several ticks. Boot delivers each tick’s events before the next step reuses the list, then renders the latest world and HUD once. Subscribers that need history must copy the event values they keep. The clock, actor collections, and score have one writer. This lets a seeded route run through the same combat code in a player, a replay, or a test.
 
@@ -19,15 +20,18 @@ The run advances at 60 ticks per second. A frame can advance zero or several tic
 
 The Boot scene references the two stage assets in play order. Garden’s five panorama sections and Canyon’s four sections share a renderer that switches the backdrop, terrain, enemies and boss when a stage starts. Shared player sprites, shots and audio are wired once. Canyon uses the existing soundtrack while its art and pacing are being reviewed.
 
-A clear freezes the stage result and presents it for review. Next Level copies the exit score, hearts, Power, Prism kind and stock, and surviving kittens into a new encounter. Time, actors, shots and per-stage counters start fresh. Retry reuses that stage’s entry snapshot. Main Menu → Play restores the starter kit. The final clear focuses Main Menu. The checked-in two-stage pilot exercises the complete route through the ordinary flight-input interface.
+A clear freezes the stage result and presents it for review. Next Level copies the exit score, hearts, Power, Prism kind and stock, and surviving kittens into a new encounter. Time, actors, shots and per-stage counters start fresh. Each stage entrance also carries prior flight ticks, defeats, hits and rescues for cumulative results. Retry starts from that same snapshot, so discarded attempts do not add to the totals. Retry reuses that stage’s entry snapshot. Main Menu → Play restores the starter kit. The final clear focuses Main Menu. The checked-in two-stage pilot exercises the complete route through the ordinary flight-input interface.
+
+## Saved campaign entrance
+
+Boot commits a versioned `RunCheckpoint` at a non-final campaign clear. Continue resolves its stable stage ID against the campaign catalog and uses the same stage-entry code as Next Level. The record contains score, remaining hearts, Power, Prism kind and stock, and surviving kittens. Combat and UI depend on game-owned types. `IRunSaveStore` owns loading, saving and clearing a single slot. Its Easy Save adapter writes to a staging file alongside the slot and replaces the previous checkpoint after serialization succeeds. Version-one checkpoints retain their score and loadout. Results mark their missing historical counters with a dash. An unsupported record or unknown stage leaves Play available. A save error is reported on results so the player can still advance in the current session.
 
 ## Going forward
 
 | Change | Design | Acceptance check |
 | --- | --- | --- |
-| Canyon production pass | Review cyan pickup timing, rail salvo gaps and scenery contrast with the current placeholder layout. Replace sprites through the stage asset and add a stage-owned music reference when the first Canyon track is ready. | Clear the Warden with the starter kit, compare both salvo phases at 1280 × 800, and verify controller readability on hardware. |
-| Resume and Continue | Save a versioned record at the stage boundary through a game-owned store interface. Resume restores the saved score and inventory. Defeat Continue resets the score. Confirm its restart position and equipment rules by playtest. | Quit at the boundary and resume into the same stage and loadout. Test an interrupted write, an unsupported save version, and a failed load using an in-memory store and the real disk adapter. |
-| Player UI | Add controller-navigable settings and separate keyboard/gamepad binding profiles through the input adapter. Practice unlocks on first Campaign arrival, uses its own standard loadout, and offers Easy, Normal, and Hard. | Relaunch with a remap. Verify that Practice Retry restores its preset and that Practice cannot advance Campaign achievements. |
+| Canyon production pass | Review the battery prompt, the Warden’s locked lane, and scenery contrast on a physical controller with the current placeholder layout. Replace sprites through the stage asset and add a stage-owned music reference when the first Canyon track is ready. | Clear the Warden with the starter kit, compare both salvo phases at 1280 × 800, and verify controller readability on hardware. |
+| Settings and Practice | Add controller-navigable settings and separate keyboard/gamepad binding profiles through the input adapter. Practice unlocks on first Campaign arrival, uses its own standard loadout, and offers Easy, Normal, and Hard. | Relaunch with a remap. Verify that Practice Retry restores its preset and that Practice cannot advance Campaign achievements. |
 | One-stage demo | Select one stage by ID at build time and package only its dependencies and shared assets. The Full build owns the ordered Campaign catalog. | Build a Garden-only and a Canyon-only demo from the same revision. Inspect packed assets and install size, then play each selected stage offline to results. |
 
 ## After the two-stage run
@@ -38,7 +42,7 @@ Add local metrics when a stage summary can identify the run, mode, stage, diffic
 
 ## Change and verification rules
 
-- Put new behavior with its owner. Add a game-owned interface when another system needs to call it. Wire concrete adapters in Boot. Keep Unity Input System, UI Toolkit, storage, and platform types inside their adapters.
+- Put new behavior with its owner. Add a game-owned interface when another system needs to call it. Wire concrete adapters in Boot. Keep Unity Input System, uGUI, storage, and platform types inside their adapters.
 - Document every C# method and constructor, including Unity callbacks, private helpers, and tests. Use `<inheritdoc/>` for implementations that honor an already documented contract.
 - Run the method documentation check from the repository root with `dotnet run --project Tools/MethodDocs` using .NET SDK 8. The check includes editor and player methods. The pinned macOS Unity installation includes that SDK at `/Applications/Unity/Hub/Editor/6000.6.10f1/Unity.app/Contents/Resources/Scripting/DotNetSdk/dotnet`.
 - Pair changes to simulation rules with a seeded input regression. For scene wiring, use the Boot → Play → Pause → Retry → Main Menu path with keyboard and controller. Check desktop at 1280 × 800 with the 1280 × 720 playfield, and record physical Steam Deck results separately.

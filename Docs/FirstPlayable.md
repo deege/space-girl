@@ -14,9 +14,17 @@ Midnight Garden has two optional kitten rescues. A rescued kitten follows the pl
 
 ## From Garden to Chrome Canyon
 
-After Solar Bloom falls, **Level stats** shows the stage and campaign scores, time, enemies defeated, hits, rescues and remaining loadout. **Next Level** has initial focus. Press Enter or the controller’s south button to enter **Level 2 · Chrome Canyon**. Score, remaining hearts, Power, stored Prism charges and surviving kittens carry over.
+After each boss falls, the results screen names the level and compares **This level** with **Campaign total** for score, flight time, enemies defeated, hits taken and rescues. The loadout is shown separately. **Next Level** has initial focus. Press Enter or the controller’s south button to enter **Level 2 · Chrome Canyon**. Score, remaining hearts, Power, stored Prism charges and surviving kittens carry over.
 
-Canyon opens with Rivet Skimmers in **The Chrome Cut**. **Copper Viaduct** introduces high and low rail platforms, a rescue and a fixed cyan Groundwave courier. Collect cyan and press Prism Release against the low batteries in **Switchback Foundry**. In **The Switchyard**, fly between the Warden’s horizontal salvos. It adds lanes at half health. Its defeat opens the final stats with **Main Menu** selected.
+Canyon opens with Rivet Skimmers in **The Chrome Cut**. **Copper Viaduct** introduces high and low rail platforms, a rescue and a fixed cyan Groundwave courier. Collect the fixed cyan Prism and keep it until both rail batteries are visible ahead in **Switchback Foundry**. The HUD calls “Rail batteries aligned” when a single Groundwave can reach the pair. Press Y on Xbox, Triangle on PlayStation, or C on keyboard. If you miss the pickup, use Ground Bomb.
+
+In **The Switchyard**, an amber horizontal strip marks your current lane. The aim locks for 0.8 seconds. Move above or below the strip before it brightens, and wait for the beam to disappear before crossing back. Below half health the Warden adds flanking shots. Its defeat opens the final stats with **Main Menu** selected.
+
+## Quit at a stage boundary
+
+Clearing Midnight Garden writes the next stage entrance before the Garden results appear. Once the screen says **Checkpoint saved**, choose **Quit Game** or close the player. Relaunch and choose **Continue** to start Chrome Canyon with the previous score, hearts, Power, Prism type, charge count and surviving kittens. Retry uses that same entrance. A fresh Play run keeps the previous checkpoint until it earns a new one. Clearing the final stage removes the checkpoint. Short Garden, Prism Test and the scenery tour use separate development routes.
+
+The desktop profile has one `Campaign.es3` file under Unity’s persistent data directory. A development player can use a scratch directory via `SPACE_GIRL_SAVE_DIRECTORY` for playtests.
 
 ## Playtest artwork
 
@@ -31,16 +39,19 @@ The star marks the center of the 13 px circular hitbox. In level flight the forw
 | Area | Entry point |
 | --- | --- |
 | Player flow | `Boot/GardenGame.cs` connects input, the encounter, the UI and audio. The Boot scene supplies the ordered campaign and shared assets. |
+| Campaign saves | `Persistence/IRunSaveStore.cs` defines the checkpoint and storage contract. `Persistence/EasySaveRunStore.cs` commits the next stage entrance to the player’s local profile. |
 | Input | `Input/GardenControls.inputactions` defines gameplay. The project's existing UI actions handle menu navigation. Human controls and test routes supply one `FlightCommand` per tick. |
 | Encounter | `Levels/MidnightGarden/MidnightGardenFull.json` defines the five-section main stage; `MidnightGarden.json` retains the short development encounter and `PrismTest.json` the weapon wave. `Levels/ChromeCanyon/ChromeCanyon.json` defines four sections ending at the Warden. Garden uses seed 1971, Canyon uses 1972 and both simulate at 60 Hz. `Combat/GardenEncounter.cs` owns collision, damage, pickup and completion. Prototype weapon values are grouped in `GardenTuning` there. |
-| Presentation | `UI/GardenPanel.uxml` and `Garden.uss` define the menu and HUD. `Levels/MidnightGarden/GardenField.cs` renders the playfield with SpriteRenderers. `Player/FlightCape.cs` draws the fabric as a native TrailRenderer and keeps its sections at a fixed length through turns. Each stage asset supplies its own scenery, enemies and boss. SVG masters are outside Unity under `ArtSource/`. Export one with `swift ArtSource/MidnightGarden/export_svg.swift source.svg destination.png` at its declared dimensions with transparency. |
+| Presentation | Edit the title, pause, stats and flight HUD in `UI/GardenCanvas.prefab`. The Boot scene references its `GardenMenu` presenter. The Canvas uses the project’s UI action map for navigation, selection, Cancel and pointer clicks. `Levels/MidnightGarden/GardenField.cs` renders the playfield with SpriteRenderers. `Player/FlightCape.cs` draws the fabric as a native TrailRenderer and keeps its sections at a fixed length through turns. Each stage asset supplies its own scenery, enemies and boss. SVG masters are outside Unity under `ArtSource/`. Export one with `swift ArtSource/MidnightGarden/export_svg.swift source.svg destination.png` at its declared dimensions with transparency. |
 | Audio | `Audio/GardenAudio.cs` plays the original groove and event cues. Regenerate the WAVs with `python3 ArtSource/Audio/render_garden.py`. |
 
 Paths in the table are relative to `Assets/_Game/` unless they begin with `ArtSource/`.
 
+In Prefab Mode, the Canvas opens on the title layout. To preview the HUD, hide **Menu overlay** and show **Flight HUD**. The presenter fills the labels and reuses the **Menu choice** button for each available action during play.
+
 ## Verify
 
-In Test Runner, run the **SpaceGirl.EditorTests** Edit Mode assembly. Replay tests exercise tick-stamped movement and weapon commands, including hits, safe gaps, bomb kills and clean resets. Full-stage tests cover a starter-kit Solar Bloom clear, island contact and shot blocking, kitten support and loss, and continuous parallax over more than thirty screens. Prism tests exercise Power 3, charges and moving fire origins. The Input System fixture exercises keyboard and gamepad bindings with synthetic devices. Run **SpaceGirl.PlayModeTests** for the Boot → Play → Pause → Main Menu → Play route on both device types. The batchmode fixture enables UI Toolkit game-view input for the duration of each test. Campaign Edit Mode tests read the stage order from the Boot scene, clear both bosses, check carryover and retry state, and spend one collected cyan charge against the two low batteries. A separate route clears Canyon with only the starter weapons.
+In Test Runner, run the **SpaceGirl.EditorTests** Edit Mode assembly. Replay tests exercise tick-stamped movement and weapon commands, including hits, safe gaps, bomb kills and clean resets. Full-stage tests cover a starter-kit Solar Bloom clear, island contact and shot blocking, kitten support and loss, and continuous parallax over more than thirty screens. Prism tests exercise Power 3, charges and moving fire origins. The Input System fixture exercises keyboard and gamepad bindings with synthetic devices. Run **SpaceGirl.PlayModeTests** for the Boot → Play → Pause → Main Menu → Play route on both device types. The uGUI tests also exercise pointer clicks, Cancel and initial Continue focus. Campaign Edit Mode tests read the stage order from the Boot scene, clear both bosses, check carryover and retry state, and spend one collected cyan charge against the two low batteries. A separate route clears Canyon with only the starter weapons.
 
 For desktop review, launch the development player at 1280 × 800. Check short taps, reversals and diagonal flight on a physical controller. Hold each weapon, collect Power, pause, return to the menu and play again. Hold 0 during flight and check for one capture. At ultrawide resolution the combat area should keep the same proportions and the HUD should remain inside it. Record hardware, build size and any timing or readability issues with the playtest.
 
@@ -53,3 +64,9 @@ open -n 'Builds/TwoStageCampaign/Space Girl.app' --args -screen-width 1280 -scre
 ### Desktop playtest, 1 December 2026
 
 The 1280 × 800 macOS development player used the checked-in flight replay and native keyboard Submit for Play and Next Level. Garden cleared at 4:28 with 7,450 points, two hearts and one kitten. The pilot blinked and the torso marker stayed visible after the hit. Canyon inherited the Garden exit state, cleared the Warden at 1:47 and finished at 14,200 total points. Retry Level restored the Canyon entry score and hearts. Physical Steam Deck verification remains open.
+
+The tuned Canyon was also played in a 1280 × 800 macOS test player through Unity’s virtual gamepad. South selected Play and Next Level. The Garden exit and Canyon entrance both showed 7,100 points, three hearts and one kitten. North released Groundwave at the rail battery pair. The pilot moved below the Warden’s live rail and finished Canyon with zero hits and 13,600 total points. This run used the gameplay action map for movement and weapons.
+
+The checkpoint pass used a fresh local profile and two separate macOS player launches. After Garden cleared, **Quit Game** exited from stats. On relaunch, **Continue** had focus and opened Chrome Canyon. The Garden exit, Easy Save file, and Canyon HUD agreed on 7,450 points, two hearts, Power 1, zero charges and one kitten.
+
+The uGUI migration repeated the quit-and-Continue route at 1280 × 800. The title, pause menu and HUD were also checked at 1280 × 720 and 1720 × 720. The ultrawide window kept both HUD bands within the centered playfield. Play Mode coverage includes a mouse click on Play, gamepad Cancel from Pause, and a two-stage flight with a virtual gamepad.

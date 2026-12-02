@@ -1,6 +1,6 @@
 {
     "name": "SpaceGirl.EditorTests",
-    "references": ["SpaceGirl", "Unity.InputSystem", "Unity.InputSystem.TestFramework"],
+    "references": ["SpaceGirl", "SpaceGirl.Persistence", "Unity.InputSystem", "Unity.InputSystem.TestFramework"],
     "optionalUnityReferences": ["TestAssemblies"],
     "includePlatforms": ["Editor"]
 }

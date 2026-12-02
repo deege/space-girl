@@ -7,6 +7,9 @@ namespace SpaceGirl
     internal sealed class Flower : IFlowerView
     {
         internal readonly Wave Wave;
+        public float? RailLaneY { get; internal set; }
+        public bool RailLive => RailLaneY.HasValue && TicksSinceVolley < GardenTuning.RailLiveTicks;
+        public float RailMuzzleX => Position.X - 44;
         Vector2 IGardenActorView.Position => Position;
         internal Vector2 Position;
         internal int Age, Health, NextVolley;
@@ -111,6 +114,8 @@ namespace SpaceGirl
         }
     }
 
+    // Display tags for an immediately actionable encounter hint.
+    internal enum CanyonHint { None, CollectCyan, ReleaseGroundwave, BombBatteries, DodgeRail }
     internal enum Cue { Fire, Bomb, Volley, Impact, Burst, Hurt, Power, Land, Terrain, PrismCycle, PrismRelease, Rescue, Section, BossPhase }
     internal readonly struct GardenEvent
     {

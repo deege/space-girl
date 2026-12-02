@@ -145,7 +145,9 @@ crashlytics-build.properties
 
 .fake
 
-Assets/Plugins/ 
+# Local third-party Unity assets and their folder metadata
+/Assets/Plugins/
+/Assets/Plugins.meta
 Media/YouTube/*.mov 
 
 .vscode/*

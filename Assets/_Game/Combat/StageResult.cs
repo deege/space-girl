@@ -1,15 +1,36 @@
 namespace SpaceGirl
 {
+    /// <summary>Flight time and confirmed combat counts for one level or a series of levels.</summary>
+    internal readonly struct FlightStats
+    {
+        internal readonly long Ticks, EnemiesDefeated, HitsTaken, Rescues;
+
+        /// <summary>Records the simulation counters at a level boundary.</summary>
+        internal FlightStats(long ticks, long enemies, long hits, long rescues)
+        {
+            Ticks = ticks;
+            EnemiesDefeated = enemies;
+            HitsTaken = hits;
+            Rescues = rescues;
+        }
+
+        /// <summary>Combines a completed level with the totals recorded on entry.</summary>
+        internal FlightStats Plus(FlightStats level) => new FlightStats(Ticks + level.Ticks,
+            EnemiesDefeated + level.EnemiesDefeated, HitsTaken + level.HitsTaken, Rescues + level.Rescues);
+    }
+
     /// <summary>Campaign state at a stage entrance. Retry reuses this value and Play starts a new one.</summary>
     internal readonly struct StageEntry
     {
-        internal static StageEntry Starter => new StageEntry(0, 3, 1, null, 0, 0);
+        internal static StageEntry Starter => new StageEntry(0, 3, 1, null, 0, 0, new FlightStats());
         internal readonly int Score, Hearts, Power, Charges, Kittens;
+        internal readonly FlightStats? History;
         internal readonly PrismKind? ChargeKind;
 
         /// <summary>Records score, remaining hearts, equipment, and allies for a stage start.</summary>
-        private StageEntry(int score, int hearts, int power, PrismKind? kind, int charges, int kittens)
+        private StageEntry(int score, int hearts, int power, PrismKind? kind, int charges, int kittens, FlightStats? history)
         {
+            History = history;
             Score = score;
             Hearts = hearts;
             Power = power;
@@ -18,26 +39,60 @@ namespace SpaceGirl
             Kittens = kittens;
         }
 
+        /// <summary>Creates the portable save record for the stage that follows this exit.</summary>
+        internal RunCheckpoint Checkpoint(string nextStageId) => new RunCheckpoint
+        {
+            version = RunCheckpoint.CurrentVersion, stageId = nextStageId, score = Score, hearts = Hearts,
+            power = Power, chargeKind = ChargeKind?.ToString(), charges = Charges, kittens = Kittens,
+            missingHistory = !History.HasValue, ticks = History.GetValueOrDefault().Ticks,
+            enemiesDefeated = History.GetValueOrDefault().EnemiesDefeated, hitsTaken = History.GetValueOrDefault().HitsTaken,
+            rescues = History.GetValueOrDefault().Rescues
+        };
+
+        /// <summary>Validates the saved loadout before allowing it into a new encounter.</summary>
+        internal static bool TryRestore(RunCheckpoint save, out StageEntry entry)
+        {
+            entry = default;
+            if (save == null || (save.version < 1 || save.version > RunCheckpoint.CurrentVersion) || string.IsNullOrEmpty(save.stageId) ||
+                save.score < 0 || save.hearts < 1 || save.hearts > Starter.Hearts || save.power < 1 ||
+                save.power > GardenTuning.MaxPower || save.charges < 0 || save.charges > GardenTuning.ChargeCap ||
+                save.kittens < 0) return false;
+            PrismKind? kind = null;
+            if (save.charges > 0)
+            {
+                if (!System.Enum.TryParse<PrismKind>(save.chargeKind, out var parsed) || parsed == PrismKind.Power ||
+                    !System.Enum.IsDefined(typeof(PrismKind), parsed) || parsed.ToString() != save.chargeKind) return false;
+                kind = parsed;
+            }
+            else if (!string.IsNullOrEmpty(save.chargeKind)) return false;
+            FlightStats? history = null;
+            if (save.version >= 2 && !save.missingHistory)
+            {
+                if (save.ticks < 0 || save.enemiesDefeated < 0 || save.hitsTaken < 0 || save.rescues < 0) return false;
+                history = new FlightStats(save.ticks, save.enemiesDefeated, save.hitsTaken, save.rescues);
+            }
+            entry = new StageEntry(save.score, save.hearts, save.power, kind, save.charges, save.kittens, history);
+            return true;
+        }
+
         /// <summary>Copies confirmed run values before discarding the outgoing encounter.</summary>
-        internal StageEntry(IGardenReadout run)
-            : this(run.Score, run.Hearts, run.Power, run.ChargeKind, run.Charges, run.Kittens) { }
+        internal StageEntry(IGardenReadout run, FlightStats? history)
+            : this(run.Score, run.Hearts, run.Power, run.ChargeKind, run.Charges, run.Kittens, history) { }
     }
 
     /// <summary>Immutable stage totals shown between encounters and at the end of the campaign.</summary>
     internal readonly struct StageResult
     {
         internal readonly StageEntry Exit;
-        internal readonly int ScoreEarned, Ticks, EnemiesDefeated, HitsTaken, Rescues;
+        internal readonly int ScoreEarned;
+        internal readonly FlightStats Level;
 
-        /// <summary>Separates this stage's score and event counts from the carried campaign totals.</summary>
-        internal StageResult(StageEntry exit, int entryScore, int ticks, int enemies, int hits, int rescues)
+        /// <summary>Captures this attempt and derives campaign totals from its immutable entrance.</summary>
+        internal StageResult(IGardenReadout run, StageEntry entrance, FlightStats level)
         {
-            Exit = exit;
-            ScoreEarned = exit.Score - entryScore;
-            Ticks = ticks;
-            EnemiesDefeated = enemies;
-            HitsTaken = hits;
-            Rescues = rescues;
+            Level = level;
+            Exit = new StageEntry(run, entrance.History?.Plus(level));
+            ScoreEarned = run.Score - entrance.Score;
         }
     }
 }

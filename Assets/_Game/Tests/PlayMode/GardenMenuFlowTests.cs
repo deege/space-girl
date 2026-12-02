@@ -6,38 +6,48 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
-using UnityEngine.UIElements;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace SpaceGirl.Tests
 {
     /// <summary>Uses the enabled build scene and physical button bindings for both visits to the Garden.</summary>
-    internal sealed class GardenMenuFlowTests
+    internal sealed partial class GardenMenuFlowTests
     {
+        private sealed class MemorySaveStore : IRunSaveStore
+        {
+            internal RunCheckpoint Current;
+            /// <inheritdoc/>
+            public RunCheckpoint Load() => Current;
+            /// <inheritdoc/>
+            public void Save(RunCheckpoint checkpoint) => Current = checkpoint;
+            /// <inheritdoc/>
+            public void Clear() => Current = null;
+        }
+
+        private MemorySaveStore slot;
         private Scene boot;
         private Keyboard keyboard;
         private Gamepad gamepad;
-        private VisualElement root;
+        private Canvas canvas;
+        private GameObject Game => boot.GetRootGameObjects().Single(go => go.GetComponent<GardenGame>());
+        private Button FirstChoice => canvas.GetComponentInChildren<Button>();
+
+        /// <summary>Finds an authored HUD or menu label even when its screen is hidden.</summary>
+        private Text Label(string name) =>
+            canvas.GetComponentsInChildren<Text>(true).Single(label => label.name == name);
 #if UNITY_EDITOR
-        private System.Reflection.PropertyInfo uiUpdateMode;
-        private object previousUiMode;
         private InputSettings.BackgroundBehavior previousBackgroundBehavior;
         private InputSettings.EditorInputBehaviorInPlayMode previousEditorBehavior;
 
-        /// <summary>Routes synthetic input through the normal UI Toolkit dispatcher in a batch editor without a focused Game view.</summary>
+        /// <summary>Allows the Input System to deliver synthetic devices to a batch editor without a focused Game view.</summary>
         private void EnableBatchInput()
         {
             if (!Application.isBatchMode) return;
-            // Unity 6000.6 has an internal focus policy on its default UI dispatcher, separate from Input System focus.
-            var runtime = typeof(UIDocument).Assembly.GetType("UnityEngine.UIElements.UIElementsRuntimeUtility", true);
-            uiUpdateMode = runtime.GetProperty("eventSystemUpdateMode",
-                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
-            Assert.That(uiUpdateMode, Is.Not.Null, "Check the UI Toolkit batch focus policy for this editor version.");
-            previousUiMode = uiUpdateMode.GetValue(null);
             previousBackgroundBehavior = InputSystem.settings.backgroundBehavior;
             previousEditorBehavior = InputSystem.settings.editorInputBehaviorInPlayMode;
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
             InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
-            uiUpdateMode.SetValue(null, System.Enum.Parse(uiUpdateMode.PropertyType, "Always"));
         }
 #endif
 
@@ -55,12 +65,27 @@ namespace SpaceGirl.Tests
 #endif
             keyboard = InputSystem.AddDevice<Keyboard>();
             gamepad = InputSystem.AddDevice<Gamepad>();
-            yield return SceneManager.LoadSceneAsync("Boot", LoadSceneMode.Additive);
+            slot = new MemorySaveStore();
+            yield return LoadBoot();
+        }
+
+        /// <summary>Starts a new scene host against the current test profile.</summary>
+        private IEnumerator LoadBoot()
+        {
+            SceneManager.sceneLoaded += UseTestSlot;
+            try { yield return SceneManager.LoadSceneAsync("Boot", LoadSceneMode.Additive); }
+            finally { SceneManager.sceneLoaded -= UseTestSlot; }
             boot = SceneManager.GetSceneAt(SceneManager.sceneCount - 1);
-            root = boot.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<UIDocument>())
-                .Single().rootVisualElement;
+            canvas = boot.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<Canvas>()).Single();
             yield return null;
             yield return null;
+        }
+
+        /// <summary>Wires the test profile before Boot reads its main-menu checkpoint.</summary>
+        private void UseTestSlot(Scene scene, LoadSceneMode mode)
+        {
+            if (scene.name == "Boot")
+                scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<GardenGame>()).Single().SaveStore = slot;
         }
 
         /// <summary>Unloads the test scene and removes both synthetic input devices.</summary>
@@ -71,14 +96,47 @@ namespace SpaceGirl.Tests
             if (keyboard != null) InputSystem.RemoveDevice(keyboard);
             if (gamepad != null) InputSystem.RemoveDevice(gamepad);
 #if UNITY_EDITOR
-            if (uiUpdateMode != null)
+            if (Application.isBatchMode)
             {
-                uiUpdateMode.SetValue(null, previousUiMode);
                 InputSystem.settings.editorInputBehaviorInPlayMode = previousEditorBehavior;
                 InputSystem.settings.backgroundBehavior = previousBackgroundBehavior;
-                uiUpdateMode = null;
             }
 #endif
+        }
+
+        /// <summary>Restarts Boot with a checkpoint and submits the focused Continue button with a virtual gamepad.</summary>
+        [UnityTest]
+        public IEnumerator ContinueRestoresTheSavedCanyonLoadout()
+        {
+            slot.Current = new RunCheckpoint
+            {
+                version = RunCheckpoint.CurrentVersion, stageId = "chrome-canyon", score = 7450,
+                hearts = 2, power = 3, charges = 2, chargeKind = "Groundwave", kittens = 1
+            };
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            var button = FirstChoice;
+            Assert.That(button.GetComponentInChildren<Text>().text, Is.EqualTo("Continue"));
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(button.gameObject));
+            yield return Tap(true, Key.Enter, GamepadButton.South);
+            Assert.That(Label("stage-name").text, Is.EqualTo("LEVEL 2 · CHROME CANYON"));
+            Assert.That(Label("score").text, Does.Contain("007450"));
+            Assert.That(Label("hearts").text, Does.Contain("2 / 3"));
+            Assert.That(Label("power").text, Does.Contain("3 / 3"));
+            Assert.That(Label("prism").text, Does.Contain("Groundwave × 2"));
+            Assert.That(Label("kittens").text, Does.EndWith("1"));
+            Assert.That(slot.Current, Is.Not.Null);
+        }
+
+        /// <summary>An unknown destination leaves a fresh campaign available.</summary>
+        [UnityTest]
+        public IEnumerator UnknownSavedStageOffersPlay()
+        {
+            slot.Current = StageEntry.Starter.Checkpoint("removed-stage");
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            Assert.That(FirstChoice.GetComponentInChildren<Text>().text, Is.EqualTo("Play"));
+            Assert.That(Label("hint").text, Does.Contain("incompatible"));
         }
 
         /// <summary>Checks a keyboard round trip through flight, pause, the menu, and a fresh run.</summary>
@@ -89,11 +147,40 @@ namespace SpaceGirl.Tests
         [UnityTest]
         public IEnumerator GamepadStartsASecondRun() => TwoRuns(true);
 
+        /// <summary>Clicks Play through the Canvas raycaster, then returns from Pause using gamepad Cancel.</summary>
+        [UnityTest]
+        public IEnumerator PointerStartsFlightAndGamepadCancelResumes()
+        {
+            var mouse = InputSystem.AddDevice<Mouse>();
+            try
+            {
+                Canvas.ForceUpdateCanvases();
+                var play = (RectTransform)FirstChoice.transform;
+                Assert.That(play.rect.size, Is.EqualTo(new Vector2(244, 49)));
+                var center = RectTransformUtility.WorldToScreenPoint(null, play.TransformPoint(play.rect.center));
+                var pointer = new MouseState { position = center };
+                InputSystem.QueueStateEvent(mouse, pointer);
+                yield return null;
+                InputSystem.QueueStateEvent(mouse, pointer.WithButton(MouseButton.Left));
+                yield return null;
+                InputSystem.QueueStateEvent(mouse, pointer.WithButton(MouseButton.Left, false));
+                yield return null;
+                yield return null;
+                AssertFreshHud();
+
+                yield return Tap(true, Key.Escape, GamepadButton.Start);
+                Assert.That(Label("title").text, Is.EqualTo("Paused"));
+                yield return Tap(true, Key.Escape, GamepadButton.East);
+                AssertFreshHud();
+            }
+            finally { InputSystem.RemoveDevice(mouse); }
+        }
+
         /// <summary>Checks the imported flight art and that the cape follows steering and freezes on pause.</summary>
         [UnityTest]
         public IEnumerator CapeFollowsTheCollarAndFreezesOnPause()
         {
-            var game = boot.GetRootGameObjects().Single(go => go.GetComponent<UIDocument>());
+            var game = Game;
             var pilot = game.transform.Find("Midnight Garden/Space Girl");
             var pose = pilot.Find("Flight art/Flight pose").GetComponent<SpriteRenderer>();
             var trail = game.GetComponentInChildren<TrailRenderer>();
@@ -145,7 +232,7 @@ namespace SpaceGirl.Tests
         [UnityTest]
         public IEnumerator LiveRigBanksAroundTheExistingHurtbox()
         {
-            var game = boot.GetRootGameObjects().Single(go => go.GetComponent<UIDocument>());
+            var game = Game;
             var pilot = game.transform.Find("Midnight Garden/Space Girl");
             var figure = pilot.Find("Flight art");
             var rig = figure.Find("Garden 3D flight rig");
@@ -176,12 +263,12 @@ namespace SpaceGirl.Tests
         [UnityTest]
         public IEnumerator FirstHitBlinksTheFlightRig()
         {
-            var game = boot.GetRootGameObjects().Single(go => go.GetComponent<UIDocument>());
+            var game = Game;
             var pilot = game.transform.Find("Midnight Garden/Space Girl");
             var rig = pilot.Find("Flight art/Garden 3D flight rig");
             var sprite = pilot.Find("Flight art/Flight pose").GetComponent<SpriteRenderer>();
             var hitbox = pilot.Find("Torso hitbox").GetComponent<SpriteRenderer>();
-            var hearts = root.Q<Label>("hearts");
+            var hearts = Label("hearts");
             yield return Tap(false, Key.Enter, GamepadButton.South);
             AssertFreshHud();
 
@@ -237,15 +324,15 @@ namespace SpaceGirl.Tests
         /// <summary>Starts flight, returns via the pause menu, and starts a second run with the same device.</summary>
         private IEnumerator TwoRuns(bool pad)
         {
-            Assert.That(root.Q<Label>("title").text, Is.EqualTo("Space Girl"));
+            Assert.That(Label("title").text, Is.EqualTo("Space Girl"));
             yield return Tap(pad, Key.Enter, GamepadButton.South);
             AssertFreshHud();
             yield return Tap(pad, Key.Escape, GamepadButton.Start);
-            Assert.That(root.Q<Label>("title").text, Is.EqualTo("Paused"));
+            Assert.That(Label("title").text, Is.EqualTo("Paused"));
             yield return Tap(pad, Key.DownArrow, GamepadButton.DpadDown);
             yield return Tap(pad, Key.DownArrow, GamepadButton.DpadDown);
             yield return Tap(pad, Key.Enter, GamepadButton.South);
-            Assert.That(root.Q<Label>("title").text, Is.EqualTo("Space Girl"));
+            Assert.That(Label("title").text, Is.EqualTo("Space Girl"));
             yield return Tap(pad, Key.Enter, GamepadButton.South);
             AssertFreshHud();
         }
@@ -253,10 +340,10 @@ namespace SpaceGirl.Tests
         /// <summary>Checks the starting hearts, Power, score, and overlay visibility.</summary>
         private void AssertFreshHud()
         {
-            Assert.That(root.Q("overlay").resolvedStyle.display, Is.EqualTo(DisplayStyle.None));
-            Assert.That(root.Q<Label>("hearts").text, Does.Contain("3 / 3"));
-            Assert.That(root.Q<Label>("power").text, Does.Contain("1 / 3"));
-            Assert.That(root.Q<Label>("score").text, Does.Contain("000000"));
+            Assert.That(Label("title").gameObject.activeInHierarchy, Is.False);
+            Assert.That(Label("hearts").text, Does.Contain("3 / 3"));
+            Assert.That(Label("power").text, Does.Contain("1 / 3"));
+            Assert.That(Label("score").text, Does.Contain("000000"));
         }
 
         /// <summary>Presses and releases one device button across rendered frames so UI navigation receives it.</summary>

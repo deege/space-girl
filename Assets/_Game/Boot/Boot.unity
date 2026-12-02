@@ -135,7 +135,6 @@ GameObject:
   - component: {fileID: 519420031}
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
-  - component: {fileID: 90001}
   - component: {fileID: 90002}
   m_Layer: 0
   m_Name: Garden Boot
@@ -242,21 +241,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &90001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 519420028}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name:
-  m_EditorClassIdentifier:
-  m_PanelSettings: {fileID: 11400000, guid: 2c017fb83ef45c7bb67447a00cd3b5c8, type: 2}
-  sourceAsset: {fileID: 9197481963319205126, guid: d984511db5045fbfad90a3bae62cfa1f, type: 3}
-  m_SortingOrder: 0
 --- !u!114 &90002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -275,6 +259,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 293e56599a8c4f709ab1077cd0e728ab, type: 2}
   shortStage: {fileID: 4900000, guid: b394d83b191c58e59c0b07c2d648598d, type: 3}
   prismTest: {fileID: 4900000, guid: b99d839042ac445a8e9a43472b7b7b7b, type: 3}
+  menuView: {fileID: 384121779}
   art:
     flightInk: {fileID: 4800000, guid: a21db119ea104aa39eadfa923ff20437, type: 3}
     flightFrames:
@@ -335,3 +320,117 @@ MonoBehaviour:
     burst: {fileID: 8300000, guid: 57534376d2cc5828add0badd05430611, type: 3}
     hurt: {fileID: 8300000, guid: 08fc06fc69b05d10baddb2e109d1568e, type: 3}
     power: {fileID: 8300000, guid: aa5ba06ab9c959f1bcf5b49b92e1c5f1, type: 3}
+--- !u!1001 &384121778
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4837095882368994488, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+      propertyPath: m_Name
+      value: GardenCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715113215179192299, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715113215179192299, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715113215179192299, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715113215179192299, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715113215179192299, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715113215179192299, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715113215179192299, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715113215179192299, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715113215179192299, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715113215179192299, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715113215179192299, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715113215179192299, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715113215179192299, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715113215179192299, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715113215179192299, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715113215179192299, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715113215179192299, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715113215179192299, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715113215179192299, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7715113215179192299, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+--- !u!114 &384121779 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6399716158531052374, guid: 6d3ac26dc4ef34705bc1a38eb54c68f8, type: 3}
+  m_PrefabInstance: {fileID: 384121778}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6112ef034a75b44bf18529be3882f8c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: SpaceGirl::SpaceGirl.GardenMenu
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 519420032}
+  - {fileID: 384121778}

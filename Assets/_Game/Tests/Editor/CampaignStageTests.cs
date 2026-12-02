@@ -78,15 +78,19 @@ namespace SpaceGirl.Tests
                 Assert.That(bossKills, Is.EqualTo(1));
                 Assert.That(phases, Is.EqualTo(1));
                 Assert.That(sections, Is.EqualTo(data.sections.Length));
-                Assert.That(stats.EnemiesDefeated, Is.EqualTo(kills));
-                Assert.That(stats.HitsTaken, Is.EqualTo(hits));
+                Assert.That(stats.Level.EnemiesDefeated, Is.EqualTo(kills));
+                Assert.That(stats.Level.HitsTaken, Is.EqualTo(hits));
                 Assert.That(stats.ScoreEarned, Is.EqualTo(run.Score - entry.Score));
                 Assert.That(stats.ScoreEarned, Is.Positive);
-                Assert.That(stats.Ticks, Is.EqualTo(run.Tick));
+                Assert.That(stats.Level.Ticks, Is.EqualTo(run.Tick));
                 var retry = new GardenEncounter(data, entry);
-                Assert.That((retry.Score, retry.Hearts, retry.Result.EnemiesDefeated, retry.Tick),
-                    Is.EqualTo((entry.Score, entry.Hearts, 0, 0)));
-                entry = stats.Exit;
+                Assert.That((retry.Score, retry.Hearts, retry.Result.Level.EnemiesDefeated, retry.Tick),
+                    Is.EqualTo((entry.Score, entry.Hearts, 0L, 0)));
+                var expected = entry.History.Value.Plus(stats.Level);
+                Assert.That(stats.Exit.History.Value, Is.EqualTo(expected));
+                Assert.That(retry.Result.Exit.History, Is.EqualTo(entry.History));
+                Assert.That(StageEntry.TryRestore(stats.Exit.Checkpoint("next"), out entry), Is.True);
+                Assert.That(entry.History.Value, Is.EqualTo(expected));
             }
         }
 
@@ -95,7 +99,7 @@ namespace SpaceGirl.Tests
         public void StageEntryPreservesEquipmentAndAllies()
         {
             var kit = new EquippedPilot();
-            var entry = new StageEntry(kit);
+            var entry = new StageEntry(kit, new FlightStats());
             var data = Stage("ChromeCanyon").Load();
             foreach (var run in new[] { new GardenEncounter(data, entry), new GardenEncounter(data, entry) })
             {
@@ -118,10 +122,40 @@ namespace SpaceGirl.Tests
             foreach (var wave in data.waves) wave.prism = false;
             data.rescues = System.Array.Empty<GardenRescueData>();
             var run = new GardenEncounter(data);
-            var controls = new LanePilot(bomb: true);
+            var controls = new LanePilot(bomb: true, dodge: run, approach: Pilot().Open(stage.stageId));
             while (!run.Cleared && run.Hearts > 0 && run.Tick < 12000) run.Step(controls);
             Assert.That(run.Cleared, Is.True, $"Stopped at tick {run.Tick} with {run.Hearts} hearts and {run.BossHealth} boss health.");
             Assert.That((run.Power, run.Charges, run.Kittens), Is.EqualTo((1, 0, 0)));
+        }
+
+        /// <summary>A parked pilot sees a stable warning lane for 48 ticks and takes one hit as each rail fires.</summary>
+        [Test]
+        public void WardenPunishesStayingInTheMarkedLane()
+        {
+            var boss = Stage("ChromeCanyon").Load().waves.Last();
+            boss.tick = 0;
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { boss } });
+            var controls = new LanePilot(bomb: false);
+            int warned = 0, hits = 0;
+            while (run.Tick < 1000 && run.Hearts > 0)
+            {
+                run.Step(controls);
+                var warden = run.Flowers.Single();
+                if (warden.RailLaneY.HasValue && !warden.RailLive)
+                {
+                    Assert.That(warden.RailLaneY, Is.EqualTo(360f));
+                    Assert.That(run.Hint, Is.EqualTo(CanyonHint.DodgeRail));
+                    warned++;
+                }
+                if (run.Events.Any(evt => evt.Cue == Cue.Hurt))
+                {
+                    Assert.That(warden.RailLive, Is.True);
+                    Assert.That(warned, Is.EqualTo(GardenTuning.RailChargeTicks));
+                    warned = 0;
+                    hits++;
+                }
+            }
+            Assert.That(hits, Is.EqualTo(3));
         }
 
         /// <summary>Collects the cyan courier's drop and spends one charge to clear both batteries in the foundry.</summary>
@@ -132,12 +166,14 @@ namespace SpaceGirl.Tests
             int formation = data.waves.Single(w => w.id == "low-battery-b").tick;
             int courier = data.waves.Single(w => w.id == "cyan-courier").tick;
             var run = new GardenEncounter(data);
-            var controls = new LanePilot(bomb: false, releaseTick: formation + 30);
+            var controls = new LanePilot(bomb: false, releaseTick: formation + 80);
             var defeated = new List<string>();
-            bool collected = false, released = false;
-            while (run.Hearts > 0 && run.Tick < formation + 160)
+            bool collected = false, released = false, sawCollect = false, sawRelease = false;
+            while (run.Hearts > 0 && run.Tick < formation + 220)
             {
                 run.Step(controls);
+                sawCollect |= run.Hint == CanyonHint.CollectCyan;
+                sawRelease |= run.Hint == CanyonHint.ReleaseGroundwave;
                 foreach (var evt in run.Events)
                 {
                     if (evt.Cue == Cue.Power && evt.Source == "Groundwave" && run.Tick > courier) collected = true;
@@ -145,7 +181,7 @@ namespace SpaceGirl.Tests
                     if (released && evt.Cue == Cue.Burst) defeated.Add(evt.Source);
                 }
             }
-            Assert.That(collected, Is.True);
+            Assert.That(sawCollect && collected && sawRelease && released, Is.True);
             Assert.That(defeated, Is.EquivalentTo(new[] { "low-battery-a", "low-battery-b" }));
         }
 
@@ -153,17 +189,32 @@ namespace SpaceGirl.Tests
         {
             private readonly bool bomb;
             private readonly int releaseTick;
+            private readonly GardenEncounter dodge;
+            private readonly IFlightInput approach;
 
-            /// <summary>Holds the entry lane with a chosen secondary weapon and optional single Prism release.</summary>
-            internal LanePilot(bool bomb, int releaseTick = -1)
+            /// <summary>Configures the normal weapon buttons and an optional approach route and reactive boss dodge.</summary>
+            internal LanePilot(bool bomb, int releaseTick = -1, GardenEncounter dodge = null, IFlightInput approach = null)
             {
                 this.bomb = bomb;
                 this.releaseTick = releaseTick;
+                this.dodge = dodge;
+                this.approach = approach;
             }
 
             /// <inheritdoc/>
-            public FlightCommand ReadTick(int tick) =>
-                new FlightCommand(default, fire: tick >= 20, bomb: bomb && tick >= 20, release: tick == releaseTick);
+            public FlightCommand ReadTick(int tick)
+            {
+                float y = 0;
+                if (dodge?.Flowers.FirstOrDefault(flower => flower.Boss) is IFlowerView warden)
+                {
+                    float goal = warden.RailLaneY is float lane ? lane + (lane <= 360 ? 35 : -35) : 358;
+                    float distance = goal - dodge.Torso.Y;
+                    if (System.Math.Abs(distance) > 4) y = System.Math.Sign(distance);
+                }
+                else if (approach != null) return approach.ReadTick(tick);
+                return new FlightCommand(new System.Numerics.Vector2(0, y), fire: tick >= 20,
+                    bomb: bomb && tick >= 20, release: tick == releaseTick);
+            }
         }
 
         private sealed class EquippedPilot : IGardenReadout

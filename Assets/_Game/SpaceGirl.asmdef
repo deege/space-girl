@@ -1,4 +1,4 @@
 {
     "name": "SpaceGirl",
-    "references": ["Unity.InputSystem"]
+    "references": ["SpaceGirl.Persistence", "Unity.InputSystem", "UnityEngine.UI"]
 }

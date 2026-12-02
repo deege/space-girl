@@ -3,12 +3,11 @@ using System.Collections;
 using System.IO;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UIElements;
 
 namespace SpaceGirl
 {
     /// <summary>Owns scene adapters and the active Garden run for the player and development routes.</summary>
-    [RequireComponent(typeof(UIDocument), typeof(Camera))]
+    [RequireComponent(typeof(Camera))]
     internal sealed class GardenGame : MonoBehaviour
     {
         [SerializeField, Tooltip("Gameplay bindings. Menu navigation uses the project's UI actions.")]
@@ -19,9 +18,13 @@ namespace SpaceGirl
         private TextAsset shortStage;
         [SerializeField, Tooltip("Development-only Prism experiment in the same Garden playfield.")]
         private TextAsset prismTest;
+        [SerializeField, Tooltip("Canvas that presents the campaign menus and flight HUD.")]
+        private GardenMenu menuView;
         [SerializeField] private GardenArt art;
         [SerializeField] private GardenClips clips;
 
+        // Tests supply an isolated slot before Start. A standalone player uses its local profile.
+        internal IRunSaveStore SaveStore { private get; set; }
         private IGardenControls input;
         private IFlightInput pilot;
         private FlightReplay replay;
@@ -35,6 +38,8 @@ namespace SpaceGirl
         private GardenStageData activeStage, shortStageData, prismTestData;
         private IGardenRun run;
         private bool flying;
+        /// <summary>Current simulation tick while flying. Menus and the completed stage have no active flight clock.</summary>
+        internal int? FlightTick => flying ? run.World.Tick : null;
         private bool captureSceneryJoins;
         private int nextSceneryCapture;
         private static readonly int[] SceneryOffsets = { -160, 0, 160 };
@@ -46,7 +51,8 @@ namespace SpaceGirl
         /// <summary>Loads the authored routes, wires the scene adapters, and opens the main menu.</summary>
         private void Start()
         {
-            var document = GetComponent<UIDocument>();
+            string scratch = Debug.isDebugBuild ? Environment.GetEnvironmentVariable("SPACE_GIRL_SAVE_DIRECTORY") : null;
+            SaveStore ??= new EasySaveRunStore(string.IsNullOrEmpty(scratch) ? Application.persistentDataPath : scratch);
             stageData = campaign[0].Load();
             var args = Environment.GetCommandLineArgs();
             if (Debug.isDebugBuild && Array.IndexOf(args, "-sg-scenery-tour") >= 0)
@@ -75,7 +81,7 @@ namespace SpaceGirl
             prismTestData = prismTest ? JsonUtility.FromJson<GardenStageData>(prismTest.text) : null;
             activeStage = stageData;
             input = new GardenInput(controls);
-            menu = new GardenMenu(document);
+            menu = menuView;
             field = new GardenField(GetComponent<Camera>(), art, campaign[0].scenery);
             sound = new GardenAudio(gameObject, clips);
             Resize();
@@ -90,10 +96,46 @@ namespace SpaceGirl
             sound.Section(null);
             run = null;
             field.Attract(campaign[0].scenery);
-            menu.MainMenu(StartGarden,
+            Action resume = null;
+            string slotMessage = null;
+            if (!sceneryTour)
+            {
+                try
+                {
+                    var save = SaveStore.Load();
+                    if (save != null)
+                    {
+                        int index = Array.FindIndex(campaign, stage => stage.stageId == save.stageId);
+                        if (index > 0 && StageEntry.TryRestore(save, out var entry) && HasValidAllies(index, entry.Kittens))
+                        {
+                            resume = () => EnterStage(index, entry);
+                            slotMessage = $"Continue  •  {campaign[index].title}";
+                        }
+                        else slotMessage = "This checkpoint is incompatible. Play starts a new campaign.";
+                    }
+                }
+                catch (Exception error)
+                {
+                    Debug.LogWarning($"Could not load the campaign checkpoint: {error.Message}");
+                    slotMessage = "Checkpoint unreadable. Play starts a new campaign.";
+                }
+            }
+            menu.MainMenu(StartGarden, resume, slotMessage,
                 Debug.isDebugBuild && shortStageData != null ? StartShortGarden : null,
                 Debug.isDebugBuild && prismTestData != null ? StartPrismTest : null,
                 Application.Quit);
+        }
+
+        /// <summary>Checks the saved allies against the rescue capacity of the stages already cleared.</summary>
+        private bool HasValidAllies(int destination, int kittens)
+        {
+            int capacity = 0;
+            for (int index = 0; index < destination; index++)
+            {
+                int cap = campaign[index].Load().kittenCap;
+                capacity = Math.Max(capacity, cap > 0 ? cap : 3);
+            }
+            return kittens <= capacity;
         }
 
         /// <summary>Starts a fresh run on the full Midnight Garden route.</summary>
@@ -119,9 +161,16 @@ namespace SpaceGirl
         private void NextStage()
         {
             if (flying || !campaignRun || !run.Cleared || stageIndex + 1 >= campaign.Length) return;
-            stageEntry = run.Result.Exit;
-            stageIndex++;
-            activeStage = campaign[stageIndex].Load();
+            EnterStage(stageIndex + 1, run.Result.Exit);
+        }
+
+        /// <summary>Starts Next Level or Continue from the same entrance snapshot and resets the retry point.</summary>
+        private void EnterStage(int index, StageEntry entry)
+        {
+            campaignRun = true;
+            stageEntry = entry;
+            stageIndex = index;
+            activeStage = campaign[index].Load();
             NewRun();
         }
 
@@ -176,9 +225,28 @@ namespace SpaceGirl
         {
             StopFlight();
             bool hasNext = run.Cleared && campaignRun && stageIndex + 1 < campaign.Length;
-            if (pilot != input) Debug.Log($"Replay result {campaign[stageIndex].stageId} clear={run.Cleared} tick={run.World.Tick} score={run.Score} hits={run.Result.HitsTaken}.");
-            menu.Results(run.Result, run.Cleared, hasNext ? campaign[stageIndex + 1].title : null,
-                hasNext ? NextStage : null, NewRun, MainMenu);
+            if (pilot != input) Debug.Log($"Replay result {campaign[stageIndex].stageId} clear={run.Cleared} tick={run.World.Tick} score={run.Score} hits={run.Result.Level.HitsTaken}.");
+            string saveMessage = null;
+            if (campaignRun && run.Cleared)
+            {
+                try
+                {
+                    if (hasNext)
+                    {
+                        SaveStore.Save(run.Result.Exit.Checkpoint(campaign[stageIndex + 1].stageId));
+                        saveMessage = "Checkpoint saved • Continue resumes here after quitting.";
+                    }
+                    else SaveStore.Clear();
+                }
+                catch (Exception error)
+                {
+                    Debug.LogWarning($"Could not update the campaign checkpoint: {error.Message}");
+                    saveMessage = hasNext ? "Checkpoint save failed. Next Level is available in this session."
+                        : "Could not remove the previous checkpoint.";
+                }
+            }
+            menu.Results(run.Result, run.Cleared, campaignRun, campaign[stageIndex].title, hasNext ? campaign[stageIndex + 1].title : null,
+                hasNext ? NextStage : null, NewRun, MainMenu, hasNext ? Application.Quit : null, saveMessage);
         }
 
         /// <summary>Fits the world camera and UI frame to the current window.</summary>

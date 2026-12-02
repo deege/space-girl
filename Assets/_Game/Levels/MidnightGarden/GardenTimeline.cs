@@ -22,7 +22,7 @@ namespace SpaceGirl
     internal sealed class Wave
     {
         public string id, enemy, attack, phaseTitle;
-        public bool boss, rooted;
+        public bool boss, rooted, groundwaveTarget;
         public int tick, y, speed, sway, firstVolley, repeat, lifetime;
         public bool prism;
         public string prismColor;
