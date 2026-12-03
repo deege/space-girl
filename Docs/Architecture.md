@@ -28,7 +28,9 @@ A clear freezes the stage result and presents it for review. Next Level copies t
 
 Boot commits a versioned `RunCheckpoint` at a non-final campaign clear. Continue resolves its stable stage ID against the campaign catalog and uses the same stage-entry code as Next Level. The record contains score, remaining hearts, Power, Prism kind and stock, and surviving kittens. Combat and UI depend on game-owned types. `IRunSaveStore` owns loading, saving and clearing a single slot. Its Easy Save adapter writes to a staging file alongside the slot and replaces the previous checkpoint after serialization succeeds. Version-one checkpoints retain their score and loadout. Results mark their missing historical counters with a dash. An unsupported record or unknown stage leaves Play available. A save error is reported on results so the player can still advance in the current session.
 
-A live Campaign run has a stable ID that survives retry and a version-three checkpoint. Each stage stores its first confirmed clear for that ID, including score, active ticks, defeats, hits, and rescues. First Light is awarded once per profile for clearing Midnight Garden. The same atomic write saves the ledger and next entrance. The finale removes the entrance and leaves the ledger in `Campaign.es3`. Older checkpoints still resume gameplay. Start a fresh Campaign to earn local records when the checkpoint predates run IDs. Practice, demos, and development routes stay outside the ledger.
+A live Campaign run has a stable ID that survives retry and stage-boundary resume. Each stage stores its first confirmed clear for that ID, including score, active ticks, defeats, hits, rescues and weapon accuracy. First Light is awarded once per profile for clearing Midnight Garden. The same atomic write saves the ledger and next entrance. The finale removes the entrance and leaves the ledger in `Campaign.es3`. Older checkpoints still resume gameplay. Start a fresh Campaign to earn local records when the checkpoint predates run IDs. Practice, demos, and development routes stay outside the ledger.
+
+Fire and Ground Bomb count an actual discharge after cooldown, then credit it once when any of its projectiles damages an enemy. Retry starts new stage counters and preserves eligible totals from the stage entrance. Version-four checkpoints carry the sum of hits and discharges, so campaign accuracy is calculated across shots. Version-three and older checkpoints preserve their existing data and show dashes for cumulative accuracy. Earlier clear records retain their original stats.
 
 ## Practice
 
@@ -47,7 +49,7 @@ Practice uses the same stage asset and simulation as Campaign. Each stage define
 
 Review pacing across the five stages and both Hollow Sun phases with the existing transition tests and controller route. Keep Prism capacity, kitten loss, and Continue equipment rules adjustable until those reviews settle them.
 
-Extend the local clear ledger with weapon accuracy and confirmed award sources after their counting rules are tested. Evaluate additional achievements from eligible Campaign outcomes. Put Steam achievement and leaderboard delivery behind separate adapters so an offline retry can use the same local record. Final ranking rules and demo eligibility still need a product decision.
+Extend the local clear ledger with confirmed award sources after their counting rules are tested. Evaluate additional achievements from eligible Campaign outcomes. Put Steam achievement and leaderboard delivery behind separate adapters so an offline retry can use the same local record. Final ranking rules and demo eligibility still need a product decision.
 
 ## Change and verification rules
 

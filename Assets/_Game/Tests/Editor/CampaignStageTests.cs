@@ -140,7 +140,7 @@ namespace SpaceGirl.Tests
                 Assert.That(run.Hearts, Is.EqualTo(entry.Hearts));
                 Assert.That(run.Result.ScoreEarned, Is.Zero);
                 int emptyTicks = 0, longestGap = 0, visibleTicks = 0;
-                int kills = 0, sections = 0, hits = 0, bossKills = 0, phases = 0;
+                int kills = 0, sections = 0, hits = 0, bossKills = 0, phases = 0, fired = 0, bombed = 0;
                 while (run.Tick < 20000 && !run.Cleared && run.Hearts > 0)
                 {
                     run.Step(controls);
@@ -162,6 +162,8 @@ namespace SpaceGirl.Tests
                         }
                         if (evt.Cue == Cue.Hurt) hits++;
                         if (evt.Cue == Cue.Section) sections++;
+                        if (evt.Cue == Cue.Fire) fired++;
+                        if (evt.Cue == Cue.Bomb) bombed++;
                     }
                 }
                 var stats = run.Result;
@@ -183,7 +185,11 @@ namespace SpaceGirl.Tests
                 Assert.That(stats.ScoreEarned, Is.EqualTo(run.Score - entry.Score));
                 Assert.That(stats.ScoreEarned, Is.Positive);
                 Assert.That(stats.Level.Ticks, Is.EqualTo(run.Tick));
+                var accuracy = stats.Level.Accuracy.Value;
+                Assert.That(accuracy.IsValid(), Is.True);
+                Assert.That((accuracy.fireFired, accuracy.bombsFired), Is.EqualTo(((long)fired, (long)bombed)));
                 var retry = new GardenEncounter(data, entry);
+                Assert.That(retry.Result.Level.Accuracy, Is.EqualTo(default(WeaponAccuracy)));
                 Assert.That((retry.Score, retry.Hearts, retry.Result.Level.EnemiesDefeated, retry.Tick),
                     Is.EqualTo((entry.Score, entry.Hearts, 0L, 0)));
                 var expected = entry.History.Value.Plus(stats.Level);

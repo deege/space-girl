@@ -49,7 +49,8 @@ namespace SpaceGirl.Tests
                 var levelRows = Label("levelStats").text.Split('\n');
                 var campaignRows = Label("campaignStats").text.Split('\n');
                 Assert.That(Label("campaignStats").isActiveAndEnabled, Is.True);
-                Assert.That(campaignRows.Length, Is.EqualTo(6));
+                Assert.That(campaignRows.Length, Is.EqualTo(8));
+                Assert.That(levelRows[6], Does.Contain("%"));
                 if (index == 0)
                 {
                     Assert.That(campaignRows.Skip(1), Is.EqualTo(levelRows.Skip(1)));
@@ -75,6 +76,7 @@ namespace SpaceGirl.Tests
             var ledger = ((ICampaignProgressStore)campaignStore).LoadLedger();
             Assert.That(ledger.clears.Select(clear => clear.stageId), Is.EqualTo(tracks.Select(track => track.stageId)));
             Assert.That(ledger.clears.Select(clear => clear.runId).Distinct().Count(), Is.EqualTo(1));
+            Assert.That(ledger.clears.All(clear => clear.hasWeaponAccuracy && clear.accuracy.IsValid()), Is.True);
             Assert.That(ledger.unlocked, Is.EqualTo(new[] { CampaignClearLedger.FirstLight }));
         }
 

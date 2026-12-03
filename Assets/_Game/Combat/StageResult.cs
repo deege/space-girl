@@ -4,25 +4,28 @@ namespace SpaceGirl
     internal readonly struct FlightStats
     {
         internal readonly long Ticks, EnemiesDefeated, HitsTaken, Rescues;
+        internal readonly WeaponAccuracy? Accuracy;
 
         /// <summary>Records the simulation counters at a level boundary.</summary>
-        internal FlightStats(long ticks, long enemies, long hits, long rescues)
+        internal FlightStats(long ticks, long enemies, long hits, long rescues, WeaponAccuracy? accuracy = null)
         {
             Ticks = ticks;
             EnemiesDefeated = enemies;
             HitsTaken = hits;
             Rescues = rescues;
+            Accuracy = accuracy;
         }
 
         /// <summary>Combines a completed level with the totals recorded on entry.</summary>
         internal FlightStats Plus(FlightStats level) => new FlightStats(Ticks + level.Ticks,
-            EnemiesDefeated + level.EnemiesDefeated, HitsTaken + level.HitsTaken, Rescues + level.Rescues);
+            EnemiesDefeated + level.EnemiesDefeated, HitsTaken + level.HitsTaken, Rescues + level.Rescues,
+            level.Accuracy is WeaponAccuracy accuracy ? Accuracy?.Plus(accuracy) : null);
     }
 
     /// <summary>Campaign state at a stage entrance. Retry reuses this value and Play starts a new one.</summary>
     internal readonly struct StageEntry
     {
-        internal static StageEntry Starter => new StageEntry(0, 3, 1, null, 0, 0, new FlightStats());
+        internal static StageEntry Starter => new StageEntry(0, 3, 1, null, 0, 0, new FlightStats(0, 0, 0, 0, default(WeaponAccuracy)));
         internal readonly int Score, Hearts, Power, Charges, Kittens;
         internal readonly FlightStats? History;
         internal readonly PrismKind? ChargeKind;
@@ -50,7 +53,8 @@ namespace SpaceGirl
             power = Power, chargeKind = ChargeKind?.ToString(), charges = Charges, kittens = Kittens,
             missingHistory = !History.HasValue, ticks = History.GetValueOrDefault().Ticks,
             enemiesDefeated = History.GetValueOrDefault().EnemiesDefeated, hitsTaken = History.GetValueOrDefault().HitsTaken,
-            rescues = History.GetValueOrDefault().Rescues
+            rescues = History.GetValueOrDefault().Rescues,
+            hasWeaponAccuracy = History?.Accuracy != null, accuracy = History?.Accuracy ?? default
         };
 
         /// <summary>Validates the saved loadout before allowing it into a new encounter.</summary>
@@ -73,7 +77,10 @@ namespace SpaceGirl
             if (save.version >= 2 && !save.missingHistory)
             {
                 if (save.ticks < 0 || save.enemiesDefeated < 0 || save.hitsTaken < 0 || save.rescues < 0) return false;
-                history = new FlightStats(save.ticks, save.enemiesDefeated, save.hitsTaken, save.rescues);
+                bool hasAccuracy = save.version >= 4 && save.hasWeaponAccuracy;
+                if (hasAccuracy && !save.accuracy.IsValid()) return false;
+                history = new FlightStats(save.ticks, save.enemiesDefeated, save.hitsTaken, save.rescues,
+                    hasAccuracy ? save.accuracy : null);
             }
             entry = new StageEntry(save.score, save.hearts, save.power, kind, save.charges, save.kittens, history);
             return true;

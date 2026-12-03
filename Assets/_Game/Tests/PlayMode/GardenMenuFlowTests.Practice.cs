@@ -99,6 +99,7 @@ namespace SpaceGirl.Tests
             yield return FlyWithGamepad(Game.GetComponent<GardenGame>(), track, true);
             Assert.That(Label("kicker").text, Is.EqualTo("PRACTICE CLEAR · NORMAL"));
             Assert.That(Label("levelStats").text, Does.Contain("This level"));
+            Assert.That(Label("levelStats").text.Split('\n')[6], Does.Contain("%"));
             Assert.That(Label("campaignStats").isActiveAndEnabled, Is.False);
             SaveFrame("practice-clear");
             // Release held Fire (also menu Submit) before pressing it again on results.

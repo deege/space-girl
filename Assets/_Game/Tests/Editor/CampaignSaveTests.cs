@@ -36,6 +36,7 @@ namespace SpaceGirl.Tests
             record.ticks = 16094;
             record.enemiesDefeated = 18;
             record.hitsTaken = record.rescues = 1;
+            record.accuracy = new WeaponAccuracy { fireFired = 12, fireHits = 8, bombsFired = 3, bombHits = 1 };
             first.Save(record);
             IRunSaveStore reopened = new EasySaveRunStore(directory);
             var saved = reopened.Load();
@@ -43,7 +44,7 @@ namespace SpaceGirl.Tests
             Assert.That(StageEntry.TryRestore(saved, out var entry), Is.True);
             Assert.That((entry.Score, entry.Hearts, entry.Power, entry.ChargeKind, entry.Charges, entry.Kittens),
                 Is.EqualTo((7450, 2, 3, (PrismKind?)PrismKind.Groundwave, 2, 1)));
-            Assert.That(entry.History.Value, Is.EqualTo(new FlightStats(16094, 18, 1, 1)));
+            Assert.That(entry.History.Value, Is.EqualTo(new FlightStats(16094, 18, 1, 1, record.accuracy)));
             reopened.Clear();
             reopened.Clear();
             Assert.That(first.Load(), Is.Null);
@@ -60,6 +61,20 @@ namespace SpaceGirl.Tests
             Assert.That(entry.Score, Is.EqualTo(7450));
             Assert.That(entry.History, Is.Null);
             Assert.That(entry.Checkpoint("next").missingHistory, Is.True);
+        }
+
+        /// <summary>Preserves prior flight totals, leaving campaign accuracy unavailable when earlier stages predate it.</summary>
+        [Test]
+        public void VersionThreeCheckpointLeavesEarlierAccuracyUnknown()
+        {
+            var record = StageEntry.Starter.Checkpoint("chrome-canyon");
+            record.version = 3;
+            record.ticks = 600;
+            Assert.That(StageEntry.TryRestore(record, out var entry), Is.True);
+            var level = new FlightStats(300, 1, 0, 0, new WeaponAccuracy { fireFired = 2, fireHits = 1 });
+            var campaign = entry.History.Value.Plus(level);
+            Assert.That(campaign.Ticks, Is.EqualTo(900));
+            Assert.That(campaign.Accuracy, Is.Null);
         }
 
         /// <summary>An interrupted staging write cannot replace the last complete entrance.</summary>
@@ -96,6 +111,8 @@ namespace SpaceGirl.Tests
             entrance.runId = identity.Id;
             entrance.recordsEligible = true;
             var garden = Clear(identity, "midnight-garden", 900);
+            garden.hasWeaponAccuracy = true;
+            garden.accuracy = new WeaponAccuracy { fireFired = 176, fireHits = 91, bombsFired = 30, bombHits = 2 };
             Assert.That(store.RecordClear(garden, entrance), Is.True);
 
             var reopened = new EasySaveRunStore(directory);
@@ -103,6 +120,8 @@ namespace SpaceGirl.Tests
             Assert.That((restored.Id, restored.Eligible), Is.EqualTo((identity.Id, true)));
             Assert.That(reopened.RecordClear(Clear(restored, "midnight-garden", 1000), entrance), Is.False);
             Assert.That(reopened.LoadLedger().clears[0].score, Is.EqualTo(900));
+            Assert.That(reopened.LoadLedger().clears[0].hasWeaponAccuracy, Is.True);
+            Assert.That(reopened.LoadLedger().clears[0].accuracy, Is.EqualTo(garden.accuracy));
             Assert.That(reopened.RecordClear(Clear(restored, "inside-the-prism", 6000), null), Is.False);
 
             var completed = new EasySaveRunStore(directory);

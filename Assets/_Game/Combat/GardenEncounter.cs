@@ -31,9 +31,12 @@ namespace SpaceGirl
         private readonly List<GardenIsland> islands = new List<GardenIsland>();
         private readonly List<GardenRescue> rescues = new List<GardenRescue>();
         private readonly List<GardenEvent> events = new List<GardenEvent>();
+        private readonly HashSet<int> successfulDischarges = new();
         private readonly StageEntry entrance;
         private readonly float volleyIntervalScale;
         private int defeated, hitsTaken, collectedRescues;
+        private int dischargeCount;
+        private WeaponAccuracy accuracy;
         private int nextFire, nextBomb, nextKittenFire, protectedUntil;
         private int lastPrismCycleTick = -1;
         private int pulseStarted = -1;
@@ -70,7 +73,7 @@ namespace SpaceGirl
             middleRate = Math.Max(.35f, stage.sections is { Length: > 0 } ? stage.sections[0].landmarkRate : .4f);
         }
 
-        public StageResult Result => new StageResult(this, entrance, new FlightStats(Tick, defeated, hitsTaken, collectedRescues));
+        public StageResult Result => new StageResult(this, entrance, new FlightStats(Tick, defeated, hitsTaken, collectedRescues, accuracy));
         public IGardenWorldView World => this;
         public IReadOnlyList<IFlowerView> Flowers { get; }
         public IReadOnlyList<IShotView> Shots { get; }
@@ -174,25 +177,28 @@ namespace SpaceGirl
             if (command.Fire && Tick >= nextFire)
             {
                 nextFire = Tick + GardenTuning.FireCadence;
+                int discharge = ++dischargeCount;
+                accuracy.fireFired++;
                 if (Power == 1)
-                    Bolt(muzzle, GardenTuning.Power1Damage);
+                    Bolt(muzzle, GardenTuning.Power1Damage, discharge);
                 else if (Power == 2)
                 {
-                    Bolt(muzzle - new Vector2(0, 5), GardenTuning.Power2BoltDamage);
-                    Bolt(muzzle + new Vector2(0, 5), GardenTuning.Power2BoltDamage);
+                    Bolt(muzzle - new Vector2(0, 5), GardenTuning.Power2BoltDamage, discharge);
+                    Bolt(muzzle + new Vector2(0, 5), GardenTuning.Power2BoltDamage, discharge);
                 }
                 else
                 {
-                    Bolt(muzzle, GardenTuning.Power3CenterDamage);
-                    Bolt(muzzle - new Vector2(0, 7), GardenTuning.Power3SideDamage, -105);
-                    Bolt(muzzle + new Vector2(0, 7), GardenTuning.Power3SideDamage, 105);
+                    Bolt(muzzle, GardenTuning.Power3CenterDamage, discharge);
+                    Bolt(muzzle - new Vector2(0, 7), GardenTuning.Power3SideDamage, discharge, -105);
+                    Bolt(muzzle + new Vector2(0, 7), GardenTuning.Power3SideDamage, discharge, 105);
                 }
                 CueAt(Cue.Fire, muzzle, "hand");
             }
             if (command.Bomb && Tick >= nextBomb)
             {
                 nextBomb = Tick + GardenTuning.BombCadence;
-                shots.Add(new Shot(ShotKind.Bomb, muzzle, new Vector2(370, 110), GardenTuning.BombDamage, "ground-bomb"));
+                accuracy.bombsFired++;
+                shots.Add(new Shot(ShotKind.Bomb, muzzle, new Vector2(370, 110), GardenTuning.BombDamage, "ground-bomb", ++dischargeCount));
                 CueAt(Cue.Bomb, muzzle, "ground-bomb");
             }
             if (command.Fire && Kittens > 0 && Tick >= nextKittenFire)
@@ -210,8 +216,8 @@ namespace SpaceGirl
         }
 
         /// <summary>Emits a forward bolt with the damage and spread for the current Power tier.</summary>
-        private void Bolt(Vector2 position, int damage, float verticalSpeed = 0) =>
-            shots.Add(new Shot(ShotKind.Bolt, position, new Vector2(840, verticalSpeed), damage, "forward-fire"));
+        private void Bolt(Vector2 position, int damage, int discharge, float verticalSpeed = 0) =>
+            shots.Add(new Shot(ShotKind.Bolt, position, new Vector2(840, verticalSpeed), damage, "forward-fire", discharge));
 
         /// <summary>Identifies hostile projectiles inside the visible playfield.</summary>
         private static bool VisibleHostile(Shot shot) => shot.Kind == ShotKind.Seed &&
@@ -481,6 +487,11 @@ namespace SpaceGirl
                 if (shot.Kind == ShotKind.Groundwave) radius += 26;
                 if (!Overlaps(shot.Position, flower.Position, radius)) continue;
                 Damage(flower, shot.Damage);
+                if (shot.DischargeId != 0 && successfulDischarges.Add(shot.DischargeId))
+                {
+                    if (bomb) accuracy.bombHits++;
+                    else accuracy.fireHits++;
+                }
                 if (flower.Health <= 0) flowers.RemoveAt(i);
                 if (shot.Kind == ShotKind.Lance || shot.Kind == ShotKind.Groundwave)
                     shot.HitTargets.Add(flower);

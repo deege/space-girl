@@ -110,20 +110,22 @@ namespace SpaceGirl
     {
         public ShotKind Kind { get; }
         internal readonly int Damage;
+        internal readonly int DischargeId;
         internal readonly string Source;
         internal Vector2 Position, Velocity;
         Vector2 IGardenActorView.Position => Position;
         Vector2 IShotView.Velocity => Velocity;
         internal readonly HashSet<Flower> HitTargets = new HashSet<Flower>();
 
-        /// <summary>Creates a projectile with its playfield origin, velocity, damage, and source identity.</summary>
-        internal Shot(ShotKind kind, Vector2 position, Vector2 velocity, int damage, string source)
+        /// <summary>Creates a projectile with its origin, damage, and optional player weapon discharge ID.</summary>
+        internal Shot(ShotKind kind, Vector2 position, Vector2 velocity, int damage, string source, int dischargeId = 0)
         {
             Kind = kind;
             Position = position;
             Velocity = velocity;
             Damage = damage;
             Source = source;
+            DischargeId = dischargeId;
         }
     }
 

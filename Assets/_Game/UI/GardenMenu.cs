@@ -159,6 +159,7 @@ namespace SpaceGirl
             if (campaign) campaignStats.text = FormatStats("Campaign total", kit.Score, kit.History);
             string details = $"Power  {kit.Power} / 3    •    Hearts  {kit.Hearts} / 3    •    Kittens  {kit.Kittens}    •    Charges  {kit.Charges}";
             if (campaign && !kit.History.HasValue) details += "\nEarlier levels in this save recorded score only.";
+            else if (campaign && kit.History?.Accuracy == null) details += "\nEarlier levels in this save did not record weapon accuracy.";
             if (next != null) details += $"\nNext   {destination}";
             if (saveMessage != null) details += "\n" + saveMessage;
             string outcome = cleared ? (campaign && next == null ? "CAMPAIGN CLEAR" : "LEVEL CLEAR") : "FLIGHT ENDED";
@@ -170,10 +171,16 @@ namespace SpaceGirl
         private static string FormatStats(string heading, int points, FlightStats? counts)
         {
             string firstRows = $"<b>{heading}</b>\n{points:N0}";
-            if (counts is not FlightStats stats) return firstRows + "\n—\n—\n—\n—";
+            if (counts is not FlightStats stats) return firstRows + "\n—\n—\n—\n—\n—\n—";
             long seconds = stats.Ticks / GardenTuning.Hz;
-            return $"{firstRows}\n{seconds / 60}:{seconds % 60:00}\n{stats.EnemiesDefeated}\n{stats.HitsTaken}\n{stats.Rescues}";
+            string shots = stats.Accuracy is WeaponAccuracy accuracy
+                ? $"{FormatAccuracy(accuracy.fireHits, accuracy.fireFired)}\n{FormatAccuracy(accuracy.bombHits, accuracy.bombsFired)}"
+                : "—\n—";
+            return $"{firstRows}\n{seconds / 60}:{seconds % 60:00}\n{stats.EnemiesDefeated}\n{stats.HitsTaken}\n{stats.Rescues}\n{shots}";
         }
+
+        /// <summary>Shows successful discharges over all discharges and leaves unused weapons blank.</summary>
+        private static string FormatAccuracy(long hits, long fired) => fired == 0 ? "—" : $"{hits}/{fired} ({hits / (double)fired:P0})";
 
         /// <summary>Displays a menu, wires its choices and cancel action, and focuses the first button.</summary>
         private void Show(string eyebrow, string heading, string help, Action cancel,

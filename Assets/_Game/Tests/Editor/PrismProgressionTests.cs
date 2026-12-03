@@ -19,6 +19,56 @@ namespace SpaceGirl.Tests
             public FlightCommand ReadTick(int tick) => command(tick);
         }
 
+        /// <summary>Counts three damaging Power 3 bolts as one hit, a missed volley as zero, and a blocked repeat as no shot.</summary>
+        [Test]
+        public void SpreadAccuracyCountsEachDischargeOnce()
+        {
+            var run = new GardenEncounter(Stage(
+                AccuracyTarget(100, 420, 350), AccuracyTarget(100, 420, 323), AccuracyTarget(100, 420, 377)),
+                StageEntry.Practice(3, PrismKind.Power));
+            var route = new Route(t => new FlightCommand(Vector2.Zero, fire: t < 2 || t == 200));
+            while (run.Tick < 260 && !run.Cleared) run.Step(route);
+            Assert.That(run.Cleared, Is.True);
+            Assert.That(run.Result.Level.EnemiesDefeated, Is.EqualTo(3));
+            var accuracy = run.Result.Level.Accuracy.Value;
+            Assert.That((accuracy.fireFired, accuracy.fireHits, accuracy.bombsFired), Is.EqualTo((2L, 1L, 0L)));
+        }
+
+        /// <summary>Counts a bomb splash against both grounded targets once and treats an empty landing as a miss.</summary>
+        [Test]
+        public void BombAccuracyCountsSplashOnceAndKeepsMissedLanding()
+        {
+            var run = new GardenEncounter(Stage(AccuracyTarget(100, 640, 660, true), AccuracyTarget(100, 650, 640, true)));
+            var route = new Route(t => new FlightCommand(Vector2.Zero, bomb: t < 2 || t == 200));
+            int landings = 0;
+            while (run.Tick < 270 && !run.Cleared)
+            {
+                run.Step(route);
+                landings += run.Events.Count(evt => evt.Cue == Cue.Land);
+            }
+            Assert.That(run.Cleared, Is.True);
+            Assert.That(landings, Is.EqualTo(2));
+            Assert.That(run.Result.Level.EnemiesDefeated, Is.EqualTo(2));
+            var accuracy = run.Result.Level.Accuracy.Value;
+            Assert.That((accuracy.bombsFired, accuracy.bombHits, accuracy.fireFired), Is.EqualTo((2L, 1L, 0L)));
+        }
+
+        /// <summary>Checks that a kitten can defeat a target the player's only Fire discharge misses.</summary>
+        [Test]
+        public void KittenKillDoesNotCountAsAForwardHit()
+        {
+            var checkpoint = StageEntry.Starter.Checkpoint("midnight-garden");
+            checkpoint.kittens = 1;
+            Assert.That(StageEntry.TryRestore(checkpoint, out var entry), Is.True);
+            var run = new GardenEncounter(Stage(AccuracyTarget(0, 400, 380)), entry);
+            var route = new Route(t => new FlightCommand(Vector2.Zero, fire: t == 0));
+            while (run.Tick < 100 && !run.Cleared) run.Step(route);
+            Assert.That(run.Cleared, Is.True);
+            Assert.That(run.Result.Level.EnemiesDefeated, Is.EqualTo(1));
+            var accuracy = run.Result.Level.Accuracy.Value;
+            Assert.That((accuracy.fireFired, accuracy.fireHits, accuracy.bombsFired), Is.EqualTo((1L, 0L, 0L)));
+        }
+
         /// <summary>Collects two fixed green drops and checks the center and spread bolts at maximum Power.</summary>
         [Test]
         public void TwoLockedGreenDropsReachPowerThreeWithAThreeBoltMuzzle()
@@ -133,6 +183,7 @@ namespace SpaceGirl.Tests
         {
             var target = TargetWave(enemy, y);
             var run = Acquire(kind, target);
+            var accuracy = run.Result.Level.Accuracy;
             run.Step(new Route(t => new FlightCommand(Vector2.Zero, release: true)));
             bool destroyed = run.Events.Any(e => e.Cue == Cue.Burst && e.Source == target.id);
             while (!destroyed && run.Tick < 610 && run.Hearts > 0)
@@ -142,6 +193,7 @@ namespace SpaceGirl.Tests
             }
             Assert.That(destroyed, Is.True);
             Assert.That(run.Score, Is.GreaterThanOrEqualTo(100 + award));
+            Assert.That(run.Result.Level.Accuracy, Is.EqualTo(accuracy));
         }
 
         /// <summary>Checks that Spectrum Break removes hostile seeds and awards the per-seed score.</summary>
@@ -207,6 +259,15 @@ namespace SpaceGirl.Tests
 
         /// <summary>Creates a seeded encounter from the supplied waves in timeline order.</summary>
         private static GardenStageData Stage(params Wave[] waves) => new GardenStageData { seed = 1971, waves = waves };
+
+        /// <summary>Provides a one-hit target that enters quickly and waits at a fixed location during an accuracy test.</summary>
+        private static Wave AccuracyTarget(int tick, int x, int y, bool rooted = false) => new Wave
+        {
+            id = $"accuracy-{x}-{y}",
+            enemy = rooted ? "VelvetSnaptrap" : "PetalPunk",
+            tick = tick, holdX = x, y = y, speed = 600, health = 4, rooted = rooted,
+            firstVolley = 999, repeat = 999, lifetime = 500
+        };
 
         /// <summary>Defines a Prism-bearing flower that can be defeated before its first attack.</summary>
         private static Wave PrizeWave(int tick, bool locked) => new Wave

@@ -6,13 +6,15 @@ namespace SpaceGirl
     [Serializable]
     public sealed class RunCheckpoint
     {
-        public const int CurrentVersion = 3;
+        public const int CurrentVersion = 4;
         public int version;
         public string stageId;
         public int score, hearts, power, charges, kittens;
         public string chargeKind;
         public long ticks, enemiesDefeated, hitsTaken, rescues;
         public bool missingHistory;
+        public bool hasWeaponAccuracy;
+        public WeaponAccuracy accuracy;
         public string runId;
         public bool recordsEligible;
     }

@@ -120,6 +120,9 @@ namespace SpaceGirl.Tests
             Assert.That(impacts, Does.Contain(Cue.Terrain));
             Assert.That(impacts, Does.Contain(Cue.Land));
             Assert.That(run.Shots.Any(s => s.Kind == ShotKind.Bolt || s.Kind == ShotKind.Bomb), Is.False);
+            var accuracy = run.Result.Level.Accuracy.Value;
+            Assert.That((accuracy.fireFired, accuracy.fireHits, accuracy.bombsFired, accuracy.bombHits),
+                Is.EqualTo((1L, 0L, 1L, 0L)));
         }
 
         /// <summary>Verifies that an island between the torso and an enemy intercepts its hostile seed.</summary>
