@@ -15,6 +15,8 @@ namespace SpaceGirl
         private InputActionAsset controls;
         [SerializeField, Tooltip("Campaign stages in play order. Each owns its timeline, artwork, and boss name.")]
         private CampaignStage[] campaign;
+        [SerializeField, Tooltip("Set on the generated one-stage demo scene to isolate it from campaign progress.")]
+        private bool singleStageDemo;
         [SerializeField, Tooltip("Short verified Garden encounter retained as a development fallback.")]
         private TextAsset shortStage;
         [SerializeField, Tooltip("Development-only Prism experiment in the same Garden playfield.")]
@@ -38,7 +40,7 @@ namespace SpaceGirl
         private GardenStageData stageData;
         private StageEntry stageEntry;
         private int stageIndex;
-        private enum RunKind { Campaign, Practice, Development }
+        private enum RunKind { Campaign, Practice, Development, Demo }
         private RunKind runKind;
         private bool CampaignRun => runKind == RunKind.Campaign;
         private PracticeDifficulty difficulty;
@@ -68,32 +70,22 @@ namespace SpaceGirl
         {
             string scratch = Debug.isDebugBuild ? Environment.GetEnvironmentVariable("SPACE_GIRL_SAVE_DIRECTORY") : null;
             string directory = string.IsNullOrEmpty(scratch) ? Application.persistentDataPath : scratch;
+            if (singleStageDemo) directory = Path.Combine(directory, "Demo", campaign[0].stageId);
 #if UNITY_EDITOR
-            rehearsal = CanyonRehearsal.TakeLaunch();
+            if (!singleStageDemo) rehearsal = CanyonRehearsal.TakeLaunch();
             if (rehearsal != null)
             {
                 SaveStore = rehearsal;
                 PracticeStore = rehearsal;
             }
 #endif
-            SaveStore ??= new EasySaveRunStore(directory);
             DisplayStore ??= new EasySaveDisplayStore(directory);
             AudioStore ??= new EasySaveAudioStore(directory);
             BindingStore ??= new EasySaveBindingStore(directory);
-            PracticeStore ??= new EasySavePracticeStore(directory);
-            try
-            {
-                savedUnlocks.UnionWith(PracticeStore.Load());
-                reached.UnionWith(savedUnlocks);
-            }
-            catch (Exception error)
-            {
-                unlockMessage = "Previously saved Practice levels could not be loaded.";
-                Debug.LogWarning($"{unlockMessage} {error.Message}");
-            }
+            if (!singleStageDemo) LoadProgression(directory);
             stageData = campaign[0].Load();
             var args = Environment.GetCommandLineArgs();
-            if (Debug.isDebugBuild && Array.IndexOf(args, "-sg-scenery-tour") >= 0)
+            if (!singleStageDemo && Debug.isDebugBuild && Array.IndexOf(args, "-sg-scenery-tour") >= 0)
             {
                 sceneryTour = true;
                 stageData = new GardenStageData
@@ -144,6 +136,23 @@ namespace SpaceGirl
             MainMenu();
         }
 
+        /// <summary>Opens the campaign and Practice stores for the full player.</summary>
+        private void LoadProgression(string directory)
+        {
+            SaveStore ??= new EasySaveRunStore(directory);
+            PracticeStore ??= new EasySavePracticeStore(directory);
+            try
+            {
+                savedUnlocks.UnionWith(PracticeStore.Load());
+                reached.UnionWith(savedUnlocks);
+            }
+            catch (Exception error)
+            {
+                unlockMessage = "Previously saved Practice levels could not be loaded.";
+                Debug.LogWarning($"{unlockMessage} {error.Message}");
+            }
+        }
+
         /// <summary>Ends the current run and restores the Garden title screen.</summary>
         private void MainMenu()
         {
@@ -162,7 +171,7 @@ namespace SpaceGirl
             field.Attract(campaign[0].scenery);
             Action resume = null;
             string slotMessage = null;
-            if (!sceneryTour)
+            if (!sceneryTour && !singleStageDemo)
             {
                 try
                 {
@@ -186,10 +195,10 @@ namespace SpaceGirl
                     slotMessage = "Checkpoint unreadable. Play starts a new campaign.";
                 }
             }
-            menu.MainMenu(StartGarden, resume, slotMessage, ShowPractice,
+            menu.MainMenu(StartPlay, resume, slotMessage, singleStageDemo ? null : ShowPractice,
                 Debug.isDebugBuild && shortStageData != null ? StartShortGarden : null,
                 Debug.isDebugBuild && prismTestData != null ? StartPrismTest : null,
-                Application.Quit);
+                Application.Quit, singleStageDemo ? campaign[0].title : null);
         }
 
         /// <summary>Records a campaign arrival once and keeps the stage available this session if writing fails.</summary>
@@ -237,10 +246,19 @@ namespace SpaceGirl
             return kittens <= capacity;
         }
 
-        /// <summary>Starts a fresh run on the full Midnight Garden route.</summary>
-        private void StartGarden()
+        /// <summary>Starts the selected demo, the scenery tour, or a fresh campaign through the same Play action.</summary>
+        private void StartPlay()
         {
-            if (sceneryTour) StartRoute(stageData);
+            if (singleStageDemo)
+            {
+                stageIndex = 0;
+                activeStage = stageData;
+                stageEntry = campaign[0].PracticeEntry;
+                runKind = RunKind.Demo;
+                difficulty = PracticeDifficulty.Normal;
+                NewRun();
+            }
+            else if (sceneryTour) StartRoute(stageData);
             else EnterStage(0, StageEntry.Starter);
         }
 
@@ -285,7 +303,7 @@ namespace SpaceGirl
         {
             var stage = campaign[stageIndex];
             sound.StartPlaylist(stage.musicPlaylist);
-            pilot = (CampaignRun ? replay?.Open(stage.stageId) : null) ?? input;
+            pilot = (CampaignRun || runKind == RunKind.Demo ? replay?.Open(stage.stageId) : null) ?? input;
             bank = 0;
 #if UNITY_EDITOR
             if (rehearsal != null) run = rehearsal.Prepare(activeStage, stageEntry, out bank);

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+  <title>Switchyard Warden with deployed railguns</title>
+  <desc>The centre cannon and two warm outriggers read as three distinct firing points.</desc>
+  <g id="deployed-railguns" stroke="#273540" stroke-width="5" stroke-linejoin="round">
+    <path d="M79 69 46 26l15-11 51 27-8 31ZM81 111 46 152l15 13 51-26-8-31Z" fill="#708892"/>
+    <path d="M14 35h44l12 17-14 13H14L5 55V45Zm0 80h42l14 14-12 17H14L5 136v-11Z" fill="#805f58"/>
+    <path d="M103 50 147 16l14 17-22 48Zm0 80 44 34 14-17-22-48Z" fill="#83959a"/>
+  </g>
+  <path id="open-shell" d="M19 90l24-28 42-20 42 6 39 36-13 41-44 21-62-13Z" fill="#4f6471" stroke="#243540" stroke-width="6"/>
+  <path d="M34 78 62 58l42-6 34 17-45-4-40 24ZM42 115l47 8 36-6 15 4-34 17-54-8Z" fill="#a5b3b7"/>
+  <path d="M46 88 66 71l43-2 36 20-16 27-50 8-34-15Z" fill="#283941"/>
+  <path id="central-cannon" d="M17 81h52l19 9v13l-19 10H17l-8-8V90Z" fill="#b88360" stroke="#273941" stroke-width="4"/>
+  <path d="M15 89h17v16H15zm-5-42h13v9H10zm0 79h13v9H10z" fill="#ffcf94"/>
+  <circle cx="107" cy="96" r="19" fill="#29404b" stroke="#ccaa88" stroke-width="3"/>
+  <path d="M97 98l12-14 9 12-10 10Z" fill="#a6ffcf"/>
+</svg>

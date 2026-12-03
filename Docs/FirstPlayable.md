@@ -38,7 +38,7 @@ After each boss falls, the results screen names the level and compares **This le
 
 Canyon opens with Rivet Skimmers in **The Chrome Cut**. **Copper Viaduct** introduces high and low rail platforms, a rescue and a fixed cyan Groundwave courier. Collect the fixed cyan Prism and keep it until both rail batteries are visible ahead in **Switchback Foundry**. Press Y on Xbox, Triangle on PlayStation, or C on keyboard. If you miss the pickup, use Ground Bomb.
 
-In **The Switchyard**, an amber horizontal strip marks your current lane. The aim locks for 0.8 seconds. Move above or below the strip before it brightens, and wait for the beam to disappear before crossing back. Below half health the Warden adds flanking shots. Its defeat saves the entrance to Level 3 and opens the Canyon results with **Next Level** selected.
+In **The Switchyard**, an amber horizontal strip marks your current lane. The aim locks for 0.8 seconds. Move above or below the strip before it brightens, and wait for the beam to disappear before crossing back. Below half health the Warden deploys two visibly separate outer railguns and adds flanking shots. Its defeat saves the entrance to Level 3 and opens the Canyon results with **Next Level** selected.
 
 ### Edit the Canyon descent
 
@@ -96,6 +96,14 @@ Paths in the table are relative to `Assets/_Game/` unless they begin with `ArtSo
 In Prefab Mode, the Canvas opens on the title layout. To preview the HUD, hide **Menu overlay** and show **Flight HUD**. The presenter fills the labels and reuses the **Menu choice** button for each available action during play.
 
 ## Verify
+
+### Build a local one-stage demo
+
+Select a Campaign Stage asset in the Project window and choose **Space Girl → Build Selected Stage macOS Demo**. In batch mode use `-executeMethod SpaceGirl.Editor.DemoPlaytestBuild.BuildMac -sg-demo-stage <id> -sg-source-revision <commit>`. The stage IDs for the two initial demo checks are `midnight-garden` and `chrome-canyon`.
+
+Open `Builds/Demo/<id>/Space Girl Demo.app` and choose **Play**. The stage starts at its Normal Practice loadout and ends at its own results. The demo has its own settings directory and keeps no Campaign checkpoint or Practice unlocks. The build reports install size and writes `packed-assets.tsv` alongside the app after auditing the selected dependencies, other stage ownership folders, and loose StreamingAssets files.
+
+### Test the campaign
 
 In Test Runner, run the **SpaceGirl.EditorTests** Edit Mode assembly. Replay tests exercise tick-stamped movement and weapon commands, including hits, safe gaps, bomb kills and clean resets. Full-stage tests cover a starter-kit Solar Bloom clear, island contact and shot blocking, kitten support and loss, and continuous parallax over more than thirty screens. Prism tests exercise Power 3, charges and moving fire origins. The Input System fixture exercises keyboard and gamepad bindings with synthetic devices. Run **SpaceGirl.PlayModeTests** for the Boot → Play → Pause → Main Menu → Play route on both device types. The uGUI tests also exercise pointer clicks, Cancel and initial Continue focus. Campaign Edit Mode tests read the stage order from the Boot scene, clear all five bosses, check carryover and retry state, and spend one collected cyan charge against the two low batteries. Starter-weapon tests also clear Canyon and both Hollow Sun phases. The finale runs on Easy, Normal and Hard with no charges or kittens.
 

@@ -13,7 +13,7 @@ namespace SpaceGirl
         void SetSettings(IControlBindings bindings, IAudioSettings audio, IDisplaySettings display);
 
         /// <summary>Displays Play, the available development routes, and Quit in navigation order.</summary>
-        void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action shortGarden, Action prismTest, Action quit);
+        void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action shortGarden, Action prismTest, Action quit, string demoStage);
 
         /// <summary>Lists reached stages and lets the pilot choose a Practice difficulty before starting.</summary>
         void Practice(IReadOnlyList<CampaignStage> stages, Action<CampaignStage, PracticeDifficulty> start, Action back, string message);
@@ -94,18 +94,19 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action shortGarden, Action prismTest, Action quit)
+        public void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action shortGarden, Action prismTest, Action quit, string demoStage)
         {
             string help = ControlHelp();
             var options = new List<(string, Action)>();
             if (resume != null) options.Add(("Continue", resume));
             options.Add(("Play", play));
-            options.Add(("Practice", practice));
+            if (practice != null) options.Add(("Practice", practice));
             if (shortGarden != null) options.Add(("Short Garden", shortGarden));
             if (prismTest != null) options.Add(("Prism Test", prismTest));
-            options.Add(("Settings", () => Settings(() => MainMenu(play, resume, slotMessage, practice, shortGarden, prismTest, quit))));
+            options.Add(("Settings", () => Settings(() => MainMenu(play, resume, slotMessage, practice, shortGarden, prismTest, quit, demoStage))));
             options.Add(("Quit", quit));
-            Show("CAMPAIGN", "Space Girl", slotMessage == null ? help : slotMessage + "\n" + help, null, options);
+            string eyebrow = demoStage == null ? "CAMPAIGN" : $"DEMO · {demoStage.ToUpperInvariant()}";
+            Show(eyebrow, "Space Girl", slotMessage == null ? help : slotMessage + "\n" + help, null, options);
         }
 
         /// <inheritdoc/>

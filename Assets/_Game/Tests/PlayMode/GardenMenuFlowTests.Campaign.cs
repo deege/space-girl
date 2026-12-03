@@ -85,6 +85,7 @@ namespace SpaceGirl.Tests
             bool ocean = track.stageId == "sky-ocean";
             bool city = track.stageId == "electric-city";
             bool released = false, dodged = false, rescued = false, sawPatrol = false;
+            bool firstRailTell = false, armedRailTell = false;
             int index = -1;
             while (game.FlightTick is int tick)
             {
@@ -109,6 +110,21 @@ namespace SpaceGirl.Tests
                     if (!foundry.HasValue && tick >= 3440) { foundry = center; SaveFrame("foundry"); }
                     if (!arena.HasValue && tick >= 5520) arena = center;
                     if (arena.HasValue) Assert.That(center, Is.EqualTo(arena.Value), "Camera drifted during the Warden fight.");
+                    var warden = game.transform.Find("Midnight Garden/SwitchyardWarden");
+                    if (warden && rail.enabled && rail.color != Color.white)
+                    {
+                        string sprite = warden.GetComponent<SpriteRenderer>().sprite.name;
+                        if (!firstRailTell && sprite == "SwitchyardWarden")
+                        {
+                            firstRailTell = true;
+                            SaveFrame("warden-warning");
+                        }
+                        if (!armedRailTell && sprite == "SwitchyardWardenArmed")
+                        {
+                            armedRailTell = true;
+                            SaveFrame("warden-armed-warning");
+                        }
+                    }
                 }
                 if (!sawPatrol && tick >= 320)
                 {
@@ -144,6 +160,7 @@ namespace SpaceGirl.Tests
             Assert.That(foundry.Value.x, Is.GreaterThan(viaduct.Value.x));
             Assert.That(released, Is.True, "The gamepad north button must spend a Groundwave charge.");
             Assert.That(dodged, Is.True, "The pilot must leave a locked lane before the shot ends.");
+            Assert.That(firstRailTell && armedRailTell, Is.True, "Both Warden appearances must show a locked-lane warning.");
         }
 
         /// <summary>Saves a rendered test-player frame for visual review of the campaign flow.</summary>

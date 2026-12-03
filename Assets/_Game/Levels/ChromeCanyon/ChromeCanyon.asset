@@ -32,3 +32,4 @@ MonoBehaviour:
     flyer: {fileID: 21300000, guid: 5d7e5616bd96486996c07d107a910090, type: 3}
     turret: {fileID: 21300000, guid: 432cad9c764e47d0bc8e2c491563934b, type: 3}
     boss: {fileID: 21300000, guid: 676d1e3fffb54f48beecde8e803cf628, type: 3}
+    bossPhaseTwo: {fileID: 21300000, guid: 4a86dda52854400a8088c3248bf9a0ea, type: 3}
