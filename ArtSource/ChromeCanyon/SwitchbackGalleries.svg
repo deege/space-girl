@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <title>Switchback Foundry casting galleries</title>
+  <desc>Open central silhouette and two recessed casting bays. All shapes are decorative.</desc>
+  <defs>
+    <linearGradient id="recess" x2="0" y2="1">
+      <stop stop-color="#28323d"/><stop offset="1" stop-color="#533f43"/>
+    </linearGradient>
+    <g id="bay">
+      <path d="M0 350V107l37-73h171l38 73v243Z" fill="#3d424c"/>
+      <path d="M29 347V119l32-57h123l33 57v228Z" fill="url(#recess)"/>
+      <path d="M0 350V107l37-73h171l38 73v243M14 111l39-67h140l39 67" fill="none" stroke="#56515a" stroke-width="5"/>
+      <path d="m53 319 23-21h75l41 22v32H53zm15-40h111l-11-13H80z" fill="#735245" opacity=".56"/>
+      <path d="M53 128h141m-141 27h141m-141 28h141" fill="none" stroke="#454652" stroke-width="5"/>
+      <path d="M79 109v123m89-123v123" fill="none" stroke="#3c4350" stroke-width="7"/>
+    </g>
+  </defs>
+  <path d="M0 575h900v25H0zM32 521h240v22H32zm585 0h258v22H617z" fill="#313e48"/>
+  <path d="M42 188h264l49 39h179l52-39h275v15H586l-48 44H353l-51-44H42Z" fill="#474655"/>
+  <path d="M314 202H593M340 226l29-32m45 45 40-39m14 39 43-39m14 39 37-32" fill="none" stroke="#58505a" stroke-width="4"/>
+  <use href="#bay" transform="translate(42 179)"/>
+  <use href="#bay" transform="translate(610 153) scale(1.07)"/>
+  <path d="M151 540h94l-10 19h-94zm474 0h154l12 19H613z" fill="#68534d"/>
+  <path d="M134 567h124m366 0h171" stroke="#55565d" stroke-width="4" fill="none"/>
+</svg>

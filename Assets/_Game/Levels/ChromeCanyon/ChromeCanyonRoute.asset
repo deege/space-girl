@@ -24,10 +24,10 @@ MonoBehaviour:
     position: {x: 42, y: 0}
   - label: Lower trestles
     tick: 2670
-    position: {x: 47.5, y: -2.2}
+    position: {x: 47.5, y: -1.95}
   - label: Furnace shaft
     tick: 3100
-    position: {x: 54.5, y: -8.4}
+    position: {x: 54.5, y: -8.1}
   - label: Foundry floor
     tick: 3450
     position: {x: 61, y: -10}
@@ -76,3 +76,11 @@ MonoBehaviour:
     position: {x: 95.5, y: -10.8}
     size: {x: 12.6, y: 7.0}
     layer: 2
+  - sprite: {fileID: 21300000, guid: addddd6baf194cc8a2de0a94aa105640, type: 3}
+    position: {x: 49.2, y: -5.15}
+    size: {x: 8, y: 5.5}
+    layer: 1
+  - sprite: {fileID: 21300000, guid: 172a2a8cb0564eceb7ccfc2ebd01b93e, type: 3}
+    position: {x: 69.35, y: -10.8}
+    size: {x: 9, y: 6}
+    layer: 1

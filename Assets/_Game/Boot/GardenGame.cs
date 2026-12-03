@@ -48,6 +48,9 @@ namespace SpaceGirl
         private readonly HashSet<string> savedUnlocks = new();
         private string unlockMessage;
         private GardenStageData activeStage, shortStageData, prismTestData;
+#if UNITY_EDITOR
+        private CanyonRehearsal rehearsal;
+#endif
         private IGardenRun run;
         private bool flying;
         /// <summary>Current simulation tick while flying. Menus and the completed stage have no active flight clock.</summary>
@@ -65,6 +68,14 @@ namespace SpaceGirl
         {
             string scratch = Debug.isDebugBuild ? Environment.GetEnvironmentVariable("SPACE_GIRL_SAVE_DIRECTORY") : null;
             string directory = string.IsNullOrEmpty(scratch) ? Application.persistentDataPath : scratch;
+#if UNITY_EDITOR
+            rehearsal = CanyonRehearsal.TakeLaunch();
+            if (rehearsal != null)
+            {
+                SaveStore = rehearsal;
+                PracticeStore = rehearsal;
+            }
+#endif
             SaveStore ??= new EasySaveRunStore(directory);
             DisplayStore ??= new EasySaveDisplayStore(directory);
             AudioStore ??= new EasySaveAudioStore(directory);
@@ -117,12 +128,32 @@ namespace SpaceGirl
                 field.SetDisplay(prefs);
             }));
             Resize();
+#if UNITY_EDITOR
+            if (rehearsal != null)
+            {
+                stageIndex = Array.FindIndex(campaign, stage => stage.stageId == CanyonRehearsal.StageId);
+                var stage = campaign[stageIndex];
+                activeStage = stage.Load();
+                stageEntry = stage.PracticeEntry;
+                runKind = RunKind.Development;
+                difficulty = PracticeDifficulty.Normal;
+                NewRun();
+                return;
+            }
+#endif
             MainMenu();
         }
 
         /// <summary>Ends the current run and restores the Garden title screen.</summary>
         private void MainMenu()
         {
+#if UNITY_EDITOR
+            if (rehearsal != null)
+            {
+                UnityEditor.EditorApplication.ExitPlaymode();
+                return;
+            }
+#endif
             RestoreClock();
             StopFlight();
             sound.StartPlaylist(clips.groove);
@@ -255,14 +286,18 @@ namespace SpaceGirl
             var stage = campaign[stageIndex];
             sound.StartPlaylist(stage.musicPlaylist);
             pilot = (CampaignRun ? replay?.Open(stage.stageId) : null) ?? input;
-            run = new GardenEncounter(activeStage, stageEntry, difficulty);
+            bank = 0;
+#if UNITY_EDITOR
+            if (rehearsal != null) run = rehearsal.Prepare(activeStage, stageEntry, out bank);
+            else
+#endif
+                run = new GardenEncounter(activeStage, stageEntry, difficulty);
             if (pilot != input) Debug.Log($"Replay entered {stage.stageId} at score {run.Score}, hearts {run.Hearts}.");
             string label = CampaignRun ? $"Level {stageIndex + 1} · {stage.title}" : stage.title;
             if (runKind == RunKind.Practice) label = $"Practice · {difficulty} · {stage.title}";
             menu.SetStage(label, stage.bossTitle);
             field.BeginRun(activeStage.sections, stage.scenery);
             nextSceneryCapture = 0;
-            bank = 0;
             Resume();
         }
 

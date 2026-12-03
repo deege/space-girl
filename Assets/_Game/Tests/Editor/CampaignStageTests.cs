@@ -282,6 +282,28 @@ namespace SpaceGirl.Tests
             Assert.That(defeated, Is.EquivalentTo(new[] { "low-battery-a", "low-battery-b" }));
         }
 
+        /// <summary>Uses the recorded descent and ordinary bomb input to destroy both low batteries without a charge.</summary>
+        [Test]
+        public void CanyonStarterBombsClearBothLowBatteries()
+        {
+            var stage = Stage("ChromeCanyon");
+            var data = stage.Load();
+            foreach (var wave in data.waves) wave.prism = false;
+            data.rescues = System.Array.Empty<GardenRescueData>();
+            var run = new GardenEncounter(data);
+            var controls = new FoundryBombPilot(Pilot().Open(stage.stageId));
+            var defeated = new List<string>();
+            while (run.Hearts > 0 && run.Tick < 4250)
+            {
+                run.Step(controls);
+                foreach (var evt in run.Events)
+                    if (evt.Cue == Cue.Burst && evt.Source.StartsWith("low-battery-")) defeated.Add(evt.Source);
+            }
+            Assert.That(defeated, Is.EquivalentTo(new[] { "low-battery-a", "low-battery-b" }),
+                $"Stopped at tick {run.Tick} with {run.Hearts} hearts.");
+            Assert.That((run.Power, run.Charges, run.Kittens), Is.EqualTo((1, 0, 0)));
+        }
+
         /// <summary>Verifies one violet charge pierces all three first-shoal rays along a single firing lane.</summary>
         [Test]
         public void StarLancePiercesTheFirstShoal()
@@ -376,6 +398,18 @@ namespace SpaceGirl.Tests
             }
             Assert.That(fractured && run.Cleared, Is.True, $"Tick {run.Tick}, hearts {run.Hearts}, boss HP {run.BossHealth}.");
             Assert.That((run.Power, run.Charges, run.Kittens), Is.EqualTo((1, 0, 0)));
+        }
+
+        private sealed class FoundryBombPilot : IFlightInput
+        {
+            private readonly IFlightInput approach;
+
+            /// <summary>Preserves the recorded approach before the batteries arrive.</summary>
+            internal FoundryBombPilot(IFlightInput approach) => this.approach = approach;
+
+            /// <inheritdoc/>
+            public FlightCommand ReadTick(int tick) => tick < 3500 ? approach.ReadTick(tick) :
+                new FlightCommand(System.Numerics.Vector2.Zero, bomb: true);
         }
 
         private sealed class LanePilot : IFlightInput

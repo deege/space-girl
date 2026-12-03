@@ -42,7 +42,7 @@ When exact placement matters, include target coordinates, firing cues, and appro
 
 ## Chrome Canyon placeholders
 
-The nine original SVGs cover sky, mountains, viaduct, track bed, solid platforms, signal towers, skimmers, batteries and the Warden. Replace a sprite through the Canyon stage asset to review it against the existing timeline. [Editable artwork](../ArtSource/ChromeCanyon) · [Canyon stage asset](../Assets/_Game/Levels/ChromeCanyon/ChromeCanyon.asset) · [Canyon timeline](../Assets/_Game/Levels/ChromeCanyon/ChromeCanyon.json)
+The Canyon SVGs cover sky, mountains, industrial scenery, solid platforms, enemies and the Warden. The descent hoist and casting galleries are examples of decorative landmarks positioned in camera-path world units. Drop a replacement sprite into the Canyon editor, then scrub to a frame where it appears and use **Play From Here** to check it during flight. Wave timing and collision dimensions live in the timeline. [Editable artwork](../ArtSource/ChromeCanyon) · [Editor controls](../README.md#edit-chrome-canyon) · [Canyon timeline](../Assets/_Game/Levels/ChromeCanyon/ChromeCanyon.json)
 
 ## Preview the Garden scenery route
 

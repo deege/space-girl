@@ -44,7 +44,9 @@ In **The Switchyard**, an amber horizontal strip marks your current lane. The ai
 
 Select `Assets/_Game/Levels/ChromeCanyon/ChromeCanyonRoute.asset` in the Project window and click **Frame route in 2D**. Drag the cyan waypoints in the Scene view. The yellow rectangle previews the 1280 × 720 playfield at the Inspector’s **Preview tick**. Edit arrival ticks under **Waypoints** at 60 ticks per second. **Landmarks** holds the decorative scenery sprites, their positions, dimensions and draw layers. One Unity unit is 100 playfield pixels.
 
-The bridge lip is at 39 seconds. The camera drops ten units into the foundry by 57.5 seconds and settles at the Warden arena. The crossbeam and sill are solid platforms in `ChromeCanyon.json`. Their entry coordinates and sizes use playfield pixels, and `anchoredToRoute` makes their collisions and sprites follow the same camera displacement. The two low batteries rise into their firing lanes on entry.
+The bridge lip is at 39 seconds. The camera drops ten units into the foundry by 57.5 seconds and settles at the Warden arena. The descent hoist and casting galleries are decorative landmarks. The pale rims identify the solid crossbeam and sill. Their entry coordinates and sizes use playfield pixels, and `anchoredToRoute` makes their collisions and sprites follow the same camera displacement. The gap is 35 pixels wider than in the initial layout. The two low batteries rise into their firing lanes on entry.
+
+To check the turn into the shaft, open **Space Girl → Level Editor → Chrome Canyon**, scrub to frame **2680** (0:44.667), and choose **Play From Here**. Boot reconstructs the lead-in from the current asset and gives you live control at that frame. Pause → Retry goes back to the handoff. See the [editor controls](../README.md#edit-chrome-canyon).
 
 ## The Sky Is an Ocean
 

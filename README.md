@@ -8,6 +8,14 @@ Open `Assets/_Game/Boot/Boot.unity` and press Play, or launch the macOS developm
 
 Choose **Practice** to replay a reached level on Easy, Normal, or Hard with its fixed starting kit. Practice unlocks survive campaign completion.
 
+## Edit Chrome Canyon
+
+In Unity, open **Space Girl → Level Editor → Chrome Canyon**. Pick **Copper Viaduct** and move the frame slider toward **Switchback Foundry** to see the descent. **Frame playfield** brings the game rectangle back into view after panning.
+
+- In **Scenery**, drop a Project sprite onto a landmark to swap its art, or onto empty space to place it. Select overlapping landmarks by name in the window. Drag the center dot to move and the corner square to resize. Green outlines mark solid platforms. **Stage-wide artwork** changes the shared background strips or platform sprite.
+- In **Camera path**, click in the Scene view to place a knot at the scrubbed time. Dragging a knot reshapes the camera’s flight. Undo and Redo work for scenery, platforms, and the path. **Save edits** writes the artwork and route. Platform changes save when you release the handle.
+- **Play From Here** flies the recorded approach with Canyon’s Normal Practice kit, then hands over to your controller. **Retry** returns to the selected frame. Stop Play Mode to resume editing. This playtest uses its own in-memory progression.
+
 ## Local Unity dependency
 
 Campaign checkpoints, Practice unlocks, and control bindings use Moodkie Easy Save 3 (tested with 3.5.27). On a fresh checkout, import the licensed **Easy Save** package from Unity Package Manager → My Assets. Import its bundled `Assets/Plugins/Easy Save 3/Editor/ES3Asmdefs.unitypackage`, then add `Unity.TextMeshPro`, `UnityEngine.UI`, and `Unity.VisualScripting.Core` to the references on its **EasySave3** runtime assembly definition. The vendor files live in the Git-ignored `Assets/Plugins/` directory. The game-owned adapters live under `Assets/_Game/Persistence/`.

@@ -223,7 +223,7 @@ namespace SpaceGirl
                     var mark = Mark(routeScenery, item.sprite.name, item.sprite, Mathf.RoundToInt(item.size.x * Ppu),
                         Mathf.RoundToInt(item.size.y * Ppu), -10 + item.layer, Color.white);
                     // World-space props stand still while the camera and its combat plane travel past them.
-                    mark.transform.localPosition = item.position;
+                    mark.transform.localPosition = item.position + PivotOffset(mark.sprite, item.size);
                     routeLandmarks.Add(mark);
                 }
             var backdrop = panoramaPanels.Count > 0 && theme.sky ? theme.sky : theme.landscape;
@@ -296,11 +296,11 @@ namespace SpaceGirl
             visible.Clear();
             var section = run.Section;
             scenery.transform.localPosition = At(640 - 11 * Mathf.Sin(run.SkyPhase), 360);
-            float depthY = (travel?.Y ?? 0) * Ppu;
-            ScrollTiles(farTiles, 560 + depthY * .18f, travel.HasValue ? travel.Value.X * Ppu * .18f : run.FarScroll);
-            ScrollTiles(middleTiles, 600 + depthY * .48f, travel.HasValue ? travel.Value.X * Ppu * .48f : run.MiddleScroll);
+            var centerOffset = travel ?? Point.Zero;
+            ScrollLayer(farTiles, 560, .18f, centerOffset, travel.HasValue ? null : run.FarScroll);
+            ScrollLayer(middleTiles, 600, .48f, centerOffset, travel.HasValue ? null : run.MiddleScroll);
             ScrollPanorama(completePanorama ? PanoramaTravel(run.MiddleScroll, panoramaPanels.Count) : run.MiddleScroll);
-            ScrollTiles(groundTiles, 675 + depthY, travel.HasValue ? travel.Value.X * Ppu : run.GroundScroll);
+            ScrollLayer(groundTiles, 675, 1, centerOffset, travel.HasValue ? null : run.GroundScroll);
             bool showLandmark = !travel.HasValue && section != null && !panoramaSections.Contains(section.Id);
             landmark.gameObject.SetActive(showLandmark);
             if (showLandmark)
@@ -346,7 +346,8 @@ namespace SpaceGirl
             {
                 var mark = Actor(island, "Solid floating island", theme.island, island.Width,
                     island.Height, 12, new Color32(230, 222, 184, 255));
-                mark.transform.localPosition = At(island.Position.X, island.Position.Y);
+                var islandCenter = (Vector2)At(island.Position.X, island.Position.Y);
+                mark.transform.localPosition = islandCenter + PivotOffset(mark.sprite, new Vector2(island.Width, island.Height) / Ppu);
             }
             foreach (var rescue in run.Rescues)
             {
@@ -455,6 +456,17 @@ namespace SpaceGirl
             return tiles;
         }
 
+        /// <summary>Projects a parallax strip using the stage camera or a free-scrolling stage clock.</summary>
+        private static void ScrollLayer(SpriteRenderer[] tiles, float y, float depth, Point center, float? scroll)
+        {
+            var offset = StripOffset(y, depth, center);
+            ScrollTiles(tiles, offset.y, scroll ?? offset.x);
+        }
+
+        /// <summary>Returns horizontal strip travel and screen-space height in playfield pixels.</summary>
+        internal static Vector2 StripOffset(float y, float depth, Point center) =>
+            new Vector2(center.X * Ppu * depth, y + center.Y * Ppu * depth);
+
         /// <summary>Positions the reusable tiles at the layer’s wrapped horizontal offset.</summary>
         private static void ScrollTiles(SpriteRenderer[] tiles, float y, float scroll)
         {
@@ -521,8 +533,12 @@ namespace SpaceGirl
             return child;
         }
 
+        /// <summary>Offsets an artist-defined sprite pivot so its rectangle stays centered on the authored bounds.</summary>
+        internal static Vector2 PivotOffset(Sprite sprite, Vector2 size) =>
+            (sprite.pivot / sprite.rect.size - Vector2.one * .5f) * size;
+
         /// <summary>Converts top-left playfield pixels to centered Unity world units.</summary>
-        private static Vector3 At(float x, float y) => new Vector3((x - 640) / Ppu, (360 - y) / Ppu);
+        internal static Vector3 At(float x, float y) => new Vector3((x - 640) / Ppu, (360 - y) / Ppu);
 
         /// <summary>Draws the locked lane at its collision width, then lights the full strip for the live shot.</summary>
         private void DrawRail(IFlowerView warden, float lane)

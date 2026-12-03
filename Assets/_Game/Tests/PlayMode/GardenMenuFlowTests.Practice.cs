@@ -116,6 +116,36 @@ namespace SpaceGirl.Tests
             Assert.That(Label("kittens").text, Does.EndWith("1"));
         }
 
+#if UNITY_EDITOR
+        /// <summary>Launches a scrubbed Canyon frame, retries it, then flies the descent and Warden through the gamepad.</summary>
+        [UnityTest, Timeout(180000)]
+        public IEnumerator CanyonEditorHandoffClearsWithController()
+        {
+            const int start = 2680;
+            campaignStore = new EasySaveRunStore(profile);
+            campaignStore.Save(new RunCheckpoint { stageId = "chrome-canyon", score = 7450, ticks = 9180 });
+            new EasySavePracticeStore(profile).Unlock("midnight-garden");
+            var checkpoint = Path.Combine(profile, "Campaign.es3");
+            var unlocks = Path.Combine(profile, "Practice.es3");
+            byte[] original = File.ReadAllBytes(checkpoint), reached = File.ReadAllBytes(unlocks);
+            yield return SceneManager.UnloadSceneAsync(boot);
+            UnityEditor.SessionState.SetInt(CanyonRehearsal.LaunchKey, start);
+            yield return LoadBoot();
+            var game = Game.GetComponent<GardenGame>();
+            Assert.That(game.FlightTick, Is.InRange(start, start + 40));
+            Assert.That(Label("stage-name").text, Does.Contain("CHROME CANYON"));
+            yield return Tap(true, Key.None, GamepadButton.Start);
+            yield return PadChoose("Retry");
+            Assert.That(game.FlightTick, Is.InRange(start, start + 40));
+            var track = JsonUtility.FromJson<FlightReplay>(File.ReadAllText("Tools/Playtests/Campaign.json"))
+                .stages.Single(item => item.stageId == CanyonRehearsal.StageId);
+            yield return FlyWithGamepad(game, track, true);
+            Assert.That(Label("kicker").text, Is.EqualTo("LEVEL CLEAR"));
+            Assert.That(File.ReadAllBytes(checkpoint), Is.EqualTo(original));
+            Assert.That(File.ReadAllBytes(unlocks), Is.EqualTo(reached));
+        }
+#endif
+
         /// <summary>Verifies Canyon's Practice entrance after starting or retrying a difficulty.</summary>
         private void AssertFreshPracticeKit()
         {

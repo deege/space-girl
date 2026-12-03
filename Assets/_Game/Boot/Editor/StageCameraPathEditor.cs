@@ -8,9 +8,14 @@ namespace SpaceGirl.Editor
     internal sealed class StageCameraPathEditor : UnityEditor.Editor
     {
         private int previewTick;
+        private CampaignStage canyon;
 
         /// <summary>Listens to Scene views while a path asset is selected.</summary>
-        private void OnEnable() => SceneView.duringSceneGui += DrawRoute;
+        private void OnEnable()
+        {
+            canyon = AssetDatabase.LoadAssetAtPath<CampaignStage>(CanyonLevelEditor.StageAsset);
+            SceneView.duringSceneGui += DrawRoute;
+        }
 
         /// <summary>Stops drawing handles when the Inspector changes selection.</summary>
         private void OnDisable() => SceneView.duringSceneGui -= DrawRoute;
@@ -18,6 +23,8 @@ namespace SpaceGirl.Editor
         /// <inheritdoc/>
         public override void OnInspectorGUI()
         {
+            if (target == canyon?.scenery?.cameraPath &&
+                GUILayout.Button("Open Chrome Canyon level editor")) CanyonLevelEditor.Open();
             DrawDefaultInspector();
             var path = (StageCameraPath)target;
             if (path.waypoints.Length == 0) return;
@@ -35,6 +42,7 @@ namespace SpaceGirl.Editor
         /// <summary>Draws the sampled route, scenery bounds, and draggable XY waypoint handles with Undo.</summary>
         private void DrawRoute(SceneView scene)
         {
+            if (target == canyon?.scenery?.cameraPath && EditorWindow.HasOpenInstances<CanyonLevelEditor>()) return;
             var path = (StageCameraPath)target;
             if (path.waypoints.Length == 0) return;
             using (new Handles.DrawingScope(new Color(.7f, .55f, .42f)))
