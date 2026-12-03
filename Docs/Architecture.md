@@ -14,7 +14,7 @@ Play in the Boot scene starts Midnight Garden. Its boss clear opens level stats,
 | World presentation | `IGardenField`, `IGardenWorldView` | The field reads positions, poses, section landmarks, and stable actor identities. It owns the camera, scenery, rig, and effects. Actor views expose observations in playfield pixels. |
 | HUD and audio | `IGardenMenu`, `IGardenReadout`, `IGardenAudio` | The uGUI Canvas prefab presents the title, pause, results, flight counters and encounter notices. Audio maps cues to clips and section changes to music. Both consume outcomes already resolved by combat. |
 | Display settings | `IDisplaySettings`, `IDisplaySettingsStore` | The uGUI menu edits the local display profile. Boot applies HUD scale to the canvas and flash and shake preferences to the world renderer. Easy Save persists them together in `Display.es3`. |
-| Persistence | `IRunSaveStore` | Reads, replaces, or clears the campaign checkpoint. The Easy Save adapter owns the file format and location. |
+| Persistence | `IRunSaveStore`, `ICampaignProgressStore` | Reads the campaign checkpoint and commits confirmed stage clears with the next entrance. The Easy Save adapter owns the file format and location. |
 
 The run advances at 60 ticks per second. A frame can advance zero or several ticks. Boot delivers each tick’s events before the next step reuses the list, then renders the latest world and HUD once. Subscribers that need history must copy the event values they keep. The clock, actor collections, and score have one writer. This lets a seeded route run through the same combat code in a player, a replay, or a test.
 
@@ -27,6 +27,8 @@ A clear freezes the stage result and presents it for review. Next Level copies t
 ## Saved campaign entrance
 
 Boot commits a versioned `RunCheckpoint` at a non-final campaign clear. Continue resolves its stable stage ID against the campaign catalog and uses the same stage-entry code as Next Level. The record contains score, remaining hearts, Power, Prism kind and stock, and surviving kittens. Combat and UI depend on game-owned types. `IRunSaveStore` owns loading, saving and clearing a single slot. Its Easy Save adapter writes to a staging file alongside the slot and replaces the previous checkpoint after serialization succeeds. Version-one checkpoints retain their score and loadout. Results mark their missing historical counters with a dash. An unsupported record or unknown stage leaves Play available. A save error is reported on results so the player can still advance in the current session.
+
+A live Campaign run has a stable ID that survives retry and a version-three checkpoint. Each stage stores its first confirmed clear for that ID, including score, active ticks, defeats, hits, and rescues. First Light is awarded once per profile for clearing Midnight Garden. The same atomic write saves the ledger and next entrance. The finale removes the entrance and leaves the ledger in `Campaign.es3`. Older checkpoints still resume gameplay. Start a fresh Campaign to earn local records when the checkpoint predates run IDs. Practice, demos, and development routes stay outside the ledger.
 
 ## Practice
 
@@ -45,7 +47,7 @@ Practice uses the same stage asset and simulation as Campaign. Each stage define
 
 Review pacing across the five stages and both Hollow Sun phases with the existing transition tests and controller route. Keep Prism capacity, kitten loss, and Continue equipment rules adjustable until those reviews settle them.
 
-Add local metrics when a stage summary can identify the run, mode, stage, difficulty, and confirmed award source. Evaluate achievements from eligible Campaign outcomes. Put Steam achievement and leaderboard delivery behind separate adapters so an offline retry can use the same local record. Final ranking rules and demo eligibility still need a product decision.
+Extend the local clear ledger with weapon accuracy and confirmed award sources after their counting rules are tested. Evaluate additional achievements from eligible Campaign outcomes. Put Steam achievement and leaderboard delivery behind separate adapters so an offline retry can use the same local record. Final ranking rules and demo eligibility still need a product decision.
 
 ## Change and verification rules
 

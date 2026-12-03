@@ -3,10 +3,11 @@ using System.IO;
 
 namespace SpaceGirl
 {
-    /// <summary>Stores a single versioned checkpoint with Easy Save 3 in the supplied profile directory.</summary>
-    public sealed class EasySaveRunStore : IRunSaveStore
+    /// <summary>Stores campaign entrance and clear history together with Easy Save 3.</summary>
+    public sealed class EasySaveRunStore : ICampaignProgressStore
     {
         private const string Key = "stageEntrance";
+        private const string LedgerKey = "campaignClearLedger";
         private readonly string path;
         private readonly ES3Settings settings;
 
@@ -18,17 +19,79 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public RunCheckpoint Load() => ES3.FileExists(path, settings) ? ES3.Load<RunCheckpoint>(Key, path, settings) : null;
+        public RunCheckpoint Load()
+        {
+            if (!File.Exists(path)) return null;
+            using var lease = OpenSlot();
+            return ES3.KeyExists(Key, path, settings) ? ES3.Load<RunCheckpoint>(Key, path, settings) : null;
+        }
 
         /// <inheritdoc/>
         public void Save(RunCheckpoint checkpoint)
         {
+            if (checkpoint == null) throw new ArgumentNullException(nameof(checkpoint));
+            using var lease = OpenSlot();
+            Publish(checkpoint, ReadLedger());
+        }
+
+        /// <inheritdoc/>
+        public void Clear()
+        {
+            using var lease = OpenSlot();
+            Publish(null, ReadLedger());
+        }
+
+        /// <inheritdoc/>
+        public CampaignClearLedger LoadLedger()
+        {
+            if (!File.Exists(path)) return new CampaignClearLedger();
+            using var lease = OpenSlot();
+            return ReadLedger() ?? new CampaignClearLedger();
+        }
+
+        /// <inheritdoc/>
+        public bool RecordClear(CampaignStageClear clear, RunCheckpoint next)
+        {
+            if (next != null && (clear == null || !next.recordsEligible || next.runId != clear.runId))
+                throw new ArgumentException("Checkpoint belongs to a different campaign.", nameof(next));
+            using var lease = OpenSlot();
+            var ledger = ReadLedger() ?? new CampaignClearLedger();
+            bool unlocked = ledger.Record(clear);
+            Publish(next, ledger);
+            return unlocked;
+        }
+
+        /// <summary>Serializes local readers and writers so two players cannot overwrite one another's clear history.</summary>
+        private FileStream OpenSlot()
+        {
             Directory.CreateDirectory(Path.GetDirectoryName(path));
+            return new FileStream(path + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+        }
+
+        /// <summary>Loads the archive before replacing the slot, preserving an unsupported archive on disk.</summary>
+        private CampaignClearLedger ReadLedger()
+        {
+            if (!ES3.KeyExists(LedgerKey, path, settings)) return null;
+            var ledger = ES3.Load<CampaignClearLedger>(LedgerKey, path, settings);
+            if (ledger == null || ledger.version != CampaignClearLedger.CurrentVersion ||
+                ledger.clears == null || ledger.unlocked == null)
+                throw new InvalidDataException("Unsupported campaign clear history.");
+            return ledger;
+        }
+
+        /// <summary>Publishes the complete slot with one same-volume replacement.</summary>
+        private void Publish(RunCheckpoint checkpoint, CampaignClearLedger ledger)
+        {
+            if (checkpoint == null && ledger == null)
+            {
+                File.Delete(path);
+                return;
+            }
             string pending = path + "." + Guid.NewGuid().ToString("N") + ".pending";
             try
             {
-                ES3.Save(Key, checkpoint, pending, settings);
-                // Publish a finished ES3 file in one same-volume operation, leaving the previous slot readable during the write.
+                if (checkpoint != null) ES3.Save(Key, checkpoint, pending, settings);
+                if (ledger != null) ES3.Save(LedgerKey, ledger, pending, settings);
                 if (File.Exists(path)) File.Replace(pending, path, null);
                 else File.Move(pending, path);
             }
@@ -38,8 +101,5 @@ namespace SpaceGirl
                 File.Delete(pending + ".tmp");
             }
         }
-
-        /// <inheritdoc/>
-        public void Clear() => ES3.DeleteFile(path, settings);
     }
 }

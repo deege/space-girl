@@ -34,6 +34,8 @@ namespace SpaceGirl
         private IGardenControls input;
         private IFlightInput pilot;
         private FlightReplay replay;
+        private bool replayRequested;
+        private CampaignRunIdentity campaignIdentity;
         private IGardenMenu menu;
         private IGardenField field;
         private IGardenAudio sound;
@@ -68,8 +70,12 @@ namespace SpaceGirl
         /// <summary>Loads the authored routes, wires the scene adapters, and opens the main menu.</summary>
         private void Start()
         {
+            var args = Environment.GetCommandLineArgs();
+            int replayArg = Array.IndexOf(args, "-sg-replay");
+            replayRequested = Debug.isDebugBuild && replayArg >= 0;
             string scratch = Debug.isDebugBuild ? Environment.GetEnvironmentVariable("SPACE_GIRL_SAVE_DIRECTORY") : null;
             string directory = string.IsNullOrEmpty(scratch) ? Application.persistentDataPath : scratch;
+            if (replayRequested && string.IsNullOrEmpty(scratch)) directory = Path.Combine(directory, "Replay");
             if (singleStageDemo) directory = Path.Combine(directory, "Demo", campaign[0].stageId);
 #if UNITY_EDITOR
             if (!singleStageDemo) rehearsal = CanyonRehearsal.TakeLaunch();
@@ -84,7 +90,6 @@ namespace SpaceGirl
             BindingStore ??= new EasySaveBindingStore(directory);
             if (!singleStageDemo) LoadProgression(directory);
             stageData = campaign[0].Load();
-            var args = Environment.GetCommandLineArgs();
             if (!singleStageDemo && Debug.isDebugBuild && Array.IndexOf(args, "-sg-scenery-tour") >= 0)
             {
                 sceneryTour = true;
@@ -97,8 +102,7 @@ namespace SpaceGirl
                 Application.runInBackground = true;
                 captureSceneryJoins = Array.IndexOf(args, "-sg-scenery-captures") >= 0;
             }
-            int replayArg = Array.IndexOf(args, "-sg-replay");
-            if (Debug.isDebugBuild && replayArg >= 0 && replayArg + 1 < args.Length)
+            if (replayRequested && replayArg + 1 < args.Length)
             {
                 try
                 {
@@ -183,7 +187,7 @@ namespace SpaceGirl
                         {
                             // An older checkpoint proves arrival at every preceding stage.
                             for (int prior = 0; prior < index; prior++) RememberStage(campaign[prior].stageId);
-                            resume = () => EnterStage(index, entry);
+                            resume = () => ContinueCampaign(index, entry, save);
                             slotMessage = $"Continue  •  {campaign[index].title}";
                         }
                         else slotMessage = "This checkpoint is incompatible. Play starts a new campaign.";
@@ -259,7 +263,11 @@ namespace SpaceGirl
                 NewRun();
             }
             else if (sceneryTour) StartRoute(stageData);
-            else EnterStage(0, StageEntry.Starter);
+            else
+            {
+                campaignIdentity = CampaignRunIdentity.Start(replayRequested);
+                EnterStage(0, StageEntry.Starter);
+            }
         }
 
         /// <summary>Starts the short development encounter with its own timeline.</summary>
@@ -284,6 +292,13 @@ namespace SpaceGirl
         {
             if (flying || !CampaignRun || !run.Cleared || stageIndex + 1 >= campaign.Length) return;
             EnterStage(stageIndex + 1, run.Result.Exit);
+        }
+
+        /// <summary>Restores the campaign's identity before entering a saved destination.</summary>
+        private void ContinueCampaign(int index, StageEntry entry, RunCheckpoint checkpoint)
+        {
+            campaignIdentity = CampaignRunIdentity.Resume(checkpoint, replayRequested);
+            EnterStage(index, entry);
         }
 
         /// <summary>Starts Next Level or Continue from the same entrance snapshot and resets the retry point.</summary>
@@ -363,23 +378,44 @@ namespace SpaceGirl
             {
                 try
                 {
-                    if (hasNext)
-                    {
-                        SaveStore.Save(run.Result.Exit.Checkpoint(campaign[stageIndex + 1].stageId));
-                        saveMessage = "Checkpoint saved • Continue resumes here after quitting.";
-                    }
-                    else SaveStore.Clear();
+                    bool firstLight = CommitCampaignClear(hasNext);
+                    if (hasNext) saveMessage = "Checkpoint saved • Continue resumes here after quitting.";
+                    if (firstLight)
+                        saveMessage = "First Light unlocked" + (hasNext ? "\n" + saveMessage : "");
                 }
                 catch (Exception error)
                 {
                     Debug.LogWarning($"Could not update the campaign checkpoint: {error.Message}");
-                    saveMessage = hasNext ? "Checkpoint save failed. Next Level is available in this session."
-                        : "Could not remove the previous checkpoint.";
+                    saveMessage = hasNext ? "Campaign save failed. Next Level is available in this session."
+                        : "Could not save this campaign clear or remove the checkpoint.";
                 }
             }
             menu.Results(run.Result, run.Cleared, CampaignRun, campaign[stageIndex].title, hasNext ? campaign[stageIndex + 1].title : null,
                 hasNext ? NextStage : null, NewRun, MainMenu, hasNext ? Application.Quit : null, saveMessage,
                 runKind == RunKind.Practice ? ShowPractice : null, difficulty);
+        }
+
+        /// <summary>Saves a confirmed campaign clear with its next entrance, or removes the entrance after the finale.</summary>
+        private bool CommitCampaignClear(bool hasNext)
+        {
+            var result = run.Result;
+            bool eligible = campaignIdentity.Eligible && pilot == input;
+            var next = hasNext ? result.Exit.Checkpoint(campaign[stageIndex + 1].stageId) : null;
+            if (next != null)
+            {
+                next.runId = campaignIdentity.Id;
+                next.recordsEligible = eligible;
+            }
+            if (eligible && SaveStore is ICampaignProgressStore progress)
+                return progress.RecordClear(new CampaignStageClear
+                {
+                    runId = campaignIdentity.Id, stageId = campaign[stageIndex].stageId, difficulty = difficulty.ToString(),
+                    score = result.ScoreEarned, ticks = result.Level.Ticks, enemiesDefeated = result.Level.EnemiesDefeated,
+                    hitsTaken = result.Level.HitsTaken, rescues = result.Level.Rescues
+                }, next);
+            if (next != null) SaveStore.Save(next);
+            else SaveStore.Clear();
+            return false;
         }
 
         /// <summary>Fits the world camera and UI frame to the current window.</summary>

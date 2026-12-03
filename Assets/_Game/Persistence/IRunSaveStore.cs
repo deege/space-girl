@@ -6,13 +6,15 @@ namespace SpaceGirl
     [Serializable]
     public sealed class RunCheckpoint
     {
-        public const int CurrentVersion = 2;
+        public const int CurrentVersion = 3;
         public int version;
         public string stageId;
         public int score, hearts, power, charges, kittens;
         public string chargeKind;
         public long ticks, enemiesDefeated, hitsTaken, rescues;
         public bool missingHistory;
+        public string runId;
+        public bool recordsEligible;
     }
 
     /// <summary>Owns one local campaign checkpoint. A missing slot loads as null. Storage errors propagate to the host.</summary>
@@ -26,5 +28,15 @@ namespace SpaceGirl
 
         /// <summary>Removes the completed campaign, including an already empty slot.</summary>
         void Clear();
+    }
+
+    /// <summary>Commits a local clear and campaign entrance as one transaction.</summary>
+    public interface ICampaignProgressStore : IRunSaveStore
+    {
+        /// <summary>Records the first clear per run and stage. Returns true when First Light was awarded by this write.</summary>
+        bool RecordClear(CampaignStageClear clear, RunCheckpoint next);
+
+        /// <summary>Reads the committed clear history and local awards, including after the checkpoint is cleared.</summary>
+        CampaignClearLedger LoadLedger();
     }
 }

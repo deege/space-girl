@@ -73,7 +73,7 @@ namespace SpaceGirl.Tests
         }
 
         /// <summary>Rejects versions and charge combinations the campaign cannot restore accurately.</summary>
-        [TestCase(3, null, 0)]
+        [TestCase(RunCheckpoint.CurrentVersion + 1, null, 0)]
         [TestCase(1, "FuturePrism", 1)]
         [TestCase(1, "Groundwave", 0)]
         [TestCase(1, null, 2)]
@@ -85,5 +85,54 @@ namespace SpaceGirl.Tests
             record.charges = charges;
             Assert.That(StageEntry.TryRestore(record, out _), Is.False);
         }
+
+        /// <summary>Reopens the checkpoint, retries a clear, finishes, and retains a single offline First Light award.</summary>
+        [Test]
+        public void RecordedClearsSurviveResumeAndFinalCheckpointRemoval()
+        {
+            var identity = CampaignRunIdentity.Start(false);
+            var store = new EasySaveRunStore(directory);
+            var entrance = StageEntry.Starter.Checkpoint("chrome-canyon");
+            entrance.runId = identity.Id;
+            entrance.recordsEligible = true;
+            var garden = Clear(identity, "midnight-garden", 900);
+            Assert.That(store.RecordClear(garden, entrance), Is.True);
+
+            var reopened = new EasySaveRunStore(directory);
+            var restored = CampaignRunIdentity.Resume(reopened.Load(), false);
+            Assert.That((restored.Id, restored.Eligible), Is.EqualTo((identity.Id, true)));
+            Assert.That(reopened.RecordClear(Clear(restored, "midnight-garden", 1000), entrance), Is.False);
+            Assert.That(reopened.LoadLedger().clears[0].score, Is.EqualTo(900));
+            Assert.That(reopened.RecordClear(Clear(restored, "inside-the-prism", 6000), null), Is.False);
+
+            var completed = new EasySaveRunStore(directory);
+            Assert.That(completed.Load(), Is.Null);
+            Assert.That(completed.LoadLedger().clears.Count, Is.EqualTo(2));
+            Assert.That(completed.LoadLedger().unlocked, Is.EqualTo(new[] { CampaignClearLedger.FirstLight }));
+            Assert.That(completed.RecordClear(Clear(CampaignRunIdentity.Start(false), "midnight-garden", 950), null), Is.False);
+            Assert.That(completed.LoadLedger().clears.Count, Is.EqualTo(3));
+        }
+
+        /// <summary>Excludes replay-origin, replay-resumed, and legacy saves from local clear records.</summary>
+        [Test]
+        public void ReplayAndLegacyEligibilityCannotBeRestoredAsLive()
+        {
+            var live = CampaignRunIdentity.Start(false);
+            var saved = StageEntry.Starter.Checkpoint("chrome-canyon");
+            saved.runId = live.Id;
+            saved.recordsEligible = true;
+            Assert.That(CampaignRunIdentity.Start(true).Eligible, Is.False);
+            Assert.That(CampaignRunIdentity.Resume(saved, true).Eligible, Is.False);
+            saved.recordsEligible = false;
+            Assert.That(CampaignRunIdentity.Resume(saved, false).Eligible, Is.False);
+            saved.version = 2;
+            saved.recordsEligible = true;
+            Assert.That(CampaignRunIdentity.Resume(saved, false).Eligible, Is.False);
+            Assert.That(StageEntry.TryRestore(saved, out _), Is.True);
+        }
+
+        /// <summary>Creates one confirmed clear for the persistence test's run.</summary>
+        private static CampaignStageClear Clear(CampaignRunIdentity identity, string stageId, int score) =>
+            new CampaignStageClear { runId = identity.Id, stageId = stageId, difficulty = "Normal", score = score, ticks = 60 };
     }
 }

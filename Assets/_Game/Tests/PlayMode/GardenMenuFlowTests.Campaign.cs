@@ -50,7 +50,11 @@ namespace SpaceGirl.Tests
                 var campaignRows = Label("campaignStats").text.Split('\n');
                 Assert.That(Label("campaignStats").isActiveAndEnabled, Is.True);
                 Assert.That(campaignRows.Length, Is.EqualTo(6));
-                if (index == 0) Assert.That(campaignRows.Skip(1), Is.EqualTo(levelRows.Skip(1)));
+                if (index == 0)
+                {
+                    Assert.That(campaignRows.Skip(1), Is.EqualTo(levelRows.Skip(1)));
+                    Assert.That(Label("hint").text, Does.Contain("First Light unlocked"));
+                }
                 else Assert.That(campaignRows[1], Is.Not.EqualTo(levelRows[1]));
                 Assert.That(campaignStore.Load()?.stageId, Is.EqualTo(final ? null : tracks[index + 1].stageId));
                 reached.Add(track.stageId);
@@ -68,6 +72,10 @@ namespace SpaceGirl.Tests
             Assert.That(Label("stage-name").text, Is.EqualTo("PRACTICE · NORMAL · INSIDE THE PRISM"));
             Assert.That(Label("prism").text, Does.Contain("StarLance × 1"));
             Assert.That(Label("score").text, Does.Contain("000000"));
+            var ledger = ((ICampaignProgressStore)campaignStore).LoadLedger();
+            Assert.That(ledger.clears.Select(clear => clear.stageId), Is.EqualTo(tracks.Select(track => track.stageId)));
+            Assert.That(ledger.clears.Select(clear => clear.runId).Distinct().Count(), Is.EqualTo(1));
+            Assert.That(ledger.unlocked, Is.EqualTo(new[] { CampaignClearLedger.FirstLight }));
         }
 
         /// <summary>Reads the exact HUD values that must survive a stage change or a disk checkpoint.</summary>

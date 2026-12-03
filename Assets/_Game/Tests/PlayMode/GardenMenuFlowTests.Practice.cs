@@ -108,6 +108,7 @@ namespace SpaceGirl.Tests
             yield return PadChoose("Practice Levels");
             yield return PadChoose("Back");
             Assert.That(File.ReadAllBytes(checkpoint), Is.EqualTo(original), "Practice changed the campaign checkpoint or historical stats.");
+            Assert.That(((ICampaignProgressStore)campaignStore).LoadLedger().clears, Is.Empty);
             yield return PadChoose("Continue");
             Assert.That(Label("score").text, Does.Contain("007450"));
             Assert.That(Label("hearts").text, Does.Contain("2 / 3"));
