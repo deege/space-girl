@@ -106,6 +106,30 @@ namespace SpaceGirl
         public int BossHealth => Boss?.Health ?? 0;
         public int BossMaxHealth => Boss?.MaxHealth ?? 0;
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// <summary>Changes the range's live loadout while leaving the pilot and in-flight projectiles in place.</summary>
+        internal void SetPreviewLoadout(int power, PrismKind? kind, int charges, int kittens)
+        {
+            Power = Math.Clamp(power, 1, GardenTuning.MaxPower);
+            ChargeKind = kind.HasValue && kind != PrismKind.Power && charges > 0 ? kind : null;
+            Charges = ChargeKind.HasValue ? Math.Min(charges, GardenTuning.ChargeCap) : 0;
+            Kittens = Math.Clamp(kittens, 0, stage.kittenCap);
+        }
+
+        /// <summary>Places near and far hostile seeds on screen so both defensive charges have targets to clear.</summary>
+        internal void SpawnPreviewVolley()
+        {
+            float side = Torso.X < 640 ? 1 : -1;
+            for (int lane = -2; lane <= 2; lane++)
+            {
+                var near = new Vector2(Torso.X + side * 112, Math.Clamp(Torso.Y + lane * 42, 26, 696));
+                var far = new Vector2(Torso.X + side * 380, Math.Clamp(Torso.Y + lane * 70, 26, 696));
+                shots.Add(new Shot(ShotKind.Seed, near, Vector2.Normalize(Torso - near) * 135, 1, "test-volley"));
+                shots.Add(new Shot(ShotKind.Seed, far, Vector2.Normalize(Torso - far) * 135, 1, "test-volley"));
+            }
+        }
+#endif
+
         /// <inheritdoc/>
         public Vector2 KittenPosition(int index) => KittenPositionAt(index, Tick);
 

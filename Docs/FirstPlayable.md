@@ -18,6 +18,12 @@ Development builds also show **Short Garden** (the earlier one-minute encounter)
 
 Midnight Garden has two optional kitten rescues. A rescued kitten orbits the pilot every three seconds and emits a small bolt from its visible position while Fire is held. Kitten shots cannot cycle a Prism. Current configurable defaults in `MidnightGardenFull.json` are a three-kitten cap, one lost per damaging hit, and one support volley every 36 ticks. These are prototype choices, not settled loss or balance rules.
 
+## Weapon test scene
+
+Open `Assets/_Game/Development/WeaponTest.unity` and press Play. Use the Game view buttons to change Power 1–3, set 0–3 kittens, and arm two charges of any Prism. Click the same Prism again to refill it. Fire, Ground Bomb, movement, and Prism Release use the usual keyboard and gamepad defaults.
+
+**Hostile volley** places near and far projectiles for Sunburst and Spectrum Break. The air and ground targets let you see projectile hits and bomb splashes. **Freeze** or **Esc** holds the current frame. **Reset range** restores the targets, hearts, and selected loadout. The readout shows her live movement or damage state, Power, remaining charges, kittens, active projectiles, and last weapon fired. Kittens keep their own support bolts at every Power tier. The scene uses no saved profile and is outside the Campaign build.
+
 ## Enemy formations
 
 Each campaign timeline has a `patrols` track alongside its hand-placed enemies. A patrol's `tick` starts the formation, `lanes` lists entry heights measured in pixels from the top of the playfield, and `spacing` sets the delay between members in 60 Hz ticks. The list order determines who enters first. Each member fires along its own lane and takes one direct Power 1 bolt to defeat. Campaign and Practice share these formations.
