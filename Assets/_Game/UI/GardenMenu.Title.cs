@@ -6,7 +6,8 @@ namespace SpaceGirl
     internal sealed partial class GardenMenu
     {
         [SerializeField, Tooltip("Text-free artwork behind the main menu.")] private Sprite concert;
-        [SerializeField, Tooltip("Replaceable working title. Clear this to hide the lettering.")] private Sprite wordmark;
+        [SerializeField, Tooltip("Default title when Resources/Localization/Wordmarks/<locale> is missing. Clear to hide all titles.")]
+        private Sprite wordmark;
         [SerializeField, Tooltip("Gold record used only on the selected menu row.")] private Sprite selection;
         [SerializeField, Tooltip("Light reflected from stars and helmet glass.")] private Sprite shine;
         [SerializeField, Tooltip("Vinyl and ribbon border for pause, options and results.")] private Sprite encore;
@@ -39,7 +40,11 @@ namespace SpaceGirl
             backdrop.rectTransform.anchoredPosition = Vector2.zero;
             backdrop.texture = concert.texture;
             backdrop.raycastTarget = false;
-            if (wordmark) logo = Print(poster, wordmark, 450, 270, -394, 245);
+            if (wordmark)
+            {
+                var localized = text.Locale == "en" ? null : Resources.Load<Sprite>("Localization/Wordmarks/" + text.Locale);
+                logo = Print(poster, localized ? localized : wordmark, 450, 270, -394, 245, preserveAspect: true);
+            }
             stars[0] = Print(poster, shine, 32, 44, -51, 353);
             stars[1] = Print(poster, shine, 23, 32, 402, 302);
             stars[2] = Print(poster, shine, 29, 38, 163, -173);
@@ -48,10 +53,12 @@ namespace SpaceGirl
         }
 
         /// <summary>Creates a decorative layer that cannot take pointer events from the menu.</summary>
-        private static RectTransform Print(Transform parent, Sprite art, int width, int height, int x, int y)
+        private static RectTransform Print(Transform parent, Sprite art, int width, int height, int x, int y,
+            bool preserveAspect = false)
         {
             var image = new GameObject(art.name, typeof(RectTransform)).AddComponent<Image>();
             image.sprite = art;
+            image.preserveAspect = preserveAspect;
             image.raycastTarget = false;
             var rect = image.rectTransform;
             rect.SetParent(parent, false);
