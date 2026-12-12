@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84829296a1104db4874b8c467745761f, type: 3}
+  m_Name: SkyOceanRoute
+  m_EditorClassIdentifier:
+  waypoints:
+  - label: Start
+    tick: 0
+    position: {x: 0, y: 0}
+  - label: First turn
+    tick: 1160
+    position: {x: 24, y: 2}
+  - label: Pearl Dive
+    tick: 2320
+    position: {x: 42, y: 0}
+  - label: Pearl Dive bend
+    tick: 3016
+    position: {x: 48, y: -7}
+  - label: Foam Fanfare
+    tick: 4640
+    position: {x: 69, y: -7}
+  - label: Foam Fanfare bend
+    tick: 5336
+    position: {x: 75, y: 1}
+  - label: Blue Vinyl Whirlpool
+    tick: 6960
+    position: {x: 92, y: 1}
+  - label: Blue Vinyl Whirlpool bend
+    tick: 7656
+    position: {x: 98, y: -6}
+  - label: Blue Vinyl Whirlpool rewind
+    tick: 8120
+    position: {x: 93, y: -6}
+  - label: Jellyfish Jive
+    tick: 9280
+    position: {x: 107, y: -6}
+  - label: Jellyfish Jive bend
+    tick: 9976
+    position: {x: 113, y: -1}
+  - label: Breakwater Boogie
+    tick: 11600
+    position: {x: 137, y: -1}
+  - label: Breakwater Boogie bend
+    tick: 12296
+    position: {x: 149, y: 0}
+  - label: The Tide Line
+    tick: 13920
+    position: {x: 172, y: 0}
+  landmarks:
+  - sprite: {fileID: 21300000, guid: 694ec74954e14d69a7156a67dc02161c, type: 3}
+    position: {x: 45, y: 2}
+    size: {x: 3, y: 1.95}
+    layer: 1
+  - sprite: {fileID: 21300000, guid: 694ec74954e14d69a7156a67dc02161c, type: 3}
+    position: {x: 51, y: -9.5}
+    size: {x: 2.5, y: 1.6}
+    layer: 1
+  - sprite: {fileID: 21300000, guid: 694ec74954e14d69a7156a67dc02161c, type: 3}
+    position: {x: 64, y: -9.1}
+    size: {x: 2, y: 1.3}
+    layer: 1
+  - sprite: {fileID: 21300000, guid: 694ec74954e14d69a7156a67dc02161c, type: 3}
+    position: {x: 72, y: -9}
+    size: {x: 3, y: 1.95}
+    layer: 1
+  - sprite: {fileID: 21300000, guid: 694ec74954e14d69a7156a67dc02161c, type: 3}
+    position: {x: 78, y: 3.6}
+    size: {x: 2.5, y: 1.6}
+    layer: 1
+  - sprite: {fileID: 21300000, guid: 694ec74954e14d69a7156a67dc02161c, type: 3}
+    position: {x: 87, y: -1.1}
+    size: {x: 2, y: 1.3}
+    layer: 1
+  - sprite: {fileID: 21300000, guid: 694ec74954e14d69a7156a67dc02161c, type: 3}
+    position: {x: 95, y: 3}
+    size: {x: 3, y: 1.95}
+    layer: 1
+  - sprite: {fileID: 21300000, guid: 694ec74954e14d69a7156a67dc02161c, type: 3}
+    position: {x: 101, y: -8.5}
+    size: {x: 2.5, y: 1.6}
+    layer: 1
+  - sprite: {fileID: 21300000, guid: 694ec74954e14d69a7156a67dc02161c, type: 3}
+    position: {x: 110, y: -8}
+    size: {x: 3, y: 1.95}
+    layer: 1
+  - sprite: {fileID: 21300000, guid: 694ec74954e14d69a7156a67dc02161c, type: 3}
+    position: {x: 116, y: 1.6}
+    size: {x: 2.5, y: 1.6}
+    layer: 1
+  - sprite: {fileID: 21300000, guid: 694ec74954e14d69a7156a67dc02161c, type: 3}
+    position: {x: 132, y: -3.1}
+    size: {x: 2, y: 1.3}
+    layer: 1
+  - sprite: {fileID: 21300000, guid: 694ec74954e14d69a7156a67dc02161c, type: 3}
+    position: {x: 140, y: -3}
+    size: {x: 3, y: 1.95}
+    layer: 1
+  - sprite: {fileID: 21300000, guid: 694ec74954e14d69a7156a67dc02161c, type: 3}
+    position: {x: 152, y: -2.5}
+    size: {x: 2.5, y: 1.6}
+    layer: 1
+  - sprite: {fileID: 21300000, guid: 694ec74954e14d69a7156a67dc02161c, type: 3}
+    position: {x: 167, y: -2.1}
+    size: {x: 2, y: 1.3}
+    layer: 1
+  - sprite: {fileID: 21300000, guid: 694ec74954e14d69a7156a67dc02161c, type: 3}
+    position: {x: 175, y: 2.5}
+    size: {x: 3, y: 1.95}
+    layer: 1

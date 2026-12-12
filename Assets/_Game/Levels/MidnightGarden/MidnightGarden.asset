@@ -26,6 +26,11 @@ MonoBehaviour:
     farHills: {fileID: 21300000, guid: 28c050c5187f4f81bad7cc828125a4b6, type: 3}
     midCanopy: {fileID: 21300000, guid: 078b4a27f50b4e00b3028fa58e12460d, type: 3}
     groundEdge: {fileID: 21300000, guid: 8e17bc7a06744e6883d105c2c8172759, type: 3}
+    skyDetails: {fileID: 21300000, guid: 41902ca76aa74a27b913d73e12682c22, type: 3}
+    skyline: {fileID: 21300000, guid: b38ace2e6ab3444fbf32ceacaf5a5fef, type: 3}
+    overhead: {fileID: 21300000, guid: 106c731f9ebf417a8b53ae5a68f2eb3f, type: 3}
+    foreground: {fileID: 21300000, guid: 38219e814a3c4ea5ba8985478e101732, type: 3}
+    nearEdge: {fileID: 21300000, guid: 3eb3c27bcfaf4c69ba4eed1249127e33, type: 3}
     island: {fileID: 21300000, guid: 73f37cb548fa4070b580ab3915ac582c, type: 3}
     distantPlanter: {fileID: 21300000, guid: e49612a3cf294e44891f9a306cb18c9c, type: 3}
     patrol: {fileID: 21300000, guid: d76f8e39ea8b4316bf9ec19801b7ef19, type: 3}

@@ -40,6 +40,7 @@ namespace SpaceGirl
     {
         string Enemy { get; }
         bool Boss { get; }
+        bool Soloist { get; }
         bool Solar { get; }
         int Radius { get; }
         int? SolarGap { get; }
@@ -61,6 +62,7 @@ namespace SpaceGirl
     internal interface IShotView : IGardenActorView
     {
         ShotKind Kind { get; }
+        SeedPattern Pattern { get; }
         Vector2 Velocity { get; }
     }
 

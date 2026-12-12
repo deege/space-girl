@@ -17,6 +17,7 @@ namespace SpaceGirl
         internal readonly float Phase;
         public bool Rooted => Wave.rooted || Wave.enemy == "VelvetSnaptrap";
         public bool Boss => Wave.boss || Wave.enemy == "SolarBloom";
+        public bool Soloist => Wave.soloist;
         public string Enemy => Wave.enemy;
         public bool InSecondPhase => Boss && Health <= MaxHealth / 2;
         public int TicksUntilVolley => NextVolley - Age;
@@ -31,7 +32,7 @@ namespace SpaceGirl
         {
             Wave = wave;
             Phase = phase;
-            Position = new Vector2(1330, wave.y + (wave.riseTicks > 0 ? wave.risePixels : 0));
+            Position = new Vector2(wave.startX > 0 ? wave.startX : 1330, wave.y + (wave.riseTicks > 0 ? wave.risePixels : 0));
             MaxHealth = wave.health > 0 ? wave.health : Rooted ? 60 : 24;
             Health = MaxHealth;
             NextVolley = firstVolley;
@@ -106,11 +107,14 @@ namespace SpaceGirl
     }
 
     internal enum ShotKind { Bolt, Bomb, Seed, Groundwave, Lance, KittenBolt }
+    internal enum SeedPattern { Straight, Comet, Wave, Ricochet, Pinwheel }
     internal enum PrismKind { Power, Sunburst, Groundwave, StarLance, SpectrumBreak }
 
     internal sealed class Shot : IShotView
     {
         public ShotKind Kind { get; }
+        public SeedPattern Pattern { get; internal set; }
+        internal float TravelTicks, WaveAmplitude;
         internal readonly int Damage;
         internal readonly int DischargeId;
         internal readonly string Source;
@@ -119,6 +123,28 @@ namespace SpaceGirl
         Vector2 IGardenActorView.Position => Position;
         Vector2 IShotView.Velocity => Velocity;
         internal readonly HashSet<Flower> HitTargets;
+
+        /// <summary>Uses projectile time so a slow field also stretches a curve or acceleration.</summary>
+        internal void Bend(float ticks)
+        {
+            TravelTicks += ticks;
+            if (Pattern == SeedPattern.Comet && TravelTicks <= 54)
+                Velocity *= 1 + .016f * ticks;
+            else if (Pattern == SeedPattern.Wave)
+                Velocity.Y = WaveAmplitude * (float)Math.Cos(TravelTicks / 21);
+            else if (Pattern == SeedPattern.Ricochet && Bounces == 0 &&
+                ((Position.Y <= 10 && Velocity.Y < 0) || (Position.Y >= 710 && Velocity.Y > 0)))
+            {
+                Velocity.Y = -Velocity.Y;
+                Bounces++;
+            }
+            else if (Pattern == SeedPattern.Pinwheel && TravelTicks <= 60)
+            {
+                float angle = ticks * .028f;
+                var radial = Velocity + new Vector2(248, 0);
+                Velocity += radial * ((float)Math.Cos(angle) - 1) + new Vector2(-radial.Y, radial.X) * (float)Math.Sin(angle);
+            }
+        }
 
         /// <summary>Creates a projectile with its origin, damage, and optional player weapon discharge ID.</summary>
         internal Shot(ShotKind kind, Vector2 position, Vector2 velocity, int damage, string source, int dischargeId = 0)

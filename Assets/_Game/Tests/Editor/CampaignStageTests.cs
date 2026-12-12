@@ -49,7 +49,8 @@ namespace SpaceGirl.Tests
             var floor = route.PositionAt(3450);
             Assert.That(floor.X, Is.GreaterThan(lip.X));
             Assert.That(floor.Y, Is.LessThan(lip.Y - 5));
-            Assert.That(route.PositionAt(8000), Is.EqualTo(route.PositionAt(5510)));
+            int arena = data.waves.Single(wave => wave.boss).tick;
+            Assert.That(route.PositionAt(arena + 1000), Is.EqualTo(route.PositionAt(arena)));
             var beam = data.islands.Single(island => island.id == "trestle-crossbeam");
             var start = route.PositionAt(beam.tick);
             var girder = new GardenIsland(beam, start);
@@ -58,6 +59,41 @@ namespace SpaceGirl.Tests
             Assert.That(girder.Position.X, Is.EqualTo(beam.startX - (next.X - start.X) * 100).Within(.01));
             Assert.That(girder.Position.Y, Is.EqualTo(beam.y + (next.Y - start.Y) * 100).Within(.01));
             Assert.That(girder.Position.Y, Is.InRange(0f, 720f));
+        }
+
+        /// <summary>Checks each route's climbs, dives, scenery and featured enemy against its actual first volley.</summary>
+        [TestCase("ChromeCanyon", SeedPattern.Comet, 2)]
+        [TestCase("SkyOcean", SeedPattern.Wave, 2)]
+        [TestCase("ElectricCity", SeedPattern.Ricochet, 2)]
+        [TestCase("InsideThePrism", SeedPattern.Pinwheel, 6)]
+        public void FeaturedVolleyFollowsVerticalEntry(string directory, SeedPattern pattern, int count)
+        {
+            var stage = Stage(directory);
+            var art = stage.scenery;
+            Assert.That(art.soloist && art.disc && art.ribbons, Is.True);
+            var data = stage.Load();
+            var route = art.cameraPath.waypoints;
+            var slopes = route.Skip(1).Zip(route, (next, previous) => next.position.y - previous.position.y);
+            Assert.That(slopes.Max(), Is.GreaterThan(4));
+            Assert.That(slopes.Min(), Is.LessThan(-4));
+            Assert.That(route.Skip(1).Zip(route, (next, previous) => next.position.x < previous.position.x).Any(back => back), Is.True);
+            Assert.That(route.Last().tick, Is.EqualTo(data.waves.Single(w => w.boss).tick));
+            Assert.That(data.patrols.Any(p => p.risePixels > 0) && data.patrols.Any(p => p.risePixels < 0), Is.True);
+
+            var solo = data.waves.First(w => w.soloist);
+            solo.tick = 0;
+            var run = new GardenEncounter(new GardenStageData { seed = data.seed, waves = new[] { solo } });
+            var pilot = new LanePilot(false);
+            run.Step(pilot);
+            Assert.That(run.Flowers.Single().Position.Y, Is.Not.InRange(0f, 720f));
+            while (run.Tick < solo.firstVolley) run.Step(pilot);
+            Assert.That(run.Flowers.Single().Position.Y, Is.InRange(0f, 720f));
+            var volley = run.Shots.Where(s => s.Kind == ShotKind.Seed).ToArray();
+            Assert.That(volley.Length, Is.EqualTo(count));
+            Assert.That(volley.All(s => s.Pattern == pattern), Is.True);
+            var velocities = volley.Select(s => s.Velocity).ToArray();
+            while (run.Tick < solo.firstVolley + 100) run.Step(pilot);
+            Assert.That(volley.Select(s => s.Velocity), Is.Not.EqualTo(velocities));
         }
 
         /// <summary>Moves a waypoint through Unity serialization and checks that the path sampler observes the edit.</summary>
@@ -229,7 +265,7 @@ namespace SpaceGirl.Tests
             data.rescues = System.Array.Empty<GardenRescueData>();
             var run = new GardenEncounter(data);
             var controls = new LanePilot(bomb: true, dodge: run, approach: Pilot().Open(stage.stageId));
-            while (!run.Cleared && run.Hearts > 0 && run.Tick < 12000) run.Step(controls);
+            while (!run.Cleared && run.Hearts > 0 && run.Tick < 20000) run.Step(controls);
             Assert.That(run.Cleared, Is.True, $"Stopped at tick {run.Tick} with {run.Hearts} hearts and {run.BossHealth} boss health.");
             Assert.That((run.Power, run.Charges, run.Kittens), Is.EqualTo((1, 0, 0)));
         }
@@ -339,11 +375,13 @@ namespace SpaceGirl.Tests
         [Test]
         public void SkyOceanCanClearWithoutPrisms()
         {
-            var data = Stage("SkyOcean").Load();
+            var stage = Stage("SkyOcean");
+            var data = stage.Load();
             foreach (var wave in data.waves) wave.prism = false;
+            data.rescues = System.Array.Empty<GardenRescueData>();
             var run = new GardenEncounter(data);
-            var controls = new LanePilot(false);
-            while (run.Tick < 6000 && run.Hearts > 0 && !run.Cleared) run.Step(controls);
+            var controls = StarterRoute(stage, data, false);
+            while (run.Tick < 20000 && run.Hearts > 0 && !run.Cleared) run.Step(controls);
             Assert.That(run.Cleared, Is.True, $"Stopped at {run.Tick} with {run.BossHealth} boss health.");
             Assert.That((run.Power, run.Charges), Is.EqualTo((1, 0)));
         }
@@ -376,12 +414,13 @@ namespace SpaceGirl.Tests
         [Test]
         public void CityCanClearWithoutTheRareCharge()
         {
-            var data = Stage("ElectricCity").Load();
+            var stage = Stage("ElectricCity");
+            var data = stage.Load();
             foreach (var wave in data.waves) wave.prism = false;
             data.rescues = System.Array.Empty<GardenRescueData>();
             var run = new GardenEncounter(data);
-            var pilot = new LanePilot(true);
-            while (!run.Cleared && run.Tick < 7000 && run.Hearts > 0) run.Step(pilot);
+            var pilot = StarterRoute(stage, data, true);
+            while (!run.Cleared && run.Tick < 20000 && run.Hearts > 0) run.Step(pilot);
             Assert.That(run.Cleared, Is.True);
             Assert.That((run.Kittens, run.Charges, run.Power), Is.EqualTo((0, 0, 1)));
         }
@@ -392,18 +431,36 @@ namespace SpaceGirl.Tests
         [TestCase(PracticeDifficulty.Hard)]
         public void FinaleClearsWithStarterWeapons(PracticeDifficulty difficulty)
         {
-            var data = Stage("InsideThePrism").Load();
+            var stage = Stage("InsideThePrism");
+            var data = stage.Load();
             foreach (var wave in data.waves) wave.prism = false;
             var run = new GardenEncounter(data, StageEntry.Starter, difficulty);
-            var pilot = new LanePilot(true);
+            var pilot = StarterRoute(stage, data, true);
             bool fractured = false;
-            while (!run.Cleared && run.Hearts > 0 && run.Tick < 10000)
+            while (!run.Cleared && run.Hearts > 0 && run.Tick < 20000)
             {
                 run.Step(pilot);
                 fractured |= run.Events.Any(evt => evt.Cue == Cue.BossPhase);
             }
             Assert.That(fractured && run.Cleared, Is.True, $"Tick {run.Tick}, hearts {run.Hearts}, boss HP {run.BossHealth}.");
             Assert.That((run.Power, run.Charges, run.Kittens), Is.EqualTo((1, 0, 0)));
+        }
+
+        /// <summary>Hold starter fire through the pickup lesson, then follow the recorded dodges without Prism inputs.</summary>
+        private static IFlightInput StarterRoute(CampaignStage stage, GardenStageData data, bool bomb)
+        {
+            var replay = Pilot();
+            int firstSolo = data.waves.First(w => w.soloist).tick;
+            var commands = replay.stages.Single(track => track.stageId == stage.stageId).commands;
+            commands[0].tick = 20;
+            foreach (var command in commands)
+            {
+                if (command.tick < firstSolo) command.y = command.x = 0;
+                command.fire = true;
+                command.bomb = bomb;
+                command.release = false;
+            }
+            return replay.Open(stage.stageId);
         }
 
         private sealed class FoundryBombPilot : IFlightInput

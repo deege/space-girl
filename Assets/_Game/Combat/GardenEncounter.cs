@@ -393,6 +393,10 @@ namespace SpaceGirl
                 else if (flower.Wave.attack == "tide-wall") TideVolley(flower);
                 else if (flower.Wave.attack == "diamond-bloom") DiamondVolley(flower);
                 else if (flower.Wave.attack == "split-coil") CoilVolley(flower);
+                else if (flower.Wave.attack == "comet") CometVolley(flower, angle);
+                else if (flower.Wave.attack == "ripple") RippleVolley(flower);
+                else if (flower.Wave.attack == "ricochet") RicochetVolley(flower);
+                else if (flower.Wave.attack == "pinwheel") PinwheelVolley(flower);
                 else if (flower.Solar) SolarVolley(flower);
                 else if (flower.Wave.attack == "pollen")
                     PollenFan(flower, 0);
@@ -467,6 +471,7 @@ namespace SpaceGirl
         /// <summary>Sends two hollow diamonds past the core. The broken corona doubles their facets and narrows the lane between them.</summary>
         private void DiamondVolley(Flower sun)
         {
+            if (sun.InSecondPhase && sun.VolleyCount++ % 2 == 0) PinwheelVolley(sun);
             int facets = sun.InSecondPhase ? 8 : 4;
             float separation = sun.InSecondPhase ? 81 : 112;
             for (int bank = -1; bank <= 1; bank += 2)
@@ -483,9 +488,50 @@ namespace SpaceGirl
             }
         }
 
+        /// <summary>Leaves the initial aim line open between two accelerating flares.</summary>
+        private void CometVolley(Flower flower, float angle)
+        {
+            for (int side = -1; side <= 1; side += 2)
+            {
+                float a = angle + side * .18f;
+                var direction = new Vector2((float)Math.Cos(a), (float)Math.Sin(a));
+                shots.Add(new Shot(ShotKind.Seed, flower.Position, direction * 144, 1, flower.Wave.id)
+                    { Pattern = SeedPattern.Comet });
+            }
+        }
+
+        /// <summary>Weaves opposing crests around the shooter's lane.</summary>
+        private void RippleVolley(Flower flower)
+        {
+            for (int side = -1; side <= 1; side += 2)
+                shots.Add(new Shot(ShotKind.Seed, flower.Position, new Vector2(-248, 0), 1, flower.Wave.id)
+                    { Pattern = SeedPattern.Wave, WaveAmplitude = side * 148 });
+        }
+
+        /// <summary>Banks a pair off opposite rims of the playfield, once each.</summary>
+        private void RicochetVolley(Flower flower)
+        {
+            for (int side = -1; side <= 1; side += 2)
+                shots.Add(new Shot(ShotKind.Seed, flower.Position, new Vector2(-234, side * 182), 1, flower.Wave.id)
+                    { Pattern = SeedPattern.Ricochet });
+        }
+
+        /// <summary>Turns a six-point wheel for one second before releasing its spokes on tangents.</summary>
+        private void PinwheelVolley(Flower flower)
+        {
+            for (int ray = 0; ray < 6; ray++)
+            {
+                double angle = ray * Math.PI / 3 + flower.Age * .012;
+                var radial = new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle));
+                shots.Add(new Shot(ShotKind.Seed, flower.Position, radial * 100 - new Vector2(248, 0), 1, flower.Wave.id)
+                    { Pattern = SeedPattern.Pinwheel });
+            }
+        }
+
         /// <summary>Fires from the high coil, adding its mirrored lower fan at half health.</summary>
         private void CoilVolley(Flower conductor)
         {
+            if (conductor.InSecondPhase && conductor.VolleyCount++ % 2 == 0) RicochetVolley(conductor);
             for (int bank = -1; bank <= (conductor.InSecondPhase ? 1 : -1); bank += 2)
             {
                 var origin = conductor.Position + new Vector2(-55, bank * 49);
@@ -544,6 +590,7 @@ namespace SpaceGirl
         /// <summary>Sends a curtain of seeds with an opening that shifts between volleys and narrows in phase two.</summary>
         private void TideVolley(Flower ray)
         {
+            if (ray.InSecondPhase && ray.VolleyCount++ % 2 == 0) RippleVolley(ray);
             float gapY = ray.Position.Y + 80 * (float)Math.Sin(ray.Age / 95f);
             float halfGap = ray.InSecondPhase ? 55 : 76;
             for (int y = 24; y < 720; y += 32)
@@ -569,6 +616,7 @@ namespace SpaceGirl
                 var shot = shots[i];
                 if (shot.Kind == ShotKind.Bomb) shot.Velocity.Y += 650f / GardenTuning.Hz;
                 bool slow = shot.Kind == ShotKind.Seed && Tick < slowUntil;
+                if (shot.Pattern != SeedPattern.Straight) shot.Bend(slow ? .35f : 1f);
                 shot.Position += shot.Velocity * (slow ? .35f : 1f) / GardenTuning.Hz;
                 if (shot.SpreadTicks > 0 && --shot.SpreadTicks == 0) shot.Velocity = new Vector2(-228, 0);
                 if (Heroine == Heroine.DiscoQueen && shot.Kind == ShotKind.Bomb &&

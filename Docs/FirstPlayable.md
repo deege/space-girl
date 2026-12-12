@@ -14,7 +14,7 @@ Open **Settings** from the main menu or Pause. Choose **Keyboard** or **Controll
 
 Under **Settings → Audio**, use up/down to choose Master, Music, or Sound effects and left/right to adjust by 5%. Changes take effect immediately. Easy Save keeps the three percentages in `Audio.es3` across launches.
 
-Under **Settings → Display**, use left/right to scale the flight HUD from 80% to 115% in 5% steps. Use up/down and the confirm button to switch **Reduce flashes** and **Screen shake** independently. Reduced flashes keeps the pilot visible after damage and dims impacts, Sunburst, and the Warden’s rail shot. Screen shake adds a brief movement on player damage. Both switches start off, and the HUD starts at 100%. Changes save immediately in `Display.es3`.
+Under **Settings → Display**, use left/right to scale the flight HUD from 80% to 115% in 5% steps. Use up/down and the confirm button to switch **Reduce flashes** and **Screen shake** independently. Reduced flashes holds the dance floor and record lights steady, keeps the pilot visible after damage and dims impacts, Sunburst, and the Warden’s rail shot. Screen shake adds a brief movement on player damage. Both switches start off, and the HUD starts at 100%. Changes save immediately in `Display.es3`.
 
 **Play** opens the record collection. Pick a heroine to start the full Midnight Garden. Retry, Next Level and Continue keep that record. Destroy the first Petal Punk and collect its green Prism to upgrade the selected heroine’s primary fire. The five authored sections teach open fire, a lone floating island, canopy routing, combined threats, then Solar Bloom. Solid islands have a bright rim, damage the torso once per continuous overlap, and stop friendly shots and hostile seeds. Dim planters and the scrolling hill strips are decorative. Bomb the rooted Snaptraps or fly through the gap in their rings. Each heroine can defeat Solar Bloom with starting gear. Top-row **0** saves one PNG per press under the player's persistent data directory in `Screenshots/`.
 
@@ -49,15 +49,17 @@ Open `Assets/_Game/Development/WeaponTest.unity` and press Play. Use the Game vi
 
 ## Enemy formations
 
-Each campaign timeline has a `patrols` track alongside its hand-placed enemies. A patrol's `tick` starts the formation, `lanes` lists entry heights measured in pixels from the top of the playfield, and `spacing` sets the delay between members in 60 Hz ticks. The list order determines who enters first. Each member takes one direct Power 1 bolt to defeat. Most fire down their lane. Midnight Garden adds 17 formations of Lantern Midges that fire paired seven-seed fans. Destroy them early to keep the screen clear. Campaign and Practice share these formations.
+Each campaign timeline has a `patrols` track alongside its hand-placed enemies. A patrol's `tick` starts the formation, `lanes` lists entry heights measured in pixels from the top of the playfield, and `spacing` sets the delay between members in 60 Hz ticks. The list order determines who enters first. Each member takes one direct Power 1 bolt to defeat. The signed `risePixels` offset brings some formations in from above or below. They settle into their lanes over `riseTicks` while moving left. Midnight Garden adds 17 formations of Lantern Midges that fire paired seven-seed fans. Destroy them early to keep the screen clear. Campaign and Practice share these formations.
 
-| Stage | Patrol enemy | All enemy arrivals per minute before the boss |
-| --- | --- | ---: |
-| Midnight Garden | Lantern Midge | 40.7 |
-| Chrome Canyon | Copper Hornet | 41.2 |
-| The Sky Is an Ocean | Kite Eel | 64.3 |
-| The Electric City | Arc Cicada | 72.5 |
-| Inside the Prism | Splinter Wasp | 98.1 |
+| Stage | Patrol | Featured attack | Boss arrives | Enemies/min before boss |
+| --- | --- | --- | ---: | ---: |
+| Midnight Garden | Lantern Midge | Paired pollen fans | 3:50 | 40.7 |
+| Chrome Canyon | Copper Hornet | Brass Beetles fire accelerating pairs around your position | 3:44 | 48.8 |
+| The Sky Is an Ocean | Kite Eel | Velvet Jellies send two waves weaving across each other | 3:52 | 62.6 |
+| The Electric City | Arc Cicada | Neon Bats bank shots off the top and bottom once | 3:59 | 86.4 |
+| Inside the Prism | Splinter Wasp | Mirror Spiders spin six shots outward, then release them in straight lines | 4:08 | 115.9 |
+
+The four later stages use editable camera paths. Watch for bright platform rims sweeping into the playfield as the camera climbs, dives, and doubles back. The record, light beams, and dance floor are decorative. After half health the Tidekeeper, Grid Conductor, and Hollow Sun mix their stage’s featured attack into every other volley.
 
 On the recorded Garden route, 156 enemies enter before Solar Bloom. Enemies are visible 94% of the time, with a longest empty stretch of 2.8 seconds.
 
@@ -77,7 +79,7 @@ In **The Switchyard**, an amber horizontal strip marks your current lane. The ai
 
 Select `Assets/_Game/Levels/ChromeCanyon/ChromeCanyonRoute.asset` in the Project window and click **Frame route in 2D**. Drag the cyan waypoints in the Scene view. The yellow rectangle previews the 1280 × 720 playfield at the Inspector’s **Preview tick**. Edit arrival ticks under **Waypoints** at 60 ticks per second. **Landmarks** holds the decorative scenery sprites, their positions, dimensions and draw layers. One Unity unit is 100 playfield pixels.
 
-The bridge lip is at 39 seconds. The camera drops ten units into the foundry by 57.5 seconds and settles at the Warden arena. The descent hoist and casting galleries are decorative landmarks. The pale rims identify the solid crossbeam and sill. Their entry coordinates and sizes use playfield pixels, and `anchoredToRoute` makes their collisions and sprites follow the same camera displacement. The gap is 35 pixels wider than in the initial layout. The two low batteries rise into their firing lanes on entry.
+The bridge lip is at 39 seconds. The camera drops ten units into the foundry by 57.5 seconds, climbs the Brass Elevator, dives into Boogie Boiler, and rises to the Warden arena. The descent hoist and casting galleries are decorative landmarks. The pale rims identify the solid crossbeam and sill. Their entry coordinates and sizes use playfield pixels, and `anchoredToRoute` makes their collisions and sprites follow the same camera displacement. The gap is 35 pixels wider than in the initial layout. The two low batteries rise into their firing lanes on entry.
 
 To check the turn into the shaft, open **Space Girl → Level Editor → Chrome Canyon**, scrub to frame **2680** (0:44.667), and choose **Play From Here**. Boot reconstructs the lead-in from the current asset and gives you live control at that frame. Pause → Retry goes back to the handoff. See the [editor controls](../README.md#edit-chrome-canyon).
 
@@ -113,7 +115,15 @@ The desktop profile keeps its current checkpoint and local Campaign clear histor
 
 See [Art and stage handoff](ArtAndStageHandoff.md) for how to supply art, level sketches, and wave charts, and how to preview the joins across all five Garden panoramas.
 
-Chrome Canyon uses editable placeholder sprites and scenery in `ArtSource/ChromeCanyon/` with gameplay exports in `Assets/_Game/Levels/ChromeCanyon/Art/`. To set level music, select its Campaign Stage asset and drag AudioClips into **Music Playlist** in the Inspector. Drag entries to reorder them. Playback starts at the first clip on level entry or retry, skips empty slots, and loops after the last clip. An empty playlist gives the level silence. All five stages currently use Garden Groove. The City’s editable placeholder art is in `ArtSource/ElectricCity/`. The Ocean’s editable placeholder art is in `ArtSource/SkyOcean/`. The Garden uses five continuous SVG panoramas, a separate night sky and scrolling ribbon layers. The section masters and combat icons live under `ArtSource/MidnightGarden/`. Export each panorama with `swift ArtSource/MidnightGarden/export_svg.swift --panorama source.svg Section.png` to produce numbered 640 × 540 panels.
+### Replace a stage soundtrack
+
+1. Import your track into `Assets/_Game/Levels/<stage>/`. Select the matching Campaign Stage asset, for example [ElectricCity.asset](../Assets/_Game/Levels/ElectricCity/ElectricCity.asset).
+2. In **Music Playlist**, replace Garden Groove in slot 0 with your clip. Add and reorder slots for multiple tracks. Level entry and retry start the first clip. The list skips empty slots and loops. Clear all slots for silence.
+3. In stages 2–5, set **Scenery → Lighting Bpm** to the song’s tempo. The lights run from the stage clock. They don’t detect beats, follow playlist changes, or alter enemy timing. Zero turns the light show off.
+
+### Edit stage art
+
+The stage folders under `ArtSource/` contain editable SVGs. Export the runtime PNGs to the matching `Assets/_Game/Levels/<stage>/Art/` folder. The Garden uses five continuous SVG panoramas, a separate night sky and scrolling ribbon layers. The section masters and combat icons live under `ArtSource/MidnightGarden/`. Export each panorama with `swift ArtSource/MidnightGarden/export_svg.swift --panorama source.svg Section.png` to produce numbered 640 × 540 panels.
 
 The chest star marks the center of the 13 px circular hitbox. In level flight the forward hand fires 50 playfield pixels ahead and 10 above it. The legacy rig and cape remain available for the development Prism Test.
 
@@ -124,7 +134,7 @@ The chest star marks the center of the 13 px circular hitbox. In level flight th
 | Player flow | `Boot/GardenGame.cs` connects input, the encounter, the UI and audio. The Boot scene supplies the ordered campaign and shared assets. |
 | Campaign saves | `Persistence/IRunSaveStore.cs` defines the checkpoint and storage contract. `Persistence/EasySaveRunStore.cs` commits the next entrance and `CampaignClearLedger` together in the local profile. |
 | Input | `Input/GardenControls.inputactions` defines gameplay. The project's existing UI actions handle menu navigation. Human controls and test routes supply one `FlightCommand` per tick. |
-| Encounter | `Levels/MidnightGarden/MidnightGardenFull.json` defines the five-section main stage; `MidnightGarden.json` retains the short development encounter and `PrismTest.json` the weapon wave. `Levels/ChromeCanyon/ChromeCanyon.json` defines four sections ending at the Warden. Garden uses seed 1971, Canyon uses 1972 and both simulate at 60 Hz. `Combat/GardenEncounter.cs` owns collision, damage, pickup and completion. Prototype weapon values are grouped in `GardenTuning` there. |
+| Encounter | `Levels/MidnightGarden/MidnightGardenFull.json` defines the five-section main stage; `MidnightGarden.json` retains the short development encounter and `PrismTest.json` the weapon wave. `Levels/ChromeCanyon/ChromeCanyon.json` defines eight sections ending at the Warden. Garden uses seed 1971, Canyon uses 1972 and both simulate at 60 Hz. `Combat/GardenEncounter.cs` owns collision, damage, pickup and completion. Prototype weapon values are grouped in `GardenTuning` there. |
 | Presentation | Edit the title, pause, stats and flight HUD in `UI/GardenCanvas.prefab`. The Boot scene references its `GardenMenu` presenter. The Canvas uses the project’s UI action map for navigation, selection, Cancel and pointer clicks. `Levels/MidnightGarden/GardenField.cs` renders the playfield with SpriteRenderers. `Player/FlightCape.cs` draws the fabric as a native TrailRenderer and keeps its sections at a fixed length through turns. Each stage asset supplies its own scenery, enemies and boss. SVG masters are outside Unity under `ArtSource/`. Export one with `swift ArtSource/MidnightGarden/export_svg.swift source.svg destination.png` at its declared dimensions with transparency. |
 | Audio | `Audio/GardenAudio.cs` plays the original groove and event cues. Regenerate the WAVs with `python3 ArtSource/Audio/render_garden.py`. |
 

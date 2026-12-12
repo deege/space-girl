@@ -21,10 +21,16 @@ MonoBehaviour:
   practicePower: 2
   practicePrism: 3
   scenery:
+    cameraPath: {fileID: 11400000, guid: 15d7a139c4064301a0897c8958d012d2, type: 2}
     landscape: {fileID: 21300000, guid: 5f373cb691f6457ba58ef283dff21aec, type: 3}
     farHills: {fileID: 21300000, guid: 739e13b7724e477dbc76ece2b3d8da6d, type: 3}
     midCanopy: {fileID: 21300000, guid: fa42810be38c4d62b858bcde8672da7a, type: 3}
     groundEdge: {fileID: 21300000, guid: 8fe48d5a288a4006be2940c1d267381d, type: 3}
+    skyDetails: {fileID: 21300000, guid: d8643277d6b84886b49530617a712bfc, type: 3}
+    skyline: {fileID: 21300000, guid: d3cf6af7a1904df8a9b29a88c23a3204, type: 3}
+    overhead: {fileID: 21300000, guid: e05524f6169f4e359767aecf56094166, type: 3}
+    foreground: {fileID: 21300000, guid: e29f1b4fc26843c3bb4a10be4785f9cf, type: 3}
+    nearEdge: {fileID: 21300000, guid: 8014b204ac534318b02fbeaebddf9adb, type: 3}
     island: {fileID: 21300000, guid: c185b96cdaec459cb7b1a2219bb88299, type: 3}
     distantPlanter: {fileID: 21300000, guid: 7e8096b717c84f00bdb3df327878d111, type: 3}
     patrol: {fileID: 21300000, guid: a048387efce04f28af4b1c5af1cbce90, type: 3}
@@ -32,3 +38,7 @@ MonoBehaviour:
     turret: {fileID: 21300000, guid: 98178ea3d2bc4c08985934af3888353c, type: 3}
     boss: {fileID: 21300000, guid: 0c2690b862324f1f9ff84e75cc17727e, type: 3}
     bossPhaseTwo: {fileID: 21300000, guid: 7f6aa5e0318249b6bde3bc493fab4437, type: 3}
+    soloist: {fileID: 21300000, guid: 0fb94a85ef834b4088fd9c95353250f5, type: 3}
+    disc: {fileID: 21300000, guid: 0fa2ecfa3ee2454e92f66d751a1e4be3, type: 3}
+    ribbons: {fileID: 21300000, guid: 7064e605ac62431cbc74adf64433e853, type: 3}
+    lightingBpm: 138.46

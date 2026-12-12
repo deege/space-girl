@@ -27,12 +27,29 @@ namespace SpaceGirl
         public Sprite[] flightFrames;
         public Sprite torsoMark;
         public Sprite bolt, bomb, seed, impact;
+        [Tooltip("Hostile shots with accelerating, weaving, bouncing and spinning paths.")]
+        public Sprite comet, ripple, ricochet, pinwheel;
+
         [Tooltip("Shield rim, collectible star and chain lightning strip.")]
         public Sprite ring, bonusStar, arc;
         [Tooltip("Unlit 2D sprite material and transverse rainbow cape fabric material.")]
         public Material unlit, capeMaterial;
         [Tooltip("Optional animated 3D heroine shader for the Garden playtest.")]
         public Shader flightInk;
+
+        /// <summary>Matches each path to a silhouette while supporting scenes with only the standard seed.</summary>
+        internal Sprite Seed(SeedPattern pattern)
+        {
+            var sprite = pattern switch
+            {
+                SeedPattern.Comet => comet,
+                SeedPattern.Wave => ripple,
+                SeedPattern.Ricochet => ricochet,
+                SeedPattern.Pinwheel => pinwheel,
+                _ => seed
+            };
+            return sprite ? sprite : seed;
+        }
 
         /// <summary>Selects the painted flight frame for the current simulation tick.</summary>
         internal Sprite FlightFrame(int tick) => flightFrames is { Length: > 0 }
@@ -86,6 +103,7 @@ namespace SpaceGirl
         private readonly HashSet<string> panoramaSections = new HashSet<string>();
         private bool completePanorama;
         private readonly List<SpriteRenderer> routeLandmarks = new();
+        private readonly List<(SpriteRenderer left, SpriteRenderer right, float width, float y, float depth)> sceneryBands = new();
         private readonly GardenArt art;
         private StageArt theme;
         private readonly Sprite square;
@@ -185,8 +203,7 @@ namespace SpaceGirl
             completePanorama = false;
             ScrollPanorama(0);
             camera.transform.position = cameraStart;
-            scenery.sprite = theme.landscape ? theme.landscape : square;
-            Size(scenery, 1304, 720);
+            SetBackdrop(theme.landscape, Color.white);
             scenery.transform.localPosition = At(642, 360);
             ScrollTiles(farTiles, 560, 0);
             ScrollTiles(middleTiles, 600, 0);
@@ -228,18 +245,34 @@ namespace SpaceGirl
                 }
             }
             completePanorama = panoramaPanels.Count > 0 && panoramaSections.Count == sections.Count;
+            if (!shortArt && (completePanorama || theme.cameraPath))
+            {
+                AddBand(theme.skyDetails, -4, .09f, -19);
+                AddBand(theme.skyline, 728, .32f, -14);
+                AddBand(theme.foreground, 738, .82f, -2);
+                AddBand(theme.overhead, -24, 1.18f, 1);
+                AddBand(theme.nearEdge, 752, 1.55f, 2);
+            }
             if (theme.cameraPath)
                 foreach (var item in theme.cameraPath.landmarks)
                 {
                     if (!item.sprite) continue;
                     var mark = Mark(routeScenery, item.sprite.name, item.sprite, Mathf.RoundToInt(item.size.x * Ppu),
                         Mathf.RoundToInt(item.size.y * Ppu), -10 + item.layer, Color.white);
+                    mark.color = new Color32(160, 164, 184, 255);
                     // World-space props stand still while the camera and its combat plane travel past them.
                     mark.transform.localPosition = item.position + PivotOffset(mark.sprite, item.size);
                     routeLandmarks.Add(mark);
                 }
             var backdrop = shortArt ? shortArt.night : panoramaPanels.Count > 0 && theme.sky ? theme.sky : theme.landscape;
+            SetBackdrop(backdrop, theme.cameraPath ? new Color32(147, 153, 180, 255) : Color.white);
+        }
+
+        /// <summary>Resets the sky tint when moving between gameplay and the menu.</summary>
+        private void SetBackdrop(Sprite backdrop, Color tint)
+        {
             scenery.sprite = backdrop ? backdrop : square;
+            scenery.color = backdrop ? tint : new Color32(16, 20, 34, 255);
             Size(scenery, 1304, 720);
         }
 
@@ -271,6 +304,12 @@ namespace SpaceGirl
         private void ClearActors()
         {
             ClearShake();
+            foreach (var band in sceneryBands)
+            {
+                Remove(band.left);
+                Remove(band.right);
+            }
+            sceneryBands.Clear();
             foreach (var mark in routeLandmarks) Remove(mark);
             routeLandmarks.Clear();
             foreach (var actor in actors.Values) Remove(actor);
@@ -308,9 +347,11 @@ namespace SpaceGirl
             hitbox.color = reduceFlashes && run.Protected ? new Color32(95, 211, 194, 255) :
                 art.torsoMark ? Color.white : Color.clear;
             visible.Clear();
+            if (theme.lightingBpm > 0 && theme.disc && theme.ribbons) DrawDiscoLights(run);
             var section = run.Section;
             scenery.transform.localPosition = At(640 - 11 * Mathf.Sin(run.SkyPhase), 360);
             var centerOffset = travel ?? Point.Zero;
+            ScrollBands(travel.HasValue ? centerOffset.X * Ppu : run.GroundScroll, centerOffset.Y);
             ScrollLayer(farTiles, 560, .18f, centerOffset, travel.HasValue ? null : run.FarScroll);
             ScrollLayer(middleTiles, 600, .48f, centerOffset, travel.HasValue ? null : run.MiddleScroll);
             ScrollPanorama(completePanorama ? PanoramaTravel(run.MiddleScroll, panoramaPanels.Count) : run.MiddleScroll);
@@ -346,6 +387,7 @@ namespace SpaceGirl
                 bool biting = remaining <= 30 || flower.TicksSinceVolley < 12;
                 Sprite sprite = flower.Boss ? theme.boss : flower.Rooted ?
                     (biting || !theme.turretRest ? theme.turret : theme.turretRest) :
+                    flower.Soloist && theme.soloist ? theme.soloist :
                     flower.Enemy == GardenPatrol.Enemy && theme.patrol ? theme.patrol : theme.flyer;
                 var mark = Actor(flower, flower.Enemy, sprite, flower.Rooted ? 93 : 60,
                     flower.Rooted ? 104 : 57, 10, flower.Rooted ? new Color32(250, 135, 98, 255) : new Color32(255, 197, 55, 255));
@@ -363,7 +405,7 @@ namespace SpaceGirl
                 else
                 {
                     mark.transform.localRotation = Quaternion.Euler(0, 0, 13 * tell);
-                    Size(mark, 60, 57, 1 + tell * .12f);
+                    Size(mark, flower.Soloist ? 76 : 60, flower.Soloist ? 72 : 57, 1 + tell * .12f);
                 }
             }
             foreach (var island in run.Islands)
@@ -393,9 +435,16 @@ namespace SpaceGirl
                 bool kittenShot = shot.Kind == ShotKind.KittenBolt;
                 var mark = Actor(shot, seed ? "Seed" : bomb ? "Ground Bomb" : wave ? "Groundwave" :
                     lance ? "Star Lance" : kittenShot ? "Kitten bolt" : "Bolt",
-                    seed ? art.seed : bomb ? art.bomb : art.bolt, seed ? 14 : bomb ? 16 : wave ? 48 : lance ? 68 : kittenShot ? 13 : 23,
+                    seed ? art.Seed(shot.Pattern) : bomb ? art.bomb : art.bolt, seed ? 14 : bomb ? 16 : wave ? 48 : lance ? 68 : kittenShot ? 13 : 23,
                     seed ? 14 : bomb ? 12 : wave ? 10 : lance ? 7 : 5, seed ? 32 : 25, Color.white);
                 mark.transform.localPosition = At(shot.Position.X, shot.Position.Y);
+                if (shot.Pattern != SeedPattern.Straight)
+                {
+                    bool flare = shot.Pattern == SeedPattern.Comet;
+                    Size(mark, flare ? 26 : 21, flare ? 16 : 19);
+                    float angle = -Mathf.Atan2(shot.Velocity.Y, shot.Velocity.X) * Mathf.Rad2Deg;
+                    mark.transform.localRotation = Quaternion.Euler(0, 0, angle);
+                }
                 if (illustrated.Album != null && (bomb || shot.Kind == ShotKind.Bolt))
                 {
                     mark.sprite = bomb ? illustrated.Album.Bomb : illustrated.Album.ForwardShot(shot.Velocity.Y);
@@ -509,6 +558,30 @@ namespace SpaceGirl
             return mark;
         }
 
+        /// <summary>Creates two copies of a wide illustration so wrapping works in either direction.</summary>
+        private void AddBand(Sprite sprite, int edge, float depth, int order)
+        {
+            if (!sprite) return;
+            int width = Mathf.Max(PlayfieldWidth, Mathf.RoundToInt(sprite.rect.width));
+            int height = Mathf.RoundToInt(sprite.rect.height);
+            var left = Mark(world, sprite.name, sprite, width, height, order, Color.white);
+            var right = Mark(world, sprite.name, sprite, width, height, order, Color.white);
+            float y = edge + (edge <= 0 ? height : -height) * .5f;
+            sceneryBands.Add((left, right, width, y, depth));
+        }
+
+        /// <summary>Follows camera reversals and varies the visible depth of the framing art on climbs.</summary>
+        private void ScrollBands(float distance, float elevation)
+        {
+            foreach (var band in sceneryBands)
+            {
+                float x = band.width * .5f - Mathf.Repeat(distance * band.depth, band.width);
+                float y = band.y + Mathf.Clamp(elevation * 2, -20, 20) * band.depth;
+                band.left.transform.localPosition = At(x, y);
+                band.right.transform.localPosition = At(x + band.width, y);
+            }
+        }
+
         /// <summary>Creates the reusable sprite strip for one scrolling scenery layer.</summary>
         private SpriteRenderer[] CreateTiles(string name, Sprite sprite, int height, int order)
         {
@@ -526,9 +599,9 @@ namespace SpaceGirl
             ScrollTiles(tiles, offset.y, scroll ?? offset.x);
         }
 
-        /// <summary>Returns horizontal strip travel and screen-space height in playfield pixels.</summary>
+        /// <summary>Keep the bottoms of short scenery strips near the floor during long climbs and dives.</summary>
         internal static Vector2 StripOffset(float y, float depth, Point center) =>
-            new Vector2(center.X * Ppu * depth, y + center.Y * Ppu * depth);
+            new Vector2(center.X * Ppu * depth, y + Mathf.Clamp(center.Y * 5, -45, 45) * depth);
 
         /// <summary>Positions the reusable tiles at the layer’s wrapped horizontal offset.</summary>
         private static void ScrollTiles(SpriteRenderer[] tiles, float y, float scroll)
@@ -551,7 +624,7 @@ namespace SpaceGirl
                 tile.enabled = sprite != null;
                 if (sprite == null || tile.sprite == sprite) continue;
                 tile.sprite = sprite;
-                tile.color = Color.white;
+                tile.color = new Color32(211, 211, 227, 255);
                 Size(tile, TileWidth, PanoramaHeight);
             }
         }
@@ -578,6 +651,21 @@ namespace SpaceGirl
             mark.sortingOrder = order;
             Size(mark, w, h);
             return mark;
+        }
+
+        /// <summary>Moves the lights with the stage clock. Reduced flashes keeps a steady brightness.</summary>
+        private void DrawDiscoLights(IGardenWorldView run)
+        {
+            float beat = run.Tick * theme.lightingBpm / (60 * GardenTuning.Hz);
+            float pulse = reduceFlashes ? 0 : Mathf.Cos(beat * 2 * Mathf.PI);
+            var lights = Actor(theme.ribbons, "Dance floor", theme.ribbons, 1360, 720, -3, Color.white);
+            lights.transform.localPosition = At(640 + 35 * Mathf.Sin(beat * .4f), 360);
+            lights.color = new Color(1, 1, 1, .42f + .05f * pulse);
+            var disc = Actor(theme.disc, "Disco sun", theme.disc, 282, 282, -17, Color.white);
+            var center = run.CameraTravel ?? Point.Zero;
+            disc.transform.localPosition = At(555 + 115 * Mathf.Cos(center.X * .12f), 158 + center.Y * 3);
+            disc.transform.localRotation = Quaternion.Euler(0, 0, -beat * 5);
+            disc.color = new Color(1, 1, 1, .28f + .03f * pulse);
         }
 
         /// <summary>Spins the outer rays independently and marks the next safe lane before the wave launches.</summary>

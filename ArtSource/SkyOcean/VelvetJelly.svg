@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+<g stroke="#160e2e" stroke-linejoin="round" stroke-linecap="round" stroke-width="5">
+<path d="M44 53Q4 55 19 86M36 52Q6 44 5 79M46 61Q43 72 40 88" fill="none" stroke-width="8" stroke="#33f5dc"/><path fill="#ea5ad2" d="M9 54C4 -7 88 -7 87 54L72 68L57 55L48 69L32 55L20 66Z"/>
+<g transform="translate(96 0) scale(-1 1)"><path d="M44 53Q4 55 19 86M36 52Q6 44 5 79M46 61Q43 72 40 88" fill="none" stroke-width="8" stroke="#33f5dc"/><path fill="#ea5ad2" d="M9 54C4 -7 88 -7 87 54L72 68L57 55L48 69L32 55L20 66Z"/></g>
+<path fill="#9281ff" d="M17 44Q28 -7 65 18L81 44Z"/>
+<path d="M19 42Q28 36 48 42Q66 36 77 42L71 56Q60 67 48 49Q33 68 25 55Z" fill="#160e2e" stroke="#fcdeaa" stroke-width="3"/>
+<path d="M41 65Q48 72 55 65" fill="none" stroke-width="3"/>
+</g>
+<path fill="#33f5dc" d="M33 39q0 8 8 8q-8 0 -8 8q0 -8 -8 -8q8 0 8 -8Z"/><path fill="#fcdeaa" d="M62 39q0 8 8 8q-8 0 -8 8q0 -8 -8 -8q8 0 8 -8Z"/><path fill="#fcdeaa" d="M48 16q0 10 10 10q-10 0 -10 10q0 -10 -10 -10q10 0 10 -10Z"/>
+</svg>

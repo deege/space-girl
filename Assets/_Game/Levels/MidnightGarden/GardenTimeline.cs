@@ -26,13 +26,13 @@ namespace SpaceGirl
     internal sealed class Wave
     {
         public string id, enemy, attack, phaseTitle;
-        public bool boss, rooted;
+        public bool boss, rooted, soloist;
         public int tick, y, speed, sway, firstVolley, repeat, lifetime;
         public bool prism;
         public string prismColor;
         public bool prismLocked;
         public int health, holdX;
-        public int risePixels, riseTicks;
+        public int startX, risePixels, riseTicks;
     }
 
     /// <summary>A staggered flight of light enemies. Lanes use playfield pixels and spacing uses simulation ticks.</summary>
@@ -42,6 +42,8 @@ namespace SpaceGirl
         internal const string Enemy = "Patrol";
         public string id;
         public int tick, spacing, speed, sway;
+        // A signed offset brings the formation in from above or below its destination lanes.
+        public int startX, risePixels, riseTicks;
         public string attack;
         public int[] lanes;
 
@@ -54,6 +56,7 @@ namespace SpaceGirl
                 {
                     id = $"{id}-{index + 1}", enemy = Enemy, attack = string.IsNullOrEmpty(attack) ? "lane-shot" : attack,
                     tick = tick + index * spacing, y = lanes[index], speed = speed, sway = sway,
+                    startX = startX, risePixels = risePixels, riseTicks = riseTicks,
                     health = 12, firstVolley = 95, repeat = attack == "pollen" ? 115 : 155, lifetime = int.MaxValue
                 };
         }

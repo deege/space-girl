@@ -7,7 +7,11 @@
     {"id": "cut", "title": "The Chrome Cut", "tick": 0, "landmarkY": 480, "landmarkSize": 125, "landmarkRate": 0.46, "skyRate": 0.021},
     {"id": "viaduct", "title": "Copper Viaduct", "tick": 1650, "landmarkY": 465, "landmarkSize": 160, "landmarkRate": 0.52, "skyRate": 0.023},
     {"id": "foundry", "title": "Switchback Foundry", "tick": 3450, "landmarkY": 510, "landmarkSize": 180, "landmarkRate": 0.56, "skyRate": 0.027},
-    {"id": "switchyard", "title": "The Switchyard", "tick": 5220, "landmarkY": 526, "landmarkSize": 155, "landmarkRate": 0.4, "skyRate": 0.018}
+    {"id": "brass-elevator", "title": "Brass Elevator", "tick": 5520, "landmarkY": 480, "landmarkSize": 165, "landmarkRate": 0.53, "skyRate": 0.025},
+    {"id": "hot-wax-bend", "title": "Hot Wax Bend", "tick": 7440, "landmarkY": 480, "landmarkSize": 165, "landmarkRate": 0.53, "skyRate": 0.025},
+    {"id": "boogie-boiler", "title": "Boogie Boiler", "tick": 9360, "landmarkY": 480, "landmarkSize": 165, "landmarkRate": 0.53, "skyRate": 0.025},
+    {"id": "gold-rush-express", "title": "Gold Rush Express", "tick": 11280, "landmarkY": 480, "landmarkSize": 165, "landmarkRate": 0.53, "skyRate": 0.025},
+    {"id": "switchyard", "title": "The Switchyard", "tick": 13200, "landmarkY": 526, "landmarkSize": 155, "landmarkRate": 0.4, "skyRate": 0.018}
   ],
   "islands": [
     {"id": "signal-ledge", "tick": 720, "y": 565, "width": 195, "height": 78, "speed": 145, "bob": 5},
@@ -17,10 +21,18 @@
     {"id": "furnace-sill", "tick": 2670, "startX": 1010, "y": 1180, "width": 230, "height": 74, "anchoredToRoute": true},
     {"id": "sluice-high", "tick": 3590, "y": 230, "width": 185, "height": 78, "speed": 148, "bob": 14},
     {"id": "sluice-low", "tick": 3960, "y": 535, "width": 160, "height": 78, "speed": 155, "bob": 12},
-    {"id": "freight-bar", "tick": 4640, "y": 395, "width": 180, "height": 74, "speed": 145, "bob": 8}
+    {"id": "freight-bar", "tick": 4640, "y": 395, "width": 180, "height": 74, "speed": 145, "bob": 8},
+    {"id": "brass-elevator-lip", "tick": 5520, "startX": 950, "y": -98, "width": 200, "height": 72, "anchoredToRoute": true},
+    {"id": "brass-elevator-shelf", "tick": 6360, "y": 200, "width": 190, "height": 74, "speed": 161, "bob": 18},
+    {"id": "hot-wax-bend-shelf", "tick": 8280, "y": 527, "width": 190, "height": 74, "speed": 161, "bob": 18},
+    {"id": "boogie-boiler-lip", "tick": 9360, "startX": 950, "y": 818, "width": 200, "height": 72, "anchoredToRoute": true},
+    {"id": "boogie-boiler-shelf", "tick": 10200, "y": 308, "width": 190, "height": 74, "speed": 161, "bob": 18},
+    {"id": "gold-rush-express-lip", "tick": 11280, "startX": 950, "y": -98, "width": 200, "height": 72, "anchoredToRoute": true},
+    {"id": "gold-rush-express-shelf", "tick": 12120, "y": 428, "width": 190, "height": 74, "speed": 161, "bob": 18}
   ],
   "rescues": [
-    {"id": "freight-kitten", "tick": 2970, "y": 412, "speed": 120}
+    {"id": "freight-kitten", "tick": 2970, "y": 412, "speed": 120},
+    {"id": "hot-wax-bend-kitten", "tick": 7680, "y": 285, "speed": 163}
   ],
   "patrols": [
     {"id": "cut-flight-1", "tick": 140, "spacing": 34, "speed": 235, "sway": 12, "lanes": [202, 345, 478]},
@@ -39,7 +51,36 @@
     {"id": "yard-flight-1", "tick": 4300, "spacing": 31, "speed": 245, "sway": 12, "lanes": [455, 402, 345]},
     {"id": "yard-flight-2", "tick": 4600, "spacing": 31, "speed": 245, "sway": 12, "lanes": [195, 255, 308]},
     {"id": "yard-flight-3", "tick": 4900, "spacing": 31, "speed": 245, "sway": 12, "lanes": [455, 402, 345]},
-    {"id": "yard-flight-4", "tick": 5200, "spacing": 31, "speed": 245, "sway": 12, "lanes": [195, 255, 308]}
+    {"id": "yard-flight-4", "tick": 5200, "spacing": 31, "speed": 245, "sway": 12, "lanes": [195, 255, 308]},
+    {"id": "brass-elevator-1", "tick": 5520, "spacing": 28, "speed": 232, "sway": 18, "lanes": [106, 163, 214]},
+    {"id": "brass-elevator-2", "tick": 5790, "spacing": 28, "speed": 232, "sway": 18, "lanes": [175, 225, 275], "startX": 880, "risePixels": -510, "riseTicks": 126, "attack": "aimed"},
+    {"id": "brass-elevator-3", "tick": 6060, "spacing": 28, "speed": 232, "sway": 18, "lanes": [175, 238, 302, 232]},
+    {"id": "brass-elevator-4", "tick": 6330, "spacing": 28, "speed": 232, "sway": 18, "lanes": [445, 510, 575], "attack": "fork"},
+    {"id": "brass-elevator-5", "tick": 6600, "spacing": 28, "speed": 232, "sway": 18, "lanes": [430, 388, 333], "startX": 1050, "risePixels": 590, "riseTicks": 126, "attack": "aimed"},
+    {"id": "brass-elevator-6", "tick": 6870, "spacing": 28, "speed": 232, "sway": 18, "lanes": [530, 575, 508, 440]},
+    {"id": "brass-elevator-7", "tick": 7140, "spacing": 28, "speed": 232, "sway": 18, "lanes": [106, 163, 214]},
+    {"id": "hot-wax-bend-1", "tick": 7440, "spacing": 28, "speed": 236, "sway": 22, "lanes": [445, 510, 575, 629], "attack": "fork"},
+    {"id": "hot-wax-bend-2", "tick": 7710, "spacing": 28, "speed": 236, "sway": 22, "lanes": [430, 388, 333], "startX": 1050, "risePixels": 590, "riseTicks": 126, "attack": "aimed"},
+    {"id": "hot-wax-bend-3", "tick": 7980, "spacing": 28, "speed": 236, "sway": 22, "lanes": [530, 575, 508]},
+    {"id": "hot-wax-bend-4", "tick": 8250, "spacing": 28, "speed": 236, "sway": 22, "lanes": [175, 238, 302, 232]},
+    {"id": "hot-wax-bend-5", "tick": 8520, "spacing": 28, "speed": 236, "sway": 22, "lanes": [345, 406, 474]},
+    {"id": "hot-wax-bend-6", "tick": 8790, "spacing": 28, "speed": 236, "sway": 22, "lanes": [175, 225, 275], "startX": 1050, "risePixels": -510, "riseTicks": 126, "attack": "aimed"},
+    {"id": "hot-wax-bend-7", "tick": 9060, "spacing": 28, "speed": 236, "sway": 22, "lanes": [604, 505, 400, 498], "attack": "comet"},
+    {"id": "boogie-boiler-1", "tick": 9360, "spacing": 28, "speed": 240, "sway": 26, "lanes": [175, 238, 302]},
+    {"id": "boogie-boiler-2", "tick": 9630, "spacing": 28, "speed": 240, "sway": 26, "lanes": [175, 225, 275, 325], "startX": 880, "risePixels": -510, "riseTicks": 126, "attack": "aimed"},
+    {"id": "boogie-boiler-3", "tick": 9900, "spacing": 28, "speed": 240, "sway": 26, "lanes": [375, 314, 246]},
+    {"id": "boogie-boiler-4", "tick": 10170, "spacing": 28, "speed": 240, "sway": 26, "lanes": [604, 505, 400], "attack": "comet"},
+    {"id": "boogie-boiler-5", "tick": 10440, "spacing": 28, "speed": 240, "sway": 26, "lanes": [430, 388, 333, 287], "startX": 1050, "risePixels": 590, "riseTicks": 126, "attack": "aimed"},
+    {"id": "boogie-boiler-6", "tick": 10710, "spacing": 28, "speed": 240, "sway": 26, "lanes": [530, 575, 508]},
+    {"id": "boogie-boiler-7", "tick": 10980, "spacing": 28, "speed": 240, "sway": 26, "lanes": [106, 163, 214]},
+    {"id": "gold-rush-express-1", "tick": 11280, "spacing": 28, "speed": 244, "sway": 30, "lanes": [345, 406, 474]},
+    {"id": "gold-rush-express-2", "tick": 11550, "spacing": 28, "speed": 244, "sway": 30, "lanes": [430, 388, 333], "startX": 1050, "risePixels": 590, "riseTicks": 126, "attack": "aimed"},
+    {"id": "gold-rush-express-3", "tick": 11820, "spacing": 28, "speed": 244, "sway": 30, "lanes": [545, 482, 418, 488]},
+    {"id": "gold-rush-express-4", "tick": 12090, "spacing": 28, "speed": 244, "sway": 30, "lanes": [116, 215, 320], "attack": "comet"},
+    {"id": "gold-rush-express-5", "tick": 12360, "spacing": 28, "speed": 244, "sway": 30, "lanes": [175, 225, 275], "startX": 880, "risePixels": -510, "riseTicks": 126, "attack": "aimed"},
+    {"id": "gold-rush-express-6", "tick": 12630, "spacing": 28, "speed": 244, "sway": 30, "lanes": [230, 297, 370, 440], "attack": "comet"},
+    {"id": "gold-rush-express-7", "tick": 12900, "spacing": 28, "speed": 244, "sway": 30, "lanes": [530, 575, 508]},
+    {"id": "gold-rush-express-8", "tick": 13170, "spacing": 28, "speed": 244, "sway": 30, "lanes": [275, 210, 145], "attack": "fork"}
   ],
   "waves": [
     {"id": "first-rivet", "tick": 40, "enemy": "RivetSkimmer", "attack": "fork", "y": 360, "speed": 155, "sway": 16, "firstVolley": 190, "repeat": 190, "lifetime": 650, "prism": true, "prismLocked": true},
@@ -54,6 +95,29 @@
     {"id": "foundry-escort", "tick": 3990, "enemy": "RivetSkimmer", "attack": "fork", "y": 270, "speed": 155, "sway": 16, "firstVolley": 190, "repeat": 190, "lifetime": 650},
     {"id": "crossing-rivet", "tick": 4450, "enemy": "RivetSkimmer", "attack": "fork", "y": 455, "speed": 155, "sway": 16, "firstVolley": 190, "repeat": 190, "lifetime": 650},
     {"id": "last-battery", "tick": 4740, "enemy": "RailBattery", "attack": "gap-ring", "y": 620, "speed": 105, "sway": 0, "firstVolley": 245, "repeat": 290, "lifetime": 820, "rooted": true},
-    {"id": "switchyard-warden", "tick": 5510, "enemy": "SwitchyardWarden", "attack": "rail-salvo", "y": 355, "speed": 155, "sway": 32, "firstVolley": 160, "repeat": 150, "lifetime": 99999, "boss": true, "phaseTitle": "Warden railguns armed", "holdX": 1040, "health": 1450}
+    {"id": "brass-elevator-solo-1", "tick": 5550, "enemy": "BrassBeetle", "attack": "comet", "y": 516, "speed": 170, "sway": 65, "firstVolley": 150, "repeat": 180, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": 370, "riseTicks": 120, "health": 36},
+    {"id": "brass-elevator-solo-2", "tick": 5820, "enemy": "BrassBeetle", "attack": "comet", "y": 188, "speed": 170, "sway": 65, "firstVolley": 150, "repeat": 180, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": -370, "riseTicks": 120, "health": 36},
+    {"id": "brass-elevator-solo-4", "tick": 6360, "enemy": "RivetSkimmer", "attack": "fork", "y": 350, "speed": 170, "sway": 0, "firstVolley": 150, "repeat": 180, "lifetime": 710, "prism": true, "prismColor": "Power", "prismLocked": true},
+    {"id": "brass-elevator-solo-5", "tick": 6630, "enemy": "BrassBeetle", "attack": "comet", "y": 516, "speed": 170, "sway": 65, "firstVolley": 150, "repeat": 180, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": 370, "riseTicks": 120, "health": 36},
+    {"id": "brass-elevator-solo-6", "tick": 6900, "enemy": "RailBattery", "attack": "gap-ring", "y": 610, "speed": 125, "sway": 0, "firstVolley": 150, "repeat": 180, "lifetime": 710, "rooted": true},
+    {"id": "hot-wax-bend-solo-1", "tick": 7470, "enemy": "BrassBeetle", "attack": "comet", "y": 188, "speed": 170, "sway": 65, "firstVolley": 150, "repeat": 180, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": -370, "riseTicks": 120, "health": 36},
+    {"id": "hot-wax-bend-solo-2", "tick": 7740, "enemy": "BrassBeetle", "attack": "comet", "y": 516, "speed": 170, "sway": 65, "firstVolley": 150, "repeat": 180, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": 370, "riseTicks": 120, "health": 36},
+    {"id": "hot-wax-bend-solo-3", "tick": 8010, "enemy": "RailBattery", "attack": "gap-ring", "y": 610, "speed": 125, "sway": 0, "firstVolley": 150, "repeat": 180, "lifetime": 710, "rooted": true},
+    {"id": "hot-wax-bend-solo-4", "tick": 8280, "enemy": "RivetSkimmer", "attack": "fork", "y": 350, "speed": 170, "sway": 0, "firstVolley": 150, "repeat": 180, "lifetime": 710, "prism": true, "prismColor": "Power", "prismLocked": true},
+    {"id": "hot-wax-bend-solo-5", "tick": 8550, "enemy": "BrassBeetle", "attack": "comet", "y": 188, "speed": 170, "sway": 65, "firstVolley": 150, "repeat": 180, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": -370, "riseTicks": 120, "health": 36},
+    {"id": "hot-wax-bend-solo-6", "tick": 8820, "enemy": "BrassBeetle", "attack": "comet", "y": 516, "speed": 170, "sway": 65, "firstVolley": 150, "repeat": 180, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": 370, "riseTicks": 120, "health": 36},
+    {"id": "boogie-boiler-solo-1", "tick": 9390, "enemy": "BrassBeetle", "attack": "comet", "y": 516, "speed": 170, "sway": 65, "firstVolley": 150, "repeat": 180, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": 370, "riseTicks": 120, "health": 36},
+    {"id": "boogie-boiler-solo-2", "tick": 9660, "enemy": "BrassBeetle", "attack": "comet", "y": 188, "speed": 170, "sway": 65, "firstVolley": 150, "repeat": 180, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": -370, "riseTicks": 120, "health": 36},
+    {"id": "boogie-boiler-solo-3", "tick": 9930, "enemy": "BrassBeetle", "attack": "comet", "y": 516, "speed": 170, "sway": 65, "firstVolley": 150, "repeat": 180, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": 370, "riseTicks": 120, "health": 36},
+    {"id": "boogie-boiler-solo-4", "tick": 10200, "enemy": "RivetSkimmer", "attack": "fork", "y": 350, "speed": 170, "sway": 0, "firstVolley": 150, "repeat": 180, "lifetime": 710, "prism": true, "prismColor": "Sunburst", "prismLocked": true},
+    {"id": "boogie-boiler-solo-5", "tick": 10470, "enemy": "BrassBeetle", "attack": "comet", "y": 516, "speed": 170, "sway": 65, "firstVolley": 150, "repeat": 180, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": 370, "riseTicks": 120, "health": 36},
+    {"id": "boogie-boiler-solo-6", "tick": 10740, "enemy": "RailBattery", "attack": "gap-ring", "y": 610, "speed": 125, "sway": 0, "firstVolley": 150, "repeat": 180, "lifetime": 710, "rooted": true},
+    {"id": "gold-rush-express-solo-1", "tick": 11310, "enemy": "BrassBeetle", "attack": "comet", "y": 188, "speed": 170, "sway": 65, "firstVolley": 150, "repeat": 180, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": -370, "riseTicks": 120, "health": 36},
+    {"id": "gold-rush-express-solo-2", "tick": 11580, "enemy": "BrassBeetle", "attack": "comet", "y": 516, "speed": 170, "sway": 65, "firstVolley": 150, "repeat": 180, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": 370, "riseTicks": 120, "health": 36},
+    {"id": "gold-rush-express-solo-4", "tick": 12120, "enemy": "RivetSkimmer", "attack": "fork", "y": 350, "speed": 170, "sway": 0, "firstVolley": 150, "repeat": 180, "lifetime": 710, "prism": true, "prismColor": "Power", "prismLocked": true},
+    {"id": "gold-rush-express-solo-5", "tick": 12390, "enemy": "BrassBeetle", "attack": "comet", "y": 188, "speed": 170, "sway": 65, "firstVolley": 150, "repeat": 180, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": -370, "riseTicks": 120, "health": 36},
+    {"id": "gold-rush-express-solo-6", "tick": 12660, "enemy": "BrassBeetle", "attack": "comet", "y": 516, "speed": 170, "sway": 65, "firstVolley": 150, "repeat": 180, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": 370, "riseTicks": 120, "health": 36},
+    {"id": "gold-rush-express-solo-7", "tick": 12930, "enemy": "RailBattery", "attack": "gap-ring", "y": 610, "speed": 125, "sway": 0, "firstVolley": 150, "repeat": 180, "lifetime": 710, "rooted": true},
+    {"id": "switchyard-warden", "tick": 13440, "enemy": "SwitchyardWarden", "attack": "rail-salvo", "y": 355, "speed": 155, "sway": 32, "firstVolley": 160, "repeat": 150, "lifetime": 99999, "boss": true, "phaseTitle": "Warden railguns armed", "holdX": 1040, "health": 1450}
   ]
 }

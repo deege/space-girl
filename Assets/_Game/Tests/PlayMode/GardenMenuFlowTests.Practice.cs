@@ -56,7 +56,7 @@ namespace SpaceGirl.Tests
         }
 
         /// <summary>Resumes a real checkpoint, reloads unlocks, retries and clears Canyon in Practice, then rechecks the saved file and HUD.</summary>
-        [UnityTest, Timeout(240000)]
+        [UnityTest, Timeout(360000)]
         public IEnumerator PracticeControllerPreservesCampaign()
         {
             if (!Application.isEditor) Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
@@ -122,7 +122,7 @@ namespace SpaceGirl.Tests
 
 #if UNITY_EDITOR
         /// <summary>Launches a scrubbed Canyon frame, retries it, then flies the descent and Warden through the gamepad.</summary>
-        [UnityTest, Timeout(180000)]
+        [UnityTest, Timeout(300000)]
         public IEnumerator CanyonEditorHandoffClearsWithController()
         {
             const int start = 2680;

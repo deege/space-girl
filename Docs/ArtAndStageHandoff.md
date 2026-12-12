@@ -40,6 +40,20 @@ When exact placement matters, include target coordinates, firing cues, and appro
 - [MidnightGarden.asset](../Assets/_Game/Levels/MidnightGarden/MidnightGarden.asset) assigns panorama sprites in the Scenery inspector. Use the matching section IDs and list the panels from left to right. The renderer places consecutive section art end to end and scrolls across the join. Tile counts determine when the next section first appears at the right edge.
 - [MidnightGardenFull.json](../Assets/_Game/Levels/MidnightGarden/MidnightGardenFull.json) defines gameplay timing independently of the scenery. It holds the section IDs, wave timing, obstacle paths, and kitten rescues.
 
+## Scenery depth in the five campaign stages
+
+Each stage owns five additional scrolling illustrations in its **Scenery** inspector. Edit the SVGs under `ArtSource/<stage>/` and export each at its native size to `Assets/_Game/Levels/<stage>/Art/`. Match the left and right edges for continuous travel in both directions. Keep each image at least 1280 px wide with a centered pivot.
+
+| Layer | Canvas | Movement relative to the route |
+| --- | --- | ---: |
+| Sky Details | 2048 × 480 | 9% |
+| Skyline | 1920 × 552 | 32% |
+| Foreground | 1792 × 264 | 82% |
+| Overhead | 1920 × 220 | 118% |
+| Near Edge | 1600 × 164 | 155% |
+
+The Garden uses ground travel for these layers. Stages 2–5 follow their camera paths, including reversals. The upper and lower strips extend past the frame to allow for vertical travel. All five layers are decorative and draw behind enemies, pickups, shots and the pilot.
+
 ## Chrome Canyon placeholders
 
 The Canyon SVGs cover sky, mountains, industrial scenery, solid platforms, enemies and the Warden. The descent hoist and casting galleries are examples of decorative landmarks positioned in camera-path world units. Drop a replacement sprite into the Canyon editor, then scrub to a frame where it appears and use **Play From Here** to check it during flight. Wave timing and collision dimensions live in the timeline. [Editable artwork](../ArtSource/ChromeCanyon) · [Editor controls](../README.md#edit-chrome-canyon) · [Canyon timeline](../Assets/_Game/Levels/ChromeCanyon/ChromeCanyon.json)

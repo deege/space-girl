@@ -38,9 +38,18 @@ namespace SpaceGirl
         [Tooltip("Optional timed camera route with world-space scenery.")] public StageCameraPath cameraPath;
         [Tooltip("Backdrop and optional sky used behind complete panoramas.")] public Sprite landscape, sky;
         [Tooltip("Repeating far, middle, and ground scenery strips.")] public Sprite farHills, midCanopy, groundEdge;
+        [Tooltip("Wide looping sky and horizon illustrations behind the stage landmarks.")]
+        public Sprite skyDetails, skyline;
+        [Tooltip("Overhead, lower and near-edge scenery. These frame the action without blocking shots.")]
+        public Sprite overhead, foreground, nearEdge;
         [Tooltip("Solid obstacle and non-colliding section landmark.")] public Sprite island, distantPlanter;
         [Tooltip("Airborne enemy, attacking and resting turret, and boss sprites.")] public Sprite flyer, turret, turretRest, boss;
         [Tooltip("Light enemy that flies in staggered patrols and fires along its lane.")] public Sprite patrol;
+        [Tooltip("Featured enemy that enters from above or below and fires the stage's signature pattern.")]
+        public Sprite soloist;
+        [Tooltip("Rotating record and stage lights behind the flight plane.")] public Sprite disc, ribbons;
+        [Min(0), Tooltip("Light pulses per minute. Set this to your track tempo, or zero to disable the lights. Gameplay timing stays fixed.")]
+        public float lightingBpm;
         [Tooltip("Optional boss sprite displayed at half health.")] public Sprite bossPhaseTwo;
         [Tooltip("Rotating rays behind Solar Bloom.")] public Sprite solarCorona;
         [Tooltip("Marks the opening in the next solar wave.")] public Sprite solarGate;

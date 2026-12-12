@@ -15,6 +15,38 @@ namespace SpaceGirl.Tests
 {
     internal sealed partial class GardenMenuFlowTests
     {
+        /// <summary>Checks that the five scenery depths tile seamlessly and move faster nearer the camera.</summary>
+        [UnityTest]
+        public IEnumerator LayeredSceneryTracksFlight()
+        {
+            yield return Choose("Play");
+            yield return Tap(false, Key.Enter, GamepadButton.South);
+            var stage = Resources.FindObjectsOfTypeAll<CampaignStage>().First(s => s.stageId == "midnight-garden");
+            var art = stage.scenery;
+            var sprites = new[] { art.skyDetails, art.skyline, art.foreground, art.overhead, art.nearEdge };
+            var marks = Game.GetComponentsInChildren<SpriteRenderer>();
+            var left = new List<Transform>();
+            foreach (var sprite in sprites)
+            {
+                Assert.That(sprite, Is.Not.Null);
+                var tiles = marks.Where(m => m.sprite == sprite).OrderBy(m => m.transform.localPosition.x).ToArray();
+                Assert.That(tiles.Length, Is.EqualTo(2), sprite.name);
+                Assert.That(tiles[1].bounds.min.x, Is.EqualTo(tiles[0].bounds.max.x).Within(.001f), sprite.name);
+                left.Add(tiles[0].transform);
+            }
+            var start = left.Select(t => t.localPosition.x).ToArray();
+            var host = Game.GetComponent<GardenGame>();
+            int tick = host.FlightTick.Value;
+            while (host.FlightTick < tick + 12) yield return null;
+            float previous = 0;
+            for (int i = 0; i < left.Count; i++)
+            {
+                float distance = start[i] - left[i].localPosition.x;
+                Assert.That(distance, Is.GreaterThan(previous), sprites[i].name);
+                previous = distance;
+            }
+        }
+
         /// <summary>Lets the opening enemies exhaust all hearts, then follows the default keyboard path home.</summary>
         [UnityTest]
         public IEnumerator KeyboardDefeatReturnsThroughStats()
@@ -55,7 +87,7 @@ namespace SpaceGirl.Tests
         }
 
         /// <summary>Flies the campaign by gamepad, reloads the Prism checkpoint, and checks the final clear and Practice kit.</summary>
-        [UnityTest, Timeout(660000)]
+        [UnityTest, Timeout(1680000)]
         public IEnumerator GamepadFliesCampaignAcrossSavedPrismEntrance()
         {
             if (!Application.isEditor) Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
@@ -178,9 +210,9 @@ namespace SpaceGirl.Tests
                     if (!viaduct.HasValue && tick >= 2320) { viaduct = center; SaveFrame("viaduct"); }
                     if (!shaft.HasValue && tick >= 2950) { shaft = center; SaveFrame("descent"); }
                     if (!foundry.HasValue && tick >= 3440) { foundry = center; SaveFrame("foundry"); }
-                    if (!arena.HasValue && tick >= 5520) arena = center;
-                    if (arena.HasValue) Assert.That(center, Is.EqualTo(arena.Value), "Camera drifted during the Warden fight.");
                     var warden = game.transform.Find("Midnight Garden/SwitchyardWarden");
+                    if (!arena.HasValue && warden) arena = center;
+                    if (arena.HasValue) Assert.That(center, Is.EqualTo(arena.Value), "Camera drifted during the Warden fight.");
                     if (warden && rail.enabled && rail.color != Color.white)
                     {
                         string sprite = warden.GetComponent<SpriteRenderer>().sprite.name;
