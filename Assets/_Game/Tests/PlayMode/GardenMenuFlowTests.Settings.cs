@@ -125,9 +125,9 @@ namespace SpaceGirl.Tests
             var hitbox = pilot.Find("Torso hitbox").GetComponent<SpriteRenderer>();
             var hearts = Label("hearts");
             float deadline = Time.realtimeSinceStartup + 15;
-            while (!hearts.text.Contains("2 / 3") && Time.realtimeSinceStartup < deadline)
+            while (FilledSlots(hearts) != 2 && Time.realtimeSinceStartup < deadline)
                 yield return null;
-            Assert.That(hearts.text, Does.Contain("2 / 3"));
+            Assert.That(FilledSlots(hearts), Is.EqualTo(2));
             bool moved = false;
             float until = Time.time + .45f;
             do

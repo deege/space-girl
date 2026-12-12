@@ -78,8 +78,8 @@ namespace SpaceGirl
             title.color = RecordCarousel.Gold;
             hint.color = levelStats.color = campaignStats.color = RecordCarousel.Cream;
             foreach (var band in hud.GetComponentsInChildren<Image>(true)) band.color = RecordCarousel.Navy;
-            foreach (var label in hud.GetComponentsInChildren<Text>(true))
-                label.color = label == score || label == power ? RecordCarousel.Gold : RecordCarousel.Cream;
+            boss.color = RecordCarousel.Cream;
+            BuildHud();
             titleSize = title.fontSize;
             buttonWidth = firstChoice.GetComponent<LayoutElement>().preferredWidth;
         }
@@ -103,6 +103,7 @@ namespace SpaceGirl
             var rect = (RectTransform)hud.transform;
             rect.localScale = Vector3.one * factor;
             rect.sizeDelta = frame.rect.size * (1f / factor - 1f);
+            FitRibbons(rect.rect.width);
         }
 
         /// <inheritdoc/>
@@ -266,35 +267,31 @@ namespace SpaceGirl
             navigation.SetSelectedGameObject(null);
             overlay.gameObject.SetActive(false);
             hud.SetActive(true);
-            notice.text = "";
-            noticeUntil = 0;
+            ShowNotice("");
         }
 
         /// <inheritdoc/>
         public void Read(IGardenRun state)
         {
-            if (lastHealth != state.Hearts) hearts.text = $"HEARTS   {state.Hearts} / 3";
-            if (lastPower != state.Power) power.text = $"POWER   {state.Power} / 3";
+            if (lastHealth != state.Hearts) Fill(heartSlots, state.Hearts);
+            if (lastPower != state.Power) Fill(powerSlots, state.Power);
             if (lastCharges != state.Charges || lastKind != state.ChargeKind)
             {
-                prism.text = state.ChargeKind.HasValue ? $"PRISM   {HeroineArsenal.Name(state.Heroine, state.ChargeKind.Value)} × {state.Charges}" : "PRISM   —";
+                ShowPrism(state);
                 lastCharges = state.Charges;
                 lastKind = state.ChargeKind;
             }
-            if (lastKittens != state.Kittens) kittens.text = $"KITTENS   {state.Kittens}";
+            if (lastKittens != state.Kittens) Fill(kittenSlots, state.Kittens);
             lastKittens = state.Kittens;
             boss.transform.parent.gameObject.SetActive(state.BossMaxHealth > 0);
             if (state.BossMaxHealth > 0)
                 boss.text = $"{bossName}   {Mathf.CeilToInt(100f * state.BossHealth / state.BossMaxHealth)}%";
-            if (lastScore != state.Score) score.text = $"SCORE   {state.Score:000000}";
+            if (lastScore != state.Score) score.text = $"<size=18><color=#F4D35E>SCORE</color></size>  {state.Score:000000}";
             lastHealth = state.Hearts;
             lastPower = state.Power;
             lastScore = state.Score;
             if (noticeUntil > 0 && Time.unscaledTime >= noticeUntil)
-            {
-                notice.text = "";
-                noticeUntil = 0;
-            }
+                ShowNotice("");
         }
 
         /// <inheritdoc/>
@@ -321,10 +318,6 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void Notify(string message)
-        {
-            notice.text = message;
-            noticeUntil = Time.unscaledTime + 2;
-        }
+        public void Notify(string message) => ShowNotice(message);
     }
 }

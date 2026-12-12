@@ -116,10 +116,10 @@ namespace SpaceGirl.Tests
             Assert.That(((ICampaignProgressStore)campaignStore).LoadLedger().clears, Is.Empty);
             yield return PadChoose("Continue");
             Assert.That(Label("score").text, Does.Contain("007450"));
-            Assert.That(Label("hearts").text, Does.Contain("2 / 3"));
-            Assert.That(Label("power").text, Does.Contain("3 / 3"));
+            Assert.That(FilledSlots(Label("hearts")), Is.EqualTo(2));
+            Assert.That(FilledSlots(Label("power")), Is.EqualTo(3));
             Assert.That(Label("prism").text, Does.Contain("StarLance × 2"));
-            Assert.That(Label("kittens").text, Does.EndWith("1"));
+            Assert.That(FilledSlots(Label("kittens")), Is.EqualTo(1));
         }
 
 #if UNITY_EDITOR
@@ -156,10 +156,10 @@ namespace SpaceGirl.Tests
         private void AssertFreshPracticeKit()
         {
             Assert.That(Label("score").text, Does.Contain("000000"));
-            Assert.That(Label("hearts").text, Does.Contain("3 / 3"));
-            Assert.That(Label("power").text, Does.Contain("2 / 3"));
+            Assert.That(FilledSlots(Label("hearts")), Is.EqualTo(3));
+            Assert.That(FilledSlots(Label("power")), Is.EqualTo(2));
             Assert.That(Label("prism").text, Does.Contain("Groundwave × 1"));
-            Assert.That(Label("kittens").text, Does.EndWith("0"));
+            Assert.That(FilledSlots(Label("kittens")), Is.EqualTo(0));
         }
     }
 }

@@ -134,7 +134,7 @@ namespace SpaceGirl.Tests
             while (game.FlightTick is int tick)
             {
                 Assert.That(tick, Is.LessThan(2400));
-                upgraded |= power.text.Contains("2 / 3");
+                upgraded |= FilledSlots(power) == 2;
                 float lane = tick < 480 ? 360 : tick < 705 ? 220 : tick < 915 ? 450 : tick < 1090 ? 250 : 360;
                 float error = 360 - pilot.localPosition.y * 100 - lane;
                 float direction = Mathf.Abs(error) > 12 ? Mathf.Sign(error) : 0;

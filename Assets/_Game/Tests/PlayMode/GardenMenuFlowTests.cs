@@ -131,11 +131,13 @@ namespace SpaceGirl.Tests
             yield return Tap(true, Key.Enter, GamepadButton.South);
             Assert.That(Label("stage-name").text, Is.EqualTo("LEVEL 2 · CHROME CANYON"));
             Assert.That(Label("score").text, Does.Contain("007450"));
-            Assert.That(Label("hearts").text, Does.Contain("2 / 3"));
-            Assert.That(Label("power").text, Does.Contain("3 / 3"));
+            Assert.That(FilledSlots(Label("hearts")), Is.EqualTo(2));
+            Assert.That(FilledSlots(Label("power")), Is.EqualTo(3));
             Assert.That(Label("prism").text, Does.Contain("Groundwave × 2"));
-            Assert.That(Label("kittens").text, Does.EndWith("1"));
+            Assert.That(FilledSlots(Label("kittens")), Is.EqualTo(1));
             Assert.That(slot.Current, Is.Not.Null);
+            SaveFrame("Sunset-Continue");
+            yield return null;
         }
 
         /// <summary>An unknown destination leaves a fresh campaign available.</summary>
@@ -422,13 +424,14 @@ namespace SpaceGirl.Tests
             yield return Choose("Play");
             yield return Tap(false, Key.Enter, GamepadButton.South);
             AssertFreshHud();
+            SaveFrame("Sunset-Garden");
 
             bool sawBlink = false;
             float deadline = Time.realtimeSinceStartup + 15;
             while (Time.realtimeSinceStartup < deadline)
             {
                 yield return null;
-                if (!hearts.text.Contains("2 / 3")) continue;
+                if (FilledSlots(hearts) != 2) continue;
                 bool dim = sprite.color.a < 1;
                 Assert.That(arm.color.a, Is.EqualTo(sprite.color.a));
                 Assert.That(hitbox.enabled && hitbox.gameObject.activeInHierarchy, Is.True);
@@ -492,12 +495,49 @@ namespace SpaceGirl.Tests
             AssertFreshHud();
         }
 
+        /// <summary>Counts the visible marks on a flight counter, excluding empty outlines.</summary>
+        private static int FilledSlots(Text label) => label.GetComponentsInChildren<RawImage>(true)
+            .Count(image => image.name == "Filled" && image.enabled && image.texture);
+
+        /// <summary>Checks the longest labels and a full team at the largest scale in the shorter frame.</summary>
+        [UnityTest]
+        public IEnumerator SunsetVinylFitsPracticeAndNotices()
+        {
+            var menu = canvas.GetComponentInChildren<GardenMenu>();
+            var run = new GardenEncounter(new GardenStageData { kittenCap = 3 }, StageEntry.Starter);
+            run.SetPreviewLoadout(2, PrismKind.SpectrumBreak, 2, 3);
+            menu.Layout(1280, 720);
+            menu.ScaleHud(115);
+            menu.SetStage("Practice · Normal · The Sky Is an Ocean", "Tidekeeper Ray");
+            menu.Flight();
+            menu.Read(run);
+            menu.Notify("SPECTRUM BREAK  +10000");
+            yield return null;
+            SaveFrame("Sunset-Notice");
+            yield return null;
+            Assert.That(FilledSlots(Label("kittens")), Is.EqualTo(3));
+            Assert.That(Label("prism").text, Does.Contain("SpectrumBreak × 2"));
+            foreach (string name in new[] { "stage-name", "score", "notice", "prism" })
+            {
+                var text = Label(name).cachedTextGenerator;
+                Assert.That(text.lineCount, Is.EqualTo(1), name);
+                Assert.That(text.characterCountVisible, Is.Positive, name);
+            }
+            menu.ScaleHud(100);
+            menu.Layout(1280, 800);
+            menu.Flight();
+            menu.Read(run);
+            Assert.That(Label("notice").text, Is.Empty);
+            SaveFrame("Sunset-Ribbons");
+            yield return null;
+        }
+
         /// <summary>Checks the starting hearts, Power, score, and overlay visibility.</summary>
         private void AssertFreshHud()
         {
             Assert.That(Label("title").gameObject.activeInHierarchy, Is.False);
-            Assert.That(Label("hearts").text, Does.Contain("3 / 3"));
-            Assert.That(Label("power").text, Does.Contain("1 / 3"));
+            Assert.That(FilledSlots(Label("hearts")), Is.EqualTo(3));
+            Assert.That(FilledSlots(Label("power")), Is.EqualTo(1));
             Assert.That(Label("score").text, Does.Contain("000000"));
         }
 

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="360" viewBox="0 0 480 120">
+  <title>Sunset Vinyl • 40 pixel flight HUD tiles</title>
+  <g id="record-tab">
+    <path fill="#F4D35E" d="M0 0H446L430 40H0Z"/>
+    <path fill="#EE964B" d="M450 0H463L447 40H434Z"/>
+    <path fill="#F95738" d="M467 0H480L464 40H451Z"/>
+  </g>
+  <g id="heart" transform="translate(0 40)">
+    <path stroke="#FAF0CA" stroke-width="1.8" fill="#FF4076" d="M20 32C17 29 7 21 7 15A7 7 0 0 1 20 12A7 7 0 0 1 33 15C33 21 23 29 20 32Z"/>
+    <path stroke="#FFE6D3" stroke-width="2" stroke-linecap="round" fill="none" d="M11 16Q11 12 15 12"/>
+  </g>
+  <g id="power" transform="translate(40 40)">
+    <path fill="#59ECCD" d="M11 11H36L29 29H4Z"/>
+    <path fill="#BBFFE4" d="M11 11H36L35 14H10Z"/>
+  </g>
+  <g id="cream" transform="translate(80 40)">
+    <path fill="#FFF4D4" stroke="#0D3B66" stroke-width="2.3" stroke-linejoin="round" d="M7 7L16 12Q20 11 24 12L33 7V22C33 36 7 36 7 22Z"/>
+    <path fill="#FF8172" d="M10 12L14 14L10 17ZM30 12L26 14L30 17Z"/>
+    <path fill="#0D3B66" d="M13 18H16V23H13ZM24 18H27V23H24ZM17 24H23L20 27Z"/>
+  </g>
+  <g id="mint" transform="translate(120 40)">
+    <path fill="#76F0D2" stroke="#0D3B66" stroke-width="2.3" stroke-linejoin="round" d="M7 7L16 12Q20 11 24 12L33 7V22C33 36 7 36 7 22Z"/>
+    <path fill="#0D3B66" d="M13 18H16V23H13ZM24 18H27V23H24ZM17 24H23L20 27ZM17 12H23L20 17Z"/>
+  </g>
+  <g id="ginger" transform="translate(160 40)">
+    <path fill="#FF9962" stroke="#0D3B66" stroke-width="2.3" stroke-linejoin="round" d="M7 7L16 12Q20 11 24 12L33 7V22C33 36 7 36 7 22Z"/>
+    <path fill="#FFF4D4" d="M13 29L20 17L27 29Q20 33 13 29Z"/>
+    <path fill="#0D3B66" d="M13 18H16V23H13ZM24 18H27V23H24ZM17 24H23L20 27Z"/>
+  </g>
+  <g id="prisms" transform="translate(200 40)">
+    <path fill="#FFD360" d="M20 4L23 12L31 9L28 17L36 20L28 23L31 31L23 28L20 36L17 28L9 31L12 23L4 20L12 17L9 9L17 12Z"/>
+    <circle cx="20" cy="20" r="5" fill="#F95738"/>
+    <path stroke="#6FF8FF" stroke-width="4" stroke-linecap="round" fill="none" d="M47 19Q54 8 60 16T73 13M47 28Q54 17 60 25T73 22"/>
+    <path fill="#CE9CFF" stroke="#FAF0CA" stroke-width="1.3" d="M100 5L104 16L115 20L104 24L100 35L96 24L85 20L96 16Z"/>
+    <path fill="#201336" stroke="#FF6484" stroke-width="3" d="M126 16L133 8H147L154 16L140 32Z"/>
+    <path fill="none" stroke="#FFD360" stroke-width="3" d="M126 16L133 8H147L154 16"/>
+    <path fill="none" stroke="#6FF8FF" stroke-width="3" d="M126 16L140 32L154 16"/>
+  </g>
+  <g id="ribbon" transform="translate(360 40)">
+    <path fill="#F4D35E" d="M2 20Q12 14 118 14L116 19H2Z"/>
+    <path fill="#EE964B" d="M2 19L35 18H116L114 23H35L2 21Z"/>
+    <path fill="#F95738" d="M2 20Q11 22 114 22L112 26Q12 26 2 20Z"/>
+  </g>
+  <g id="empty-slots" transform="translate(0 80)" fill="none" stroke-width="2">
+    <path stroke="#9BAFB3" d="M20 32C17 29 7 21 7 15A7 7 0 0 1 20 12A7 7 0 0 1 33 15C33 21 23 29 20 32Z"/>
+    <path fill="#406481" d="M51 11H76L69 29H44Z"/>
+    <path stroke="#887440" stroke-linejoin="round" d="M87 7L96 12Q100 11 104 12L113 7V22C113 36 87 36 87 22Z"/>
+  </g>
+  <g id="vinyl" transform="translate(120 80)">
+    <circle cx="20" cy="20" r="17" fill="#0D3B66"/>
+    <path stroke="#FAF0CA" stroke-width="1.5" fill="none" d="M7 20Q8 10 18 7M33 20Q32 30 22 33M10 20Q11 13 18 10M30 20Q29 27 22 30"/>
+    <circle cx="20" cy="20" r="7" fill="#F95738"/>
+    <circle cx="20" cy="20" r="2.6" fill="#FAF0CA"/>
+  </g>
+  <path id="glint" fill="#F4D35E" d="M180 87Q182 98 192 100Q182 102 180 113Q178 102 168 100Q178 98 180 87"/>
+</svg>

@@ -92,8 +92,11 @@ namespace SpaceGirl.Tests
         }
 
         /// <summary>Reads the exact HUD values that must survive a stage change or a disk checkpoint.</summary>
-        private string[] FlightCounters() => new[] { "score", "hearts", "power", "prism", "kittens" }
-            .Select(name => Label(name).text).ToArray();
+        private string[] FlightCounters() => new[]
+        {
+            Label("score").text, Label("prism").text, FilledSlots(Label("hearts")).ToString(),
+            FilledSlots(Label("power")).ToString(), FilledSlots(Label("kittens")).ToString()
+        };
 
         /// <summary>Queues real gamepad states through the gameplay action map and verifies the rendered Canyon cues.</summary>
         private IEnumerator FlyWithGamepad(GardenGame game, FlightReplay.Track track, bool canyon)

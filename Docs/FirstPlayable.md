@@ -124,7 +124,7 @@ The chest star marks the center of the 13 px circular hitbox. In level flight th
 
 Paths in the table are relative to `Assets/_Game/` unless they begin with `ArtSource/`.
 
-In Prefab Mode, the Canvas opens on the title layout. To preview the HUD, hide **Menu overlay** and show **Flight HUD**. The presenter fills the labels and reuses the **Menu choice** button for each available action during play.
+In Prefab Mode, hide **Menu overlay** and show **Flight HUD** to inspect the base bands. To preview Sunset Vinyl, start **Play** from Boot and select a record. `UI/GardenMenu.Hud.cs` lays out the tabs, counters and ribbons at runtime using the tile sheet exported from [SunsetVinyl.svg](../ArtSource/UI/SunsetVinyl.svg). Pickup and stage notices temporarily replace the ribbons.
 
 ## Verify
 
