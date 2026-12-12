@@ -23,6 +23,7 @@ namespace SpaceGirl.Tests
                 Assert.That(preview.FindProperty("backdrop").objectReferenceValue, Is.Not.Null);
                 Assert.That(preview.FindProperty("art.bolt").objectReferenceValue, Is.Not.Null);
                 Assert.That(preview.FindProperty("art.kitten").objectReferenceValue, Is.Not.Null);
+                Assert.That(preview.FindProperty("art.ring").objectReferenceValue, Is.Not.Null);
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }

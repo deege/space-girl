@@ -24,7 +24,8 @@ namespace SpaceGirl.Editor
         {
             SharedGardenArt + "Power.png", SharedGardenArt + "Sunburst.png",
             SharedGardenArt + "Groundwave.png", SharedGardenArt + "StarLance.png",
-            SharedGardenArt + "SpectrumBreak.png", SharedGardenArt + "RescueKitten.png"
+            SharedGardenArt + "SpectrumBreak.png", SharedGardenArt + "RescueKitten.png",
+            SharedGardenArt + "Ring.png", SharedGardenArt + "BonusStar.png", SharedGardenArt + "Arc.png"
         };
 
         /// <summary>Builds a selected stage asset or the stable ID supplied with the batch command.</summary>

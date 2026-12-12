@@ -96,8 +96,7 @@ namespace SpaceGirl
         public Vector2? Prism { get; private set; }
         public PrismKind PrismColor { get; private set; } = PrismKind.Power;
         internal bool PrismCanCycle { get; private set; }
-        public float PulseRadius => pulseStarted < 0 ? 0 : Math.Min(GardenTuning.SunburstMaxRadius,
-            GardenTuning.SunburstStartRadius + (Tick - pulseStarted) * GardenTuning.SunburstGrowth);
+        public float PulseRadius { get; private set; }
         public Vector2 PulseOrigin => pulseOrigin;
         public int Tick { get; private set; }
         public Vector2? CameraTravel { get; private set; }
@@ -116,7 +115,7 @@ namespace SpaceGirl
         public int BossHealth => Boss?.Health ?? 0;
         public int BossMaxHealth => Boss?.MaxHealth ?? 0;
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR || DEBUG
         /// <summary>Changes the range's live loadout while leaving the pilot and in-flight projectiles in place.</summary>
         internal void SetPreviewLoadout(int power, PrismKind? kind, int charges, int kittens)
         {
@@ -311,8 +310,11 @@ namespace SpaceGirl
         }
 
         /// <summary>Limits emergency clears to hostile shots in the playfield.</summary>
-        private static bool VisibleHostile(Shot shot) => shot.Kind == ShotKind.Seed &&
-            shot.Position.X >= 0 && shot.Position.X <= 1280 && shot.Position.Y >= 0 && shot.Position.Y <= 720;
+        private static bool VisibleHostile(Shot shot) => shot.Kind == ShotKind.Seed && InPlayfield(shot.Position);
+
+        /// <summary>Checks the center of an actor against both edges of each playfield axis.</summary>
+        private static bool InPlayfield(Vector2 position) =>
+            position.X >= 0 && position.X <= 1280 && position.Y >= 0 && position.Y <= 720;
 
         /// <summary>Consumes one stored charge and applies its effect at the firing position.</summary>
         private void ReleaseCharge(Vector2 muzzle)
@@ -346,10 +348,11 @@ namespace SpaceGirl
         /// <summary>Clears hostile seeds reached by the expanding Sunburst and retires it at full radius.</summary>
         private void ExpandPulse()
         {
-            if (pulseStarted < 0) return;
-            float radius = PulseRadius;
-            shots.RemoveAll(s => s.Kind == ShotKind.Seed && Overlaps(s.Position, pulseOrigin, radius));
-            if (radius >= GardenTuning.SunburstMaxRadius) pulseStarted = -1;
+            PulseRadius = pulseStarted < 0 ? 0 : Math.Min(GardenTuning.SunburstMaxRadius,
+                GardenTuning.SunburstStartRadius + (Tick - pulseStarted) * GardenTuning.SunburstGrowth);
+            if (PulseRadius == 0) return;
+            shots.RemoveAll(s => s.Kind == ShotKind.Seed && Overlaps(s.Position, pulseOrigin, PulseRadius));
+            if (PulseRadius >= GardenTuning.SunburstMaxRadius) pulseStarted = -1;
         }
 
         /// <summary>Advances enemy movement, contact damage, telegraphed volleys, and ordinary despawns.</summary>

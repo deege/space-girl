@@ -97,7 +97,7 @@ namespace SpaceGirl
             float distance = float.MaxValue;
             foreach (var flower in flowers)
             {
-                if (flower.Rooted != ground || flower.Position.X < 0 || flower.Position.X > 1280 ||
+                if (flower.Rooted != ground || !InPlayfield(flower.Position) ||
                     struck?.Contains(flower) == true) continue;
                 float d = Vector2.DistanceSquared(from, flower.Position);
                 if (d >= distance) continue;
@@ -129,7 +129,7 @@ namespace SpaceGirl
             for (int i = flowers.Count - 1; i >= 0 && remaining > 0; i--)
             {
                 var target = flowers[i];
-                if (!target.Rooted || target.Position.X < 0 || target.Position.X > 1280) continue;
+                if (!target.Rooted || !InPlayfield(target.Position)) continue;
                 GroundStrike(target, 68);
                 remaining--;
             }

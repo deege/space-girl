@@ -209,6 +209,25 @@ namespace SpaceGirl.Tests
             Assert.That(run.Shots.Any(s => s.Kind == ShotKind.Seed), Is.False);
         }
 
+        /// <summary>The rendered ring reports the radius resolved on this tick, including the final sweep.</summary>
+        [Test]
+        public void SunburstShowsTheResolvedRadius()
+        {
+            var run = new GardenEncounter(Stage(QuietWave(1200)), StageEntry.Practice(1, PrismKind.Sunburst));
+            var route = new Route(t => new FlightCommand(Vector2.Zero, release: t == 0));
+            run.Step(route);
+            Assert.That(run.PulseRadius, Is.EqualTo(GardenTuning.SunburstStartRadius));
+            int radius = GardenTuning.SunburstStartRadius;
+            while (radius < GardenTuning.SunburstMaxRadius)
+            {
+                run.Step(route);
+                radius = Math.Min(radius + GardenTuning.SunburstGrowth, GardenTuning.SunburstMaxRadius);
+                Assert.That(run.PulseRadius, Is.EqualTo(radius));
+            }
+            run.Step(route);
+            Assert.That(run.PulseRadius, Is.Zero);
+        }
+
         /// <summary>Tracks a nearby seed and checks that the expanding Sunburst clears it before damage.</summary>
         [Test]
         public void SunburstClearsAThreatInsideItsExpandingRadius()

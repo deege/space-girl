@@ -78,6 +78,18 @@ namespace SpaceGirl.Tests
             Assert.That(run.Flowers.Single(f => !f.Rooted).Position.X, Is.EqualTo(630));
         }
 
+        /// <summary>A nearer battery below the playfield cannot take a strike from a visible one.</summary>
+        [TestCase(Heroine.DiscoQueen)]
+        [TestCase(Heroine.SpaceRacer)]
+        public void GroundTargetingSkipsHiddenBatteries(Heroine heroine)
+        {
+            var hidden = Target(490, 810, true, 30);
+            var run = Start(heroine, PrismKind.Groundwave, hidden, Target(900, 620, true, 30));
+            Fly(run, 100);
+            Release(run);
+            Assert.That(run.Flowers.Select(f => f.Position.Y), Is.EqualTo(new[] { (float)hidden.y }));
+        }
+
         /// <summary>Chain Flash skips roots and Laser Line tracks only the first enemy in the firing lane.</summary>
         [TestCase(Heroine.DiscoQueen)]
         [TestCase(Heroine.SpaceRacer)]
