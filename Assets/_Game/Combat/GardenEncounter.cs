@@ -192,8 +192,16 @@ namespace SpaceGirl
             GroundScroll += groundStep;
         }
 
+        /// <summary>Reports actual admission, including enemies defeated during their first tick.</summary>
+        internal event Action<Flower> WaveSpawned;
+
         /// <inheritdoc/>
-        void IGardenSpawns.Spawn(Wave wave, float phase) => flowers.Add(new Flower(wave, phase, VolleyInterval(wave.firstVolley)));
+        void IGardenSpawns.Spawn(Wave wave, float phase)
+        {
+            var flower = new Flower(wave, phase, VolleyInterval(wave.firstVolley));
+            flowers.Add(flower);
+            WaveSpawned?.Invoke(flower);
+        }
 
         /// <summary>Scales enemy firing intervals in simulation ticks, preserving authored timing on Normal.</summary>
         private int VolleyInterval(int ticks) => (int)Math.Round(ticks * volleyIntervalScale);

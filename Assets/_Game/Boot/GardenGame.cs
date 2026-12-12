@@ -38,6 +38,7 @@ namespace SpaceGirl
         private IGardenControls input;
         private IFlightInput pilot;
         private FlightReplay replay;
+        private GardenPlaytest playtest;
         private bool replayRequested;
         private CampaignRunIdentity campaignIdentity;
         private IGardenMenu menu;
@@ -84,6 +85,14 @@ namespace SpaceGirl
             int replayArg = Array.IndexOf(args, "-sg-replay");
             replayRequested = Debug.isDebugBuild && replayArg >= 0;
             string scratch = Debug.isDebugBuild ? Environment.GetEnvironmentVariable("SPACE_GIRL_SAVE_DIRECTORY") : null;
+            int testArg = Array.IndexOf(args, "-sg-garden-test");
+            if (Debug.isDebugBuild && !Application.isEditor && testArg >= 0)
+            {
+                if (singleStageDemo || campaign[0].stageId != "midnight-garden" || string.IsNullOrEmpty(scratch))
+                    throw new InvalidOperationException("Garden playtests require the full player and a scratch directory.");
+                playtest = new GardenPlaytest(scratch, int.Parse(args[testArg + 1]), !replayRequested);
+                Application.runInBackground = true;
+            }
             string directory = string.IsNullOrEmpty(scratch) ? Application.persistentDataPath : scratch;
             if (replayRequested && string.IsNullOrEmpty(scratch)) directory = Path.Combine(directory, "Replay");
             if (singleStageDemo) directory = Path.Combine(directory, "Demo", campaign[0].stageId);
@@ -148,6 +157,12 @@ namespace SpaceGirl
             }
 #endif
             MainMenu();
+            if (playtest != null)
+            {
+                selectedAlbum = Albums[(int)Heroine.GlamRock];
+                campaignIdentity = CampaignRunIdentity.Start(true);
+                EnterStage(0, StageEntry.Starter);
+            }
         }
 
         /// <summary>Opens the campaign and Practice stores for the full player.</summary>
@@ -340,6 +355,7 @@ namespace SpaceGirl
             stageEntry = entry;
             stageIndex = index;
             activeStage = campaign[index].Load();
+            if (playtest != null) activeStage.seed = playtest.Seed;
             NewRun();
         }
 
@@ -348,13 +364,18 @@ namespace SpaceGirl
         {
             var stage = campaign[stageIndex];
             sound.StartPlaylist(stage.musicPlaylist);
-            pilot = (CampaignRun || runKind == RunKind.Demo ? replay?.Open(stage.stageId) : null) ?? input;
+            var track = CampaignRun || runKind == RunKind.Demo ? replay?.Open(stage.stageId) : null;
+            pilot = track ?? input;
             bank = 0;
 #if UNITY_EDITOR
             if (rehearsal != null) run = rehearsal.Prepare(activeStage, stageEntry, out bank);
             else
 #endif
-                run = new GardenEncounter(activeStage, stageEntry, difficulty, selectedAlbum?.Heroine ?? Heroine.GlamRock);
+            {
+                var encounter = new GardenEncounter(activeStage, stageEntry, difficulty, selectedAlbum?.Heroine ?? Heroine.GlamRock);
+                run = encounter;
+                if (playtest != null) pilot = playtest.Begin(encounter, track);
+            }
             if (pilot != input) Debug.Log($"Replay entered {stage.stageId} at score {run.Score}, hearts {run.Hearts}.");
             string title = text.FromSource(stage.title);
             string label = CampaignRun ? text.Format("hud.level", stageIndex + 1, title) : title;
@@ -423,6 +444,7 @@ namespace SpaceGirl
             menu.Results(run.Result, run.Cleared, CampaignRun, campaign[stageIndex].title, hasNext ? campaign[stageIndex + 1].title : null,
                 hasNext ? NextStage : null, NewRun, MainMenu, hasNext ? Application.Quit : null, saveMessage,
                 runKind == RunKind.Practice ? ShowPractice : null, difficulty);
+            playtest?.Results();
         }
 
         /// <summary>Saves a confirmed campaign clear with its next entrance, or removes the entrance after the finale.</summary>
@@ -464,20 +486,25 @@ namespace SpaceGirl
             sound.UpdateMusic();
             if (width != Screen.width || height != Screen.height) Resize();
             if (!flying || Time.frameCount == enteredFrame) return;
-            input.Sample();
-            if (input.PausePressed)
+            if (playtest == null)
             {
-                Pause();
-                return;
+                input.Sample();
+                if (input.PausePressed)
+                {
+                    Pause();
+                    return;
+                }
+                if (input.CapturePressed) StartCoroutine(Capture());
+                remainder += Math.Min(Time.unscaledDeltaTime, 0.2f);
             }
-            if (input.CapturePressed) StartCoroutine(Capture());
-            remainder += Math.Min(Time.unscaledDeltaTime, 0.2f);
+            else remainder += 2.0; // Batch normal ticks per render. The encounter still owns the clock.
             const double step = 1.0 / GardenTuning.Hz;
             while (remainder >= step)
             {
                 remainder -= step;
                 float y = run.World.Torso.Y;
                 run.Step(pilot);
+                playtest?.AfterTick();
                 bank = Mathf.Lerp(bank, (run.World.Torso.Y - y) * 1.65f, 0.25f);
                 foreach (var evt in run.Events)
                 {
@@ -549,6 +576,7 @@ namespace SpaceGirl
         private void OnDestroy()
         {
             RestoreClock();
+            playtest?.Dispose();
             input?.Dispose();
             field?.Dispose();
             if (collection != null)

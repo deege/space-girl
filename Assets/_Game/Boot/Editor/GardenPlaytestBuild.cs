@@ -13,7 +13,7 @@ namespace SpaceGirl.Editor
         [MenuItem("Space Girl/Build macOS Playtest")]
         public static void BuildMac()
         {
-            const string directory = "Builds/TwoStageCampaign";
+            string directory = Environment.GetEnvironmentVariable("SPACE_GIRL_BUILD_DIRECTORY") ?? "Builds/TwoStageCampaign";
             Directory.CreateDirectory(directory);
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {

@@ -1,0 +1,8 @@
+{
+  "stages": [
+    {
+      "stageId": "midnight-garden",
+      "commands": [{ "tick": 0, "x": 0, "y": 0 }]
+    }
+  ]
+}

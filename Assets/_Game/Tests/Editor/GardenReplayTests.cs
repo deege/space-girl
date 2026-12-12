@@ -54,6 +54,37 @@ namespace SpaceGirl.Tests
             }
         }
 
+        /// <summary>Checks the journal against confirmed pickup and use, including a rejected second press.</summary>
+        [Test]
+        public void PlaytestRecordsOnlyAwardedAndSpentCharges()
+        {
+            stage.waves[0].prismColor = "Sunburst";
+            var run = new GardenEncounter(stage);
+            var directory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+            try
+            {
+                using (var playtest = new GardenPlaytest(directory, stage.seed, false))
+                {
+                    var input = playtest.Begin(run, new Route(t => new FlightCommand(Vector2.Zero,
+                        fire: true, release: t == 451 || t == 453)));
+                    while (run.Tick < 455 && run.Hearts > 0 && !run.Cleared)
+                    {
+                        run.Step(input);
+                        playtest.AfterTick();
+                    }
+                }
+                var events = File.ReadAllLines(Path.Combine(directory, "events.jsonl"));
+                var charges = events.Where(line => line.Contains("Sunburst")).ToArray();
+                Assert.That(charges.Length, Is.EqualTo(2));
+                Assert.That(charges[0], Does.Contain("\"Power\""));
+                Assert.That(charges[1], Does.Contain("\"PrismRelease\"").And.Contain("\"tick\":451"));
+            }
+            finally
+            {
+                if (Directory.Exists(directory)) Directory.Delete(directory, true);
+            }
+        }
+
         /// <summary>Checks that one collected green Prism changes the HUD and both forward bolts together.</summary>
         [Test]
         public void PickupUpgradesBothBoltsAndReadoutOnce()

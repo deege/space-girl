@@ -150,6 +150,32 @@ Select a Campaign Stage asset in the Project window and choose **Space Girl → 
 
 Open `Builds/Demo/<id>/Space Girl Demo.app` and choose **Play**. The stage starts at its Normal Practice loadout and ends at its own results. The demo has its own settings directory and keeps no Campaign checkpoint or Practice unlocks. The build reports install size and writes `packed-assets.tsv` alongside the app after auditing the selected dependencies, other stage ownership folders, and loose StreamingAssets files.
 
+### Run the Midnight Garden batch on macOS
+
+From the repo root with Python 3.9+ and the Space Girl Editor closed, build the pinned development player and run eight attempts locally.
+
+```sh
+python3 Tools/Playtests/garden.py --build --out Builds/GardenPlaytest/baseline
+```
+
+The build helper uses the existing macOS development build method. It writes `Builds/GardenPlaytest/Space Girl.app`, `build.log` and a Git revision stamped with the Unity build GUID. A different development app built with the harness can be supplied via `--player 'path/to/Space Girl.app'`. Without a matching stamp, the player GUID identifies the revision. Keep the app with the report for same-build reproduction.
+
+Run again against the existing app, compare to the saved batch, or replay one recorded failure. Each command creates a fresh timestamped folder unless you give a new path with `--out`.
+
+```sh
+python3 Tools/Playtests/garden.py
+python3 Tools/Playtests/garden.py --baseline Builds/GardenPlaytest/baseline/report.json
+python3 Tools/Playtests/garden.py --replay Builds/GardenPlaytest/baseline/pilot-1973/replay.json
+```
+
+Each process boots the full campaign with a fresh scratch profile, selects Glam Rock on Normal and enters Garden with three hearts, Power 1, zero score, zero charges and no kittens. It batches ordinary 60 Hz ticks between renders. The player stops after Results on clear or defeat. Continue resumes a later stage in this campaign, so Garden attempts have zero continues. This checks gameplay and Results entry. Use the manual checks below for menu navigation, frame pacing and physical devices.
+
+* **Scripted fixtures** use only the Garden track from `Campaign.json` and the stationary `GardenDeath.json`, twice each at seed 1971. The runner checks movement, Fire and Bomb on the clear route and confirmed damage on the death route. It compares ordered receipts exactly, including positions, wave boundaries, damage sources and Results. A mismatch reports the first differing zero-based tick and both records.
+* **Pilot** `dodge-v1` tracks the nearest visible enemy ahead, fires both weapons and sidesteps nearby incoming seeds. It ignores terrain and has no timeline access. Seeds 1971–1974 measure this policy's failure patterns. Scripted runs and the pilot have separate statistics.
+* **Evidence** includes `summary.txt`, `report.json` and per-attempt `result.json`, `replay.json`, `events.jsonl`, player and process logs. Pilot command changes also stream to `commands.jsonl`. Keep the attempt directory intact for automatic replay comparison. Input changes hold from their tick until replaced, except one-tick Prism release. `Power` records confirmed pickups and `PrismRelease` records spending.
+* **Timing** uses completed flight ticks divided by 60. Only clears enter clear-time statistics. Clear rate uses all attempts in each group. Wall time includes launch and shutdown. Splits count both spawn and removal ticks, can overlap and remain open on interruption. The summary shows median completed lengths and completed/reached counts. JSON includes individual patrol members. Death clusters use the last authored wave or boss reached. The damaging source can be a different enemy or island.
+* **Failures** return a nonzero exit for fixture violations, drift, crashes and timeouts. Pilot deaths are observations. The external watchdog allows 60 wall seconds per process by default (`--timeout 90` changes it). A killed process leaves the last flushed event and available inputs. A timeout before the first pilot command has no flight to replay. Run the report tests with `python3 -B Tools/Playtests/test_garden.py`.
+
 ### Test the campaign
 
 In Test Runner, run the **SpaceGirl.EditorTests** Edit Mode assembly. Replay tests exercise tick-stamped movement and weapon commands, including hits, safe gaps, bomb kills and clean resets. Full-stage tests cover a starter-kit Solar Bloom clear, island contact and shot blocking, kitten support and loss, and continuous parallax over more than thirty screens. Prism tests exercise Power 3, charges and moving fire origins. The Input System fixture exercises keyboard and gamepad bindings with synthetic devices. Run **SpaceGirl.PlayModeTests** for the Boot → Play → Pause → Main Menu → Play route on both device types. The uGUI tests also exercise pointer clicks, Cancel and initial Continue focus. Campaign Edit Mode tests read the stage order from the Boot scene, clear all five bosses, check carryover and retry state, and spend one collected cyan charge against the two low batteries. Starter-weapon tests also clear Canyon and both Hollow Sun phases. The finale runs on Easy, Normal and Hard with no charges or kittens.
