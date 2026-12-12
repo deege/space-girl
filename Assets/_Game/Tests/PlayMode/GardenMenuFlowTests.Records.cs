@@ -113,6 +113,7 @@ namespace SpaceGirl.Tests
                 var pose = pilot.Find("Drawn heroine").GetComponent<SpriteRenderer>();
                 Assert.That(pose.sprite.name, Does.StartWith(heroine + "-0-"));
                 yield return FlyRecord(heroine, pilot, pad);
+                yield return ViewEndStats("Victory", pad);
                 Assert.That(Label("kicker").text, Is.EqualTo("LEVEL CLEAR"), heroine.ToString());
                 yield return PadChoose("Retry Level");
                 AssertFreshHud();

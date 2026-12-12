@@ -15,6 +15,45 @@ namespace SpaceGirl.Tests
 {
     internal sealed partial class GardenMenuFlowTests
     {
+        /// <summary>Lets the opening enemies exhaust all hearts, then follows the default keyboard path home.</summary>
+        [UnityTest]
+        public IEnumerator KeyboardDefeatReturnsThroughStats()
+        {
+            yield return Choose("Play");
+            yield return Tap(false, Key.Enter, GamepadButton.South);
+            AssertFreshHud();
+            var game = Game.GetComponent<GardenGame>();
+            while (game.FlightTick is int tick)
+            {
+                Assert.That(tick, Is.LessThan(3600));
+                yield return null;
+            }
+            yield return ViewEndStats("Defeat", false);
+            Assert.That(Label("levelStats").text.Split('\n')[4], Is.EqualTo("3"));
+            Assert.That(Label("campaignStats").isActiveAndEnabled, Is.True);
+            yield return Tap(false, Key.Enter, GamepadButton.South);
+            Assert.That(Label("title").text, Is.EqualTo("Space Girl"));
+            Assert.That(Label("levelStats").isActiveAndEnabled, Is.False);
+            Assert.That(slot.Current, Is.Null);
+        }
+
+        /// <summary>Checks that one fresh press opens the frozen stats with Main Menu selected.</summary>
+        private IEnumerator ViewEndStats(string outcome, bool pad = true)
+        {
+            // The controller's Fire button also submits menu choices.
+            InputSystem.QueueStateEvent(gamepad, new GamepadState());
+            yield return null;
+            yield return null;
+            Assert.That(Label("title").text, Is.EqualTo(outcome));
+            Assert.That(Label("levelStats").isActiveAndEnabled, Is.False);
+            Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo("View Stats"));
+            SaveFrame(outcome);
+            yield return null;
+            yield return Tap(pad, Key.Enter, GamepadButton.South);
+            Assert.That(Label("levelStats").isActiveAndEnabled, Is.True);
+            Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo("Main Menu"));
+        }
+
         /// <summary>Flies the campaign by gamepad, reloads the Prism checkpoint, and checks the final clear and Practice kit.</summary>
         [UnityTest, Timeout(660000)]
         public IEnumerator GamepadFliesCampaignAcrossSavedPrismEntrance()
@@ -54,6 +93,7 @@ namespace SpaceGirl.Tests
                     yield return FlyWithGamepad(Game.GetComponent<GardenGame>(), track, track.stageId == "chrome-canyon");
                 }
                 finally { Time.captureDeltaTime = previousInterval; }
+                if (final) yield return ViewEndStats("Victory");
                 Assert.That(Label("title").text, Is.EqualTo(names[index]));
                 Assert.That(Label("kicker").text, Is.EqualTo(final ? "CAMPAIGN CLEAR" : "LEVEL CLEAR"));
                 var levelRows = Label("levelStats").text.Split('\n');
@@ -77,6 +117,8 @@ namespace SpaceGirl.Tests
                 yield return null;
             }
             yield return PadChoose("Main Menu");
+            Assert.That(Label("title").text, Is.EqualTo("Space Girl"));
+            Assert.That(Label("levelStats").isActiveAndEnabled, Is.False);
             yield return PadChoose("Practice");
             yield return PadChoose("Inside the Prism");
             yield return Tap(true, Key.Enter, GamepadButton.South);

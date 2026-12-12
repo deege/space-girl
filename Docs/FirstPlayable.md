@@ -65,7 +65,7 @@ Solar Bloom alternates scalloped walls with paired rosettes. Follow the mint arr
 
 ## From Garden to Chrome Canyon
 
-After each boss falls, the results screen names the level and compares **This level** with **Campaign total** for score, flight time, enemies defeated, hits taken and rescues. The loadout is shown separately. **Next Level** has initial focus. Press Enter or the controller’s south button to enter **Level 2 · Chrome Canyon**. Score, remaining hearts, Power, stored Prism charges and surviving kittens carry over.
+Between campaign levels, the results screen compares **This level** with **Campaign total** for score, flight time, enemies defeated, hits taken and rescues. The loadout is shown separately. **Next Level** has initial focus. Press Enter or the controller’s south button to enter **Level 2 · Chrome Canyon**. Score, remaining hearts, Power, stored Prism charges and surviving kittens carry over.
 
 Results show Fire and Ground Bomb accuracy as successful discharges over total discharges. A spread or blast that damages several enemies counts as one success. Terrain impacts, Prism cycles and damage from Prisms or kittens earn no accuracy credit. A dash marks an unused weapon or an earlier save with missing counts. Practice shows only the current flight’s accuracy.
 
@@ -91,7 +91,11 @@ In **Last Tram Home**, fly into the rooftop kitten’s bubble to rescue it. In *
 
 ## Inside the Prism
 
-The Cut Door, Mirror Gallery and Blind Iris bring back the five Prism colors before the Heart of the Prism. The Hollow Sun sends paired diamond volleys down the hall. At half health its corona opens, turns gold and fires denser diamonds with a narrower central gap. Defeating it shows Level 5 stats and cumulative campaign totals. Editable art lives in `ArtSource/InsideThePrism/`.
+The Cut Door, Mirror Gallery and Blind Iris bring back the five Prism colors before the Heart of the Prism. The Hollow Sun sends paired diamond volleys down the hall. At half health its corona opens, turns gold and fires denser diamonds with a narrower central gap. Editable art lives in `ArtSource/InsideThePrism/`.
+
+## End of a run
+
+Losing your last heart opens **Defeat**. Beating the Hollow Sun or clearing a single-stage run opens **Victory**. Press Enter or the controller’s south button to **View Stats**, then press again to return to **Main Menu**. **Retry Level** remains available on the stats screen.
 
 ## Practice a reached level
 

@@ -101,14 +101,12 @@ namespace SpaceGirl.Tests
                 Path.Combine(Application.streamingAssetsPath, "Campaign.json");
             var track = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(path)).stages.Single(s => s.stageId == "chrome-canyon");
             yield return FlyWithGamepad(Game.GetComponent<GardenGame>(), track, true);
+            yield return ViewEndStats("Victory");
             Assert.That(Label("kicker").text, Is.EqualTo("PRACTICE CLEAR · NORMAL"));
             Assert.That(Label("levelStats").text, Does.Contain("This level"));
             Assert.That(Label("levelStats").text.Split('\n')[6], Does.Contain("%"));
             Assert.That(Label("campaignStats").isActiveAndEnabled, Is.False);
             SaveFrame("practice-clear");
-            // Release held Fire (also menu Submit) before pressing it again on results.
-            InputSystem.QueueStateEvent(gamepad, new GamepadState());
-            yield return null;
             yield return null;
             yield return PadChoose("Practice Levels");
             yield return PadChoose("Back");
@@ -146,6 +144,7 @@ namespace SpaceGirl.Tests
             var track = JsonUtility.FromJson<FlightReplay>(File.ReadAllText("Tools/Playtests/Campaign.json"))
                 .stages.Single(item => item.stageId == CanyonRehearsal.StageId);
             yield return FlyWithGamepad(game, track, true);
+            yield return ViewEndStats("Victory");
             Assert.That(Label("kicker").text, Is.EqualTo("LEVEL CLEAR"));
             Assert.That(File.ReadAllBytes(checkpoint), Is.EqualTo(original));
             Assert.That(File.ReadAllBytes(unlocks), Is.EqualTo(reached));

@@ -25,7 +25,7 @@ namespace SpaceGirl
         /// <summary>Offers resume, retry, and return to title while gameplay is paused.</summary>
         void Pause(Action resume, Action retry, Action mainMenu);
 
-        /// <summary>Displays the terminal outcome, elapsed flight time, and final loadout.</summary>
+        /// <summary>Shows stats between levels and presents victory or defeat first when a run ends.</summary>
         void Results(StageResult result, bool cleared, bool campaign, string stageTitle, string destination, Action next, Action retry, Action mainMenu, Action quit, string saveMessage, Action practice, PracticeDifficulty difficulty);
 
         /// <summary>Shows the flight HUD and clears any notice left by the preceding screen.</summary>
@@ -198,10 +198,10 @@ namespace SpaceGirl
         {
             var options = new List<(string, Action)>();
             if (next != null) options.Add((text["results.next"], next));
+            else options.Add((text["menu.main"], mainMenu));
             if (practice != null) options.Add((text["results.practice"], practice));
-            if (cleared && next == null) options.Add((text["menu.main"], mainMenu));
             options.Add((text["results.retry"], retry));
-            if (!cleared || next != null) options.Add((text["menu.main"], mainMenu));
+            if (next != null) options.Add((text["menu.main"], mainMenu));
             if (quit != null) options.Add((text["results.quit"], quit));
             var kit = result.Exit;
             levelStats.text = FormatStats(text["results.level"], result.ScoreEarned, result.Level);
@@ -216,7 +216,10 @@ namespace SpaceGirl
             string outcome = cleared ? (campaign && next == null ? text["results.complete"] : text["results.clear"]) : text["results.ended"];
             if (practice != null)
                 outcome = text.Format(cleared ? "practice.clear" : "practice.ended", text.Upper(text["practice." + difficulty]));
-            Show(outcome, text.FromSource(stageTitle), details, mainMenu, options, showStats: true);
+            Action viewStats = () => Show(outcome, text.FromSource(stageTitle), details, mainMenu, options, showStats: true);
+            if (next != null) viewStats();
+            else Show(stageLabel.text, text[cleared ? "results.victory" : "results.defeat"], text["menu.select"],
+                viewStats, new[] { (text["results.viewStats"], viewStats) });
         }
 
         /// <summary>Formats one comparison column. Older checkpoints have only a cumulative score.</summary>

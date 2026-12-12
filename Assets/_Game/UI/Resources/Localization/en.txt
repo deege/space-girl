@@ -41,6 +41,9 @@ abilities.GlamRock	Solar bolts   •   Explosive fireball   •   Balanced fligh
 abilities.DiscoQueen	Wide fan shots   •   Bouncing discs   •   Slower flight
 abilities.SpaceRacer	Rapid bursts   •   Vertical energy drop   •   Fast flight
 
+results.victory	Victory
+results.defeat	Defeat
+results.viewStats	View Stats
 results.next	Next Level
 results.practice	Practice Levels
 results.retry	Retry Level

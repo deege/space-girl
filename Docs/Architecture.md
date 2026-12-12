@@ -23,7 +23,9 @@ The run advances at 60 ticks per second. A frame can advance zero or several tic
 
 The Boot scene references the five stage assets in play order. Garden, Canyon, Ocean, City, and Prism share a renderer that switches the backdrop, terrain, enemies and boss when a stage starts. Player sprites, shots and sound effects are shared. Each stage owns an ordered music playlist. Boot selects it on entry or retry, and the audio adapter handles playback and looping.
 
-A clear freezes the stage result and presents it for review. Next Level keeps the chosen heroine and copies the exit score, hearts, Power, Prism kind and stock, and surviving kittens into a new encounter. Time, actors, shots and per-stage counters start fresh. Each stage entrance also carries prior flight ticks, defeats, hits and rescues for cumulative results. Retry starts from that same snapshot, so discarded attempts do not add to the totals. Retry reuses that stage’s entry snapshot. Main Menu → Play restores the starter kit. The final clear focuses Main Menu. The checked-in five-stage pilot exercises the complete route through the ordinary flight-input interface.
+A clear freezes the stage result. Between levels, stats open with Next Level selected. At the end of a run, Victory or Defeat opens with View Stats selected, then stats focus Main Menu.
+
+Next Level keeps the chosen heroine and copies the exit score, hearts, Power, Prism kind and stock, and surviving kittens into a new encounter. Time, actors, shots and per-stage counters start fresh. Each stage entrance also carries prior flight ticks, defeats, hits and rescues for cumulative results. Retry starts from that same snapshot, so discarded attempts do not add to the totals. Main Menu → Play restores the starter kit. The checked-in five-stage pilot exercises the complete route through the ordinary flight-input interface.
 
 ## Saved campaign entrance
 
