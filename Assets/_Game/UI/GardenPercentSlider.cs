@@ -47,7 +47,7 @@ namespace SpaceGirl
         {
             base.DoStateTransition(state, instant);
             var color = state == SelectionState.Normal || state == SelectionState.Disabled
-                ? new Color32(255, 240, 203, 255) : new Color32(34, 32, 48, 255);
+                ? RecordCarousel.Cream : RecordCarousel.Navy;
             if (caption) caption.color = color;
             if (readout) readout.color = color;
         }

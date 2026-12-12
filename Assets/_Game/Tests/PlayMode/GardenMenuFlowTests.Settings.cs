@@ -65,6 +65,7 @@ namespace SpaceGirl.Tests
             music = restored.Single(source => source.loop);
             Assert.That(music.volume, Is.EqualTo(.24f * .95f * .85f).Within(.0001f));
             yield return PadChoose("Play");
+            yield return Tap(true, Key.Enter, GamepadButton.South);
             Assert.That(music.volume, Is.EqualTo(.43f * .95f * .85f).Within(.0001f));
             yield return Tap(true, Key.None, GamepadButton.Start);
             yield return PadChoose("Settings");
@@ -94,6 +95,7 @@ namespace SpaceGirl.Tests
             yield return SceneManager.UnloadSceneAsync(boot);
             yield return LoadBoot();
             yield return PadChoose("Play");
+            yield return Tap(true, Key.Enter, GamepadButton.South);
             var hud = canvas.GetComponentsInChildren<RectTransform>().Single(r => r.name == "Flight HUD");
             Assert.That(hud.localScale.x, Is.EqualTo(.95f).Within(.0001f));
             Assert.That(hud.rect.width * hud.localScale.x,
@@ -119,7 +121,7 @@ namespace SpaceGirl.Tests
         {
             var world = Game.transform.Find("Midnight Garden");
             var pilot = world.Find("Space Girl");
-            var rig = pilot.Find("Flight art/Garden 3D flight rig");
+            var pilotArt = pilot.Find("Drawn heroine").GetComponent<SpriteRenderer>();
             var hitbox = pilot.Find("Torso hitbox").GetComponent<SpriteRenderer>();
             var hearts = Label("hearts");
             float deadline = Time.realtimeSinceStartup + 15;
@@ -131,7 +133,7 @@ namespace SpaceGirl.Tests
             do
             {
                 moved |= ((Vector2)world.localPosition).sqrMagnitude > .000001f;
-                Assert.That(rig.gameObject.activeSelf && hitbox.enabled, Is.True);
+                Assert.That(pilotArt.enabled && pilotArt.gameObject.activeInHierarchy && pilotArt.color.a == 1 && hitbox.enabled, Is.True);
                 Assert.That(hitbox.color.g, Is.GreaterThan(hitbox.color.r));
                 yield return null;
             } while (Time.time < until);
@@ -161,6 +163,7 @@ namespace SpaceGirl.Tests
             yield return SceneManager.UnloadSceneAsync(boot);
             yield return LoadBoot();
             yield return Choose("Play");
+            yield return Tap(false, Key.Enter, GamepadButton.South);
             yield return Tap(false, Key.P, GamepadButton.South);
             Assert.That(Label("title").text, Is.EqualTo("Paused"));
             yield return Choose("Resume");

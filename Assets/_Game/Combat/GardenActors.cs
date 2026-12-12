@@ -113,6 +113,7 @@ namespace SpaceGirl
         internal readonly int DischargeId;
         internal readonly string Source;
         internal Vector2 Position, Velocity;
+        internal int Bounces;
         Vector2 IGardenActorView.Position => Position;
         Vector2 IShotView.Velocity => Velocity;
         internal readonly HashSet<Flower> HitTargets = new HashSet<Flower>();
@@ -150,6 +151,7 @@ namespace SpaceGirl
     /// <summary>Run counters available to the HUD and results screen.</summary>
     internal interface IGardenReadout
     {
+        Heroine Heroine { get; }
         int Hearts { get; }
         int Power { get; }
         int Score { get; }

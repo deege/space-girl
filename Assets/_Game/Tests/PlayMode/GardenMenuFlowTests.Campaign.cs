@@ -40,7 +40,10 @@ namespace SpaceGirl.Tests
                 string button = index == 0 ? "Play" : final ? "Continue" : "Next Level";
                 Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo(button));
                 yield return PadChoose(button);
+                if (index == 0) yield return Tap(true, Key.Enter, GamepadButton.South);
                 Assert.That(Label("stage-name").text, Is.EqualTo($"LEVEL {index + 1} · {names[index].ToUpperInvariant()}"));
+                var pilot = Game.transform.Find("Midnight Garden/Space Girl/Drawn heroine").GetComponent<SpriteRenderer>();
+                Assert.That(pilot.sprite.name, Does.StartWith("GlamRock-"));
                 if (previousHud != null) Assert.That(FlightCounters(), Is.EqualTo(previousHud));
                 SaveFrame(track.stageId);
                 yield return FlyWithGamepad(Game.GetComponent<GardenGame>(), track, track.stageId == "chrome-canyon");
@@ -69,6 +72,7 @@ namespace SpaceGirl.Tests
             yield return PadChoose("Main Menu");
             yield return PadChoose("Practice");
             yield return PadChoose("Inside the Prism");
+            yield return Tap(true, Key.Enter, GamepadButton.South);
             yield return PadChoose("Normal");
             Assert.That(Label("stage-name").text, Is.EqualTo("PRACTICE · NORMAL · INSIDE THE PRISM"));
             Assert.That(Label("prism").text, Does.Contain("StarLance × 1"));
@@ -96,7 +100,8 @@ namespace SpaceGirl.Tests
             bool city = track.stageId == "electric-city";
             bool released = false, dodged = false, rescued = false, sawPatrol = false;
             bool firstRailTell = false, armedRailTell = false;
-            int index = -1;
+            int index = -1, gardenCapture = 0;
+            int[] sectionTicks = { 600, 3800, 7100, 10800, 14100, 14700 };
             while (game.FlightTick is int tick)
             {
                 Assert.That(tick, Is.LessThan(20000), track.stageId);
@@ -112,6 +117,9 @@ namespace SpaceGirl.Tests
                     if (cmd.bomb) state = state.WithButton(GamepadButton.West);
                     if (release) state = state.WithButton(GamepadButton.North);
                 }
+                if (track.stageId == "midnight-garden" && gardenCapture < sectionTicks.Length &&
+                    tick >= sectionTicks[gardenCapture])
+                    SaveFrame("Garden-" + sectionTicks[gardenCapture++]);
                 if (canyon)
                 {
                     var center = camera.transform.position;

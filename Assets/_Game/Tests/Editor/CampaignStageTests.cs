@@ -452,6 +452,7 @@ namespace SpaceGirl.Tests
 
         private sealed class EquippedPilot : IGardenReadout
         {
+            public Heroine Heroine => Heroine.GlamRock;
             public int Hearts => 2;
             public int Power => 3;
             public int Score => 9100;

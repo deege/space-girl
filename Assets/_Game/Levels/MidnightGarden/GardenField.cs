@@ -27,6 +27,8 @@ namespace SpaceGirl
         public Sprite[] flightFrames;
         public Sprite torsoMark;
         public Sprite bolt, bomb, seed, impact;
+        [Tooltip("Shield rim, collectible star and chain lightning strip.")]
+        public Sprite ring, bonusStar, arc;
         [Tooltip("Unlit 2D sprite material and transverse rainbow cape fabric material.")]
         public Material unlit, capeMaterial;
         [Tooltip("Optional animated 3D heroine shader for the Garden playtest.")]
@@ -47,7 +49,8 @@ namespace SpaceGirl
         void Attract(StageArt sceneryArt);
 
         /// <summary>Builds the scenery route once so section changes never reset the scroll or swap visible panels.</summary>
-        void BeginRun(IReadOnlyList<IGardenSection> sections, StageArt sceneryArt);
+        void BeginRun(IReadOnlyList<IGardenSection> sections, StageArt sceneryArt,
+            FlightCels album = null, ShortGardenArt shortArt = null);
 
         /// <summary>Applies player preferences to hit and encounter visuals.</summary>
         void SetDisplay(DisplayPreferences preferences);
@@ -87,6 +90,7 @@ namespace SpaceGirl
         private StageArt theme;
         private readonly Sprite square;
         private readonly FlightCape flightCape;
+        private readonly IllustratedPilot illustrated;
         private readonly GardenFlightRig flightRig;
         private readonly Vector3 cameraStart;
         private readonly Dictionary<object, SpriteRenderer> actors = new Dictionary<object, SpriteRenderer>();
@@ -126,9 +130,10 @@ namespace SpaceGirl
             }
             // Rear collar relative to the star, measured on the 114 × 56 canvas.
             flightCape = new FlightCape(figure, new Vector3(-.047f, .103f), art.capeMaterial);
+            illustrated = new IllustratedPilot(pilot, art.unlit);
             hitbox = Mark(pilot, "Torso hitbox", art.torsoMark, 16, 16, 21, Color.clear);
             prize = Mark(world, "Power Prism", art.power, 40, 40, 22, new Color32(180, 229, 100, 255));
-            pulse = Mark(world, "Sunburst radius", art.impact, 1, 1, 23, new Color32(255, 184, 66, 100));
+            pulse = Mark(world, "Sunburst radius", art.ring, 1, 1, 23, new Color32(255, 184, 66, 100));
             pulse.gameObject.SetActive(false);
             railBand = Mark(world, "Marked rail lane", null, 1, 1, 8, Color.white);
             railCore = Mark(world, "Railgun center", null, 1, 1, 9, Color.white);
@@ -172,7 +177,7 @@ namespace SpaceGirl
         /// <inheritdoc/>
         public void Attract(StageArt sceneryArt)
         {
-            ApplyScenery(sceneryArt);
+            ApplyScenery(sceneryArt, null);
             ClearActors();
             panoramaPanels.Clear();
             panoramaJoins.Clear();
@@ -196,9 +201,16 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void BeginRun(IReadOnlyList<IGardenSection> sections, StageArt sceneryArt)
+        public void BeginRun(IReadOnlyList<IGardenSection> sections, StageArt sceneryArt,
+            FlightCels album = null, ShortGardenArt shortArt = null)
         {
-            ApplyScenery(sceneryArt);
+            ApplyScenery(sceneryArt, album);
+            if (shortArt)
+            {
+                foreach (var tile in farTiles) tile.enabled = false;
+                SetLayer(middleTiles, shortArt.daisies, 220);
+                SetLayer(groundTiles, shortArt.waves, 100);
+            }
             ClearActors();
             panoramaPanels.Clear();
             panoramaJoins.Clear();
@@ -226,15 +238,17 @@ namespace SpaceGirl
                     mark.transform.localPosition = item.position + PivotOffset(mark.sprite, item.size);
                     routeLandmarks.Add(mark);
                 }
-            var backdrop = panoramaPanels.Count > 0 && theme.sky ? theme.sky : theme.landscape;
+            var backdrop = shortArt ? shortArt.night : panoramaPanels.Count > 0 && theme.sky ? theme.sky : theme.landscape;
             scenery.sprite = backdrop ? backdrop : square;
             Size(scenery, 1304, 720);
         }
 
         /// <summary>Rebinds reusable scenery renderers when the campaign changes its stage art.</summary>
-        private void ApplyScenery(StageArt next)
+        private void ApplyScenery(StageArt next, FlightCels album)
         {
-            if (theme == next) return;
+            illustrated.Reset(album);
+            player.transform.parent.gameObject.SetActive(album == null);
+            foreach (var tile in farTiles) tile.enabled = true;
             theme = next;
             SetLayer(farTiles, theme.farHills, 220);
             SetLayer(middleTiles, theme.midCanopy, 220);
@@ -310,11 +324,20 @@ namespace SpaceGirl
                 Size(landmark, section.LandmarkSize, section.LandmarkSize * 3 / 5);
             }
             bool blink = !reduceFlashes && run.Protected && run.Tick % 16 < 8;
-            SetPilot(run.Torso.X, run.Torso.Y, bank, run.Tick, blink);
-            flightCape.Render(run.Tick);
-            var tint = player.color;
-            tint.a = blink ? .48f : 1;
-            player.color = tint;
+            if (illustrated.Album != null)
+            {
+                pilot.localPosition = At(run.Torso.X, run.Torso.Y);
+                pilot.localRotation = Quaternion.identity;
+                illustrated.Render(run, blink);
+            }
+            else
+            {
+                SetPilot(run.Torso.X, run.Torso.Y, bank, run.Tick, blink);
+                flightCape.Render(run.Tick);
+                var tint = player.color;
+                tint.a = blink ? .48f : 1;
+                player.color = tint;
+            }
             railBand.enabled = railCore.enabled = false;
             foreach (var flower in run.Flowers)
             {
@@ -332,6 +355,8 @@ namespace SpaceGirl
                     if (flower.RailLaneY is float y) DrawRail(flower, y);
                     bool broken = flower.InSecondPhase && theme.bossPhaseTwo;
                     mark.sprite = broken ? theme.bossPhaseTwo : sprite ? sprite : square;
+                    if (flower.Enemy == "SolarBloom")
+                        mark.transform.localRotation = Quaternion.Euler(0, 0, (broken ? 8 : 4) * Mathf.Sin(run.Tick * .05f));
                     Size(mark, 190, 190, flower.InSecondPhase ? 1.12f : 1);
                     mark.color = flower.InSecondPhase && !broken ? new Color32(255, 210, 168, 255) : Color.white;
                 }
@@ -372,6 +397,12 @@ namespace SpaceGirl
                     seed ? art.seed : bomb ? art.bomb : art.bolt, seed ? 14 : bomb ? 16 : wave ? 48 : lance ? 68 : kittenShot ? 13 : 23,
                     seed ? 14 : bomb ? 12 : wave ? 10 : lance ? 7 : 5, seed ? 32 : 25, Color.white);
                 mark.transform.localPosition = At(shot.Position.X, shot.Position.Y);
+                if (illustrated.Album != null && (bomb || shot.Kind == ShotKind.Bolt))
+                {
+                    mark.sprite = bomb ? illustrated.Album.Bomb : illustrated.Album.ForwardShot(shot.Velocity.Y);
+                    Size(mark, bomb ? 22 : 23, bomb ? 22 : 8);
+                    mark.transform.localRotation = Quaternion.Euler(0, 0, -Mathf.Atan2(shot.Velocity.Y, shot.Velocity.X) * Mathf.Rad2Deg);
+                }
                 if (wave) mark.color = new Color32(83, 225, 220, 255);
                 if (lance) mark.color = new Color32(219, 128, 255, 255);
                 if (kittenShot) mark.color = new Color32(248, 233, 189, 255);
@@ -398,6 +429,7 @@ namespace SpaceGirl
                 Size(pulse, (int)(run.PulseRadius * 2), (int)(run.PulseRadius * 2));
                 pulse.color = new Color32(255, 184, 66, (byte)(reduceFlashes ? 35 : 95));
             }
+            foreach (var power in run.Powers) DrawPower(power, run.Tick);
             expired.Clear();
             foreach (var key in actors.Keys)
                 if (!visible.Contains(key)) expired.Add(key);
@@ -419,21 +451,53 @@ namespace SpaceGirl
                 var c = fx.mark.color;
                 c.a = (1 - age) * (reduceFlashes ? .30f : 1f);
                 fx.mark.color = c;
-                fx.mark.transform.localScale = fx.size * (.45f + age);
+                fx.mark.transform.localScale = fx.size * (.45f + Mathf.Sin(age * 2.25f));
+                fx.mark.transform.localRotation = Quaternion.Euler(0, 0, age * 55);
             }
         }
 
         /// <inheritdoc/>
         public void Feedback(GardenEvent hit, int tick)
         {
+            if (illustrated.Album != null) illustrated.Feedback(hit.Cue, tick);
             if (screenShake && hit.Cue == Cue.Hurt) shakeUntil = tick + ShakeTicks;
             if (hit.Cue == Cue.Fire || hit.Cue == Cue.Bomb || hit.Cue == Cue.Volley || hit.Cue == Cue.PrismCycle) return;
+            if (hit.Cue == Cue.Section) return;
             int size = hit.Cue == Cue.Impact ? 26 : hit.Cue == Cue.Land ? 110 : hit.Cue == Cue.Terrain ? 46 : 65;
             var mark = Mark(world, "Impact", art.impact, size, size, 28, Color.white);
             mark.color = hit.Cue == Cue.Power ? new Color32(205, 255, 127, 255) :
-                hit.Cue == Cue.Terrain ? new Color32(222, 232, 205, 255) : new Color32(255, 202, 134, 255);
+                hit.Cue == Cue.Terrain ? new Color32(222, 232, 205, 255) : Color.white;
             mark.transform.localPosition = At(hit.Position.X, hit.Position.Y);
             effects.Add((mark, mark.transform.localScale, tick, hit.Cue == Cue.Impact ? 9 : 16));
+        }
+
+        /// <summary>Draws the same segment or interception point used by the simulation.</summary>
+        private void DrawPower(PowerTrace power, int tick)
+        {
+            bool disco = illustrated.Album?.Heroine == Heroine.DiscoQueen;
+            bool shield = power.Kind == PrismKind.Sunburst;
+            bool ground = power.Kind == PrismKind.Groundwave;
+            bool warp = power.Kind == PrismKind.SpectrumBreak && !power.Star;
+            bool arc = power.Kind == PrismKind.StarLance && disco;
+            Sprite sprite = power.Star ? art.bonusStar : shield || warp ? art.ring : arc ? art.arc : art.bolt;
+            var mark = Actor(power, power.Star ? "Bonus star" : "Prism effect", sprite, 1, 1, 24, Color.white);
+            var center = (power.Start + power.End) * .5f;
+            mark.transform.localPosition = At(center.X, center.Y);
+            if (power.Star || shield || warp)
+            {
+                if (power.Star) Size(mark, 28, 28, 1 + .08f * Mathf.Sin(tick * .2f));
+                else if (warp)
+                {
+                    Size(mark, 155, 80);
+                    mark.color = new Color32(187, 127, 255, 155);
+                }
+                else Size(mark, disco ? 40 : 23, disco ? 40 : 110);
+                return;
+            }
+            var line = power.End - power.Start;
+            Size(mark, Mathf.Max(1, Mathf.RoundToInt(line.Length())), ground ? 52 : arc ? 40 : 10);
+            mark.transform.localRotation = Quaternion.Euler(0, 0, -Mathf.Atan2(line.Y, line.X) * Mathf.Rad2Deg);
+            mark.color = ground ? new Color32(78, 255, 255, 225) : arc ? Color.white : new Color32(241, 155, 255, 255);
         }
 
         /// <summary>Reuses the sprite for a live actor identity or creates it on first appearance.</summary>

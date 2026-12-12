@@ -22,10 +22,10 @@ MonoBehaviour:
   practicePrism: 0
   scenery:
     landscape: {fileID: 21300000, guid: 148f4a48bae44d778a50f77d6800cfc3, type: 3}
-    sky: {fileID: 21300000, guid: c9b42e16932e4ec2915a7c8d917d0201, type: 3}
+    sky: {fileID: 21300000, guid: 320ec682a04e44338ea34ff367ea0f4e, type: 3}
     farHills: {fileID: 21300000, guid: 28c050c5187f4f81bad7cc828125a4b6, type: 3}
     midCanopy: {fileID: 21300000, guid: 078b4a27f50b4e00b3028fa58e12460d, type: 3}
-    groundEdge: {fileID: 21300000, guid: 2f659a30e46f41c68ae17272e66c7874, type: 3}
+    groundEdge: {fileID: 21300000, guid: 8e17bc7a06744e6883d105c2c8172759, type: 3}
     island: {fileID: 21300000, guid: 73f37cb548fa4070b580ab3915ac582c, type: 3}
     distantPlanter: {fileID: 21300000, guid: e49612a3cf294e44891f9a306cb18c9c, type: 3}
     patrol: {fileID: 21300000, guid: d76f8e39ea8b4316bf9ec19801b7ef19, type: 3}
@@ -33,6 +33,7 @@ MonoBehaviour:
     turret: {fileID: 21300000, guid: fa15a43e286d43e1bb4694a52613f1c1, type: 3}
     turretRest: {fileID: 21300000, guid: 1649dfcebb5a4b4c94b2a1f9bbe0c20e, type: 3}
     boss: {fileID: 21300000, guid: d18ab463d5ac422cabc6cd121260ebac, type: 3}
+    bossPhaseTwo: {fileID: 21300000, guid: e28513e898c1410d850a57aef0b15a88, type: 3}
     panoramas:
     - sectionId: seedbeds
       panels:

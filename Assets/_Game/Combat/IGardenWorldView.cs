@@ -19,6 +19,7 @@ namespace SpaceGirl
         IReadOnlyList<IIslandView> Islands { get; }
         IReadOnlyList<IGardenActorView> Rescues { get; }
         IReadOnlyList<IShotView> Shots { get; }
+        IReadOnlyList<PowerTrace> Powers { get; }
         int Kittens { get; }
         Vector2? Prism { get; }
         PrismKind PrismColor { get; }

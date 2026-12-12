@@ -39,6 +39,7 @@ namespace SpaceGirl.Tests
             Assert.That(Label("hint").text, Does.Contain("Play a level in Campaign"));
             yield return PadChoose("Back");
             yield return PadChoose("Play");
+            yield return Tap(true, Key.Enter, GamepadButton.South);
             Assert.That(unlocks.Load(), Is.EqualTo(new[] { "midnight-garden" }));
             yield return Tap(true, Key.None, GamepadButton.Start);
             yield return PadChoose("Main Menu");
@@ -46,6 +47,7 @@ namespace SpaceGirl.Tests
             Assert.That(canvas.GetComponentsInChildren<Button>().Select(b => b.GetComponentInChildren<Text>().text),
                 Is.EqualTo(new[] { "Midnight Garden", "Back" }));
             yield return PadChoose("Midnight Garden");
+            yield return Tap(true, Key.Enter, GamepadButton.South);
             yield return PadChoose("Easy");
             AssertFreshHud();
             Assert.That(Label("stage-name").text, Is.EqualTo("PRACTICE · EASY · MIDNIGHT GARDEN"));
@@ -61,7 +63,7 @@ namespace SpaceGirl.Tests
             campaignStore = new EasySaveRunStore(profile);
             campaignStore.Save(new RunCheckpoint
             {
-                version = RunCheckpoint.CurrentVersion, stageId = "chrome-canyon", score = 7450, hearts = 2,
+                version = RunCheckpoint.CurrentVersion, heroine = "GlamRock", stageId = "chrome-canyon", score = 7450, hearts = 2,
                 power = 3, chargeKind = "StarLance", charges = 2, kittens = 1, ticks = 16080,
                 enemiesDefeated = 18, hitsTaken = 1, rescues = 1
             });
@@ -78,6 +80,7 @@ namespace SpaceGirl.Tests
             yield return PadChoose("Practice");
             SaveFrame("practice-levels");
             yield return PadChoose("Chrome Canyon");
+            yield return Tap(true, Key.Enter, GamepadButton.South);
             Assert.That(Label("hint").text, Does.Contain("Power 2").And.Contain("Groundwave"));
             SaveFrame("practice-difficulty");
             yield return PadChoose("Hard");
@@ -91,6 +94,7 @@ namespace SpaceGirl.Tests
             yield return PadChoose("Main Menu");
             yield return PadChoose("Practice");
             yield return PadChoose("Chrome Canyon");
+            yield return Tap(true, Key.Enter, GamepadButton.South);
             yield return PadChoose("Normal");
             AssertFreshPracticeKit();
             string path = Application.isEditor ? "Tools/Playtests/Campaign.json" :

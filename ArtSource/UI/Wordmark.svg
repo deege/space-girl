@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="576" viewBox="0 0 480 288">
+<title>Space Girl · stacked concert lettering</title>
+<defs>
+<g id="lettering" fill-rule="evenodd" stroke-linejoin="round">
+<path d="M90 35C95 9 72 2 51 2C19 2 5 15 5 36C5 56 23 61 42 64C59 67 59 78 45 78C33 78 30 74 29 66L1 66C-2 93 19 104 44 104C76 104 92 91 92 70C92 49 75 44 56 40C34 36 37 27 49 27C57 27 60 30 61 35Z"/>
+<path d="M98 101V28Q98 5 123 5H145C201 5 197 78 148 78H131V101ZM131 31V53H143C159 53 159 31 143 31Z"/>
+<path d="M175 101L204 23C214 -5 252 -5 260 23L286 101H251L247 85H215L210 101ZM231 32L221 63H240Z"/>
+<path d="M371 46H338C336 22 311 23 311 54C311 83 336 83 338 60H371C370 89 352 104 326 104C296 104 278 82 278 54C278 23 296 2 327 2Q367 2 371 46Z"/>
+<path d="M460 5V30H411V41H452V64H411V76H460V101H400Q378 101 378 79V28Q378 5 400 5Z"/>
+<path d="M169 158H129C126 137 92 133 92 176C92 203 110 212 125 201Q131 197 131 189H111V166H171V224Q143 240 113 239C71 239 49 211 49 176C49 138 75 111 113 111Q164 111 169 158Z"/>
+<path d="M183 115H226V235H183Z"/>
+<path d="M239 235V142Q239 115 266 115H307C359 115 373 176 334 193L360 235H312L292 200H280V235ZM280 145V173H298C319 173 319 145 298 145Z"/>
+<path d="M364 115H406V201H456L444 235H389Q364 235 364 209Z"/>
+</g>
+<path id="spark" d="M0 -23Q2 -3 18 0Q2 3 0 23Q-2 3 -18 0Q-2 -3 0 -23Z"/>
+</defs>
+<g transform="translate(18 45) rotate(-5) skewX(-10) scale(.94 .88)">
+<use xlink:href="#lettering" y="31" fill="#F95738" stroke="#F95738" stroke-width="10"/>
+<use xlink:href="#lettering" y="21" fill="#EE964B" stroke="#EE964B" stroke-width="10"/>
+<use xlink:href="#lettering" y="11" fill="#F4D35E" stroke="#F4D35E" stroke-width="10"/>
+<use xlink:href="#lettering" fill="#FAF0CA" stroke="#0D3B66" stroke-width="6" paint-order="stroke"/>
+<use xlink:href="#spark" x="205" y="172" fill="#F95738"/>
+</g>
+<use xlink:href="#spark" transform="translate(55 202) scale(1.25 1.7)" fill="#F4D35E"/>
+<use xlink:href="#spark" transform="translate(32 177) scale(.46 .58)" fill="#FAF0CA"/>
+<use xlink:href="#spark" transform="translate(439 156) scale(.75 1.2)" fill="#FAF0CA"/>
+</svg>

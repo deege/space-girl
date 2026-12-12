@@ -18,8 +18,11 @@ namespace SpaceGirl
         internal const int SunburstStartRadius = 25, SunburstGrowth = 11, SunburstMaxRadius = 220;
     }
 
+    /// <summary>Stable pilot IDs, in album and sprite sheet order.</summary>
+    internal enum Heroine { GlamRock, DiscoQueen, SpaceRacer }
+
     /// <summary>One seeded run. The simulation owns time, collisions and awards in playfield pixels.</summary>
-    internal sealed class GardenEncounter : IGardenSpawns, IGardenRun, IGardenWorldView
+    internal sealed partial class GardenEncounter : IGardenSpawns, IGardenRun, IGardenWorldView
     {
         internal const int Ground = 673;
         internal const float TorsoRadius = 6.5f;
@@ -37,6 +40,10 @@ namespace SpaceGirl
         private int defeated, hitsTaken, collectedRescues;
         private int dischargeCount;
         private WeaponAccuracy accuracy;
+        public Heroine Heroine { get; }
+        private readonly HashSet<int> prismContacts = new();
+        private bool twinBurst;
+        private int burstRemaining, nextBurstTick, burstId;
         private int nextFire, nextBomb, nextKittenFire, protectedUntil;
         private int lastPrismCycleTick = -1;
         private int pulseStarted = -1;
@@ -47,8 +54,10 @@ namespace SpaceGirl
         internal GardenEncounter(GardenStageData stage) : this(stage, StageEntry.Starter) { }
 
         /// <summary>Starts a fresh simulation from the campaign loadout captured at this stage entrance.</summary>
-        internal GardenEncounter(GardenStageData stage, StageEntry entry, PracticeDifficulty difficulty = PracticeDifficulty.Normal)
+        internal GardenEncounter(GardenStageData stage, StageEntry entry, PracticeDifficulty difficulty = PracticeDifficulty.Normal,
+            Heroine? heroine = null)
         {
+            Heroine = heroine ?? entry.Heroine;
             volleyIntervalScale = difficulty switch
             {
                 PracticeDifficulty.Easy => 1.25f,
@@ -67,6 +76,7 @@ namespace SpaceGirl
             Events = events.AsReadOnly();
             Flowers = flowers.AsReadOnly();
             Shots = shots.AsReadOnly();
+            Powers = powers.AsReadOnly();
             Islands = islands.AsReadOnly();
             Rescues = rescues.AsReadOnly();
             timeline = stage.OpenTimeline();
@@ -154,17 +164,18 @@ namespace SpaceGirl
             if (timeline.Section != previousSection && timeline.Section != null)
                 CueAt(Cue.Section, Torso, timeline.Section.Title);
             AdvanceScenery();
-            Torso = Vector2.Clamp(Torso + command.Movement * (430f / GardenTuning.Hz),
+            Torso = Vector2.Clamp(Torso + command.Movement * (FlightSpeed / GardenTuning.Hz),
                 new Vector2(64, 33), new Vector2(1237, 686));
             FireWeapons(command);
             MoveFlowers();
             MoveIslands();
             ExpandPulse();
+            AdvancePowers();
             MoveShots();
             MovePrism();
             MoveRescues();
             Cleared = Hearts > 0 && Tick >= stage.minimumTicks - 1 && timeline.Finished && flowers.Count == 0 &&
-                !shots.Exists(s => s.Kind == ShotKind.Seed) && !Prism.HasValue;
+                !shots.Exists(s => s.Kind == ShotKind.Seed) && !Prism.HasValue && !powers.Exists(p => p.Star);
             Tick++;
         }
 
@@ -194,37 +205,22 @@ namespace SpaceGirl
         /// <inheritdoc/>
         void IGardenSpawns.Spawn(GardenRescueData rescue) => rescues.Add(new GardenRescue(rescue));
 
+        private float FlightSpeed => Heroine == Heroine.DiscoQueen ? 355f :
+            Heroine == Heroine.SpaceRacer ? 505f : 430f;
+
         /// <summary>Fires ready weapons from their current muzzles and spends a requested Prism charge.</summary>
         private void FireWeapons(FlightCommand command)
         {
             var muzzle = Torso + new Vector2(50, -10);
-            if (command.Fire && Tick >= nextFire)
+            if (command.Fire && Tick >= nextFire) BeginVolley(muzzle);
+            if (burstRemaining > 0 && Tick >= nextBurstTick)
             {
-                nextFire = Tick + GardenTuning.FireCadence;
-                int discharge = ++dischargeCount;
-                accuracy.fireFired++;
-                if (Power == 1)
-                    Bolt(muzzle, GardenTuning.Power1Damage, discharge);
-                else if (Power == 2)
-                {
-                    Bolt(muzzle - new Vector2(0, 5), GardenTuning.Power2BoltDamage, discharge);
-                    Bolt(muzzle + new Vector2(0, 5), GardenTuning.Power2BoltDamage, discharge);
-                }
-                else
-                {
-                    Bolt(muzzle, GardenTuning.Power3CenterDamage, discharge);
-                    Bolt(muzzle - new Vector2(0, 7), GardenTuning.Power3SideDamage, discharge, -105);
-                    Bolt(muzzle + new Vector2(0, 7), GardenTuning.Power3SideDamage, discharge, 105);
-                }
+                burstRemaining--;
+                nextBurstTick = Tick + 3;
+                BurstRound(muzzle, false);
                 CueAt(Cue.Fire, muzzle, "hand");
             }
-            if (command.Bomb && Tick >= nextBomb)
-            {
-                nextBomb = Tick + GardenTuning.BombCadence;
-                accuracy.bombsFired++;
-                shots.Add(new Shot(ShotKind.Bomb, muzzle, new Vector2(370, 110), GardenTuning.BombDamage, "ground-bomb", ++dischargeCount));
-                CueAt(Cue.Bomb, muzzle, "ground-bomb");
-            }
+            if (command.Bomb && Tick >= nextBomb) DropBomb(muzzle);
             if (command.Fire && Kittens > 0 && Tick >= nextKittenFire)
             {
                 nextKittenFire = Tick + (stage.kittenFireCadence > 0 ? stage.kittenFireCadence : 30);
@@ -239,11 +235,82 @@ namespace SpaceGirl
                 ReleaseCharge(muzzle);
         }
 
+        /// <summary>Fires the first shot immediately and counts a whole fan or burst as one attempt.</summary>
+        private void BeginVolley(Vector2 muzzle)
+        {
+            nextFire = Tick + (Heroine == Heroine.DiscoQueen ? 14 :
+                Heroine == Heroine.SpaceRacer ? 21 : GardenTuning.FireCadence);
+            int discharge = ++dischargeCount;
+            accuracy.fireFired++;
+            if (Heroine == Heroine.DiscoQueen)
+            {
+                Bolt(muzzle, 16, discharge);
+                Bolt(muzzle, 6, discharge, -180);
+                Bolt(muzzle, 6, discharge, 180);
+                if (Power >= 2)
+                {
+                    Bolt(muzzle, 5, discharge, -350);
+                    Bolt(muzzle, 5, discharge, 350);
+                }
+                if (Power == 3)
+                {
+                    Bolt(muzzle, 5, discharge, -530);
+                    Bolt(muzzle, 5, discharge, 530);
+                }
+            }
+            else if (Heroine == Heroine.SpaceRacer)
+            {
+                // Commit the burst on press, with one accuracy attempt for the entire series.
+                burstId = discharge;
+                burstRemaining = Power == 1 ? 2 : 3;
+                nextBurstTick = Tick + 3;
+                twinBurst = Power == 3;
+                BurstRound(muzzle, true);
+            }
+            else if (Power == 1)
+                Bolt(muzzle, GardenTuning.Power1Damage, discharge);
+            else if (Power == 2)
+            {
+                Bolt(muzzle - new Vector2(0, 5), GardenTuning.Power2BoltDamage, discharge);
+                Bolt(muzzle + new Vector2(0, 5), GardenTuning.Power2BoltDamage, discharge);
+            }
+            else
+            {
+                Bolt(muzzle, GardenTuning.Power3CenterDamage, discharge);
+                Bolt(muzzle - new Vector2(0, 7), GardenTuning.Power3SideDamage, discharge, -105);
+                Bolt(muzzle + new Vector2(0, 7), GardenTuning.Power3SideDamage, discharge, 105);
+            }
+            CueAt(Cue.Fire, muzzle, "hand");
+        }
+
+        /// <summary>Chooses the drop point and trajectory independently of the animated firing layer.</summary>
+        private void DropBomb(Vector2 muzzle)
+        {
+            nextBomb = Tick + GardenTuning.BombCadence;
+            accuracy.bombsFired++;
+            var origin = Heroine == Heroine.SpaceRacer ? Torso : muzzle;
+            var velocity = Heroine == Heroine.SpaceRacer ? new Vector2(0, 620) :
+                Heroine == Heroine.DiscoQueen ? new Vector2(430, 180) : new Vector2(370, 110);
+            shots.Add(new Shot(ShotKind.Bomb, origin, velocity, GardenTuning.BombDamage, "ground-bomb", ++dischargeCount));
+            CueAt(Cue.Bomb, origin, "ground-bomb");
+        }
+
         /// <summary>Emits a forward bolt with the damage and spread for the current Power tier.</summary>
         private void Bolt(Vector2 position, int damage, int discharge, float verticalSpeed = 0) =>
             shots.Add(new Shot(ShotKind.Bolt, position, new Vector2(840, verticalSpeed), damage, "forward-fire", discharge));
 
-        /// <summary>Identifies hostile projectiles inside the visible playfield.</summary>
+        /// <summary>Fires one round using the tier committed at the start of the burst.</summary>
+        private void BurstRound(Vector2 muzzle, bool first)
+        {
+            if (!twinBurst) Bolt(muzzle, first ? 12 : 10, burstId);
+            else
+            {
+                Bolt(muzzle - new Vector2(0, 5), 8, burstId);
+                Bolt(muzzle + new Vector2(0, 5), 8, burstId);
+            }
+        }
+
+        /// <summary>Limits emergency clears to hostile shots in the playfield.</summary>
         private static bool VisibleHostile(Shot shot) => shot.Kind == ShotKind.Seed &&
             shot.Position.X >= 0 && shot.Position.X <= 1280 && shot.Position.Y >= 0 && shot.Position.Y <= 720;
 
@@ -254,7 +321,8 @@ namespace SpaceGirl
             Charges--;
             if (Charges == 0) ChargeKind = null;
             int award = 0;
-            switch (kind)
+            if (Heroine != Heroine.GlamRock) ReleaseSpecial(kind, muzzle);
+            else switch (kind)
             {
                 case PrismKind.Sunburst:
                     pulseStarted = Tick;
@@ -446,8 +514,16 @@ namespace SpaceGirl
             {
                 var shot = shots[i];
                 if (shot.Kind == ShotKind.Bomb) shot.Velocity.Y += 650f / GardenTuning.Hz;
-                shot.Position += shot.Velocity / GardenTuning.Hz;
-                if (CyclePrism(shot) || HitIsland(shot) || Hit(shot) || shot.Position.X < -20 || shot.Position.X > 1340 ||
+                bool slow = shot.Kind == ShotKind.Seed && Tick < slowUntil;
+                shot.Position += shot.Velocity * (slow ? .35f : 1f) / GardenTuning.Hz;
+                if (Heroine == Heroine.DiscoQueen && shot.Kind == ShotKind.Bomb &&
+                    shot.Position.Y >= Ground && shot.Bounces < 2)
+                {
+                    shot.Position.Y = Ground - 1;
+                    shot.Velocity.Y = -310 + 60 * shot.Bounces++;
+                    CueAt(Cue.Land, shot.Position, shot.Source);
+                }
+                if (Shielded(shot) || CyclePrism(shot) || HitIsland(shot) || Hit(shot) || shot.Position.X < -20 || shot.Position.X > 1340 ||
                     shot.Position.Y < -16 || shot.Position.Y > 736)
                     shots.RemoveAt(i);
             }
@@ -474,7 +550,8 @@ namespace SpaceGirl
         {
             if (shot.Kind != ShotKind.Bolt || !Prism.HasValue ||
                 !Overlaps(shot.Position, Prism.Value, 23)) return false;
-            if (PrismCanCycle && PrismColor != PrismKind.SpectrumBreak && lastPrismCycleTick != Tick)
+            if (PrismCanCycle && PrismColor != PrismKind.SpectrumBreak && prismContacts.Add(shot.DischargeId) &&
+                lastPrismCycleTick != Tick)
             {
                 PrismColor = PrismColor == PrismKind.Power ? PrismKind.Sunburst :
                     PrismColor == PrismKind.Sunburst ? PrismKind.Groundwave :
@@ -544,6 +621,7 @@ namespace SpaceGirl
                 PrismColor = Enum.TryParse(flower.Wave.prismColor, true, out PrismKind kind)
                     ? kind : PrismKind.Power;
                 PrismCanCycle = !flower.Wave.prismLocked;
+                prismContacts.Clear();
                 lastPrismCycleTick = -1;
             }
             CueAt(Cue.Burst, flower.Position, flower.Wave.id);

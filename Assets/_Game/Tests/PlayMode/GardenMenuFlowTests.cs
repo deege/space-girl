@@ -120,7 +120,7 @@ namespace SpaceGirl.Tests
         {
             slot.Current = new RunCheckpoint
             {
-                version = RunCheckpoint.CurrentVersion, stageId = "chrome-canyon", score = 7450,
+                version = RunCheckpoint.CurrentVersion, heroine = "GlamRock", stageId = "chrome-canyon", score = 7450,
                 hearts = 2, power = 3, charges = 2, chargeKind = "Groundwave", kittens = 1
             };
             yield return SceneManager.UnloadSceneAsync(boot);
@@ -164,6 +164,7 @@ namespace SpaceGirl.Tests
             {
                 stage.musicPlaylist = new[] { first, null, second, third };
                 yield return Choose("Play");
+                yield return Tap(false, Key.Enter, GamepadButton.South);
                 Assert.That(music.clip, Is.SameAs(first));
                 Assert.That(music.loop, Is.False);
                 yield return WaitForTrack(music, second);
@@ -216,6 +217,84 @@ namespace SpaceGirl.Tests
         [UnityTest]
         public IEnumerator GamepadStartsASecondRun() => TwoRuns(true);
 
+#if UNITY_EDITOR_OSX || UNITY_STANDALONE_OSX
+        /// <summary>Bluetooth Series report with centered sticks. The hat and A button occupy bytes 13 and 14.</summary>
+        [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Explicit, Size = 17)]
+        private struct XboxReport : IInputStateTypeInfo
+        {
+            [System.Runtime.InteropServices.FieldOffset(0)] private byte id;
+            [System.Runtime.InteropServices.FieldOffset(1)] private ulong sticks;
+            [System.Runtime.InteropServices.FieldOffset(13)] internal byte hat;
+            [System.Runtime.InteropServices.FieldOffset(14)] internal byte buttons;
+            public UnityEngine.InputSystem.Utilities.FourCC format => new('H', 'I', 'D');
+            internal static XboxReport Neutral => new() { id = 1, sticks = 0x7fff7fff7fff7fff };
+        }
+
+        /// <summary>Presses and releases a control through the full device report and the Boot UI action map.</summary>
+        private static IEnumerator TapXbox(InputDevice pad, byte hat = 0, byte buttons = 0)
+        {
+            var report = XboxReport.Neutral;
+            report.hat = hat;
+            report.buttons = buttons;
+            InputSystem.QueueStateEvent(pad, report);
+            yield return null;
+            yield return null;
+            InputSystem.QueueStateEvent(pad, XboxReport.Neutral);
+            yield return new WaitForSecondsRealtime(.15f);
+        }
+
+        /// <summary>Verifies that a personalized product name does not break movement, A or B on macOS.</summary>
+        [UnityTest]
+        public IEnumerator XboxMenuSubmit()
+        {
+            var pad = InputSystem.AddDevice(new UnityEngine.InputSystem.Layouts.InputDeviceDescription
+            {
+                interfaceName = "HID", manufacturer = "Microsoft", product = "Custom Xbox Controller",
+                capabilities = "{\"vendorId\":1118,\"productId\":2835,\"usagePage\":1,\"usage\":5,\"inputReportSize\":17}"
+            });
+            try
+            {
+                Assert.That(pad, Is.InstanceOf<Gamepad>());
+                if (!Application.isEditor)
+                {
+                    Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
+                    yield return new WaitForSecondsRealtime(.4f);
+                    SaveFrame("MainMenu");
+                }
+                yield return null;
+                yield return TapXbox(pad, hat: 5);
+                var focus = EventSystem.current.currentSelectedGameObject;
+                Assert.That(focus.GetComponentInChildren<Text>().text, Is.EqualTo("Practice"));
+                yield return TapXbox(pad, buttons: 1);
+                Assert.That(Label("title").text, Is.EqualTo("Practice"));
+                yield return TapXbox(pad, buttons: 2);
+                Assert.That(Label("title").text, Is.EqualTo("Space Girl"));
+                yield return TapXbox(pad, hat: 5);
+                yield return TapXbox(pad, hat: 5);
+                SaveFrame("MainMenuShortGarden");
+                yield return null;
+                yield return TapXbox(pad, buttons: 1);
+                Assert.That(Label("Confirm heroine").text, Does.EndWith("Glam Rock"));
+                yield return TapXbox(pad, buttons: 2);
+                yield return TapXbox(pad, buttons: 1);
+                AssertFreshHud();
+                if (!Application.isEditor)
+                {
+                    slot.Current = StageEntry.Starter.Checkpoint("chrome-canyon");
+                    Screen.SetResolution(1280, 720, FullScreenMode.Windowed);
+                    yield return SceneManager.UnloadSceneAsync(boot);
+                    yield return LoadBoot();
+                    yield return new WaitForSecondsRealtime(.4f);
+                    SaveFrame("MainMenuContinue");
+                    yield return null;
+                    yield return TapXbox(pad, buttons: 1);
+                    Assert.That(Label("stage-name").text, Is.EqualTo("LEVEL 2 · CHROME CANYON"));
+                }
+            }
+            finally { InputSystem.RemoveDevice(pad); }
+        }
+#endif
+
         /// <summary>Clicks Play through the Canvas raycaster, then returns from Pause using gamepad Cancel.</summary>
         [UnityTest]
         public IEnumerator PointerStartsFlightAndGamepadCancelResumes()
@@ -225,7 +304,7 @@ namespace SpaceGirl.Tests
             {
                 Canvas.ForceUpdateCanvases();
                 var play = (RectTransform)FirstChoice.transform;
-                Assert.That(play.rect.size, Is.EqualTo(new Vector2(244, 49)));
+                Assert.That(play.rect.size, Is.EqualTo(new Vector2(272, 49)));
                 var center = RectTransformUtility.WorldToScreenPoint(null, play.TransformPoint(play.rect.center));
                 var pointer = new MouseState { position = center };
                 InputSystem.QueueStateEvent(mouse, pointer);
@@ -235,6 +314,8 @@ namespace SpaceGirl.Tests
                 InputSystem.QueueStateEvent(mouse, pointer.WithButton(MouseButton.Left, false));
                 yield return null;
                 yield return null;
+                Assert.That(Label("Confirm heroine").text, Does.EndWith("Glam Rock"));
+                yield return Tap(true, Key.Enter, GamepadButton.South);
                 AssertFreshHud();
 
                 yield return Tap(true, Key.Escape, GamepadButton.Start);
@@ -259,7 +340,7 @@ namespace SpaceGirl.Tests
             Assert.That(Vector2.Distance(pose.sprite.pivot, new Vector2(144, 56)), Is.LessThan(.01f));
             Assert.That(trail.sharedMaterial.GetTexture("_BaseMap"), Is.Not.Null);
             Assert.That(trail.sortingOrder, Is.LessThan(pose.sortingOrder));
-            yield return Tap(false, Key.Enter, GamepadButton.South);
+            yield return Choose("Prism Test");
             AssertFreshHud();
             var hitbox = pilot.Find("Torso hitbox").GetComponent<SpriteRenderer>();
             Assert.That(hitbox.enabled, Is.True);
@@ -308,7 +389,7 @@ namespace SpaceGirl.Tests
             Assert.That(rig, Is.Not.Null);
             Assert.That(figure.Find("Flight pose").GetComponent<SpriteRenderer>().enabled, Is.False);
             Assert.That(rig.GetComponentsInChildren<MeshRenderer>().Length, Is.GreaterThan(10));
-            yield return Tap(false, Key.Enter, GamepadButton.South);
+            yield return Choose("Prism Test");
             AssertFreshHud();
             var hitbox = pilot.Find("Torso hitbox").GetComponent<SpriteRenderer>();
             Assert.That(hitbox.enabled, Is.True);
@@ -328,16 +409,17 @@ namespace SpaceGirl.Tests
             Assert.That(shoulder.localRotation, Is.EqualTo(paused));
         }
 
-        /// <summary>Takes the first aimed seed and checks the rig blinks with the sprite while the torso marker stays visible.</summary>
+        /// <summary>Takes the first aimed seed and checks the firing arm blinks with the sprite while the torso marker stays visible.</summary>
         [UnityTest]
         public IEnumerator FirstHitBlinksTheFlightRig()
         {
             var game = Game;
             var pilot = game.transform.Find("Midnight Garden/Space Girl");
-            var rig = pilot.Find("Flight art/Garden 3D flight rig");
-            var sprite = pilot.Find("Flight art/Flight pose").GetComponent<SpriteRenderer>();
+            var arm = pilot.Find("Firing gesture").GetComponent<SpriteRenderer>();
+            var sprite = pilot.Find("Drawn heroine").GetComponent<SpriteRenderer>();
             var hitbox = pilot.Find("Torso hitbox").GetComponent<SpriteRenderer>();
             var hearts = Label("hearts");
+            yield return Choose("Play");
             yield return Tap(false, Key.Enter, GamepadButton.South);
             AssertFreshHud();
 
@@ -348,12 +430,12 @@ namespace SpaceGirl.Tests
                 yield return null;
                 if (!hearts.text.Contains("2 / 3")) continue;
                 bool dim = sprite.color.a < 1;
-                Assert.That(rig.gameObject.activeSelf, Is.EqualTo(!dim));
+                Assert.That(arm.color.a, Is.EqualTo(sprite.color.a));
                 Assert.That(hitbox.enabled && hitbox.gameObject.activeInHierarchy, Is.True);
                 if (sawBlink && !dim) yield break;
                 sawBlink |= dim;
             }
-            Assert.Fail("Expected the rig to blink and reappear after the first hit.");
+            Assert.Fail("Expected the heroine to blink and reappear after the first hit.");
         }
 
         /// <summary>Samples the cape over several rendered frames while a steering input is held.</summary>
@@ -395,6 +477,8 @@ namespace SpaceGirl.Tests
         {
             Assert.That(Label("title").text, Is.EqualTo("Space Girl"));
             yield return Tap(pad, Key.Enter, GamepadButton.South);
+            Assert.That(Label("Confirm heroine").text, Does.EndWith("Glam Rock"));
+            yield return Tap(pad, Key.Enter, GamepadButton.South);
             AssertFreshHud();
             yield return Tap(pad, Key.Escape, GamepadButton.Start);
             Assert.That(Label("title").text, Is.EqualTo("Paused"));
@@ -402,6 +486,8 @@ namespace SpaceGirl.Tests
             yield return Tap(pad, Key.DownArrow, GamepadButton.DpadDown);
             yield return Tap(pad, Key.Enter, GamepadButton.South);
             Assert.That(Label("title").text, Is.EqualTo("Space Girl"));
+            yield return Tap(pad, Key.Enter, GamepadButton.South);
+            Assert.That(Label("Confirm heroine").text, Does.EndWith("Glam Rock"));
             yield return Tap(pad, Key.Enter, GamepadButton.South);
             AssertFreshHud();
         }

@@ -88,6 +88,7 @@ namespace SpaceGirl.Editor
                 string[] forbidden = stages.Where(item => item && item != stage).Select(StageRoot).ToArray();
                 catalog.arraySize = 1;
                 catalog.GetArrayElementAtIndex(0).objectReferenceValue = stage;
+                host.FindProperty("shortArt").objectReferenceValue = null;
                 host.FindProperty("shortStage").objectReferenceValue = null;
                 host.FindProperty("prismTest").objectReferenceValue = null;
                 host.FindProperty("singleStageDemo").boolValue = true;

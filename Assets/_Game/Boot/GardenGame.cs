@@ -19,6 +19,10 @@ namespace SpaceGirl
         private bool singleStageDemo;
         [SerializeField, Tooltip("Short verified Garden encounter retained as a development fallback.")]
         private TextAsset shortStage;
+        [SerializeField, Tooltip("Vinyl sleeves, heroine cels and the Short Garden scenery.")]
+        private ShortGardenArt shortArt;
+        private FlightCels[] collection;
+        private FlightCels selectedAlbum;
         [SerializeField, Tooltip("Development-only Prism experiment in the same Garden playfield.")]
         private TextAsset prismTest;
         [SerializeField, Tooltip("Canvas that presents the campaign menus and flight HUD.")]
@@ -172,6 +176,7 @@ namespace SpaceGirl
             sound.StartPlaylist(clips.groove);
             sound.Section(null);
             run = null;
+            selectedAlbum = null;
             field.Attract(campaign[0].scenery);
             Action resume = null;
             string slotMessage = null;
@@ -224,7 +229,7 @@ namespace SpaceGirl
 
         /// <summary>Offers the reached stages in campaign order with the local unlock status.</summary>
         private void ShowPractice() => menu.Practice(Array.FindAll(campaign, stage => reached.Contains(stage.stageId)),
-            StartPractice, MainMenu, unlockMessage);
+            StartPractice, ChooseAlbum, MainMenu, unlockMessage);
 
         /// <summary>Starts a single-stage attempt from its authored kit on the selected difficulty.</summary>
         private void StartPractice(CampaignStage stage, PracticeDifficulty selected)
@@ -263,15 +268,33 @@ namespace SpaceGirl
                 NewRun();
             }
             else if (sceneryTour) StartRoute(stageData);
-            else
+            else ChooseAlbum(_ =>
             {
                 campaignIdentity = CampaignRunIdentity.Start(replayRequested);
                 EnterStage(0, StageEntry.Starter);
-            }
+            }, MainMenu);
         }
 
-        /// <summary>Starts the short development encounter with its own timeline.</summary>
-        private void StartShortGarden() => StartRoute(shortStageData);
+        /// <summary>Opens the development collection without changing the campaign entrance or save slot.</summary>
+        private void StartShortGarden() => ChooseAlbum(_ => StartRoute(shortStageData), MainMenu);
+
+        /// <summary>Reuses the same slices on Retry, Next Level and Continue.</summary>
+        private FlightCels[] Albums => collection ??= new[]
+            {
+                new FlightCels(shortArt, Heroine.GlamRock),
+                new FlightCels(shortArt, Heroine.DiscoQueen),
+                new FlightCels(shortArt, Heroine.SpaceRacer)
+            };
+
+        /// <summary>Commits a record only on confirmation. Browsing never writes campaign progress.</summary>
+        private void ChooseAlbum(Action<Heroine> ready, Action back)
+        {
+            menu.ChooseRecord(shortArt, Albums, album =>
+            {
+                selectedAlbum = album;
+                ready(album.Heroine);
+            }, back);
+        }
 
         /// <summary>Starts the development route for exercising Prism progression.</summary>
         private void StartPrismTest() => StartRoute(prismTestData);
@@ -297,6 +320,7 @@ namespace SpaceGirl
         /// <summary>Restores the campaign's identity before entering a saved destination.</summary>
         private void ContinueCampaign(int index, StageEntry entry, RunCheckpoint checkpoint)
         {
+            selectedAlbum = Albums[(int)entry.Heroine];
             campaignIdentity = CampaignRunIdentity.Resume(checkpoint, replayRequested);
             EnterStage(index, entry);
         }
@@ -324,12 +348,12 @@ namespace SpaceGirl
             if (rehearsal != null) run = rehearsal.Prepare(activeStage, stageEntry, out bank);
             else
 #endif
-                run = new GardenEncounter(activeStage, stageEntry, difficulty);
+                run = new GardenEncounter(activeStage, stageEntry, difficulty, selectedAlbum?.Heroine ?? Heroine.GlamRock);
             if (pilot != input) Debug.Log($"Replay entered {stage.stageId} at score {run.Score}, hearts {run.Hearts}.");
             string label = CampaignRun ? $"Level {stageIndex + 1} · {stage.title}" : stage.title;
             if (runKind == RunKind.Practice) label = $"Practice · {difficulty} · {stage.title}";
             menu.SetStage(label, stage.bossTitle);
-            field.BeginRun(activeStage.sections, stage.scenery);
+            field.BeginRun(activeStage.sections, stage.scenery, selectedAlbum, activeStage == shortStageData ? shortArt : null);
             nextSceneryCapture = 0;
             Resume();
         }
@@ -521,6 +545,8 @@ namespace SpaceGirl
             RestoreClock();
             input?.Dispose();
             field?.Dispose();
+            if (collection != null)
+                foreach (var album in collection) album.Dispose();
         }
     }
 }

@@ -29,10 +29,13 @@ namespace SpaceGirl
         internal readonly int Score, Hearts, Power, Charges, Kittens;
         internal readonly FlightStats? History;
         internal readonly PrismKind? ChargeKind;
+        internal readonly Heroine Heroine;
 
         /// <summary>Records score, remaining hearts, equipment, and allies for a stage start.</summary>
-        private StageEntry(int score, int hearts, int power, PrismKind? kind, int charges, int kittens, FlightStats? history)
+        private StageEntry(int score, int hearts, int power, PrismKind? kind, int charges, int kittens, FlightStats? history,
+            Heroine heroine = Heroine.GlamRock)
         {
+            Heroine = heroine;
             History = history;
             Score = score;
             Hearts = hearts;
@@ -49,7 +52,7 @@ namespace SpaceGirl
         /// <summary>Creates the portable save record for the stage that follows this exit.</summary>
         internal RunCheckpoint Checkpoint(string nextStageId) => new RunCheckpoint
         {
-            version = RunCheckpoint.CurrentVersion, stageId = nextStageId, score = Score, hearts = Hearts,
+            version = RunCheckpoint.CurrentVersion, stageId = nextStageId, heroine = Heroine.ToString(), score = Score, hearts = Hearts,
             power = Power, chargeKind = ChargeKind?.ToString(), charges = Charges, kittens = Kittens,
             missingHistory = !History.HasValue, ticks = History.GetValueOrDefault().Ticks,
             enemiesDefeated = History.GetValueOrDefault().EnemiesDefeated, hitsTaken = History.GetValueOrDefault().HitsTaken,
@@ -65,6 +68,9 @@ namespace SpaceGirl
                 save.score < 0 || save.hearts < 1 || save.hearts > Starter.Hearts || save.power < 1 ||
                 save.power > GardenTuning.MaxPower || save.charges < 0 || save.charges > GardenTuning.ChargeCap ||
                 save.kittens < 0) return false;
+            Heroine heroine = Heroine.GlamRock;
+            if (save.version >= 5 && (!System.Enum.TryParse(save.heroine, out heroine) ||
+                !System.Enum.IsDefined(typeof(Heroine), heroine) || heroine.ToString() != save.heroine)) return false;
             PrismKind? kind = null;
             if (save.charges > 0)
             {
@@ -82,13 +88,13 @@ namespace SpaceGirl
                 history = new FlightStats(save.ticks, save.enemiesDefeated, save.hitsTaken, save.rescues,
                     hasAccuracy ? save.accuracy : null);
             }
-            entry = new StageEntry(save.score, save.hearts, save.power, kind, save.charges, save.kittens, history);
+            entry = new StageEntry(save.score, save.hearts, save.power, kind, save.charges, save.kittens, history, heroine);
             return true;
         }
 
         /// <summary>Copies confirmed run values before discarding the outgoing encounter.</summary>
         internal StageEntry(IGardenReadout run, FlightStats? history)
-            : this(run.Score, run.Hearts, run.Power, run.ChargeKind, run.Charges, run.Kittens, history) { }
+            : this(run.Score, run.Hearts, run.Power, run.ChargeKind, run.Charges, run.Kittens, history, run.Heroine) { }
     }
 
     /// <summary>Immutable stage totals shown between encounters and at the end of the campaign.</summary>

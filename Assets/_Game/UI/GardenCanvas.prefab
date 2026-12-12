@@ -824,10 +824,10 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.16862746, g: 0.1882353, b: 0.25882354, a: 1}
-    m_HighlightedColor: {r: 1, g: 0.7607843, b: 0.3137255, a: 1}
-    m_PressedColor: {r: 1, g: 0.8509804, b: 0.5529412, a: 1}
-    m_SelectedColor: {r: 1, g: 0.7607843, b: 0.3137255, a: 1}
+    m_NormalColor: {r: 0.05098039, g: 0.23137255, b: 0.4, a: 1}
+    m_HighlightedColor: {r: 0.93333334, g: 0.5882353, b: 0.29411766, a: 1}
+    m_PressedColor: {r: 0.9764706, g: 0.34117648, b: 0.21960784, a: 1}
+    m_SelectedColor: {r: 0.95686275, g: 0.827451, b: 0.36862746, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0
@@ -1261,6 +1261,11 @@ MonoBehaviour:
   overlay: {fileID: 5546592433325424874}
   hud: {fileID: 82537058816335355}
   navigation: {fileID: 5771431233935873313}
+  encore: {fileID: 21300000, guid: cd5e54ead89e453ca053d27f10e896c1, type: 3}
+  concert: {fileID: 21300000, guid: 934a663e67684e8eb9626ee4ad72aa90, type: 3}
+  wordmark: {fileID: 21300000, guid: 99f70e0523694827bd23116dc081a4d7, type: 3}
+  selection: {fileID: 21300000, guid: 182bee63706a49869805ec5c9b6b2f03, type: 3}
+  shine: {fileID: 21300000, guid: d95185377ea84ec298c35a09c311578c, type: 3}
   settingsButtonWidth: 530
   settingsTitleSize: 64
   volumeSliderPrefab: {fileID: 105, guid: 694ad38fb83b49fcb7a355c784d8a462, type: 3}

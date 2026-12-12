@@ -248,23 +248,28 @@ namespace SpaceGirl.Tests
         }
 
         /// <summary>Replays a starter-loadout clear through all five sections and one boss phase change.</summary>
-        [Test]
-        public void StarterKitCanClearSolarBloomWithoutRescuesOrPrisms()
+        [TestCase(Heroine.GlamRock)]
+        [TestCase(Heroine.DiscoQueen)]
+        [TestCase(Heroine.SpaceRacer)]
+        public void StarterKitCanClearSolarBloomWithoutRescuesOrPrisms(Heroine heroine)
         {
             var stage = FullStage();
             stage.rescues = Array.Empty<GardenRescueData>();
             foreach (var wave in stage.waves) wave.prism = false;
-            var run = new GardenEncounter(stage);
+            var run = new GardenEncounter(stage, StageEntry.Starter, heroine: heroine);
             var sections = new List<string>();
             var hits = new List<int>();
             int bossPhase = 0;
             var route = new Route(t =>
             {
-                int phase = t % 240;
-                var move = t >= 13800 && t < 13830 ? Vector2.UnitY :
-                    t >= 13830 ? Vector2.Zero :
-                    phase < 45 ? Vector2.UnitX : phase < 90 ? -Vector2.UnitX :
-                    phase < 120 ? -Vector2.UnitY : phase < 150 ? Vector2.UnitY : Vector2.Zero;
+                // Racer starts the return leg earlier and is already in the boss lane at the clearing.
+                bool racer = heroine == Heroine.SpaceRacer;
+                int phase = (t + (racer ? 30 : 0)) % 240;
+                int reach = racer ? 34 : 45, climb = racer ? 26 : 30;
+                var move = t >= 13800 ? (!racer && t < 13830 ? Vector2.UnitY : Vector2.Zero) :
+                    phase < reach ? Vector2.UnitX : phase < 2 * reach ? -Vector2.UnitX :
+                    phase < 2 * reach + climb ? -Vector2.UnitY :
+                    phase < 2 * (reach + climb) ? Vector2.UnitY : Vector2.Zero;
                 return new FlightCommand(move, fire: true, bomb: true);
             });
             while (run.Tick < 19000 && run.Hearts > 0 && !run.Cleared)
