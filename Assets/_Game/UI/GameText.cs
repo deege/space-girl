@@ -72,10 +72,10 @@ namespace SpaceGirl
             }
         }
 
-        /// <summary>Allows numbered arguments to move but rejects lost, extra or malformed placeholders.</summary>
+        /// <summary>Preserves numbered arguments and control glyphs while allowing translated word order.</summary>
         internal static bool ValidTranslation(string original, string translation)
         {
-            const string token = @"\{[0-9]+\}";
+            const string token = @"\{[0-9]+\}|\[[^\]]+\]";
             if (Regex.IsMatch(Regex.Replace(translation, token, ""), @"[{}]")) return false;
             return Regex.Matches(original, token).Cast<Match>().Select(m => m.Value).OrderBy(s => s)
                 .SequenceEqual(Regex.Matches(translation, token).Cast<Match>().Select(m => m.Value).OrderBy(s => s));

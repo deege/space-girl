@@ -1,0 +1,136 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using UnityEditor;
+using UnityEditor.Build;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+
+namespace SpaceGirl.Editor
+{
+    /// <summary>Builds a versioned set of desktop players without changing the playtest configuration.</summary>
+    internal static class DistributionBuild
+    {
+        private const string Boot = "Assets/_Game/Boot/Boot.unity";
+        private const string Counter = "version.txt";
+        private const BuildTarget Windows = BuildTarget.StandaloneWindows64;
+        private const BuildTarget Mac = BuildTarget.StandaloneOSX;
+
+        /// <summary>Builds the local 64-bit Windows campaign.</summary>
+        [MenuItem("Build/Full/Build Windows")]
+        public static void BuildWindows() => Build(Boot, null, null, Windows);
+
+        /// <summary>Builds the local universal macOS campaign.</summary>
+        [MenuItem("Build/Full/Build Mac")]
+        public static void BuildMac() => Build(Boot, null, null, Mac);
+
+        /// <summary>Builds both campaign players and their matching store packages.</summary>
+        [MenuItem("Build/Full/Build All")]
+        public static void BuildAll() => Build(Boot, null, null, Windows, Mac);
+
+        /// <summary>Packages the selected stage for both platforms with its own Steam configuration.</summary>
+        [MenuItem("Build/Demo/Build All")]
+        public static void BuildDemo() => DemoPlaytestBuild.BuildSelectedStage(
+            (scene, stage, audit) => Build(scene, stage, audit, Windows, Mac));
+
+        /// <summary>Rejects corrupt counters to prevent accidentally reusing an earlier version.</summary>
+        internal static int NextPatch(string previous)
+        {
+            if (!int.TryParse(previous.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out int patch))
+                throw new InvalidDataException("version.txt must contain the last successful patch number.");
+            return checked(patch + 1);
+        }
+
+        /// <summary>Promotes a complete group together and restores project settings even on failure.</summary>
+        private static void Build(string scene, string stage, Action<IEnumerable<string>> audit, params BuildTarget[] targets)
+        {
+            foreach (var target in targets)
+                if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, target))
+                    throw new BuildFailedException($"Install Unity build support for {target}.");
+
+            int patch = NextPatch(File.ReadAllText(Counter));
+            string version = $"1.0.{patch}";
+            string variant = stage == null ? "Full" : "Demo";
+            string root = Path.GetFullPath(Path.Combine("Builds", variant));
+            string destination = Path.Combine(root, "v" + version);
+            if (Directory.Exists(destination))
+                throw new IOException($"Refusing to overwrite {destination}. Check version.txt.");
+
+            string work = Path.Combine(root, ".building-" + Guid.NewGuid().ToString("N"));
+            string previousVersion = PlayerSettings.bundleVersion;
+            string previousCompany = PlayerSettings.companyName;
+            string previousName = PlayerSettings.productName;
+            string previousId = PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Standalone);
+            string macTarget = BuildPipeline.GetBuildTargetName(Mac);
+            string architecture = EditorUserBuildSettings.GetPlatformSettings(macTarget, "Architecture");
+            try
+            {
+                PlayerSettings.bundleVersion = version;
+                PlayerSettings.companyName = "Deege";
+                PlayerSettings.productName = stage == null ? "Ultraviolet Chrome" : "Ultraviolet Chrome Demo";
+                PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Standalone,
+                    stage == null ? "com.deege.ultravioletchrome" : "com.deege.ultravioletchrome.demo");
+                foreach (var target in targets)
+                {
+                    if (target == Mac)
+                        EditorUserBuildSettings.SetPlatformSettings(macTarget, "Architecture", OSArchitecture.x64ARM64.ToString());
+                    BuildPlayer(work, scene, stage, audit, target);
+                }
+
+                if (targets.Length == 2)
+                    StorePackages.Prepare(work, destination, variant, version);
+                Directory.Move(work, destination);
+                File.WriteAllText(Counter, patch.ToString(CultureInfo.InvariantCulture) + "\n");
+                if (targets.Length == 2)
+                    File.WriteAllText(Path.Combine(root, "latest.txt"), version + "\n");
+                Debug.Log($"Built {variant} {version} at {destination}.");
+            }
+            finally
+            {
+                EditorUserBuildSettings.SetPlatformSettings(macTarget, "Architecture", architecture);
+                PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Standalone, previousId);
+                PlayerSettings.productName = previousName;
+                PlayerSettings.companyName = previousCompany;
+                PlayerSettings.bundleVersion = previousVersion;
+                if (Directory.Exists(work)) Directory.Delete(work, true);
+            }
+        }
+
+        /// <summary>Moves only player files out of Unity's output, keeping symbols and backups out of depots.</summary>
+        private static void BuildPlayer(string work, string scene, string stage, Action<IEnumerable<string>> audit, BuildTarget target)
+        {
+            string platform = target == Mac ? "Mac" : "Windows";
+            string player = Path.Combine(work, platform);
+            string output = Path.Combine(work, "Unity-" + platform);
+            Directory.CreateDirectory(output);
+            string name = stage == null ? "UltravioletChrome" : "UltravioletChromeDemo";
+            string launcher = name + (target == Mac ? ".app" : ".exe");
+            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            {
+                scenes = new[] { scene },
+                locationPathName = Path.Combine(output, launcher),
+                target = target,
+                options = BuildOptions.CompressWithLz4HC | BuildOptions.DetailedBuildReport
+            });
+            if (report.summary.result != BuildResult.Succeeded)
+                throw new BuildFailedException($"{platform} build ended with {report.summary.result}.");
+
+            Directory.CreateDirectory(player);
+            foreach (string path in Directory.GetFileSystemEntries(output))
+            {
+                string file = Path.GetFileName(path);
+                if (file.EndsWith("_DoNotShip", StringComparison.Ordinal) ||
+                    file.EndsWith("_ButDontShipItWithYourGame", StringComparison.Ordinal) ||
+                    file.EndsWith(".pdb", StringComparison.OrdinalIgnoreCase)) continue;
+                string destination = Path.Combine(player, file);
+                if (Directory.Exists(path)) Directory.Move(path, destination);
+                else File.Move(path, destination);
+            }
+            Directory.Delete(output, true);
+            if (target == Mac) StorePackages.SignMac(Path.Combine(player, launcher), PlayerSettings.bundleVersion);
+            DemoPlaytestBuild.WriteReceipt(report, player, Path.Combine(work, platform + "-assets.tsv"),
+                stage ?? "campaign", audit);
+        }
+    }
+}

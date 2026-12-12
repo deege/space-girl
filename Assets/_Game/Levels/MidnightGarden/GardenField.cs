@@ -27,6 +27,8 @@ namespace SpaceGirl
         public Sprite[] flightFrames;
         public Sprite torsoMark;
         public Sprite bolt, bomb, seed, impact;
+        [Tooltip("Six columns of combat marks, laser strips, Prism artwork and flying debris.")]
+        public Texture2D combatFX;
         [Tooltip("Hostile shots with accelerating, weaving, bouncing and spinning paths.")]
         public Sprite comet, ripple, ricochet, pinwheel;
 
@@ -86,7 +88,7 @@ namespace SpaceGirl
     }
 
     /// <summary>Renders the Garden simulation in world space at 100 playfield pixels per Unity unit.</summary>
-    internal sealed class GardenField : IGardenField
+    internal sealed partial class GardenField : IGardenField
     {
         private const int ShakeTicks = 12;
         private int shakeUntil;
@@ -114,9 +116,6 @@ namespace SpaceGirl
         private readonly Dictionary<object, SpriteRenderer> actors = new Dictionary<object, SpriteRenderer>();
         private readonly HashSet<object> visible = new HashSet<object>();
         private readonly List<object> expired = new List<object>();
-        private readonly List<(SpriteRenderer mark, Vector3 size, int start, int ticks)> effects =
-            new List<(SpriteRenderer, Vector3, int, int)>();
-
         public IReadOnlyList<float> PanoramaJoins => panoramaJoins;
 
         /// <summary>Builds the Garden scenery, actor layers, and pilot visuals under the scene camera.</summary>
@@ -151,10 +150,11 @@ namespace SpaceGirl
             illustrated = new IllustratedPilot(pilot, art.unlit);
             hitbox = Mark(pilot, "Torso hitbox", art.torsoMark, 16, 16, 21, Color.clear);
             prize = Mark(world, "Power Prism", art.power, 40, 40, 22, new Color32(180, 229, 100, 255));
-            pulse = Mark(world, "Sunburst radius", art.ring, 1, 1, 23, new Color32(255, 184, 66, 100));
+            SliceEffects();
+            pulse = Mark(world, "Sunburst radius", Print(Fx.Sun), 1, 1, 16, new Color32(255, 184, 66, 100));
             pulse.gameObject.SetActive(false);
-            railBand = Mark(world, "Marked rail lane", null, 1, 1, 8, Color.white);
-            railCore = Mark(world, "Railgun center", null, 1, 1, 9, Color.white);
+            railBand = Mark(world, "Marked rail lane", null, 1, 1, 13, Color.white);
+            railCore = Mark(world, "Railgun center", null, 1, 1, 14, Color.white);
             Attract(sceneryArt);
         }
 
@@ -314,18 +314,17 @@ namespace SpaceGirl
             routeLandmarks.Clear();
             foreach (var actor in actors.Values) Remove(actor);
             actors.Clear();
-            foreach (var effect in effects) Remove(effect.mark);
-            effects.Clear();
+            ResetEffects();
             railBand.enabled = railCore.enabled = false;
             flightCape.Clear();
         }
 
         /// <summary>Places and banks the pilot around the torso pivot and samples the current flight pose.</summary>
-        private void SetPilot(float x, float y, float bank, int tick, bool blink = false)
+        private void SetPilot(float x, float y, float bank, int tick, bool blink = false, Color? tint = null)
         {
             pilot.localPosition = At(x, y);
             pilot.localRotation = Quaternion.Euler(0, 0, -bank);
-            flightRig?.Pose(tick, bank, visible: !blink);
+            flightRig?.Pose(tick, bank, !blink, tint ?? Color.white);
             var frame = art.FlightFrame(tick);
             player.sprite = frame ? frame : square;
         }
@@ -364,22 +363,25 @@ namespace SpaceGirl
                     section.LandmarkY);
                 Size(landmark, section.LandmarkSize, section.LandmarkSize * 3 / 5);
             }
-            bool blink = !reduceFlashes && run.Protected && run.Tick % 16 < 8;
+            int sinceHit = run.Tick - hurtTick;
+            bool blink = !reduceFlashes && run.Protected && sinceHit >= 18 && (sinceHit - 18) % 16 < 8;
+            Color pilotInk = HitTint(Color.white, sinceHit, 15);
+            pilotInk.a = blink ? .48f : 1;
+            // Rotate around the chest, leaving the collision point and steering unchanged.
+            float recoil = sinceHit < 18 ? 24 * (1 - sinceHit / 18f) * Mathf.Cos(sinceHit * .29f) : 0;
             if (illustrated.Album != null)
             {
                 pilot.localPosition = At(run.Torso.X, run.Torso.Y);
-                pilot.localRotation = Quaternion.identity;
-                illustrated.Render(run, blink);
+                pilot.localRotation = Quaternion.Euler(0, 0, recoil);
+                illustrated.Render(run, pilotInk, sinceHit);
             }
             else
             {
-                SetPilot(run.Torso.X, run.Torso.Y, bank, run.Tick, blink);
+                SetPilot(run.Torso.X, run.Torso.Y, bank - recoil, run.Tick, blink, pilotInk);
                 flightCape.Render(run.Tick);
-                var tint = player.color;
-                tint.a = blink ? .48f : 1;
-                player.color = tint;
+                player.color = pilotInk;
             }
-            railBand.enabled = railCore.enabled = false;
+            BeginEffects();
             foreach (var flower in run.Flowers)
             {
                 int remaining = flower.TicksUntilVolley;
@@ -388,25 +390,22 @@ namespace SpaceGirl
                 Sprite sprite = flower.Boss ? theme.boss : flower.Rooted ?
                     (biting || !theme.turretRest ? theme.turret : theme.turretRest) :
                     flower.Soloist && theme.soloist ? theme.soloist :
+                    flower.Enemy == GardenPatrol.Vinyl && theme.vinylFly ? theme.vinylFly :
+                    flower.Enemy == GardenPatrol.Tape && theme.tapeWasp ? theme.tapeWasp :
                     flower.Enemy == GardenPatrol.Enemy && theme.patrol ? theme.patrol : theme.flyer;
                 var mark = Actor(flower, flower.Enemy, sprite, flower.Rooted ? 93 : 60,
                     flower.Rooted ? 104 : 57, 10, flower.Rooted ? new Color32(250, 135, 98, 255) : new Color32(255, 197, 55, 255));
                 mark.transform.localPosition = At(flower.Position.X, flower.Position.Y);
+                if (flower.RailLaneY is float y && flower.RailMuzzleX > 0) DrawRail(flower, y, run.Tick);
                 if (flower.Boss)
                 {
-                    if (flower.RailLaneY is float y) DrawRail(flower, y);
                     bool broken = flower.InSecondPhase && theme.bossPhaseTwo;
                     mark.sprite = broken ? theme.bossPhaseTwo : sprite ? sprite : square;
                     if (flower.Solar) DrawSolarBloom(mark, flower, run.Tick, tell);
                     else Size(mark, 190, 190, flower.InSecondPhase ? 1.12f : 1);
                     mark.color = flower.InSecondPhase && !broken ? new Color32(255, 210, 168, 255) : Color.white;
                 }
-                else if (flower.Rooted) mark.sprite = sprite ? sprite : square;
-                else
-                {
-                    mark.transform.localRotation = Quaternion.Euler(0, 0, 13 * tell);
-                    Size(mark, flower.Soloist ? 76 : 60, flower.Soloist ? 72 : 57, 1 + tell * .12f);
-                }
+                else DrawEnemy(mark, flower, sprite, tell);
             }
             foreach (var island in run.Islands)
             {
@@ -445,15 +444,7 @@ namespace SpaceGirl
                     float angle = -Mathf.Atan2(shot.Velocity.Y, shot.Velocity.X) * Mathf.Rad2Deg;
                     mark.transform.localRotation = Quaternion.Euler(0, 0, angle);
                 }
-                if (illustrated.Album != null && (bomb || shot.Kind == ShotKind.Bolt))
-                {
-                    mark.sprite = bomb ? illustrated.Album.Bomb : illustrated.Album.ForwardShot(shot.Velocity.Y);
-                    Size(mark, bomb ? 22 : 23, bomb ? 22 : 8);
-                    mark.transform.localRotation = Quaternion.Euler(0, 0, -Mathf.Atan2(shot.Velocity.Y, shot.Velocity.X) * Mathf.Rad2Deg);
-                }
-                if (wave) mark.color = new Color32(83, 225, 220, 255);
-                if (lance) mark.color = new Color32(219, 128, 255, 255);
-                if (kittenShot) mark.color = new Color32(248, 233, 189, 255);
+                if (!seed) DrawFriendly(mark, shot, run.Tick, run.Power);
             }
             prize.gameObject.SetActive(run.Prism.HasValue);
             if (run.Prism is Point p)
@@ -474,8 +465,11 @@ namespace SpaceGirl
             if (run.PulseRadius > 0)
             {
                 pulse.transform.localPosition = At(run.PulseOrigin.X, run.PulseOrigin.Y);
-                Size(pulse, (int)(run.PulseRadius * 2), (int)(run.PulseRadius * 2));
-                pulse.color = new Color32(255, 184, 66, (byte)(reduceFlashes ? 35 : 95));
+                // The painted rim sits 91 pixels from the center of a 192 pixel cell.
+                int diameter = Mathf.RoundToInt(run.PulseRadius * 192 / 91);
+                Size(pulse, diameter, diameter);
+                pulse.color = new Color32(255, 255, 255, (byte)(reduceFlashes ? 85 : 210));
+                pulse.transform.localRotation = Quaternion.Euler(0, 0, run.PulseRadius * .15f);
             }
             foreach (var power in run.Powers) DrawPower(power, run.Tick);
             expired.Clear();
@@ -486,66 +480,7 @@ namespace SpaceGirl
                 Remove(actors[key]);
                 actors.Remove(key);
             }
-            for (int i = effects.Count - 1; i >= 0; --i)
-            {
-                var fx = effects[i];
-                float age = (run.Tick - fx.start) / (float)fx.ticks;
-                if (age >= 1)
-                {
-                    Remove(fx.mark);
-                    effects.RemoveAt(i);
-                    continue;
-                }
-                var c = fx.mark.color;
-                c.a = (1 - age) * (reduceFlashes ? .30f : 1f);
-                fx.mark.color = c;
-                fx.mark.transform.localScale = fx.size * (.45f + Mathf.Sin(age * 2.25f));
-                fx.mark.transform.localRotation = Quaternion.Euler(0, 0, age * 55);
-            }
-        }
-
-        /// <inheritdoc/>
-        public void Feedback(GardenEvent hit, int tick)
-        {
-            if (illustrated.Album != null) illustrated.Feedback(hit.Cue, tick);
-            if (screenShake && hit.Cue == Cue.Hurt) shakeUntil = tick + ShakeTicks;
-            if (hit.Cue == Cue.Fire || hit.Cue == Cue.Bomb || hit.Cue == Cue.Volley || hit.Cue == Cue.PrismCycle) return;
-            if (hit.Cue == Cue.Section) return;
-            int size = hit.Cue == Cue.Impact ? 26 : hit.Cue == Cue.Land ? 110 : hit.Cue == Cue.Terrain ? 46 : 65;
-            var mark = Mark(world, "Impact", art.impact, size, size, 28, Color.white);
-            mark.color = hit.Cue == Cue.Power ? new Color32(205, 255, 127, 255) :
-                hit.Cue == Cue.Terrain ? new Color32(222, 232, 205, 255) : Color.white;
-            mark.transform.localPosition = At(hit.Position.X, hit.Position.Y);
-            effects.Add((mark, mark.transform.localScale, tick, hit.Cue == Cue.Impact ? 9 : 16));
-        }
-
-        /// <summary>Draws the same segment or interception point used by the simulation.</summary>
-        private void DrawPower(PowerTrace power, int tick)
-        {
-            bool disco = illustrated.Album?.Heroine == Heroine.DiscoQueen;
-            bool shield = power.Kind == PrismKind.Sunburst;
-            bool ground = power.Kind == PrismKind.Groundwave;
-            bool warp = power.Kind == PrismKind.SpectrumBreak && !power.Star;
-            bool arc = power.Kind == PrismKind.StarLance && disco;
-            Sprite sprite = power.Star ? art.bonusStar : shield || warp ? art.ring : arc ? art.arc : art.bolt;
-            var mark = Actor(power, power.Star ? "Bonus star" : "Prism effect", sprite, 1, 1, 24, Color.white);
-            var center = (power.Start + power.End) * .5f;
-            mark.transform.localPosition = At(center.X, center.Y);
-            if (power.Star || shield || warp)
-            {
-                if (power.Star) Size(mark, 28, 28, 1 + .08f * Mathf.Sin(tick * .2f));
-                else if (warp)
-                {
-                    Size(mark, 155, 80);
-                    mark.color = new Color32(187, 127, 255, 155);
-                }
-                else Size(mark, disco ? 40 : 23, disco ? 40 : 110);
-                return;
-            }
-            var line = power.End - power.Start;
-            Size(mark, Mathf.Max(1, Mathf.RoundToInt(line.Length())), ground ? 52 : arc ? 40 : 10);
-            mark.transform.localRotation = Quaternion.Euler(0, 0, -Mathf.Atan2(line.Y, line.X) * Mathf.Rad2Deg);
-            mark.color = ground ? new Color32(78, 255, 255, 225) : arc ? Color.white : new Color32(241, 155, 255, 255);
+            FinishEffects(run.Tick);
         }
 
         /// <summary>Reuses the sprite for a live actor identity or creates it on first appearance.</summary>
@@ -713,20 +648,6 @@ namespace SpaceGirl
         /// <summary>Converts top-left playfield pixels to centered Unity world units.</summary>
         internal static Vector3 At(float x, float y) => new Vector3((x - 640) / Ppu, (360 - y) / Ppu);
 
-        /// <summary>Draws the locked lane at its collision width, then lights the full strip for the live shot.</summary>
-        private void DrawRail(IFlowerView warden, float lane)
-        {
-            int width = Mathf.CeilToInt(warden.RailMuzzleX);
-            railBand.enabled = railCore.enabled = true;
-            railBand.transform.localPosition = railCore.transform.localPosition = At(width / 2f, lane);
-            Size(railBand, width, 2 * GardenTuning.RailHalfHeight);
-            Size(railCore, width, warden.RailLive ? 7 : 2);
-            float charge = 1f - Mathf.Clamp01((float)warden.TicksUntilVolley / GardenTuning.RailChargeTicks);
-            railBand.color = warden.RailLive ? new Color32(255, 102, 60, (byte)(reduceFlashes ? 150 : 245)) :
-                Color.Lerp(new Color32(243, 148, 54, 55), new Color32(255, 159, 64, 135), charge);
-            railCore.color = warden.RailLive && !reduceFlashes ? Color.white : new Color32(255, 196, 90, 235);
-        }
-
         /// <summary>Hides a sprite immediately and schedules its GameObject for destruction.</summary>
         private static void Remove(SpriteRenderer mark)
         {
@@ -738,6 +659,7 @@ namespace SpaceGirl
         public void Dispose()
         {
             flightRig?.Dispose();
+            foreach (var sprite in prints) Object.Destroy(sprite);
             Object.Destroy(square);
         }
     }

@@ -270,6 +270,40 @@ namespace SpaceGirl.Tests
             Assert.That((run.Power, run.Charges, run.Kittens), Is.EqualTo((1, 0, 0)));
         }
 
+        /// <summary>Checks the introductory laser at its own height without the Warden's tracking or flank shots.</summary>
+        [TestCase(360, 1)]
+        [TestCase(620, 0)]
+        public void ChromeCutterFiresOnlyInItsMarkedLane(int lane, int expectedHits)
+        {
+            var cutter = Stage("ChromeCanyon").Load().waves.First(w => w.attack == "chrome-cutter");
+            cutter.tick = 0;
+            cutter.y = lane;
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { cutter } });
+            var idle = new StationaryPilot();
+            int warning = 0, live = 0;
+            while (run.Tick < cutter.firstVolley + GardenTuning.RailLiveTicks + 2)
+            {
+                run.Step(idle);
+                var emitter = run.Flowers.Single();
+                if (emitter.RailLaneY.HasValue)
+                {
+                    Assert.That(emitter.RailLaneY, Is.EqualTo(lane));
+                    if (emitter.RailLive) live++;
+                    else warning++;
+                }
+                if (!emitter.RailLive) Assert.That(run.Events.Any(e => e.Cue == Cue.Hurt), Is.False);
+                Assert.That(run.Shots, Is.Empty);
+            }
+            Assert.That((warning, live, 3 - run.Hearts), Is.EqualTo((48, 12, expectedHits)));
+        }
+
+        /// <summary>Leaves the laser emitter alive throughout the warning and active beam.</summary>
+        private sealed class StationaryPilot : IFlightInput
+        {
+            /// <inheritdoc/>
+            public FlightCommand ReadTick(int tick) => default;
+        }
+
         /// <summary>A parked pilot sees a stable warning lane for 48 ticks and takes one hit as each rail fires.</summary>
         [Test]
         public void WardenPunishesStayingInTheMarkedLane()

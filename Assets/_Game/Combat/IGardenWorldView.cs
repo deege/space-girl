@@ -20,6 +20,7 @@ namespace SpaceGirl
         IReadOnlyList<IGardenActorView> Rescues { get; }
         IReadOnlyList<IShotView> Shots { get; }
         IReadOnlyList<PowerTrace> Powers { get; }
+        int Power { get; }
         int Kittens { get; }
         Vector2? Prism { get; }
         PrismKind PrismColor { get; }
@@ -39,6 +40,7 @@ namespace SpaceGirl
     internal interface IFlowerView : IGardenActorView
     {
         string Enemy { get; }
+        int TicksSinceHit { get; }
         bool Boss { get; }
         bool Soloist { get; }
         bool Solar { get; }

@@ -45,6 +45,7 @@ namespace SpaceGirl
         [Tooltip("Solid obstacle and non-colliding section landmark.")] public Sprite island, distantPlanter;
         [Tooltip("Airborne enemy, attacking and resting turret, and boss sprites.")] public Sprite flyer, turret, turretRest, boss;
         [Tooltip("Light enemy that flies in staggered patrols and fires along its lane.")] public Sprite patrol;
+        [Tooltip("Swooping record and armored 8-track enemies in the Garden.")] public Sprite vinylFly, tapeWasp;
         [Tooltip("Featured enemy that enters from above or below and fires the stage's signature pattern.")]
         public Sprite soloist;
         [Tooltip("Rotating record and stage lights behind the flight plane.")] public Sprite disc, ribbons;

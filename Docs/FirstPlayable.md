@@ -47,13 +47,25 @@ Open `Assets/_Game/Development/WeaponTest.unity` and press Play. Use the Game vi
 
 **Hostile volley** places near and far projectiles for Sunburst and Spectrum Break. The air and ground targets let you see projectile hits and bomb splashes. **Freeze** or **Esc** holds the current frame. **Reset range** restores the targets, hearts, and selected loadout. The readout shows her live movement or damage state, Power, remaining charges, kittens, active projectiles, and last weapon fired. Kittens keep their own support bolts at every Power tier. The scene uses no saved profile and is outside the Campaign build.
 
+### Combat effects
+
+Boot and Weapon Test share the same projectile and hit rendering. The three record sleeves correspond to lightning bolts, spinning mirror diamonds and chrome darts with rainbow exhaust. Kittens fire small four-pointed gold stars. The bright round seeds remain dangerous even when an explosion overlaps them. Debris, muzzle flashes and fading trails are harmless.
+
+A surviving regular enemy recoils and flashes red for 0.15 seconds. A hit pitches the heroine back around her chest star and flashes both body and firing arm red for 0.25 seconds before the protection blink. Reduced Flashes keeps the reactions, suppresses the red pulses and dims the bursts. Screen Shake is independent.
+
+A defeat opens with a starburst and a scalloped ring. Petals, vinyl wedges, tape curls, shards or stars fly outward and tumble away. Boss defeats add three staggered bursts. All movement follows the gameplay clock, including pause and retry.
+
+The editable sheets are `ArtSource/MidnightGarden/ShortGarden/Attacks.svg` (twelve 64 px cells) and `ArtSource/MidnightGarden/CombatFX.svg` (seven rows of six 192 px cells). Keep the cell order in sync with `FlightCels` and `GardenField.Effects.cs`. Re-export both from the repository root with `swift ArtSource/MidnightGarden/export_svg.swift ArtSource/MidnightGarden/ShortGarden/Attacks.svg Assets/_Game/Levels/MidnightGarden/ShortGarden/Attacks.png ArtSource/MidnightGarden/CombatFX.svg Assets/_Game/Combat/Art/CombatFX.png`.
+
 ## Enemy formations
 
-Each campaign timeline has a `patrols` track alongside its hand-placed enemies. A patrol's `tick` starts the formation, `lanes` lists entry heights measured in pixels from the top of the playfield, and `spacing` sets the delay between members in 60 Hz ticks. The list order determines who enters first. Each member takes one direct Power 1 bolt to defeat. The signed `risePixels` offset brings some formations in from above or below. They settle into their lanes over `riseTicks` while moving left. Midnight Garden adds 17 formations of Lantern Midges that fire paired seven-seed fans. Destroy them early to keep the screen clear. Campaign and Practice share these formations.
+Each campaign timeline has a `patrols` track alongside its hand-placed enemies. A patrol's `tick` starts the formation, `lanes` lists entry heights measured in pixels from the top of the playfield, and `spacing` sets the delay between members in 60 Hz ticks. The list order determines who enters first. Ordinary patrol members take one direct Power 1 bolt. The signed `risePixels` offset brings some formations in from above or below. They settle into their lanes over `riseTicks` while moving left. Midnight Garden adds 17 formations of Lantern Midges that fire paired seven-seed fans. Destroy them early to keep the screen clear. Campaign and Practice share these formations.
+
+Vinyl Flies bank across the Garden in staggered pairs. Their forked shots leave an opening between the two seeds. Tape Wasps take two starter bolts and fire an aimed shot followed by an echo on the same bearing 24 ticks later. Move off that line and wait for the second shot before returning.
 
 | Stage | Patrol | Featured attack | Boss arrives | Enemies/min before boss |
 | --- | --- | --- | ---: | ---: |
-| Midnight Garden | Lantern Midge | Paired pollen fans | 3:50 | 40.7 |
+| Midnight Garden | Lantern Midge, Vinyl Fly, Tape Wasp | Pollen fans, diving pairs and aimed echoes | 3:50 | 48.5 |
 | Chrome Canyon | Copper Hornet | Brass Beetles fire accelerating pairs around your position | 3:44 | 48.8 |
 | The Sky Is an Ocean | Kite Eel | Velvet Jellies send two waves weaving across each other | 3:52 | 62.6 |
 | The Electric City | Arc Cicada | Neon Bats bank shots off the top and bottom once | 3:59 | 86.4 |
@@ -73,7 +85,9 @@ Results show Fire and Ground Bomb accuracy as successful discharges over total d
 
 Canyon opens with Rivet Skimmers in **The Chrome Cut**. **Copper Viaduct** introduces high and low rail platforms, a rescue and a fixed cyan Groundwave courier. Collect the fixed cyan Prism and keep it until both rail batteries are visible ahead in **Switchback Foundry**. Press Y on Xbox, Triangle on PlayStation, or C on keyboard. If you miss the pickup, use Ground Bomb.
 
-In **The Switchyard**, an amber horizontal strip marks your current lane. The aim locks for 0.8 seconds. Move above or below the strip before it brightens, and wait for the beam to disappear before crossing back. Below half health the Warden deploys two visibly separate outer railguns and adds flanking shots. Its defeat saves the entrance to Level 3 and opens the Canyon results with **Next Level** selected.
+Two **Chrome Cutter** batteries teach the laser cue before the boss. A shrinking coil and dashed amber line warn you for 0.8 seconds at the battery's height. Move outside the tinted strip. The solid red-orange beam deals damage for 0.2 seconds. The scattered sparks that follow are safe to cross.
+
+In **The Switchyard**, the Warden locks the same warning onto your current lane. Below half health the Warden deploys two visibly separate outer railguns and adds flanking shots. Its defeat saves the entrance to Level 3 and opens the Canyon results with **Next Level** selected.
 
 ### Edit the Canyon descent
 

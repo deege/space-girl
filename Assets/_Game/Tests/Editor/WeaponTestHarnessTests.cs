@@ -21,6 +21,9 @@ namespace SpaceGirl.Tests
                 var preview = new SerializedObject(root.GetComponent<WeaponTestHarness>());
                 Assert.That(preview.FindProperty("controls").objectReferenceValue, Is.Not.Null);
                 Assert.That(preview.FindProperty("backdrop").objectReferenceValue, Is.Not.Null);
+                Assert.That(preview.FindProperty("records").objectReferenceValue, Is.Not.Null);
+                var sheet = (UnityEngine.Texture2D)preview.FindProperty("art.combatFX").objectReferenceValue;
+                Assert.That((sheet.width, sheet.height), Is.EqualTo((1152, 1344)));
                 Assert.That(preview.FindProperty("art.bolt").objectReferenceValue, Is.Not.Null);
                 Assert.That(preview.FindProperty("art.kitten").objectReferenceValue, Is.Not.Null);
                 Assert.That(preview.FindProperty("art.ring").objectReferenceValue, Is.Not.Null);

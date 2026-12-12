@@ -9,6 +9,7 @@ namespace SpaceGirl
     internal sealed partial class GardenMenu
     {
         private IControlBindings controls;
+        private ControlPrompts prompts;
         private IAudioSettings audioSettings;
         private IDisplaySettings displaySettings;
         private GardenPercentSlider hudSlider;
@@ -25,17 +26,20 @@ namespace SpaceGirl
         public void SetSettings(IControlBindings bindings, IAudioSettings audio, IDisplaySettings display)
         {
             controls = bindings;
+            prompts = gameObject.AddComponent<ControlPrompts>();
+            prompts.Initialize(hint, bindings);
+            prompts.Changed = RefreshPrompts;
             audioSettings = audio;
             displaySettings = display;
         }
 
-        /// <summary>Shows both primary device bindings in gameplay prompts.</summary>
-        private string BindingHint(string action) => string.Join(" / ", controls.Rows
-            .Where(row => row.ActionName == action).GroupBy(row => row.Gamepad).Select(group => group.First().Display));
-
-        /// <summary>Displays current gameplay assignments alongside the fixed menu controls.</summary>
-        private string ControlHelp() =>
-            text.Format("menu.controls", BindingHint("Fire"), BindingHint("Ground Bomb"), BindingHint("Prism Release"), BindingHint("Pause"));
+        /// <summary>Refreshes the connected controller's legends and shows touch controls only during flight.</summary>
+        private void RefreshPrompts()
+        {
+            foreach (var button in buttons) button.RefreshBinding(prompts.Family);
+            if (records && records.isActiveAndEnabled) records.SetPrompts(prompts);
+            ShowTouch(hud.activeSelf && prompts.Touch);
+        }
 
         /// <summary>Offers independent keyboard and controller profiles and returns focus to Settings on exit.</summary>
         private void Settings(Action leave, int focus = 0)
@@ -105,7 +109,7 @@ namespace SpaceGirl
             var current = displaySettings.Current;
             current.hudPercent = hudSlider.Percent;
             displaySettings.Change(current);
-            hint.text = text.FromSource(displaySettings.Message) ?? text["settings.displayHelp"];
+            prompts.Show(text.FromSource(displaySettings.Message) ?? text["settings.displayHelp"]);
         }
 
         /// <summary>Opens the three volume rows above Back and focuses the master slider.</summary>
@@ -138,7 +142,7 @@ namespace SpaceGirl
         private void ChangeVolume()
         {
             audioSettings.SetLevels(new AudioLevels(volumeSliders[0].Percent, volumeSliders[1].Percent, volumeSliders[2].Percent));
-            hint.text = text.FromSource(audioSettings.SettingsMessage) ?? text["settings.audioHelp"];
+            prompts.Show(text.FromSource(audioSettings.SettingsMessage) ?? text["settings.audioHelp"]);
         }
 
         /// <summary>Shows the current assignments for a single device and group of actions.</summary>
@@ -146,11 +150,11 @@ namespace SpaceGirl
         {
             var options = new List<(string, Action)>();
             Action back = movement ? () => BindingPage(pad, false, leave, focus: ActionCount(pad)) : () => Settings(leave, pad ? 1 : 0);
-            foreach (var row in controls.Rows)
+            var rows = controls.Rows.Where(row => row.Gamepad == pad && row.Movement == movement).ToList();
+            foreach (var row in rows)
             {
-                if (row.Gamepad != pad || row.Movement != movement) continue;
                 int index = options.Count;
-                options.Add(($"{text.FromSource(row.Label)}    ·    {row.Display}", () => Listen(row,
+                options.Add((text.FromSource(row.Label) + " ", () => Listen(row,
                     status => BindingPage(pad, movement, leave, status, index))));
             }
             if (!movement)
@@ -163,6 +167,7 @@ namespace SpaceGirl
             Show(text.Upper(text[pad ? "settings.controller" : "settings.keyboard"]),
                 text[movement ? "settings.movement" : "settings.controls"],
                 message ?? text["settings.rebind"], back, options, settings: true, focus: focus);
+            for (int i = 0; i < rows.Count; i++) buttons[i].SetBinding(rows[i], prompts.Family);
         }
 
         /// <summary>Locates the movement button after this device's gameplay actions.</summary>
@@ -183,7 +188,7 @@ namespace SpaceGirl
                 if (other == null) { back(text.FromSource(controls.Apply(row, path, null))); return; }
                 Action keep = () => back(text["settings.unchanged"]);
                 Show(text["settings.conflict"], text["settings.swapTitle"],
-                    text.Format("settings.swapHelp", other.Display, text.FromSource(other.Label), row.Display),
+                    text.Format("settings.swapHelp", $"[{other.Path}]", text.FromSource(other.Label), $"[{row.Path}]"),
                     keep, new (string, Action)[] { (text["menu.cancel"], keep),
                         (text["settings.swap"], () => back(text.FromSource(controls.Apply(row, path, other)))) }, settings: true);
             });

@@ -20,7 +20,7 @@ namespace SpaceGirl
         private readonly int[] counts = new int[Enum.GetValues(typeof(ShotKind)).Length];
 
         /// <summary>Creates the range controls on a screen-space canvas above the regular playfield.</summary>
-        internal WeaponTestPanel(Transform owner, WeaponTestHarness harness)
+        internal WeaponTestPanel(Transform owner, WeaponTestHarness harness, IControlBindings bindings)
         {
             font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             root = new GameObject("Weapon test controls", typeof(RectTransform), typeof(Canvas),
@@ -55,7 +55,9 @@ namespace SpaceGirl
             Button(top, new Rect(458, 56, 124, 34), "Groundwave", () => harness.ChooseCharge(PrismKind.Groundwave));
             Button(top, new Rect(590, 56, 112, 34), "Star Lance", () => harness.ChooseCharge(PrismKind.StarLance));
             Button(top, new Rect(710, 56, 158, 34), "Spectrum Break", () => harness.ChooseCharge(PrismKind.SpectrumBreak));
-            Label(top, new Rect(886, 56, 375, 34), "Move  WASD / stick    Fire  Z    Bomb  X    Prism  C", 15, Ink);
+            var prompts = root.AddComponent<ControlPrompts>();
+            prompts.Initialize(Label(top, new Rect(886, 56, 375, 34), "", 15, Ink), bindings);
+            prompts.Show("[Move] Move   [Fire] Fire   [Ground Bomb] Bomb   [Prism Release] Prism");
 
             var bottom = Bar("Live state", false, 64);
             state = Label(bottom, new Rect(22, 4, 1224, 30), "", 20, Accent);

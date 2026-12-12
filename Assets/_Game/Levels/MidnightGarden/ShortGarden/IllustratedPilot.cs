@@ -9,7 +9,7 @@ namespace SpaceGirl
         private const int Cruise = 0, Climb = 1, Dive = 2, Accelerate = 3, Brake = 4, Hit = 5;
         private readonly SpriteRenderer body, arm;
         private Point previous;
-        private int lastTick, row, started, fired, hurt;
+        private int lastTick, row, started, fired;
         internal FlightCels Album { get; private set; }
 
         /// <summary>Attaches the body and firing cels below the existing torso marker.</summary>
@@ -37,24 +37,20 @@ namespace SpaceGirl
             row = Cruise;
             started = 0;
             lastTick = -1;
-            fired = hurt = -100;
+            fired = -100;
         }
 
-        /// <summary>Starts recoil on a confirmed shot and a short body reaction on damage.</summary>
-        internal void Feedback(Cue cue, int tick)
-        {
-            if (cue == Cue.Fire) fired = tick;
-            if (cue == Cue.Hurt) hurt = tick;
-        }
+        /// <summary>Starts the firing gesture on a confirmed shot.</summary>
+        internal void Fire(int tick) => fired = tick;
 
         /// <summary>Sample movement once per new tick so repeated renders cannot cancel a held pose.</summary>
-        internal void Render(IGardenWorldView run, bool blink)
+        internal void Render(IGardenWorldView run, Color tint, int sinceHit)
         {
             int tick = run.Tick;
             if (lastTick != tick)
             {
                 var delta = lastTick < 0 ? Point.Zero : run.Torso - previous;
-                int next = tick - hurt < 18 ? Hit : delta.Y < 0 ? Climb : delta.Y > 0 ? Dive :
+                int next = sinceHit < 18 ? Hit : delta.Y < 0 ? Climb : delta.Y > 0 ? Dive :
                     delta.X > 0 ? Accelerate : delta.X < 0 ? Brake : Cruise;
                 if (next != row)
                 {
@@ -66,7 +62,7 @@ namespace SpaceGirl
             }
             body.sprite = Album.Body(row, tick - started);
             arm.sprite = Album.Arm(tick - fired);
-            body.color = arm.color = new Color(1, 1, 1, blink ? .48f : 1);
+            body.color = arm.color = tint;
         }
     }
 }

@@ -1,6 +1,6 @@
 menu.title	Space Girl
 menu.campaign	CAMPAIGN
-menu.select	Press A or Enter to select
+menu.select	[submit] Select
 menu.demo	Demo   •   {0}
 menu.continue	Continue
 menu.resumeStage	Continue  •  {0}
@@ -14,13 +14,16 @@ menu.back	Back
 menu.main	Main Menu
 menu.cancel	Cancel
 menu.paused	Paused
+touch.fire	Fire
+touch.bomb	Bomb
+touch.prism	Prism
 menu.resume	Resume
 menu.retry	Retry
-menu.controls	Fire  {0}    •    Ground Bomb  {1}    •    Prism  {2}\nPause  {3}    •    Select  Enter / pad south    •    Settings for movement and bindings
+menu.controls	[Move] Move     [Fire] Fire     [Ground Bomb] Ground Bomb     [Prism Release] Prism     [Pause] Pause     [submit] Select
 
 practice.select	STAGE SELECT
 practice.locked	Play a level in Campaign to unlock it here.
-practice.choose	Choose a level to replay.
+practice.choose	[submit] Choose a level to replay.
 practice.difficulty	PRACTICE  /  DIFFICULTY
 practice.empty	No Prism charge
 practice.kit	Starting kit   •   {0} hearts   •   Power {1}   •   {2}   •   No kittens\nDifficulty changes how often enemies fire.
@@ -32,7 +35,7 @@ practice.ended	PRACTICE ENDED · {0}
 practice.loadFailed	Previously saved Practice levels could not be loaded.
 practice.saveFailed	A Practice unlock could not be saved for the next launch.
 
-record.back	‹   Back
+record.back	Back
 record.play	Play as {0}
 record.GlamRock	Glam Rock
 record.DiscoQueen	Disco Queen
@@ -83,7 +86,7 @@ notice.saved	SCREENSHOT SAVED
 notice.failed	SCREENSHOT FAILED
 
 settings.options	OPTIONS
-settings.choose	Choose what to adjust.
+settings.choose	[submit] Choose what to adjust.
 settings.keyboard	Keyboard
 settings.controller	Controller
 settings.audio	Audio
@@ -93,18 +96,18 @@ settings.shake	Screen shake    ·    {0}
 settings.on	On
 settings.off	Off
 settings.scale	HUD scale
-settings.displayHelp	Left / right to resize   •   Select to switch on or off
-settings.audioHelp	Up / down to choose   •   Left / right to adjust
+settings.displayHelp	[horizontal] Resize HUD      [submit] Toggle
+settings.audioHelp	[vertical] Choose volume      [horizontal] Adjust
 settings.master	Master
 settings.music	Music
 settings.effects	Sound effects
 settings.movement	Movement
 settings.restore	Restore defaults
 settings.controls	Gameplay controls
-settings.rebind	Select a binding to change it.
-settings.stick	Move a stick or press the D-pad. View / Select cancels. Listening for 10 seconds.
-settings.padPrompt	Press a new controller control. View / Select cancels. Listening for 10 seconds.
-settings.keyPrompt	Press a new keyboard control. Esc cancels. Listening for 10 seconds.
+settings.rebind	[submit] Change a binding
+settings.stick	Move [stick] or press [dpad]     [padCancel] Cancel    •    Listening for 10 seconds.
+settings.padPrompt	Press a controller button.     [padCancel] Cancel    •    Listening for 10 seconds.
+settings.keyPrompt	Press a key.     [keyCancel] Cancel    •    Listening for 10 seconds.
 settings.listening	Listening…
 settings.unchanged	Binding unchanged.
 settings.conflict	BINDING CONFLICT
@@ -113,7 +116,7 @@ settings.swapHelp	{0} is assigned to {1}. Swap it with {2}?
 settings.swap	Swap
 settings.keep	Bindings unchanged.
 settings.resetTitle	Restore defaults?
-settings.resetHelp	Restore the factory bindings for this device?
+settings.resetHelp	[submit] Confirm choice    •    Restore the factory bindings for this device?
 
 source.controls.load	Could not read saved controls. Defaults are active.
 source.controls.saved	Controls saved.

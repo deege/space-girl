@@ -9,6 +9,51 @@ namespace SpaceGirl
         private Texture2D sunsetVinyl;
         private RawImage[] heartSlots, powerSlots, kittenSlots;
         private RawImage prismSymbol, leftRibbon, rightRibbon, kittenTab;
+        internal TouchFlight Touch { get; } = new();
+        private RectTransform touchLayer;
+
+        /// <summary>Keeps thumb targets independent of the player's HUD scale preference.</summary>
+        private void ShowTouch(bool visible)
+        {
+            if (!visible)
+            {
+                if (touchLayer) touchLayer.gameObject.SetActive(false);
+                Touch.Reset();
+                return;
+            }
+            if (!touchLayer)
+            {
+                touchLayer = new GameObject("Touch flight", typeof(RectTransform)).GetComponent<RectTransform>();
+                touchLayer.SetParent(frame, false);
+                touchLayer.anchorMin = Vector2.zero;
+                touchLayer.anchorMax = Vector2.one;
+                FlightTouchButton.Create(touchLayer, "Move", Vector2.zero, new Vector2(148, 186), 188,
+                    RecordCarousel.Cream, hint.font, null, null, axis => Touch.Move = axis);
+                FlightTouchButton.Create(touchLayer, "Fire", Vector2.right, new Vector2(-110, 154), 144,
+                    RecordCarousel.Gold, hint.font, text.Upper(text["touch.fire"]),
+                    down => { Touch.Firing = down; Touch.FireTap |= down; });
+                FlightTouchButton.Create(touchLayer, "Ground Bomb", Vector2.right, new Vector2(-260, 130), 112,
+                    RecordCarousel.Sand, hint.font, text.Upper(text["touch.bomb"]),
+                    down => { Touch.Bombing = down; Touch.BombTap |= down; });
+                FlightTouchButton.Create(touchLayer, "Prism Release", Vector2.right, new Vector2(-196, 288), 112,
+                    new Color32(109, 228, 223, 255), hint.font, text.Upper(text["touch.prism"]),
+                    down => Touch.ReleaseTap |= down);
+                FlightTouchButton.Create(touchLayer, "Pause", Vector2.one, new Vector2(-76, -104), 76,
+                    RecordCarousel.Cream, hint.font, null, down => Touch.PauseTap |= down);
+            }
+            FitTouch();
+            touchLayer.gameObject.SetActive(true);
+        }
+
+        /// <summary>Insets the controls where a cutout or system gesture area overlaps the playfield.</summary>
+        private void FitTouch()
+        {
+            if (!touchLayer) return;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(frame, Screen.safeArea.min, null, out var min);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(frame, Screen.safeArea.max, null, out var max);
+            touchLayer.offsetMin = Vector2.Max(Vector2.zero, min - frame.rect.min);
+            touchLayer.offsetMax = Vector2.Min(Vector2.zero, max - frame.rect.max);
+        }
 
         /// <summary>Prints the record tabs and counters once, inside the existing scalable flight bands.</summary>
         private void BuildHud()

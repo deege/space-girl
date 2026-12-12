@@ -40,24 +40,28 @@ namespace SpaceGirl
     internal sealed class GardenPatrol
     {
         internal const string Enemy = "Patrol";
-        public string id;
+        internal const string Vinyl = "VinylFly", Tape = "TapeWasp";
+        public string id, enemy;
         public int tick, spacing, speed, sway;
         // A signed offset brings the formation in from above or below its destination lanes.
         public int startX, risePixels, riseTicks;
         public string attack;
         public int[] lanes;
 
-        /// <summary>Schedules one enemy per position in the formation.</summary>
+        /// <summary>Schedules one enemy per position. The music enemies get one volley per pass.</summary>
         internal IEnumerable<Wave> Members()
         {
             if (lanes == null) yield break;
             for (int index = 0; index < lanes.Length; index++)
                 yield return new Wave
                 {
-                    id = $"{id}-{index + 1}", enemy = Enemy, attack = string.IsNullOrEmpty(attack) ? "lane-shot" : attack,
+                    id = $"{id}-{index + 1}", enemy = string.IsNullOrEmpty(enemy) ? Enemy : enemy,
+                    attack = string.IsNullOrEmpty(attack) ? "lane-shot" : attack,
                     tick = tick + index * spacing, y = lanes[index], speed = speed, sway = sway,
                     startX = startX, risePixels = risePixels, riseTicks = riseTicks,
-                    health = 12, firstVolley = 95, repeat = attack == "pollen" ? 115 : 155, lifetime = int.MaxValue
+                    health = enemy == Tape ? 24 : 12, firstVolley = 95,
+                    repeat = enemy == Tape || enemy == Vinyl ? 0 : attack == "pollen" ? 115 : 155,
+                    lifetime = int.MaxValue
                 };
         }
     }

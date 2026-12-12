@@ -50,6 +50,17 @@ namespace SpaceGirl
             stars[2] = Print(poster, shine, 29, 38, 163, -173);
             stars[3] = Print(poster, shine, 17, 23, 478, -203);
             stars[4] = Print(poster, shine, 18, 24, -204, -90);
+            var version = new GameObject("Build version", typeof(RectTransform)).AddComponent<Text>();
+            version.rectTransform.SetParent(poster, false);
+            version.rectTransform.sizeDelta = new Vector2(180, 28);
+            version.rectTransform.anchoredPosition = new Vector2(528, -374);
+            version.font = hint.font;
+            version.fontSize = 18;
+            version.alignment = TextAnchor.MiddleRight;
+            version.raycastTarget = false;
+            version.color = RecordCarousel.Cream;
+            version.text = $"v{Application.version}";
+            version.gameObject.AddComponent<Shadow>().effectColor = RecordCarousel.Navy;
         }
 
         /// <summary>Creates a decorative layer that cannot take pointer events from the menu.</summary>

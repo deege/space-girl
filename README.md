@@ -12,6 +12,26 @@ Open `Assets/_Game/Boot/Boot.unity` and press Play, or launch the macOS developm
 
 Choose **Practice** to replay a reached level with any heroine on Easy, Normal, or Hard with its fixed starting kit. Practice unlocks survive campaign completion.
 
+## Build Ultraviolet Chrome
+
+Use the pinned Unity editor on macOS with Windows (Mono) and Mac build support. The **Build** menu creates non-development players. The **Space Girl** playtest commands remain separate.
+
+| Unity menu | Output |
+| --- | --- |
+| **Build → Full → Build Windows** | Local Windows x64 player |
+| **Build → Full → Build Mac** | Local universal Mac app |
+| **Build → Full → Build All** | Both local players, itch.io ZIPs and SteamPipe scripts |
+| **Build → Demo → Build All** | The same set for the selected Campaign Stage asset, with the one-stage content audit |
+
+Each successful player build command advances the tracked patch counter in `version.txt` once. Both players in a pair show the same `1.0.<patch>` on the title screen. Keep the counter with the source revision. The editor restores the development settings after building. Distribution builds use Deege / Ultraviolet Chrome and a separate demo identity, so development saves stay separate. Mac apps are ad hoc signed for local use. Developer ID signing and notarization are separate steps.
+
+Look in `Builds/Full/v<version>/` or `Builds/Demo/v<version>/`. Run the app in `Mac/` or the executable in `Windows/` with its supporting files. Each platform has an asset and install-size report beside its directory. Only **Build All** updates the variant's `latest.txt`.
+
+- **itch.io** downloads are in `Itch/`. The same unpacked player directories can be used as Butler sources for the `windows` and `mac` channels.
+- **Steam** uses the two player directories as depot roots. Put three space-separated numbers in `Builds/Steam/Full.txt` or `Builds/Steam/Demo.txt` in app ID, Windows depot ID, Mac depot ID order. Without IDs you get `.vdf.template` files. Use **Build → Steam → Prepare Latest Full** or **Prepare Latest Demo** to generate the VDFs after adding IDs or moving the checkout. These commands never upload or set a branch live.
+
+For batch builds use `-batchmode -quit -projectPath "$PWD" -executeMethod SpaceGirl.Editor.DistributionBuild.BuildAll`. For a demo substitute `BuildDemo` and add `-sg-demo-stage <stage-id>`. Supply `-sg-source-revision <revision>` to label the size reports.
+
 ## Edit Chrome Canyon
 
 In Unity, open **Space Girl → Level Editor → Chrome Canyon**. Pick **Copper Viaduct** and move the frame slider toward **Switchback Foundry** to see the descent. **Frame playfield** brings the game rectangle back into view after panning.
@@ -20,7 +40,11 @@ In Unity, open **Space Girl → Level Editor → Chrome Canyon**. Pick **Copper 
 - In **Camera path**, click in the Scene view to place a knot at the scrubbed time. Dragging a knot reshapes the camera’s flight. Undo and Redo work for scenery, platforms, and the path. **Save edits** writes the artwork and route. Platform changes save when you release the handle.
 - **Play From Here** flies the recorded approach with Canyon’s Normal Practice kit, then hands over to your controller. **Retry** returns to the selected frame. Stop Play Mode to resume editing. This playtest uses its own in-memory progression.
 
-## Local Unity dependency
+## Local Unity dependencies
+
+Install the CC0 Kenney Input Prompts 1.5A before opening Unity. Run `python3 Tools/install-control-glyphs.py` from this checkout to use `../synty-assets-library/Assets/kenney_input-prompts`, or pass the extracted pack directory as the first argument. The script copies PNGs and the license into the ignored `Assets/Plugins/KenneyInputPrompts/` folder. Rerunning it preserves Unity metadata.
+
+Menu help follows the last active device. Controller artwork follows the layout Unity receives, so Steam Input can present Xbox glyphs. Pause shows the current primary bindings. On touchscreens, drag the left stick, hold Fire or Bomb, tap Prism and use the upper-right pause button. Tap the screen to return from external controls. Keep bracketed action names in `Resources/Localization` intact when translating.
 
 Campaign checkpoints, Practice unlocks, and control bindings use Moodkie Easy Save 3 (tested with 3.5.27). On a fresh checkout, import the licensed **Easy Save** package from Unity Package Manager → My Assets. Import its bundled `Assets/Plugins/Easy Save 3/Editor/ES3Asmdefs.unitypackage`, then add `Unity.TextMeshPro`, `UnityEngine.UI`, and `Unity.VisualScripting.Core` to the references on its **EasySave3** runtime assembly definition. The vendor files live in the Git-ignored `Assets/Plugins/` directory. The game-owned adapters live under `Assets/_Game/Persistence/`.
 
@@ -30,6 +54,6 @@ Campaign checkpoints, Practice unlocks, and control bindings use Moodkie Easy Sa
 2. Read [AGENTS.md](AGENTS.md), then `../space-girl-planning/CODEX-HANDOFF.md` on the development Mac. The planning folder is intentionally not in Git. For a remote task without that folder, attach the handoff and the relevant local plans rather than committing the whole folder.
 3. Use [the first playable guide](Docs/FirstPlayable.md) for the campaign entry scene, controls and development build. Expand later milestones only when the requested scope and checks allow it.
 
-Keep the pinned Unity version and use the local dependency listed above. Steam integration and release packaging require separate direction.
+Keep the pinned Unity version and use the local dependencies listed above. Publishing and Steamworks runtime integration require separate direction.
 
 For system ownership, interface contracts, and the campaign roadmap, see the [application design](Docs/Architecture.md).

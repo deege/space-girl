@@ -75,6 +75,46 @@ namespace SpaceGirl.Tests
             Assert.That(stage.waves.Last().tick, Is.InRange(13200, 14400));
             Assert.That(stage.waves.Last().health, Is.GreaterThan(1000));
             Assert.That(stage.patrols.Where(p => p.attack == "pollen").Sum(p => p.lanes.Length), Is.EqualTo(38));
+            Assert.That(stage.patrols.Where(p => p.enemy == GardenPatrol.Vinyl).Sum(p => p.lanes.Length), Is.EqualTo(18));
+            Assert.That(stage.patrols.Where(p => p.enemy == GardenPatrol.Tape).Sum(p => p.lanes.Length), Is.EqualTo(12));
+        }
+
+        /// <summary>One starter shot wounds the armored tape, a second finishes it without awarding a second kill.</summary>
+        [Test]
+        public void TwoHitsBreakTheTape()
+        {
+            var tape = new GardenPatrol { id = "tape", enemy = GardenPatrol.Tape, attack = "echo", lanes = new[] { 350 },
+                startX = 560, speed = 120 };
+            var run = new GardenEncounter(new GardenStageData { patrols = new[] { tape } });
+            var input = new Route(t => new FlightCommand(Vector2.Zero, fire: t == 0 || t == 30));
+            while (run.Tick < 25 && !run.Events.Any(e => e.Cue == Cue.Impact)) run.Step(input);
+            var target = run.Flowers.Single();
+            Assert.That(target.TicksSinceHit, Is.Zero);
+            Assert.That(run.Score, Is.Zero);
+            while (run.Tick < 36) run.Step(input);
+            Assert.That(target.TicksSinceHit, Is.GreaterThan(12));
+            Assert.That(run.Flowers.Single(), Is.SameAs(target));
+            while (run.Tick < 60 && !run.Cleared) run.Step(input);
+            Assert.That(run.Cleared, Is.True);
+            Assert.That(run.Result.Level.EnemiesDefeated, Is.EqualTo(1));
+        }
+
+        /// <summary>Dodging the first shot also evades the echo, even after moving away from the locked bearing.</summary>
+        [Test]
+        public void EchoRepeatsItsBearingOnce()
+        {
+            var tape = FullStage().patrols.First(p => p.enemy == GardenPatrol.Tape);
+            tape.tick = 0;
+            var run = new GardenEncounter(new GardenStageData { patrols = new[] { tape } });
+            var input = new Route(t => new FlightCommand(t >= 95 && t < 114 ? -Vector2.UnitY : Vector2.Zero));
+            while (run.Tick < 118) run.Step(input);
+            Assert.That(run.Shots.Count, Is.EqualTo(1));
+            run.Step(input);
+            Assert.That(run.Shots.Count, Is.EqualTo(2));
+            Assert.That(run.Shots[1].Velocity, Is.EqualTo(run.Shots[0].Velocity));
+            while (run.Tick < 290) run.Step(input);
+            Assert.That(run.Hearts, Is.EqualTo(3));
+            Assert.That(run.Flowers.Single().TicksUntilVolley, Is.GreaterThan(500));
         }
 
         /// <summary>Checks the advertised opening, intervening rosettes and change of lane on the next wall.</summary>
@@ -290,10 +330,20 @@ namespace SpaceGirl.Tests
                     (9637, -14), (13030, 14), (13800, -12) }),
                 _ => (51, 12, new[] { (120, -24), (1511, 50), (4346, -40), (7319, -2), (13800, 4) })
             };
+            // Sidestep each aimed pair, returning once the echo has passed. Longer route changes take priority.
+            int sidestep = heroine == Heroine.SpaceRacer ? 142 : 152;
+            int returnDelay = heroine == Heroine.DiscoQueen ? 48 : heroine == Heroine.SpaceRacer ? 69 : 79;
+            var dodges = stage.patrols.Where(p => p.enemy == GardenPatrol.Tape)
+                .Select(p => p.tick + sidestep).ToArray();
             var route = new Route(t =>
             {
                 if (t < 25) return default;
                 var move = t < 25 + advance ? Vector2.UnitX : Vector2.Zero;
+                foreach (int start in dodges)
+                {
+                    if (t - start is >= 0 and < 10) move = Vector2.UnitY;
+                    if (t - start - returnDelay is >= 0 and < 10) move = -Vector2.UnitY;
+                }
                 foreach (var (start, duration) in legs)
                     if (t >= start && t < start + Math.Abs(duration)) move = Math.Sign(duration) * Vector2.UnitY;
                 // Return to center between the upper and lower openings.

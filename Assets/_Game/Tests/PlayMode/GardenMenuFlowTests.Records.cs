@@ -192,8 +192,8 @@ namespace SpaceGirl.Tests
             while (game.FlightTick < end)
             {
                 Assert.That(body.enabled && arm.enabled, Is.True);
-                Assert.That(body.color.a, Is.EqualTo(1));
-                Assert.That(arm.color.a, Is.EqualTo(1));
+                Assert.That(body.color, Is.EqualTo(Color.white));
+                Assert.That(arm.color, Is.EqualTo(Color.white));
                 yield return null;
             }
         }

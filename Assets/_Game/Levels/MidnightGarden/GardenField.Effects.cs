@@ -1,0 +1,379 @@
+using System.Collections.Generic;
+using UnityEngine;
+using Point = System.Numerics.Vector2;
+
+namespace SpaceGirl
+{
+    internal sealed partial class GardenField
+    {
+        /// <summary>Rebuilds the pose from simulation time so recoil never moves the hitbox or accumulates while paused.</summary>
+        private void DrawEnemy(SpriteRenderer mark, IFlowerView flower, Sprite sprite, float tell)
+        {
+            bool tape = flower.Enemy == GardenPatrol.Tape;
+            bool vinyl = flower.Enemy == GardenPatrol.Vinyl;
+            int width = flower.Rooted ? 93 : flower.Soloist || tape ? 76 : vinyl ? 68 : 60;
+            int height = flower.Rooted ? 104 : flower.Soloist ? 72 : vinyl ? 68 : 57;
+            mark.sprite = sprite ? sprite : square;
+            Size(mark, width, height, flower.Rooted ? 1 : 1 + tell * .12f);
+            Color normal = sprite ? Color.white : flower.Rooted ? new Color32(250, 135, 98, 255) : new Color32(255, 197, 55, 255);
+            float kick = Mathf.Clamp01(1 - flower.TicksSinceHit / 12f);
+            mark.color = HitTint(normal, flower.TicksSinceHit, 9);
+            float tilt = flower.Rooted ? 0 : 13 * tell;
+            if (vinyl) tilt += 22 * Mathf.Sin(flower.Position.Y * .02f);
+            mark.transform.localRotation = Quaternion.Euler(0, 0, tilt - 17 * kick);
+            if (kick <= 0) return;
+            mark.transform.localPosition += Vector3.right * ((flower.Rooted ? 3 : 8) * kick / Ppu);
+            mark.transform.localScale = Vector3.Scale(mark.transform.localScale, new Vector3(1 - .22f * kick, 1 + .16f * kick, 1));
+        }
+
+        /// <summary>Holds red briefly, then fades back to the original ink. Reduced flashes keeps the pose alone.</summary>
+        private Color HitTint(Color normal, int elapsed, int duration)
+        {
+            if (reduceFlashes || elapsed >= duration) return normal;
+            float strength = Mathf.Clamp01(2f * (duration - elapsed) / duration);
+            return Color.Lerp(normal, new Color32(255, 28, 42, 255), strength);
+        }
+
+        // Cell order in CombatFX.svg, starting at the upper left.
+        private enum Fx
+        {
+            Ink, Flash, Dust, Crackle, Petals, Vinyl,
+            Tape, Bass, Glass, Lava, Nova, Kitten,
+            Sun, Wave, Lance, Mirror, Slip, Warp,
+            Drop, Driver, Arc, Laser, Gold, Spectrum,
+            Warning, Rail, Coil, Decay, GlamTail, DiscoTail,
+            RacerTail, Twinkle, Pop, Hurt, Strum, Zap,
+            Aftershock, Petal, Groove, Ribbon, PrismChip, CometFlare
+        }
+
+        private readonly Sprite[] prints = new Sprite[42];
+        private readonly List<SpriteRenderer> layers = new();
+        private readonly List<(Fx ink, Point point, int start, int life, int size, float turn)> bursts = new();
+        private const int FragmentLimit = 128;
+        private readonly List<(Fx ink, Point origin, Point drift, int start, int life, int size, float angle, float spin)> fragments = new(FragmentLimit);
+        private int usedLayers, railEnd;
+        private int hurtTick = -100;
+        private Point railTip;
+        private Heroine Artist => illustrated.Album?.Heroine ?? Heroine.GlamRock;
+
+        /// <summary>Slices the shared SVG export once per field, keeping transparent padding around the pivot.</summary>
+        private void SliceEffects()
+        {
+            var sheet = art.combatFX;
+            int side = sheet.width / 6;
+            for (int i = 0; i < prints.Length; i++)
+            {
+                var rect = new Rect(i % 6 * side, sheet.height - (1 + i / 6) * side, side, side);
+                prints[i] = Sprite.Create(sheet, rect, Vector2.one * .5f, Ppu, 0, SpriteMeshType.FullRect);
+                prints[i].name = ((Fx)i).ToString();
+            }
+        }
+
+        /// <summary>Returns the cropped illustration at a named cell.</summary>
+        private Sprite Print(Fx ink) => prints[(int)ink];
+
+        /// <summary>Reuses transient sprite layers in draw order, independent of the number of simulation steps.</summary>
+        private void BeginEffects()
+        {
+            usedLayers = 0;
+            railBand.enabled = railCore.enabled = false;
+        }
+
+        /// <summary>Hides pooled layers on menus, retry and stage transitions.</summary>
+        private void ResetEffects()
+        {
+            bursts.Clear();
+            fragments.Clear();
+            hurtTick = -100;
+            railEnd = 0;
+            foreach (var layer in layers) layer.enabled = false;
+        }
+
+        /// <summary>Draws a transient print below live projectiles and collectible faces.</summary>
+        private void Layer(Fx ink, Point point, int width, int height, float angle, float opacity, int order = 17)
+        {
+            if (usedLayers == layers.Count)
+                layers.Add(Mark(world, "Combat FX", Print(ink), 1, 1, order, Color.white));
+            var layer = layers[usedLayers++];
+            layer.enabled = true;
+            layer.sprite = Print(ink);
+            layer.sortingOrder = order;
+            layer.transform.localPosition = At(point.X, point.Y);
+            layer.transform.localRotation = Quaternion.Euler(0, 0, angle);
+            Size(layer, width, height);
+            layer.color = new Color(1, 1, 1, opacity);
+        }
+
+        /// <summary>Aligns the tapered tail with travel while the leading cel stays centered on the shot.</summary>
+        private void DrawFriendly(SpriteRenderer mark, IShotView shot, int tick, int power)
+        {
+            float angle = -Mathf.Atan2(shot.Velocity.Y, shot.Velocity.X) * Mathf.Rad2Deg;
+            int width, height;
+            switch (shot.Kind)
+            {
+                case ShotKind.Lance:
+                    mark.sprite = Print(Fx.Lance);
+                    width = 116;
+                    height = 40;
+                    break;
+                case ShotKind.Groundwave:
+                    mark.sprite = Print(Fx.Wave);
+                    width = 98;
+                    height = 63;
+                    break;
+                case ShotKind.KittenBolt:
+                    mark.sprite = Print(Fx.Kitten);
+                    width = height = 17;
+                    break;
+                default:
+                    bool bomb = shot.Kind == ShotKind.Bomb;
+                    bool disco = Artist == Heroine.DiscoQueen;
+                    if (illustrated.Album != null)
+                        mark.sprite = bomb ? illustrated.Album.Bomb : illustrated.Album.ForwardShot(shot.Velocity.Y);
+                    width = bomb ? 27 : disco ? 18 : 25 + power;
+                    height = bomb ? 27 : disco ? 15 : 11;
+                    int length = bomb ? 17 : 8 + power * 7;
+                    var tail = Artist == Heroine.SpaceRacer ? Fx.RacerTail : disco ? Fx.DiscoTail : Fx.GlamTail;
+                    var behind = shot.Position - Point.Normalize(shot.Velocity) * ((length + width) * .5f - 4);
+                    Layer(tail, behind, length, bomb ? 15 : 6 + power, angle, disco ? .38f : .72f, 18);
+                    if (disco) angle += tick * (bomb ? 9 : 5);
+                    if (power == 3 && !bomb && Artist == Heroine.GlamRock)
+                        Layer(Fx.Strum, behind, 28, 16, angle, .8f, 18);
+                    break;
+            }
+            Size(mark, width, height);
+            mark.transform.localRotation = Quaternion.Euler(0, 0, angle);
+        }
+
+        /// <summary>Centers each shield or beam on its current simulation point or segment.</summary>
+        private void DrawPower(PowerTrace power, int tick)
+        {
+            bool disco = Artist == Heroine.DiscoQueen;
+            Fx ink = power.Kind switch
+            {
+                PrismKind.Sunburst => disco ? Fx.Mirror : Fx.Slip,
+                PrismKind.Groundwave => disco ? Fx.Drop : Fx.Driver,
+                PrismKind.StarLance => disco ? Fx.Arc : Fx.Laser,
+                _ => power.Star ? Fx.Gold : Fx.Warp
+            };
+            var mark = Actor(power, "Prism effect", Print(ink), 1, 1, 24, Color.white);
+            var center = (power.Start + power.End) * .5f;
+            mark.transform.localPosition = At(center.X, center.Y);
+            var line = power.End - power.Start;
+            int span = Mathf.Max(1, Mathf.RoundToInt(line.Length()));
+            if (ink == Fx.Gold || ink == Fx.Mirror)
+            {
+                int size = power.Star ? 29 : 41;
+                Size(mark, size, size);
+                mark.transform.localRotation = Quaternion.Euler(0, 0, tick * (power.Star ? 2 : -3));
+            }
+            else if (ink == Fx.Slip) Size(mark, 26, 110);
+            else if (ink == Fx.Warp)
+            {
+                Size(mark, 163, 94);
+                mark.color = new Color(1, 1, 1, reduceFlashes ? .38f : .76f);
+                mark.sortingOrder = 16;
+                mark.transform.localRotation = Quaternion.Euler(0, 0, tick * 2);
+            }
+            else
+            {
+                Size(mark, span, power.Kind == PrismKind.Groundwave ? 64 : disco ? 44 : 16);
+                mark.transform.localRotation = Quaternion.Euler(0, 0, -Mathf.Atan2(line.Y, line.X) * Mathf.Rad2Deg);
+                if (ink == Fx.Laser)
+                {
+                    Layer(Fx.Zap, power.Start, 44, 44, tick * 4, reduceFlashes ? .4f : 1, 26);
+                    if (power.End.X < PlayfieldWidth)
+                        Layer(Fx.Crackle, power.End, 50, 50, -tick * 6, reduceFlashes ? .35f : .88f, 26);
+                }
+            }
+        }
+
+        /// <summary>Uses the same lock, endpoints and active ticks as the rail collision check.</summary>
+        private void DrawRail(IFlowerView source, float lane, int tick)
+        {
+            int width = Mathf.CeilToInt(source.RailMuzzleX);
+            bool live = source.RailLive;
+            float charge = 1 - Mathf.Clamp01((float)source.TicksUntilVolley / GardenTuning.RailChargeTicks);
+            railBand.enabled = railCore.enabled = true;
+            railBand.transform.localPosition = railCore.transform.localPosition = At(width * .5f, lane);
+            railBand.sprite = live ? Print(Fx.Rail) : square;
+            railCore.sprite = live ? square : Print(Fx.Warning);
+            Size(railBand, width, 2 * GardenTuning.RailHalfHeight);
+            Size(railCore, width, live ? 6 : 10);
+            railBand.color = live ? new Color(1, 1, 1, reduceFlashes ? .68f : 1) :
+                new Color(1, .22f, .05f, .15f + .24f * charge);
+            railCore.color = live && !reduceFlashes ? Color.white : new Color32(255, 183, 62, 255);
+            railTip = new Point(width, lane);
+            int size = live ? 57 : Mathf.RoundToInt(82 - charge * 51);
+            Layer(Fx.Coil, railTip, size, size, tick * 4, 1);
+            if (live) railEnd = tick + GardenTuning.RailLiveTicks - source.TicksSinceVolley;
+        }
+
+        /// <summary>Stores a tick-stamped burst so even short hits survive multiple simulation steps per frame.</summary>
+        private void Burst(Fx ink, Point point, int tick, int life, int size, float turn = 40) =>
+            bursts.Add((ink, point, tick, life, size, turn));
+
+        /// <summary>Fans alternating streaks and tumbling fragments out at uneven speeds without consuming gameplay randomness.</summary>
+        private void Scatter(Fx chip, Point origin, int tick, int count, float radius)
+        {
+            float offset = (tick * 17 + origin.X + origin.Y) % 360;
+            for (int i = 0; i < count && fragments.Count < FragmentLimit; i++)
+            {
+                float angle = offset + i * 360f / count + (i % 3 - 1) * 7;
+                float radians = angle * Mathf.Deg2Rad;
+                var direction = new Point(Mathf.Cos(radians), -Mathf.Sin(radians));
+                bool streak = i % 3 == 0;
+                float reach = radius * (.72f + (i * 7 % 5) * .085f);
+                float spin = (i % 2 == 0 ? 1 : -1) * (155 + 47 * (i % 4));
+                fragments.Add((streak ? Fx.CometFlare : chip, origin, direction * reach, tick + i % 3,
+                    streak ? 13 : 21 + i % 8, streak ? 61 : 27 + i % 5 * 3, angle, spin));
+            }
+        }
+
+        /// <summary>Samples outward travel, drag, fall and rotation on the same clock as the hit.</summary>
+        private void DrawFragments(int tick)
+        {
+            for (int i = fragments.Count - 1; i >= 0; i--)
+            {
+                var part = fragments[i];
+                float age = (tick - part.start) / (float)part.life;
+                if (age < 0) continue;
+                if (age >= 1)
+                {
+                    fragments.RemoveAt(i);
+                    continue;
+                }
+                bool streak = part.ink == Fx.CometFlare;
+                var position = part.origin + part.drift * (.12f + .88f * age * (2 - age));
+                if (!streak) position.Y += 55 * age * age;
+                float angle = part.angle + (streak ? 0 : age * part.spin);
+                int size = Mathf.RoundToInt(part.size * (1 - age * age));
+                float fade = Mathf.Clamp01((1 - age) * 3) * (reduceFlashes ? .48f : 1);
+                Layer(part.ink, position, size, streak ? size / 2 : size, angle, fade);
+            }
+        }
+
+        /// <summary>Combines a sharp central strike, a rotating hollow print and a longer spray of individual pieces.</summary>
+        private void Shatter(GardenEvent hit, int tick)
+        {
+            var (debris, chip) = hit.Enemy switch
+            {
+                "PetalPunk" or "VelvetSnaptrap" => (Fx.Petals, Fx.Petal),
+                GardenPatrol.Vinyl or "BrassBeetle" or "RivetSkimmer" => (Fx.Vinyl, Fx.Groove),
+                GardenPatrol.Tape or "RailBattery" or "SwitchDrone" => (Fx.Tape, Fx.Ribbon),
+                "NeonBat" or "CoilTurret" => (Fx.Bass, Fx.Groove),
+                "RibbonRay" or "VelvetJelly" => (Fx.Lava, Fx.Ribbon),
+                "MirrorSpider" or "GlassMoth" or "ShardObelisk" => (Fx.Glass, Fx.PrismChip),
+                _ => hit.Boss ? (Fx.Nova, Fx.PrismChip) : (Fx.Dust, Fx.Gold)
+            };
+            var center = hit.Position;
+            Burst(Fx.Ink, center, tick, 9, hit.Boss ? 260 : 126, -25);
+            if (!reduceFlashes) Burst(Fx.Flash, center, tick, 5, hit.Boss ? 172 : 74);
+            Burst(Fx.Aftershock, center, tick + 1, 15, hit.Boss ? 377 : 188, -48);
+            Burst(debris, center, tick + 3, 19, hit.Boss ? 315 : 155, 113);
+            Scatter(chip, center, tick, hit.Boss ? 21 : 9, hit.Boss ? 235 : 122);
+            if (!hit.Boss) return;
+            Burst(Fx.Spectrum, center, tick, 37, 496);
+            for (int i = 0; i < 3; i++)
+            {
+                var point = center + new Point(i == 1 ? 78 : -85, (i - 1) * 85);
+                int beat = tick + 5 + i * 6;
+                Burst(Fx.Nova, point, beat, 19, 188, -145);
+                Burst(Fx.Ink, point, beat, 9, 115);
+                Scatter(i == 1 ? Fx.Petal : Fx.Gold, point, beat, 7, 112);
+            }
+        }
+
+        /// <inheritdoc/>
+        public void Feedback(GardenEvent hit, int tick)
+        {
+            var point = hit.Position;
+            switch (hit.Cue)
+            {
+                case Cue.Fire:
+                    illustrated.Fire(tick);
+                    Burst(Artist == Heroine.GlamRock ? Fx.Zap : Artist == Heroine.DiscoQueen ? Fx.Twinkle : Fx.Crackle,
+                        point, tick, 5, 30);
+                    break;
+                case Cue.Bomb:
+                    Burst(Fx.Dust, point, tick, 6, 28);
+                    break;
+                case Cue.Impact:
+                    Burst(Artist == Heroine.DiscoQueen ? Fx.Twinkle : Artist == Heroine.SpaceRacer ? Fx.Crackle : Fx.Ink,
+                        point, tick, 9, 35);
+                    break;
+                case Cue.Terrain:
+                    Burst(Fx.Crackle, point, tick, 8, 42);
+                    break;
+                case Cue.Land:
+                    Burst(Artist == Heroine.DiscoQueen ? Fx.Bass : Artist == Heroine.SpaceRacer ? Fx.Glass : Fx.Pop,
+                        point, tick, 16, 131);
+                    Burst(Fx.Ink, point, tick, 8, 95);
+                    Scatter(Fx.Gold, point, tick, 6, 87);
+                    break;
+                case Cue.Burst:
+                    Shatter(hit, tick);
+                    break;
+                case Cue.Hurt:
+                    hurtTick = tick;
+                    if (screenShake) shakeUntil = tick + ShakeTicks;
+                    Burst(Fx.Hurt, point, tick, 17, 176, -45);
+                    Burst(Fx.Crackle, point, tick, 12, 198);
+                    break;
+                case Cue.PrismCycle:
+                    Burst(Fx.Twinkle, point, tick, 8, 64);
+                    break;
+                case Cue.Rescue:
+                case Cue.Power:
+                    Burst(Fx.Spectrum, point, tick, 17, 135);
+                    break;
+                case Cue.PrismRelease:
+                    if (hit.Source == nameof(PrismKind.SpectrumBreak)) SpectrumClear(point, tick);
+                    else Burst(Fx.Twinkle, point, tick, 10, 62);
+                    break;
+                case Cue.BossPhase:
+                    Burst(Fx.Sun, point, tick, 24, 240);
+                    break;
+            }
+        }
+
+        /// <summary>Leaves brief confetti at the last displayed positions of cleared seeds, capped for dense walls.</summary>
+        private void SpectrumClear(Point point, int tick)
+        {
+            Burst(Fx.Spectrum, point, tick, 28, 650);
+            int remaining = 48;
+            foreach (var pair in actors)
+            {
+                if (!(pair.Key is IShotView shot) || shot.Kind != ShotKind.Seed) continue;
+                var pos = shot.Position;
+                if (pos.X < 0 || pos.X > 1280 || pos.Y < 0 || pos.Y > 720) continue;
+                Burst(Fx.Dust, pos, tick, 10, 33);
+                if (--remaining == 0) break;
+            }
+        }
+
+        /// <summary>Fades secondary marks on the flight clock and hides any surplus pooled layers.</summary>
+        private void FinishEffects(int tick)
+        {
+            if (!railBand.enabled && tick < railEnd + 8 && tick >= railEnd && railEnd > 0)
+                Layer(Fx.Decay, new Point(railTip.X * .5f, railTip.Y), (int)railTip.X, 13, 0, (railEnd + 8 - tick) / 10f);
+            for (int i = bursts.Count - 1; i >= 0; i--)
+            {
+                var burst = bursts[i];
+                float age = (tick - burst.start) / (float)burst.life;
+                if (age < 0) continue;
+                if (age >= 1)
+                {
+                    bursts.RemoveAt(i);
+                    continue;
+                }
+                int span = Mathf.RoundToInt(burst.size * (1 - .65f * (1 - age) * (1 - age)));
+                float opacity = (1 - age * age) * (reduceFlashes ? .34f : 1);
+                if (burst.ink == Fx.Spectrum && burst.size > 200) opacity *= .52f;
+                Layer(burst.ink, burst.point, span, span, age * burst.turn, opacity);
+            }
+            DrawFragments(tick);
+            for (int i = usedLayers; i < layers.Count; i++) layers[i].enabled = false;
+        }
+    }
+}

@@ -4,6 +4,24 @@ using UnityEngine.InputSystem;
 
 namespace SpaceGirl
 {
+    /// <summary>Independent pointer holds and short presses, shared by the flight surface and input sampler.</summary>
+    internal sealed class TouchFlight
+    {
+        internal Vector2 Move;
+        internal bool Firing, Bombing, FireTap, BombTap, ReleaseTap, PauseTap;
+
+        /// <summary>Consumes edges while allowing the held buttons to keep firing.</summary>
+        internal void ClearTaps() => FireTap = BombTap = ReleaseTap = PauseTap = false;
+
+        /// <summary>Discards held input when a menu, focus loss or device switch interrupts flight.</summary>
+        internal void Reset()
+        {
+            Move = Vector2.zero;
+            Firing = Bombing = false;
+            ClearTaps();
+        }
+    }
+
     /// <summary>Frame-level controls owned by the host, alongside tick-level pilot commands.</summary>
     internal interface IGardenControls : IFlightInput, IDisposable
     {
@@ -29,12 +47,15 @@ namespace SpaceGirl
         private bool fireTap, bombTap, releaseTap, blockFire, blockBomb, blockRelease, blockPause;
         private readonly ControlBindings bindings;
         public IControlBindings Bindings => bindings;
-        public bool PausePressed => !blockPause && pause.WasPressedThisFrame();
+        private readonly TouchFlight touch;
+        private bool touchPause;
+        public bool PausePressed => touchPause || (!blockPause && pause.WasPressedThisFrame());
         public bool CapturePressed => capture.WasPressedThisFrame();
 
         /// <summary>Clones the gameplay action map so its lifetime is independent of menu input.</summary>
-        internal GardenInput(InputActionAsset asset, IBindingStore store = null)
+        internal GardenInput(InputActionAsset asset, IBindingStore store = null, TouchFlight screen = null)
         {
+            touch = screen ?? new TouchFlight();
             // Clone() regenerates binding IDs, which would invalidate saved overrides on the next launch.
             gameplay = InputActionMap.FromJson(asset.FindActionMap("Gameplay", true).ToJson())[0];
             bindings = new ControlBindings(gameplay, store);
@@ -62,6 +83,8 @@ namespace SpaceGirl
         public void LeaveFlight()
         {
             gameplay.Disable();
+            touch.Reset();
+            touchPause = false;
             fireTap = bombTap = releaseTap = false;
         }
 
@@ -72,17 +95,20 @@ namespace SpaceGirl
             blockBomb &= Held(bomb);
             blockRelease &= Held(release);
             blockPause &= Held(pause);
-            fireTap |= !blockFire && fire.WasPressedThisFrame();
-            bombTap |= !blockBomb && bomb.WasPressedThisFrame();
-            releaseTap |= !blockRelease && release.WasPressedThisFrame();
+            fireTap |= touch.FireTap || (!blockFire && fire.WasPressedThisFrame());
+            bombTap |= touch.BombTap || (!blockBomb && bomb.WasPressedThisFrame());
+            releaseTap |= touch.ReleaseTap || (!blockRelease && release.WasPressedThisFrame());
+            touchPause = touch.PauseTap;
+            touch.ClearTaps();
         }
 
         /// <inheritdoc/>
         public FlightCommand ReadTick(int tick)
         {
-            var axis = move.ReadValue<Vector2>();
+            var axis = touch.Move != Vector2.zero ? touch.Move : move.ReadValue<Vector2>();
             var command = new FlightCommand(new System.Numerics.Vector2(axis.x, -axis.y),
-                !blockFire && (fireTap || fire.IsPressed()), !blockBomb && (bombTap || bomb.IsPressed()),
+                touch.Firing || fireTap || (!blockFire && fire.IsPressed()),
+                touch.Bombing || bombTap || (!blockBomb && bomb.IsPressed()),
                 releaseTap);
             fireTap = bombTap = releaseTap = false;
             return command;

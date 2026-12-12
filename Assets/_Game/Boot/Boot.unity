@@ -320,11 +320,12 @@ MonoBehaviour:
     ring: {fileID: 21300000, guid: e93aaad6c5cf4f7ab1246fff153f43d3, type: 3}
     bonusStar: {fileID: 21300000, guid: 73388a2cab184de3854da22bf8e0eb16, type: 3}
     arc: {fileID: 21300000, guid: f2239fc274cb41b9818fca0dc94e7f8b, type: 3}
+    combatFX: {fileID: 2800000, guid: 68a4bea6da6a498cbdc11150a1d480ad, type: 3}
     impact: {fileID: 21300000, guid: fb5a8400e8a445dfba890113d0409d69, type: 3}
     unlit: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
     capeMaterial: {fileID: 2100000, guid: 9e2fc9f77ee54eb99167ec780fcb87bc, type: 2}
   clips:
-    groove: {fileID: 8300000, guid: fdb06fe030a3569da915bc77b05e265c, type: 3}
+    groove: {fileID: 8300000, guid: 55777891012042bc9f8691fa1b0deaed, type: 3}
     shot: {fileID: 8300000, guid: a934007c66e650dcaf2850e0ff01a5db, type: 3}
     bomb: {fileID: 8300000, guid: 9c023347148f5eb29ad95acf84c2d5a2, type: 3}
     impact: {fileID: 8300000, guid: 0880c7585ab65f7492d36ecdcc580987, type: 3}

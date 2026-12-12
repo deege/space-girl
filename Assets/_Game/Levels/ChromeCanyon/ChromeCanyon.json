@@ -85,7 +85,7 @@
   "waves": [
     {"id": "first-rivet", "tick": 40, "enemy": "RivetSkimmer", "attack": "fork", "y": 360, "speed": 155, "sway": 16, "firstVolley": 190, "repeat": 190, "lifetime": 650, "prism": true, "prismLocked": true},
     {"id": "rim-patrol", "tick": 620, "enemy": "RivetSkimmer", "attack": "aimed", "y": 258, "speed": 155, "sway": 16, "firstVolley": 190, "repeat": 190, "lifetime": 650},
-    {"id": "first-battery", "tick": 1120, "enemy": "RailBattery", "attack": "gap-ring", "y": 620, "speed": 105, "sway": 0, "firstVolley": 245, "repeat": 290, "lifetime": 820, "rooted": true},
+    {"id": "first-battery", "tick": 1120, "enemy": "RailBattery", "attack": "chrome-cutter", "y": 620, "speed": 105, "sway": 0, "firstVolley": 245, "repeat": 290, "lifetime": 820, "rooted": true},
     {"id": "amber-courier", "tick": 1670, "enemy": "RivetSkimmer", "attack": "fork", "y": 355, "speed": 155, "sway": 16, "firstVolley": 190, "repeat": 190, "lifetime": 650, "prism": true, "prismColor": "Sunburst"},
     {"id": "bridge-rivet", "tick": 2060, "enemy": "RivetSkimmer", "attack": "fork", "y": 224, "speed": 155, "sway": 16, "firstVolley": 190, "repeat": 190, "lifetime": 650},
     {"id": "bridge-battery", "tick": 2500, "enemy": "RailBattery", "attack": "gap-ring", "y": 620, "speed": 105, "sway": 0, "firstVolley": 245, "repeat": 290, "lifetime": 820, "rooted": true},
@@ -94,7 +94,7 @@
     {"id": "low-battery-b", "tick": 3625, "enemy": "RailBattery", "attack": "gap-ring", "y": 620, "risePixels": 190, "riseTicks": 150, "speed": 105, "sway": 0, "firstVolley": 245, "repeat": 290, "lifetime": 820, "rooted": true},
     {"id": "foundry-escort", "tick": 3990, "enemy": "RivetSkimmer", "attack": "fork", "y": 270, "speed": 155, "sway": 16, "firstVolley": 190, "repeat": 190, "lifetime": 650},
     {"id": "crossing-rivet", "tick": 4450, "enemy": "RivetSkimmer", "attack": "fork", "y": 455, "speed": 155, "sway": 16, "firstVolley": 190, "repeat": 190, "lifetime": 650},
-    {"id": "last-battery", "tick": 4740, "enemy": "RailBattery", "attack": "gap-ring", "y": 620, "speed": 105, "sway": 0, "firstVolley": 245, "repeat": 290, "lifetime": 820, "rooted": true},
+    {"id": "last-battery", "tick": 4740, "enemy": "RailBattery", "attack": "chrome-cutter", "y": 620, "speed": 105, "sway": 0, "firstVolley": 245, "repeat": 290, "lifetime": 820, "rooted": true},
     {"id": "brass-elevator-solo-1", "tick": 5550, "enemy": "BrassBeetle", "attack": "comet", "y": 516, "speed": 170, "sway": 65, "firstVolley": 150, "repeat": 180, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": 370, "riseTicks": 120, "health": 36},
     {"id": "brass-elevator-solo-2", "tick": 5820, "enemy": "BrassBeetle", "attack": "comet", "y": 188, "speed": 170, "sway": 65, "firstVolley": 150, "repeat": 180, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": -370, "riseTicks": 120, "health": 36},
     {"id": "brass-elevator-solo-4", "tick": 6360, "enemy": "RivetSkimmer", "attack": "fork", "y": 350, "speed": 170, "sway": 0, "firstVolley": 150, "repeat": 180, "lifetime": 710, "prism": true, "prismColor": "Power", "prismLocked": true},

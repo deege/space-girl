@@ -1,6 +1,10 @@
 Shader "Space Girl/Garden Flight Ink"
 {
-    Properties { _InkColor ("Surface color", Color) = (1,1,1,1) }
+    Properties
+    {
+        _InkColor ("Surface color", Color) = (1,1,1,1)
+        _HitTint ("Hit tint", Color) = (1,1,1,1)
+    }
     SubShader
     {
         Tags { "RenderPipeline" = "UniversalPipeline" "Queue" = "Transparent" }
@@ -16,6 +20,7 @@ Shader "Space Girl/Garden Flight Ink"
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _InkColor;
+                half4 _HitTint;
             CBUFFER_END
             struct Varyings
             {
@@ -39,7 +44,7 @@ Shader "Space Girl/Garden Flight Ink"
                 half3 fill = _InkColor.rgb * shade + half3(.025, .018, .048) * (1 - saturate(key));
                 half edge = smoothstep(.16, .3, abs(n.z));
                 half3 rim = lerp(half3(.026, .016, .045), half3(.16, .33, .38), smoothstep(.1,.8,n.y));
-                return half4(lerp(rim, fill, edge), 1);
+                return half4(lerp(rim, fill, edge) * _HitTint.rgb, 1);
             }
             ENDHLSL
         }

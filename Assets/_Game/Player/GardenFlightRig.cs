@@ -15,6 +15,7 @@ namespace SpaceGirl
         private static readonly Color32 Coral = new(233, 91, 70, 255);
         private static readonly Color32 Pink = new(226, 78, 143, 255);
         private static readonly int Tint = Shader.PropertyToID("_InkColor");
+        private static readonly int HitTint = Shader.PropertyToID("_HitTint");
         private readonly Transform root, head, hips, nearArm, farArm, nearKnee, farKnee;
         private readonly Mesh oval, rim, star;
         private readonly Material material;
@@ -95,8 +96,9 @@ namespace SpaceGirl
         }
 
         /// <summary>Samples the flight pose at the given tick and applies bank and visibility to the rig.</summary>
-        internal void Pose(int tick, float bank, bool visible)
+        internal void Pose(int tick, float bank, bool visible, Color hitTint)
         {
+            material.SetColor(HitTint, hitTint);
             root.gameObject.SetActive(visible);
             float beat = tick * .075f;
             float drift = Mathf.Sin(beat), follow = Mathf.Sin(beat - .75f);

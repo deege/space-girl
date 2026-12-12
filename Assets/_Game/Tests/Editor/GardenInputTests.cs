@@ -8,6 +8,50 @@ namespace SpaceGirl.Tests
     /// <summary>Exercises the imported gameplay map through synthetic Input System devices.</summary>
     internal sealed class GardenInputTests : InputTestFixture
     {
+        /// <summary>Checks the installed artwork against every default path and the portable pad controls.</summary>
+        [Test]
+        public void DeviceGlyphsCoverFlightAndMenus()
+        {
+            using var input = new GardenInput(AssetDatabase.LoadAssetAtPath<InputActionAsset>(
+                "Assets/_Game/Input/GardenControls.inputactions"));
+            foreach (var family in new[] { "xbox", "playstation4", "playstation5", "switch", "steamdeck", "generic" })
+            {
+                foreach (var row in input.Bindings.Rows)
+                    Assert.That(ControlGlyphs.Binding(row.Path, family), Is.Not.Null, family + row.Path);
+                foreach (string button in new[] { "buttonEast", "select", "rightStick", "rightTrigger", "leftShoulder",
+                             "leftStickPress", "rightStickPress", "dpad_horizontal", "dpad_vertical" })
+                    Assert.That(ControlGlyphs.Load(ControlGlyphs.Pad(family, button)), Is.Not.Null, family + button);
+            }
+            Assert.That(ControlGlyphs.Pad("playstation5", "buttonSouth"), Is.EqualTo("playstation_button_cross"));
+            Assert.That(ControlGlyphs.Pad("switch", "buttonSouth"), Is.EqualTo("switch_button_b"));
+            Assert.That(ControlGlyphs.Pad("steamdeck", "start"), Is.EqualTo("steamdeck_button_options"));
+        }
+
+        /// <summary>Combines an analog drag, continuous fire and brief taps without carrying holds across pause.</summary>
+        [Test]
+        public void TouchHoldsAndTapsSurviveUntilTick()
+        {
+            var screen = new TouchFlight();
+            using var input = new GardenInput(AssetDatabase.LoadAssetAtPath<InputActionAsset>(
+                "Assets/_Game/Input/GardenControls.inputactions"), screen: screen);
+            input.EnterFlight();
+            screen.Move = UnityEngine.Vector2.up;
+            screen.Firing = screen.BombTap = screen.ReleaseTap = true;
+            input.Sample();
+            input.Sample();
+            var first = input.ReadTick(0);
+            Assert.That(first.Movement.Y, Is.EqualTo(-1));
+            Assert.That(first.Fire && first.Bomb && first.Release, Is.True);
+            var next = input.ReadTick(1);
+            Assert.That(next.Fire && !next.Bomb && !next.Release, Is.True);
+            screen.PauseTap = true;
+            input.Sample();
+            Assert.That(input.PausePressed, Is.True);
+            input.LeaveFlight();
+            input.EnterFlight();
+            Assert.That(input.PausePressed || input.ReadTick(2).Fire, Is.False);
+        }
+
         /// <summary>Captures movement on each device, reconnects a gamepad and resets just the keyboard layout.</summary>
         [Test]
         public void MovementRebindsSurviveGamepadReplacementAndDeviceReset()

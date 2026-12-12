@@ -47,6 +47,85 @@ namespace SpaceGirl.Tests
             }
         }
 
+        /// <summary>Checks the temporary red hit, then a second bolt that scatters petals and clears the sprite layers.</summary>
+        [UnityTest]
+        public IEnumerator FirstHitTurnsEnemyRed()
+        {
+            if (!Application.isEditor) Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
+            yield return Choose("Play");
+            yield return Tap(false, Key.Enter, GamepadButton.South);
+            var game = Game.GetComponent<GardenGame>();
+            float previous = Time.captureDeltaTime;
+            try
+            {
+                Time.captureFramerate = GardenTuning.Hz;
+                while (game.FlightTick < 65) yield return null;
+                var flower = Game.transform.Find("Midnight Garden/PetalPunk").GetComponent<SpriteRenderer>();
+                Vector3 size = flower.transform.localScale;
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Z));
+                yield return null;
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                while (game.FlightTick < 140 && flower.color == Color.white) yield return null;
+                Assert.That(flower.color.g, Is.LessThan(.4f));
+                Assert.That(flower.transform.localScale.x, Is.LessThan(size.x));
+                Assert.That(flower.transform.localScale.y, Is.GreaterThan(size.y));
+                if (!Application.isBatchMode) SaveFrame("Garden-recoil");
+                int recovery = game.FlightTick.Value + 15;
+                while (game.FlightTick < recovery) yield return null;
+                Assert.That(flower.transform.localScale, Is.EqualTo(size));
+                Assert.That(flower.color, Is.EqualTo(Color.white));
+                if (!Application.isBatchMode) SaveFrame("Garden-restored");
+
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Z));
+                yield return null;
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                while (game.FlightTick < 205 && flower) yield return null;
+                Assert.That(flower == null, Is.True);
+                int explosion = game.FlightTick.Value;
+                while (game.FlightTick < explosion + 5) yield return null;
+                var layers = Game.GetComponentsInChildren<SpriteRenderer>().Where(s => s.name == "Combat FX").ToArray();
+                var ring = layers.Single(s => s.enabled && s.sprite.name == "Aftershock");
+                Assert.That(ring.bounds.size.x, Is.GreaterThan(1.2f));
+                var petals = layers.Where(s => s.enabled && s.sprite.name == "Petal").ToArray();
+                Assert.That(petals.Length, Is.GreaterThanOrEqualTo(5));
+                float spread = petals.Max(s => s.transform.localPosition.x) - petals.Min(s => s.transform.localPosition.x);
+                if (!Application.isBatchMode) SaveFrame("Garden-impact");
+                while (game.FlightTick < explosion + 14) yield return null;
+                petals = layers.Where(s => s.enabled && s.sprite.name == "Petal").ToArray();
+                Assert.That(petals.Max(s => s.transform.localPosition.x) - petals.Min(s => s.transform.localPosition.x),
+                    Is.GreaterThan(spread));
+                if (!Application.isBatchMode) SaveFrame("Garden-scatter");
+                while (game.FlightTick < explosion + 33) yield return null;
+                Assert.That(layers.Any(s => s.enabled && s.sprite.name == "Petal"), Is.False);
+            }
+            finally
+            {
+                Time.captureDeltaTime = previous;
+            }
+        }
+
+        /// <summary>Checks the stage's actual sprite assignments for both opening music formations.</summary>
+        [UnityTest]
+        public IEnumerator GardenMusicPatrolsUseTheirOwnArt()
+        {
+            if (!Application.isEditor) Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
+            yield return Choose("Play");
+            yield return Tap(false, Key.Enter, GamepadButton.South);
+            var game = Game.GetComponent<GardenGame>();
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Z, Key.X));
+            // Inspect the first record before it crosses the pilot's continuous fire.
+            foreach (var (arrival, enemy) in new[] { (432, GardenPatrol.Tape), (860, GardenPatrol.Vinyl) })
+            {
+                while (game.FlightTick < arrival) yield return null;
+                var actor = Game.transform.Find("Midnight Garden/" + enemy);
+                Assert.That(actor, Is.Not.Null, enemy);
+                Assert.That(actor.GetComponent<SpriteRenderer>().sprite.name, Is.EqualTo(enemy));
+                if (!Application.isBatchMode) SaveFrame("Garden-" + enemy);
+            }
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+            yield return null;
+        }
+
         /// <summary>Lets the opening enemies exhaust all hearts, then follows the default keyboard path home.</summary>
         [UnityTest]
         public IEnumerator KeyboardDefeatReturnsThroughStats()
@@ -84,6 +163,54 @@ namespace SpaceGirl.Tests
             yield return Tap(pad, Key.Enter, GamepadButton.South);
             Assert.That(Label("levelStats").isActiveAndEnabled, Is.True);
             Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo("Main Menu"));
+        }
+
+        /// <summary>Checks the friendly beam, battery warning, live strip and harmless fragments through Boot.</summary>
+        [UnityTest]
+        public IEnumerator ChromeCutterTelegraphsBeforeFiring()
+        {
+            if (!Application.isEditor) Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
+            slot.Current = StageEntry.Practice(3, PrismKind.StarLance).Checkpoint("chrome-canyon");
+            slot.Current.heroine = nameof(Heroine.SpaceRacer);
+            slot.Current.kittens = 2;
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            yield return PadChoose("Continue");
+            var host = Game.GetComponent<GardenGame>();
+            var world = Game.transform.Find("Midnight Garden");
+            var band = world.Find("Marked rail lane").GetComponent<SpriteRenderer>();
+            var core = world.Find("Railgun center").GetComponent<SpriteRenderer>();
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Z, Key.C));
+            bool beam = false, warning = false, live = false, decay = false;
+            while (host.FlightTick is int tick && tick < 1400 && !decay)
+            {
+                yield return null;
+                if (!beam && tick >= 24)
+                {
+                    Assert.That(world.Find("Prism effect").GetComponent<SpriteRenderer>().sprite.name, Is.EqualTo("Laser"));
+                    Assert.That(world.Find("Kitten bolt"), Is.Not.Null);
+                    if (!Application.isBatchMode) SaveFrame("Laser-Line");
+                    beam = true;
+                }
+                if (!warning && core.enabled && core.sprite.name == "Warning")
+                {
+                    if (!Application.isBatchMode) SaveFrame("Cutter-warning");
+                    warning = true;
+                }
+                if (!live && band.enabled && band.sprite.name == "Rail")
+                {
+                    Assert.That(warning, Is.True);
+                    Assert.That(band.bounds.size.y * 100, Is.EqualTo(2 * GardenTuning.RailHalfHeight).Within(.1f));
+                    if (!Application.isBatchMode) SaveFrame("Cutter-live");
+                    live = true;
+                }
+                if (live && !band.enabled)
+                {
+                    decay = world.GetComponentsInChildren<SpriteRenderer>().Any(m => m.enabled && m.sprite && m.sprite.name == "Decay");
+                    if (!Application.isBatchMode) SaveFrame("Cutter-decay");
+                }
+            }
+            Assert.That(beam && warning && live && decay, Is.True);
         }
 
         /// <summary>Flies the campaign by gamepad, reloads the Prism checkpoint, and checks the final clear and Practice kit.</summary>
@@ -241,7 +368,7 @@ namespace SpaceGirl.Tests
                 rescued |= notice.text == "KITTEN RESCUED";
                 if (city) released |= notice.text.StartsWith("SPECTRUM BREAK  +") && !notice.text.EndsWith("+0");
                 else released |= notice.text == (ocean ? "STARLANCE RELEASED" : "GROUNDWAVE RELEASED");
-                if (!dodged && rail.enabled && rail.color == Color.white &&
+                if (!dodged && arena.HasValue && rail.enabled && rail.color == Color.white &&
                     Mathf.Abs(pilot.position.y - rail.transform.position.y) > .18f)
                 {
                     dodged = true;

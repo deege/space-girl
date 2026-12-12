@@ -266,6 +266,7 @@ namespace SpaceGirl.Tests
                 yield return null;
                 yield return TapXbox(pad, hat: 5);
                 var focus = EventSystem.current.currentSelectedGameObject;
+                Assert.That(Glyphs(), Does.Contain("xbox_button_a"));
                 Assert.That(focus.GetComponentInChildren<Text>().text, Is.EqualTo("Practice"));
                 yield return TapXbox(pad, buttons: 1);
                 Assert.That(Label("title").text, Is.EqualTo("Practice"));
@@ -278,6 +279,10 @@ namespace SpaceGirl.Tests
                 yield return TapXbox(pad, buttons: 1);
                 Assert.That(Label("Confirm heroine").text, Does.EndWith("Glam Rock"));
                 yield return TapXbox(pad, buttons: 2);
+                Assert.That(Label("title").text, Is.EqualTo("Space Girl"));
+                yield return TapXbox(pad, buttons: 1);
+                Assert.That(Label("Confirm heroine").isActiveAndEnabled, Is.True);
+                SaveFrame("XboxRecord");
                 yield return TapXbox(pad, buttons: 1);
                 AssertFreshHud();
                 if (!Application.isEditor)
@@ -411,10 +416,11 @@ namespace SpaceGirl.Tests
             Assert.That(shoulder.localRotation, Is.EqualTo(paused));
         }
 
-        /// <summary>Takes the first aimed seed and checks the firing arm blinks with the sprite while the torso marker stays visible.</summary>
+        /// <summary>Checks the hit pose, synchronized red flash and recovery before the protection blink.</summary>
         [UnityTest]
         public IEnumerator FirstHitBlinksTheFlightRig()
         {
+            if (!Application.isEditor) Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
             var game = Game;
             var pilot = game.transform.Find("Midnight Garden/Space Girl");
             var arm = pilot.Find("Firing gesture").GetComponent<SpriteRenderer>();
@@ -426,16 +432,30 @@ namespace SpaceGirl.Tests
             AssertFreshHud();
             SaveFrame("Sunset-Garden");
 
-            bool sawBlink = false;
+            bool sawBlink = false, sawRed = false;
             float deadline = Time.realtimeSinceStartup + 15;
             while (Time.realtimeSinceStartup < deadline)
             {
                 yield return null;
                 if (FilledSlots(hearts) != 2) continue;
                 bool dim = sprite.color.a < 1;
-                Assert.That(arm.color.a, Is.EqualTo(sprite.color.a));
+                Assert.That(arm.color, Is.EqualTo(sprite.color));
                 Assert.That(hitbox.enabled && hitbox.gameObject.activeInHierarchy, Is.True);
-                if (sawBlink && !dim) yield break;
+                if (!sawRed && sprite.color.g < .4f)
+                {
+                    sawRed = true;
+                    Assert.That(sprite.color.r, Is.EqualTo(1));
+                    Assert.That(dim, Is.False);
+                    Assert.That(Quaternion.Angle(pilot.localRotation, Quaternion.identity), Is.GreaterThan(1f));
+                    if (!Application.isBatchMode) SaveFrame("Pilot-hit");
+                }
+                if (sawBlink && !dim)
+                {
+                    Assert.That(sawRed, Is.True);
+                    Assert.That(sprite.color, Is.EqualTo(Color.white));
+                    Assert.That(pilot.localRotation, Is.EqualTo(Quaternion.identity));
+                    yield break;
+                }
                 sawBlink |= dim;
             }
             Assert.Fail("Expected the heroine to blink and reappear after the first hit.");

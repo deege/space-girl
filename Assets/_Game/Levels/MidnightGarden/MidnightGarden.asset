@@ -17,7 +17,7 @@ MonoBehaviour:
   bossTitle: Solar Bloom
   timeline: {fileID: 4900000, guid: 41d2df84415c452da32cbd6d7aeeae28, type: 3}
   musicPlaylist:
-  - {fileID: 8300000, guid: fdb06fe030a3569da915bc77b05e265c, type: 3}
+  - {fileID: 8300000, guid: 2ce027dc57c0435eaf541e9385130392, type: 3}
   practicePower: 1
   practicePrism: 0
   scenery:
@@ -34,6 +34,8 @@ MonoBehaviour:
     island: {fileID: 21300000, guid: 73f37cb548fa4070b580ab3915ac582c, type: 3}
     distantPlanter: {fileID: 21300000, guid: e49612a3cf294e44891f9a306cb18c9c, type: 3}
     patrol: {fileID: 21300000, guid: d76f8e39ea8b4316bf9ec19801b7ef19, type: 3}
+    vinylFly: {fileID: 21300000, guid: e50f30be56f1489fb07c7f4eb2bce0fe, type: 3}
+    tapeWasp: {fileID: 21300000, guid: 3d422f1f33764922893edf1d95f70b8a, type: 3}
     flyer: {fileID: 21300000, guid: e0033a42042b4fb98aa2eecac5573bd5, type: 3}
     turret: {fileID: 21300000, guid: fa15a43e286d43e1bb4694a52613f1c1, type: 3}
     turretRest: {fileID: 21300000, guid: 1649dfcebb5a4b4c94b2a1f9bbe0c20e, type: 3}

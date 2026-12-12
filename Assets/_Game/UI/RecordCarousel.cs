@@ -18,7 +18,7 @@ namespace SpaceGirl
         private readonly RawImage[] sleeves = new RawImage[3];
         private readonly Vector2[] from = new Vector2[3];
         private readonly float[] fromSize = new float[3];
-        private RawImage vinyl, play;
+        private RawImage vinyl, play, playGlyph, backGlyph;
         private Text abilities, caption, back;
         private Image body, arm;
         private Font font;
@@ -86,13 +86,26 @@ namespace SpaceGirl
             play = Element<RawImage>(transform, "Play record", 540, 78, 0, -312);
             play.texture = art.playButton;
             play.raycastTarget = true;
-            caption = Label("Confirm heroine", 520, 33, 0, -312);
+            playGlyph = Element<RawImage>(transform, "Play control", 48, 48, -211, -312);
+            playGlyph.color = Navy;
+            caption = Label("Confirm heroine", 412, 33, 22, -312);
             caption.color = Navy;
             back = Label("Back to menu", 174, 24, -398, -312);
             back.text = text["record.back"];
             back.raycastTarget = true;
+            backGlyph = Element<RawImage>(transform, "Back control", 42, 42, -478, -312);
+            backGlyph.color = Cream;
             arm = Element<Image>(transform, "Fire preview", 216, 126, 405, -312);
             body = Element<Image>(transform, "Flight preview", 216, 126, 405, -312);
+        }
+
+        /// <summary>Shows the current menu controls without changing the record selection or pointer targets.</summary>
+        internal void SetPrompts(ControlPrompts prompts)
+        {
+            playGlyph.texture = ControlGlyphs.Load(prompts.MenuIcon());
+            playGlyph.enabled = playGlyph.texture;
+            backGlyph.texture = ControlGlyphs.Load(prompts.MenuIcon(true));
+            backGlyph.enabled = backGlyph.texture;
         }
 
         /// <summary>Scales the entire composition uniformly on shorter displays.</summary>

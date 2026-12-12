@@ -245,6 +245,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   controls: {fileID: -944628639613478452, guid: 448c36c9b6f0573ca940e0d8bf7d25fe, type: 3}
+  records: {fileID: 11400000, guid: 15ad405953024af4a3bbfe27338fe949, type: 2}
   backdrop: {fileID: 11400000, guid: d925eb8834774d7096fd5b491bde77f9, type: 2}
   art:
     flightInk: {fileID: 4800000, guid: a21db119ea104aa39eadfa923ff20437, type: 3}
@@ -296,6 +297,7 @@ MonoBehaviour:
     bomb: {fileID: 21300000, guid: 4ec8a94d15dd46699c3599c3c1c82a3d, type: 3}
     seed: {fileID: 21300000, guid: 67caca6c012a4b81984b5c46dd65debc, type: 3}
     ring: {fileID: 21300000, guid: e93aaad6c5cf4f7ab1246fff153f43d3, type: 3}
+    combatFX: {fileID: 2800000, guid: 68a4bea6da6a498cbdc11150a1d480ad, type: 3}
     impact: {fileID: 21300000, guid: fb5a8400e8a445dfba890113d0409d69, type: 3}
     unlit: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
     capeMaterial: {fileID: 2100000, guid: 9e2fc9f77ee54eb99167ec780fcb87bc, type: 2}

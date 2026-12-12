@@ -32,7 +32,7 @@ namespace SpaceGirl
         /// <summary>Sets the music level for flight or menu navigation.</summary>
         void Mix(bool inFlight);
 
-        /// <summary>Tunes the loop pitch to the active Garden section.</summary>
+        /// <summary>Varies the original Garden groove by section while preserving recorded songs at their native pitch.</summary>
         void Section(string id);
 
         /// <summary>Plays the one-shot assigned to a confirmed encounter cue.</summary>
@@ -124,7 +124,8 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void Section(string id) => music.pitch = id == "clearing" ? 1.06f :
+        public void Section(string id) => music.pitch = playlist.Length != 1 || music.clip != clips.groove ? 1f :
+            id == "clearing" ? 1.06f :
             id == "fissure" ? 1.04f : id == "canopy" ? 1.02f : 1;
 
         /// <inheritdoc/>

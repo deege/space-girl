@@ -14,11 +14,14 @@ namespace SpaceGirl
         internal Vector2 Position;
         internal int Age, Health, NextVolley, VolleyCount;
         internal int? LastVolleyAge;
+        internal int? LastHitAge;
+        internal float EchoAngle;
         internal readonly float Phase;
         public bool Rooted => Wave.rooted || Wave.enemy == "VelvetSnaptrap";
         public bool Boss => Wave.boss || Wave.enemy == "SolarBloom";
         public bool Soloist => Wave.soloist;
         public string Enemy => Wave.enemy;
+        public int TicksSinceHit => LastHitAge.HasValue ? Age - LastHitAge.Value : int.MaxValue;
         public bool InSecondPhase => Boss && Health <= MaxHealth / 2;
         public int TicksUntilVolley => NextVolley - Age;
         public int TicksSinceVolley => LastVolleyAge.HasValue ? Age - LastVolleyAge.Value : int.MaxValue;
@@ -46,7 +49,9 @@ namespace SpaceGirl
             // A boss must stay reachable until defeated, including waves that omit a hold point.
             int holdX = Wave.holdX > 0 ? Wave.holdX : Boss ? 1050 : 0;
             if (holdX > 0) Position.X = Math.Max(holdX, Position.X);
-            Position.Y = Wave.y + Wave.sway * (float)Math.Sin(Age / 45f + Phase);
+            // Records enter near the edge, cut across the lane and bank back to the same edge.
+            Position.Y = Wave.y + Wave.sway * (float)(Enemy == GardenPatrol.Vinyl
+                ? Math.Cos(Age / 42f) : Math.Sin(Age / 45f + Phase));
             if (Age < Wave.riseTicks)
             {
                 float remaining = 1f - (float)Age / Wave.riseTicks;
@@ -166,14 +171,19 @@ namespace SpaceGirl
         internal readonly Vector2 Position;
         internal readonly string Source;
         internal readonly int ScoreAwarded;
+        internal readonly string Enemy;
+        internal readonly bool Boss;
 
         /// <summary>Records a confirmed cue and its playfield location for presentation and replay.</summary>
-        internal GardenEvent(Cue cue, Vector2 position, string source, int scoreAwarded = 0)
+        internal GardenEvent(Cue cue, Vector2 position, string source, int scoreAwarded = 0,
+            string enemy = null, bool boss = false)
         {
             Cue = cue;
             Position = position;
             Source = source;
             ScoreAwarded = scoreAwarded;
+            Enemy = enemy;
+            Boss = boss;
         }
     }
 

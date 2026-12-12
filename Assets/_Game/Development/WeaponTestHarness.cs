@@ -17,6 +17,9 @@ namespace SpaceGirl
         private CampaignStage backdrop;
         [SerializeField, Tooltip("Heroine, kitten, projectile and effect sprites shared with Boot.")]
         private GardenArt art;
+        [SerializeField, Tooltip("Campaign flight and projectile artwork for the range.")]
+        private ShortGardenArt records;
+        private FlightCels album;
         private GardenInput input;
         private GardenField field;
         private WeaponTestPanel panel;
@@ -35,7 +38,8 @@ namespace SpaceGirl
             input = new GardenInput(controls);
             input.EnterFlight();
             field = new GardenField(GetComponent<Camera>(), art, backdrop.scenery);
-            panel = new WeaponTestPanel(transform, this);
+            album = new FlightCels(records, Heroine.GlamRock);
+            panel = new WeaponTestPanel(transform, this, input.Bindings);
             ResetRange();
         }
 
@@ -63,7 +67,7 @@ namespace SpaceGirl
             bank = 0;
             remainder = 0;
             last = "—";
-            field.BeginRun(null, backdrop.scenery);
+            field.BeginRun(null, backdrop.scenery, album);
         }
 
         /// <summary>Changes the next regular volley while preserving the remaining Prism stock.</summary>
@@ -148,6 +152,7 @@ namespace SpaceGirl
             panel?.Dispose();
             input?.Dispose();
             field?.Dispose();
+            album?.Dispose();
         }
     }
 }

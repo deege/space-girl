@@ -133,7 +133,7 @@ namespace SpaceGirl
             shortStageData = shortStage ? JsonUtility.FromJson<GardenStageData>(shortStage.text) : null;
             prismTestData = prismTest ? JsonUtility.FromJson<GardenStageData>(prismTest.text) : null;
             activeStage = stageData;
-            input = new GardenInput(controls, BindingStore);
+            input = new GardenInput(controls, BindingStore, menuView.Touch);
             menu = menuView;
             field = new GardenField(GetComponent<Camera>(), art, campaign[0].scenery);
             sound = new GardenAudio(gameObject, clips, AudioStore);

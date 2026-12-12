@@ -119,6 +119,7 @@ namespace SpaceGirl
             ScaleHud(hudPercent);
             if (records) records.Fit(frame.sizeDelta.y);
             FitPoster();
+            FitTouch();
         }
 
         /// <inheritdoc/>
@@ -165,7 +166,7 @@ namespace SpaceGirl
             }
             options.Add((text["menu.back"], back));
             string help = stages.Count == 0 ? text["practice.locked"] : text["practice.choose"];
-            Show(text["practice.select"], text["menu.practice"], message == null ? help : help + "\n" + message, back, options, settings: true);
+            Show(text["practice.select"], text["menu.practice"], message == null ? help : message + "\n" + help, back, options, settings: true);
         }
 
         /// <summary>Previews the stage preset and focuses Normal on the difficulty menu.</summary>
@@ -187,7 +188,7 @@ namespace SpaceGirl
         /// <inheritdoc/>
         public void Pause(Action resume, Action retry, Action mainMenu)
         {
-            Show(stageLabel.text, text["menu.paused"], ControlHelp(), resume,
+            Show(stageLabel.text, text["menu.paused"], text["menu.controls"], resume,
                 new (string, Action)[] { (text["menu.resume"], resume), (text["menu.retry"], retry), (text["menu.main"], mainMenu),
                     (text["menu.settings"], () => Settings(() => Pause(resume, retry, mainMenu))) });
             settingsButton = buttons[3].gameObject;
@@ -248,6 +249,7 @@ namespace SpaceGirl
             statLabels.gameObject.SetActive(showStats);
             overlay.gameObject.SetActive(true);
             hud.SetActive(false);
+            ShowTouch(false);
             kicker.text = eyebrow;
             title.fontSize = settings ? settingsTitleSize : titleSize;
             title.text = heading;
@@ -255,7 +257,6 @@ namespace SpaceGirl
             const float headingWidth = 790;
             if ((showStats || text.HasTranslations) && title.preferredWidth > headingWidth)
                 title.fontSize = Mathf.FloorToInt(title.fontSize * headingWidth / title.preferredWidth);
-            hint.text = help;
 
             if (buttons.Count == 0) buttons.Add(firstChoice);
             if (!main) ShowPoster(false);
@@ -274,6 +275,7 @@ namespace SpaceGirl
                     () => { if (Time.frameCount > menuFrame) cancel?.Invoke(); });
             }
             if (main) ShowPoster(true);
+            prompts.Show(help);
             LayoutRebuilder.ForceRebuildLayoutImmediate(card);
             navigation.SetSelectedGameObject(buttons[focus].gameObject);
         }
@@ -290,6 +292,7 @@ namespace SpaceGirl
         {
             overlay.gameObject.SetActive(false);
             if (!records) records = RecordCarousel.Create(frame, art, title.font, text);
+            records.SetPrompts(prompts);
             records.Fit(frame.sizeDelta.y);
             records.Open(albums, start, back);
             navigation.SetSelectedGameObject(records.gameObject);
@@ -302,6 +305,7 @@ namespace SpaceGirl
             navigation.SetSelectedGameObject(null);
             overlay.gameObject.SetActive(false);
             hud.SetActive(true);
+            ShowTouch(prompts.Touch);
             ShowNotice("");
         }
 

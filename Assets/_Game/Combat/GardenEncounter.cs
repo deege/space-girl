@@ -371,11 +371,16 @@ namespace SpaceGirl
                 flower.Fly();
                 if (Overlaps(flower.Position, Torso, flower.Radius + TorsoRadius))
                     Hurt(flower.Wave.id);
-                bool rail = flower.Wave.attack == "rail-salvo";
-                if (rail && flower.TicksUntilVolley == GardenTuning.RailChargeTicks) flower.RailLaneY = Torso.Y;
+                bool cutter = flower.Wave.attack == "chrome-cutter";
+                bool rail = cutter || flower.Wave.attack == "rail-salvo";
+                if (rail && flower.TicksUntilVolley == GardenTuning.RailChargeTicks)
+                    flower.RailLaneY = cutter ? flower.Position.Y : Torso.Y;
                 if (rail && flower.TicksSinceVolley == GardenTuning.RailLiveTicks) flower.RailLaneY = null;
                 if (flower.Wave.attack == "pollen" && flower.TicksSinceVolley == 22)
                     PollenFan(flower, 6);
+                // Repeat the original bearing so one deliberate dodge clears both beats.
+                if (flower.Wave.attack == "echo" && flower.TicksSinceVolley == 24)
+                    Seed(flower, flower.EchoAngle, 295);
                 if (flower.TicksUntilVolley != 0)
                 {
                     if (flower.RailLive) HitRail(flower);
@@ -383,14 +388,14 @@ namespace SpaceGirl
                 }
                 flower.LastVolleyAge = flower.Age;
                 int interval = flower.Boss && !flower.Solar ? (flower.InSecondPhase ? 95 : 135) : flower.Wave.repeat;
-                flower.NextVolley += VolleyInterval(interval);
+                flower.NextVolley = interval > 0 ? flower.Age + VolleyInterval(interval) : int.MaxValue;
                 var aim = Torso - flower.Position;
                 if (aim.LengthSquared() < 1) aim = -Vector2.UnitX;
                 float angle = (float)Math.Atan2(aim.Y, aim.X);
                 if (rail)
                 {
                     HitRail(flower);
-                    int lanes = flower.InSecondPhase ? 3 : 1;
+                    int lanes = cutter ? 0 : flower.InSecondPhase ? 3 : 1;
                     for (int lane = -lanes; lane <= lanes; lane++)
                     {
                         if (lane == 0) continue;
@@ -423,6 +428,11 @@ namespace SpaceGirl
                 }
                 else if (flower.Wave.attack == "lane-shot")
                     shots.Add(new Shot(ShotKind.Seed, flower.Position, new Vector2(-285, 0), 1, flower.Wave.id));
+                else if (flower.Wave.attack == "echo")
+                {
+                    flower.EchoAngle = angle;
+                    Seed(flower, angle, 295);
+                }
                 else if (flower.Wave.attack == "fork")
                 {
                     Seed(flower, angle - .31f, 205);
@@ -435,7 +445,7 @@ namespace SpaceGirl
             flowers.RemoveAll(f => !f.Boss && (f.Age >= f.Wave.lifetime || f.Position.X < -60));
         }
 
-        /// <summary>Checks the torso against the horizontal strip the Warden marked before firing.</summary>
+        /// <summary>Checks the torso against the horizontal strip the emitter marked before firing.</summary>
         private void HitRail(Flower warden)
         {
             if (warden.RailLaneY is float y && Torso.X - TorsoRadius <= warden.RailMuzzleX &&
@@ -698,7 +708,7 @@ namespace SpaceGirl
                 float radius = flower.Radius + (landed ? 55 : 5);
                 if (shot.Kind == ShotKind.Groundwave) radius += 26;
                 if (!Overlaps(shot.Position, flower.Position, radius)) continue;
-                Damage(flower, shot.Damage);
+                Damage(flower, shot.Damage, landed ? flower.Position : shot.Position);
                 if (shot.DischargeId != 0 && successfulDischarges.Add(shot.DischargeId))
                 {
                     if (bomb) accuracy.bombHits++;
@@ -713,15 +723,16 @@ namespace SpaceGirl
         }
 
         /// <summary>Applies flower damage, emits phase or defeat cues, and grants the score and authored drop.</summary>
-        private void Damage(Flower flower, int damage)
+        private void Damage(Flower flower, int damage, Vector2? contact = null)
         {
             bool phaseOne = flower.Boss && flower.Health > flower.MaxHealth / 2;
             flower.Health -= damage;
             if (flower.Health > 0)
             {
+                flower.LastHitAge = flower.Age;
                 if (phaseOne && flower.Health <= flower.MaxHealth / 2)
                     CueAt(Cue.BossPhase, flower.Position, flower.Wave.phaseTitle ?? "Solar Bloom opens");
-                CueAt(Cue.Impact, flower.Position, flower.Wave.id);
+                CueAt(Cue.Impact, contact ?? flower.Position, flower.Wave.id);
                 return;
             }
             defeated++;
@@ -735,7 +746,8 @@ namespace SpaceGirl
                 prismContacts.Clear();
                 lastPrismCycleTick = -1;
             }
-            CueAt(Cue.Burst, flower.Position, flower.Wave.id);
+            events.Add(new GardenEvent(Cue.Burst, flower.Position, flower.Wave.id,
+                enemy: flower.Enemy, boss: flower.Boss));
         }
 
         /// <summary>Drifts the current Prism and awards its visible face on contact with the torso.</summary>

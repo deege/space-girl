@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace SpaceGirl.Editor
 {
-    /// <summary>Stages a one-level bootstrap and audits the assets in the local development player.</summary>
+    /// <summary>Stages a one-level bootstrap and audits its dependencies and packed assets.</summary>
     internal static class DemoPlaytestBuild
     {
         private const string Boot = "Assets/_Game/Boot/Boot.unity";
@@ -32,6 +32,27 @@ namespace SpaceGirl.Editor
         [MenuItem("Space Girl/Build Selected Stage macOS Demo")]
         public static void BuildMac()
         {
+            BuildSelectedStage((staged, id, audit) =>
+            {
+                string directory = Path.Combine("Builds", "Demo", id);
+                Directory.CreateDirectory(directory);
+                string app = Path.GetFullPath(Path.Combine(directory, "Space Girl Demo.app"));
+                var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+                {
+                    scenes = new[] { staged },
+                    locationPathName = app,
+                    target = BuildTarget.StandaloneOSX,
+                    options = BuildOptions.Development | BuildOptions.DetailedBuildReport
+                });
+                if (report.summary.result != BuildResult.Succeeded)
+                    throw new InvalidOperationException($"Demo build ended with {report.summary.result}.");
+                WriteReceipt(report, app, Path.Combine(directory, "packed-assets.tsv"), id, audit);
+            });
+        }
+
+        /// <summary>Keeps the audited temporary scene alive for all targets in one build.</summary>
+        internal static void BuildSelectedStage(Action<string, string, Action<IEnumerable<string>>> build)
+        {
             var stage = Selection.activeObject as CampaignStage;
             string id = ReadArgument("-sg-demo-stage") ?? (stage ? stage.stageId : null);
             if (string.IsNullOrWhiteSpace(id))
@@ -47,19 +68,7 @@ namespace SpaceGirl.Editor
                 var content = ConfigureScene(staged, id);
                 AuditDependencies(AssetDatabase.GetDependencies(staged, true), content);
 
-                string directory = Path.Combine("Builds", "Demo", id);
-                Directory.CreateDirectory(directory);
-                string app = Path.GetFullPath(Path.Combine(directory, "Space Girl Demo.app"));
-                var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
-                {
-                    scenes = new[] { staged },
-                    locationPathName = app,
-                    target = BuildTarget.StandaloneOSX,
-                    options = BuildOptions.Development | BuildOptions.DetailedBuildReport
-                });
-                if (report.summary.result != BuildResult.Succeeded)
-                    throw new InvalidOperationException($"Demo build ended with {report.summary.result}.");
-                WriteReceipt(report, app, directory, id, content);
+                build(staged, id, paths => AuditDependencies(paths, content));
             }
             finally
             {
@@ -120,25 +129,25 @@ namespace SpaceGirl.Editor
                     $"Unexpected: {string.Join(", ", leaked)}.");
         }
 
-        /// <summary>Audits packed and loose output and writes a per-asset size receipt beside the app.</summary>
-        private static void WriteReceipt(BuildReport report, string app, string directory, string id,
-            (string[] required, string[] forbiddenRoots) content)
+        /// <summary>Records installed size and packed assets, applying the content audit for a demo.</summary>
+        internal static void WriteReceipt(BuildReport report, string player, string receipt, string id,
+            Action<IEnumerable<string>> audit)
         {
             var assets = report.packedAssets.SelectMany(bundle => bundle.contents)
                 .Where(asset => !string.IsNullOrEmpty(asset.sourceAssetPath))
                 .GroupBy(asset => asset.sourceAssetPath)
                 .Select(group => (path: group.Key, bytes: group.Sum(asset => (long)asset.packedSize)))
                 .OrderByDescending(item => item.bytes).ThenBy(item => item.path, StringComparer.Ordinal).ToArray();
-            AuditDependencies(assets.Select(item => item.path), content);
-            var files = Directory.EnumerateFiles(app, "*", SearchOption.AllDirectories).ToArray();
-            if (files.Any(path => path.Contains("/StreamingAssets/", StringComparison.Ordinal)))
+            audit?.Invoke(assets.Select(item => item.path));
+            var files = Directory.EnumerateFiles(player, "*", SearchOption.AllDirectories).ToArray();
+            if (audit != null && files.Any(path => path.Replace('\\', '/').Contains("/StreamingAssets/", StringComparison.Ordinal)))
                 throw new InvalidOperationException("A loose StreamingAssets file was copied into the demo.");
             long installed = files.Sum(path => new FileInfo(path).Length);
             string revision = ReadArgument("-sg-source-revision") ?? "local checkout";
-            File.WriteAllLines(Path.Combine(directory, "packed-assets.tsv"),
+            File.WriteAllLines(receipt,
                 new[] { $"stage\t{id}", $"revision\t{revision}", $"installation-bytes\t{installed}", "packed-bytes\tasset" }
                     .Concat(assets.Select(item => $"{item.bytes}\t{item.path}")));
-            Debug.Log($"Demo {id} passed content audit at {app} ({installed:N0} installed bytes).");
+            Debug.Log($"Built {id} at {player} ({installed:N0} installed bytes).");
         }
 
         /// <summary>Reads one optional value immediately following its batch build flag.</summary>
