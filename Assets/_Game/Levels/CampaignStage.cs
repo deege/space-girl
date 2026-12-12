@@ -42,6 +42,8 @@ namespace SpaceGirl
         [Tooltip("Airborne enemy, attacking and resting turret, and boss sprites.")] public Sprite flyer, turret, turretRest, boss;
         [Tooltip("Light enemy that flies in staggered patrols and fires along its lane.")] public Sprite patrol;
         [Tooltip("Optional boss sprite displayed at half health.")] public Sprite bossPhaseTwo;
+        [Tooltip("Rotating rays behind Solar Bloom.")] public Sprite solarCorona;
+        [Tooltip("Marks the opening in the next solar wave.")] public Sprite solarGate;
         [Tooltip("Optional ordered scenery panels indexed by section ID.")] public GardenPanorama[] panoramas;
     }
 }

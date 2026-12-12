@@ -40,6 +40,9 @@ namespace SpaceGirl
     {
         string Enemy { get; }
         bool Boss { get; }
+        bool Solar { get; }
+        int Radius { get; }
+        int? SolarGap { get; }
         bool Rooted { get; }
         bool InSecondPhase { get; }
         float? RailLaneY { get; }

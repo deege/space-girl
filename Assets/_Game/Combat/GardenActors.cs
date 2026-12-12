@@ -12,7 +12,7 @@ namespace SpaceGirl
         public float RailMuzzleX => Position.X - 44;
         Vector2 IGardenActorView.Position => Position;
         internal Vector2 Position;
-        internal int Age, Health, NextVolley;
+        internal int Age, Health, NextVolley, VolleyCount;
         internal int? LastVolleyAge;
         internal readonly float Phase;
         public bool Rooted => Wave.rooted || Wave.enemy == "VelvetSnaptrap";
@@ -21,7 +21,9 @@ namespace SpaceGirl
         public bool InSecondPhase => Boss && Health <= MaxHealth / 2;
         public int TicksUntilVolley => NextVolley - Age;
         public int TicksSinceVolley => LastVolleyAge.HasValue ? Age - LastVolleyAge.Value : int.MaxValue;
-        internal int Radius => Boss ? 86 : Rooted ? 34 : 22;
+        public bool Solar => Wave.attack == "solar-fan";
+        public int Radius => Solar ? (InSecondPhase ? 202 : 182) : Boss ? 86 : Rooted ? 34 : 22;
+        public int? SolarGap => Solar && VolleyCount % 2 == 0 ? (VolleyCount % 4 == 0 ? 274 : 446) : (int?)null;
         internal int MaxHealth { get; }
 
         /// <summary>Places a flower on its entry lane and initializes health and the first volley from its wave.</summary>
@@ -113,15 +115,16 @@ namespace SpaceGirl
         internal readonly int DischargeId;
         internal readonly string Source;
         internal Vector2 Position, Velocity;
-        internal int Bounces;
+        internal int Bounces, SpreadTicks;
         Vector2 IGardenActorView.Position => Position;
         Vector2 IShotView.Velocity => Velocity;
-        internal readonly HashSet<Flower> HitTargets = new HashSet<Flower>();
+        internal readonly HashSet<Flower> HitTargets;
 
         /// <summary>Creates a projectile with its origin, damage, and optional player weapon discharge ID.</summary>
         internal Shot(ShotKind kind, Vector2 position, Vector2 velocity, int damage, string source, int dischargeId = 0)
         {
             Kind = kind;
+            if (kind == ShotKind.Groundwave || kind == ShotKind.Lance) HitTargets = new HashSet<Flower>();
             Position = position;
             Velocity = velocity;
             Damage = damage;

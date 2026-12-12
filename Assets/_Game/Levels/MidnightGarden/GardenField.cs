@@ -355,9 +355,8 @@ namespace SpaceGirl
                     if (flower.RailLaneY is float y) DrawRail(flower, y);
                     bool broken = flower.InSecondPhase && theme.bossPhaseTwo;
                     mark.sprite = broken ? theme.bossPhaseTwo : sprite ? sprite : square;
-                    if (flower.Enemy == "SolarBloom")
-                        mark.transform.localRotation = Quaternion.Euler(0, 0, (broken ? 8 : 4) * Mathf.Sin(run.Tick * .05f));
-                    Size(mark, 190, 190, flower.InSecondPhase ? 1.12f : 1);
+                    if (flower.Solar) DrawSolarBloom(mark, flower, run.Tick, tell);
+                    else Size(mark, 190, 190, flower.InSecondPhase ? 1.12f : 1);
                     mark.color = flower.InSecondPhase && !broken ? new Color32(255, 210, 168, 255) : Color.white;
                 }
                 else if (flower.Rooted) mark.sprite = sprite ? sprite : square;
@@ -579,6 +578,28 @@ namespace SpaceGirl
             mark.sortingOrder = order;
             Size(mark, w, h);
             return mark;
+        }
+
+        /// <summary>Spins the outer rays independently and marks the next safe lane before the wave launches.</summary>
+        private void DrawSolarBloom(SpriteRenderer face, IFlowerView bloom, int tick, float charge)
+        {
+            int diameter = Mathf.RoundToInt(bloom.Radius * 2.25f);
+            Size(face, diameter, diameter);
+            face.transform.localRotation = Quaternion.Euler(0, 0, (bloom.InSecondPhase ? 8 : 4) * Mathf.Sin(tick * .05f));
+            if (theme.solarCorona)
+            {
+                var rays = Actor("solar-rays", "Solar corona", theme.solarCorona, 512, 512, 9, Color.white);
+                rays.transform.localPosition = face.transform.localPosition;
+                rays.transform.localRotation = Quaternion.Euler(0, 0, tick * (bloom.InSecondPhase ? -.6f : .35f));
+                int span = bloom.InSecondPhase ? 540 : 510;
+                Size(rays, span, span, 1 + .045f * charge);
+            }
+            if (theme.solarGate && bloom.SolarGap is int gap && bloom.TicksUntilVolley <= 42)
+            {
+                var gate = Actor("solar-gap", "Solar wave opening", theme.solarGate, 48, 84, 29, Color.white);
+                gate.transform.localPosition = At(bloom.Position.X - 222, gap);
+                Size(gate, 48, 84, 1 - .22f * charge);
+            }
         }
 
         /// <summary>Scales a sprite to its target dimensions in playfield pixels.</summary>

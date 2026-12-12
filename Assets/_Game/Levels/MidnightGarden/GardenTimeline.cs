@@ -42,18 +42,19 @@ namespace SpaceGirl
         internal const string Enemy = "Patrol";
         public string id;
         public int tick, spacing, speed, sway;
+        public string attack;
         public int[] lanes;
 
-        /// <summary>Schedules one lane-firing enemy per position in the formation.</summary>
+        /// <summary>Schedules one enemy per position in the formation.</summary>
         internal IEnumerable<Wave> Members()
         {
             if (lanes == null) yield break;
             for (int index = 0; index < lanes.Length; index++)
                 yield return new Wave
                 {
-                    id = $"{id}-{index + 1}", enemy = Enemy, attack = "lane-shot",
+                    id = $"{id}-{index + 1}", enemy = Enemy, attack = string.IsNullOrEmpty(attack) ? "lane-shot" : attack,
                     tick = tick + index * spacing, y = lanes[index], speed = speed, sway = sway,
-                    health = 12, firstVolley = 95, repeat = 155, lifetime = int.MaxValue
+                    health = 12, firstVolley = 95, repeat = attack == "pollen" ? 115 : 155, lifetime = int.MaxValue
                 };
         }
     }

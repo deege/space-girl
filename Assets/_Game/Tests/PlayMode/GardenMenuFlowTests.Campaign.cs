@@ -46,7 +46,14 @@ namespace SpaceGirl.Tests
                 Assert.That(pilot.sprite.name, Does.StartWith("GlamRock-"));
                 if (previousHud != null) Assert.That(FlightCounters(), Is.EqualTo(previousHud));
                 SaveFrame(track.stageId);
-                yield return FlyWithGamepad(Game.GetComponent<GardenGame>(), track, track.stageId == "chrome-canyon");
+                // Deliver one controller sample per simulation tick, even when a screenshot stalls rendering.
+                float previousInterval = Time.captureDeltaTime;
+                try
+                {
+                    Time.captureFramerate = GardenTuning.Hz;
+                    yield return FlyWithGamepad(Game.GetComponent<GardenGame>(), track, track.stageId == "chrome-canyon");
+                }
+                finally { Time.captureDeltaTime = previousInterval; }
                 Assert.That(Label("title").text, Is.EqualTo(names[index]));
                 Assert.That(Label("kicker").text, Is.EqualTo(final ? "CAMPAIGN CLEAR" : "LEVEL CLEAR"));
                 var levelRows = Label("levelStats").text.Split('\n');
@@ -101,7 +108,7 @@ namespace SpaceGirl.Tests
             bool released = false, dodged = false, rescued = false, sawPatrol = false;
             bool firstRailTell = false, armedRailTell = false;
             int index = -1, gardenCapture = 0;
-            int[] sectionTicks = { 600, 3800, 7100, 10800, 14100, 14700 };
+            int[] sectionTicks = { 600, 3800, 7100, 10800, 13150, 14100, 14700, 14930, 15150 };
             while (game.FlightTick is int tick)
             {
                 Assert.That(tick, Is.LessThan(20000), track.stageId);
@@ -168,7 +175,10 @@ namespace SpaceGirl.Tests
             }
             Assert.That(sawPatrol, Is.True, track.stageId);
             if (city)
-                Assert.That(rescued && released, Is.True, "Rescue the kitten and convert a volley with the gamepad.");
+            {
+                Assert.That(rescued, Is.True, "Rescue the kitten with the gamepad.");
+                Assert.That(released, Is.True, "Convert a volley with the gamepad.");
+            }
             if (ocean)
                 Assert.That(released, Is.True, "The gamepad north button must release a Star Lance.");
             if (!canyon) yield break;

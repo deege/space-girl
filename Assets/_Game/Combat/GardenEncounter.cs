@@ -366,13 +366,15 @@ namespace SpaceGirl
                 bool rail = flower.Wave.attack == "rail-salvo";
                 if (rail && flower.TicksUntilVolley == GardenTuning.RailChargeTicks) flower.RailLaneY = Torso.Y;
                 if (rail && flower.TicksSinceVolley == GardenTuning.RailLiveTicks) flower.RailLaneY = null;
+                if (flower.Wave.attack == "pollen" && flower.TicksSinceVolley == 22)
+                    PollenFan(flower, 6);
                 if (flower.TicksUntilVolley != 0)
                 {
                     if (flower.RailLive) HitRail(flower);
                     continue;
                 }
                 flower.LastVolleyAge = flower.Age;
-                int interval = flower.Boss ? (flower.InSecondPhase ? 95 : 135) : flower.Wave.repeat;
+                int interval = flower.Boss && !flower.Solar ? (flower.InSecondPhase ? 95 : 135) : flower.Wave.repeat;
                 flower.NextVolley += VolleyInterval(interval);
                 var aim = Torso - flower.Position;
                 if (aim.LengthSquared() < 1) aim = -Vector2.UnitX;
@@ -391,6 +393,9 @@ namespace SpaceGirl
                 else if (flower.Wave.attack == "tide-wall") TideVolley(flower);
                 else if (flower.Wave.attack == "diamond-bloom") DiamondVolley(flower);
                 else if (flower.Wave.attack == "split-coil") CoilVolley(flower);
+                else if (flower.Solar) SolarVolley(flower);
+                else if (flower.Wave.attack == "pollen")
+                    PollenFan(flower, 0);
                 else if (flower.Boss)
                 {
                     int rays = flower.Health <= flower.MaxHealth / 2 ? 4 : 2;
@@ -490,6 +495,52 @@ namespace SpaceGirl
             }
         }
 
+        /// <summary>Pairs two seven-seed fans, with the second flight offset slightly toward the center.</summary>
+        private void PollenFan(Flower flower, int offset)
+        {
+            if (flower.Position.X < 0) return;
+            int bend = flower.Position.Y < 360 ? offset : -offset;
+            for (int lane = -3; lane <= 3; lane++)
+                shots.Add(new Shot(ShotKind.Seed, flower.Position, new Vector2(-236, lane * 30 + bend), 1, flower.Wave.id));
+        }
+
+        /// <summary>Alternates scalloped waves with expanding rosettes above and below the center lane.</summary>
+        private void SolarVolley(Flower bloom)
+        {
+            float x = bloom.Position.X - 110;
+            if (bloom.SolarGap is int gap)
+            {
+                int halfGap = bloom.InSecondPhase ? 51 : 69;
+                for (int y = 8; y < 720; y += 22)
+                {
+                    if (Math.Abs(y - gap) <= halfGap) continue;
+                    float curl = 32 * (float)Math.Cos((y - gap) * Math.PI / 110);
+                    shots.Add(new Shot(ShotKind.Seed, new Vector2(x + curl, y),
+                        new Vector2(-228, 0), 1, bloom.Wave.id));
+                }
+            }
+            else
+            {
+                int petals = bloom.InSecondPhase ? 28 : 18;
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    var origin = new Vector2(x, bloom.Wave.y + side * 156);
+                    for (int petal = 0; petal < petals; petal++)
+                    {
+                        double angle = petal * Math.PI * 2 / petals + side * bloom.VolleyCount * .29;
+                        float radius = bloom.InSecondPhase ? 65 + 18 * (float)Math.Cos(5 * angle) : 60;
+                        var drift = new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle)) * radius;
+                        shots.Add(new Shot(ShotKind.Seed, origin, drift - new Vector2(228, 0), 1, bloom.Wave.id)
+                        {
+                            // Stop the petals spreading before they close the center lane at the left edge.
+                            SpreadTicks = 86
+                        });
+                    }
+                }
+            }
+            bloom.VolleyCount++;
+        }
+
         /// <summary>Sends a curtain of seeds with an opening that shifts between volleys and narrows in phase two.</summary>
         private void TideVolley(Flower ray)
         {
@@ -519,6 +570,7 @@ namespace SpaceGirl
                 if (shot.Kind == ShotKind.Bomb) shot.Velocity.Y += 650f / GardenTuning.Hz;
                 bool slow = shot.Kind == ShotKind.Seed && Tick < slowUntil;
                 shot.Position += shot.Velocity * (slow ? .35f : 1f) / GardenTuning.Hz;
+                if (shot.SpreadTicks > 0 && --shot.SpreadTicks == 0) shot.Velocity = new Vector2(-228, 0);
                 if (Heroine == Heroine.DiscoQueen && shot.Kind == ShotKind.Bomb &&
                     shot.Position.Y >= Ground && shot.Bounces < 2)
                 {
@@ -586,7 +638,7 @@ namespace SpaceGirl
             {
                 var flower = flowers[i];
                 if (shot.Kind == ShotKind.Groundwave && !flower.Rooted) continue;
-                if (shot.HitTargets.Contains(flower)) continue;
+                if (shot.HitTargets?.Contains(flower) == true) continue;
                 float radius = flower.Radius + (landed ? 55 : 5);
                 if (shot.Kind == ShotKind.Groundwave) radius += 26;
                 if (!Overlaps(shot.Position, flower.Position, radius)) continue;

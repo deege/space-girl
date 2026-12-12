@@ -47,17 +47,19 @@ Open `Assets/_Game/Development/WeaponTest.unity` and press Play. Use the Game vi
 
 ## Enemy formations
 
-Each campaign timeline has a `patrols` track alongside its hand-placed enemies. A patrol's `tick` starts the formation, `lanes` lists entry heights measured in pixels from the top of the playfield, and `spacing` sets the delay between members in 60 Hz ticks. The list order determines who enters first. Each member fires along its own lane and takes one direct Power 1 bolt to defeat. Campaign and Practice share these formations.
+Each campaign timeline has a `patrols` track alongside its hand-placed enemies. A patrol's `tick` starts the formation, `lanes` lists entry heights measured in pixels from the top of the playfield, and `spacing` sets the delay between members in 60 Hz ticks. The list order determines who enters first. Each member takes one direct Power 1 bolt to defeat. Most fire down their lane. Midnight Garden adds 17 formations of Lantern Midges that fire paired seven-seed fans. Destroy them early to keep the screen clear. Campaign and Practice share these formations.
 
 | Stage | Patrol enemy | All enemy arrivals per minute before the boss |
 | --- | --- | ---: |
-| Midnight Garden | Lantern Midge | 31 |
-| Chrome Canyon | Copper Hornet | 41 |
-| The Sky Is an Ocean | Kite Eel | 64 |
-| The Electric City | Arc Cicada | 73 |
-| Inside the Prism | Splinter Wasp | 98 |
+| Midnight Garden | Lantern Midge | 40.7 |
+| Chrome Canyon | Copper Hornet | 41.2 |
+| The Sky Is an Ocean | Kite Eel | 64.3 |
+| The Electric City | Arc Cicada | 72.5 |
+| Inside the Prism | Splinter Wasp | 98.1 |
 
-The five-stage desktop controller run cleared in 9:04 with 275 defeats and two hearts remaining. On the recorded Garden route, the longest pre-boss stretch without a visible enemy fell from 30.6 to 3.4 seconds.
+On the recorded Garden route, 156 enemies enter before Solar Bloom. Enemies are visible 94% of the time, with a longest empty stretch of 2.8 seconds.
+
+Solar Bloom alternates scalloped walls with paired rosettes. Follow the mint arrows through each wall, then return to the center between the rosettes. At half health the crown reverses, the gaps narrow and the rosettes grow five lobes.
 
 ## From Garden to Chrome Canyon
 

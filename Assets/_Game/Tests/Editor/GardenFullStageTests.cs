@@ -74,6 +74,28 @@ namespace SpaceGirl.Tests
             Assert.That(stage.waves.Last().enemy, Is.EqualTo("SolarBloom"));
             Assert.That(stage.waves.Last().tick, Is.InRange(13200, 14400));
             Assert.That(stage.waves.Last().health, Is.GreaterThan(1000));
+            Assert.That(stage.patrols.Where(p => p.attack == "pollen").Sum(p => p.lanes.Length), Is.EqualTo(38));
+        }
+
+        /// <summary>Checks the advertised opening, intervening rosettes and change of lane on the next wall.</summary>
+        [Test]
+        public void SolarWavesLeaveTheMarkedGapOpen()
+        {
+            var wave = FullStage().waves.Last();
+            wave.tick = 0;
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { wave } });
+            var idle = new Route(t => default);
+            run.Step(idle);
+            var boss = run.Flowers.Single();
+            Assert.That(boss.Radius, Is.GreaterThanOrEqualTo(180));
+            Assert.That(boss.SolarGap, Is.EqualTo(274));
+            while (run.Tick < wave.firstVolley) run.Step(idle);
+            Assert.That(run.Shots.Count, Is.GreaterThanOrEqualTo(25));
+            Assert.That(run.Shots.All(s => Math.Abs(s.Position.Y - 274) > 69), Is.True);
+            Assert.That(boss.SolarGap, Is.Null);
+            while (run.Tick < wave.firstVolley + wave.repeat) run.Step(idle);
+            Assert.That(run.Shots.Count(s => s.Velocity.Y != 0), Is.EqualTo(36));
+            Assert.That(boss.SolarGap, Is.EqualTo(446));
         }
 
         /// <summary>Compares an island collision with an open-lane route and checks for a single contact hit.</summary>
@@ -260,16 +282,24 @@ namespace SpaceGirl.Tests
             var sections = new List<string>();
             var hits = new List<int>();
             int bossPhase = 0;
+            // Full-stick legs in ticks. Positive vertical durations fly down, negative ones fly up.
+            var (advance, dodge, legs) = heroine switch
+            {
+                Heroine.DiscoQueen => (66, 14, new[] { (120, -24), (3341, 34), (10381, -28), (13800, 4) }),
+                Heroine.SpaceRacer => (41, 10, new[] { (120, -12), (1485, 34), (4352, -34), (8885, 14),
+                    (9637, -14), (13030, 14), (13800, -12) }),
+                _ => (51, 12, new[] { (120, -24), (1511, 50), (4346, -40), (7319, -2), (13800, 4) })
+            };
             var route = new Route(t =>
             {
-                // Racer starts the return leg earlier and is already in the boss lane at the clearing.
-                bool racer = heroine == Heroine.SpaceRacer;
-                int phase = (t + (racer ? 30 : 0)) % 240;
-                int reach = racer ? 34 : 45, climb = racer ? 26 : 30;
-                var move = t >= 13800 ? (!racer && t < 13830 ? Vector2.UnitY : Vector2.Zero) :
-                    phase < reach ? Vector2.UnitX : phase < 2 * reach ? -Vector2.UnitX :
-                    phase < 2 * reach + climb ? -Vector2.UnitY :
-                    phase < 2 * (reach + climb) ? Vector2.UnitY : Vector2.Zero;
+                if (t < 25) return default;
+                var move = t < 25 + advance ? Vector2.UnitX : Vector2.Zero;
+                foreach (var (start, duration) in legs)
+                    if (t >= start && t < start + Math.Abs(duration)) move = Math.Sign(duration) * Vector2.UnitY;
+                // Return to center between the upper and lower openings.
+                int beat = t - 14065;
+                if (beat >= 0 && beat % 72 < dodge)
+                    move = beat / 72 % 4 < 2 ? Vector2.UnitY : -Vector2.UnitY;
                 return new FlightCommand(move, fire: true, bomb: true);
             });
             while (run.Tick < 19000 && run.Hearts > 0 && !run.Cleared)
