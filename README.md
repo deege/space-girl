@@ -2,6 +2,10 @@
 
 Working name for a horizontal arcade shooter. This checkout is the Unity Universal 2D project. Open it with the editor version in `ProjectSettings/ProjectVersion.txt`.
 
+## Supported languages
+
+Space Girl targets [30 interface languages](Docs/Localization.md). English is the source and fallback. The other 29 translations are pending.
+
 ## Play the campaign
 
 Open `Assets/_Game/Boot/Boot.unity` and press Play, or launch the macOS development build from `Builds/TwoStageCampaign/Space Girl.app`. Choose **Play**, then select a record to start Midnight Garden as Glam Rock, Disco Queen or Space Racer. Retry, Next Level and Continue keep the same heroine. Defeat Solar Bloom and review **Level stats**. **Next Level** enters Chrome Canyon immediately. **Quit Game** lets you leave and choose **Continue** on the next launch with the same score, hearts and loadout. Defeat the Switchyard Warden to save the entrance to **Level 3 · The Sky Is an Ocean**. Defeat the Tidekeeper Ray to reach **Level 4 · The Electric City**. Rescue the rooftop kitten, collect the obsidian Prism, and release it to trigger the selected heroine’s emergency effect. Defeat the Grid Conductor to save the entrance to **Level 5 · Inside the Prism**. Defeat the Hollow Sun for final level and cumulative campaign stats.

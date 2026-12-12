@@ -13,12 +13,7 @@ namespace SpaceGirl
         internal static readonly Color32 Gold = new(244, 211, 94, 255);
         internal static readonly Color32 Sand = new(238, 150, 75, 255);
         private static readonly string[] Names = { "Glam Rock", "Disco Queen", "Space Racer" };
-        private static readonly string[] Descriptions =
-        {
-            "Solar bolts   •   Explosive fireball   •   Balanced flight",
-            "Wide fan shots   •   Bouncing discs   •   Slower flight",
-            "Rapid bursts   •   Vertical energy drop   •   Fast flight"
-        };
+        private GameText text;
 
         private readonly RawImage[] sleeves = new RawImage[3];
         private readonly Vector2[] from = new Vector2[3];
@@ -34,12 +29,13 @@ namespace SpaceGirl
         private float moved;
 
         /// <summary>Builds the record display once under the existing menu canvas.</summary>
-        internal static RecordCarousel Create(RectTransform parent, ShortGardenArt art, Font font)
+        internal static RecordCarousel Create(RectTransform parent, ShortGardenArt art, Font font, GameText text)
         {
             var root = Element<RawImage>(parent, "Record collection", 1280, 800);
             root.texture = art.recordShop;
             var view = root.gameObject.AddComponent<RecordCarousel>();
             view.font = font;
+            view.text = text;
             view.Build(art);
             return view;
         }
@@ -63,6 +59,9 @@ namespace SpaceGirl
             label.font = font;
             label.fontStyle = FontStyle.Bold;
             label.fontSize = size;
+            label.resizeTextForBestFit = text.HasTranslations;
+            label.resizeTextMaxSize = size;
+            label.resizeTextMinSize = 16;
             label.color = Cream;
             label.alignment = TextAnchor.MiddleCenter;
             return label;
@@ -90,7 +89,7 @@ namespace SpaceGirl
             caption = Label("Confirm heroine", 520, 33, 0, -312);
             caption.color = Navy;
             back = Label("Back to menu", 174, 24, -398, -312);
-            back.text = "‹   Back";
+            back.text = text["record.back"];
             back.raycastTarget = true;
             arm = Element<Image>(transform, "Fire preview", 216, 126, 405, -312);
             body = Element<Image>(transform, "Flight preview", 216, 126, 405, -312);
@@ -117,8 +116,9 @@ namespace SpaceGirl
         {
             selected = index;
             moved = Time.unscaledTime;
-            abilities.text = Descriptions[index];
-            caption.text = "Play as " + Names[index];
+            var heroine = albums[index].Heroine;
+            abilities.text = text["abilities." + heroine];
+            caption.text = text.Format("record.play", text["record." + heroine]);
             for (int i = 0; i < sleeves.Length; i++)
             {
                 var frame = (RectTransform)sleeves[i].transform.parent;

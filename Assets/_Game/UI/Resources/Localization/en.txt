@@ -1,0 +1,192 @@
+menu.title	Space Girl
+menu.campaign	CAMPAIGN
+menu.select	Press A or Enter to select
+menu.demo	Demo   •   {0}
+menu.continue	Continue
+menu.resumeStage	Continue  •  {0}
+menu.play	Play
+menu.practice	Practice
+menu.short	Short Garden
+menu.prisms	Prism Test
+menu.settings	Settings
+menu.quit	Quit
+menu.back	Back
+menu.main	Main Menu
+menu.cancel	Cancel
+menu.paused	Paused
+menu.resume	Resume
+menu.retry	Retry
+menu.controls	Fire  {0}    •    Ground Bomb  {1}    •    Prism  {2}\nPause  {3}    •    Select  Enter / pad south    •    Settings for movement and bindings
+
+practice.select	STAGE SELECT
+practice.locked	Play a level in Campaign to unlock it here.
+practice.choose	Choose a level to replay.
+practice.difficulty	PRACTICE  /  DIFFICULTY
+practice.empty	No Prism charge
+practice.kit	Starting kit   •   {0} hearts   •   Power {1}   •   {2}   •   No kittens\nDifficulty changes how often enemies fire.
+practice.Easy	Easy
+practice.Normal	Normal
+practice.Hard	Hard
+practice.clear	PRACTICE CLEAR · {0}
+practice.ended	PRACTICE ENDED · {0}
+practice.loadFailed	Previously saved Practice levels could not be loaded.
+practice.saveFailed	A Practice unlock could not be saved for the next launch.
+
+record.back	‹   Back
+record.play	Play as {0}
+record.GlamRock	Glam Rock
+record.DiscoQueen	Disco Queen
+record.SpaceRacer	Space Racer
+abilities.GlamRock	Solar bolts   •   Explosive fireball   •   Balanced flight
+abilities.DiscoQueen	Wide fan shots   •   Bouncing discs   •   Slower flight
+abilities.SpaceRacer	Rapid bursts   •   Vertical energy drop   •   Fast flight
+
+results.next	Next Level
+results.practice	Practice Levels
+results.retry	Retry Level
+results.quit	Quit Game
+results.level	This level
+results.total	Campaign total
+results.stats	<b>Stats</b>\nScore\nFlight time\nEnemies defeated\nHits taken\nRescues\nFire accuracy\nGround Bomb accuracy
+results.kit	Power  {0} / 3    •    Hearts  {1} / 3    •    Kittens  {2}    •    Charges  {3}
+results.legacy	Earlier levels in this save recorded score only.
+results.noAccuracy	Earlier levels in this save did not record weapon accuracy.
+results.destination	Next   {0}
+results.complete	CAMPAIGN CLEAR
+results.clear	LEVEL CLEAR
+results.ended	FLIGHT ENDED
+save.incompatible	This checkpoint is incompatible. Play starts a new campaign.
+save.unreadable	Checkpoint unreadable. Play starts a new campaign.
+save.saved	Checkpoint saved • Continue resumes here after quitting.
+save.firstLight	First Light unlocked
+save.failed	Campaign save failed. Next Level is available in this session.
+save.clearFailed	Could not save this campaign clear or remove the checkpoint.
+
+hud.level	Level {0} · {1}
+hud.practice	Practice · {0} · {1}
+hud.score	SCORE
+hud.hearts	HEARTS
+hud.power	POWER
+hud.kittens	KITTENS
+hud.prism	PRISM
+hud.charges	{0} × {1}
+notice.spectrum	SPECTRUM BREAK  +{0}
+notice.power	POWER UP  •  TIER {0}
+notice.charge	{0} CHARGE
+notice.cycle	PRISM  •  {0}
+notice.release	{0} RELEASED
+notice.rescue	KITTEN RESCUED
+notice.saved	SCREENSHOT SAVED
+notice.failed	SCREENSHOT FAILED
+
+settings.options	OPTIONS
+settings.choose	Choose what to adjust.
+settings.keyboard	Keyboard
+settings.controller	Controller
+settings.audio	Audio
+settings.display	Display
+settings.flashes	Reduce flashes    ·    {0}
+settings.shake	Screen shake    ·    {0}
+settings.on	On
+settings.off	Off
+settings.scale	HUD scale
+settings.displayHelp	Left / right to resize   •   Select to switch on or off
+settings.audioHelp	Up / down to choose   •   Left / right to adjust
+settings.master	Master
+settings.music	Music
+settings.effects	Sound effects
+settings.movement	Movement
+settings.restore	Restore defaults
+settings.controls	Gameplay controls
+settings.rebind	Select a binding to change it.
+settings.stick	Move a stick or press the D-pad. View / Select cancels. Listening for 10 seconds.
+settings.padPrompt	Press a new controller control. View / Select cancels. Listening for 10 seconds.
+settings.keyPrompt	Press a new keyboard control. Esc cancels. Listening for 10 seconds.
+settings.listening	Listening…
+settings.unchanged	Binding unchanged.
+settings.conflict	BINDING CONFLICT
+settings.swapTitle	Swap controls?
+settings.swapHelp	{0} is assigned to {1}. Swap it with {2}?
+settings.swap	Swap
+settings.keep	Bindings unchanged.
+settings.resetTitle	Restore defaults?
+settings.resetHelp	Restore the factory bindings for this device?
+
+source.controls.load	Could not read saved controls. Defaults are active.
+source.controls.saved	Controls saved.
+source.controls.failed	Could not save controls. Previous bindings restored.
+source.audio.load	Could not load saved volumes. Using defaults.
+source.audio.failed	Volume changed for this session. Could not save.
+source.display.load	Could not load display settings. Using defaults.
+source.display.failed	Display changed for this session. Could not save.
+source.binding.move	Move
+source.binding.moveAlt	Move (alternate)
+source.binding.fire	Fire
+source.binding.fireAlt	Fire (alternate)
+source.binding.bomb	Ground Bomb
+source.binding.release	Prism Release
+source.binding.pause	Pause
+source.binding.capture	Screenshot
+source.binding.up	Move up
+source.binding.down	Move down
+source.binding.left	Move left
+source.binding.right	Move right
+source.binding.upAlt	Move up (alternate)
+source.binding.downAlt	Move down (alternate)
+source.binding.leftAlt	Move left (alternate)
+source.binding.rightAlt	Move right (alternate)
+
+source.effect.power	Power
+source.effect.sunburst	Sunburst
+source.effect.groundwave	Groundwave
+source.effect.starLance	StarLance
+source.effect.spectrum	SpectrumBreak
+source.effect.mirrors	Mirrors
+source.effect.bass	Bass Drop
+source.effect.chain	Chain Flash
+source.effect.party	Star Party
+source.effect.slipstream	Slipstream
+source.effect.pileDriver	Pile Driver
+source.effect.laser	Laser Line
+source.effect.timeWarp	Time Warp
+
+source.stage.midnight-garden	Midnight Garden
+source.boss.midnight-garden	Solar Bloom
+source.section.seedbeds	Open Seedbeds
+source.section.planters	Floating Planters
+source.section.canopy	Low Canopy
+source.section.fissure	Fissure Approach
+source.section.clearing	Solar Bloom Clearing
+source.phase.solar-bloom	Solar Bloom · Eclipse
+
+source.stage.chrome-canyon	Chrome Canyon
+source.boss.chrome-canyon	Switchyard Warden
+source.section.cut	The Chrome Cut
+source.section.viaduct	Copper Viaduct
+source.section.foundry	Switchback Foundry
+source.section.switchyard	The Switchyard
+source.phase.switchyard-warden	Warden railguns armed
+
+source.stage.sky-ocean	The Sky Is an Ocean
+source.boss.sky-ocean	Tidekeeper Ray
+source.section.shoal	Violet Shoal
+source.section.reef	Drifting Reef
+source.section.tide	The Tide Line
+source.phase.tidekeeper	Tidekeeper • rising tide
+
+source.stage.electric-city	The Electric City
+source.boss.electric-city	Grid Conductor
+source.section.tram	Last Tram Home
+source.section.arcade	Blackout Arcade
+source.section.exchange	Relay Exchange
+source.section.grid	The Live Grid
+source.phase.grid-conductor	Grid Conductor • both coils live
+
+source.stage.inside-the-prism	Inside the Prism
+source.boss.inside-the-prism	Hollow Sun
+source.section.threshold	The Cut Door
+source.section.gallery	Mirror Gallery
+source.section.iris	The Blind Iris
+source.section.heart	Heart of the Prism
+source.phase.hollow-sun	Hollow Sun • broken corona
+source.phase.open	Solar Bloom opens

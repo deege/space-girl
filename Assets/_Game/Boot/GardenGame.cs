@@ -41,6 +41,7 @@ namespace SpaceGirl
         private bool replayRequested;
         private CampaignRunIdentity campaignIdentity;
         private IGardenMenu menu;
+        private GameText text;
         private IGardenField field;
         private IGardenAudio sound;
         private GardenStageData stageData;
@@ -75,6 +76,11 @@ namespace SpaceGirl
         private void Start()
         {
             var args = Environment.GetCommandLineArgs();
+            int language = Array.IndexOf(args, "-sg-language");
+            string requested = language >= 0 && language + 1 < args.Length
+                ? args[language + 1] : System.Globalization.CultureInfo.CurrentUICulture.Name;
+            text = new GameText(requested, tag => Resources.Load<TextAsset>("Localization/" + tag)?.text);
+            menuView.SetText(text);
             int replayArg = Array.IndexOf(args, "-sg-replay");
             replayRequested = Debug.isDebugBuild && replayArg >= 0;
             string scratch = Debug.isDebugBuild ? Environment.GetEnvironmentVariable("SPACE_GIRL_SAVE_DIRECTORY") : null;
@@ -156,7 +162,7 @@ namespace SpaceGirl
             }
             catch (Exception error)
             {
-                unlockMessage = "Previously saved Practice levels could not be loaded.";
+                unlockMessage = text["practice.loadFailed"];
                 Debug.LogWarning($"{unlockMessage} {error.Message}");
             }
         }
@@ -193,15 +199,15 @@ namespace SpaceGirl
                             // An older checkpoint proves arrival at every preceding stage.
                             for (int prior = 0; prior < index; prior++) RememberStage(campaign[prior].stageId);
                             resume = () => ContinueCampaign(index, entry, save);
-                            slotMessage = $"Continue  •  {campaign[index].title}";
+                            slotMessage = text.Format("menu.resumeStage", text.FromSource(campaign[index].title));
                         }
-                        else slotMessage = "This checkpoint is incompatible. Play starts a new campaign.";
+                        else slotMessage = text["save.incompatible"];
                     }
                 }
                 catch (Exception error)
                 {
                     Debug.LogWarning($"Could not load the campaign checkpoint: {error.Message}");
-                    slotMessage = "Checkpoint unreadable. Play starts a new campaign.";
+                    slotMessage = text["save.unreadable"];
                 }
             }
             menu.MainMenu(StartPlay, resume, slotMessage, singleStageDemo ? null : ShowPractice,
@@ -222,7 +228,7 @@ namespace SpaceGirl
             }
             catch (Exception error)
             {
-                unlockMessage = "A Practice unlock could not be saved for the next launch.";
+                unlockMessage = text["practice.saveFailed"];
                 Debug.LogWarning($"{unlockMessage} {error.Message}");
             }
         }
@@ -350,8 +356,9 @@ namespace SpaceGirl
 #endif
                 run = new GardenEncounter(activeStage, stageEntry, difficulty, selectedAlbum?.Heroine ?? Heroine.GlamRock);
             if (pilot != input) Debug.Log($"Replay entered {stage.stageId} at score {run.Score}, hearts {run.Hearts}.");
-            string label = CampaignRun ? $"Level {stageIndex + 1} · {stage.title}" : stage.title;
-            if (runKind == RunKind.Practice) label = $"Practice · {difficulty} · {stage.title}";
+            string title = text.FromSource(stage.title);
+            string label = CampaignRun ? text.Format("hud.level", stageIndex + 1, title) : title;
+            if (runKind == RunKind.Practice) label = text.Format("hud.practice", text["practice." + difficulty], title);
             menu.SetStage(label, stage.bossTitle);
             field.BeginRun(activeStage.sections, stage.scenery, selectedAlbum, activeStage == shortStageData ? shortArt : null);
             nextSceneryCapture = 0;
@@ -403,15 +410,14 @@ namespace SpaceGirl
                 try
                 {
                     bool firstLight = CommitCampaignClear(hasNext);
-                    if (hasNext) saveMessage = "Checkpoint saved • Continue resumes here after quitting.";
+                    if (hasNext) saveMessage = text["save.saved"];
                     if (firstLight)
-                        saveMessage = "First Light unlocked" + (hasNext ? "\n" + saveMessage : "");
+                        saveMessage = text["save.firstLight"] + (hasNext ? "\n" + saveMessage : "");
                 }
                 catch (Exception error)
                 {
                     Debug.LogWarning($"Could not update the campaign checkpoint: {error.Message}");
-                    saveMessage = hasNext ? "Campaign save failed. Next Level is available in this session."
-                        : "Could not save this campaign clear or remove the checkpoint.";
+                    saveMessage = text[hasNext ? "save.failed" : "save.clearFailed"];
                 }
             }
             menu.Results(run.Result, run.Cleared, CampaignRun, campaign[stageIndex].title, hasNext ? campaign[stageIndex + 1].title : null,
@@ -522,12 +528,12 @@ namespace SpaceGirl
                 var prefix = sceneryCapture ?? campaign[stageIndex].stageId;
                 var filename = $"{prefix}-{DateTime.Now:yyyyMMdd-HHmmss-fff}-{Time.frameCount}.png";
                 File.WriteAllBytes(Path.Combine(folder, filename), texture.EncodeToPNG());
-                if (sceneryCapture == null) menu.Notify("SCREENSHOT SAVED");
+                if (sceneryCapture == null) menu.Notify(text["notice.saved"]);
             }
             catch (Exception error)
             {
                 Debug.LogWarning($"Screenshot failed: {error.Message}");
-                menu.Notify("SCREENSHOT FAILED");
+                menu.Notify(text["notice.failed"]);
             }
             finally { Destroy(texture); }
         }

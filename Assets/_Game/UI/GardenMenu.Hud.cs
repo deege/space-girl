@@ -27,11 +27,9 @@ namespace SpaceGirl
             Tile(top, "Glint", 4, 2, .5f, -120);
             Tile(top, "Glint", 4, 2, .5f, 120);
             Caption(hearts, 1, -161, 86, RecordCarousel.Cream);
-            hearts.text = "HEARTS";
             heartSlots = Slots(hearts, 0, 31);
 
             Caption(power, 0, 65, 82, RecordCarousel.Gold);
-            power.text = "POWER";
             powerSlots = Slots(power, 1, 36);
             Caption(prism, .5f, 0, 320, RecordCarousel.Cream, 20);
             prism.supportRichText = true;
@@ -47,7 +45,6 @@ namespace SpaceGirl
             kittenTab.transform.localScale = new Vector3(-1, -1, 1);
             kittens.transform.SetAsLastSibling();
             Caption(kittens, 1, -165 - margin, 90, RecordCarousel.Navy);
-            kittens.text = "KITTENS";
             kittenSlots = Slots(kittens, 2, 31);
             Caption(notice, 0, 0, 0, RecordCarousel.Gold);
             notice.rectTransform.anchorMax = new Vector2(1, .5f);
@@ -122,12 +119,14 @@ namespace SpaceGirl
         {
             var kind = state.ChargeKind;
             prismSymbol.enabled = kind.HasValue;
+            string label = $"<color=#F4D35E>{text["hud.prism"]}</color>";
             if (!kind.HasValue)
             {
-                prism.text = "<color=#F4D35E>PRISM</color>   —";
+                prism.text = label + "   —";
                 return;
             }
-            prism.text = $"<color=#F4D35E>PRISM</color>        {HeroineArsenal.Name(state.Heroine, kind.Value)} × {state.Charges}";
+            prism.text = label + "        " + text.Format("hud.charges",
+                text.FromSource(HeroineArsenal.Name(state.Heroine, kind.Value)), state.Charges);
             var uv = prismSymbol.uvRect;
             uv.x = (5 + (int)kind.Value - (int)PrismKind.Sunburst) / 12f;
             prismSymbol.uvRect = uv;

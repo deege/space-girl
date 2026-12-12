@@ -62,6 +62,7 @@ namespace SpaceGirl
         [SerializeField] private Text power, prism, hearts, score, kittens;
         [SerializeField] private Text statLabels, levelStats, campaignStats;
         private readonly List<GardenMenuButton> buttons = new();
+        private GameText text;
         private string bossName;
         private int lastHealth = -1, lastPower = -1, lastScore = -1, lastKittens = -1, lastCharges = -1;
         private PrismKind? lastKind;
@@ -82,6 +83,31 @@ namespace SpaceGirl
             BuildHud();
             titleSize = title.fontSize;
             buttonWidth = firstChoice.GetComponent<LayoutElement>().preferredWidth;
+        }
+
+        /// <summary>Applies the launch catalog to static labels and the reusable menu controls before first layout.</summary>
+        internal void SetText(GameText catalog)
+        {
+            text = catalog;
+            hearts.text = text["hud.hearts"];
+            power.text = text["hud.power"];
+            kittens.text = text["hud.kittens"];
+            statLabels.text = text["results.stats"];
+            if (!text.HasTranslations) return;
+            var font = Resources.Load<Font>("Localization/Fonts/" + text.Locale);
+            if (font)
+                foreach (var label in GetComponentsInChildren<Text>(true)) label.font = font;
+            // The other menu choices are cloned from this one after the catalog is applied.
+            FitCaption(firstChoice.GetComponentInChildren<Text>(true));
+        }
+
+        /// <summary>Lets a longer translation shrink within a fixed-height button or slider row.</summary>
+        private static void FitCaption(Text label)
+        {
+            label.verticalOverflow = VerticalWrapMode.Truncate;
+            label.resizeTextForBestFit = true;
+            label.resizeTextMinSize = 16;
+            label.resizeTextMaxSize = label.fontSize;
         }
 
         /// <inheritdoc/>
@@ -109,17 +135,20 @@ namespace SpaceGirl
         /// <inheritdoc/>
         public void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action shortGarden, Action prismTest, Action quit, string demoStage)
         {
-            string help = demoStage == null ? "Press A or Enter to select" : $"Demo   •   {demoStage}";
+            string help = demoStage == null ? text["menu.select"] : text.Format("menu.demo", text.FromSource(demoStage));
             var options = new List<(string, Action)>();
-            if (resume != null) options.Add(("Continue", resume));
-            options.Add(("Play", play));
-            if (practice != null) options.Add(("Practice", practice));
-            if (shortGarden != null) options.Add(("Short Garden", shortGarden));
-            if (prismTest != null) options.Add(("Prism Test", prismTest));
-            options.Add(("Settings", () => Settings(() => MainMenu(play, resume, slotMessage, practice, shortGarden, prismTest, quit, demoStage))));
-            options.Add(("Quit", quit));
-            Show("CAMPAIGN", "Space Girl", slotMessage == null ? help : slotMessage + "\n" + help,
+            if (resume != null) options.Add((text["menu.continue"], resume));
+            options.Add((text["menu.play"], play));
+            if (practice != null) options.Add((text["menu.practice"], practice));
+            if (shortGarden != null) options.Add((text["menu.short"], shortGarden));
+            if (prismTest != null) options.Add((text["menu.prisms"], prismTest));
+            int settingsIndex = options.Count;
+            options.Add((text["menu.settings"], () => Settings(() =>
+                MainMenu(play, resume, slotMessage, practice, shortGarden, prismTest, quit, demoStage))));
+            options.Add((text["menu.quit"], quit));
+            Show(text["menu.campaign"], text["menu.title"], slotMessage == null ? help : slotMessage + "\n" + help,
                 null, options, main: true);
+            settingsButton = buttons[settingsIndex].gameObject;
         }
 
         /// <inheritdoc/>
@@ -132,59 +161,62 @@ namespace SpaceGirl
             {
                 Action recordsForStage = null;
                 recordsForStage = () => choose(heroine => ChooseDifficulty(stage, heroine, start, recordsForStage), levels);
-                options.Add((stage.title, recordsForStage));
+                options.Add((text.FromSource(stage.title), recordsForStage));
             }
-            options.Add(("Back", back));
-            string help = stages.Count == 0 ? "Play a level in Campaign to unlock it here." : "Choose a level to replay.";
-            Show("STAGE SELECT", "Practice", message == null ? help : help + "\n" + message, back, options, settings: true);
+            options.Add((text["menu.back"], back));
+            string help = stages.Count == 0 ? text["practice.locked"] : text["practice.choose"];
+            Show(text["practice.select"], text["menu.practice"], message == null ? help : help + "\n" + message, back, options, settings: true);
         }
 
         /// <summary>Previews the stage preset and focuses Normal on the difficulty menu.</summary>
         private void ChooseDifficulty(CampaignStage stage, Heroine heroine, Action<CampaignStage, PracticeDifficulty> start, Action back)
         {
             var kit = stage.PracticeEntry;
-            string charge = kit.Charges == 0 ? "No Prism charge" : $"{HeroineArsenal.Name(heroine, kit.ChargeKind.Value)} × {kit.Charges}";
-            string help = $"Starting kit   •   {kit.Hearts} hearts   •   Power {kit.Power}   •   {charge}   •   No kittens\nDifficulty changes how often enemies fire.";
-            Show("PRACTICE  /  DIFFICULTY", stage.title, help, back, new (string, Action)[]
+            string charge = kit.Charges == 0 ? text["practice.empty"] :
+                text.Format("hud.charges", text.FromSource(HeroineArsenal.Name(heroine, kit.ChargeKind.Value)), kit.Charges);
+            string help = text.Format("practice.kit", kit.Hearts, kit.Power, charge);
+            Show(text["practice.difficulty"], text.FromSource(stage.title), help, back, new (string, Action)[]
             {
-                ("Easy", () => start(stage, PracticeDifficulty.Easy)),
-                ("Normal", () => start(stage, PracticeDifficulty.Normal)),
-                ("Hard", () => start(stage, PracticeDifficulty.Hard)),
-                ("Back", back)
+                (text["practice.Easy"], () => start(stage, PracticeDifficulty.Easy)),
+                (text["practice.Normal"], () => start(stage, PracticeDifficulty.Normal)),
+                (text["practice.Hard"], () => start(stage, PracticeDifficulty.Hard)),
+                (text["menu.back"], back)
             }, settings: true, focus: 1);
         }
 
         /// <inheritdoc/>
         public void Pause(Action resume, Action retry, Action mainMenu)
         {
-            Show(stageLabel.text, "Paused", ControlHelp(), resume,
-                new (string, Action)[] { ("Resume", resume), ("Retry", retry), ("Main Menu", mainMenu),
-                    ("Settings", () => Settings(() => Pause(resume, retry, mainMenu))) });
+            Show(stageLabel.text, text["menu.paused"], ControlHelp(), resume,
+                new (string, Action)[] { (text["menu.resume"], resume), (text["menu.retry"], retry), (text["menu.main"], mainMenu),
+                    (text["menu.settings"], () => Settings(() => Pause(resume, retry, mainMenu))) });
+            settingsButton = buttons[3].gameObject;
         }
 
         /// <inheritdoc/>
         public void Results(StageResult result, bool cleared, bool campaign, string stageTitle, string destination, Action next, Action retry, Action mainMenu, Action quit, string saveMessage, Action practice, PracticeDifficulty difficulty)
         {
             var options = new List<(string, Action)>();
-            if (next != null) options.Add(("Next Level", next));
-            if (practice != null) options.Add(("Practice Levels", practice));
-            if (cleared && next == null) options.Add(("Main Menu", mainMenu));
-            options.Add(("Retry Level", retry));
-            if (!cleared || next != null) options.Add(("Main Menu", mainMenu));
-            if (quit != null) options.Add(("Quit Game", quit));
+            if (next != null) options.Add((text["results.next"], next));
+            if (practice != null) options.Add((text["results.practice"], practice));
+            if (cleared && next == null) options.Add((text["menu.main"], mainMenu));
+            options.Add((text["results.retry"], retry));
+            if (!cleared || next != null) options.Add((text["menu.main"], mainMenu));
+            if (quit != null) options.Add((text["results.quit"], quit));
             var kit = result.Exit;
-            levelStats.text = FormatStats("This level", result.ScoreEarned, result.Level);
+            levelStats.text = FormatStats(text["results.level"], result.ScoreEarned, result.Level);
             campaignStats.gameObject.SetActive(campaign);
-            if (campaign) campaignStats.text = FormatStats("Campaign total", kit.Score, kit.History);
-            string details = $"Power  {kit.Power} / 3    •    Hearts  {kit.Hearts} / 3    •    Kittens  {kit.Kittens}    •    Charges  {kit.Charges}";
-            if (kit.ChargeKind.HasValue) details += $"  ·  {HeroineArsenal.Name(kit.Heroine, kit.ChargeKind.Value)}";
-            if (campaign && !kit.History.HasValue) details += "\nEarlier levels in this save recorded score only.";
-            else if (campaign && kit.History?.Accuracy == null) details += "\nEarlier levels in this save did not record weapon accuracy.";
-            if (next != null) details += $"\nNext   {destination}";
+            if (campaign) campaignStats.text = FormatStats(text["results.total"], kit.Score, kit.History);
+            string details = text.Format("results.kit", kit.Power, kit.Hearts, kit.Kittens, kit.Charges);
+            if (kit.ChargeKind.HasValue) details += "  ·  " + text.FromSource(HeroineArsenal.Name(kit.Heroine, kit.ChargeKind.Value));
+            if (campaign && !kit.History.HasValue) details += "\n" + text["results.legacy"];
+            else if (campaign && kit.History?.Accuracy == null) details += "\n" + text["results.noAccuracy"];
+            if (next != null) details += "\n" + text.Format("results.destination", text.FromSource(destination));
             if (saveMessage != null) details += "\n" + saveMessage;
-            string outcome = cleared ? (campaign && next == null ? "CAMPAIGN CLEAR" : "LEVEL CLEAR") : "FLIGHT ENDED";
-            if (practice != null) outcome = $"PRACTICE {(cleared ? "CLEAR" : "ENDED")} · {difficulty.ToString().ToUpperInvariant()}";
-            Show(outcome, stageTitle, details, mainMenu, options, showStats: true);
+            string outcome = cleared ? (campaign && next == null ? text["results.complete"] : text["results.clear"]) : text["results.ended"];
+            if (practice != null)
+                outcome = text.Format(cleared ? "practice.clear" : "practice.ended", text.Upper(text["practice." + difficulty]));
+            Show(outcome, text.FromSource(stageTitle), details, mainMenu, options, showStats: true);
         }
 
         /// <summary>Formats one comparison column. Older checkpoints have only a cumulative score.</summary>
@@ -218,8 +250,8 @@ namespace SpaceGirl
             title.text = heading;
             // Leave space for the record border and keep lengthy stage names to one line at 16:9.
             const float headingWidth = 790;
-            if (showStats && title.preferredWidth > headingWidth)
-                title.fontSize = Mathf.FloorToInt(titleSize * headingWidth / title.preferredWidth);
+            if ((showStats || text.HasTranslations) && title.preferredWidth > headingWidth)
+                title.fontSize = Mathf.FloorToInt(title.fontSize * headingWidth / title.preferredWidth);
             hint.text = help;
 
             if (buttons.Count == 0) buttons.Add(firstChoice);
@@ -246,15 +278,15 @@ namespace SpaceGirl
         /// <inheritdoc/>
         public void SetStage(string stageName, string bossTitle)
         {
-            stageLabel.text = stageName.ToUpperInvariant();
-            bossName = bossTitle.ToUpperInvariant();
+            stageLabel.text = text.Upper(stageName);
+            bossName = text.Upper(text.FromSource(bossTitle));
         }
 
         /// <inheritdoc/>
         public void ChooseRecord(ShortGardenArt art, FlightCels[] albums, Action<FlightCels> start, Action back)
         {
             overlay.gameObject.SetActive(false);
-            if (!records) records = RecordCarousel.Create(frame, art, title.font);
+            if (!records) records = RecordCarousel.Create(frame, art, title.font, text);
             records.Fit(frame.sizeDelta.y);
             records.Open(albums, start, back);
             navigation.SetSelectedGameObject(records.gameObject);
@@ -286,7 +318,7 @@ namespace SpaceGirl
             boss.transform.parent.gameObject.SetActive(state.BossMaxHealth > 0);
             if (state.BossMaxHealth > 0)
                 boss.text = $"{bossName}   {Mathf.CeilToInt(100f * state.BossHealth / state.BossMaxHealth)}%";
-            if (lastScore != state.Score) score.text = $"<size=18><color=#F4D35E>SCORE</color></size>  {state.Score:000000}";
+            if (lastScore != state.Score) score.text = $"<size=18><color=#F4D35E>{text["hud.score"]}</color></size>  {state.Score:000000}";
             lastHealth = state.Hearts;
             lastPower = state.Power;
             lastScore = state.Score;
@@ -300,20 +332,20 @@ namespace SpaceGirl
             string effect = evt.Source;
             if ((evt.Cue == Cue.Power || evt.Cue == Cue.PrismCycle || evt.Cue == Cue.PrismRelease) &&
                 Enum.TryParse(evt.Source, out PrismKind kind))
-                effect = HeroineArsenal.Name(state.Heroine, kind).ToUpperInvariant();
+                effect = text.Upper(text.FromSource(HeroineArsenal.Name(state.Heroine, kind)));
             switch (evt.Cue)
             {
                 case Cue.PrismRelease when evt.Source == nameof(PrismKind.SpectrumBreak) && state.Heroine == Heroine.GlamRock:
-                    Notify($"SPECTRUM BREAK  +{evt.ScoreAwarded}");
+                    Notify(text.Format("notice.spectrum", evt.ScoreAwarded));
                     break;
                 case Cue.Power:
-                    Notify(evt.Source == "green-power" ? $"POWER UP  •  TIER {state.Power}" :
-                        $"{effect} CHARGE");
+                    Notify(evt.Source == "green-power" ? text.Format("notice.power", state.Power) :
+                        text.Format("notice.charge", effect));
                     break;
-                case Cue.PrismCycle: Notify($"PRISM  •  {effect}"); break;
-                case Cue.PrismRelease: Notify($"{effect} RELEASED"); break;
-                case Cue.Rescue: Notify("KITTEN RESCUED"); break;
-                case Cue.Section: case Cue.BossPhase: Notify(evt.Source.ToUpperInvariant()); break;
+                case Cue.PrismCycle: Notify(text.Format("notice.cycle", effect)); break;
+                case Cue.PrismRelease: Notify(text.Format("notice.release", effect)); break;
+                case Cue.Rescue: Notify(text["notice.rescue"]); break;
+                case Cue.Section: case Cue.BossPhase: Notify(text.Upper(text.FromSource(evt.Source))); break;
             }
         }
 

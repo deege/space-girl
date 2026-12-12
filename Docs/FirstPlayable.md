@@ -2,6 +2,8 @@
 
 Open `Assets/_Game/Boot/Boot.unity` in Unity 6000.6.10f1 and press Play. For the macOS development player, use **Space Girl → Build macOS Playtest**. It writes `Builds/TwoStageCampaign/Space Girl.app` and reports build size in the Console.
 
+For a language check, launch the player with `-sg-language zh-Hant` or another [supported locale](Localization.md). Missing translations display English. Use `-sg-language en` to match the labels in this guide.
+
 ## Play
 
 The concert poster and working title are separate. To replace or hide the title, assign or clear **Wordmark** on the Garden Menu component of `Assets/_Game/UI/GardenCanvas.prefab`. The editable lettering and focus marker are in `ArtSource/UI/`.

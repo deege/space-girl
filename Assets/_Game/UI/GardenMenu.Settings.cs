@@ -15,7 +15,7 @@ namespace SpaceGirl
         [SerializeField, Tooltip("Reusable percentage slider for audio and display settings.")]
         private GardenPercentSlider volumeSliderPrefab;
         private readonly List<GardenPercentSlider> volumeSliders = new();
-        private const string AudioHelp = "Up / down to choose   •   Left / right to adjust";
+        private GameObject settingsButton;
         [SerializeField, Tooltip("Width of control-binding rows in reference pixels.")] private float settingsButtonWidth = 530;
         [SerializeField, Tooltip("Heading size for the denser control-binding pages.")] private int settingsTitleSize = 64;
         private int titleSize;
@@ -35,8 +35,7 @@ namespace SpaceGirl
 
         /// <summary>Displays current gameplay assignments alongside the fixed menu controls.</summary>
         private string ControlHelp() =>
-            $"Fire  {BindingHint("Fire")}    •    Ground Bomb  {BindingHint("Ground Bomb")}    •    Prism  {BindingHint("Prism Release")}\n" +
-            $"Pause  {BindingHint("Pause")}    •    Select  Enter / pad south    •    Settings for movement and bindings";
+            text.Format("menu.controls", BindingHint("Fire"), BindingHint("Ground Bomb"), BindingHint("Prism Release"), BindingHint("Pause"));
 
         /// <summary>Offers independent keyboard and controller profiles and returns focus to Settings on exit.</summary>
         private void Settings(Action leave, int focus = 0)
@@ -45,13 +44,12 @@ namespace SpaceGirl
             void Back()
             {
                 leave();
-                var settings = buttons.Find(button => button.gameObject.activeSelf && button.GetComponentInChildren<UnityEngine.UI.Text>().text == "Settings");
-                if (settings) navigation.SetSelectedGameObject(settings.gameObject);
+                navigation.SetSelectedGameObject(settingsButton);
             }
-            Show("OPTIONS", "Settings", controls.LoadMessage ?? "Choose what to adjust.", Back,
-                new (string, Action)[] { ("Keyboard", () => BindingPage(false, false, leave)),
-                    ("Controller", () => BindingPage(true, false, leave)), ("Audio", () => AudioPage(leave)),
-                    ("Display", () => DisplayPage(leave)), ("Back", Back) }, settings: true, focus: focus);
+            Show(text["settings.options"], text["menu.settings"], text.FromSource(controls.LoadMessage) ?? text["settings.choose"], Back,
+                new (string, Action)[] { (text["settings.keyboard"], () => BindingPage(false, false, leave)),
+                    (text["settings.controller"], () => BindingPage(true, false, leave)), (text["settings.audio"], () => AudioPage(leave)),
+                    (text["settings.display"], () => DisplayPage(leave)), (text["menu.back"], Back) }, settings: true, focus: focus);
         }
 
         /// <summary>Shows the HUD scale slider and two independent effects switches.</summary>
@@ -59,28 +57,30 @@ namespace SpaceGirl
         {
             var prefs = displaySettings.Current;
             Action back = () => Settings(leave, 3);
-            Show("SETTINGS", "Display", displaySettings.Message ?? DisplayHelp, back,
+            Show(text.Upper(text["menu.settings"]), text["settings.display"],
+                text.FromSource(displaySettings.Message) ?? text["settings.displayHelp"], back,
                 new (string, Action)[] {
-                    ($"Reduce flashes    ·    {(prefs.reduceFlashes ? "On" : "Off")}", () =>
+                    (text.Format("settings.flashes", text[prefs.reduceFlashes ? "settings.on" : "settings.off"]), () =>
                     {
                         var current = displaySettings.Current;
                         current.reduceFlashes = !current.reduceFlashes;
                         displaySettings.Change(current);
                         DisplayPage(leave, 1);
                     }),
-                    ($"Screen shake    ·    {(prefs.screenShake ? "On" : "Off")}", () =>
+                    (text.Format("settings.shake", text[prefs.screenShake ? "settings.on" : "settings.off"]), () =>
                     {
                         var current = displaySettings.Current;
                         current.screenShake = !current.screenShake;
                         displaySettings.Change(current);
                         DisplayPage(leave, 2);
                     }),
-                    ("Back", back)
+                    (text["menu.back"], back)
                 }, settings: true, focus: Math.Max(0, focus - 1));
             if (!hudSlider)
             {
                 hudSlider = Instantiate(volumeSliderPrefab, firstChoice.transform.parent);
-                hudSlider.Initialize("HUD scale", settingsButtonWidth, DisplayPreferences.MinScale, DisplayPreferences.MaxScale);
+                ApplySliderFont(hudSlider);
+                hudSlider.Initialize(text["settings.scale"], settingsButtonWidth, DisplayPreferences.MinScale, DisplayPreferences.MaxScale);
                 hudSlider.transform.SetAsFirstSibling();
             }
             hudSlider.Open(prefs.hudPercent, back, ChangeHudScale);
@@ -88,7 +88,16 @@ namespace SpaceGirl
             if (focus == 0) navigation.SetSelectedGameObject(hudSlider.gameObject);
         }
 
-        private const string DisplayHelp = "Left / right to resize   •   Select to switch on or off";
+        /// <summary>New slider instances come from a separate prefab outside the localized canvas.</summary>
+        private void ApplySliderFont(GardenPercentSlider slider)
+        {
+            if (!text.HasTranslations) return;
+            foreach (var label in slider.GetComponentsInChildren<Text>(true))
+            {
+                label.font = title.font;
+                FitCaption(label);
+            }
+        }
 
         /// <summary>Applies the slider's percentage while preserving the two current effects switches.</summary>
         private void ChangeHudScale()
@@ -96,20 +105,22 @@ namespace SpaceGirl
             var current = displaySettings.Current;
             current.hudPercent = hudSlider.Percent;
             displaySettings.Change(current);
-            hint.text = displaySettings.Message ?? DisplayHelp;
+            hint.text = text.FromSource(displaySettings.Message) ?? text["settings.displayHelp"];
         }
 
         /// <summary>Opens the three volume rows above Back and focuses the master slider.</summary>
         private void AudioPage(Action leave)
         {
             Action back = () => Settings(leave, 2);
-            Show("SETTINGS", "Audio", audioSettings.SettingsMessage ?? AudioHelp, back,
-                new (string, Action)[] { ("Back", back) }, settings: true);
+            Show(text.Upper(text["menu.settings"]), text["settings.audio"],
+                text.FromSource(audioSettings.SettingsMessage) ?? text["settings.audioHelp"], back,
+                new (string, Action)[] { (text["menu.back"], back) }, settings: true);
             if (volumeSliders.Count == 0)
             {
-                foreach (string label in new[] { "Master", "Music", "Sound effects" })
+                foreach (string label in new[] { text["settings.master"], text["settings.music"], text["settings.effects"] })
                 {
                     var slider = Instantiate(volumeSliderPrefab, firstChoice.transform.parent);
+                    ApplySliderFont(slider);
                     slider.Initialize(label, settingsButtonWidth);
                     slider.transform.SetSiblingIndex(volumeSliders.Count);
                     volumeSliders.Add(slider);
@@ -127,7 +138,7 @@ namespace SpaceGirl
         private void ChangeVolume()
         {
             audioSettings.SetLevels(new AudioLevels(volumeSliders[0].Percent, volumeSliders[1].Percent, volumeSliders[2].Percent));
-            hint.text = audioSettings.SettingsMessage ?? AudioHelp;
+            hint.text = text.FromSource(audioSettings.SettingsMessage) ?? text["settings.audioHelp"];
         }
 
         /// <summary>Shows the current assignments for a single device and group of actions.</summary>
@@ -139,18 +150,19 @@ namespace SpaceGirl
             {
                 if (row.Gamepad != pad || row.Movement != movement) continue;
                 int index = options.Count;
-                options.Add(($"{row.Label}    ·    {row.Display}", () => Listen(row,
+                options.Add(($"{text.FromSource(row.Label)}    ·    {row.Display}", () => Listen(row,
                     status => BindingPage(pad, movement, leave, status, index))));
             }
             if (!movement)
             {
-                options.Add(("Movement", () => BindingPage(pad, true, leave)));
+                options.Add((text["settings.movement"], () => BindingPage(pad, true, leave)));
                 int resetIndex = options.Count;
-                options.Add(("Restore defaults", () => ConfirmReset(pad, status => BindingPage(pad, false, leave, status, resetIndex))));
+                options.Add((text["settings.restore"], () => ConfirmReset(pad, status => BindingPage(pad, false, leave, status, resetIndex))));
             }
-            options.Add(("Back", back));
-            Show(pad ? "CONTROLLER" : "KEYBOARD", movement ? "Movement" : "Gameplay controls",
-                message ?? "Select a binding to change it.", back, options, settings: true, focus: focus);
+            options.Add((text["menu.back"], back));
+            Show(text.Upper(text[pad ? "settings.controller" : "settings.keyboard"]),
+                text[movement ? "settings.movement" : "settings.controls"],
+                message ?? text["settings.rebind"], back, options, settings: true, focus: focus);
         }
 
         /// <summary>Locates the movement button after this device's gameplay actions.</summary>
@@ -159,30 +171,31 @@ namespace SpaceGirl
         /// <summary>Captures one input while suspending menu navigation and keeping pointer Cancel available.</summary>
         private void Listen(ControlBinding row, Action<string> back)
         {
-            string device = row.Gamepad ? "controller" : "keyboard";
-            string cancel = row.Gamepad ? "View / Select" : "Esc";
-            string prompt = row.Gamepad && row.Movement ? "Move a stick or press the D-pad" : $"Press a new {device} control";
-            Show(row.Label.ToUpperInvariant(), "Listening…", $"{prompt}. {cancel} cancels. Listening for 10 seconds.",
-                controls.Cancel, new (string, Action)[] { ("Cancel", controls.Cancel) }, settings: true);
+            string prompt = !row.Gamepad ? "settings.keyPrompt" : row.Movement ? "settings.stick" : "settings.padPrompt";
+            Show(text.Upper(text.FromSource(row.Label)), text["settings.listening"], text[prompt],
+                controls.Cancel, new (string, Action)[] { (text["menu.cancel"], controls.Cancel) }, settings: true);
             navigation.sendNavigationEvents = false;
             controls.Listen(row, path =>
             {
                 navigation.sendNavigationEvents = true;
-                if (path == null) { back("Binding unchanged."); return; }
+                if (path == null) { back(text["settings.unchanged"]); return; }
                 var other = controls.Conflict(row, path);
-                if (other == null) { back(controls.Apply(row, path, null)); return; }
-                Action keep = () => back("Binding unchanged.");
-                Show("BINDING CONFLICT", "Swap controls?", $"{other.Display} is assigned to {other.Label}. Swap it with {row.Display}?",
-                    keep, new (string, Action)[] { ("Cancel", keep), ("Swap", () => back(controls.Apply(row, path, other))) }, settings: true);
+                if (other == null) { back(text.FromSource(controls.Apply(row, path, null))); return; }
+                Action keep = () => back(text["settings.unchanged"]);
+                Show(text["settings.conflict"], text["settings.swapTitle"],
+                    text.Format("settings.swapHelp", other.Display, text.FromSource(other.Label), row.Display),
+                    keep, new (string, Action)[] { (text["menu.cancel"], keep),
+                        (text["settings.swap"], () => back(text.FromSource(controls.Apply(row, path, other)))) }, settings: true);
             });
         }
 
         /// <summary>Confirms a device-scoped reset and keeps the other device's bindings intact.</summary>
         private void ConfirmReset(bool pad, Action<string> back)
         {
-            Action keep = () => back("Bindings unchanged.");
-            Show(pad ? "CONTROLLER" : "KEYBOARD", "Restore defaults?", "Restore the factory bindings for this device?",
-                keep, new (string, Action)[] { ("Cancel", keep), ("Restore defaults", () => back(controls.Reset(pad))) }, settings: true);
+            Action keep = () => back(text["settings.keep"]);
+            Show(text.Upper(text[pad ? "settings.controller" : "settings.keyboard"]), text["settings.resetTitle"], text["settings.resetHelp"],
+                keep, new (string, Action)[] { (text["menu.cancel"], keep),
+                    (text["settings.restore"], () => back(text.FromSource(controls.Reset(pad)))) }, settings: true);
         }
     }
 }

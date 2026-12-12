@@ -1,0 +1,83 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using NUnit.Framework;
+
+namespace SpaceGirl.Tests
+{
+    /// <summary>Checks the launch locale, translator contract and English fallback without opening a scene.</summary>
+    internal sealed class GameTextTests
+    {
+        private const string DirectoryPath = "Assets/_Game/UI/Resources/Localization";
+
+        /// <summary>Every supported locale can be requested explicitly, even before its translation arrives.</summary>
+        [Test]
+        public void AllThirtyLocalesRoundTripAndUseEnglishWhenMissing()
+        {
+            Assert.That(GameText.Supported.Distinct().Count(), Is.EqualTo(30));
+            string english = File.ReadAllText(Path.Combine(DirectoryPath, "en.txt"));
+            foreach (var tag in GameText.Supported)
+            {
+                var text = new GameText(tag, locale => locale == "en" ? english : null);
+                Assert.That(text.Locale, Is.EqualTo(tag));
+                Assert.That(text["menu.play"], Is.EqualTo("Play"));
+                Assert.That(text.Upper(text.FromSource("Midnight Garden")), Is.EqualTo("MIDNIGHT GARDEN"));
+                Assert.That(text["results.stats"].Split('\n'), Has.Length.EqualTo(8));
+            }
+        }
+
+        /// <summary>Preserves regional distinctions and honors explicit Chinese scripts over region inference.</summary>
+        [TestCase("zh_CN", "zh-Hans")]
+        [TestCase("zh-Hans-TW", "zh-Hans")]
+        [TestCase("zh-TW", "zh-Hant")]
+        [TestCase("zh-HK", "zh-Hant")]
+        [TestCase("zh-Hant-CN", "zh-Hant")]
+        [TestCase("es-MX", "es-419")]
+        [TestCase("es", "es-ES")]
+        [TestCase("pt_BR", "pt-BR")]
+        [TestCase("pt", "pt-PT")]
+        [TestCase("no-NO", "nb")]
+        [TestCase("fr-CA", "fr")]
+        [TestCase("unknown", "en")]
+        [TestCase(null, "en")]
+        public void ResolvesSystemLocales(string requested, string expected) =>
+            Assert.That(GameText.Resolve(requested), Is.EqualTo(expected));
+
+        /// <summary>Tests reordered substitutions, translated data and individual invalid or absent rows.</summary>
+        [Test]
+        public void MergesOnlyValidRowsFromTheRequestedTable()
+        {
+            const string english = "menu.play\tPlay\nsource.stage\tGarden\nlevel\tLevel {0} · {1}\nnext\tNext {0}\nscore\tScore";
+            const string translated = "menu.play\t \r\nsource.stage\t庭園\r\nlevel\t{1}\\n第{0}面\r\nnext\t次 {1}";
+            var text = new GameText("ja-JP", tag => tag == "en" ? english : tag == "ja" ? translated : null);
+            Assert.That(text.Format("level", 2, text.FromSource("Garden")), Is.EqualTo("庭園\n第2面"));
+            Assert.That(text.Format("next", "Garden"), Is.EqualTo("Next Garden"));
+            Assert.That(text["menu.play"], Is.EqualTo("Play"));
+            Assert.That(text["score"], Is.EqualTo("Score"));
+            Assert.That(text.FromSource("New stage"), Is.EqualTo("New stage"));
+            Assert.That(GameText.ValidTranslation("{0}", "{0} {"), Is.False);
+            Assert.That(GameText.ValidTranslation("{0}", "missing"), Is.False);
+        }
+
+        /// <summary>Checks every checked-in table for malformed rows, duplicate IDs and invalid arguments.</summary>
+        [Test]
+        public void CatalogsMatchTheEnglishTemplate()
+        {
+            var english = new GameText("en", _ => File.ReadAllText(Path.Combine(DirectoryPath, "en.txt")));
+            foreach (string path in Directory.GetFiles(DirectoryPath, "*.txt"))
+            {
+                Assert.That(GameText.Supported, Does.Contain(Path.GetFileNameWithoutExtension(path)));
+                var keys = new HashSet<string>();
+                foreach (string line in File.ReadLines(path))
+                {
+                    if (string.IsNullOrWhiteSpace(line)) continue;
+                    string[] cells = line.Split('\t');
+                    Assert.That(cells.Length, Is.EqualTo(2), line);
+                    Assert.That(keys.Add(cells[0]), Is.True, line);
+                    Assert.That(GameText.ValidTranslation(english[cells[0]], cells[1]), Is.True, line);
+                }
+            }
+        }
+    }
+}
