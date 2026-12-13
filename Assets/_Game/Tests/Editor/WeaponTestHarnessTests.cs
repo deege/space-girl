@@ -26,6 +26,8 @@ namespace SpaceGirl.Tests
                 Assert.That((sheet.width, sheet.height), Is.EqualTo((1152, 1344)));
                 Assert.That(preview.FindProperty("art.bolt").objectReferenceValue, Is.Not.Null);
                 Assert.That(preview.FindProperty("art.kitten").objectReferenceValue, Is.Not.Null);
+                var kittens = (UnityEngine.Texture2D)preview.FindProperty("art.kittenFlight").objectReferenceValue;
+                Assert.That((kittens.width, kittens.height), Is.EqualTo((1152, 288)));
                 Assert.That(preview.FindProperty("art.ring").objectReferenceValue, Is.Not.Null);
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }

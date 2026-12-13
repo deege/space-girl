@@ -90,7 +90,7 @@ namespace SpaceGirl.Tests
             yield return Tap(true, Key.None, GamepadButton.DpadDown);
             yield return Tap(true, Key.None, GamepadButton.South);
             yield return Tap(true, Key.None, GamepadButton.DpadDown);
-            yield return Tap(true, Key.None, GamepadButton.South);
+            Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Does.EndWith("On"));
             Assert.That(File.Exists(Path.Combine(profile, "Display.es3")), Is.True);
             yield return SceneManager.UnloadSceneAsync(boot);
             yield return LoadBoot();
@@ -114,6 +114,20 @@ namespace SpaceGirl.Tests
             yield return Tap(true, Key.None, GamepadButton.East);
             yield return PadChoose("Retry");
             yield return CheckReducedFlashHit(false);
+            Assert.That(new EasySaveDisplayStore(profile).Load().screenShake, Is.False);
+
+            var world = Game.transform.Find("Midnight Garden");
+            var pilot = world.Find("Space Girl");
+            float deadline = Time.realtimeSinceStartup + 10;
+            while (pilot.gameObject.activeSelf && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(pilot.gameObject.activeSelf, Is.False);
+            var title = Label("title");
+            while (!title.isActiveAndEnabled && Time.realtimeSinceStartup < deadline)
+            {
+                Assert.That((Vector2)world.localPosition, Is.EqualTo(Vector2.zero));
+                yield return null;
+            }
+            Assert.That(title.text, Is.EqualTo("DEFEATED"));
         }
 
         /// <summary>Waits for the first aimed seed and samples the pilot, hit marker, and playfield until shake settles.</summary>
@@ -128,16 +142,17 @@ namespace SpaceGirl.Tests
             while (FilledSlots(hearts) != 2 && Time.realtimeSinceStartup < deadline)
                 yield return null;
             Assert.That(FilledSlots(hearts), Is.EqualTo(2));
-            bool moved = false;
+            float peak = 0;
             float until = Time.time + .45f;
             do
             {
-                moved |= ((Vector2)world.localPosition).sqrMagnitude > .000001f;
+                peak = Mathf.Max(peak, ((Vector2)world.localPosition).magnitude);
                 Assert.That(pilotArt.enabled && pilotArt.gameObject.activeInHierarchy && pilotArt.color.a == 1 && hitbox.enabled, Is.True);
                 Assert.That(hitbox.color.g, Is.GreaterThan(hitbox.color.r));
                 yield return null;
             } while (Time.time < until);
-            Assert.That(moved, Is.EqualTo(shakeExpected));
+            if (shakeExpected) Assert.That(peak, Is.InRange(.001f, .04f));
+            else Assert.That(peak, Is.Zero);
             Assert.That((Vector2)world.localPosition, Is.EqualTo(Vector2.zero));
         }
 

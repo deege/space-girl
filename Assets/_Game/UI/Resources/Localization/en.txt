@@ -6,8 +6,6 @@ menu.continue	Continue
 menu.resumeStage	Continue  •  {0}
 menu.play	Play
 menu.practice	Practice
-menu.short	Short Garden
-menu.prisms	Prism Test
 menu.settings	Settings
 menu.quit	Quit
 menu.back	Back
@@ -45,7 +43,7 @@ abilities.DiscoQueen	Wide fan shots   •   Bouncing discs   •   Slower flight
 abilities.SpaceRacer	Rapid bursts   •   Vertical energy drop   •   Fast flight
 
 results.victory	Victory
-results.defeat	Defeat
+results.defeat	Defeated
 results.viewStats	View Stats
 results.next	Next Level
 results.practice	Practice Levels
@@ -82,6 +80,7 @@ notice.charge	{0} CHARGE
 notice.cycle	PRISM  •  {0}
 notice.release	{0} RELEASED
 notice.rescue	KITTEN RESCUED
+notice.rescueBonus	KITTEN RESCUED +{0}
 notice.saved	SCREENSHOT SAVED
 notice.failed	SCREENSHOT FAILED
 

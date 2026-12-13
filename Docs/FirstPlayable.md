@@ -14,11 +14,11 @@ Open **Settings** from the main menu or Pause. Choose **Keyboard** or **Controll
 
 Under **Settings → Audio**, use up/down to choose Master, Music, or Sound effects and left/right to adjust by 5%. Changes take effect immediately. Easy Save keeps the three percentages in `Audio.es3` across launches.
 
-Under **Settings → Display**, use left/right to scale the flight HUD from 80% to 115% in 5% steps. Use up/down and the confirm button to switch **Reduce flashes** and **Screen shake** independently. Reduced flashes holds the dance floor and record lights steady, keeps the pilot visible after damage and dims impacts, Sunburst, and the Warden’s rail shot. Screen shake adds a brief movement on player damage. Both switches start off, and the HUD starts at 100%. Changes save immediately in `Display.es3`.
+Under **Settings → Display**, use left/right to scale the flight HUD from 80% to 115% in 5% steps. Use up/down and the confirm button to switch **Reduce flashes** and **Screen shake** independently. Reduced flashes holds the dance floor and record lights steady, keeps the pilot visible after damage and dims impacts, Sunburst, and the Warden’s rail shot. Screen shake starts on and can be turned off for both hits and the final explosion. Reduce flashes starts off and the HUD starts at 100%. Changes save immediately in `Display.es3`.
 
 **Play** opens the record collection. Pick a heroine to start the full Midnight Garden. Retry, Next Level and Continue keep that record. Destroy the first Petal Punk and collect its green Prism to upgrade the selected heroine’s primary fire. The five authored sections teach open fire, a lone floating island, canopy routing, combined threats, then Solar Bloom. Solid islands have a bright rim, damage the torso once per continuous overlap, and stop friendly shots and hostile seeds. Dim planters and the scrolling hill strips are decorative. Bomb the rooted Snaptraps or fly through the gap in their rings. Each heroine can defeat Solar Bloom with starting gear. Top-row **0** saves one PNG per press under the player's persistent data directory in `Screenshots/`.
 
-Browse the records with Left and Right, confirm with Enter or the south button, or go back with Esc or the east button. Retry keeps the selected heroine. Return to the Main Menu to switch. The development-only **Short Garden** uses the same selection for a six-wave encounter with separate progress.
+Browse the records with Left and Right, confirm with Enter or the south button, or go back with Esc or the east button. Retry keeps the selected heroine. Return to the Main Menu to switch.
 
 | Record | Flight | Fire at Power 1 → 2 → 3 | Ground Bomb |
 | --- | --- | --- | --- |
@@ -37,9 +37,9 @@ Each volley counts as one Fire attempt. A fan or burst can change a given Prism 
 
 The editable flight sheets in `ArtSource/MidnightGarden/ShortGarden/` have six 384 × 224 cells per row. Cruise, climb, dive, accelerate, brake and hit share a chest pivot at (236, 112). Composite the seventh row behind the body, using its first frame for the resting arm. Export with `swift ArtSource/MidnightGarden/export_svg.swift source.svg output.png`. The three album covers share a separate raster texture, `Sleeves.png`.
 
-Development builds also offer **Prism Test**. It uses the same playfield with a separate authored wave. The first green Prism is a fixed tutorial upgrade; later ordinary Prisms cycle Power → Sunburst → Groundwave → Star Lance → Power when struck by player bolts. The rare dark Spectrum Break Prism stays fixed. Green raises regular Power to a maximum of 3. Other colors store a charge; press Prism Release to spend one. The current prototype holds up to two charges of one type. A different type replaces the stock, and the HUD shows the active type and count. These capacity and replacement rules are provisional.
+The first green Prism is a fixed tutorial upgrade; later ordinary Prisms cycle Power → Sunburst → Groundwave → Star Lance → Power when struck by player bolts. The rare dark Spectrum Break Prism stays fixed. Green raises regular Power to a maximum of 3. Other colors store a charge; press Prism Release to spend one. The current prototype holds up to two charges of one type. A different type replaces the stock, and the HUD shows the active type and count. These capacity and replacement rules are provisional.
 
-Midnight Garden has two optional kitten rescues. A rescued kitten orbits the pilot every three seconds and emits a small bolt from its visible position while Fire is held. Kitten shots cannot cycle a Prism. Current configurable defaults in `MidnightGardenFull.json` are a three-kitten cap, one lost per damaging hit, and one support volley every 36 ticks. These are prototype choices, not settled loss or balance rules.
+Midnight Garden has two optional kitten rescues. Collect the face icon to gain a bubble-helmeted companion. The first kitten is an orange tabby, the second is white and the third is black. Each kitten orbits the pilot every three seconds and emits a small bolt from its visible position while Fire is held. Kitten shots cannot cycle a Prism. Current configurable defaults in `MidnightGardenFull.json` are a three-kitten cap, one lost per damaging hit, and one support volley every 36 ticks. These are prototype choices, not settled loss or balance rules.
 
 ## Weapon test scene
 
@@ -49,23 +49,29 @@ Open `Assets/_Game/Development/WeaponTest.unity` and press Play. Use the Game vi
 
 ### Combat effects
 
-Boot and Weapon Test share the same projectile and hit rendering. The three record sleeves correspond to lightning bolts, spinning mirror diamonds and chrome darts with rainbow exhaust. Kittens fire small four-pointed gold stars. The bright round seeds remain dangerous even when an explosion overlaps them. Debris, muzzle flashes and fading trails are harmless.
+Boot and Weapon Test share the same projectile and hit rendering. The three record sleeves correspond to lightning bolts, spinning mirror diamonds and chrome darts with rainbow exhaust. Kittens fire small four-pointed gold stars. Round seeds, diamonds, comets and ripples remain dangerous even when an explosion overlaps them. Debris, muzzle flashes and fading trails are harmless.
 
-A surviving regular enemy recoils and flashes red for 0.15 seconds. A hit pitches the heroine back around her chest star and flashes both body and firing arm red for 0.25 seconds before the protection blink. Reduced Flashes keeps the reactions, suppresses the red pulses and dims the bursts. Screen Shake is independent.
+A surviving regular enemy recoils and flashes red for 0.15 seconds. A hit sends two sparks out from the impact, pitches the heroine back around her chest star and flashes both body and firing arm red for 0.25 seconds before the protection blink. The playfield shakes briefly on a hit and more strongly on defeat. Reduced Flashes keeps the reactions, suppresses the red pulses and dims the bursts. Screen Shake is independent.
 
 A defeat opens with a starburst and a scalloped ring. Petals, vinyl wedges, tape curls, shards or stars fly outward and tumble away. Boss defeats add three staggered bursts. All movement follows the gameplay clock, including pause and retry.
 
-The editable sheets are `ArtSource/MidnightGarden/ShortGarden/Attacks.svg` (twelve 64 px cells) and `ArtSource/MidnightGarden/CombatFX.svg` (seven rows of six 192 px cells). Keep the cell order in sync with `FlightCels` and `GardenField.Effects.cs`. Re-export both from the repository root with `swift ArtSource/MidnightGarden/export_svg.swift ArtSource/MidnightGarden/ShortGarden/Attacks.svg Assets/_Game/Levels/MidnightGarden/ShortGarden/Attacks.png ArtSource/MidnightGarden/CombatFX.svg Assets/_Game/Combat/Art/CombatFX.png`.
+The flight sheet in `ArtSource/MidnightGarden/SpaceKittens.svg` has three rows of 128 × 96 cells. Each row contains eight paddling poses and a blink. Export with `swift ArtSource/MidnightGarden/export_svg.swift ArtSource/MidnightGarden/SpaceKittens.svg Assets/_Game/Levels/MidnightGarden/Art/SpaceKittens.png`.
+
+The editable attack and impact sheets are `ArtSource/MidnightGarden/ShortGarden/Attacks.svg` (twelve 64 px cells) and `ArtSource/MidnightGarden/CombatFX.svg` (seven rows of six 192 px cells). Keep the cell order in sync with `FlightCels` and `GardenField.Effects.cs`. Re-export both from the repository root with `swift ArtSource/MidnightGarden/export_svg.swift ArtSource/MidnightGarden/ShortGarden/Attacks.svg Assets/_Game/Levels/MidnightGarden/ShortGarden/Attacks.png ArtSource/MidnightGarden/CombatFX.svg Assets/_Game/Combat/Art/CombatFX.png`.
 
 ## Enemy formations
 
-Each campaign timeline has a `patrols` track alongside its hand-placed enemies. A patrol's `tick` starts the formation, `lanes` lists entry heights measured in pixels from the top of the playfield, and `spacing` sets the delay between members in 60 Hz ticks. The list order determines who enters first. Ordinary patrol members take one direct Power 1 bolt. The signed `risePixels` offset brings some formations in from above or below. They settle into their lanes over `riseTicks` while moving left. Midnight Garden adds 17 formations of Lantern Midges that fire paired seven-seed fans. Destroy them early to keep the screen clear. Campaign and Practice share these formations.
+Each campaign timeline has a `patrols` track alongside its hand-placed enemies. A patrol's `tick` starts the formation, `lanes` lists entry heights measured in pixels from the top of the playfield, and `spacing` sets the delay between members in 60 Hz ticks. The list order determines who enters first. Ordinary patrol members take one direct Power 1 bolt. The signed `risePixels` offset brings some formations in from above or below. They settle into their lanes over `riseTicks` while moving left. Campaign and Practice share these formations.
 
-Vinyl Flies bank across the Garden in staggered pairs. Their forked shots leave an opening between the two seeds. Tape Wasps take two starter bolts and fire an aimed shot followed by an echo on the same bearing 24 ticks later. Move off that line and wait for the second shot before returning.
+In Midnight Garden, four patrols fire diamond pairs that bounce once off the upper or lower edge. Lantern Midges open with a fan of five round seeds. After 22 ticks, three orange comets accelerate through the gaps. Destroy the midge before the second beat to stop the comets.
+
+Vinyl Flies bank across the Garden in staggered pairs. They aim two ripples at your position as they dive. The ripples weave across that line, so move off it before the gap closes. Tape Wasps take two starter bolts and fire an aimed shot followed by an echo on the same bearing 24 ticks later. Move off that line and wait for the second shot before returning.
+
+Watch the plants on the ground and on the island rims. Ribbon-topped Echo Buds repeat an aimed shot. Thorn Crowns aim a three-shot fan at you. The center comet starts slow and accelerates past the outer seeds. Move between the seeds or bomb the plant before it opens. The first and last island guards drop cycling Prisms that start on cyan and amber. The island stays solid after its guard falls. Look below the ledge for the cream kitten and above the last guard for the mint kitten.
 
 | Stage | Patrol | Featured attack | Boss arrives | Enemies/min before boss |
 | --- | --- | --- | ---: | ---: |
-| Midnight Garden | Lantern Midge, Vinyl Fly, Tape Wasp | Pollen fans, diving pairs and aimed echoes | 3:50 | 48.5 |
+| Midnight Garden | Lantern Midge, Vinyl Fly, Tape Wasp | Ricochets, pollen comets, weaving pairs and echoes | 3:50 | 48.5 |
 | Chrome Canyon | Copper Hornet | Brass Beetles fire accelerating pairs around your position | 3:44 | 48.8 |
 | The Sky Is an Ocean | Kite Eel | Velvet Jellies send two waves weaving across each other | 3:52 | 62.6 |
 | The Electric City | Arc Cicada | Neon Bats bank shots off the top and bottom once | 3:59 | 86.4 |
@@ -73,7 +79,7 @@ Vinyl Flies bank across the Garden in staggered pairs. Their forked shots leave 
 
 The four later stages use editable camera paths. Watch for bright platform rims sweeping into the playfield as the camera climbs, dives, and doubles back. The record, light beams, and dance floor are decorative. After half health the Tidekeeper, Grid Conductor, and Hollow Sun mix their stage’s featured attack into every other volley.
 
-On the recorded Garden route, 156 enemies enter before Solar Bloom. Enemies are visible 94% of the time, with a longest empty stretch of 2.8 seconds.
+On the recorded Garden route, 186 enemies enter before Solar Bloom. Enemies are visible 93% of the time, with a longest empty stretch of 2.8 seconds.
 
 Solar Bloom alternates scalloped walls with paired rosettes. Follow the mint arrows through each wall, then return to the center between the rosettes. At half health the crown reverses, the gaps narrow and the rosettes grow five lobes.
 
@@ -111,7 +117,7 @@ The Cut Door, Mirror Gallery and Blind Iris bring back the five Prism colors bef
 
 ## End of a run
 
-Losing your last heart opens **Defeat**. Beating the Hollow Sun or clearing a single-stage run opens **Victory**. Press Enter or the controller’s south button to **View Stats**, then press again to return to **Main Menu**. **Retry Level** remains available on the stats screen.
+Losing your last heart freezes the encounter while the pilot explodes. **DEFEATED** appears briefly, then stats open automatically. Beating the Hollow Sun or clearing a single-stage run opens **Victory**. Press Enter or the controller’s south button to **View Stats** after a victory. The stats screen offers **Main Menu** and **Retry Level**.
 
 ## Practice a reached level
 
@@ -139,7 +145,7 @@ See [Art and stage handoff](ArtAndStageHandoff.md) for how to supply art, level 
 
 The stage folders under `ArtSource/` contain editable SVGs. Export the runtime PNGs to the matching `Assets/_Game/Levels/<stage>/Art/` folder. The Garden uses five continuous SVG panoramas, a separate night sky and scrolling ribbon layers. The section masters and combat icons live under `ArtSource/MidnightGarden/`. Export each panorama with `swift ArtSource/MidnightGarden/export_svg.swift --panorama source.svg Section.png` to produce numbered 640 × 540 panels.
 
-The chest star marks the center of the 13 px circular hitbox. In level flight the forward hand fires 50 playfield pixels ahead and 10 above it. The legacy rig and cape remain available for the development Prism Test.
+The chest star marks the center of the 13 px circular hitbox. In level flight the forward hand fires 50 playfield pixels ahead and 10 above it. Automated tests start Short Garden and Prism Test directly. Prism Test uses the legacy rig and cape.
 
 ## Code map
 

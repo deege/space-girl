@@ -69,7 +69,8 @@ namespace SpaceGirl.Tests
             var stage = FullStage();
             CollectionAssert.AreEqual(new[] { "seedbeds", "planters", "canopy", "fissure", "clearing" },
                 stage.sections.Select(section => section.id));
-            Assert.That(stage.islands.Length, Is.GreaterThanOrEqualTo(5));
+            Assert.That(stage.islands.Length, Is.GreaterThanOrEqualTo(13));
+            Assert.That(stage.waves.Count(w => !string.IsNullOrEmpty(w.islandId)), Is.EqualTo(4));
             Assert.That(stage.rescues.Length, Is.EqualTo(2));
             Assert.That(stage.waves.Last().enemy, Is.EqualTo("SolarBloom"));
             Assert.That(stage.waves.Last().tick, Is.InRange(13200, 14400));
@@ -77,6 +78,50 @@ namespace SpaceGirl.Tests
             Assert.That(stage.patrols.Where(p => p.attack == "pollen").Sum(p => p.lanes.Length), Is.EqualTo(38));
             Assert.That(stage.patrols.Where(p => p.enemy == GardenPatrol.Vinyl).Sum(p => p.lanes.Length), Is.EqualTo(18));
             Assert.That(stage.patrols.Where(p => p.enemy == GardenPatrol.Tape).Sum(p => p.lanes.Length), Is.EqualTo(12));
+        }
+
+        /// <summary>Both new ground attacks punish hovering in the opening that a Snaptrap leaves clear.</summary>
+        [TestCase("seedbed-echo", 2)]
+        [TestCase("planter-thorns", 3)]
+        public void GroundVolleyReachesStationaryPilot(string id, int seeds)
+        {
+            var wave = FullStage().waves.Single(w => w.id == id);
+            wave.tick = 0;
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { wave } });
+            var idle = new Route(t => default);
+            while (run.Tick < wave.firstVolley + 24 && !run.Cleared) run.Step(idle);
+            Assert.That(run.Shots.Count, Is.EqualTo(seeds));
+            if (wave.enemy == "ThornCrown")
+                Assert.That(run.Shots.Single(s => s.Pattern == SeedPattern.Comet).Velocity.Length(), Is.LessThan(255));
+            while (run.Tick < wave.firstVolley + wave.repeat && run.Hearts == 3 && !run.Cleared) run.Step(idle);
+            Assert.That(run.Hearts, Is.EqualTo(2));
+        }
+
+        /// <summary>Checks that a perched plant bobs with its island and leaves a reachable reward over solid terrain.</summary>
+        [TestCase("planter-guard", 10, PrismKind.Groundwave)]
+        [TestCase("mint-guard", 0, PrismKind.Sunburst)]
+        public void DefeatingGuardLeavesIslandAndPrism(string id, int diveTicks, PrismKind reward)
+        {
+            var stage = FullStage();
+            var guard = stage.waves.Single(w => w.id == id);
+            var island = stage.islands.Single(i => i.id == guard.islandId);
+            Assert.That(guard.tick, Is.EqualTo(island.tick));
+            guard.tick = island.tick = 0;
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { guard }, islands = new[] { island } });
+            var input = new Route(t => new FlightCommand(t < diveTicks ? Vector2.UnitY : Vector2.Zero,
+                fire: t >= diveTicks && t < diveTicks + 45));
+            run.Step(input);
+            var offset = run.Flowers.Single().Position - run.Islands.Single().Position;
+            Assert.That(run.Flowers.Single().Rooted, Is.True);
+            Assert.That(offset.Y, Is.LessThan(-island.height / 2f));
+            while (run.Tick < 60 && !run.Cleared) run.Step(input);
+            Assert.That(Vector2.Distance(run.Flowers.Single().Position - run.Islands.Single().Position, offset),
+                Is.LessThan(.01f));
+            while (run.Tick < 500 && !run.Cleared && run.Hearts > 0) run.Step(input);
+            Assert.That(run.Flowers, Is.Empty);
+            Assert.That(run.Islands.Count, Is.EqualTo(1));
+            Assert.That(run.ChargeKind, Is.EqualTo(reward));
+            Assert.That(run.Hearts, Is.EqualTo(3));
         }
 
         /// <summary>One starter shot wounds the armored tape, a second finishes it without awarding a second kill.</summary>
@@ -115,6 +160,49 @@ namespace SpaceGirl.Tests
             while (run.Tick < 290) run.Step(input);
             Assert.That(run.Hearts, Is.EqualTo(3));
             Assert.That(run.Flowers.Single().TicksUntilVolley, Is.GreaterThan(500));
+        }
+
+        /// <summary>Checks that the two Vinyl shots split, cross and stay centered on the original aim after a dodge.</summary>
+        [Test]
+        public void VinylPairCrossesTheOriginalAim()
+        {
+            var fly = FullStage().patrols.First(p => p.enemy == GardenPatrol.Vinyl).Members().First();
+            fly.tick = 0;
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { fly } });
+            var input = new Route(t => new FlightCommand(t < fly.firstVolley ? Vector2.Zero : -Vector2.UnitY));
+            while (run.Tick < fly.firstVolley) run.Step(input);
+            Assert.That(run.Shots.Count, Is.EqualTo(2));
+            var a = run.Shots[0];
+            var b = run.Shots[1];
+            var origin = run.Flowers.Single().Position;
+            var aim = Vector2.Normalize(run.Torso - origin);
+            while (run.Tick < fly.firstVolley + 32) run.Step(input);
+            var split = a.Position - b.Position;
+            Assert.That(split.Length(), Is.GreaterThan(90));
+            while (run.Tick < fly.firstVolley + 95) run.Step(input);
+            Assert.That(Vector2.Dot(split, a.Position - b.Position), Is.Negative);
+            var center = (a.Position + b.Position) * .5f;
+            Assert.That(Vector2.Dot(Vector2.Normalize(center - origin), aim), Is.GreaterThan(.999f));
+        }
+
+        /// <summary>Checks that the delayed pollen flares start behind the fan and overtake it in flight.</summary>
+        [Test]
+        public void PollenHasTwoDistinctSpeeds()
+        {
+            var midge = FullStage().patrols.First(p => p.attack == "pollen").Members().First();
+            midge.tick = 0;
+            midge.repeat = 0;
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { midge } });
+            var idle = new Route(t => default);
+            while (run.Tick < midge.firstVolley + 21) run.Step(idle);
+            Assert.That(run.Shots.Count, Is.EqualTo(5));
+            run.Step(idle);
+            var flares = run.Shots.Where(s => s.Pattern == SeedPattern.Comet).ToArray();
+            Assert.That(flares.Length, Is.EqualTo(3));
+            var seed = run.Shots.First(s => s.Pattern == SeedPattern.Straight && s.Velocity.Y == 0);
+            Assert.That(flares.All(s => s.Position.X > seed.Position.X), Is.True);
+            while (run.Tick < midge.firstVolley + 130) run.Step(idle);
+            Assert.That(flares.All(s => s.Position.X < seed.Position.X), Is.True);
         }
 
         /// <summary>Checks the advertised opening, intervening rosettes and change of lane on the next wall.</summary>
@@ -275,6 +363,23 @@ namespace SpaceGirl.Tests
             Assert.That(Vector2.Distance(offsets[0], offsets[4]), Is.LessThan(.01f));
         }
 
+        /// <summary>Only a rescue beyond the last open slot awards points and reports them to the HUD.</summary>
+        [TestCase(2, 0)]
+        [TestCase(3, 100)]
+        public void RescueReportsItsBonus(int kittens, int award)
+        {
+            var stage = new GardenStageData { kittenCap = 3, minimumTicks = 500,
+                rescues = new[] { new GardenRescueData { id = "cream", y = 360, speed = 150 } } };
+            var run = new GardenEncounter(stage);
+            run.SetPreviewLoadout(1, null, 0, kittens);
+            var idle = new Route(t => default);
+            while (run.Tick < 500 && !run.Events.Any(e => e.Cue == Cue.Rescue)) run.Step(idle);
+            Assert.That(run.Events.Single(e => e.Cue == Cue.Rescue).ScoreAwarded, Is.EqualTo(award));
+            Assert.That(run.Score, Is.EqualTo(award));
+            Assert.That(run.Kittens, Is.EqualTo(3));
+            Assert.That(run.Result.Level.Rescues, Is.EqualTo(1));
+        }
+
         /// <summary>Checks follower fire against its moving muzzle and the configured loss on damage.</summary>
         [Test]
         public void RescueFiresFromItsOwnMovingOriginAndLosesOneOnDamage()
@@ -325,10 +430,33 @@ namespace SpaceGirl.Tests
             // Full-stick legs in ticks. Positive vertical durations fly down, negative ones fly up.
             var (advance, dodge, legs) = heroine switch
             {
-                Heroine.DiscoQueen => (66, 14, new[] { (120, -24), (3341, 34), (10381, -28), (13800, 4) }),
-                Heroine.SpaceRacer => (41, 10, new[] { (120, -12), (1485, 34), (4352, -34), (8885, 14),
-                    (9637, -14), (13030, 14), (13800, -12) }),
-                _ => (51, 12, new[] { (120, -24), (1511, 50), (4346, -40), (7319, -2), (13800, 4) })
+                Heroine.DiscoQueen => (66, 14, new[]
+                {
+                    (120, -24), (1819, -10), (1909, 10), (3341, 34), (3925, -10), (4015, 10),
+                    (4168, 22), (4258, -22), (6900, -16), (6990, 16), (7537, 16), (7627, -16),
+                    (8695, -10), (8785, 10), (8804, 10), (8894, -10), (10381, -28), (11072, -10),
+                    (11162, 10), (13800, 4)
+                }),
+                Heroine.SpaceRacer => (41, 10, new[]
+                {
+                    (120, -12), (1485, 34), (1839, 16), (1929, -16), (2137, 10), (2227, -10),
+                    (3672, -16), (3762, 16), (4352, -34), (4604, 16), (4694, -16), (5311, 10),
+                    (5401, -10), (5963, 22), (6053, -22), (6860, -10), (6950, 10), (7440, 22),
+                    (7530, -22), (7961, -10), (8051, 10), (8242, -16), (8362, 16), (8714, 16),
+                    (8804, -16), (8885, 14), (9414, 10), (9504, -10), (9637, -14), (10741, 10),
+                    (10831, -10), (11082, -10), (11172, 10), (11887, -10), (11977, 10), (12111, -10),
+                    (12201, 10), (13030, 14), (13800, -12)
+                }),
+                _ => (51, 12, new[]
+                {
+                    (120, -24), (1511, 50), (2057, -16), (2133, -10), (2147, 16), (2223, 10),
+                    (3667, -10), (3757, 10), (4346, -40), (4600, -10), (4690, 10), (5305, 10),
+                    (5395, -10), (5954, -16), (6114, 16), (6845, 10), (6935, -10), (7319, -2),
+                    (7436, 10), (7556, -10), (7975, -10), (8065, 10), (8261, 10), (8351, -10),
+                    (8711, 22), (8777, -16), (8801, -22), (8867, 16), (9413, -10), (9439, 10),
+                    (9503, 10), (9559, -10), (11078, 10), (11168, -10), (11885, -10), (11975, 10),
+                    (12109, -10), (12199, 10), (13800, 4)
+                })
             };
             // Sidestep each aimed pair, returning once the echo has passed. Longer route changes take priority.
             int sidestep = heroine == Heroine.SpaceRacer ? 142 : 152;

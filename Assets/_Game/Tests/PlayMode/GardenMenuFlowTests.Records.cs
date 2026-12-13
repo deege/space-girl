@@ -101,7 +101,8 @@ namespace SpaceGirl.Tests
             foreach (var heroine in new[] { Heroine.GlamRock, Heroine.DiscoQueen, Heroine.SpaceRacer })
             {
                 bool pad = heroine == Heroine.DiscoQueen;
-                yield return PadChoose("Short Garden");
+                Game.GetComponent<GardenGame>().StartShortGarden();
+                yield return null;
                 if (heroine != Heroine.GlamRock)
                     yield return Tap(pad, Key.RightArrow, GamepadButton.DpadRight);
                 yield return new WaitForSecondsRealtime(.35f);
@@ -171,7 +172,7 @@ namespace SpaceGirl.Tests
             new EasySaveDisplayStore(profile).Save(new DisplayPreferences(100, true, false));
             yield return UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(boot);
             yield return LoadBoot();
-            yield return PadChoose("Short Garden");
+            yield return PadChoose("Play");
             yield return Tap(false, Key.Enter, GamepadButton.South);
             var pilot = Game.transform.Find("Midnight Garden/Space Girl");
             var body = pilot.Find("Drawn heroine").GetComponent<SpriteRenderer>();
@@ -202,12 +203,12 @@ namespace SpaceGirl.Tests
         [UnityTest]
         public IEnumerator RecordCarouselSelectsAndRestores()
         {
-            yield return PadChoose("Short Garden");
+            yield return PadChoose("Play");
             yield return Tap(false, Key.LeftArrow, GamepadButton.DpadLeft);
             Assert.That(Label("Confirm heroine").text, Does.EndWith("Space Racer"));
             yield return Tap(false, Key.Escape, GamepadButton.East);
             Assert.That(FirstChoice.GetComponentInChildren<UnityEngine.UI.Text>().text, Is.EqualTo("Play"));
-            yield return PadChoose("Short Garden");
+            yield return PadChoose("Play");
             yield return Tap(true, Key.None, GamepadButton.DpadLeft);
             Assert.That(Label("Confirm heroine").text, Does.EndWith("Disco Queen"));
             yield return Tap(true, Key.None, GamepadButton.South);

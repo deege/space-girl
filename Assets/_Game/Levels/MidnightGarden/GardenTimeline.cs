@@ -26,6 +26,8 @@ namespace SpaceGirl
     internal sealed class Wave
     {
         public string id, enemy, attack, phaseTitle;
+        // A mounted enemy follows the named island instead of its own flight path.
+        public string islandId;
         public bool boss, rooted, soloist;
         public int tick, y, speed, sway, firstVolley, repeat, lifetime;
         public bool prism;
@@ -59,7 +61,8 @@ namespace SpaceGirl
                     attack = string.IsNullOrEmpty(attack) ? "lane-shot" : attack,
                     tick = tick + index * spacing, y = lanes[index], speed = speed, sway = sway,
                     startX = startX, risePixels = risePixels, riseTicks = riseTicks,
-                    health = enemy == Tape ? 24 : 12, firstVolley = 95,
+                    // Fire the weave on approach, before the dive crosses the pilot's firing lane.
+                    health = enemy == Tape ? 24 : 12, firstVolley = enemy == Vinyl ? 48 : 95,
                     repeat = enemy == Tape || enemy == Vinyl ? 0 : attack == "pollen" ? 115 : 155,
                     lifetime = int.MaxValue
                 };
@@ -160,13 +163,13 @@ namespace SpaceGirl
         /// <inheritdoc/>
         public void Advance(int tick, IGardenSpawns spawns)
         {
+            while (nextIsland < islands.Length && islands[nextIsland].tick <= tick)
+                spawns.Spawn(islands[nextIsland++]);
             while (next < waves.Length && waves[next].tick <= tick)
                 spawns.Spawn(waves[next++], (float)(random.NextDouble() * Math.PI * 2));
             // A common flight phase keeps patrol shapes readable and preserves the authored waves' random sequence.
             while (nextPatrolMember < patrolMembers.Length && patrolMembers[nextPatrolMember].tick <= tick)
                 spawns.Spawn(patrolMembers[nextPatrolMember++], 0f);
-            while (nextIsland < islands.Length && islands[nextIsland].tick <= tick)
-                spawns.Spawn(islands[nextIsland++]);
             while (nextRescue < rescues.Length && rescues[nextRescue].tick <= tick)
                 spawns.Spawn(rescues[nextRescue++]);
             while (nextSection < sections.Length && sections[nextSection].tick <= tick)

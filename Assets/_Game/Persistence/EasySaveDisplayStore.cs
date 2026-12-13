@@ -19,7 +19,7 @@ namespace SpaceGirl
             this.screenShake = screenShake;
         }
 
-        public static DisplayPreferences Default => new DisplayPreferences(100, false, false);
+        public static DisplayPreferences Default => new DisplayPreferences(100, false, true);
     }
 
     /// <summary>Loads and commits the local display preferences.</summary>

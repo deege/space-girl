@@ -57,7 +57,7 @@ namespace SpaceGirl
         private readonly HashSet<string> reached = new();
         private readonly HashSet<string> savedUnlocks = new();
         private string unlockMessage;
-        private GardenStageData activeStage, shortStageData, prismTestData;
+        private GardenStageData activeStage, shortStageData;
 #if UNITY_EDITOR
         private CanyonRehearsal rehearsal;
 #endif
@@ -130,8 +130,6 @@ namespace SpaceGirl
                 }
                 catch (Exception error) { Debug.LogWarning($"Could not load flight replay: {error.Message}"); }
             }
-            shortStageData = shortStage ? JsonUtility.FromJson<GardenStageData>(shortStage.text) : null;
-            prismTestData = prismTest ? JsonUtility.FromJson<GardenStageData>(prismTest.text) : null;
             activeStage = stageData;
             input = new GardenInput(controls, BindingStore, menuView.Touch);
             menu = menuView;
@@ -226,8 +224,6 @@ namespace SpaceGirl
                 }
             }
             menu.MainMenu(StartPlay, resume, slotMessage, singleStageDemo ? null : ShowPractice,
-                Debug.isDebugBuild && shortStageData != null ? StartShortGarden : null,
-                Debug.isDebugBuild && prismTestData != null ? StartPrismTest : null,
                 Application.Quit, singleStageDemo ? campaign[0].title : null);
         }
 
@@ -296,8 +292,12 @@ namespace SpaceGirl
             }, MainMenu);
         }
 
-        /// <summary>Opens the development collection without changing the campaign entrance or save slot.</summary>
-        private void StartShortGarden() => ChooseAlbum(_ => StartRoute(shortStageData), MainMenu);
+        /// <summary>Opens the short encounter for record tests without changing the campaign save.</summary>
+        internal void StartShortGarden()
+        {
+            shortStageData ??= JsonUtility.FromJson<GardenStageData>(shortStage.text);
+            ChooseAlbum(_ => StartRoute(shortStageData), MainMenu);
+        }
 
         /// <summary>Reuses the same slices on Retry, Next Level and Continue.</summary>
         private FlightCels[] Albums => collection ??= new[]
@@ -318,7 +318,7 @@ namespace SpaceGirl
         }
 
         /// <summary>Starts the development route for exercising Prism progression.</summary>
-        private void StartPrismTest() => StartRoute(prismTestData);
+        internal void StartPrismTest() => StartRoute(JsonUtility.FromJson<GardenStageData>(prismTest.text));
 
         /// <summary>Starts a development route with a fresh loadout and the authored enemy timing.</summary>
         private void StartRoute(GardenStageData route)
@@ -419,10 +419,18 @@ namespace SpaceGirl
             menu.Pause(Resume, NewRun, MainMenu);
         }
 
-        /// <summary>Shows the final score and loadout after defeat or stage clear.</summary>
-        private void Finish()
+        /// <summary>Stops the simulation on the deciding tick and finishes the last-heart sequence before stats.</summary>
+        private IEnumerator Finish()
         {
             StopFlight();
+            if (!run.Cleared)
+            {
+                // Hold the impact pose briefly so the player can see what hit them.
+                yield return new WaitForSecondsRealtime(.1f);
+                sound.Play(Cue.Burst);
+                yield return field.ExplodePilot(run.World);
+                yield return menu.Defeated();
+            }
             bool hasNext = run.Cleared && CampaignRun && stageIndex + 1 < campaign.Length;
             if (pilot != input) Debug.Log($"Replay result {campaign[stageIndex].stageId} clear={run.Cleared} tick={run.World.Tick} score={run.Score} hits={run.Result.Level.HitsTaken}.");
             string saveMessage = null;
@@ -520,7 +528,7 @@ namespace SpaceGirl
             field.Render(run.World, bank);
             menu.Read(run);
             if (captureSceneryJoins && activeStage == stageData) CaptureSceneryJoin();
-            if (run.Cleared || run.Hearts == 0) Finish();
+            if (run.Cleared || run.Hearts == 0) StartCoroutine(Finish());
         }
 
         /// <summary>Saves the approach, center, and exit of each authored panorama join in a scenery tour.</summary>

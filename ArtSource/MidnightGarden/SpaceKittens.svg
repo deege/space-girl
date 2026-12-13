@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1152" height="288" stroke-linejoin="round" stroke-linecap="round">
+<title>Space kittens · tabby, snow and midnight · eight flight cels and a blink per row, 128 × 96</title>
+<defs>
+  <g id="rear">
+    <path d="M54 69 Q48 81 29 90 C18 96 13 85 21 80 L40 62Z" stroke="#17122f" stroke-width="3"/>
+    <path d="M26 76 L34 86 C17 100 12 83 26 76" fill="#fff4d7"/>
+    <path d="M29 75 L50 66 L32 87Z" fill="#76205b" opacity=".35"/>
+  </g>
+  <g id="reach">
+    <path d="M72 64 Q86 58 103 50 C112 36 129 43 124 56 Q122 61 113 64 Q92 80 71 80Z" stroke="#17122f" stroke-width="3"/>
+    <path d="M102 53 C114 35 129 48 122 57 L113 63 L109 66Z" fill="#fff6df"/>
+    <path d="M109 54 Q112 48 116 55 C119 62 104 63 109 54 M113 46 A2 2 0 1 0 113.1 46 M119 49 A2 2 0 1 0 119.1 49 M121 54 A2 2 0 1 0 121.1 54" fill="#f63479"/>
+    <path d="M79 72 L104 60 L109 65 Q90 79 76 78Z" fill="#721947" opacity=".35"/>
+  </g>
+  <g id="body">
+    <path d="M35 58 Q45 44 71 55 Q87 59 82 71 Q76 85 47 82 Q22 82 35 58Z" stroke="#151331" stroke-width="3"/>
+    <path d="M37 71 Q61 80 76 64 L78 73 Q60 89 37 76" fill="#fff5dd"/>
+    <path d="M30 74 Q48 68 52 55 Q52 73 64 76 Q43 82 30 74" fill="#861e51" opacity=".26"/>
+    <path d="M40 56 Q39 66 45 69 L47 53 M51 53 L56 65 L58 52" fill="none" stroke-width="2"/>
+  </g>
+  <g id="kick">
+    <path d="M46 69 Q38 81 20 81 C13 86 2 85 4 76 Q5 69 16 69 Q27 54 39 57" stroke="#161331" stroke-width="3"/>
+    <path d="M17 70 Q22 75 19 80 Q5 87 5 76 Q6 70 17 70" fill="#fff7df"/>
+    <path d="M8 80 L12 76" stroke="#66243b" stroke-width="1.7"/>
+    <path d="M23 65 L24 73 L28 62 M32 60 Q29 65 34 69 L37 59" fill="none" stroke-width="2"/>
+  </g>
+  <g id="paddle">
+    <path d="M63 65 L85 64 C106 58 104 77 93 79 L73 81 Q58 82 57 73" stroke="#161331" stroke-width="3"/>
+    <path d="M83 66 C106 59 102 78 91 78 L84 79 Q88 73 83 66" fill="#fff7df"/>
+    <path d="M95 76 Q96 72 93 71 M89 78 Q91 73 89 72" stroke="#65263d" stroke-width="1.6" fill="none"/>
+    <path d="M68 67 L73 74 L74 66 M76 66 L80 71 L81 66" stroke-width="2" fill="none"/>
+  </g>
+  <g id="glass">
+    <circle cx="77" cy="36" r="33" fill="#fff9db" stroke="#151331" stroke-width="3"/>
+    <circle cx="77" cy="36" r="30" fill="#113054" stroke="#362346" stroke-width="2"/>
+    <path d="M51 38 Q63 8 97 17 Q81 0 59 14 Q48 22 51 38" fill="#257ca4"/>
+    <path d="M57 58 Q73 70 95 56 L94 65 Q82 74 64 69Z" fill="#fff9e6" stroke="#141230" stroke-width="3"/>
+  </g>
+  <g id="face">
+    <path d="M55 42 Q51 37 55 20 Q57 16 71 25 Q78 22 85 23 L94 13 Q98 14 98 34 Q106 45 94 58 Q77 72 57 57 L50 53 L54 49 L50 47Z" stroke="#1a112e" stroke-width="2.8"/>
+    <path d="M58 39 L57 23 L69 29Z M89 24 L94 18 L96 30Z" fill="#ff7391" stroke="#671732" stroke-width="1.5"/>
+    <path d="M59 54 Q69 48 78 42 L86 33 L94 39 Q108 44 93 57 Q77 69 59 54" fill="#fff7d9"/>
+    <path d="M71 26 L78 32 L76 24 M81 24 L84 29 L85 24 M55 42 L67 42 L55 45 M56 48 L65 46" fill="none" stroke-width="2.4"/>
+    <path d="M78 46 Q86 40 94 43 C94 59 83 58 78 46" fill="#240f27"/>
+    <path d="M84 51 Q88 47 92 50 Q90 57 84 51" fill="#ff5280"/>
+    <path d="M76 45 Q84 47 87 41 Q92 46 96 42" stroke="#1a112e" stroke-width="2" fill="#fff9e2"/>
+    <path d="M82 38 Q86 36 91 38 L87 42Z" fill="#ff4885" stroke="#4b162a" stroke-width="1.4"/>
+    <path d="M76 43 L61 47 M76 46 L64 53 M96 39 L105 36 M97 42 L105 43" stroke="#41203d" stroke-width="1.5"/>
+  </g>
+  <g id="eyes">
+    <ellipse cx="74" cy="36" rx="6.4" ry="6.6" stroke="#180f26" stroke-width="2"/>
+    <ellipse cx="93" cy="32" rx="4.6" ry="5.4" stroke="#180f26" stroke-width="2"/>
+    <ellipse cx="76" cy="35" rx="4.3" ry="5.5" fill="#120e24"/>
+    <ellipse cx="94" cy="31" rx="3.4" ry="4.5" fill="#120e24"/>
+    <circle cx="74" cy="33" r="2.2" fill="#fff"/><circle cx="93" cy="29" r="1.8" fill="#fff"/>
+  </g>
+  <path id="blink" d="M68 39 Q72 31 80 36 M89 33 Q92 27 97 32" stroke="#1a1029" stroke-width="3.6" fill="none"/>
+  <g id="gleam">
+    <path d="M52 24 Q56 12 69 10 Q75 12 62 17Z" fill="#fff"/>
+    <path d="M99 18 Q107 27 104 38 M49 34 L50 29" fill="none" stroke="#bcfbff" stroke-width="2.4"/>
+    <path d="M46 26 L53 57 L62 61 L52 21" fill="#9bfcff" opacity=".18"/>
+    <circle cx="76" cy="68" r="6.5" fill="#fff8e2" stroke="#201634" stroke-width="2.5"/>
+    <path d="M76 63 L78 66 L81 67 L78 69 L79 72 L76 70 L73 72 L74 69 L71 67 L74 66Z" fill="#ff7d1c"/>
+  </g>
+  <g id="tail0"><path d="M41 61 C27 56 42 20 10 34" stroke="#1b1231" stroke-width="15"/><path d="M41 61 C27 56 42 20 10 34" stroke-width="10"/><path d="M41 61 C27 56 42 20 10 34" stroke="#6c1833" stroke-width="10" stroke-dasharray="4 9" opacity=".4"/></g>
+  <g id="tail1"><path d="M41 61 C28 57 37 24 9 41" stroke="#1b1231" stroke-width="15"/><path d="M41 61 C28 57 37 24 9 41" stroke-width="10"/><path d="M41 61 C28 57 37 24 9 41" stroke="#6c1833" stroke-width="10" stroke-dasharray="4 9" opacity=".4"/></g>
+  <g id="tail2"><path d="M41 61 C26 57 28 31 9 48" stroke="#1b1231" stroke-width="15"/><path d="M41 61 C26 57 28 31 9 48" stroke-width="10"/><path d="M41 61 C26 57 28 31 9 48" stroke="#6c1833" stroke-width="10" stroke-dasharray="4 9" opacity=".4"/></g>
+  <g id="tail3"><path d="M41 61 C26 60 26 40 9 51" stroke="#1b1231" stroke-width="15"/><path d="M41 61 C26 60 26 40 9 51" stroke-width="10"/><path d="M41 61 C26 60 26 40 9 51" stroke="#6c1833" stroke-width="10" stroke-dasharray="4 9" opacity=".4"/></g>
+  <g id="tail4"><path d="M41 61 C27 63 21 41 9 42" stroke="#1b1231" stroke-width="15"/><path d="M41 61 C27 63 21 41 9 42" stroke-width="10"/><path d="M41 61 C27 63 21 41 9 42" stroke="#6c1833" stroke-width="10" stroke-dasharray="4 9" opacity=".4"/></g>
+  <g id="tail5"><path d="M41 61 C34 58 17 43 10 31" stroke="#1b1231" stroke-width="15"/><path d="M41 61 C34 58 17 43 10 31" stroke-width="10"/><path d="M41 61 C34 58 17 43 10 31" stroke="#6c1833" stroke-width="10" stroke-dasharray="4 9" opacity=".4"/></g>
+  <g id="tail6"><path d="M41 61 C40 54 11 40 18 24" stroke="#1b1231" stroke-width="15"/><path d="M41 61 C40 54 11 40 18 24" stroke-width="10"/><path d="M41 61 C40 54 11 40 18 24" stroke="#6c1833" stroke-width="10" stroke-dasharray="4 9" opacity=".4"/></g>
+  <g id="tail7"><path d="M41 61 C37 51 27 20 10 27" stroke="#1b1231" stroke-width="15"/><path d="M41 61 C37 51 27 20 10 27" stroke-width="10"/><path d="M41 61 C37 51 27 20 10 27" stroke="#6c1833" stroke-width="10" stroke-dasharray="4 9" opacity=".4"/></g>
+  <g id="midnight-face">
+    <path d="M55 42 Q51 37 55 20 Q57 16 71 25 Q78 22 85 23 L94 13 Q98 14 98 34 Q106 45 94 58 Q77 72 57 57 L50 53 L54 49 L50 47Z" fill="#10101e" stroke="#858ad1" stroke-width="2.5"/>
+    <path d="M58 37 L57 23 L68 29 Q60 27 58 37 M89 24 L94 18 L96 30Z" fill="#fc689c" stroke="none"/>
+    <path d="M55 44 L64 41 L59 46 L68 45 L55 52 L60 52 L56 55 Q64 60 73 59 Q63 53 70 48Z" fill="#39375c" stroke="none"/>
+    <path d="M70 27 Q78 24 85 25 L78 27 L79 30Z" fill="#6568a3" stroke="none"/>
+    <path d="M71 53 Q82 52 94 46 L94 56 Q85 64 75 61Z" fill="#f6edff" stroke="none"/>
+    <path d="M78 45 Q86 39 95 43 C96 59 83 59 78 45" fill="#230d23" stroke="#090618" stroke-width="1.5"/>
+    <path d="M84 51 Q88 47 92 50 Q90 57 84 51" fill="#ff5280" stroke="none"/>
+    <path d="M76 45 Q84 47 87 41 Q92 46 96 42" stroke="#a59abc" stroke-width="2" fill="none"/>
+    <path d="M82 38 Q86 36 91 38 L87 42Z" fill="#ff80a6" stroke="#450d2f" stroke-width="1.4"/>
+    <path d="M76 43 L60 47 M76 46 L63 53 M96 39 L105 36 M97 42 L105 43" stroke="#fff1e1" stroke-width="1.5"/>
+  </g>
+  <path id="midnight-blink" d="M68 39 Q72 31 80 36 M89 33 Q92 27 97 32" stroke="#a7a8d9" stroke-width="2.8" fill="none"/>
+  <g id="midnight-tail0"><path d="M41 61 C27 56 42 20 10 34" stroke="#818acc" stroke-width="15"/><path d="M41 61 C27 56 42 20 10 34" stroke-width="11"/></g>
+  <g id="midnight-tail1"><path d="M41 61 C28 57 37 24 9 41" stroke="#818acc" stroke-width="15"/><path d="M41 61 C28 57 37 24 9 41" stroke-width="11"/></g>
+  <g id="midnight-tail2"><path d="M41 61 C26 57 28 31 9 48" stroke="#818acc" stroke-width="15"/><path d="M41 61 C26 57 28 31 9 48" stroke-width="11"/></g>
+  <g id="midnight-tail3"><path d="M41 61 C26 60 26 40 9 51" stroke="#818acc" stroke-width="15"/><path d="M41 61 C26 60 26 40 9 51" stroke-width="11"/></g>
+  <g id="midnight-tail4"><path d="M41 61 C27 63 21 41 9 42" stroke="#818acc" stroke-width="15"/><path d="M41 61 C27 63 21 41 9 42" stroke-width="11"/></g>
+  <g id="midnight-tail5"><path d="M41 61 C34 58 17 43 10 31" stroke="#818acc" stroke-width="15"/><path d="M41 61 C34 58 17 43 10 31" stroke-width="11"/></g>
+  <g id="midnight-tail6"><path d="M41 61 C40 54 11 40 18 24" stroke="#818acc" stroke-width="15"/><path d="M41 61 C40 54 11 40 18 24" stroke-width="11"/></g>
+  <g id="midnight-tail7"><path d="M41 61 C37 51 27 20 10 27" stroke="#818acc" stroke-width="15"/><path d="M41 61 C37 51 27 20 10 27" stroke-width="11"/></g>
+</defs>
+  <g transform="translate(0 0) translate(2.56 1.92) scale(.96)" fill="#ff9327" stroke="#ad390e">
+    <use xlink:href="#tail0" fill="none" stroke="#ff9327"/><use xlink:href="#rear" transform="rotate(-1 44 66)"/><use xlink:href="#reach" transform="rotate(0 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(1 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(1 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#face" transform="rotate(-1 77 38)"/><use xlink:href="#eyes" fill="#aff02f" stroke="none" transform="rotate(-1 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(128 0) translate(2.56 1.92) scale(.96)" fill="#ff9327" stroke="#ad390e">
+    <use xlink:href="#tail1" fill="none" stroke="#ff9327"/><use xlink:href="#rear" transform="rotate(7 44 66)"/><use xlink:href="#reach" transform="rotate(7 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(-7 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(-5 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#face" transform="rotate(0 77 38)"/><use xlink:href="#eyes" fill="#aff02f" stroke="none" transform="rotate(0 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(256 0) translate(2.56 1.92) scale(.96)" fill="#ff9327" stroke="#ad390e">
+    <use xlink:href="#tail2" fill="none" stroke="#ff9327"/><use xlink:href="#rear" transform="rotate(9 44 66)"/><use xlink:href="#reach" transform="rotate(14 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(-9 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(-9 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#face" transform="rotate(2 77 38)"/><use xlink:href="#eyes" fill="#aff02f" stroke="none" transform="rotate(2 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(384 0) translate(2.56 1.92) scale(.96)" fill="#ff9327" stroke="#ad390e">
+    <use xlink:href="#tail3" fill="none" stroke="#ff9327"/><use xlink:href="#rear" transform="rotate(6 44 66)"/><use xlink:href="#reach" transform="rotate(19 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(-6 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(-12 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#face" transform="rotate(3 77 38)"/><use xlink:href="#eyes" fill="#aff02f" stroke="none" transform="rotate(3 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(512 0) translate(2.56 1.92) scale(.96)" fill="#ff9327" stroke="#ad390e">
+    <use xlink:href="#tail4" fill="none" stroke="#ff9327"/><use xlink:href="#rear" transform="rotate(2 44 66)"/><use xlink:href="#reach" transform="rotate(16 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(-2 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(-7 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#face" transform="rotate(3 77 38)"/><use xlink:href="#eyes" fill="#aff02f" stroke="none" transform="rotate(3 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(640 0) translate(2.56 1.92) scale(.96)" fill="#ff9327" stroke="#ad390e">
+    <use xlink:href="#tail5" fill="none" stroke="#ff9327"/><use xlink:href="#rear" transform="rotate(-3 44 66)"/><use xlink:href="#reach" transform="rotate(8 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(3 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(0 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#face" transform="rotate(2 77 38)"/><use xlink:href="#eyes" fill="#aff02f" stroke="none" transform="rotate(2 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(768 0) translate(2.56 1.92) scale(.96)" fill="#ff9327" stroke="#ad390e">
+    <use xlink:href="#tail6" fill="none" stroke="#ff9327"/><use xlink:href="#rear" transform="rotate(-7 44 66)"/><use xlink:href="#reach" transform="rotate(0 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(7 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(6 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#face" transform="rotate(0 77 38)"/><use xlink:href="#eyes" fill="#aff02f" stroke="none" transform="rotate(0 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(896 0) translate(2.56 1.92) scale(.96)" fill="#ff9327" stroke="#ad390e">
+    <use xlink:href="#tail7" fill="none" stroke="#ff9327"/><use xlink:href="#rear" transform="rotate(-5 44 66)"/><use xlink:href="#reach" transform="rotate(-6 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(5 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(5 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#face" transform="rotate(-2 77 38)"/><use xlink:href="#eyes" fill="#aff02f" stroke="none" transform="rotate(-2 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(1024 0) translate(2.56 1.92) scale(.96)" fill="#ff9327" stroke="#ad390e">
+    <use xlink:href="#tail3" fill="none" stroke="#ff9327"/><use xlink:href="#rear" transform="rotate(6 44 66)"/><use xlink:href="#reach" transform="rotate(19 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(-6 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(-12 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#face" transform="rotate(3 77 38)"/><use xlink:href="#blink" fill="#aff02f" stroke="none" transform="rotate(3 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(0 96) translate(2.56 1.92) scale(.96)" fill="#fff9ed" stroke="#b4b2d0">
+    <use xlink:href="#tail0" fill="none" stroke="#fff9ed"/><use xlink:href="#rear" transform="rotate(-1 44 66)"/><use xlink:href="#reach" transform="rotate(0 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(1 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(1 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#face" transform="rotate(-1 77 38)"/><use xlink:href="#eyes" fill="#15deff" stroke="none" transform="rotate(-1 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(128 96) translate(2.56 1.92) scale(.96)" fill="#fff9ed" stroke="#b4b2d0">
+    <use xlink:href="#tail1" fill="none" stroke="#fff9ed"/><use xlink:href="#rear" transform="rotate(7 44 66)"/><use xlink:href="#reach" transform="rotate(7 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(-7 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(-5 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#face" transform="rotate(0 77 38)"/><use xlink:href="#eyes" fill="#15deff" stroke="none" transform="rotate(0 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(256 96) translate(2.56 1.92) scale(.96)" fill="#fff9ed" stroke="#b4b2d0">
+    <use xlink:href="#tail2" fill="none" stroke="#fff9ed"/><use xlink:href="#rear" transform="rotate(9 44 66)"/><use xlink:href="#reach" transform="rotate(14 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(-9 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(-9 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#face" transform="rotate(2 77 38)"/><use xlink:href="#eyes" fill="#15deff" stroke="none" transform="rotate(2 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(384 96) translate(2.56 1.92) scale(.96)" fill="#fff9ed" stroke="#b4b2d0">
+    <use xlink:href="#tail3" fill="none" stroke="#fff9ed"/><use xlink:href="#rear" transform="rotate(6 44 66)"/><use xlink:href="#reach" transform="rotate(19 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(-6 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(-12 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#face" transform="rotate(3 77 38)"/><use xlink:href="#eyes" fill="#15deff" stroke="none" transform="rotate(3 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(512 96) translate(2.56 1.92) scale(.96)" fill="#fff9ed" stroke="#b4b2d0">
+    <use xlink:href="#tail4" fill="none" stroke="#fff9ed"/><use xlink:href="#rear" transform="rotate(2 44 66)"/><use xlink:href="#reach" transform="rotate(16 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(-2 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(-7 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#face" transform="rotate(3 77 38)"/><use xlink:href="#eyes" fill="#15deff" stroke="none" transform="rotate(3 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(640 96) translate(2.56 1.92) scale(.96)" fill="#fff9ed" stroke="#b4b2d0">
+    <use xlink:href="#tail5" fill="none" stroke="#fff9ed"/><use xlink:href="#rear" transform="rotate(-3 44 66)"/><use xlink:href="#reach" transform="rotate(8 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(3 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(0 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#face" transform="rotate(2 77 38)"/><use xlink:href="#eyes" fill="#15deff" stroke="none" transform="rotate(2 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(768 96) translate(2.56 1.92) scale(.96)" fill="#fff9ed" stroke="#b4b2d0">
+    <use xlink:href="#tail6" fill="none" stroke="#fff9ed"/><use xlink:href="#rear" transform="rotate(-7 44 66)"/><use xlink:href="#reach" transform="rotate(0 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(7 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(6 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#face" transform="rotate(0 77 38)"/><use xlink:href="#eyes" fill="#15deff" stroke="none" transform="rotate(0 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(896 96) translate(2.56 1.92) scale(.96)" fill="#fff9ed" stroke="#b4b2d0">
+    <use xlink:href="#tail7" fill="none" stroke="#fff9ed"/><use xlink:href="#rear" transform="rotate(-5 44 66)"/><use xlink:href="#reach" transform="rotate(-6 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(5 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(5 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#face" transform="rotate(-2 77 38)"/><use xlink:href="#eyes" fill="#15deff" stroke="none" transform="rotate(-2 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(1024 96) translate(2.56 1.92) scale(.96)" fill="#fff9ed" stroke="#b4b2d0">
+    <use xlink:href="#tail3" fill="none" stroke="#fff9ed"/><use xlink:href="#rear" transform="rotate(6 44 66)"/><use xlink:href="#reach" transform="rotate(19 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(-6 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(-12 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#face" transform="rotate(3 77 38)"/><use xlink:href="#blink" fill="#15deff" stroke="none" transform="rotate(3 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(0 192) translate(2.56 1.92) scale(.96)" fill="#151527" stroke="#454765">
+    <use xlink:href="#midnight-tail0" fill="none" stroke="#151527"/><use xlink:href="#rear" transform="rotate(-1 44 66)"/><use xlink:href="#reach" transform="rotate(0 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(1 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(1 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#midnight-face" transform="rotate(-1 77 38)"/><use xlink:href="#eyes" fill="#ffd536" stroke="none" transform="rotate(-1 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(128 192) translate(2.56 1.92) scale(.96)" fill="#151527" stroke="#454765">
+    <use xlink:href="#midnight-tail1" fill="none" stroke="#151527"/><use xlink:href="#rear" transform="rotate(7 44 66)"/><use xlink:href="#reach" transform="rotate(7 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(-7 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(-5 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#midnight-face" transform="rotate(0 77 38)"/><use xlink:href="#eyes" fill="#ffd536" stroke="none" transform="rotate(0 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(256 192) translate(2.56 1.92) scale(.96)" fill="#151527" stroke="#454765">
+    <use xlink:href="#midnight-tail2" fill="none" stroke="#151527"/><use xlink:href="#rear" transform="rotate(9 44 66)"/><use xlink:href="#reach" transform="rotate(14 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(-9 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(-9 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#midnight-face" transform="rotate(2 77 38)"/><use xlink:href="#eyes" fill="#ffd536" stroke="none" transform="rotate(2 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(384 192) translate(2.56 1.92) scale(.96)" fill="#151527" stroke="#454765">
+    <use xlink:href="#midnight-tail3" fill="none" stroke="#151527"/><use xlink:href="#rear" transform="rotate(6 44 66)"/><use xlink:href="#reach" transform="rotate(19 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(-6 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(-12 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#midnight-face" transform="rotate(3 77 38)"/><use xlink:href="#eyes" fill="#ffd536" stroke="none" transform="rotate(3 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(512 192) translate(2.56 1.92) scale(.96)" fill="#151527" stroke="#454765">
+    <use xlink:href="#midnight-tail4" fill="none" stroke="#151527"/><use xlink:href="#rear" transform="rotate(2 44 66)"/><use xlink:href="#reach" transform="rotate(16 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(-2 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(-7 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#midnight-face" transform="rotate(3 77 38)"/><use xlink:href="#eyes" fill="#ffd536" stroke="none" transform="rotate(3 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(640 192) translate(2.56 1.92) scale(.96)" fill="#151527" stroke="#454765">
+    <use xlink:href="#midnight-tail5" fill="none" stroke="#151527"/><use xlink:href="#rear" transform="rotate(-3 44 66)"/><use xlink:href="#reach" transform="rotate(8 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(3 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(0 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#midnight-face" transform="rotate(2 77 38)"/><use xlink:href="#eyes" fill="#ffd536" stroke="none" transform="rotate(2 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(768 192) translate(2.56 1.92) scale(.96)" fill="#151527" stroke="#454765">
+    <use xlink:href="#midnight-tail6" fill="none" stroke="#151527"/><use xlink:href="#rear" transform="rotate(-7 44 66)"/><use xlink:href="#reach" transform="rotate(0 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(7 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(6 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#midnight-face" transform="rotate(0 77 38)"/><use xlink:href="#eyes" fill="#ffd536" stroke="none" transform="rotate(0 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(896 192) translate(2.56 1.92) scale(.96)" fill="#151527" stroke="#454765">
+    <use xlink:href="#midnight-tail7" fill="none" stroke="#151527"/><use xlink:href="#rear" transform="rotate(-5 44 66)"/><use xlink:href="#reach" transform="rotate(-6 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(5 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(5 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#midnight-face" transform="rotate(-2 77 38)"/><use xlink:href="#eyes" fill="#ffd536" stroke="none" transform="rotate(-2 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+  <g transform="translate(1024 192) translate(2.56 1.92) scale(.96)" fill="#151527" stroke="#454765">
+    <use xlink:href="#midnight-tail3" fill="none" stroke="#151527"/><use xlink:href="#rear" transform="rotate(6 44 66)"/><use xlink:href="#reach" transform="rotate(19 79 65)"/>
+    <use xlink:href="#body"/><use xlink:href="#kick" transform="rotate(-6 39 66)"/><g transform="translate(0 4)"><use xlink:href="#paddle" transform="rotate(-12 63 70)"/></g>
+    <use xlink:href="#glass"/><use xlink:href="#midnight-face" transform="rotate(3 77 38)"/><use xlink:href="#midnight-blink" fill="#ffd536" stroke="none" transform="rotate(3 77 38)"/><use xlink:href="#gleam" stroke="none"/>
+  </g>
+</svg>

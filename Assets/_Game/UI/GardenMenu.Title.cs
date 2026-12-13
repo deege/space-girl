@@ -98,7 +98,7 @@ namespace SpaceGirl
             foreach (var button in buttons) button.SetRecord(active ? selection : null);
         }
 
-        /// <summary>Keeps the logo and all seven possible choices inside the shorter 16:9 viewport.</summary>
+        /// <summary>Keeps the logo and menu choices inside the shorter 16:9 viewport.</summary>
         private void FitPoster()
         {
             if (!poster || !poster.gameObject.activeSelf) return;

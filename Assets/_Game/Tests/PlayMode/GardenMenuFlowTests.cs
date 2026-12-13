@@ -125,6 +125,11 @@ namespace SpaceGirl.Tests
             };
             yield return SceneManager.UnloadSceneAsync(boot);
             yield return LoadBoot();
+            Assert.That(canvas.GetComponentsInChildren<Button>().Select(b => b.GetComponentInChildren<Text>().text),
+                Is.EqualTo(new[] { "Continue", "Play", "Practice", "Settings", "Quit" }));
+            yield return Tap(false, Key.F, GamepadButton.West);
+            SaveFrame("KeyboardContinue");
+            yield return null;
             var button = FirstChoice;
             Assert.That(button.GetComponentInChildren<Text>().text, Is.EqualTo("Continue"));
             Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(button.gameObject));
@@ -249,6 +254,8 @@ namespace SpaceGirl.Tests
         [UnityTest]
         public IEnumerator XboxMenuSubmit()
         {
+            Assert.That(canvas.GetComponentsInChildren<Button>().Select(b => b.GetComponentInChildren<Text>().text),
+                Is.EqualTo(new[] { "Play", "Practice", "Settings", "Quit" }));
             var pad = InputSystem.AddDevice(new UnityEngine.InputSystem.Layouts.InputDeviceDescription
             {
                 interfaceName = "HID", manufacturer = "Microsoft", product = "Custom Xbox Controller",
@@ -274,8 +281,11 @@ namespace SpaceGirl.Tests
                 Assert.That(Label("title").text, Is.EqualTo("Space Girl"));
                 yield return TapXbox(pad, hat: 5);
                 yield return TapXbox(pad, hat: 5);
-                SaveFrame("MainMenuShortGarden");
+                Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo("Settings"));
+                SaveFrame("MainMenuSettings");
                 yield return null;
+                yield return TapXbox(pad, hat: 1);
+                yield return TapXbox(pad, hat: 1);
                 yield return TapXbox(pad, buttons: 1);
                 Assert.That(Label("Confirm heroine").text, Does.EndWith("Glam Rock"));
                 yield return TapXbox(pad, buttons: 2);
@@ -347,7 +357,7 @@ namespace SpaceGirl.Tests
             Assert.That(Vector2.Distance(pose.sprite.pivot, new Vector2(144, 56)), Is.LessThan(.01f));
             Assert.That(trail.sharedMaterial.GetTexture("_BaseMap"), Is.Not.Null);
             Assert.That(trail.sortingOrder, Is.LessThan(pose.sortingOrder));
-            yield return Choose("Prism Test");
+            game.GetComponent<GardenGame>().StartPrismTest();
             AssertFreshHud();
             var hitbox = pilot.Find("Torso hitbox").GetComponent<SpriteRenderer>();
             Assert.That(hitbox.enabled, Is.True);
@@ -396,7 +406,7 @@ namespace SpaceGirl.Tests
             Assert.That(rig, Is.Not.Null);
             Assert.That(figure.Find("Flight pose").GetComponent<SpriteRenderer>().enabled, Is.False);
             Assert.That(rig.GetComponentsInChildren<MeshRenderer>().Length, Is.GreaterThan(10));
-            yield return Choose("Prism Test");
+            game.GetComponent<GardenGame>().StartPrismTest();
             AssertFreshHud();
             var hitbox = pilot.Find("Torso hitbox").GetComponent<SpriteRenderer>();
             Assert.That(hitbox.enabled, Is.True);
@@ -447,6 +457,9 @@ namespace SpaceGirl.Tests
                     Assert.That(sprite.color.r, Is.EqualTo(1));
                     Assert.That(dim, Is.False);
                     Assert.That(Quaternion.Angle(pilot.localRotation, Quaternion.identity), Is.GreaterThan(1f));
+                    var sparks = game.GetComponentsInChildren<SpriteRenderer>().Where(s =>
+                        s.enabled && s.name == "Combat FX" && s.sprite.name == "Twinkle" && s.sortingOrder > sprite.sortingOrder);
+                    Assert.That(sparks.Count(), Is.EqualTo(2));
                     if (!Application.isBatchMode) SaveFrame("Pilot-hit");
                 }
                 if (sawBlink && !dim)
@@ -543,6 +556,14 @@ namespace SpaceGirl.Tests
                 Assert.That(text.lineCount, Is.EqualTo(1), name);
                 Assert.That(text.characterCountVisible, Is.Positive, name);
             }
+            menu.Feedback(new GardenEvent(Cue.Rescue, run.Torso, "cream"), run);
+            Assert.That(Label("notice").text, Is.EqualTo("KITTEN RESCUED"));
+            menu.Feedback(new GardenEvent(Cue.Rescue, run.Torso, "mint", 100), run);
+            yield return null;
+            Assert.That(Label("notice").text, Is.EqualTo("KITTEN RESCUED +100"));
+            Assert.That(Label("notice").cachedTextGenerator.lineCount, Is.EqualTo(1));
+            SaveFrame("Rescue-Bonus");
+            yield return null;
             menu.ScaleHud(100);
             menu.Layout(1280, 800);
             menu.Flight();

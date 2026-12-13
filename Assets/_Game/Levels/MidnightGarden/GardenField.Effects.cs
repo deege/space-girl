@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Point = System.Numerics.Vector2;
@@ -11,11 +12,25 @@ namespace SpaceGirl
         {
             bool tape = flower.Enemy == GardenPatrol.Tape;
             bool vinyl = flower.Enemy == GardenPatrol.Vinyl;
-            int width = flower.Rooted ? 93 : flower.Soloist || tape ? 76 : vinyl ? 68 : 60;
+            bool bud = flower.Enemy == "EchoBud";
+            bool crown = flower.Enemy == "ThornCrown";
+            int plantWidth = bud ? 78 : crown ? 106 : 93;
+            int width = flower.Rooted ? plantWidth : flower.Soloist || tape ? 76 : vinyl ? 68 : 60;
             int height = flower.Rooted ? 104 : flower.Soloist ? 72 : vinyl ? 68 : 57;
             mark.sprite = sprite ? sprite : square;
             Size(mark, width, height, flower.Rooted ? 1 : 1 + tell * .12f);
             Color normal = sprite ? Color.white : flower.Rooted ? new Color32(250, 135, 98, 255) : new Color32(255, 197, 55, 255);
+            if (bud)
+            {
+                normal = new Color32(178, 212, 255, 255);
+                Layer(Fx.Ribbon, flower.Position - new Point(0, 42 + tell * 6), 88, 54, 0, 1, 11);
+            }
+            if (crown)
+            {
+                for (int thorn = -1; thorn <= 1; thorn++)
+                    Layer(Fx.PrismChip, flower.Position + new Point(thorn * 26, -42 - tell * 9),
+                        51, 31, 90 - thorn * 32, 1, 9);
+            }
             float kick = Mathf.Clamp01(1 - flower.TicksSinceHit / 12f);
             mark.color = HitTint(normal, flower.TicksSinceHit, 9);
             float tilt = flower.Rooted ? 0 : 13 * tell;
@@ -53,7 +68,7 @@ namespace SpaceGirl
         private readonly List<(Fx ink, Point origin, Point drift, int start, int life, int size, float angle, float spin)> fragments = new(FragmentLimit);
         private int usedLayers, railEnd;
         private int hurtTick = -100;
-        private Point railTip;
+        private Point railTip, hurtPosition;
         private Heroine Artist => illustrated.Album?.Heroine ?? Heroine.GlamRock;
 
         /// <summary>Slices the shared SVG export once per field, keeping transparent padding around the pivot.</summary>
@@ -253,12 +268,45 @@ namespace SpaceGirl
             }
         }
 
+        /// <inheritdoc/>
+        public IEnumerator ExplodePilot(IGardenWorldView run)
+        {
+            pilot.gameObject.SetActive(false);
+            pulse.gameObject.SetActive(false);
+            ResetEffects();
+            var center = run.Torso;
+            StartShake(0, 24, 9);
+            Burst(Fx.Ink, center, 0, 15, 300, -30);
+            if (!reduceFlashes) Burst(Fx.Flash, center, 0, 7, 205);
+            Burst(Fx.Nova, center, 2, 29, 415, 85);
+            Burst(Fx.Aftershock, center, 3, 35, 550, -60);
+            Burst(Fx.Spectrum, center, 9, 49, 660, 115);
+            Scatter(Fx.PrismChip, center, 0, 24, 282);
+            Scatter(Fx.Ribbon, center, 9, 14, 200);
+            Scatter(Fx.Gold, center, 19, 17, 250);
+
+            // Only the effects clock advances. Shots, stage time and the final score stay fixed.
+            float elapsed = 0;
+            while (elapsed < 1f)
+            {
+                int tick = (int)(elapsed * GardenTuning.Hz);
+                UpdateShake(tick);
+                BeginEffects();
+                FinishEffects(tick);
+                yield return null;
+                elapsed += Time.unscaledDeltaTime;
+            }
+            ClearShake();
+            ResetEffects();
+        }
+
         /// <summary>Combines a sharp central strike, a rotating hollow print and a longer spray of individual pieces.</summary>
         private void Shatter(GardenEvent hit, int tick)
         {
             var (debris, chip) = hit.Enemy switch
             {
-                "PetalPunk" or "VelvetSnaptrap" => (Fx.Petals, Fx.Petal),
+                "PetalPunk" or "VelvetSnaptrap" or "ThornCrown" => (Fx.Petals, Fx.Petal),
+                "EchoBud" => (Fx.Petals, Fx.Ribbon),
                 GardenPatrol.Vinyl or "BrassBeetle" or "RivetSkimmer" => (Fx.Vinyl, Fx.Groove),
                 GardenPatrol.Tape or "RailBattery" or "SwitchDrone" => (Fx.Tape, Fx.Ribbon),
                 "NeonBat" or "CoilTurret" => (Fx.Bass, Fx.Groove),
@@ -316,7 +364,8 @@ namespace SpaceGirl
                     break;
                 case Cue.Hurt:
                     hurtTick = tick;
-                    if (screenShake) shakeUntil = tick + ShakeTicks;
+                    hurtPosition = point;
+                    StartShake(tick, 12, 3.5f);
                     Burst(Fx.Hurt, point, tick, 17, 176, -45);
                     Burst(Fx.Crackle, point, tick, 12, 198);
                     break;
@@ -352,6 +401,18 @@ namespace SpaceGirl
             }
         }
 
+        /// <summary>Splits two sparks away from the impact above the pilot art but below the chest marker.</summary>
+        private void DrawHitSparks(int elapsed)
+        {
+            if (elapsed < 0 || elapsed >= 15) return;
+            float age = elapsed / 15f;
+            float reach = 17 + 40 * age * (2 - age);
+            int size = Mathf.RoundToInt(58 * (1 - age * age));
+            float opacity = (1 - age) * (reduceFlashes ? .45f : 1);
+            Layer(Fx.Twinkle, hurtPosition + new Point(reach, -reach * .65f), size, size, 65 * age, opacity, 20);
+            Layer(Fx.Twinkle, hurtPosition + new Point(-reach, reach * .55f), size, size, 140 - 60 * age, opacity, 20);
+        }
+
         /// <summary>Fades secondary marks on the flight clock and hides any surplus pooled layers.</summary>
         private void FinishEffects(int tick)
         {
@@ -373,6 +434,7 @@ namespace SpaceGirl
                 Layer(burst.ink, burst.point, span, span, age * burst.turn, opacity);
             }
             DrawFragments(tick);
+            DrawHitSparks(tick - hurtTick);
             for (int i = usedLayers; i < layers.Count; i++) layers[i].enabled = false;
         }
     }

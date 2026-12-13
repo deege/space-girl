@@ -104,7 +104,7 @@ namespace SpaceGirl.Tests
             }
         }
 
-        /// <summary>Checks the stage's actual sprite assignments for both opening music formations.</summary>
+        /// <summary>Checks the opening music formations and the distinct silhouettes of incoming shots.</summary>
         [UnityTest]
         public IEnumerator GardenMusicPatrolsUseTheirOwnArt()
         {
@@ -113,23 +113,24 @@ namespace SpaceGirl.Tests
             yield return Tap(false, Key.Enter, GamepadButton.South);
             var game = Game.GetComponent<GardenGame>();
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Z, Key.X));
-            // Inspect the first record before it crosses the pilot's continuous fire.
-            foreach (var (arrival, enemy) in new[] { (432, GardenPatrol.Tape), (860, GardenPatrol.Vinyl) })
+            foreach (var (arrival, sprite) in new[]
+                { (432, GardenPatrol.Tape), (510, "Ricochet"), (720, "Comet"), (860, GardenPatrol.Vinyl), (902, "Ripple") })
             {
                 while (game.FlightTick < arrival) yield return null;
-                var actor = Game.transform.Find("Midnight Garden/" + enemy);
-                Assert.That(actor, Is.Not.Null, enemy);
-                Assert.That(actor.GetComponent<SpriteRenderer>().sprite.name, Is.EqualTo(enemy));
-                if (!Application.isBatchMode) SaveFrame("Garden-" + enemy);
+                string actor = sprite == GardenPatrol.Tape || sprite == GardenPatrol.Vinyl ? sprite : "Seed";
+                var marks = Game.transform.Find("Midnight Garden").GetComponentsInChildren<SpriteRenderer>();
+                Assert.That(marks.Any(m => m.enabled && m.name == actor && m.sprite.name == sprite), Is.True, sprite);
+                if (!Application.isBatchMode) SaveFrame("Garden-" + sprite);
             }
             InputSystem.QueueStateEvent(keyboard, new KeyboardState());
             yield return null;
         }
 
-        /// <summary>Lets the opening enemies exhaust all hearts, then follows the default keyboard path home.</summary>
+        /// <summary>Checks the last-heart burst, timed defeat message, automatic stats and keyboard return home.</summary>
         [UnityTest]
         public IEnumerator KeyboardDefeatReturnsThroughStats()
         {
+            if (!Application.isEditor) Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
             yield return Choose("Play");
             yield return Tap(false, Key.Enter, GamepadButton.South);
             AssertFreshHud();
@@ -139,11 +140,35 @@ namespace SpaceGirl.Tests
                 Assert.That(tick, Is.LessThan(3600));
                 yield return null;
             }
-            yield return ViewEndStats("Defeat", false);
+            var pilot = Game.transform.Find("Midnight Garden/Space Girl").gameObject;
+            var title = Label("title");
+            var stats = Label("levelStats");
+            float deadline = Time.realtimeSinceStartup + 6;
+            while (pilot.activeSelf && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(pilot.activeSelf, Is.False);
+            Assert.That(((Vector2)pilot.transform.parent.localPosition).magnitude, Is.GreaterThan(.05f));
+            yield return new WaitForSecondsRealtime(.2f);
+            Assert.That(title.isActiveAndEnabled, Is.False);
+            Assert.That(Game.GetComponentsInChildren<SpriteRenderer>().Any(s =>
+                s.enabled && s.name == "Combat FX" && s.sprite.name == "Nova"), Is.True);
+            SaveFrame("Pilot-burst");
+            while (!title.isActiveAndEnabled && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(title.text, Is.EqualTo("DEFEATED"));
+            Assert.That((Vector2)pilot.transform.parent.localPosition, Is.EqualTo(Vector2.zero));
+            Assert.That(stats.isActiveAndEnabled, Is.False);
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.Null);
+            yield return Tap(true, Key.Enter, GamepadButton.South);
+            Assert.That(title.text, Is.EqualTo("DEFEATED"));
+            SaveFrame("Defeated");
+            while (!stats.isActiveAndEnabled && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(stats.isActiveAndEnabled, Is.True);
+            Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo("Main Menu"));
+            SaveFrame("Defeat-stats");
             Assert.That(Label("levelStats").text.Split('\n')[4], Is.EqualTo("3"));
             Assert.That(Label("campaignStats").isActiveAndEnabled, Is.True);
             yield return Tap(false, Key.Enter, GamepadButton.South);
             Assert.That(Label("title").text, Is.EqualTo("Space Girl"));
+            Assert.That(pilot.activeSelf, Is.True);
             Assert.That(Label("levelStats").isActiveAndEnabled, Is.False);
             Assert.That(slot.Current, Is.Null);
         }
@@ -172,12 +197,18 @@ namespace SpaceGirl.Tests
             if (!Application.isEditor) Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
             slot.Current = StageEntry.Practice(3, PrismKind.StarLance).Checkpoint("chrome-canyon");
             slot.Current.heroine = nameof(Heroine.SpaceRacer);
-            slot.Current.kittens = 2;
+            slot.Current.kittens = 3;
             yield return SceneManager.UnloadSceneAsync(boot);
             yield return LoadBoot();
             yield return PadChoose("Continue");
             var host = Game.GetComponent<GardenGame>();
             var world = Game.transform.Find("Midnight Garden");
+            var kittens = world.GetComponentsInChildren<SpriteRenderer>().Where(m => m.name == "Rescued kitten").ToArray();
+            Assert.That(kittens.Length, Is.EqualTo(3));
+            var firstPoses = kittens.Select(m => m.sprite).ToArray();
+            Assert.That(firstPoses.All(s => s.texture.name == "SpaceKittens"), Is.True);
+            Assert.That(firstPoses.Select(s => s.rect.y), Is.EqualTo(new[] { 192f, 96f, 0f }));
+            if (!Application.isBatchMode) SaveFrame("Three-kittens");
             var band = world.Find("Marked rail lane").GetComponent<SpriteRenderer>();
             var core = world.Find("Railgun center").GetComponent<SpriteRenderer>();
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Z, Key.C));
@@ -189,6 +220,8 @@ namespace SpaceGirl.Tests
                 {
                     Assert.That(world.Find("Prism effect").GetComponent<SpriteRenderer>().sprite.name, Is.EqualTo("Laser"));
                     Assert.That(world.Find("Kitten bolt"), Is.Not.Null);
+                    for (int index = 0; index < kittens.Length; index++)
+                        Assert.That(kittens[index].sprite, Is.Not.SameAs(firstPoses[index]));
                     if (!Application.isBatchMode) SaveFrame("Laser-Line");
                     beam = true;
                 }

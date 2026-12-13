@@ -7,6 +7,7 @@ namespace SpaceGirl
     internal sealed class Flower : IFlowerView
     {
         internal readonly Wave Wave;
+        private readonly GardenIsland perch;
         public float? RailLaneY { get; internal set; }
         public bool RailLive => RailLaneY.HasValue && TicksSinceVolley < GardenTuning.RailLiveTicks;
         public float RailMuzzleX => Position.X - 44;
@@ -17,7 +18,7 @@ namespace SpaceGirl
         internal int? LastHitAge;
         internal float EchoAngle;
         internal readonly float Phase;
-        public bool Rooted => Wave.rooted || Wave.enemy == "VelvetSnaptrap";
+        public bool Rooted => perch != null || Wave.rooted || Wave.enemy == "VelvetSnaptrap";
         public bool Boss => Wave.boss || Wave.enemy == "SolarBloom";
         public bool Soloist => Wave.soloist;
         public string Enemy => Wave.enemy;
@@ -31,11 +32,13 @@ namespace SpaceGirl
         internal int MaxHealth { get; }
 
         /// <summary>Places a flower on its entry lane and initializes health and the first volley from its wave.</summary>
-        internal Flower(Wave wave, float phase, int firstVolley)
+        internal Flower(Wave wave, float phase, int firstVolley, GardenIsland perch)
         {
             Wave = wave;
             Phase = phase;
-            Position = new Vector2(wave.startX > 0 ? wave.startX : 1330, wave.y + (wave.riseTicks > 0 ? wave.risePixels : 0));
+            this.perch = perch;
+            Position = perch?.PlantPosition ?? new Vector2(wave.startX > 0 ? wave.startX : 1330,
+                wave.y + (wave.riseTicks > 0 ? wave.risePixels : 0));
             MaxHealth = wave.health > 0 ? wave.health : Rooted ? 60 : 24;
             Health = MaxHealth;
             NextVolley = firstVolley;
@@ -45,6 +48,11 @@ namespace SpaceGirl
         internal void Fly()
         {
             Age++;
+            if (perch != null)
+            {
+                Position = perch.PlantPosition;
+                return;
+            }
             Position.X -= Wave.speed / (float)GardenTuning.Hz;
             // A boss must stay reachable until defeated, including waves that omit a hold point.
             int holdX = Wave.holdX > 0 ? Wave.holdX : Boss ? 1050 : 0;
@@ -70,6 +78,8 @@ namespace SpaceGirl
         internal bool Touching;
         public int Width => Data.width;
         public int Height => Data.height;
+        // Sink the leaves into the leading half of the rim, keeping the mouth clear.
+        internal Vector2 PlantPosition => Position - new Vector2(Width * .2f, Height * .5f + 38);
 
         /// <summary>Places a solid island at its authored entry point or the default right edge.</summary>
         internal GardenIsland(GardenIslandData data, Vector2? cameraTravel)
@@ -119,7 +129,8 @@ namespace SpaceGirl
     {
         public ShotKind Kind { get; }
         public SeedPattern Pattern { get; internal set; }
-        internal float TravelTicks, WaveAmplitude;
+        internal float TravelTicks;
+        internal Vector2 WaveDrift, WaveSwing;
         internal readonly int Damage;
         internal readonly int DischargeId;
         internal readonly string Source;
@@ -136,7 +147,7 @@ namespace SpaceGirl
             if (Pattern == SeedPattern.Comet && TravelTicks <= 54)
                 Velocity *= 1 + .016f * ticks;
             else if (Pattern == SeedPattern.Wave)
-                Velocity.Y = WaveAmplitude * (float)Math.Cos(TravelTicks / 21);
+                Velocity = WaveDrift + WaveSwing * (float)Math.Cos(TravelTicks / 21);
             else if (Pattern == SeedPattern.Ricochet && Bounces == 0 &&
                 ((Position.Y <= 10 && Velocity.Y < 0) || (Position.Y >= 710 && Velocity.Y > 0)))
             {

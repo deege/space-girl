@@ -166,8 +166,8 @@ namespace SpaceGirl
             Torso = Vector2.Clamp(Torso + command.Movement * (FlightSpeed / GardenTuning.Hz),
                 new Vector2(64, 33), new Vector2(1237, 686));
             FireWeapons(command);
-            MoveFlowers();
             MoveIslands();
+            MoveFlowers();
             ExpandPulse();
             AdvancePowers();
             MoveShots();
@@ -198,7 +198,11 @@ namespace SpaceGirl
         /// <inheritdoc/>
         void IGardenSpawns.Spawn(Wave wave, float phase)
         {
-            var flower = new Flower(wave, phase, VolleyInterval(wave.firstVolley));
+            GardenIsland perch = null;
+            if (!string.IsNullOrEmpty(wave.islandId))
+                perch = islands.Find(island => island.Data.id == wave.islandId)
+                    ?? throw new InvalidOperationException($"Missing island {wave.islandId} for {wave.id}.");
+            var flower = new Flower(wave, phase, VolleyInterval(wave.firstVolley), perch);
             flowers.Add(flower);
             WaveSpawned?.Invoke(flower);
         }
@@ -377,7 +381,7 @@ namespace SpaceGirl
                     flower.RailLaneY = cutter ? flower.Position.Y : Torso.Y;
                 if (rail && flower.TicksSinceVolley == GardenTuning.RailLiveTicks) flower.RailLaneY = null;
                 if (flower.Wave.attack == "pollen" && flower.TicksSinceVolley == 22)
-                    PollenFan(flower, 6);
+                    PollenComets(flower);
                 // Repeat the original bearing so one deliberate dodge clears both beats.
                 if (flower.Wave.attack == "echo" && flower.TicksSinceVolley == 24)
                     Seed(flower, flower.EchoAngle, 295);
@@ -407,12 +411,13 @@ namespace SpaceGirl
                 else if (flower.Wave.attack == "diamond-bloom") DiamondVolley(flower);
                 else if (flower.Wave.attack == "split-coil") CoilVolley(flower);
                 else if (flower.Wave.attack == "comet") CometVolley(flower, angle);
-                else if (flower.Wave.attack == "ripple") RippleVolley(flower);
+                else if (flower.Wave.attack == "ripple") RippleVolley(flower, -Vector2.UnitX);
+                else if (flower.Wave.attack == "weave") RippleVolley(flower, Vector2.Normalize(aim));
                 else if (flower.Wave.attack == "ricochet") RicochetVolley(flower);
                 else if (flower.Wave.attack == "pinwheel") PinwheelVolley(flower);
                 else if (flower.Solar) SolarVolley(flower);
                 else if (flower.Wave.attack == "pollen")
-                    PollenFan(flower, 0);
+                    PollenFan(flower);
                 else if (flower.Boss)
                 {
                     int rays = flower.Health <= flower.MaxHealth / 2 ? 4 : 2;
@@ -432,6 +437,12 @@ namespace SpaceGirl
                 {
                     flower.EchoAngle = angle;
                     Seed(flower, angle, 295);
+                }
+                else if (flower.Wave.attack == "thorn-fan")
+                {
+                    Seed(flower, angle - .22f, 255);
+                    Seed(flower, angle, 144, SeedPattern.Comet);
+                    Seed(flower, angle + .22f, 255);
                 }
                 else if (flower.Wave.attack == "fork")
                 {
@@ -476,10 +487,12 @@ namespace SpaceGirl
                 rescue.Fly();
                 if (Overlaps(rescue.Position, Torso, 31))
                 {
+                    int award = 0;
                     if (Kittens < (stage.kittenCap > 0 ? stage.kittenCap : 3)) Kittens++;
-                    else Score += 100;
+                    else award = 100;
+                    Score += award;
                     collectedRescues++;
-                    CueAt(Cue.Rescue, Torso, rescue.Data.id);
+                    events.Add(new GardenEvent(Cue.Rescue, Torso, rescue.Data.id, award));
                     rescues.RemoveAt(index);
                 }
                 else if (rescue.Position.X < -30) rescues.RemoveAt(index);
@@ -510,20 +523,17 @@ namespace SpaceGirl
         private void CometVolley(Flower flower, float angle)
         {
             for (int side = -1; side <= 1; side += 2)
-            {
-                float a = angle + side * .18f;
-                var direction = new Vector2((float)Math.Cos(a), (float)Math.Sin(a));
-                shots.Add(new Shot(ShotKind.Seed, flower.Position, direction * 144, 1, flower.Wave.id)
-                    { Pattern = SeedPattern.Comet });
-            }
+                Seed(flower, angle + side * .18f, 144, SeedPattern.Comet);
         }
 
-        /// <summary>Weaves opposing crests around the shooter's lane.</summary>
-        private void RippleVolley(Flower flower)
+        /// <summary>Weaves a mirrored pair across a fixed heading, leaving the pilot free to dodge after launch.</summary>
+        private void RippleVolley(Flower flower, Vector2 heading)
         {
+            var drift = heading * 248;
+            var swing = new Vector2(heading.Y, -heading.X) * 148;
             for (int side = -1; side <= 1; side += 2)
-                shots.Add(new Shot(ShotKind.Seed, flower.Position, new Vector2(-248, 0), 1, flower.Wave.id)
-                    { Pattern = SeedPattern.Wave, WaveAmplitude = side * 148 });
+                shots.Add(new Shot(ShotKind.Seed, flower.Position, drift, 1, flower.Wave.id)
+                    { Pattern = SeedPattern.Wave, WaveDrift = drift, WaveSwing = swing * side });
         }
 
         /// <summary>Banks a pair off opposite rims of the playfield, once each.</summary>
@@ -559,13 +569,22 @@ namespace SpaceGirl
             }
         }
 
-        /// <summary>Pairs two seven-seed fans, with the second flight offset slightly toward the center.</summary>
-        private void PollenFan(Flower flower, int offset)
+        /// <summary>Opens five steady lanes before the faster second beat.</summary>
+        private void PollenFan(Flower flower)
         {
             if (flower.Position.X < 0) return;
-            int bend = flower.Position.Y < 360 ? offset : -offset;
-            for (int lane = -3; lane <= 3; lane++)
-                shots.Add(new Shot(ShotKind.Seed, flower.Position, new Vector2(-236, lane * 30 + bend), 1, flower.Wave.id));
+            for (int lane = -2; lane <= 2; lane++)
+                shots.Add(new Shot(ShotKind.Seed, flower.Position, new Vector2(-236, lane * 45), 1, flower.Wave.id));
+        }
+
+        /// <summary>Launches three flares that accelerate into the spaces inside the first fan.</summary>
+        private void PollenComets(Flower flower)
+        {
+            if (flower.Position.X < 0) return;
+            int bend = flower.Position.Y < 360 ? 13 : -13;
+            for (int lane = -1; lane <= 1; lane++)
+                shots.Add(new Shot(ShotKind.Seed, flower.Position, new Vector2(-144, lane * 27 + bend), 1, flower.Wave.id)
+                    { Pattern = SeedPattern.Comet });
         }
 
         /// <summary>Alternates scalloped waves with expanding rosettes above and below the center lane.</summary>
@@ -608,7 +627,7 @@ namespace SpaceGirl
         /// <summary>Sends a curtain of seeds with an opening that shifts between volleys and narrows in phase two.</summary>
         private void TideVolley(Flower ray)
         {
-            if (ray.InSecondPhase && ray.VolleyCount++ % 2 == 0) RippleVolley(ray);
+            if (ray.InSecondPhase && ray.VolleyCount++ % 2 == 0) RippleVolley(ray, -Vector2.UnitX);
             float gapY = ray.Position.Y + 80 * (float)Math.Sin(ray.Age / 95f);
             float halfGap = ray.InSecondPhase ? 55 : 76;
             for (int y = 24; y < 720; y += 32)
@@ -620,10 +639,10 @@ namespace SpaceGirl
         }
 
         /// <summary>Emits one hostile seed from a flower at the given angle in radians and speed in pixels per second.</summary>
-        private void Seed(Flower flower, float angle, int speed)
+        private void Seed(Flower flower, float angle, int speed, SeedPattern pattern = SeedPattern.Straight)
         {
             var direction = new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle));
-            shots.Add(new Shot(ShotKind.Seed, flower.Position, direction * speed, 1, flower.Wave.id));
+            shots.Add(new Shot(ShotKind.Seed, flower.Position, direction * speed, 1, flower.Wave.id) { Pattern = pattern });
         }
 
         /// <summary>Integrates projectile travel and removes shots consumed by collisions or the playfield edges.</summary>

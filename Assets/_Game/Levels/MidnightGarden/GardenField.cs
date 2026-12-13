@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Point = System.Numerics.Vector2;
@@ -22,7 +23,9 @@ namespace SpaceGirl
         public Sprite power;
         [Tooltip("Four charge faces share the Power Prism's 40 px footprint and collision rule.")]
         public Sprite sunburst, groundwave, starLance, spectrumBreak;
-        [Tooltip("Shared kitten rescue and follower sprite.")] public Sprite kitten;
+        [Tooltip("Icon shown until the kitten is rescued.")] public Sprite kitten;
+        [Tooltip("Tabby, white and black kitten rows, each with eight flight poses followed by a blink.")]
+        public Texture2D kittenFlight;
         [Tooltip("Painted flight frames in playback order, pivoted on the chest star.")]
         public Sprite[] flightFrames;
         public Sprite torsoMark;
@@ -83,6 +86,9 @@ namespace SpaceGirl
         /// <summary>Draws the latest simulation state and retires actor visuals that have left the playfield.</summary>
         void Render(IGardenWorldView run, float bank);
 
+        /// <summary>Replaces the pilot with a final burst while the encounter stays frozen.</summary>
+        IEnumerator ExplodePilot(IGardenWorldView run);
+
         /// <summary>Creates a short-lived visual at the position of a confirmed encounter cue.</summary>
         void Feedback(GardenEvent hit, int tick);
     }
@@ -90,8 +96,8 @@ namespace SpaceGirl
     /// <summary>Renders the Garden simulation in world space at 100 playfield pixels per Unity unit.</summary>
     internal sealed partial class GardenField : IGardenField
     {
-        private const int ShakeTicks = 12;
-        private int shakeUntil;
+        private int shakeUntil, shakeDuration;
+        private float shakeStrength;
         private bool reduceFlashes, screenShake;
         private const float Ppu = 100;
         private const int TileWidth = 640, PanoramaHeight = 540, PlayfieldWidth = 1280;
@@ -109,6 +115,8 @@ namespace SpaceGirl
         private readonly GardenArt art;
         private StageArt theme;
         private readonly Sprite square;
+        private readonly Sprite[,] kittenFrames = new Sprite[3, 9];
+        private readonly List<object> kittenSlots = new();
         private readonly FlightCape flightCape;
         private readonly IllustratedPilot illustrated;
         private readonly GardenFlightRig flightRig;
@@ -150,12 +158,34 @@ namespace SpaceGirl
             illustrated = new IllustratedPilot(pilot, art.unlit);
             hitbox = Mark(pilot, "Torso hitbox", art.torsoMark, 16, 16, 21, Color.clear);
             prize = Mark(world, "Power Prism", art.power, 40, 40, 22, new Color32(180, 229, 100, 255));
+            SliceKittens();
             SliceEffects();
             pulse = Mark(world, "Sunburst radius", Print(Fx.Sun), 1, 1, 16, new Color32(255, 184, 66, 100));
             pulse.gameObject.SetActive(false);
             railBand = Mark(world, "Marked rail lane", null, 1, 1, 13, Color.white);
             railCore = Mark(world, "Railgun center", null, 1, 1, 14, Color.white);
             Attract(sceneryArt);
+        }
+
+        /// <summary>Slices each coat once, keeping the same pivot for every pose and support shot.</summary>
+        private void SliceKittens()
+        {
+            var sheet = art.kittenFlight;
+            int width = sheet.width / kittenFrames.GetLength(1);
+            int height = sheet.height / kittenFrames.GetLength(0);
+            for (int row = 0; row < kittenFrames.GetLength(0); row++)
+            for (int frame = 0; frame < kittenFrames.GetLength(1); frame++)
+            {
+                var rect = new Rect(frame * width, sheet.height - (row + 1) * height, width, height);
+                kittenFrames[row, frame] = Sprite.Create(sheet, rect, Vector2.one * .5f, Ppu, 0, SpriteMeshType.FullRect);
+            }
+        }
+
+        /// <summary>Offsets each kitten's paddle cycle and substitutes a blink for pose three every fourth loop.</summary>
+        private Sprite KittenFrame(int index, int tick)
+        {
+            int pose = (tick / (GardenTuning.Hz / 12) + index * 11) % 32;
+            return kittenFrames[index % kittenFrames.GetLength(0), pose == 27 ? 8 : pose % 8];
         }
 
         /// <inheritdoc/>
@@ -173,14 +203,23 @@ namespace SpaceGirl
             world.localPosition = Vector3.forward * 10;
         }
 
+        /// <summary>Starts a presentation-only kick measured in playfield pixels on the caller's clock.</summary>
+        private void StartShake(int tick, int duration, float pixels)
+        {
+            if (!screenShake) return;
+            shakeUntil = tick + duration;
+            shakeDuration = duration;
+            shakeStrength = pixels / Ppu;
+        }
+
         /// <summary>Moves the rendered playfield for a brief, decaying hit reaction.</summary>
         private void UpdateShake(int tick)
         {
             if (shakeUntil == 0) return;
             int remaining = shakeUntil - tick;
             if (remaining <= 0) { ClearShake(); return; }
-            int age = ShakeTicks - remaining;
-            float strength = .035f * remaining / ShakeTicks;
+            int age = shakeDuration - remaining;
+            float strength = shakeStrength * remaining / shakeDuration;
             world.localPosition = new Vector3(Mathf.Cos(age * 1.7f) * strength,
                 Mathf.Sin(age * 1.15f) * strength * .65f, 10);
         }
@@ -304,6 +343,7 @@ namespace SpaceGirl
         private void ClearActors()
         {
             ClearShake();
+            pilot.gameObject.SetActive(true);
             foreach (var band in sceneryBands)
             {
                 Remove(band.left);
@@ -423,8 +463,10 @@ namespace SpaceGirl
             for (int index = 0; index < run.Kittens; index++)
             {
                 var position = run.KittenPosition(index);
-                var mark = Actor("kitten-" + index, "Rescued kitten", art.kitten, 38, 38, 19,
-                    new Color32(246, 213, 163, 255));
+                if (index == kittenSlots.Count) kittenSlots.Add(new object());
+                var frame = KittenFrame(index, run.Tick);
+                var mark = Actor(kittenSlots[index], "Rescued kitten", frame, 64, 48, 19, Color.white);
+                mark.sprite = frame;
                 mark.transform.localPosition = At(position.X, position.Y);
             }
             foreach (var shot in run.Shots)
@@ -659,6 +701,7 @@ namespace SpaceGirl
         public void Dispose()
         {
             flightRig?.Dispose();
+            foreach (var frame in kittenFrames) Object.Destroy(frame);
             foreach (var sprite in prints) Object.Destroy(sprite);
             Object.Destroy(square);
         }

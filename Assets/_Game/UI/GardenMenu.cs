@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -12,8 +13,8 @@ namespace SpaceGirl
         /// <summary>Connects the settings presenter to the gameplay bindings, audio mix, and display preferences.</summary>
         void SetSettings(IControlBindings bindings, IAudioSettings audio, IDisplaySettings display);
 
-        /// <summary>Displays Play, the available development routes, and Quit in navigation order.</summary>
-        void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action shortGarden, Action prismTest, Action quit, string demoStage);
+        /// <summary>Offers Continue first when a campaign checkpoint is available.</summary>
+        void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action quit, string demoStage);
 
         /// <summary>Lists reached stages and lets the pilot choose a Practice difficulty before starting.</summary>
         void Practice(IReadOnlyList<CampaignStage> stages, Action<CampaignStage, PracticeDifficulty> start,
@@ -25,7 +26,10 @@ namespace SpaceGirl
         /// <summary>Offers resume, retry, and return to title while gameplay is paused.</summary>
         void Pause(Action resume, Action retry, Action mainMenu);
 
-        /// <summary>Shows stats between levels and presents victory or defeat first when a run ends.</summary>
+        /// <summary>Shows the timed defeat message without accepting menu input.</summary>
+        IEnumerator Defeated();
+
+        /// <summary>Shows stats directly after defeat or a stage clear, with a victory prompt after the finale.</summary>
         void Results(StageResult result, bool cleared, bool campaign, string stageTitle, string destination, Action next, Action retry, Action mainMenu, Action quit, string saveMessage, Action practice, PracticeDifficulty difficulty);
 
         /// <summary>Shows the flight HUD and clears any notice left by the preceding screen.</summary>
@@ -134,20 +138,18 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action shortGarden, Action prismTest, Action quit, string demoStage)
+        public void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action quit, string demoStage)
         {
             string help = demoStage == null ? text["menu.select"] : text.Format("menu.demo", text.FromSource(demoStage));
             var options = new List<(string, Action)>();
             if (resume != null) options.Add((text["menu.continue"], resume));
             options.Add((text["menu.play"], play));
             if (practice != null) options.Add((text["menu.practice"], practice));
-            if (shortGarden != null) options.Add((text["menu.short"], shortGarden));
-            if (prismTest != null) options.Add((text["menu.prisms"], prismTest));
             int settingsIndex = options.Count;
             options.Add((text["menu.settings"], () => Settings(() =>
-                MainMenu(play, resume, slotMessage, practice, shortGarden, prismTest, quit, demoStage))));
+                MainMenu(play, resume, slotMessage, practice, quit, demoStage))));
             options.Add((text["menu.quit"], quit));
-            Show(text["menu.campaign"], text["menu.title"], slotMessage == null ? help : slotMessage + "\n" + help,
+            Show(text["menu.campaign"], text["menu.title"], slotMessage == null ? help : slotMessage + "\n\n" + help,
                 null, options, main: true);
             settingsButton = buttons[settingsIndex].gameObject;
         }
@@ -195,6 +197,26 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
+        public IEnumerator Defeated()
+        {
+            Show(stageLabel.text, text.Upper(text["results.defeat"]), "", null, Array.Empty<(string, Action)>());
+            var position = card.anchoredPosition;
+            card.anchoredPosition = Vector2.right * ((frame.rect.width - card.rect.width) * .5f);
+            title.alignment = kicker.alignment = TextAnchor.MiddleCenter;
+            for (float elapsed = 0; elapsed < 1.5f; elapsed += Time.unscaledDeltaTime)
+            {
+                float ease = Mathf.SmoothStep(0, 1, elapsed / .28f);
+                overlay.canvasRenderer.SetAlpha(.72f + .28f * ease);
+                title.rectTransform.localScale = Vector3.one * Mathf.Lerp(1.22f, 1, ease);
+                yield return null;
+            }
+            overlay.canvasRenderer.SetAlpha(1);
+            title.rectTransform.localScale = Vector3.one;
+            title.alignment = kicker.alignment = TextAnchor.MiddleLeft;
+            card.anchoredPosition = position;
+        }
+
+        /// <inheritdoc/>
         public void Results(StageResult result, bool cleared, bool campaign, string stageTitle, string destination, Action next, Action retry, Action mainMenu, Action quit, string saveMessage, Action practice, PracticeDifficulty difficulty)
         {
             var options = new List<(string, Action)>();
@@ -218,8 +240,8 @@ namespace SpaceGirl
             if (practice != null)
                 outcome = text.Format(cleared ? "practice.clear" : "practice.ended", text.Upper(text["practice." + difficulty]));
             Action viewStats = () => Show(outcome, text.FromSource(stageTitle), details, mainMenu, options, showStats: true);
-            if (next != null) viewStats();
-            else Show(stageLabel.text, text[cleared ? "results.victory" : "results.defeat"], text["menu.select"],
+            if (!cleared || next != null) viewStats();
+            else Show(stageLabel.text, text["results.victory"], text["menu.select"],
                 viewStats, new[] { (text["results.viewStats"], viewStats) });
         }
 
@@ -277,7 +299,7 @@ namespace SpaceGirl
             if (main) ShowPoster(true);
             prompts.Show(help);
             LayoutRebuilder.ForceRebuildLayoutImmediate(card);
-            navigation.SetSelectedGameObject(buttons[focus].gameObject);
+            navigation.SetSelectedGameObject(options.Count == 0 ? null : buttons[focus].gameObject);
         }
 
         /// <inheritdoc/>
@@ -351,7 +373,9 @@ namespace SpaceGirl
                     break;
                 case Cue.PrismCycle: Notify(text.Format("notice.cycle", effect)); break;
                 case Cue.PrismRelease: Notify(text.Format("notice.release", effect)); break;
-                case Cue.Rescue: Notify(text["notice.rescue"]); break;
+                case Cue.Rescue:
+                    Notify(evt.ScoreAwarded > 0 ? text.Format("notice.rescueBonus", evt.ScoreAwarded) : text["notice.rescue"]);
+                    break;
                 case Cue.Section: case Cue.BossPhase: Notify(text.Upper(text.FromSource(evt.Source))); break;
             }
         }

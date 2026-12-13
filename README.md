@@ -23,7 +23,7 @@ Use the pinned Unity editor on macOS with Windows (Mono) and Mac build support. 
 | **Build → Full → Build All** | Both local players, itch.io ZIPs and SteamPipe scripts |
 | **Build → Demo → Build All** | The same set for the selected Campaign Stage asset, with the one-stage content audit |
 
-Each successful player build command advances the tracked patch counter in `version.txt` once. Both players in a pair show the same `1.0.<patch>` on the title screen. Keep the counter with the source revision. The editor restores the development settings after building. Distribution builds use Deege / Ultraviolet Chrome and a separate demo identity, so development saves stay separate. Mac apps are ad hoc signed for local use. Developer ID signing and notarization are separate steps.
+Each successful player build command advances the tracked patch counter in `version.txt` once. Both players in a pair show the same `1.0.<patch>` on the title screen. Keep the counter with the source revision. The editor restores the development settings after building. Distribution builds use Deege.games / Ultraviolet Chrome and a separate demo identity, so development saves stay separate. Mac apps are ad hoc signed for local use. Developer ID signing and notarization are separate steps.
 
 Look in `Builds/Full/v<version>/` or `Builds/Demo/v<version>/`. Run the app in `Mac/` or the executable in `Windows/` with its supporting files. Each platform has an asset and install-size report beside its directory. Only **Build All** updates the variant's `latest.txt`.
 

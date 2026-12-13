@@ -59,7 +59,6 @@ namespace SpaceGirl.Editor
 
             string work = Path.Combine(root, ".building-" + Guid.NewGuid().ToString("N"));
             string previousVersion = PlayerSettings.bundleVersion;
-            string previousCompany = PlayerSettings.companyName;
             string previousName = PlayerSettings.productName;
             string previousId = PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Standalone);
             string macTarget = BuildPipeline.GetBuildTargetName(Mac);
@@ -67,7 +66,6 @@ namespace SpaceGirl.Editor
             try
             {
                 PlayerSettings.bundleVersion = version;
-                PlayerSettings.companyName = "Deege";
                 PlayerSettings.productName = stage == null ? "Ultraviolet Chrome" : "Ultraviolet Chrome Demo";
                 PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Standalone,
                     stage == null ? "com.deege.ultravioletchrome" : "com.deege.ultravioletchrome.demo");
@@ -91,7 +89,6 @@ namespace SpaceGirl.Editor
                 EditorUserBuildSettings.SetPlatformSettings(macTarget, "Architecture", architecture);
                 PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Standalone, previousId);
                 PlayerSettings.productName = previousName;
-                PlayerSettings.companyName = previousCompany;
                 PlayerSettings.bundleVersion = previousVersion;
                 if (Directory.Exists(work)) Directory.Delete(work, true);
             }
