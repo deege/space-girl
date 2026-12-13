@@ -373,7 +373,7 @@ namespace SpaceGirl
             foreach (var flower in flowers)
             {
                 flower.Fly();
-                if (Overlaps(flower.Position, Torso, flower.Radius + TorsoRadius))
+                if (flower.Touches(Torso, flower.Radius + TorsoRadius))
                     Hurt(flower.Wave.id);
                 bool cutter = flower.Wave.attack == "chrome-cutter";
                 bool rail = cutter || flower.Wave.attack == "rail-salvo";
@@ -438,6 +438,13 @@ namespace SpaceGirl
                     flower.EchoAngle = angle;
                     Seed(flower, angle, 295);
                 }
+                else if (flower.Wave.attack == "flare-arc")
+                {
+                    var mouth = flower.Position - new Vector2(12, 36);
+                    for (int lane = -1; lane <= 1; lane++)
+                        shots.Add(new Shot(ShotKind.Seed, mouth, new Vector2(-264 + lane * 92, -520), 1,
+                            flower.Wave.id) { Pattern = SeedPattern.Arc, GroundSource = flower.Enemy });
+                }
                 else if (flower.Wave.attack == "thorn-fan")
                 {
                     Seed(flower, angle - .22f, 255);
@@ -453,7 +460,7 @@ namespace SpaceGirl
                 CueAt(Cue.Volley, flower.Position, flower.Wave.id);
             }
             // Boss waves end on defeat. Ordinary flowers may leave the encounter alive.
-            flowers.RemoveAll(f => !f.Boss && (f.Age >= f.Wave.lifetime || f.Position.X < -60));
+            flowers.RemoveAll(f => !f.Boss && (f.Age >= f.Wave.lifetime || f.Departed));
         }
 
         /// <summary>Checks the torso against the horizontal strip the emitter marked before firing.</summary>
@@ -642,7 +649,8 @@ namespace SpaceGirl
         private void Seed(Flower flower, float angle, int speed, SeedPattern pattern = SeedPattern.Straight)
         {
             var direction = new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle));
-            shots.Add(new Shot(ShotKind.Seed, flower.Position, direction * speed, 1, flower.Wave.id) { Pattern = pattern });
+            shots.Add(new Shot(ShotKind.Seed, flower.Position, direction * speed, 1, flower.Wave.id)
+                { Pattern = pattern, GroundSource = flower.Rooted ? flower.Enemy : null });
         }
 
         /// <summary>Integrates projectile travel and removes shots consumed by collisions or the playfield edges.</summary>
@@ -653,7 +661,7 @@ namespace SpaceGirl
                 var shot = shots[i];
                 if (shot.Kind == ShotKind.Bomb) shot.Velocity.Y += 650f / GardenTuning.Hz;
                 bool slow = shot.Kind == ShotKind.Seed && Tick < slowUntil;
-                if (shot.Pattern != SeedPattern.Straight) shot.Bend(slow ? .35f : 1f);
+                if (shot.Pattern != SeedPattern.Straight || shot.GroundSource != null) shot.Bend(slow ? .35f : 1f);
                 shot.Position += shot.Velocity * (slow ? .35f : 1f) / GardenTuning.Hz;
                 if (shot.SpreadTicks > 0 && --shot.SpreadTicks == 0) shot.Velocity = new Vector2(-228, 0);
                 if (Heroine == Heroine.DiscoQueen && shot.Kind == ShotKind.Bomb &&
@@ -726,7 +734,7 @@ namespace SpaceGirl
                 if (shot.HitTargets?.Contains(flower) == true) continue;
                 float radius = flower.Radius + (landed ? 55 : 5);
                 if (shot.Kind == ShotKind.Groundwave) radius += 26;
-                if (!Overlaps(shot.Position, flower.Position, radius)) continue;
+                if (!flower.Touches(shot.Position, radius)) continue;
                 Damage(flower, shot.Damage, landed ? flower.Position : shot.Position);
                 if (shot.DischargeId != 0 && successfulDischarges.Add(shot.DischargeId))
                 {
@@ -755,7 +763,7 @@ namespace SpaceGirl
                 return;
             }
             defeated++;
-            Score += flower.Boss ? 5000 : flower.Rooted ? 250 : 100;
+            Score += flower.Boss ? 5000 : flower.Enemy == "RibbonWorm" ? 500 : flower.Rooted ? 250 : 100;
             if (flower.Wave.prism)
             {
                 Prism = flower.Position;
@@ -766,7 +774,7 @@ namespace SpaceGirl
                 lastPrismCycleTick = -1;
             }
             events.Add(new GardenEvent(Cue.Burst, flower.Position, flower.Wave.id,
-                enemy: flower.Enemy, boss: flower.Boss));
+                enemy: flower.Enemy, boss: flower.Boss, tail: flower.Tail));
         }
 
         /// <summary>Drifts the current Prism and awards its visible face on contact with the torso.</summary>

@@ -61,6 +61,9 @@ namespace SpaceGirl.Tests
                 Time.captureFramerate = GardenTuning.Hz;
                 while (game.FlightTick < 65) yield return null;
                 var flower = Game.transform.Find("Midnight Garden/PetalPunk").GetComponent<SpriteRenderer>();
+                var idle = flower.sprite;
+                while (game.FlightTick < 71) yield return null;
+                Assert.That(flower.sprite, Is.Not.SameAs(idle), "Petals should turn before the first hit.");
                 Vector3 size = flower.transform.localScale;
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Z));
                 yield return null;
@@ -113,13 +116,32 @@ namespace SpaceGirl.Tests
             yield return Tap(false, Key.Enter, GamepadButton.South);
             var game = Game.GetComponent<GardenGame>();
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Z, Key.X));
-            foreach (var (arrival, sprite) in new[]
-                { (432, GardenPatrol.Tape), (510, "Ricochet"), (720, "Comet"), (860, GardenPatrol.Vinyl), (902, "Ripple") })
+            foreach (var (arrival, actor, sprite) in new[]
+            {
+                (215, GardenPatrol.Skate, "SunSkate"), (367, GardenPatrol.Bell, "BellBloom"),
+                (432, GardenPatrol.Tape, "TapeWasp"), (442, "FlarePod", "FlarePod"),
+                (472, "Seed", "FlareSeed"), (510, "Seed", "Ricochet"),
+                (563, GardenPatrol.Enemy, "LanternMidge"), (720, "Seed", "Comet"),
+                (825, "RibbonWorm", "RibbonWorm"), (860, GardenPatrol.Vinyl, "VinylFly"), (902, "Seed", "Ripple")
+            })
             {
                 while (game.FlightTick < arrival) yield return null;
-                string actor = sprite == GardenPatrol.Tape || sprite == GardenPatrol.Vinyl ? sprite : "Seed";
                 var marks = Game.transform.Find("Midnight Garden").GetComponentsInChildren<SpriteRenderer>();
-                Assert.That(marks.Any(m => m.enabled && m.name == actor && m.sprite.name == sprite), Is.True, sprite);
+                var matches = marks.Where(m => m.enabled && m.name == actor && m.sprite.name == sprite).ToArray();
+                Assert.That(matches, Is.Not.Empty, sprite);
+                if (actor == "RibbonWorm")
+                    Assert.That(marks.Count(m => m.enabled && m.sprite && m.sprite.texture == matches[0].sprite.texture &&
+                        m.sprite.rect.x < 3 * m.sprite.rect.width), Is.EqualTo(10));
+                if (actor == "FlarePod")
+                    Assert.That(marks.Count(m => m.enabled && m.sprite && m.sprite.name == "FlareSeed" && m.name == "Combat FX"),
+                        Is.EqualTo(3), "Three seeds should appear inside the charging pod.");
+                if (sprite == "FlareSeed")
+                    Assert.That(matches.Length, Is.EqualTo(3), "The pod should launch the same three seeds it displayed.");
+                if (actor != "Seed" && actor != "FlarePod" && actor != "RibbonWorm")
+                    Assert.That(matches[0].sprite.texture.name, Is.EqualTo("EnemyPoses"), sprite);
+                if (actor == GardenPatrol.Skate)
+                    Assert.That(matches.Select(m => m.sprite.rect.x).Distinct().Count(), Is.GreaterThan(1),
+                        "Staggered arrivals should be at different points in their wingbeats.");
                 if (!Application.isBatchMode) SaveFrame("Garden-" + sprite);
             }
             InputSystem.QueueStateEvent(keyboard, new KeyboardState());

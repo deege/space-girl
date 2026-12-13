@@ -322,6 +322,7 @@ namespace SpaceGirl
             player.transform.parent.gameObject.SetActive(album == null);
             foreach (var tile in farTiles) tile.enabled = true;
             theme = next;
+            BindEnemyPoses();
             SetLayer(farTiles, theme.farHills, 220);
             SetLayer(middleTiles, theme.midCanopy, 220);
             SetLayer(groundTiles, theme.groundEdge, 100);
@@ -426,10 +427,23 @@ namespace SpaceGirl
             {
                 int remaining = flower.TicksUntilVolley;
                 float tell = Mathf.Clamp01(1 - remaining / 30f);
-                bool biting = remaining <= 30 || flower.TicksSinceVolley < 12;
+                if (flower.Tail.Count > 0)
+                {
+                    DrawWorm(flower);
+                    continue;
+                }
+                if (flower.Enemy == "FlarePod")
+                {
+                    DrawFlarePod(flower, tell);
+                    continue;
+                }
+                bool biting = remaining <= 30 || flower.TicksSinceVolley < 12 ||
+                    (flower.Enemy == "EchoBud" && flower.TicksSinceVolley < 36);
                 Sprite sprite = flower.Boss ? theme.boss : flower.Rooted ?
                     (biting || !theme.turretRest ? theme.turret : theme.turretRest) :
                     flower.Soloist && theme.soloist ? theme.soloist :
+                    flower.Enemy == GardenPatrol.Skate ? theme.sunSkate :
+                    flower.Enemy == GardenPatrol.Bell ? theme.bellBloom :
                     flower.Enemy == GardenPatrol.Vinyl && theme.vinylFly ? theme.vinylFly :
                     flower.Enemy == GardenPatrol.Tape && theme.tapeWasp ? theme.tapeWasp :
                     flower.Enemy == GardenPatrol.Enemy && theme.patrol ? theme.patrol : theme.flyer;
@@ -471,6 +485,11 @@ namespace SpaceGirl
             }
             foreach (var shot in run.Shots)
             {
+                if (shot.GroundSource != null && GroundSeed(shot.GroundSource) is Sprite groundSeed)
+                {
+                    DrawGroundSeed(shot, groundSeed);
+                    continue;
+                }
                 bool seed = shot.Kind == ShotKind.Seed, bomb = shot.Kind == ShotKind.Bomb;
                 bool wave = shot.Kind == ShotKind.Groundwave, lance = shot.Kind == ShotKind.Lance;
                 bool kittenShot = shot.Kind == ShotKind.KittenBolt;
@@ -701,6 +720,7 @@ namespace SpaceGirl
         public void Dispose()
         {
             flightRig?.Dispose();
+            ClearEnemyPoses();
             foreach (var frame in kittenFrames) Object.Destroy(frame);
             foreach (var sprite in prints) Object.Destroy(sprite);
             Object.Destroy(square);

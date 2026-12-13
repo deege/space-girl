@@ -63,15 +63,21 @@ The editable attack and impact sheets are `ArtSource/MidnightGarden/ShortGarden/
 
 Each campaign timeline has a `patrols` track alongside its hand-placed enemies. A patrol's `tick` starts the formation, `lanes` lists entry heights measured in pixels from the top of the playfield, and `spacing` sets the delay between members in 60 Hz ticks. The list order determines who enters first. Ordinary patrol members take one direct Power 1 bolt. The signed `risePixels` offset brings some formations in from above or below. They settle into their lanes over `riseTicks` while moving left. Campaign and Practice share these formations.
 
+Sun Skates sweep across the Garden in fast gold chevrons. Bell Blooms drift in slower, bobbing trios. Both formations deal contact damage and can be shot down before they cross your lane. Neither fires projectiles.
+
+Garden enemies animate from their own age in simulation ticks. Wings, petals and record grooves move independently of the collision bodies. The rooted plants keep their leaves fixed across the resting and attack loops. After editing the enemy SVGs, run `python3 ArtSource/MidnightGarden/enemy_poses.py` on macOS to regenerate the twelve poses per row in `EnemyPoses.png`.
+
+The first Flare Pod opens and launches three gold-and-pink seeds about seven seconds into the Garden. Watch for them arcing back down. Pods return in the canopy and fissure. The single Ribbon Worm enters about twelve seconds in. Its head and nine trailing segments share 96 health. Eight standard starter bolts anywhere along the body earn one defeat and 500 points.
+
 In Midnight Garden, four patrols fire diamond pairs that bounce once off the upper or lower edge. Lantern Midges open with a fan of five round seeds. After 22 ticks, three orange comets accelerate through the gaps. Destroy the midge before the second beat to stop the comets.
 
 Vinyl Flies bank across the Garden in staggered pairs. They aim two ripples at your position as they dive. The ripples weave across that line, so move off it before the gap closes. Tape Wasps take two starter bolts and fire an aimed shot followed by an echo on the same bearing 24 ticks later. Move off that line and wait for the second shot before returning.
 
-Watch the plants on the ground and on the island rims. Ribbon-topped Echo Buds repeat an aimed shot. Thorn Crowns aim a three-shot fan at you. The center comet starts slow and accelerates past the outer seeds. Move between the seeds or bomb the plant before it opens. The first and last island guards drop cycling Prisms that start on cyan and amber. The island stays solid after its guard falls. Look below the ledge for the cream kitten and above the last guard for the mint kitten.
+Ground and island plants show their seed before firing, then recoil as the petals open. Snaptraps scatter spinning burrs. Ribbon-topped Echo Buds launch two rings with a second windup between them. Thorn Crowns aim a fan of three barbed seeds. The center thorn starts slow and accelerates past the others. Move between the seeds or bomb the plant before it opens. The first and last island guards drop cycling Prisms that start on cyan and amber. The island stays solid after its guard falls. Look below the ledge for the cream kitten and above the last guard for the mint kitten.
 
 | Stage | Patrol | Featured attack | Boss arrives | Enemies/min before boss |
 | --- | --- | --- | ---: | ---: |
-| Midnight Garden | Lantern Midge, Vinyl Fly, Tape Wasp | Ricochets, pollen comets, weaving pairs and echoes | 3:50 | 48.5 |
+| Midnight Garden | Lantern Midge, Sun Skate, Bell Bloom, Vinyl Fly, Tape Wasp, Ribbon Worm | Ricochets, pollen comets, weaving pairs, arcs and echoes | 3:50 | 74.6 |
 | Chrome Canyon | Copper Hornet | Brass Beetles fire accelerating pairs around your position | 3:44 | 48.8 |
 | The Sky Is an Ocean | Kite Eel | Velvet Jellies send two waves weaving across each other | 3:52 | 62.6 |
 | The Electric City | Arc Cicada | Neon Bats bank shots off the top and bottom once | 3:59 | 86.4 |
@@ -79,7 +85,7 @@ Watch the plants on the ground and on the island rims. Ribbon-topped Echo Buds r
 
 The four later stages use editable camera paths. Watch for bright platform rims sweeping into the playfield as the camera climbs, dives, and doubles back. The record, light beams, and dance floor are decorative. After half health the Tidekeeper, Grid Conductor, and Hollow Sun mix their stage’s featured attack into every other volley.
 
-On the recorded Garden route, 186 enemies enter before Solar Bloom. Enemies are visible 93% of the time, with a longest empty stretch of 2.8 seconds.
+Before Solar Bloom, 186 shooters and 100 contact-only enemies enter Midnight Garden. On the recorded Garden route, enemies are visible 98% of the time. The longest empty stretch lasts 1.3 seconds.
 
 Solar Bloom alternates scalloped walls with paired rosettes. Follow the mint arrows through each wall, then return to the center between the rosettes. At half health the crown reverses, the gaps narrow and the rosettes grow five lobes.
 

@@ -80,6 +80,93 @@ namespace SpaceGirl.Tests
             Assert.That(stage.patrols.Where(p => p.enemy == GardenPatrol.Tape).Sum(p => p.lanes.Length), Is.EqualTo(12));
         }
 
+        /// <summary>Checks that the new trios cross the field without adding volleys to the Garden patterns.</summary>
+        [TestCase(GardenPatrol.Skate, 54)]
+        [TestCase(GardenPatrol.Bell, 45)]
+        public void SwoopingPatrolsCrossWithoutFiring(string enemy, int count)
+        {
+            var groups = FullStage().patrols.Where(p => p.enemy == enemy).ToArray();
+            var members = groups.SelectMany(p => p.Members()).ToArray();
+            Assert.That(members.Length, Is.EqualTo(count));
+            Assert.That(members.All(m => !m.Fires && m.riseTicks > 0), Is.True);
+            var group = groups.First();
+            group.tick = 0;
+            var run = new GardenEncounter(new GardenStageData { patrols = new[] { group } });
+            var idle = new Route(t => default);
+            int peak = 0;
+            while (!run.Cleared && run.Tick < 600)
+            {
+                run.Step(idle);
+                peak = Math.Max(peak, run.Flowers.Count(f => f.Position.X > 0 && f.Position.X < 1280));
+                Assert.That(run.Shots, Is.Empty);
+            }
+            Assert.That(peak, Is.EqualTo(3));
+            Assert.That(run.Cleared, Is.True);
+        }
+
+        /// <summary>Counts eight starter hits on one target and checks the breakup retains the last pose.</summary>
+        [Test]
+        public void RibbonWormSharesHealthAcrossItsLength()
+        {
+            var worm = FullStage().waves.Single(w => w.enemy == "RibbonWorm");
+            worm.tick = 0;
+            worm.y = 350;
+            worm.sway = 0;
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { worm } });
+            var fire = new Route(t => new FlightCommand(Vector2.Zero, fire: true));
+            int impacts = 0;
+            while (run.Tick < 250 && !run.Cleared)
+            {
+                run.Step(fire);
+                impacts += run.Events.Count(e => e.Cue == Cue.Impact);
+            }
+            Assert.That(impacts, Is.EqualTo(7));
+            Assert.That(run.Events.Single(e => e.Cue == Cue.Burst).Tail.Count, Is.EqualTo(9));
+            Assert.That(run.Result.Level.EnemiesDefeated, Is.EqualTo(1));
+            Assert.That(run.Score, Is.EqualTo(500));
+        }
+
+        /// <summary>Checks curved links can be hit separately from the head and leave only after the tail clears.</summary>
+        [Test]
+        public void RibbonWormTailStaysSolidAfterHeadExits()
+        {
+            var worm = FullStage().waves.Single(w => w.enemy == "RibbonWorm");
+            worm.tick = 0;
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { worm } });
+            var idle = new Route(t => default);
+            while (run.Tick < 450 && !run.Cleared) run.Step(idle);
+            var flower = (Flower)run.Flowers.Single();
+            Assert.That(flower.Position.X, Is.LessThan(-60));
+            Assert.That(flower.Tail.Last().X, Is.Positive);
+            Assert.That(flower.Touches(flower.Tail.Last(), flower.Radius), Is.True);
+            Assert.That(flower.Touches(flower.Tail.Last() + new Vector2(0, 70), flower.Radius), Is.False);
+            while (run.Tick < 535 && !run.Cleared) run.Step(idle);
+            Assert.That(run.Cleared, Is.True);
+        }
+
+        /// <summary>Confirms the first pod visibly charges before three seeds rise, spread and fall.</summary>
+        [Test]
+        public void FlarePodShowsItsVolleyInTheOpening()
+        {
+            var pod = FullStage().waves.Single(w => w.id == "seedbed-flare");
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { pod } });
+            var idle = new Route(t => default);
+            int launch = pod.tick + pod.firstVolley;
+            Assert.That(launch, Is.LessThan(8 * GardenTuning.Hz));
+            while (run.Tick < launch - 30) run.Step(idle);
+            var plant = run.Flowers.Single();
+            Assert.That(plant.Rooted && plant.Position.X < 1230, Is.True);
+            Assert.That(plant.TicksUntilVolley, Is.EqualTo(30));
+            Assert.That(run.Shots, Is.Empty);
+            while (run.Tick < launch) run.Step(idle);
+            var seeds = run.Shots.ToArray();
+            Assert.That(seeds.Length, Is.EqualTo(3));
+            Assert.That(seeds.All(s => s.Pattern == SeedPattern.Arc && s.Velocity.Y < 0), Is.True);
+            Assert.That(seeds.Select(s => s.Velocity.X).Distinct().Count(), Is.EqualTo(3));
+            while (run.Tick < launch + 110) run.Step(idle);
+            Assert.That(seeds.All(s => s.Position.Y < 300 && s.Velocity.Y > 0), Is.True);
+        }
+
         /// <summary>Both new ground attacks punish hovering in the opening that a Snaptrap leaves clear.</summary>
         [TestCase("seedbed-echo", 2)]
         [TestCase("planter-thorns", 3)]
@@ -95,6 +182,26 @@ namespace SpaceGirl.Tests
                 Assert.That(run.Shots.Single(s => s.Pattern == SeedPattern.Comet).Velocity.Length(), Is.LessThan(255));
             while (run.Tick < wave.firstVolley + wave.repeat && run.Hearts == 3 && !run.Cleared) run.Step(idle);
             Assert.That(run.Hearts, Is.EqualTo(2));
+        }
+
+        /// <summary>Checks that every flight pattern remembers the plant even after the firing actor departs.</summary>
+        [TestCase("seedbed-flare", 3)]
+        [TestCase("first-roots", 15)]
+        [TestCase("seedbed-echo", 2)]
+        [TestCase("planter-thorns", 3)]
+        public void GroundSeedsKeepTheirSource(string id, int count)
+        {
+            var wave = FullStage().waves.Single(w => w.id == id);
+            wave.tick = 0;
+            wave.firstVolley = 1;
+            wave.startX = 900;
+            wave.lifetime = 26;
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { wave } });
+            var idle = new Route(t => default);
+            while (run.Tick < 26 && !run.Cleared) run.Step(idle);
+            Assert.That(run.Flowers, Is.Empty);
+            Assert.That(run.Shots.Count, Is.EqualTo(count));
+            Assert.That(run.Shots.All(s => s.GroundSource == wave.enemy && s.TravelTicks > 0), Is.True);
         }
 
         /// <summary>Checks that a perched plant bobs with its island and leaves a reachable reward over solid terrain.</summary>
@@ -199,6 +306,7 @@ namespace SpaceGirl.Tests
             run.Step(idle);
             var flares = run.Shots.Where(s => s.Pattern == SeedPattern.Comet).ToArray();
             Assert.That(flares.Length, Is.EqualTo(3));
+            Assert.That(run.Shots.All(s => s.GroundSource == null), Is.True);
             var seed = run.Shots.First(s => s.Pattern == SeedPattern.Straight && s.Velocity.Y == 0);
             Assert.That(flares.All(s => s.Position.X > seed.Position.X), Is.True);
             while (run.Tick < midge.firstVolley + 130) run.Step(idle);

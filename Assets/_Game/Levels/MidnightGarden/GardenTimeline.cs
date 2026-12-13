@@ -26,9 +26,11 @@ namespace SpaceGirl
     internal sealed class Wave
     {
         public string id, enemy, attack, phaseTitle;
+        internal bool Fires => attack != "swoop";
         // A mounted enemy follows the named island instead of its own flight path.
         public string islandId;
         public bool boss, rooted, soloist;
+        public bool fixedPhase;
         public int tick, y, speed, sway, firstVolley, repeat, lifetime;
         public bool prism;
         public string prismColor;
@@ -43,6 +45,7 @@ namespace SpaceGirl
     {
         internal const string Enemy = "Patrol";
         internal const string Vinyl = "VinylFly", Tape = "TapeWasp";
+        internal const string Skate = "SunSkate", Bell = "BellBloom";
         public string id, enemy;
         public int tick, spacing, speed, sway;
         // A signed offset brings the formation in from above or below its destination lanes.
@@ -166,7 +169,10 @@ namespace SpaceGirl
             while (nextIsland < islands.Length && islands[nextIsland].tick <= tick)
                 spawns.Spawn(islands[nextIsland++]);
             while (next < waves.Length && waves[next].tick <= tick)
-                spawns.Spawn(waves[next++], (float)(random.NextDouble() * Math.PI * 2));
+            {
+                var wave = waves[next++];
+                spawns.Spawn(wave, wave.fixedPhase ? 0f : (float)(random.NextDouble() * Math.PI * 2));
+            }
             // A common flight phase keeps patrol shapes readable and preserves the authored waves' random sequence.
             while (nextPatrolMember < patrolMembers.Length && patrolMembers[nextPatrolMember].tick <= tick)
                 spawns.Spawn(patrolMembers[nextPatrolMember++], 0f);

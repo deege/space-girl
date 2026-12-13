@@ -7,32 +7,129 @@ namespace SpaceGirl
 {
     internal sealed partial class GardenField
     {
+        private readonly Dictionary<Sprite, (Sprite[] frames, int period)> enemyLoops = new();
+        private Texture2D enemySheet;
+        private readonly Sprite[] gardenParts = new Sprite[10];
+
+        /// <summary>Pairs the rows in enemy_poses.py with the stage sprites and their cycle lengths in ticks.</summary>
+        private void BindEnemyPoses()
+        {
+            if (enemySheet == theme.enemyPoses) return;
+            ClearEnemyPoses();
+            enemySheet = theme.enemyPoses;
+            if (!enemySheet) return;
+            if (theme.gardenParts)
+            {
+                int side = theme.gardenParts.height;
+                for (int i = 0; i < gardenParts.Length; i++)
+                    gardenParts[i] = Sprite.Create(theme.gardenParts, new Rect(i * side, 0, side, side),
+                        Vector2.one * .5f, Ppu, 0, SpriteMeshType.FullRect);
+                gardenParts[0].name = "RibbonWorm";
+                gardenParts[4].name = "FlarePod";
+                gardenParts[5].name = "FlareSeed";
+                gardenParts[6].name = "BriarRing";
+                gardenParts[7].name = "EchoSeed";
+                gardenParts[8].name = "CrownThorn";
+                gardenParts[9].name = "ShootingBloom";
+            }
+            EnemyLoop(theme.patrol, 0, 16);
+            EnemyLoop(theme.sunSkate, 1, 19);
+            EnemyLoop(theme.bellBloom, 2, 50);
+            EnemyLoop(theme.tapeWasp, 3, 13);
+            EnemyLoop(theme.vinylFly, 4, 26);
+            EnemyLoop(theme.flyer, 5, 36);
+            EnemyLoop(theme.turretRest, 6, 60);
+            EnemyLoop(theme.turret, 7, 60);
+        }
+
+        /// <summary>Slices one padded row once per stage, keeping the body centered through each stroke.</summary>
+        private void EnemyLoop(Sprite source, int row, int period)
+        {
+            if (!source) return;
+            const int border = 4;
+            var frames = new Sprite[12];
+            int cell = enemySheet.width / frames.Length;
+            int size = cell - 2 * border;
+            int y = enemySheet.height - (row + 1) * cell + border;
+            for (int i = 0; i < frames.Length; i++)
+            {
+                var rect = new Rect(i * cell + border, y, size, size);
+                frames[i] = Sprite.Create(enemySheet, rect, Vector2.one * .5f, Ppu, 0, SpriteMeshType.FullRect);
+                frames[i].name = source.name;
+            }
+            enemyLoops.Add(source, (frames, period));
+        }
+
+        /// <summary>Releases runtime sprites when leaving the Garden or closing the field.</summary>
+        private void ClearEnemyPoses()
+        {
+            foreach (var loop in enemyLoops.Values)
+                foreach (var frame in loop.frames) Object.Destroy(frame);
+            enemyLoops.Clear();
+            foreach (var part in gardenParts) Object.Destroy(part);
+        }
+
+        /// <summary>Turns each plate along the same curve used for contact and tapers the last links.</summary>
+        private void DrawWorm(IFlowerView worm)
+        {
+            var head = Actor(worm, worm.Enemy, gardenParts[0], 78, 78, 10, Color.white);
+            head.transform.localPosition = At(worm.Position.X, worm.Position.Y);
+            var neck = worm.Tail[0] - worm.Position;
+            head.transform.localRotation = Quaternion.Euler(0, 0, -Mathf.Atan2(neck.Y, neck.X) * Mathf.Rad2Deg);
+            head.color = HitTint(Color.white, worm.TicksSinceHit, 8);
+            var previous = worm.Position;
+            for (int i = 0; i < worm.Tail.Count; i++)
+            {
+                var here = worm.Tail[i];
+                bool tip = i == worm.Tail.Count - 1;
+                var axis = (tip ? here : worm.Tail[i + 1]) - previous;
+                float angle = -Mathf.Atan2(axis.Y, axis.X) * Mathf.Rad2Deg;
+                int size = tip ? 64 : 64 - i * 2;
+                Layer(gardenParts[tip ? 2 : 1], here, size, size, angle, head.color, 9 - i);
+                previous = here;
+            }
+        }
+
         /// <summary>Rebuilds the pose from simulation time so recoil never moves the hitbox or accumulates while paused.</summary>
         private void DrawEnemy(SpriteRenderer mark, IFlowerView flower, Sprite sprite, float tell)
         {
-            bool tape = flower.Enemy == GardenPatrol.Tape;
             bool vinyl = flower.Enemy == GardenPatrol.Vinyl;
             bool bud = flower.Enemy == "EchoBud";
             bool crown = flower.Enemy == "ThornCrown";
-            int plantWidth = bud ? 78 : crown ? 106 : 93;
-            int width = flower.Rooted ? plantWidth : flower.Soloist || tape ? 76 : vinyl ? 68 : 60;
-            int height = flower.Rooted ? 104 : flower.Soloist ? 72 : vinyl ? 68 : 57;
+            var (width, height) = flower.Enemy switch
+            {
+                GardenPatrol.Skate => (96, 56),
+                GardenPatrol.Bell => (72, 84),
+                GardenPatrol.Vinyl => (84, 84),
+                GardenPatrol.Tape => (100, 76),
+                GardenPatrol.Enemy when theme.patrolSize.x > 0 && theme.patrolSize.y > 0 =>
+                    (theme.patrolSize.x, theme.patrolSize.y),
+                "PetalPunk" => (78, 74),
+                "VelvetSnaptrap" => (108, 120),
+                "EchoBud" => (92, 118),
+                "ThornCrown" => (122, 118),
+                _ => flower.Rooted ? (93, 104) : flower.Soloist ? (76, 72) : (60, 57)
+            };
+            if (sprite && enemyLoops.TryGetValue(sprite, out var loop))
+                sprite = loop.frames[flower.Age % loop.period * loop.frames.Length / loop.period];
             mark.sprite = sprite ? sprite : square;
             Size(mark, width, height, flower.Rooted ? 1 : 1 + tell * .12f);
             Color normal = sprite ? Color.white : flower.Rooted ? new Color32(250, 135, 98, 255) : new Color32(255, 197, 55, 255);
             if (bud)
             {
                 normal = new Color32(178, 212, 255, 255);
-                Layer(Fx.Ribbon, flower.Position - new Point(0, 42 + tell * 6), 88, 54, 0, 1, 11);
+                Layer(Fx.Ribbon, flower.Position - new Point(0, 49 + tell * 6), 98, 60, 0, 1, 11);
             }
             if (crown)
             {
                 for (int thorn = -1; thorn <= 1; thorn++)
-                    Layer(Fx.PrismChip, flower.Position + new Point(thorn * 26, -42 - tell * 9),
+                    Layer(Fx.PrismChip, flower.Position + new Point(thorn * 30, -49 - tell * 9),
                         51, 31, 90 - thorn * 32, 1, 9);
             }
             float kick = Mathf.Clamp01(1 - flower.TicksSinceHit / 12f);
             mark.color = HitTint(normal, flower.TicksSinceHit, 9);
+            if (flower.Rooted && GroundSeed(flower.Enemy))
+                ShootPlant(mark, flower, tell);
             float tilt = flower.Rooted ? 0 : 13 * tell;
             if (vinyl) tilt += 22 * Mathf.Sin(flower.Position.Y * .02f);
             mark.transform.localRotation = Quaternion.Euler(0, 0, tilt - 17 * kick);
@@ -105,18 +202,22 @@ namespace SpaceGirl
         }
 
         /// <summary>Draws a transient print below live projectiles and collectible faces.</summary>
-        private void Layer(Fx ink, Point point, int width, int height, float angle, float opacity, int order = 17)
+        private void Layer(Fx ink, Point point, int width, int height, float angle, float opacity, int order = 17) =>
+            Layer(Print(ink), point, width, height, angle, new Color(1, 1, 1, opacity), order);
+
+        /// <summary>Reuses the field's layer pool for moving enemy parts and combat effects.</summary>
+        private void Layer(Sprite sprite, Point point, int width, int height, float angle, Color tint, int order)
         {
             if (usedLayers == layers.Count)
-                layers.Add(Mark(world, "Combat FX", Print(ink), 1, 1, order, Color.white));
+                layers.Add(Mark(world, "Combat FX", sprite, 1, 1, order, Color.white));
             var layer = layers[usedLayers++];
             layer.enabled = true;
-            layer.sprite = Print(ink);
+            layer.sprite = sprite;
             layer.sortingOrder = order;
             layer.transform.localPosition = At(point.X, point.Y);
             layer.transform.localRotation = Quaternion.Euler(0, 0, angle);
             Size(layer, width, height);
-            layer.color = new Color(1, 1, 1, opacity);
+            layer.color = tint;
         }
 
         /// <summary>Aligns the tapered tail with travel while the leading cel stays centered on the shot.</summary>
@@ -305,7 +406,8 @@ namespace SpaceGirl
         {
             var (debris, chip) = hit.Enemy switch
             {
-                "PetalPunk" or "VelvetSnaptrap" or "ThornCrown" => (Fx.Petals, Fx.Petal),
+                "PetalPunk" or "VelvetSnaptrap" or "ThornCrown" or "FlarePod" or GardenPatrol.Bell => (Fx.Petals, Fx.Petal),
+                "RibbonWorm" => (Fx.Petals, Fx.Ribbon),
                 "EchoBud" => (Fx.Petals, Fx.Ribbon),
                 GardenPatrol.Vinyl or "BrassBeetle" or "RivetSkimmer" => (Fx.Vinyl, Fx.Groove),
                 GardenPatrol.Tape or "RailBattery" or "SwitchDrone" => (Fx.Tape, Fx.Ribbon),
@@ -320,6 +422,13 @@ namespace SpaceGirl
             Burst(Fx.Aftershock, center, tick + 1, 15, hit.Boss ? 377 : 188, -48);
             Burst(debris, center, tick + 3, 19, hit.Boss ? 315 : 155, 113);
             Scatter(chip, center, tick, hit.Boss ? 21 : 9, hit.Boss ? 235 : 122);
+            if (hit.Tail != null)
+                foreach (var link in hit.Tail)
+                {
+                    tick += 2;
+                    Burst(Fx.Pop, link, tick, 12, 85);
+                    Scatter(Fx.Ribbon, link, tick, 3, 65);
+                }
             if (!hit.Boss) return;
             Burst(Fx.Spectrum, center, tick, 37, 496);
             for (int i = 0; i < 3; i++)

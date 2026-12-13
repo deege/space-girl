@@ -1,6 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="192" height="192" viewBox="-52 -52 104 104" stroke-linecap="round" stroke-linejoin="round">
-<g transform="rotate(0.00)"><g transform="translate(0 0) rotate(35) scale(0.97)"><path d="M0 0 C-55 -30 -9 -72 0 -33 Q6 -17 0 0" fill="#96fff3" stroke="#271134" stroke-width="3"/><path d="M-8 -13 Q-29 -27 -10 -43L-17 -28Z" fill="#18b9a6"/></g></g>
-<g transform="rotate(90.00)"><g transform="translate(0 0) rotate(35) scale(0.97)"><path d="M0 0 C-55 -30 -9 -72 0 -33 Q6 -17 0 0" fill="#96fff3" stroke="#271134" stroke-width="3"/><path d="M-8 -13 Q-29 -27 -10 -43L-17 -28Z" fill="#18b9a6"/></g></g>
-<g transform="rotate(180.00)"><g transform="translate(0 0) rotate(35) scale(0.97)"><path d="M0 0 C-55 -30 -9 -72 0 -33 Q6 -17 0 0" fill="#96fff3" stroke="#271134" stroke-width="3"/><path d="M-8 -13 Q-29 -27 -10 -43L-17 -28Z" fill="#18b9a6"/></g></g>
-<g transform="rotate(270.00)"><g transform="translate(0 0) rotate(35) scale(0.97)"><path d="M0 0 C-55 -30 -9 -72 0 -33 Q6 -17 0 0" fill="#96fff3" stroke="#271134" stroke-width="3"/><path d="M-8 -13 Q-29 -27 -10 -43L-17 -28Z" fill="#18b9a6"/></g></g><ellipse cx="0" cy="4" rx="22" ry="37" fill="#ffba32" stroke="#271134" stroke-width="3"/><path d="M-22 11 Q0 27 22 11 L20 24 Q0 38 -20 24Z" fill="#271134"/><g transform="translate(0 -4) rotate(0) scale(0.9)"><ellipse cx="0" cy="0" rx="26" ry="24" fill="#a32157" stroke="#271134" stroke-width="3"/><path d="M-27 -11 Q-12 -13 0 -6 Q12 -13 27 -11 L23 3 Q12 13 0 1 Q-12 13 -23 3Z" fill="#271134"/><g transform="scale(-1 1)"><path d="M4 -3 L21 -7 Q16 7 4 -3" fill="#96fff3"/><path d="M11 -3L13 -3" fill="none" stroke="#271134" stroke-width="3"/></g><g transform="scale(1 1)"><path d="M4 -3 L21 -7 Q16 7 4 -3" fill="#96fff3"/><path d="M11 -3L13 -3" fill="none" stroke="#271134" stroke-width="3"/></g><path d="M-14 9 Q0 14 14 7 Q-1 26 -14 9" fill="#fff2ad" stroke="#271134" stroke-width="2"/></g><path d="M0.0 -7.0L1.4 -1.4L7.0 -0.0L1.4 1.4L0.0 7.0L-1.4 1.4L-7.0 0.0L-1.4 -1.4Z" fill="#fff2ad"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="264" height="192" viewBox="0 0 132 96" stroke="#231230" stroke-linecap="round" stroke-linejoin="round">
+<title>Lantern Midge · swallowtail wings and glowing abdomen</title>
+<defs>
+  <g id="wing">
+    <path d="M62 46 Q21 31 17 53 Q12 65 27 72 Q38 77 26 91 Q49 87 56 64Z" fill="#1597a5" stroke-width="4"/>
+    <path d="M54 51 Q26 43 22 56 Q28 68 43 63 Q30 60 33 55Z" fill="#95ffdc" stroke="none"/>
+    <path d="M56 55 Q39 71 18 42 Q21 40 22 35 Q9 32 8 19 L13 18 L3 5 Q41 6 57 29Z" fill="#4ae5cd" stroke-width="4"/>
+    <path d="M53 37 Q42 15 11 10 L24 21 L15 21 Q26 35 47 37 L28 39 Q39 55 55 47Z" fill="#0a596f" stroke="none"/>
+    <path d="M17 9 Q43 13 51 30 Q34 18 27 19Z" fill="#fff1a7" stroke="none"/>
+    <path d="M47 42 Q42 25 29 25 Q19 36 47 42Z" fill="#ff4586" stroke="#ffe69a" stroke-width="3"/>
+    <path d="M62 35 Q56 12 47 10" fill="none" stroke-width="5"/>
+    <circle cx="47" cy="10" r="5" stroke-width="3" fill="#ffca36"/>
+  </g>
+</defs>
+<use xlink:href="#wing"/><use xlink:href="#wing" transform="translate(132 0) scale(-1 1)"/>
+<path d="M50 47 Q46 68 66 88 Q86 68 82 47Z" fill="#ff7521" stroke-width="5"/>
+<path d="M52 57 Q66 64 80 57 L77 68 Q66 74 55 68Z" fill="#ffe95a" stroke-width="3"/>
+<path d="M66 68 L61 74 L66 81 L71 74Z" fill="#fffbd8" stroke="none"/>
+<path d="M42 35 L50 37 Q66 14 82 37 L90 35 L85 53 Q66 70 47 53Z" fill="#451036" stroke-width="4"/>
+<path d="M51 36 Q65 18 81 36 L66 40Z" fill="#fc3e74" stroke="none"/>
+<path d="M48 40 L64 47 Q53 56 48 40 M84 40 L68 47 Q79 56 84 40" fill="#ffffba" stroke="none"/>
+<path d="M60 53 L66 51 L72 53 L66 59Z" fill="#ffb02d" stroke="none"/>
 </svg>

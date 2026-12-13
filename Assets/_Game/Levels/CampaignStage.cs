@@ -45,6 +45,14 @@ namespace SpaceGirl
         [Tooltip("Solid obstacle and non-colliding section landmark.")] public Sprite island, distantPlanter;
         [Tooltip("Airborne enemy, attacking and resting turret, and boss sprites.")] public Sprite flyer, turret, turretRest, boss;
         [Tooltip("Light enemy that flies in staggered patrols and fires along its lane.")] public Sprite patrol;
+        [Tooltip("Optional Garden animation sheet with twelve poses per row, exported by enemy_poses.py.")]
+        public Texture2D enemyPoses;
+        [Tooltip("Ribbon Worm, Flare Pod, four ground seeds and the launch petals from GardenParts.svg.")]
+        public Texture2D gardenParts;
+        [Tooltip("Patrol artwork size in playfield pixels. Leave zero for the standard 60 × 57 frame.")]
+        public Vector2Int patrolSize;
+        [Tooltip("Contact-only Garden formations that sweep in from above or below.")]
+        public Sprite sunSkate, bellBloom;
         [Tooltip("Swooping record and armored 8-track enemies in the Garden.")] public Sprite vinylFly, tapeWasp;
         [Tooltip("Featured enemy that enters from above or below and fires the stage's signature pattern.")]
         public Sprite soloist;

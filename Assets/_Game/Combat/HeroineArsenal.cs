@@ -198,10 +198,15 @@ namespace SpaceGirl
             Flower hit = null;
             foreach (var target in flowers)
             {
-                if (target.Position.X < power.Start.X || target.Position.X > power.End.X ||
-                    Math.Abs(target.Position.Y - power.Start.Y) > target.Radius + 3) continue;
-                hit = target;
-                power.End.X = hit.Position.X;
+                for (int i = 0; i <= target.Tail.Count; i++)
+                {
+                    var point = i == 0 ? target.Position : target.Tail[i - 1];
+                    if (point.X < power.Start.X || point.X > power.End.X ||
+                        Math.Abs(point.Y - power.Start.Y) > target.Radius + 3) continue;
+                    hit = target;
+                    power.End.X = point.X;
+                    break;
+                }
             }
             if (hit != null && (beamUntil - Tick) % 6 == 0) Strike(hit, 14);
         }

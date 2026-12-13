@@ -40,6 +40,8 @@ namespace SpaceGirl
     internal interface IFlowerView : IGardenActorView
     {
         string Enemy { get; }
+        int Age { get; }
+        IReadOnlyList<Vector2> Tail { get; }
         int TicksSinceHit { get; }
         bool Boss { get; }
         bool Soloist { get; }
@@ -65,6 +67,8 @@ namespace SpaceGirl
     {
         ShotKind Kind { get; }
         SeedPattern Pattern { get; }
+        string GroundSource { get; }
+        float TravelTicks { get; }
         Vector2 Velocity { get; }
     }
 
