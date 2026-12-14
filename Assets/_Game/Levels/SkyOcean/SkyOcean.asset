@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   stageId: sky-ocean
   title: The Sky Is an Ocean
+  practiceCover: {fileID: 21300000, guid: 69040518132c4b2db9fd0b47ec09c990, type: 3}
   bossTitle: Tidekeeper Ray
   timeline: {fileID: 4900000, guid: 07a9a50e665d4ee9b743d935f23e9db5, type: 3}
   musicPlaylist:

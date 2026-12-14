@@ -21,7 +21,7 @@ menu.controls	[Move] Move     [Fire] Fire     [Ground Bomb] Ground Bomb     [Pri
 
 practice.select	STAGE SELECT
 practice.locked	Play a level in Campaign to unlock it here.
-practice.choose	[submit] Choose a level to replay.
+practice.choose	[submit] Pick an album to replay its level.
 practice.difficulty	PRACTICE  /  DIFFICULTY
 practice.empty	No Prism charge
 practice.kit	Starting kit   •   {0} hearts   •   Power {1}   •   {2}   •   No kittens\nDifficulty changes how often enemies fire.

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 400 400" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<path id="star" d="M0-17Q1-2 12 0Q1 2 0 17Q-1 2-12 0Q-1-2 0-17Z" fill="#fff2c8"/>
+<g id="facet" stroke="#18102d" stroke-width="4">
+ <path d="M0-78L-28-160L-8-213L25-174Z" fill="#7041bc"/>
+ <path d="M0-78L-8-213L25-174Z" fill="#bd7be7"/>
+ <path d="M-8-213L-28-160L-6-172L25-174Z" fill="#ffe0cd"/>
+</g>
+<path id="stream" d="M-25 96C136 88-64 379 184 372C432 365 274 21 461 75"/>
+</defs>
+<rect width="400" height="400" fill="#1a102e"/>
+<g transform="translate(200 196)">
+ <use xlink:href="#facet" transform="rotate(0.00) scale(.96 1.1)"/>
+ <use xlink:href="#facet" transform="rotate(16.36) scale(.96 0.77)"/>
+ <use xlink:href="#facet" transform="rotate(32.73) scale(.96 1)"/>
+ <use xlink:href="#facet" transform="rotate(49.09) scale(.96 0.85)"/>
+ <use xlink:href="#facet" transform="rotate(65.45) scale(.96 0.94)"/>
+ <use xlink:href="#facet" transform="rotate(81.82) scale(.96 0.65)"/>
+ <use xlink:href="#facet" transform="rotate(98.18) scale(.96 1.1)"/>
+ <use xlink:href="#facet" transform="rotate(114.55) scale(.96 0.77)"/>
+ <use xlink:href="#facet" transform="rotate(130.91) scale(.96 1)"/>
+ <use xlink:href="#facet" transform="rotate(147.27) scale(.96 0.85)"/>
+ <use xlink:href="#facet" transform="rotate(163.64) scale(.96 0.94)"/>
+ <use xlink:href="#facet" transform="rotate(180.00) scale(.96 0.65)"/>
+ <use xlink:href="#facet" transform="rotate(196.36) scale(.96 1.1)"/>
+ <use xlink:href="#facet" transform="rotate(212.73) scale(.96 0.77)"/>
+ <use xlink:href="#facet" transform="rotate(229.09) scale(.96 1)"/>
+ <use xlink:href="#facet" transform="rotate(245.45) scale(.96 0.85)"/>
+ <use xlink:href="#facet" transform="rotate(261.82) scale(.96 0.94)"/>
+ <use xlink:href="#facet" transform="rotate(278.18) scale(.96 0.65)"/>
+ <use xlink:href="#facet" transform="rotate(294.55) scale(.96 1.1)"/>
+ <use xlink:href="#facet" transform="rotate(310.91) scale(.96 0.77)"/>
+ <use xlink:href="#facet" transform="rotate(327.27) scale(.96 1)"/>
+ <use xlink:href="#facet" transform="rotate(343.64) scale(.96 0.85)"/>
+</g>
+<g fill="none">
+<use xlink:href="#stream" stroke="#17102e" stroke-width="74" transform="translate(0 0)"/>
+<use xlink:href="#stream" stroke="#f65991" stroke-width="64" transform="translate(0 0)"/>
+<use xlink:href="#stream" stroke="#ffa555" stroke-width="51" transform="translate(0 5)"/>
+<use xlink:href="#stream" stroke="#ffea70" stroke-width="38" transform="translate(0 10)"/>
+<use xlink:href="#stream" stroke="#66e5c8" stroke-width="25" transform="translate(0 15)"/>
+<use xlink:href="#stream" stroke="#6255db" stroke-width="12" transform="translate(0 20)"/>
+</g>
+<g stroke="#160f2c" stroke-width="6">
+ <path fill="#ba73ed" d="M204 38L327 132L309 253L196 334L84 248L71 127Z"/>
+ <path fill="#fff2c9" d="M204 38L327 132L254 115L145 115L71 127Z"/>
+ <path fill="#fc81a3" d="M204 38L254 115L145 115Z"/>
+ <path fill="#6554db" d="M71 127L127 219L196 334L84 248Z"/>
+ <path fill="#8148ce" d="M327 132L269 220L196 334L309 253Z"/>
+ <path fill="#51dcd2" d="M71 127L145 115L127 219ZM327 132L254 115L269 220Z"/>
+ <path fill="#402473" d="M145 115L254 115L269 220L196 334L127 219Z"/>
+ <path fill="#ba6bf1" d="M127 219L196 334L269 220L198 251Z"/>
+ <path fill="#ee6897" d="M198 251L196 334L269 220Z"/>
+ <path fill="#fff3d1" d="M85 181Q194 64 313 181Q202 308 85 181Z"/>
+ <circle cx="199" cy="184" r="59" fill="#fc67a1"/>
+ <circle cx="199" cy="184" r="45" fill="#ffb751"/>
+ <circle cx="199" cy="184" r="32" fill="#18112f"/>
+</g>
+<use xlink:href="#star" transform="translate(199 184) scale(1.55)"/>
+<use xlink:href="#star" transform="translate(51 56) scale(1.3)"/>
+<use xlink:href="#star" transform="translate(89 39) scale(0.56)"/>
+<use xlink:href="#star" transform="translate(304 51) scale(0.72)"/>
+<use xlink:href="#star" transform="translate(358 117) scale(1.1)"/>
+<use xlink:href="#star" transform="translate(60 297) scale(1.18)"/>
+<use xlink:href="#star" transform="translate(329 299) scale(1.5)"/>
+<use xlink:href="#star" transform="translate(363 341) scale(0.57)"/>
+<use xlink:href="#star" transform="translate(97 359) scale(0.68)"/>
+<use xlink:href="#star" transform="translate(210 69) scale(0.8)"/>
+<use xlink:href="#star" transform="translate(153 154) scale(0.55)"/>
+<rect x="9" y="9" width="382" height="382" rx="4" fill="none" stroke="#fff2c8" stroke-width="2"/>
+</svg>

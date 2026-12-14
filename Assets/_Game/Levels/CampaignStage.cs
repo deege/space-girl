@@ -11,6 +11,7 @@ namespace SpaceGirl
     {
         [Tooltip("Stable stage ID for authoring and replay receipts.")] public string stageId;
         [Tooltip("Stage name used by the HUD and results.")] public string title;
+        [Tooltip("Square sleeve illustration for this level in Practice.")] public Sprite practiceCover;
         [Tooltip("Name displayed above the boss health bar.")] public string bossTitle;
         [Tooltip("Seeded section, wave, terrain and rescue tracks.")] public TextAsset timeline;
         [Tooltip("Music clips in playback order. The list repeats after the last clip. Leave empty for silence.")]

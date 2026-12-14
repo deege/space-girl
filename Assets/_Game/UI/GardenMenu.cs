@@ -16,8 +16,8 @@ namespace SpaceGirl
         /// <summary>Offers Continue first when a campaign checkpoint is available.</summary>
         void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action quit, string demoStage);
 
-        /// <summary>Lists reached stages and lets the pilot choose a Practice difficulty before starting.</summary>
-        void Practice(IReadOnlyList<CampaignStage> stages, Action<CampaignStage, PracticeDifficulty> start,
+        /// <summary>Offers an album for each reached stage before heroine and difficulty selection.</summary>
+        void Practice(IReadOnlyList<CampaignStage> stages, Texture2D vinyl, Action<CampaignStage, PracticeDifficulty> start,
             Action<Action<Heroine>, Action> choose, Action back, string message);
 
         /// <summary>Previews the albums and returns only the confirmed selection.</summary>
@@ -155,20 +155,23 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void Practice(IReadOnlyList<CampaignStage> stages, Action<CampaignStage, PracticeDifficulty> start,
+        public void Practice(IReadOnlyList<CampaignStage> stages, Texture2D vinyl, Action<CampaignStage, PracticeDifficulty> start,
             Action<Action<Heroine>, Action> choose, Action back, string message)
         {
-            var options = new List<(string, Action)>();
-            Action levels = () => Practice(stages, start, choose, back, message);
-            foreach (var stage in stages)
-            {
-                Action recordsForStage = null;
-                recordsForStage = () => choose(heroine => ChooseDifficulty(stage, heroine, start, recordsForStage), levels);
-                options.Add((text.FromSource(stage.title), recordsForStage));
-            }
-            options.Add((text["menu.back"], back));
             string help = stages.Count == 0 ? text["practice.locked"] : text["practice.choose"];
-            Show(text["practice.select"], text["menu.practice"], message == null ? help : message + "\n" + help, back, options, settings: true);
+            Levels(0);
+
+            /// <summary>Restores focus to the chosen sleeve when leaving the heroine collection.</summary>
+            void Levels(int focus)
+            {
+                Show(text["practice.select"], text["menu.practice"], message == null ? help : message + "\n" + help,
+                    back, new[] { (text["menu.back"], back) }, settings: true);
+                if (stages.Count > 0) ShowAlbums(stages, vinyl, focus, Records, back);
+            }
+
+            /// <summary>Keeps the stage fixed while changing heroine or difficulty.</summary>
+            void Records(int index) => choose(
+                heroine => ChooseDifficulty(stages[index], heroine, start, () => Records(index)), () => Levels(index));
         }
 
         /// <summary>Previews the stage preset and focuses Normal on the difficulty menu.</summary>
@@ -266,6 +269,11 @@ namespace SpaceGirl
         private void Show(string eyebrow, string heading, string help, Action cancel,
             IReadOnlyList<(string text, Action action)> options, bool showStats = false, bool settings = false, int focus = 0, bool main = false)
         {
+            if (albumRow)
+            {
+                albumRow.SetActive(false);
+                Destroy(albumRow);
+            }
             if (hudSlider) hudSlider.gameObject.SetActive(false);
             foreach (var slider in volumeSliders)
                 slider.gameObject.SetActive(false);

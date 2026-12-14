@@ -246,7 +246,7 @@ namespace SpaceGirl
 
         /// <summary>Offers the reached stages in campaign order with the local unlock status.</summary>
         private void ShowPractice() => menu.Practice(Array.FindAll(campaign, stage => reached.Contains(stage.stageId)),
-            StartPractice, ChooseAlbum, MainMenu, unlockMessage);
+            shortArt.vinyl, StartPractice, ChooseAlbum, MainMenu, unlockMessage);
 
         /// <summary>Starts a single-stage attempt from its authored kit on the selected difficulty.</summary>
         private void StartPractice(CampaignStage stage, PracticeDifficulty selected)

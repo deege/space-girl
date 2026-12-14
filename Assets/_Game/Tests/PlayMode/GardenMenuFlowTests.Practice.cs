@@ -24,7 +24,11 @@ namespace SpaceGirl.Tests
             var from = Array.FindIndex(buttons, b => b.gameObject == EventSystem.current.currentSelectedGameObject);
             Assert.That(from, Is.GreaterThanOrEqualTo(0), "Expected visible controller focus.");
             var direction = target < from ? GamepadButton.DpadUp : GamepadButton.DpadDown;
-            for (int taps = Math.Abs(target - from); taps > 0; taps--)
+            int distance = Math.Abs(target - from);
+            if (buttons[from].navigation.selectOnDown == buttons[target]) distance = 1;
+            else if (buttons[from].transform.position.y == buttons[target].transform.position.y)
+                direction = target < from ? GamepadButton.DpadLeft : GamepadButton.DpadRight;
+            for (int taps = distance; taps > 0; taps--)
                 yield return Tap(true, Key.None, direction);
             Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(buttons[target].gameObject), label);
             yield return Tap(true, Key.None, GamepadButton.South);
@@ -46,6 +50,8 @@ namespace SpaceGirl.Tests
             yield return PadChoose("Practice");
             Assert.That(canvas.GetComponentsInChildren<Button>().Select(b => b.GetComponentInChildren<Text>().text),
                 Is.EqualTo(new[] { "Midnight Garden", "Back" }));
+            Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentsInChildren<Image>()
+                .Any(image => image.sprite && image.sprite.name == "MidnightGardenSleeve"), Is.True);
             yield return PadChoose("Midnight Garden");
             yield return Tap(true, Key.Enter, GamepadButton.South);
             yield return PadChoose("Easy");
@@ -53,6 +59,44 @@ namespace SpaceGirl.Tests
             Assert.That(Label("stage-name").text, Is.EqualTo("PRACTICE · EASY · MIDNIGHT GARDEN"));
             Assert.That(unlocks.Load(), Is.EqualTo(new[] { "midnight-garden" }));
             Assert.That(slot.Current, Is.Null);
+        }
+
+        /// <summary>Checks the full sleeve row, exclusive vinyl reveal and focus after canceling a heroine choice.</summary>
+        [UnityTest]
+        public IEnumerator PracticeAlbumsFollowFocus()
+        {
+            var unlocks = new EasySavePracticeStore(profile);
+            foreach (string id in new[] { "midnight-garden", "chrome-canyon", "sky-ocean", "electric-city", "inside-the-prism" })
+                unlocks.Unlock(id);
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            yield return PadChoose("Practice");
+            var covers = canvas.GetComponentsInChildren<Image>()
+                .Where(image => image.sprite && image.sprite.name.EndsWith("Sleeve")).Select(image => image.sprite);
+            Assert.That(covers.Distinct().Count(), Is.EqualTo(5));
+            yield return new WaitForSecondsRealtime(.25f);
+            var gardenDisc = (RectTransform)EventSystem.current.currentSelectedGameObject.transform.Find("Vinyl");
+            Assert.That(gardenDisc.anchoredPosition.y, Is.Zero);
+            yield return Tap(false, Key.RightArrow, default);
+            yield return new WaitForSecondsRealtime(.25f);
+            var canyon = EventSystem.current.currentSelectedGameObject;
+            Assert.That(canyon.GetComponentInChildren<Text>().text, Is.EqualTo("Chrome Canyon"));
+            Assert.That(canyon.GetComponentsInChildren<Image>()
+                .Any(image => image.sprite && image.sprite.name == "ChromeCanyonSleeve"), Is.True);
+            var canyonDisc = (RectTransform)canyon.transform.Find("Vinyl");
+            Assert.That(canyonDisc.anchoredPosition.y, Is.Zero);
+            var sleeve = (RectTransform)gardenDisc.parent.Find("Sleeve");
+            Assert.That(gardenDisc.position.y, Is.LessThan(sleeve.TransformPoint(sleeve.rect.max).y));
+            SaveFrame("practice-albums");
+            yield return Tap(false, Key.Enter, default);
+            yield return Tap(false, Key.Escape, default);
+            Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo("Chrome Canyon"));
+            yield return Tap(true, Key.None, GamepadButton.DpadLeft);
+            Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo("Midnight Garden"));
+            yield return Tap(true, Key.None, GamepadButton.DpadDown);
+            yield return new WaitForSecondsRealtime(.25f);
+            foreach (var disc in canvas.GetComponentsInChildren<RawImage>().Where(image => image.name == "Vinyl"))
+                Assert.That(disc.rectTransform.anchoredPosition.y, Is.LessThan(0));
         }
 
         /// <summary>Resumes a real checkpoint, reloads unlocks, retries and clears Canyon in Practice, then rechecks the saved file and HUD.</summary>
