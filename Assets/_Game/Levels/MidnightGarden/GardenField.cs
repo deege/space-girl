@@ -459,7 +459,7 @@ namespace SpaceGirl
                 var mark = Actor(flower, flower.Enemy, sprite, flower.Rooted ? 93 : 60,
                     flower.Rooted ? 104 : 57, 10, flower.Rooted ? new Color32(250, 135, 98, 255) : new Color32(255, 197, 55, 255));
                 mark.transform.localPosition = At(flower.Position.X, flower.Position.Y);
-                if (flower.RailLaneY is float y && flower.RailMuzzleX > 0) DrawRail(flower, y, run.Tick);
+                if (flower.RailLaneY.HasValue && flower.RailMuzzle.X > 0) DrawRail(flower, run.Tick);
                 if (flower.Boss)
                 {
                     bool broken = flower.InSecondPhase && theme.bossPhaseTwo;

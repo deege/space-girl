@@ -416,12 +416,12 @@ namespace SpaceGirl
                 bool cutter = flower.Wave.attack == "chrome-cutter";
                 bool rail = cutter || flower.Wave.attack == "rail-salvo";
                 if (rail && flower.TicksUntilVolley == GardenTuning.RailChargeTicks)
-                    flower.RailLaneY = cutter ? flower.Position.Y : Torso.Y;
+                    flower.RailTarget = Torso;
                 if (rail && flower.TicksSinceVolley == GardenTuning.RailLiveTicks)
                 {
                     Graze(ref flower.Graze, false, 500, flower.Wave.id);
                     flower.Graze = default;
-                    flower.RailLaneY = null;
+                    flower.RailTarget = null;
                 }
                 if (flower.Wave.attack == "pollen" && flower.TicksSinceVolley == 22)
                     PollenComets(flower);
@@ -468,6 +468,14 @@ namespace SpaceGirl
                     for (int ray = -rays; ray <= rays; ray++)
                         if (ray != 0) Seed(flower, angle + ray * spacing, 215);
                 }
+                else if (flower.Wave.attack == "battery-fan")
+                {
+                    var muzzle = flower.RailMuzzle;
+                    var target = Torso - muzzle;
+                    float bearing = (float)Math.Atan2(target.Y, target.X);
+                    for (int ray = -1; ray <= 1; ray++)
+                        Seed(flower, bearing + ray * .16f, ray == 0 ? 355 : 305, origin: muzzle);
+                }
                 else if (flower.Wave.attack == "gap-ring")
                 {
                     // Leave the lane aimed at the torso empty for a clearly navigable gap.
@@ -506,14 +514,17 @@ namespace SpaceGirl
             flowers.RemoveAll(f => !f.Boss && (f.Age >= f.Wave.lifetime || f.Departed));
         }
 
-        /// <summary>Checks the torso against the horizontal strip the emitter marked before firing.</summary>
-        private void HitRail(Flower warden)
+        /// <summary>Measure the perpendicular distance to the same ray shown during the warning.</summary>
+        private void HitRail(Flower emitter)
         {
-            if (warden.RailLaneY is not float y) return;
-            bool inFront = Torso.X - TorsoRadius <= warden.RailMuzzleX;
-            float clearance = Math.Abs(Torso.Y - y) - GardenTuning.RailHalfHeight - TorsoRadius;
-            if (inFront && clearance <= 0) Hurt(warden.Wave.id);
-            Graze(ref warden.Graze, inFront && clearance <= GardenTuning.GrazeWidth, 500, warden.Wave.id);
+            if (!emitter.RailLive || emitter.RailMuzzle.X <= 0) return;
+            var offset = Torso - emitter.RailMuzzle;
+            var direction = emitter.RailDirection;
+            bool inFront = Vector2.Dot(offset, direction) >= -TorsoRadius;
+            float distance = Math.Abs(offset.X * direction.Y - offset.Y * direction.X);
+            float clearance = distance - GardenTuning.RailHalfHeight - TorsoRadius;
+            if (inFront && clearance <= 0) Hurt(emitter.Wave.id);
+            Graze(ref emitter.Graze, inFront && clearance <= GardenTuning.GrazeWidth, 500, emitter.Wave.id);
         }
 
         /// <summary>Keep steering available along the wall, even during protection. Charge once per continuous scrape.</summary>
@@ -728,10 +739,10 @@ namespace SpaceGirl
         }
 
         /// <summary>Emits one hostile seed from a flower at the given angle in radians and speed in pixels per second.</summary>
-        private void Seed(Flower flower, float angle, int speed, SeedPattern pattern = SeedPattern.Straight)
+        private void Seed(Flower flower, float angle, int speed, SeedPattern pattern = SeedPattern.Straight, Vector2? origin = null)
         {
             var direction = new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle));
-            shots.Add(new Shot(ShotKind.Seed, flower.Position, direction * speed, 1, flower.Wave.id)
+            shots.Add(new Shot(ShotKind.Seed, origin ?? flower.Position, direction * speed, 1, flower.Wave.id)
             {
                 Pattern = pattern, GroundSource = flower.Rooted ? flower.Enemy : null,
                 LaunchIsland = direction.Y > 0 ? flower.Perch : null

@@ -9,9 +9,24 @@ namespace SpaceGirl
         internal readonly Wave Wave;
         public CanyonMachine Machine { get; }
         internal readonly GardenIsland Perch;
-        public float? RailLaneY { get; internal set; }
+        internal Vector2? RailTarget;
+        public float? RailLaneY => RailTarget?.Y;
         public bool RailLive => RailLaneY.HasValue && TicksSinceVolley < GardenTuning.RailLiveTicks;
-        public float RailMuzzleX => Position.X - 44;
+        public Vector2 RailMuzzle => Wave.attack == "rail-salvo"
+            ? new Vector2(Position.X - 44, RailLaneY ?? Position.Y)
+            : Position - new Vector2(44, 14);
+
+        /// <summary>Pivot the moving cutter through its locked point. The Warden fires horizontally.</summary>
+        public Vector2 RailDirection
+        {
+            get
+            {
+                if (Wave.attack != "chrome-cutter" || !RailTarget.HasValue) return -Vector2.UnitX;
+                var aim = RailTarget.Value - RailMuzzle;
+                aim.X = Math.Min(-1, aim.X);
+                return Vector2.Normalize(aim);
+            }
+        }
         Vector2 IGardenActorView.Position => Position;
         internal Vector2 Position;
         public int Age { get; private set; }

@@ -56,7 +56,8 @@ namespace SpaceGirl
         bool InSecondPhase { get; }
         float? RailLaneY { get; }
         bool RailLive { get; }
-        float RailMuzzleX { get; }
+        Vector2 RailMuzzle { get; }
+        Vector2 RailDirection { get; }
         int TicksUntilVolley { get; }
         int TicksSinceVolley { get; }
     }

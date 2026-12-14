@@ -375,24 +375,28 @@ namespace SpaceGirl.Tests
             Assert.That((run.Power, run.Charges, run.Kittens), Is.EqualTo((1, 0, 0)));
         }
 
-        /// <summary>Checks the introductory laser at its own height without the Warden's tracking or flank shots.</summary>
-        [TestCase(360, 1)]
-        [TestCase(620, 0)]
-        public void ChromeCutterFiresOnlyInItsMarkedLane(int lane, int expectedHits)
+        /// <summary>Checks that the moving cutter holds the original aim through a hit, a graze and a clean dodge.</summary>
+        [TestCase(0, 1, 0)]
+        [TestCase(4, 0, 500)]
+        [TestCase(10, 0, 0)]
+        public void ChromeCutterHoldsItsMarkedPoint(int dodgeTicks, int expectedHits, int points)
         {
             var cutter = Stage("ChromeCanyon").Load().waves.First(w => w.attack == "chrome-cutter");
             cutter.tick = 0;
-            cutter.y = lane;
             var run = new GardenEncounter(new GardenStageData { waves = new[] { cutter } });
             var idle = new StationaryPilot();
+            var climb = new WallPilot(-1);
+            var target = run.Torso;
             int warning = 0, live = 0;
             while (run.Tick < cutter.firstVolley + GardenTuning.RailLiveTicks + 2)
             {
-                run.Step(idle);
+                run.Step(warning >= 10 && warning < 10 + dodgeTicks ? climb : idle);
                 var emitter = run.Flowers.Single();
                 if (emitter.RailLaneY.HasValue)
                 {
-                    Assert.That(emitter.RailLaneY, Is.EqualTo(lane));
+                    var expected = System.Numerics.Vector2.Normalize(target - emitter.RailMuzzle);
+                    Assert.That(emitter.RailDirection, Is.EqualTo(expected));
+                    Assert.That(emitter.RailDirection.Y, Is.Negative);
                     if (emitter.RailLive) live++;
                     else warning++;
                 }
@@ -400,6 +404,29 @@ namespace SpaceGirl.Tests
                 Assert.That(run.Shots, Is.Empty);
             }
             Assert.That((warning, live, 3 - run.Hearts), Is.EqualTo((48, 12, expectedHits)));
+            Assert.That(run.Score, Is.EqualTo(points));
+            Assert.That(run.Result.Level.Grazes, Is.EqualTo(points == 0 ? 0 : 1));
+        }
+
+        /// <summary>The fast center shot threatens a parked pilot but cannot steer after a dodge.</summary>
+        [TestCase(0, 1)]
+        [TestCase(10, 0)]
+        public void BatteryFanCoversThePilotBetweenSlowerFlanks(int dodgeTicks, int expectedHits)
+        {
+            var tank = Stage("ChromeCanyon").Load().waves.Single(w => w.id == "brass-elevator-solo-6");
+            tank.tick = 0;
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { tank } });
+            var idle = new StationaryPilot();
+            var climb = new WallPilot(-1);
+            while (run.Tick < tank.firstVolley) run.Step(idle);
+            Assert.That(run.Shots.Count, Is.EqualTo(3));
+            Assert.That(run.Shots.All(s => s.GroundSource == tank.enemy && s.Velocity.Y < 0), Is.True);
+            var center = run.Shots[1].Velocity;
+            Assert.That(run.Shots[0].Velocity.Length(), Is.LessThan(center.Length()));
+            Assert.That(run.Shots[2].Velocity.Length(), Is.LessThan(center.Length()));
+            while (run.Tick < tank.firstVolley + tank.repeat - 1)
+                run.Step(run.Tick < tank.firstVolley + dodgeTicks ? climb : idle);
+            Assert.That(3 - run.Hearts, Is.EqualTo(expectedHits));
         }
 
         /// <summary>Checks the two ends, clear lane and quarter turn against the same arm used to draw the rotor.</summary>
@@ -445,7 +472,6 @@ namespace SpaceGirl.Tests
         [TestCase("rotor", 385, 360, 140, 250, 3)]
         [TestCase("gate", 245, 90, 360, 500, 3)]
         [TestCase("gate", 220, 90, 360, 0, 2)]
-        [TestCase("chrome-cutter", 550, 384, 0, 500, 3)]
         public void OnlyCleanPassesEarnOneGraze(string attack, int x, int y, int span, int points, int hearts)
         {
             var wave = new Wave { id = "test", attack = attack, enemy = "Generator", startX = x,

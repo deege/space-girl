@@ -267,7 +267,10 @@ namespace SpaceGirl.Tests
                 if (!live && band.enabled && band.sprite.name == "Rail")
                 {
                     Assert.That(warning, Is.True);
-                    Assert.That(band.bounds.size.y * 100, Is.EqualTo(2 * GardenTuning.RailHalfHeight).Within(.1f));
+                    Assert.That(Mathf.Abs(band.transform.right.y), Is.GreaterThan(.02f));
+                    Assert.That(core.transform.rotation, Is.EqualTo(band.transform.rotation));
+                    float thickness = band.sprite.bounds.size.y * band.transform.lossyScale.y * 100;
+                    Assert.That(thickness, Is.EqualTo(2 * GardenTuning.RailHalfHeight).Within(.1f));
                     if (!Application.isBatchMode) SaveFrame("Cutter-live");
                     live = true;
                 }

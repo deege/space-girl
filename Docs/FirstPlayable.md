@@ -75,17 +75,21 @@ Vinyl Flies bank across the Garden in staggered pairs. They aim two ripples at y
 
 Ground and island plants show their seed before firing, then recoil as the petals open. Snaptraps scatter spinning burrs. Ribbon-topped Echo Buds launch two rings with a second windup between them. Thorn Crowns aim a fan of three barbed seeds. The center thorn starts slow and accelerates past the others. Move between the seeds or bomb the plant before it opens. The first and last island guards drop cycling Prisms that start on cyan and amber. The island stays solid after its guard falls. Look below the ledge for the cream kitten and above the last guard for the mint kitten.
 
-| Stage | Patrol | Featured attack | Boss arrives | Enemies/min before boss |
-| --- | --- | --- | ---: | ---: |
-| Midnight Garden | Lantern Midge, Sun Skate, Bell Bloom, Vinyl Fly, Tape Wasp, Ribbon Worm | Ricochets, pollen comets, weaving pairs, arcs and echoes | 3:50 | 74.6 |
-| Chrome Canyon | Reel Runner, Scrap Claw, Jack Boot, Chain Worm | Bass Cabs fire accelerating pairs around your position | 3:44 | 96.4 |
-| The Sky Is an Ocean | Kite Eel | Velvet Jellies send two waves weaving across each other | 3:52 | 62.6 |
-| The Electric City | Arc Cicada | Neon Bats bank shots off the top and bottom once | 3:59 | 86.4 |
-| Inside the Prism | Splinter Wasp | Mirror Spiders spin six shots outward, then release them in straight lines | 4:08 | 115.9 |
+| Stage | Patrol | Featured attack | Boss arrives | Enemies/min | Shooters/min |
+| --- | --- | --- | ---: | ---: | ---: |
+| Midnight Garden | Lantern Midge, Sun Skate, Bell Bloom, Vinyl Fly, Tape Wasp, Ribbon Worm | Ricochets, pollen comets, weaving pairs, arcs and echoes | 3:50 | 77.7 | 51.7 |
+| Chrome Canyon | Reel Runner, Scrap Claw, Jack Boot, Chain Worm | Bass Cabs fire accelerating pairs around your position | 3:44 | 96.4 | 61.6 |
+| The Sky Is an Ocean | Kite Eel | Velvet Jellies aim weaving pairs across your flight path | 3:52 | 77.6 | 77.6 |
+| The Electric City | Arc Cicada | Neon Bats bank shots off the top and bottom once | 3:59 | 95.9 | 95.9 |
+| Inside the Prism | Splinter Wasp | Mirror Spiders spin six shots outward, then release them in straight lines | 4:08 | 124.7 | 124.7 |
+
+Both rates count scheduled arrivals before the boss. Shooters exclude contact-only formations, rotors and gates. After the opening lessons in levels 3–5, watch for a second pair entering across the screen from the first formation. Ocean alternates weaving shots and fans, City adds delayed echoes, and Prism mixes fans with accelerating comets.
 
 The four later stages use editable camera paths. Canyon descends once. The last three stages also climb and double back. Watch for bright platform rims sweeping into the playfield. The record, light beams, and dance floor are decorative. After half health the Tidekeeper, Grid Conductor, and Hollow Sun mix their stage’s featured attack into every other volley.
 
-Before Solar Bloom, 186 shooters and 100 contact-only enemies enter Midnight Garden. On the recorded Garden route, enemies are visible 98% of the time. The longest empty stretch lasts 1.3 seconds.
+Before Solar Bloom, 198 shooters and 100 contact-only enemies enter Midnight Garden. On the recorded Garden route, enemies are visible 99% of the time. The longest empty stretch lasts 1.2 seconds.
+
+Echo Buds and a Thorn Crown guard the three records above the islands. Clear the guard early or let its volley pass before approaching. For the two records below the islands, watch for Petal Punks firing along the lower rim. A second attacker aims across the exit. The cream kitten has an escort behind it, while the mint kitten follows a Petal Punk.
 
 Solar Bloom alternates scalloped walls with paired rosettes. Follow the mint arrows through each wall, then return to the center between the rosettes. At half health the crown reverses, the gaps narrow and the rosettes grow five lobes.
 
@@ -111,7 +115,7 @@ The mirror ball, sweeping beams and chase lights follow a 120 BPM stage clock. C
 
 **Copper Viaduct** introduces high and low rail platforms, a rescue and a fixed cyan Groundwave courier. Collect the fixed cyan Prism and keep it until both rail batteries are visible ahead in **Switchback Foundry**. Press Y on Xbox, Triangle on PlayStation, or C on keyboard. If you miss the pickup, use Ground Bomb.
 
-Two **Chrome Cutter** batteries teach the laser cue before the boss. A shrinking coil and dashed amber line warn you for 0.8 seconds at the battery's height. Move outside the tinted strip. The solid red-orange beam deals damage for 0.2 seconds. The scattered sparks that follow are safe to cross.
+Two **Chrome Cutter** tanks lock onto your position when the dashed amber line appears. The line pivots through that spot as the tank rolls forward. You have 0.8 seconds to dodge across the line before the beam fires for 0.2 seconds. The fading sparks are safe. Other rail batteries fire a fast shot directly at you with two slower shots on either side. Slip between them after the muzzle flashes.
 
 In **The Switchyard**, the Warden locks the same warning onto your current lane. Below half health the Warden deploys two visibly separate outer railguns and adds flanking shots. Its defeat saves the entrance to Level 3 and opens the Canyon results with **Next Level** selected.
 

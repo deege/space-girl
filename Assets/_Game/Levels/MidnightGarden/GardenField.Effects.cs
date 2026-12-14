@@ -191,7 +191,17 @@ namespace SpaceGirl
             }
             float kick = Mathf.Clamp01(1 - flower.TicksSinceHit / 12f);
             mark.color = HitTint(normal, flower.TicksSinceHit, 9);
-            if (flower.Rooted && !flower.RailLaneY.HasValue && GroundSeed(flower.Enemy))
+            if (flower.Enemy == "RailBattery")
+            {
+                float recoil = ShotRecoil(flower.TicksSinceVolley);
+                mark.transform.localPosition += Vector3.right * (7 * recoil / Ppu);
+                if (!flower.RailLaneY.HasValue && tell > 0)
+                {
+                    int size = Mathf.RoundToInt(12 + 26 * tell);
+                    Layer(Fx.Coil, flower.RailMuzzle, size, size, flower.Age * 6, tell, 13);
+                }
+            }
+            else if (flower.Rooted && GroundSeed(flower.Enemy))
                 ShootPlant(mark, flower, tell);
             float tilt = flower.Rooted ? 0 : 13 * tell;
             if (vinyl) tilt += 22 * Mathf.Sin(flower.Position.Y * .02f);
@@ -229,7 +239,8 @@ namespace SpaceGirl
         private readonly List<(Fx ink, Point origin, Point drift, int start, int life, int size, float angle, float spin)> fragments = new(FragmentLimit);
         private int usedLayers, railEnd;
         private int hurtTick = -100;
-        private Point railTip, hurtPosition;
+        private Point hurtPosition;
+        private (Point center, int width, float angle) railTrail;
         private Heroine Artist => illustrated.Album?.Heroine ?? Heroine.GlamRock;
 
         /// <summary>Slices the shared SVG export once per field, keeping transparent padding around the pivot.</summary>
@@ -474,13 +485,21 @@ namespace SpaceGirl
         }
 
         /// <summary>Uses the same lock, endpoints and active ticks as the rail collision check.</summary>
-        private void DrawRail(IFlowerView source, float lane, int tick)
+        private void DrawRail(IFlowerView source, int tick)
         {
-            int width = Mathf.CeilToInt(source.RailMuzzleX);
+            var muzzle = source.RailMuzzle;
+            var direction = source.RailDirection;
+            float length = -muzzle.X / direction.X;
+            if (direction.Y != 0)
+                length = Mathf.Min(length, ((direction.Y < 0 ? 0 : 720) - muzzle.Y) / direction.Y);
+            var center = muzzle + direction * (length * .5f);
+            int width = Mathf.CeilToInt(length);
+            float angle = Mathf.Atan2(direction.Y, -direction.X) * Mathf.Rad2Deg;
             bool live = source.RailLive;
             float charge = 1 - Mathf.Clamp01((float)source.TicksUntilVolley / GardenTuning.RailChargeTicks);
             railBand.enabled = railCore.enabled = true;
-            railBand.transform.localPosition = railCore.transform.localPosition = At(width * .5f, lane);
+            railBand.transform.localPosition = railCore.transform.localPosition = At(center.X, center.Y);
+            railBand.transform.localRotation = railCore.transform.localRotation = Quaternion.Euler(0, 0, angle);
             railBand.sprite = live ? Print(Fx.Rail) : square;
             railCore.sprite = live ? square : Print(Fx.Warning);
             Size(railBand, width, 2 * GardenTuning.RailHalfHeight);
@@ -488,10 +507,13 @@ namespace SpaceGirl
             railBand.color = live ? new Color(1, 1, 1, reduceFlashes ? .68f : 1) :
                 new Color(1, .22f, .05f, .15f + .24f * charge);
             railCore.color = live && !reduceFlashes ? Color.white : new Color32(255, 183, 62, 255);
-            railTip = new Point(width, lane);
             int size = live ? 57 : Mathf.RoundToInt(82 - charge * 51);
-            Layer(Fx.Coil, railTip, size, size, tick * 4, 1);
-            if (live) railEnd = tick + GardenTuning.RailLiveTicks - source.TicksSinceVolley;
+            Layer(Fx.Coil, muzzle, size, size, tick * 4, 1);
+            if (live)
+            {
+                railTrail = (center, width, angle);
+                railEnd = tick + GardenTuning.RailLiveTicks - source.TicksSinceVolley;
+            }
         }
 
         /// <summary>Stores a tick-stamped burst so even short hits survive multiple simulation steps per frame.</summary>
@@ -716,7 +738,7 @@ namespace SpaceGirl
         private void FinishEffects(int tick)
         {
             if (!railBand.enabled && tick < railEnd + 8 && tick >= railEnd && railEnd > 0)
-                Layer(Fx.Decay, new Point(railTip.X * .5f, railTip.Y), (int)railTip.X, 13, 0, (railEnd + 8 - tick) / 10f);
+                Layer(Fx.Decay, railTrail.center, railTrail.width, 13, railTrail.angle, (railEnd + 8 - tick) / 10f);
             for (int i = bursts.Count - 1; i >= 0; i--)
             {
                 var burst = bursts[i];
