@@ -58,7 +58,7 @@ namespace SpaceGirl.Tests
             yield return PadChoose("Continue");
             var pose = Game.transform.Find("Midnight Garden/Space Girl/Drawn heroine").GetComponent<SpriteRenderer>();
             Assert.That(pose.sprite.name, Does.StartWith("SpaceRacer-"));
-            Assert.That(Label("prism").text, Does.Contain("Pile Driver × 1"));
+            Assert.That(Label("prism").text, Does.Contain("Pile Driver Lv 1"));
             yield return Tap(true, Key.None, GamepadButton.Start);
             SaveFrame("Album-pause");
             yield return PadChoose("Settings");
@@ -78,7 +78,16 @@ namespace SpaceGirl.Tests
             SaveFrame("Album-difficulty");
             yield return PadChoose("Easy");
             Assert.That(pose.sprite.name, Does.StartWith("DiscoQueen-"));
-            Assert.That(Label("prism").text, Does.Contain("Bass Drop × 1"));
+            Assert.That(Label("prism").text, Does.Contain("Bass Drop Lv 1"));
+            var arm = pose.transform.parent.Find("Firing gesture").GetComponent<SpriteRenderer>();
+            var game = Game.GetComponent<GardenGame>();
+            var resting = arm.sprite;
+            InputSystem.QueueStateEvent(gamepad, new GamepadState().WithButton(GamepadButton.North));
+            int deadline = game.FlightTick.Value + 24;
+            while (arm.sprite == resting && game.FlightTick < deadline) yield return null;
+            InputSystem.QueueStateEvent(gamepad, new GamepadState());
+            Assert.That(arm.sprite, Is.Not.EqualTo(resting), "Bass Drop should animate the firing hand.");
+            Assert.That(Label("prism").text, Does.Not.Contain("Bass Drop"));
             yield return Tap(true, Key.None, GamepadButton.Start);
             yield return PadChoose("Retry");
             Assert.That(pose.sprite.name, Does.StartWith("DiscoQueen-"));

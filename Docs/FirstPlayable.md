@@ -30,20 +30,20 @@ Each volley counts as one Fire attempt. A fan or burst can change a given Prism 
 
 | Prism | Glam Rock | Disco Queen | Space Racer |
 | --- | --- | --- | --- |
-| Amber | Sunburst clears a growing circle | Mirrors orbit and intercept seeds | Slipstream shields the lane ahead |
-| Cyan | Groundwave sweeps the floor | Bass Drop hits up to four roots | Pile Driver hits one root four times |
-| Violet | StarLance pierces enemies | Chain Flash jumps between five flyers | Laser Line tracks the firing hand for one second |
-| Obsidian | SpectrumBreak gives points per seed | Star Party turns seeds into collectible stars | Time Warp clears seeds and slows incoming shots |
+| Amber | Sunburst clears a 220 / 360 / 500 px radius | Mirrors gives the pilot 3 / 5 / 7 orbiting shields | Slipstream stacks 1 / 2 / 3 shield panels |
+| Cyan | Groundwave sends 1 / 2 / 3 sweeps | Bass Drop hits up to 4 / 6 / 8 roots for 68 / 102 / 136 damage | Pile Driver strikes each of 1 / 2 / 3 roots four times |
+| Violet | Star Lance fires one lance, three parallel lances, then a 1.5-second piercing rainbow beam | Chain Flash hits up to 5 / 7 / 9 flyers for 75 / 100 / 125 damage | Laser Line tracks the hand for one second with 1 / 2 / 3 beams |
+| Obsidian | Spectrum Break awards 10 / 20 / 30 points per cleared shot | Star Party creates 50 / 100 / 150 point stars with increasing pull | Time Warp slows new shots to 35% / 20% / 5% speed for 2.5 seconds |
 
 The editable flight sheets in `ArtSource/MidnightGarden/ShortGarden/` have six 384 × 224 cells per row. Cruise, climb, dive, accelerate, brake and hit share a chest pivot at (236, 112). Composite the seventh row behind the body, using its first frame for the resting arm. Export with `swift ArtSource/MidnightGarden/export_svg.swift source.svg output.png`. The three album covers share a separate raster texture, `Sleeves.png`.
 
-The first green Prism is a fixed tutorial upgrade; later ordinary Prisms cycle Power → Sunburst → Groundwave → Star Lance → Power when struck by player bolts. The rare dark Spectrum Break Prism stays fixed. Green raises regular Power to a maximum of 3. Other colors store a charge; press Prism Release to spend one. The current prototype holds up to two charges of one type. A different type replaces the stock, and the HUD shows the active type and count. These capacity and replacement rules are provisional.
+Shoot a floating Prism with forward fire to cycle green → amber → cyan → violet → green, then fly into it. The first green tutorial drop and rare obsidian drops are fixed. Green upgrades regular fire independently. Collecting a different special replaces the current one at Level 1. Matching pickups raise it to Level 2 and then Level 3. The HUD shows the level of the **next** release, which also equals the remaining charge count. Each release spends one level. Level 1 empties the slot. The table shows levels in ascending order. All three obsidian specials clear visible enemy shots.
 
 Midnight Garden has two optional kitten rescues. Collect the face icon to gain a bubble-helmeted companion. The first kitten is an orange tabby, the second is white and the third is black. Each kitten orbits the pilot every three seconds and emits a small bolt from its visible position while Fire is held. Kitten shots cannot cycle a Prism. Current configurable defaults in `MidnightGardenFull.json` are a three-kitten cap, one lost per damaging hit, and one support volley every 36 ticks. These are prototype choices, not settled loss or balance rules.
 
 ## Weapon test scene
 
-Open `Assets/_Game/Development/WeaponTest.unity` and press Play. Use the Game view buttons to change Power 1–3, set 0–3 kittens, and arm two charges of any Prism. Click the same Prism again to refill it. Fire, Ground Bomb, movement, and Prism Release use the usual keyboard and gamepad defaults.
+Open `Assets/_Game/Development/WeaponTest.unity` and press Play. Use the Game view buttons to change Power 1–3, set 0–3 kittens, and arm any special at Level 3. Click the same Prism again to refill it. Fire, Ground Bomb, movement, and Prism Release use the usual keyboard and gamepad defaults.
 
 **Hostile volley** places near and far projectiles for Sunburst and Spectrum Break. The air and ground targets let you see projectile hits and bomb splashes. **Freeze** or **Esc** holds the current frame. **Reset range** restores the targets, hearts, and selected loadout. The readout shows her live movement or damage state, Power, remaining charges, kittens, active projectiles, and last weapon fired. Kittens keep their own support bolts at every Power tier. The scene uses no saved profile and is outside the Campaign build.
 
@@ -57,7 +57,7 @@ A defeat opens with a starburst and a scalloped ring. Petals, vinyl wedges, tape
 
 The flight sheet in `ArtSource/MidnightGarden/SpaceKittens.svg` has three rows of 128 × 96 cells. Each row contains eight paddling poses and a blink. Export with `swift ArtSource/MidnightGarden/export_svg.swift ArtSource/MidnightGarden/SpaceKittens.svg Assets/_Game/Levels/MidnightGarden/Art/SpaceKittens.png`.
 
-The editable attack and impact sheets are `ArtSource/MidnightGarden/ShortGarden/Attacks.svg` (twelve 64 px cells) and `ArtSource/MidnightGarden/CombatFX.svg` (seven rows of six 192 px cells). Keep the cell order in sync with `FlightCels` and `GardenField.Effects.cs`. Re-export both from the repository root with `swift ArtSource/MidnightGarden/export_svg.swift ArtSource/MidnightGarden/ShortGarden/Attacks.svg Assets/_Game/Levels/MidnightGarden/ShortGarden/Attacks.png ArtSource/MidnightGarden/CombatFX.svg Assets/_Game/Combat/Art/CombatFX.png`.
+The editable attack and impact sheets are `ArtSource/MidnightGarden/ShortGarden/Attacks.svg` (twelve 64 px cells) and `ArtSource/MidnightGarden/CombatFX.svg` (seven rows of six 192 px cells followed by two rows of twelve 96 px Groundwave frames). Groundwave rolls through the 24 frames once every 0.4 seconds, starting independently at each launch. Keep the cell order in sync with `FlightCels` and `GardenField.Effects.cs`. Re-export both from the repository root with `swift ArtSource/MidnightGarden/export_svg.swift ArtSource/MidnightGarden/ShortGarden/Attacks.svg Assets/_Game/Levels/MidnightGarden/ShortGarden/Attacks.png ArtSource/MidnightGarden/CombatFX.svg Assets/_Game/Combat/Art/CombatFX.png`.
 
 ## Enemy formations
 
@@ -101,13 +101,13 @@ Between campaign levels, the results screen compares **This level** with **Campa
 
 Results show Fire and Ground Bomb accuracy as successful discharges over total discharges. A spread or blast that damages several enemies counts as one success. Terrain impacts, Prism cycles and damage from Prisms or kittens earn no accuracy credit. A dash marks an unused weapon or an earlier save with missing counts. Practice shows only the current flight’s accuracy.
 
-Canyon opens with Boiler Trains in **The Chrome Cut**. Flying cassette decks spin their reels. Scrap Claws snap shut and Jack Boots march through the air in trios. Watch the twin speakers of the Bass Cabs pump in time with the lights. Watch for the Chain Worm about 15 seconds in. Its whole body takes damage and stays dangerous until it breaks. Forge Pods launch arcs of sparks. Eleven of the twenty platforms carry guards. Arc Coils fire twice and Spike Presses fan out three spikes. Four guards drop Prisms, and four kitten rescues reward detours.
+Canyon opens with Boiler Trains in **The Chrome Cut**. Flying cassette decks spin their reels. Scrap Claws snap shut and Jack Boots march in trios on glittering platforms. When a moving ledge blocks a guard’s downward shot, the shot travels around the edge before resuming its original heading. Other terrain still blocks it. Watch the twin speakers of the Bass Cabs pump in time with the lights. Watch for the Chain Worm about 15 seconds in. Its whole body takes damage and stays dangerous until it breaks. Forge Pods launch arcs of sparks. Eleven of the twenty platforms carry guards. Arc Coils fire twice and Spike Presses fan out three spikes. Four guards drop Prisms, and four kitten rescues reward detours.
 
 Look for the green lightning bolt at the center of each rotor and at one end of each gate. Shoot the generator to disable the attached hazard for 500 points. It drops a cycling Prism if there isn't one already on screen. Shots pass through the arms and beams. Fly around the red blade tips or slip between sweeps. The 11 rotors turn once every four seconds, in both directions across the level.
 
 The first of 10 vertical gates appears during the descent. A dashed amber line marks the path for one second before a solid red beam fires for one second. Cross while the beam is off or fly past its far end. The machines keep a fixed 120 BPM tempo even with the decorative lights disabled.
 
-The mirror ball, sweeping beams and chase lights follow a 120 BPM stage clock. **Reduce Flashes** holds the rig steady. The amber warning strip and solid cutter beam remain active.
+The mirror ball, sweeping beams and chase lights follow a 120 BPM stage clock. Cyan and pink lights run along the ceiling and floor behind the striped edges of the bends. **Reduce Flashes** holds the rig steady and keeps the edge lights at a constant teal. The amber warning strip and solid cutter beam remain active.
 
 **Copper Viaduct** introduces high and low rail platforms, a rescue and a fixed cyan Groundwave courier. Collect the fixed cyan Prism and keep it until both rail batteries are visible ahead in **Switchback Foundry**. Press Y on Xbox, Triangle on PlayStation, or C on keyboard. If you miss the pickup, use Ground Bomb.
 

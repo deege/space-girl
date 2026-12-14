@@ -23,7 +23,7 @@ namespace SpaceGirl.Tests
                 Assert.That(preview.FindProperty("backdrop").objectReferenceValue, Is.Not.Null);
                 Assert.That(preview.FindProperty("records").objectReferenceValue, Is.Not.Null);
                 var sheet = (UnityEngine.Texture2D)preview.FindProperty("art.combatFX").objectReferenceValue;
-                Assert.That((sheet.width, sheet.height), Is.EqualTo((1152, 1344)));
+                Assert.That((sheet.width, sheet.height), Is.EqualTo((1152, 1536)));
                 Assert.That(preview.FindProperty("art.bolt").objectReferenceValue, Is.Not.Null);
                 Assert.That(preview.FindProperty("art.kitten").objectReferenceValue, Is.Not.Null);
                 var kittens = (UnityEngine.Texture2D)preview.FindProperty("art.kittenFlight").objectReferenceValue;
@@ -77,14 +77,19 @@ namespace SpaceGirl.Tests
                     Assert.That(run.Shots.Count(shot => shot.Kind == ShotKind.Seed), Is.InRange(1, 9));
                     break;
                 case PrismKind.Groundwave:
-                    Assert.That(run.Shots.Single(shot => shot.Kind == ShotKind.Groundwave).Position.Y, Is.EqualTo(GardenEncounter.Ground));
+                    var wave = run.Shots.Single(shot => shot.Kind == ShotKind.Groundwave);
+                    Assert.That(wave.Position.Y, Is.EqualTo(GardenEncounter.Ground));
+                    while (run.Tick <= GardenTuning.GroundwaveCadence) run.Step(new Input(default));
+                    var second = run.Shots.Last(shot => shot.Kind == ShotKind.Groundwave);
+                    Assert.That(second.TravelTicks, Is.EqualTo(1));
+                    Assert.That(wave.TravelTicks - second.TravelTicks, Is.EqualTo(GardenTuning.GroundwaveCadence));
                     break;
                 case PrismKind.StarLance:
-                    Assert.That(run.Shots.Count(shot => shot.Kind == ShotKind.Lance), Is.EqualTo(1));
+                    Assert.That(run.Shots.Count(shot => shot.Kind == ShotKind.Lance), Is.EqualTo(3));
                     break;
                 case PrismKind.SpectrumBreak:
                     Assert.That(run.Shots, Is.Empty);
-                    Assert.That(run.Score, Is.EqualTo(10 * GardenTuning.SpectrumBulletScore));
+                    Assert.That(run.Score, Is.EqualTo(20 * GardenTuning.SpectrumBulletScore));
                     break;
             }
         }

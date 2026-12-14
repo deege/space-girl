@@ -7,6 +7,7 @@ namespace SpaceGirl
     {
         private readonly Sprite[] machineParts = new Sprite[5];
         private readonly Sprite[] pressPanels = new Sprite[3];
+        private Sprite rimLamp;
         private readonly Sprite[] discoParts = new Sprite[5];
         private static readonly Color[] Lamps =
         {
@@ -57,25 +58,50 @@ namespace SpaceGirl
         }
 
         /// <summary>Projects the collision profile at the last completed simulation tick, including the lead-in and exit.</summary>
-        private void DrawPressWalls(CanyonPassage passage, int frame)
+        private void DrawPressWalls(IGardenWorldView run)
         {
             const int width = CanyonPassage.Panel;
-            float x = passage.Left(frame);
+            var passage = run.Passage;
+            float x = passage.Left(run.Tick - 1);
+            float chase = LightingBeat(run) * 8;
             for (int i = 0; i < passage.ceiling.Length - 1; i++, x += width)
             {
                 if (x < -width || x > PlayfieldWidth) continue;
-                DrawPanel(x + width / 2, passage.ceiling[i], passage.ceiling[i + 1], true);
-                DrawPanel(x + width / 2, passage.floor[i], passage.floor[i + 1], false);
+                float phase = chase - i * 4;
+                DrawPanel(x + width / 2, passage.ceiling[i], passage.ceiling[i + 1], true, phase);
+                DrawPanel(x + width / 2, passage.floor[i], passage.floor[i + 1], false, phase);
             }
         }
 
         /// <summary>Turning a floor panel upside down preserves its slope and places its mass above the lip.</summary>
-        private void DrawPanel(float x, int left, int right, bool ceiling)
+        private void DrawPanel(float x, int left, int right, bool ceiling, float phase)
         {
             int height = theme.pressWall.height;
-            var panel = pressPanels[1 + System.Math.Sign(right - left)];
+            int slope = System.Math.Sign(right - left);
+            var panel = pressPanels[1 + slope];
             float y = ceiling ? Mathf.Max(left, right) - height / 2 : Mathf.Min(left, right) + height / 2;
             Layer(panel, new Point(x, y), CanyonPassage.Panel + 1, height, ceiling ? 180 : 0, Color.white, 17);
+            if (!rimLamp) return;
+
+            // PressWall.svg stretches the 52 px inset by 1.4 on both angled panels.
+            float inset = (ceiling ? -52 : 52) * (slope == 0 ? 1 : 1.4f);
+            for (int bulb = 0; bulb < 4; bulb++)
+            {
+                float offset = (bulb - 1.5f) * CanyonPassage.Panel / 4;
+                var center = new Point(x + offset, (left + right) * .5f + offset * slope + inset);
+                Layer(rimLamp, center, slope == 0 ? 38 : 48, 23, -45 * slope, RimColor(phase - bulb), 18);
+            }
+        }
+
+        /// <summary>Alternate cyan and pink waves with a bright leading bulb and a fading tail along both walls.</summary>
+        private Color RimColor(float phase)
+        {
+            if (reduceFlashes) return new Color(.22f, .8f, .86f, .8f);
+            float cycle = Mathf.Repeat(phase + 1, 16);
+            float age = cycle % 8;
+            float glow = Mathf.SmoothStep(0, 1, age) * Mathf.SmoothStep(1, 0, (age - 1) / 5);
+            var tint = Lamps[cycle < 8 ? 0 : 1];
+            return Color.Lerp(new Color(.16f, .4f, .55f, .55f), tint, glow);
         }
 
         /// <summary>Tracks the actual diagonal camera displacement, fading over the horizontal scenery at both turns.</summary>

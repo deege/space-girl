@@ -69,7 +69,7 @@ namespace SpaceGirl
         {
             string mode = run.Hearts == 0 ? "Defeated" : frozen ? "Frozen" : run.Protected ? "Hit protected" : moving ? "Moving" : "Ready";
             string spread = run.Power == 1 ? "Single bolt" : run.Power == 2 ? "Twin bolts" : "Three-bolt spread";
-            string prism = run.ChargeKind is PrismKind kind ? $"{ChargeName(kind)} × {run.Charges}" : "None";
+            string prism = run.ChargeKind is PrismKind kind ? $"{ChargeName(kind)} Lv {run.Charges}" : "None";
             state.text = $"{mode}  •  Power {run.Power} · {spread}  •  Prism {prism}  •  Kittens {run.Kittens}  •  Hearts {run.Hearts}  •  Tick {run.Tick}";
             Array.Clear(counts, 0, counts.Length);
             foreach (var shot in run.Shots) counts[(int)shot.Kind]++;

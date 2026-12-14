@@ -383,7 +383,7 @@ namespace SpaceGirl
                     break;
                 case Cue.Power:
                     Notify(evt.Source == "green-power" ? text.Format("notice.power", state.Power) :
-                        text.Format("notice.charge", effect));
+                        text.Format("notice.charge", effect, state.Charges));
                     break;
                 case Cue.PrismCycle: Notify(text.Format("notice.cycle", effect)); break;
                 case Cue.PrismRelease: Notify(text.Format("notice.release", effect)); break;

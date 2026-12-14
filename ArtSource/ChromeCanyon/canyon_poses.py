@@ -27,6 +27,12 @@ def claw(layers, t):
 
 
 def boots(layers, t):
+    """Stagger highlights across the glitter as the platform heels trade places."""
+    for phase, (leg, glint, x, y) in enumerate((
+        ("near", "toeFlash", 21, 71), ("far", "heelFlash", 81, 62), ("near", "ankleFlash", 41, 67)
+    )):
+        scale = .14 + .86 * (.5 + .5 * cos(t - phase*tau/3))**3
+        move(part(part(layers, leg)[0], glint), x, y, f"scale({scale}) rotate({12*sin(t)})")
     move(part(layers, "far"), 63, 40, f"translate(0 {8*sin(t)})")
     move(part(layers, "near"), 36, 40, f"translate(0 {-8*sin(t)})")
     move(part(layers, "visor"), 50, 40, f"rotate({6*sin(t)}) translate(0 {3*cos(2*t)})")

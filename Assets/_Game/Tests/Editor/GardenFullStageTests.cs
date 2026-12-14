@@ -204,6 +204,47 @@ namespace SpaceGirl.Tests
             Assert.That(run.Shots.All(s => s.GroundSource == wave.enemy && s.TravelTicks > 0), Is.True);
         }
 
+        /// <summary>Fires down from a fast bobbing ledge, including a comet slower than its own platform.</summary>
+        [TestCase("EchoBud", "echo", 2)]
+        [TestCase("SpikePress", "thorn-fan", 3)]
+        public void PerchedShotsClearTheirMovingLedge(string enemy, string attack, int count)
+        {
+            var island = new GardenIslandData { id = "ledge", startX = 780, y = 185, width = 200, height = 80, speed = 170, bob = 14 };
+            var guard = new Wave
+            {
+                id = "guard", islandId = island.id, enemy = enemy, attack = attack,
+                firstVolley = 1, repeat = 500, lifetime = 500
+            };
+            var run = new GardenEncounter(new GardenStageData { islands = new[] { island }, waves = new[] { guard } });
+            var idle = new Route(t => default);
+            while (run.Tick < 95)
+            {
+                run.Step(idle);
+                Assert.That(run.Events.Any(e => e.Cue == Cue.Terrain), Is.False);
+            }
+            Assert.That(run.Shots.Count, Is.EqualTo(count));
+            Assert.That(run.Shots.All(s => s.Position.X < run.Islands[0].Position.X - island.width / 2), Is.True);
+            Assert.That(run.Shots.Any(s => s.Position.Y > run.Islands[0].Position.Y), Is.True);
+        }
+
+        /// <summary>Leaving the firing platform provides no exemption from another island's solid terrain.</summary>
+        [Test]
+        public void PerchedShotsStillHitOtherIslands()
+        {
+            var perch = new GardenIslandData { id = "ledge", startX = 780, y = 185, width = 200, height = 80 };
+            var wall = new GardenIslandData { id = "wall", startX = 510, y = 210, width = 100, height = 250 };
+            var guard = new Wave { id = "guard", islandId = perch.id, enemy = "ArcCoil", attack = "echo", firstVolley = 1, repeat = 500, lifetime = 500 };
+            var run = new GardenEncounter(new GardenStageData { islands = new[] { perch, wall }, waves = new[] { guard } });
+            var idle = new Route(t => default);
+            int blocked = 0;
+            while (run.Tick < 100)
+            {
+                run.Step(idle);
+                blocked += run.Events.Count(e => e.Cue == Cue.Terrain && e.Source == wall.id);
+            }
+            Assert.That(blocked, Is.EqualTo(2));
+        }
+
         /// <summary>Checks that a perched plant bobs with its island and leaves a reachable reward over solid terrain.</summary>
         [TestCase("planter-guard", 10, PrismKind.Groundwave)]
         [TestCase("mint-guard", 0, PrismKind.Sunburst)]

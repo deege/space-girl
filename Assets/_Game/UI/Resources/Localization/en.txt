@@ -77,10 +77,10 @@ hud.hearts	HEARTS
 hud.power	POWER
 hud.kittens	KITTENS
 hud.prism	PRISM
-hud.charges	{0} × {1}
+hud.charges	{0} Lv {1}
 notice.spectrum	SPECTRUM BREAK  +{0}
 notice.power	POWER UP  •  TIER {0}
-notice.charge	{0} CHARGE
+notice.charge	{0}  LV {1}
 notice.cycle	PRISM  •  {0}
 notice.release	{0} RELEASED
 notice.rescue	KITTEN RESCUED

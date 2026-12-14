@@ -425,7 +425,7 @@ namespace SpaceGirl
             }
             BeginEffects();
             float shaft = DrawDropShaft(run);
-            if (run.Passage != null && pressPanels[0]) DrawPressWalls(run.Passage, run.Tick - 1);
+            if (run.Passage != null && pressPanels[0]) DrawPressWalls(run);
             if (shaft < 1 && theme.lightingBpm > 0 && discoParts[0]) DrawFoundryLights(run);
             foreach (var flower in run.Flowers)
             {
@@ -551,7 +551,7 @@ namespace SpaceGirl
                 pulse.color = new Color32(255, 255, 255, (byte)(reduceFlashes ? 85 : 210));
                 pulse.transform.localRotation = Quaternion.Euler(0, 0, run.PulseRadius * .15f);
             }
-            foreach (var power in run.Powers) DrawPower(power, run.Tick);
+            DrawPowers(run);
             expired.Clear();
             foreach (var key in actors.Keys)
                 if (!visible.Contains(key)) expired.Add(key);
@@ -743,6 +743,7 @@ namespace SpaceGirl
             ClearEnemyPoses();
             foreach (var frame in kittenFrames) Object.Destroy(frame);
             foreach (var sprite in prints) Object.Destroy(sprite);
+            foreach (var sprite in groundwaveFrames) Object.Destroy(sprite);
             Object.Destroy(square);
         }
     }

@@ -22,7 +22,16 @@ namespace SpaceGirl
             {
                 SliceStrip(theme.canyonParts, gardenParts);
                 if (theme.generators) SliceStrip(theme.generators, machineParts);
-                if (theme.discoRig) SliceStrip(theme.discoRig, discoParts);
+                if (theme.discoRig)
+                {
+                    SliceStrip(theme.discoRig, discoParts);
+                    // The first bulb in the marquee strip includes its soft halo.
+                    var strip = discoParts[2].rect;
+                    float size = strip.width * .24f;
+                    var bulb = new Rect(strip.x + strip.width * .01f, strip.center.y - size / 2, size, size);
+                    rimLamp = Sprite.Create(theme.discoRig, bulb, Vector2.one * .5f, Ppu, 0, SpriteMeshType.FullRect);
+                    rimLamp.name = "Rim lamp";
+                }
                 if (theme.pressWall)
                 {
                     for (int i = 0; i < pressPanels.Length; i++)
@@ -106,6 +115,8 @@ namespace SpaceGirl
             foreach (var part in machineParts) Object.Destroy(part);
             System.Array.Clear(machineParts, 0, machineParts.Length);
             foreach (var part in discoParts) Object.Destroy(part);
+            Object.Destroy(rimLamp);
+            rimLamp = null;
             foreach (var panel in pressPanels) Object.Destroy(panel);
             System.Array.Clear(pressPanels, 0, pressPanels.Length);
             System.Array.Clear(gardenParts, 0, gardenParts.Length);
@@ -211,6 +222,7 @@ namespace SpaceGirl
         }
 
         private readonly Sprite[] prints = new Sprite[42];
+        private readonly Sprite[] groundwaveFrames = new Sprite[24];
         private readonly List<SpriteRenderer> layers = new();
         private readonly List<(Fx ink, Point point, int start, int life, int size, float turn)> bursts = new();
         private const int FragmentLimit = 128;
@@ -230,6 +242,14 @@ namespace SpaceGirl
                 var rect = new Rect(i % 6 * side, sheet.height - (1 + i / 6) * side, side, side);
                 prints[i] = Sprite.Create(sheet, rect, Vector2.one * .5f, Ppu, 0, SpriteMeshType.FullRect);
                 prints[i].name = ((Fx)i).ToString();
+            }
+            // Two half-size rows below the original combat marks, ordered left to right.
+            int cell = side / 2;
+            for (int i = 0; i < groundwaveFrames.Length; i++)
+            {
+                var rect = new Rect(i % 12 * cell, (1 - i / 12) * cell, cell, cell);
+                groundwaveFrames[i] = Sprite.Create(sheet, rect, Vector2.one * .5f, Ppu, 0, SpriteMeshType.FullRect);
+                groundwaveFrames[i].name = $"Groundwave-{i}";
             }
         }
 
@@ -285,7 +305,7 @@ namespace SpaceGirl
                     height = 40;
                     break;
                 case ShotKind.Groundwave:
-                    mark.sprite = Print(Fx.Wave);
+                    mark.sprite = groundwaveFrames[(int)shot.TravelTicks % groundwaveFrames.Length];
                     width = 98;
                     height = 63;
                     break;
@@ -313,6 +333,84 @@ namespace SpaceGirl
             mark.transform.localRotation = Quaternion.Euler(0, 0, angle);
         }
 
+        /// <summary>Connects each actual strike to the moving hand, sharing one emitter across a whole volley.</summary>
+        private void DrawPowers(IGardenWorldView run)
+        {
+            var hand = run.Torso + GardenEncounter.HandOffset;
+            float strength = 0;
+            foreach (var power in run.Powers)
+            {
+                if (power.Kind != PrismKind.Groundwave)
+                {
+                    DrawPower(power, run.Tick);
+                    continue;
+                }
+                int life = PowerTrace.GroundLife(Artist);
+                float age = Mathf.Clamp01(1 - (power.Expires - run.Tick + 1f) / life);
+                float fade = (1 - age * age) * (reduceFlashes ? .48f : 1);
+                strength = Mathf.Max(strength, fade);
+                DrawGroundLink(power, hand, age, fade);
+            }
+            if (strength <= 0) return;
+            if (Artist == Heroine.DiscoQueen)
+            {
+                int size = 82 + Mathf.RoundToInt(6 * Mathf.Sin(run.Tick * .42f));
+                Layer(Fx.Spectrum, hand, size, size, -run.Tick * 5, strength, 24);
+                Layer(Fx.Coil, hand, 58, 58, run.Tick * 6, strength, 25);
+            }
+            else Layer(Fx.Zap, hand, 60, 60, run.Tick * 5, strength, 25);
+        }
+
+        /// <summary>Draws the instantaneous connection first, then sends the visible pulse along it.</summary>
+        private void DrawGroundLink(PowerTrace power, Point hand, float age, float fade)
+        {
+            bool disco = Artist == Heroine.DiscoQueen;
+            bool glam = Artist == Heroine.GlamRock;
+            var hit = glam ? power.Start : power.Start - new Point(0, 48);
+            var path = hit - hand;
+            float angle = -Mathf.Atan2(path.Y, path.X) * Mathf.Rad2Deg;
+            int span = Mathf.RoundToInt(path.Length());
+            var center = (hand + hit) * .5f;
+            if (span > 1)
+            {
+                var tint = disco ? new Color(.1f, 1, .92f, .74f * fade) : new Color(.5f, .85f, 1, fade);
+                Layer(square, center, span, disco ? 3 : 5, angle, tint, 17);
+                if (disco)
+                {
+                    Layer(Fx.DiscoTail, center, span, 14, angle, fade * .32f, 17);
+                    // Each line of the fan carries two successive sound fronts.
+                    for (int beat = 0; beat < 2; beat++)
+                    {
+                        float t = 1.55f * age - beat * .46f;
+                        if (t < 0 || t > 1) continue;
+                        int size = Mathf.RoundToInt(24 + 66 * t);
+                        Layer(Fx.Drop, hand + path * t, size, size, angle, fade, 19);
+                    }
+                }
+                else
+                {
+                    Layer(glam ? Fx.GlamTail : Fx.RacerTail, center, span, 25, angle, fade, 18);
+                    Layer(glam ? Fx.Wave : Fx.Driver, hand + path * age, 82, 48, angle, fade, 19);
+                }
+            }
+            if (glam)
+            {
+                Layer(Fx.Aftershock, hit, 108 + 16 * power.Level, 60, 0, fade, 19);
+                return;
+            }
+            int width = 64 + (power.Level - 1) * 16;
+            int height = Mathf.RoundToInt(power.Start.Y - power.End.Y);
+            var impact = (power.Start + power.End) * .5f;
+            if (disco)
+            {
+                float kick = Mathf.Clamp01(1 - age * 3);
+                if (kick > 0) Layer(Fx.Drop, impact, height, width, 90, kick * fade, 24);
+                int diameter = Mathf.RoundToInt(48 + age * 92);
+                Layer(Fx.Bass, hit, diameter, diameter, age * 90, fade * .76f, 18);
+            }
+            else Layer(Fx.Driver, impact, height, width, -90, fade, 24);
+        }
+
         /// <summary>Centers each shield or beam on its current simulation point or segment.</summary>
         private void DrawPower(PowerTrace power, int tick)
         {
@@ -320,7 +418,6 @@ namespace SpaceGirl
             Fx ink = power.Kind switch
             {
                 PrismKind.Sunburst => disco ? Fx.Mirror : Fx.Slip,
-                PrismKind.Groundwave => disco ? Fx.Drop : Fx.Driver,
                 PrismKind.StarLance => disco ? Fx.Arc : Fx.Laser,
                 _ => power.Star ? Fx.Gold : Fx.Warp
             };
@@ -331,7 +428,7 @@ namespace SpaceGirl
             int span = Mathf.Max(1, Mathf.RoundToInt(line.Length()));
             if (ink == Fx.Gold || ink == Fx.Mirror)
             {
-                int size = power.Star ? 29 : 41;
+                int size = power.Star ? 29 + 6 * (power.Level - 1) : 41;
                 Size(mark, size, size);
                 mark.transform.localRotation = Quaternion.Euler(0, 0, tick * (power.Star ? 2 : -3));
             }
@@ -342,17 +439,37 @@ namespace SpaceGirl
                 mark.color = new Color(1, 1, 1, reduceFlashes ? .38f : .76f);
                 mark.sortingOrder = 16;
                 mark.transform.localRotation = Quaternion.Euler(0, 0, tick * 2);
+                for (int i = 1; i < power.Level; i++)
+                    Layer(Fx.Warp, center, 163 + 56 * i, 94 + 34 * i, tick * 2 + 60 * i,
+                        reduceFlashes ? .22f : .52f, 16);
             }
             else
             {
-                Size(mark, span, power.Kind == PrismKind.Groundwave ? 64 : disco ? 44 : 16);
+                Size(mark, span, disco ? 44 + (power.Level - 1) * 12 : 16);
                 mark.transform.localRotation = Quaternion.Euler(0, 0, -Mathf.Atan2(line.Y, line.X) * Mathf.Rad2Deg);
                 if (ink == Fx.Laser)
                 {
+                    if (Artist == Heroine.GlamRock) RainbowBeam(center, span, tick);
                     Layer(Fx.Zap, power.Start, 44, 44, tick * 4, reduceFlashes ? .4f : 1, 26);
                     if (power.End.X < PlayfieldWidth)
                         Layer(Fx.Crackle, power.End, 50, 50, -tick * 6, reduceFlashes ? .35f : .88f, 26);
                 }
+            }
+        }
+
+        /// <summary>Fans six bands around the white lance core, spanning its 64-pixel damage lane.</summary>
+        private void RainbowBeam(Point center, int span, int tick)
+        {
+            for (int band = 0; band < 6; band++)
+            {
+                var tint = Color.HSVToRGB(.14f * band, .8f, 1);
+                tint.a = reduceFlashes ? .48f : .84f;
+                Layer(square, center + new Point(0, (band - 2.5f) * 11), span, 11, 0, tint, 21);
+            }
+            for (int x = tick * 12 % 136; x < span; x += 136)
+            {
+                float y = 24 * Mathf.Sin(x * .018f + tick * .09f);
+                Layer(Fx.Twinkle, center + new Point(x - span * .5f, y), 28, 28, tick * 3, reduceFlashes ? .3f : .9f, 25);
             }
         }
 
@@ -548,7 +665,12 @@ namespace SpaceGirl
                     Burst(Fx.Spectrum, point, tick, 17, 135);
                     break;
                 case Cue.PrismRelease:
-                    if (hit.Source == nameof(PrismKind.SpectrumBreak)) SpectrumClear(point, tick);
+                    if (hit.Source == nameof(PrismKind.Groundwave))
+                    {
+                        illustrated.Fire(tick);
+                        Burst(Fx.Twinkle, point, tick, 6, 40);
+                    }
+                    else if (hit.Source == nameof(PrismKind.SpectrumBreak)) SpectrumClear(point, tick, hit.PrismLevel);
                     else Burst(Fx.Twinkle, point, tick, 10, 62);
                     break;
                 case Cue.BossPhase:
@@ -558,9 +680,15 @@ namespace SpaceGirl
         }
 
         /// <summary>Leaves brief confetti at the last displayed positions of cleared seeds, capped for dense walls.</summary>
-        private void SpectrumClear(Point point, int tick)
+        private void SpectrumClear(Point point, int tick, int level)
         {
             Burst(Fx.Spectrum, point, tick, 28, 650);
+            if (Artist == Heroine.GlamRock)
+                for (int i = 1; i < level; i++)
+                {
+                    Burst(Fx.Spectrum, point, tick + i * 9, 32, 650 + i * 180, -65 * i);
+                    Scatter(Fx.PrismChip, point, tick + i * 9, 12, 170 + i * 60);
+                }
             int remaining = 48;
             foreach (var pair in actors)
             {

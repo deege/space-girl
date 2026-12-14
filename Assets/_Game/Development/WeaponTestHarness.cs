@@ -84,7 +84,7 @@ namespace SpaceGirl
             run.SetPreviewLoadout(power, run.ChargeKind, run.Charges, kittens);
         }
 
-        /// <summary>Arms two charges of the chosen Prism or empties the slot.</summary>
+        /// <summary>Arms three charges of the chosen Prism or empties the slot.</summary>
         internal void ChooseCharge(PrismKind? value)
         {
             charge = value;

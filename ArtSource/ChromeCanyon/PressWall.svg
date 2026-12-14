@@ -29,11 +29,10 @@
       <path fill="#ed8358" d="M0 0h100v12H0zM0 35h100v4H0z"/>
       <path fill="#ffefd0" d="M0 0h100v6H0z"/>
       <path fill="#ffb438" d="M0 31l13-16h13L13 31zm25 0l13-16h13L38 31zm25 0l13-16h13L63 31zm25 0l13-16h12L88 31z"/>
-      <path fill="#8a514f" d="M1 41h98v11L88 63H12L1 52z"/>
-      <path fill="#3d273d" d="M4 44h92v7L86 60H14L4 51z"/>
-      <path stroke="#fcbf83" stroke-width="6" d="M15 51h6m58 0h6"/>
-      <path stroke="#171830" stroke-width="11" d="M29 52h42"/>
-      <path stroke="#f45378" stroke-width="5" d="M32 52h36"/>
+      <path fill="#8a514f" d="M0 40h100v24H0z"/>
+      <path fill="#120f28" d="M0 43h100v18H0z"/>
+      <path stroke="#45304b" stroke-width="2" d="M1 44v16M25 44v16M50 44v16M75 44v16M99 44v16"/>
+      <path stroke="#21374b" stroke-width="8" stroke-linecap="round" d="M9 52h7m18 0h7m18 0h7m18 0h7"/>
     </g>
   </defs>
   <!-- The left and right panels are opposite slopes. The center panel is flat. -->

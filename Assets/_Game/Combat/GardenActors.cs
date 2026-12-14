@@ -8,7 +8,7 @@ namespace SpaceGirl
     {
         internal readonly Wave Wave;
         public CanyonMachine Machine { get; }
-        private readonly GardenIsland perch;
+        internal readonly GardenIsland Perch;
         public float? RailLaneY { get; internal set; }
         public bool RailLive => RailLaneY.HasValue && TicksSinceVolley < GardenTuning.RailLiveTicks;
         public float RailMuzzleX => Position.X - 44;
@@ -23,7 +23,7 @@ namespace SpaceGirl
         internal int? LastHitAge;
         internal float EchoAngle;
         internal readonly float Phase;
-        public bool Rooted => perch != null || Wave.rooted || Wave.enemy == "VelvetSnaptrap";
+        public bool Rooted => Perch != null || Wave.rooted || Wave.enemy == "VelvetSnaptrap";
         public bool Boss => Wave.boss || Wave.enemy == "SolarBloom";
         public bool Soloist => Wave.soloist;
         public string Enemy => Wave.enemy;
@@ -43,7 +43,7 @@ namespace SpaceGirl
             if (wave.attack is "rotor" or "gate") Machine = new CanyonMachine(wave);
             tail = wave.enemy is "RibbonWorm" or "ChainWorm" ? new Vector2[9] : Array.Empty<Vector2>();
             Phase = phase;
-            this.perch = perch;
+            Perch = perch;
             Position = perch?.PlantPosition ?? new Vector2(wave.startX > 0 ? wave.startX : 1330,
                 wave.y + (wave.riseTicks > 0 ? wave.risePixels : 0));
             MaxHealth = wave.health > 0 ? wave.health : Rooted ? 60 : 24;
@@ -82,9 +82,9 @@ namespace SpaceGirl
         {
             Age++;
             Machine?.Advance(Wave.tick + Age, Age);
-            if (perch != null)
+            if (Perch != null)
             {
-                Position = perch.PlantPosition;
+                Position = Perch.PlantPosition;
                 return;
             }
             Position.X -= Wave.speed / (float)GardenTuning.Hz;
@@ -113,6 +113,7 @@ namespace SpaceGirl
         Vector2 IGardenActorView.Position => Position;
         internal Vector2 Position;
         internal int Age;
+        internal Vector2 Travel { get; private set; }
         private readonly Vector2? entryCamera;
         internal bool Touching;
         public int Width => Data.width;
@@ -132,14 +133,18 @@ namespace SpaceGirl
         internal void Fly(Vector2? cameraTravel)
         {
             Age++;
+            var before = Position;
             if (entryCamera.HasValue && cameraTravel.HasValue)
             {
                 var delta = (cameraTravel.Value - entryCamera.Value) * 100;
                 Position = new Vector2((Data.startX > 0 ? Data.startX : 1390) - delta.X, Data.y + delta.Y);
-                return;
             }
-            Position.X -= Data.speed / (float)GardenTuning.Hz;
-            Position.Y = Data.y + Data.bob * (float)Math.Sin(Age / 70f);
+            else
+            {
+                Position.X -= Data.speed / (float)GardenTuning.Hz;
+                Position.Y = Data.y + Data.bob * (float)Math.Sin(Age / 70f);
+            }
+            Travel = Position - before;
         }
     }
 
@@ -219,6 +224,8 @@ namespace SpaceGirl
         public SeedPattern Pattern { get; internal set; }
         public string GroundSource { get; internal set; }
         public float TravelTicks { get; private set; }
+        internal GardenIsland LaunchIsland;
+        private Vector2 flightStep;
         internal Vector2 WaveDrift, WaveSwing;
         internal readonly int Damage;
         internal readonly int DischargeId;
@@ -227,8 +234,32 @@ namespace SpaceGirl
         internal int Bounces, SpreadTicks;
         internal GrazePass Graze;
         Vector2 IGardenActorView.Position => Position;
-        Vector2 IShotView.Velocity => Velocity;
+        Vector2 IShotView.Velocity => LaunchIsland == null || flightStep == Vector2.Zero ? Velocity : flightStep * GardenTuning.Hz;
         internal readonly HashSet<Flower> HitTargets;
+
+        /// <summary>Routes a blocked downward shot around its own moving lip, then resumes the original bearing.
+        /// Other terrain and the pilot can still intercept it anywhere along the way.</summary>
+        internal void LeavePlatform(Vector2 step)
+        {
+            var island = LaunchIsland;
+            float side = Velocity.X > 0 ? 1 : -1;
+            var corner = island.Position + new Vector2(side * (island.Width * .5f + 16), -island.Height * .5f - 16);
+            var next = Position + step;
+            if (Position.Y > island.Position.Y + island.Height * .5f + 16)
+                LaunchIsland = null;
+            else if ((next.X - corner.X) * side < 0)
+            {
+                // Work in the island's frame so a slow shot can clear a faster platform.
+                var carried = flightStep == Vector2.Zero ? Position : Position + island.Travel;
+                var toEdge = corner - carried;
+                if (toEdge.X * side <= .01f)
+                    next.X = corner.X;
+                else if (toEdge.Y <= 0 || step.Y * Math.Abs(toEdge.X) > toEdge.Y * (next.X - carried.X) * side)
+                    next = carried + toEdge * Math.Min(1, step.Length() / toEdge.Length());
+            }
+            flightStep = next - Position;
+            Position = next;
+        }
 
         /// <summary>Uses projectile time so a slow field also stretches a curve or acceleration.</summary>
         internal void Bend(float ticks)
@@ -272,19 +303,20 @@ namespace SpaceGirl
         internal readonly Cue Cue;
         internal readonly Vector2 Position;
         internal readonly string Source;
-        internal readonly int ScoreAwarded;
+        internal readonly int ScoreAwarded, PrismLevel;
         internal readonly string Enemy;
         internal readonly bool Boss;
         internal readonly IReadOnlyList<Vector2> Tail;
 
         /// <summary>Records a confirmed cue and its playfield location for presentation and replay.</summary>
         internal GardenEvent(Cue cue, Vector2 position, string source, int scoreAwarded = 0,
-            string enemy = null, bool boss = false, IReadOnlyList<Vector2> tail = null)
+            string enemy = null, bool boss = false, IReadOnlyList<Vector2> tail = null, int prismLevel = 0)
         {
             Cue = cue;
             Position = position;
             Source = source;
             ScoreAwarded = scoreAwarded;
+            PrismLevel = prismLevel;
             Enemy = enemy;
             Boss = boss;
             Tail = tail;

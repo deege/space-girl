@@ -1,12 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="220" viewBox="0 0 100 110" stroke="#211331" stroke-width="4" stroke-linejoin="round">
-<title>Jack Boot · walking pneumatic press in platform shoes</title>
+<title>Jack Boot · glitter platforms with stacked sunset soles</title>
 <g id="far">
- <path fill="#82b6e0" d="M57 43H73V86H57Z"/><path d="M54 58H76M54 66H76"/>
- <path fill="#ad3779" d="M50 71H78L85 94H39V82L50 80Z"/><path d="M39 90H84" stroke-width="6"/>
+ <path fill="#8540cc" d="M62 42H87L90 77Q79 86 50 83Q44 71 62 67Z"/>
+ <path fill="#ea54cf" stroke="none" d="M65 54H83L84 61L65 69Z"/>
+ <path fill="#ff8945" d="M49 80Q68 82 90 74L94 94H80L77 88L68 96H48Z"/>
+ <path stroke="#ffdc63" stroke-width="3" fill="none" d="M50 86Q63 87 78 81L89 80"/>
+ <path stroke="none" fill="#ffe8ff" d="M70 60h3v3h-3zM80 70h3v3h-3zM63 74h3v3h-3z"/>
+ <path id="heelFlash" fill="#fffadc" stroke="none" d="M81 51L83 60L91 62L83 64L81 73L79 64L71 62L79 60Z"/>
 </g>
 <g id="near">
- <path fill="#adf8fa" d="M30 38H45V84H30Z"/><path d="M27 53H48M27 61H48"/>
- <path fill="#ff4698" d="M24 66H50L54 91H9V80L24 75Z"/><path fill="#ffd65e" d="M9 85H54V95H9Z"/>
+ <path fill="#fb2787" d="M27 44H53L51 61L57 77Q47 86 7 83Q2 72 15 68L26 65Z"/>
+ <path fill="#a51f76" stroke="none" d="M48 53L46 67L51 77L34 79L41 63Z"/>
+ <path fill="#ff7737" stroke="none" d="M9 77Q11 71 24 70Q33 69 34 56H41Q39 74 24 75Z"/>
+ <path fill="#ffda5a" stroke="none" d="M11 73Q13 70 24 68L29 65Q26 72 11 73Z"/>
+ <path fill="#ff7a35" d="M6 80Q32 83 56 74L60 96H44L43 87L34 98H6Q3 89 6 80Z"/>
+ <path fill="#ffdc58" stroke="none" d="M7 82Q33 86 54 77L55 82Q29 90 7 88ZM8 93H33L31 96H8ZM46 91H57V94H46Z"/>
+ <path stroke="none" fill="#fffbd8" d="M30 57h3v3h-3zM36 63l2 2-2 2-2-2zM43 56h3v3h-3zM46 70h3v3h-3zM27 75h3v3h-3zM12 76h3v2h-3z"/>
+ <path id="toeFlash" fill="#fffee8" stroke="none" d="M21 60L23 69L33 71L23 73L21 82L19 73L9 71L19 69Z"/>
+ <path id="ankleFlash" fill="#fff8d1" stroke="none" d="M41 59L43 65L49 67L43 69L41 75L39 69L33 67L39 65Z"/>
 </g>
 <g id="visor">
  <path fill="#ff4e96" d="M14 18H74L88 34L80 56H18L10 47Z"/>

@@ -10,8 +10,8 @@ namespace SpaceGirl
         internal const int Hz = 60;
         internal const int AlbumSize = 5, GrazeWidth = 16;
         internal const int RailChargeTicks = 48, RailLiveTicks = 12, RailHalfHeight = 11;
-        internal const int MaxPower = 3, ChargeCap = 2;
-        internal const int FireCadence = 9, BombCadence = 28;
+        internal const int MaxPower = 3, ChargeCap = 3;
+        internal const int FireCadence = 9, BombCadence = 28, GroundwaveCadence = 14;
         internal const int Power1Damage = 12, Power2BoltDamage = 8;
         internal const int Power3CenterDamage = 14, Power3SideDamage = 5;
         internal const int BombDamage = 32, GroundwaveDamage = 62, LanceDamage = 75;
@@ -26,6 +26,7 @@ namespace SpaceGirl
     internal sealed partial class GardenEncounter : IGardenSpawns, IGardenRun, IGardenWorldView
     {
         internal const int Ground = 673;
+        internal static readonly Vector2 HandOffset = new Vector2(50, -10);
         internal const float TorsoRadius = 6.5f;
         internal const int KittenOrbitTicks = GardenTuning.Hz * 3;
         private readonly IGardenTimeline timeline;
@@ -53,7 +54,7 @@ namespace SpaceGirl
         private int burstRemaining, nextBurstTick, burstId;
         private int nextFire, nextBomb, nextKittenFire, protectedUntil;
         private int lastPrismCycleTick = -1;
-        private int pulseStarted = -1;
+        private int pulseStarted = -1, pulseLimit;
         private Vector2 pulseOrigin;
         private float middleRate, groundStep = 2.5f;
 
@@ -241,7 +242,7 @@ namespace SpaceGirl
         /// <summary>Fires ready weapons from their current muzzles and spends a requested Prism charge.</summary>
         private void FireWeapons(FlightCommand command)
         {
-            var muzzle = Torso + new Vector2(50, -10);
+            var muzzle = Torso + HandOffset;
             if (command.Fire && Tick >= nextFire) BeginVolley(muzzle);
             if (burstRemaining > 0 && Tick >= nextBurstTick)
             {
@@ -351,39 +352,48 @@ namespace SpaceGirl
         private void ReleaseCharge(Vector2 muzzle)
         {
             var kind = ChargeKind.Value;
-            Charges--;
+            int level = Charges--;
             if (Charges == 0) ChargeKind = null;
             int award = 0;
-            if (Heroine != Heroine.GlamRock) ReleaseSpecial(kind, muzzle);
+            if (Heroine != Heroine.GlamRock) ReleaseSpecial(kind, muzzle, level);
             else switch (kind)
             {
                 case PrismKind.Sunburst:
+                    pulseLimit = GardenTuning.SunburstMaxRadius + (level - 1) * 140;
                     pulseStarted = Tick;
                     pulseOrigin = muzzle;
                     break;
                 case PrismKind.Groundwave:
-                    shots.Add(new Shot(ShotKind.Groundwave, new Vector2(muzzle.X, Ground),
-                        new Vector2(620, 0), GardenTuning.GroundwaveDamage, "groundwave"));
+                    for (int i = 0; i < level; i++)
+                        groundWaves.Add((Tick + i * GardenTuning.GroundwaveCadence, muzzle.X, level));
                     break;
                 case PrismKind.StarLance:
-                    shots.Add(new Shot(ShotKind.Lance, muzzle, new Vector2(1000, 0), GardenTuning.LanceDamage, "star-lance"));
+                    if (level == 3)
+                        powers.Add(new PowerTrace(kind, Tick + 90, muzzle, muzzle, level));
+                    else
+                    {
+                        int spread = level == 2 ? 72 : 0;
+                        for (int y = -spread; y <= spread; y += 72)
+                            shots.Add(new Shot(ShotKind.Lance, muzzle + new Vector2(0, y),
+                                new Vector2(1000, 0), GardenTuning.LanceDamage, "star-lance"));
+                    }
                     break;
                 case PrismKind.SpectrumBreak:
-                    award = shots.RemoveAll(VisibleHostile) * GardenTuning.SpectrumBulletScore;
+                    award = shots.RemoveAll(VisibleHostile) * GardenTuning.SpectrumBulletScore * level;
                     Score += award;
                     break;
             }
-            events.Add(new GardenEvent(Cue.PrismRelease, muzzle, kind.ToString(), award));
+            events.Add(new GardenEvent(Cue.PrismRelease, muzzle, kind.ToString(), award, prismLevel: level));
         }
 
         /// <summary>Clears hostile seeds reached by the expanding Sunburst and retires it at full radius.</summary>
         private void ExpandPulse()
         {
-            PulseRadius = pulseStarted < 0 ? 0 : Math.Min(GardenTuning.SunburstMaxRadius,
+            PulseRadius = pulseStarted < 0 ? 0 : Math.Min(pulseLimit,
                 GardenTuning.SunburstStartRadius + (Tick - pulseStarted) * GardenTuning.SunburstGrowth);
             if (PulseRadius == 0) return;
             shots.RemoveAll(s => s.Kind == ShotKind.Seed && Overlaps(s.Position, pulseOrigin, PulseRadius));
-            if (PulseRadius >= GardenTuning.SunburstMaxRadius) pulseStarted = -1;
+            if (PulseRadius >= pulseLimit) pulseStarted = -1;
         }
 
         /// <summary>Advances enemy movement, contact damage, telegraphed volleys, and ordinary despawns.</summary>
@@ -722,7 +732,10 @@ namespace SpaceGirl
         {
             var direction = new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle));
             shots.Add(new Shot(ShotKind.Seed, flower.Position, direction * speed, 1, flower.Wave.id)
-                { Pattern = pattern, GroundSource = flower.Rooted ? flower.Enemy : null });
+            {
+                Pattern = pattern, GroundSource = flower.Rooted ? flower.Enemy : null,
+                LaunchIsland = direction.Y > 0 ? flower.Perch : null
+            });
         }
 
         /// <summary>Integrates projectile travel and removes shots consumed by collisions or the playfield edges.</summary>
@@ -732,9 +745,12 @@ namespace SpaceGirl
             {
                 var shot = shots[i];
                 if (shot.Kind == ShotKind.Bomb) shot.Velocity.Y += 650f / GardenTuning.Hz;
-                bool slow = shot.Kind == ShotKind.Seed && Tick < slowUntil;
-                if (shot.Pattern != SeedPattern.Straight || shot.GroundSource != null) shot.Bend(slow ? .35f : 1f);
-                shot.Position += shot.Velocity * (slow ? .35f : 1f) / GardenTuning.Hz;
+                float rate = shot.Kind == ShotKind.Seed && Tick < slowUntil ? slowRate : 1f;
+                if (shot.Pattern != SeedPattern.Straight || shot.GroundSource != null || shot.Kind == ShotKind.Groundwave)
+                    shot.Bend(rate);
+                var step = shot.Velocity * rate / GardenTuning.Hz;
+                if (shot.LaunchIsland != null) shot.LeavePlatform(step);
+                else shot.Position += step;
                 if (shot.SpreadTicks > 0 && --shot.SpreadTicks == 0) shot.Velocity = new Vector2(-228, 0);
                 if (Heroine == Heroine.DiscoQueen && shot.Kind == ShotKind.Bomb &&
                     shot.Position.Y >= Ground && shot.Bounces < 2)

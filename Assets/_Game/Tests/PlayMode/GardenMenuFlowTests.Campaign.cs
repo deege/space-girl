@@ -350,7 +350,7 @@ namespace SpaceGirl.Tests
             yield return Tap(true, Key.Enter, GamepadButton.South);
             yield return PadChoose("Normal");
             Assert.That(Label("stage-name").text, Is.EqualTo("PRACTICE · NORMAL · INSIDE THE PRISM"));
-            Assert.That(Label("prism").text, Does.Contain("StarLance × 1"));
+            Assert.That(Label("prism").text, Does.Contain("StarLance Lv 1"));
             Assert.That(Label("score").text, Does.Contain("000000"));
             var ledger = ((ICampaignProgressStore)campaignStore).LoadLedger();
             Assert.That(ledger.clears.Select(clear => clear.stageId), Is.EqualTo(tracks.Select(track => track.stageId)));
@@ -415,6 +415,11 @@ namespace SpaceGirl.Tests
                         var walls = game.GetComponentsInChildren<SpriteRenderer>().Where(sprite =>
                             sprite.enabled && sprite.sprite && sprite.sprite.name == "Shaft wall").ToArray();
                         Assert.That(walls.Length, Is.GreaterThanOrEqualTo(20));
+                        var lamps = game.GetComponentsInChildren<SpriteRenderer>().Where(sprite =>
+                            sprite.enabled && sprite.sprite && sprite.sprite.name == "Rim lamp").ToArray();
+                        Assert.That(lamps.Length, Is.EqualTo(walls.Length * 4));
+                        Assert.That(lamps.Any(lamp => Mathf.Abs(Mathf.DeltaAngle(lamp.transform.eulerAngles.z, 45)) < .01f), Is.True);
+                        Assert.That(lamps.Any(lamp => Mathf.Abs(Mathf.DeltaAngle(lamp.transform.eulerAngles.z, -45)) < .01f), Is.True);
                         SaveFrame("descent");
                     }
                     if (!foundry.HasValue && tick >= 3510) { foundry = center; SaveFrame("foundry"); }

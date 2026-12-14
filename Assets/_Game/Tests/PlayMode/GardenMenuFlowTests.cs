@@ -138,7 +138,7 @@ namespace SpaceGirl.Tests
             Assert.That(Label("score").text, Does.Contain("007450"));
             Assert.That(FilledSlots(Label("hearts")), Is.EqualTo(2));
             Assert.That(FilledSlots(Label("power")), Is.EqualTo(3));
-            Assert.That(Label("prism").text, Does.Contain("Groundwave × 2"));
+            Assert.That(Label("prism").text, Does.Contain("Groundwave Lv 2"));
             Assert.That(FilledSlots(Label("kittens")), Is.EqualTo(1));
             Assert.That(slot.Current, Is.Not.Null);
             SaveFrame("Sunset-Continue");
@@ -538,7 +538,7 @@ namespace SpaceGirl.Tests
         {
             var menu = canvas.GetComponentInChildren<GardenMenu>();
             var run = new GardenEncounter(new GardenStageData { kittenCap = 3 }, StageEntry.Starter);
-            run.SetPreviewLoadout(2, PrismKind.SpectrumBreak, 2, 3);
+            run.SetPreviewLoadout(2, PrismKind.SpectrumBreak, 3, 3);
             menu.Layout(1280, 720);
             menu.ScaleHud(115);
             menu.SetStage("Practice · Normal · The Sky Is an Ocean", "Tidekeeper Ray");
@@ -549,7 +549,7 @@ namespace SpaceGirl.Tests
             SaveFrame("Sunset-Notice");
             yield return null;
             Assert.That(FilledSlots(Label("kittens")), Is.EqualTo(3));
-            Assert.That(Label("prism").text, Does.Contain("SpectrumBreak × 2"));
+            Assert.That(Label("prism").text, Does.Contain("SpectrumBreak Lv 3"));
             foreach (string name in new[] { "stage-name", "score", "notice", "prism" })
             {
                 var text = Label(name).cachedTextGenerator;

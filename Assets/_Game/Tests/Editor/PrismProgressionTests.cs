@@ -92,6 +92,31 @@ namespace SpaceGirl.Tests
             Assert.That(muzzle.Count(s => s.Velocity.Y != 0), Is.EqualTo(2));
         }
 
+        /// <summary>Flies through locked drops to check stacking, the cap, green independence and replacement.</summary>
+        [Test]
+        public void MatchingPrismsStackUntilAnotherSpecialReplacesThem()
+        {
+            var colors = new[] { "Sunburst", "Sunburst", "Power", "Sunburst", "Sunburst", "StarLance" };
+            var waves = colors.Select((color, i) =>
+            {
+                var wave = PrizeWave(i * 100, true);
+                wave.startX = wave.holdX = 405;
+                wave.health = 4;
+                wave.prismColor = color;
+                return wave;
+            }).Append(QuietWave(900)).ToArray();
+            var run = new GardenEncounter(Stage(waves));
+            var route = new Route(t => new FlightCommand(Vector2.Zero, fire: t % 100 == 0));
+            foreach (int expected in new[] { 1, 2, 2, 3, 3, 1 })
+            {
+                int end = run.Tick + 100;
+                while (run.Tick < end) run.Step(route);
+                Assert.That(run.Charges, Is.EqualTo(expected));
+            }
+            Assert.That(run.ChargeKind, Is.EqualTo(PrismKind.StarLance));
+            Assert.That(run.Power, Is.EqualTo(2));
+        }
+
         /// <summary>Collects the requested face and checks that one release spends the charge at the moving muzzle.</summary>
         [TestCase(PrismKind.Sunburst)]
         [TestCase(PrismKind.Groundwave)]

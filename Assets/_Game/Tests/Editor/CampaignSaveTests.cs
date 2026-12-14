@@ -31,7 +31,7 @@ namespace SpaceGirl.Tests
             record.score = 7450;
             record.power = 3;
             record.chargeKind = "Groundwave";
-            record.charges = 2;
+            record.charges = 3;
             record.kittens = 1;
             record.ticks = 16094;
             record.enemiesDefeated = 18;
@@ -45,7 +45,7 @@ namespace SpaceGirl.Tests
             Assert.That(saved.stageId, Is.EqualTo("chrome-canyon"));
             Assert.That(StageEntry.TryRestore(saved, out var entry), Is.True);
             Assert.That((entry.Score, entry.Hearts, entry.Power, entry.ChargeKind, entry.Charges, entry.Kittens),
-                Is.EqualTo((7450, 2, 3, (PrismKind?)PrismKind.Groundwave, 2, 1)));
+                Is.EqualTo((7450, 2, 3, (PrismKind?)PrismKind.Groundwave, 3, 1)));
             Assert.That(entry.History.Value, Is.EqualTo(new FlightStats(16094, 18, 1, 1, record.accuracy, 12, 4)));
             reopened.Clear();
             reopened.Clear();
@@ -93,6 +93,7 @@ namespace SpaceGirl.Tests
         [TestCase(RunCheckpoint.CurrentVersion + 1, null, 0)]
         [TestCase(1, "FuturePrism", 1)]
         [TestCase(1, "Groundwave", 0)]
+        [TestCase(1, "Groundwave", 4)]
         [TestCase(1, null, 2)]
         public void BadCheckpointIsUnavailable(int version, string kind, int charges)
         {

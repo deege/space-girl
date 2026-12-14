@@ -43,6 +43,82 @@ namespace SpaceGirl.Tests
             y = y, health = health, firstVolley = 999, lifetime = 500
         };
 
+        /// <summary>Fires one ranked charge and checks that the release keeps its level after the stock drops.</summary>
+        private static GardenEncounter Cast(Heroine hero, PrismKind kind, int level, params Wave[] waves)
+        {
+            var run = Start(hero, kind, waves);
+            Fly(run, 100);
+            run.SetPreviewLoadout(1, kind, level, 0);
+            if (kind == PrismKind.SpectrumBreak) run.SpawnPreviewVolley();
+            Fly(run, 1, new FlightCommand(Vector2.Zero, release: true));
+            Assert.That(run.Events.Single(e => e.Cue == Cue.PrismRelease).PrismLevel, Is.EqualTo(level));
+            Assert.That(run.Charges, Is.EqualTo(level - 1));
+            return run;
+        }
+
+        /// <summary>Verifies the final pulse, the delayed wave train, the lance lanes and per-seed points.</summary>
+        [TestCase(1, 220, 1)]
+        [TestCase(2, 360, 3)]
+        [TestCase(3, 500, 0)]
+        public void GlamRockLevels(int level, int radius, int lances)
+        {
+            var pulse = Cast(Heroine.GlamRock, PrismKind.Sunburst, level);
+            while (pulse.PulseRadius < radius && pulse.Tick < 160) Fly(pulse, 1);
+            Assert.That(pulse.PulseRadius, Is.EqualTo(radius));
+            Fly(pulse, 1);
+            Assert.That(pulse.PulseRadius, Is.Zero);
+            var wave = Cast(Heroine.GlamRock, PrismKind.Groundwave, level);
+            Fly(wave, 30);
+            Assert.That(wave.Shots.Count, Is.EqualTo(level));
+            var violet = Cast(Heroine.GlamRock, PrismKind.StarLance, level, Target(540, 350), Target(780, 350));
+            Assert.That(violet.Shots.Count, Is.EqualTo(lances));
+            Assert.That(violet.Powers.Count, Is.EqualTo(level == 3 ? 1 : 0));
+            Fly(violet, 90);
+            Assert.That(violet.Flowers, Is.Empty);
+            Assert.That(violet.Powers, Is.Empty);
+            Assert.That(Cast(Heroine.GlamRock, PrismKind.SpectrumBreak, level).Score, Is.EqualTo(100 * level));
+        }
+
+        /// <summary>Measures orbit, multi-target attacks and how many stars reach a stationary pilot.</summary>
+        [TestCase(1, 3, 4, 5, 100)]
+        [TestCase(2, 5, 6, 7, 800)]
+        [TestCase(3, 7, 8, 9, 1500)]
+        public void DiscoQueenLevels(int level, int shields, int roots, int links, int score)
+        {
+            const Heroine hero = Heroine.DiscoQueen;
+            Assert.That(Cast(hero, PrismKind.Sunburst, level).Powers.Count, Is.EqualTo(shields));
+            var ground = Enumerable.Range(0, 8).Select(i => Target(480 + i * 100, 648, true)).ToArray();
+            var air = Enumerable.Range(0, 9).Select(i => Target(460 + i * 95, 350)).ToArray();
+            Assert.That(Cast(hero, PrismKind.Groundwave, level, ground).Flowers.Count, Is.EqualTo(8 - roots));
+            Assert.That(Cast(hero, PrismKind.StarLance, level, air).Flowers.Count, Is.EqualTo(9 - links));
+            var stars = Cast(hero, PrismKind.SpectrumBreak, level);
+            Fly(stars, 110);
+            Assert.That(stars.Score, Is.EqualTo(score));
+        }
+
+        /// <summary>Counts shield panels, drilled roots and laser lanes and measures post-clear shot speed.</summary>
+        [TestCase(1, .35f)]
+        [TestCase(2, .20f)]
+        [TestCase(3, .05f)]
+        public void SpaceRacerLevels(int level, float rate)
+        {
+            const Heroine hero = Heroine.SpaceRacer;
+            Assert.That(Cast(hero, PrismKind.Sunburst, level).Powers.Count, Is.EqualTo(level));
+            var drill = Cast(hero, PrismKind.Groundwave, level, Target(500, 648, true, 140),
+                Target(720, 648, true, 140), Target(970, 648, true, 140));
+            Fly(drill, 28);
+            Assert.That(drill.Flowers.Count, Is.EqualTo(3 - level));
+            var lines = Cast(hero, PrismKind.StarLance, level);
+            Assert.That(lines.Powers.Any(p => p.Start.Y == lines.Torso.Y - 10), Is.True);
+            Assert.That(lines.Powers.Select(p => p.Start.Y).Distinct().Count(), Is.EqualTo(level));
+            var warp = Cast(hero, PrismKind.SpectrumBreak, level);
+            warp.SpawnPreviewVolley();
+            var seed = warp.Shots[0];
+            var start = seed.Position;
+            Fly(warp, 1);
+            Assert.That(Vector2.Distance(seed.Position, start), Is.EqualTo(135 * rate / 60).Within(.001f));
+        }
+
         /// <summary>Amber interception follows the moving torso and expires after two and a half seconds.</summary>
         [TestCase(Heroine.SpaceRacer, 1)]
         [TestCase(Heroine.DiscoQueen, 3)]
