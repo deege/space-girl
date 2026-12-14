@@ -304,6 +304,7 @@ MonoBehaviour:
     - {fileID: 21300068, guid: bb422651f144478f866a94b60757c5a4, type: 3}
     - {fileID: 21300070, guid: bb422651f144478f866a94b60757c5a4, type: 3}
     torsoMark: {fileID: 21300000, guid: 6929cc2ecf114fd889b41e69591dc3da, type: 3}
+    goldRecord: {fileID: 21300000, guid: e22c85120d014209b202b34bfe39ba8c, type: 3}
     power: {fileID: 21300000, guid: e095a088c4f84438b330a86f0703bc6e, type: 3}
     sunburst: {fileID: 21300000, guid: 1501af27f34b4ad3a5f66b3458ae8471, type: 3}
     groundwave: {fileID: 21300000, guid: 276b68a6e39b4f7e93392eec891744da, type: 3}
@@ -326,6 +327,7 @@ MonoBehaviour:
     unlit: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
     capeMaterial: {fileID: 2100000, guid: 9e2fc9f77ee54eb99167ec780fcb87bc, type: 2}
   clips:
+    graze: {fileID: 8300000, guid: 587a574e776f46fe9113173f63b42847, type: 3}
     groove: {fileID: 8300000, guid: 55777891012042bc9f8691fa1b0deaed, type: 3}
     shot: {fileID: 8300000, guid: a934007c66e650dcaf2850e0ff01a5db, type: 3}
     bomb: {fileID: 8300000, guid: 9c023347148f5eb29ad95acf84c2d5a2, type: 3}

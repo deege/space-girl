@@ -232,6 +232,8 @@ namespace SpaceGirl
             if (campaign) campaignStats.text = FormatStats(text["results.total"], kit.Score, kit.History);
             string details = text.Format("results.kit", kit.Power, kit.Hearts, kit.Kittens, kit.Charges);
             if (kit.ChargeKind.HasValue) details += "  ·  " + text.FromSource(HeroineArsenal.Name(kit.Heroine, kit.ChargeKind.Value));
+            details += "\n" + text.Format("results.vinyl", result.Level.Grazes, result.Level.RecordsCollected);
+            if (result.Level.RecordsCollected == GardenTuning.AlbumSize) details += "   " + text["notice.album"];
             if (campaign && !kit.History.HasValue) details += "\n" + text["results.legacy"];
             else if (campaign && kit.History?.Accuracy == null) details += "\n" + text["results.noAccuracy"];
             if (next != null) details += "\n" + text.Format("results.destination", text.FromSource(destination));
@@ -324,6 +326,8 @@ namespace SpaceGirl
         public void Flight()
         {
             lastCharges = -1;
+            grazeUntil = 0;
+            grazeAward.text = "";
             navigation.SetSelectedGameObject(null);
             overlay.gameObject.SetActive(false);
             hud.SetActive(true);
@@ -334,6 +338,16 @@ namespace SpaceGirl
         /// <inheritdoc/>
         public void Read(IGardenRun state)
         {
+            if (lastRecords != state.World.RecordsCollected)
+            {
+                lastRecords = state.World.RecordsCollected;
+                vinylCount.text = $"{lastRecords}/{GardenTuning.AlbumSize}";
+            }
+            if (grazeUntil > 0 && state.World.Tick >= grazeUntil)
+            {
+                grazeUntil = 0;
+                grazeAward.text = "";
+            }
             if (lastHealth != state.Hearts) Fill(heartSlots, state.Hearts);
             if (lastPower != state.Power) Fill(powerSlots, state.Power);
             if (lastCharges != state.Charges || lastKind != state.ChargeKind)
@@ -373,6 +387,14 @@ namespace SpaceGirl
                     break;
                 case Cue.PrismCycle: Notify(text.Format("notice.cycle", effect)); break;
                 case Cue.PrismRelease: Notify(text.Format("notice.release", effect)); break;
+                case Cue.Graze when state is IGardenRun flight:
+                    grazeUntil = flight.World.Tick + 54;
+                    grazeAward.text = text.Format("hud.graze", evt.ScoreAwarded);
+                    break;
+                case Cue.Record when state is IGardenRun run:
+                    Notify(run.World.RecordsCollected == GardenTuning.AlbumSize
+                        ? text["notice.album"] : text.Format("notice.record", run.World.RecordsCollected, evt.ScoreAwarded));
+                    break;
                 case Cue.Rescue:
                     Notify(evt.ScoreAwarded > 0 ? text.Format("notice.rescueBonus", evt.ScoreAwarded) : text["notice.rescue"]);
                     break;

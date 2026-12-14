@@ -22,6 +22,7 @@ namespace SpaceGirl.Editor
             if (EditorApplication.isPlayingOrWillChangePlaymode || !view.in2DMode || !Refresh()) return;
             CacheFrame();
             if (Event.current.type == EventType.Repaint) DrawSprites();
+            if (data.passage?.ceiling is { Length: > 1 }) DrawPassage(data.passage);
             using (new Handles.DrawingScope(Color.yellow)) Handles.DrawWireCube(Center, FrameSize);
             int control = GUIUtility.GetControlID(FocusType.Passive);
             if (!Event.current.alt) HandleUtility.AddDefaultControl(control);
@@ -29,6 +30,22 @@ namespace SpaceGirl.Editor
             Vector2 mouse = ray.GetPoint(-ray.origin.z / ray.direction.z);
             if (pathMode) DrawPath(control, mouse);
             else DrawObjects(control, mouse);
+        }
+
+        /// <summary>Shows the two solid passage edges on the same clock as Play From Here.</summary>
+        private void DrawPassage(CanyonPassage passage)
+        {
+            using var ink = new Handles.DrawingScope(new Color(1, .65f, .2f));
+            float x = passage.Left(tick - 1);
+            for (int i = 1; i < passage.ceiling.Length; i++, x += CanyonPassage.Panel)
+            {
+                if (x < -CanyonPassage.Panel || x > 1280) continue;
+                float next = x + CanyonPassage.Panel;
+                Handles.DrawLine(Center + (Vector2)GardenField.At(x, passage.ceiling[i - 1]),
+                    Center + (Vector2)GardenField.At(next, passage.ceiling[i]), 4);
+                Handles.DrawLine(Center + (Vector2)GardenField.At(x, passage.floor[i - 1]),
+                    Center + (Vector2)GardenField.At(next, passage.floor[i]), 4);
+            }
         }
 
         /// <summary>Runs the same terrain motion used by combat, including despawn and the first movement tick.</summary>

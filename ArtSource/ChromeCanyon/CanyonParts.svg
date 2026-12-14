@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="200" viewBox="0 0 1000 100" stroke="#261334" stroke-width="4" stroke-linejoin="round">
+<title>Chain Worm, Forge Pod, slag, gears, coils, spikes and exhaust</title>
+<g id="drill">
+ <path fill="#addce4" d="M3 50L41 20V80Z"/>
+ <path d="M19 39L24 63M29 30L36 73" stroke="#3d4364" stroke-width="5"/>
+ <path fill="#f76f2e" d="M37 14H75L94 29V71L75 86H37Z"/>
+ <path fill="#ffe270" d="M38 15H75L84 24H38Z"/>
+ <path fill="#29334e" d="M45 32H76V67H45Z"/>
+ <circle cx="59" cy="49" r="12" fill="#3df7eb"/><circle cx="55" cy="45" r="4" stroke="none" fill="white"/>
+ <path d="M87 34V45M87 54V65" stroke="#ffcd40" stroke-width="6"/>
+</g>
+<g id="chain" transform="translate(100)">
+ <path fill="#8887ac" d="M4 34H96V66H4Z"/>
+ <path d="M16 18H73L83 31V68L74 82H16Z" fill="#ff932d" stroke-width="6"/>
+ <path d="M23 24V76M48 24L30 76M73 24L55 76" stroke-width="12"/>
+ <path d="M19 17H74M19 83H74" stroke="#b6edfa" stroke-width="7"/>
+ <circle cx="48" cy="50" r="15" fill="#25637d"/><path d="M41 50H55" stroke="#bdfafa" stroke-width="6"/>
+</g>
+<g id="exhaust" transform="translate(200)">
+ <path d="M21 30L75 17L64 32L96 47L66 60L79 83L24 67Z" fill="#fd3b6b"/>
+ <path d="M15 41L65 48L18 61Z" stroke="none" fill="#ffdc3a"/>
+ <path d="M5 32H24V68H5ZM22 20H39V80H22Z" fill="#66afc5"/>
+</g>
+<g id="base" transform="translate(300)">
+ <path d="M36 72V8H65V72" fill="#aaf7fa"/><path d="M5 88V57L24 35H78L95 58V88Z" fill="#526882" stroke-width="6"/>
+ <path d="M12 54H87V72H12Z" fill="#ffb623"/>
+ <path d="M25 70L34 55M44 70L53 55M63 70L72 55" stroke-width="7"/>
+</g>
+<g id="forge" transform="translate(400)">
+ <path fill="#ba4933" d="M11 30H88L75 86H24Z"/>
+ <path fill="#ff9334" d="M15 26L24 6L41 16L50 3L65 15L79 7L89 31Z"/>
+ <path fill="#ffec66" stroke="none" d="M17 25L35 18L52 24L63 14L85 26V32H17Z"/>
+ <path fill="#455775" d="M6 27H94V44H6ZM10 55H90V70H10Z"/>
+ <path d="M10 33H89M17 62H84" stroke="#aceaed" stroke-width="5"/>
+ <path d="M26 26V55Q33 66 40 55V38H54V46Q63 53 68 46V26" fill="#ff6925" stroke-width="3"/>
+ <path d="M33 24V48M60 27V39" stroke="#fff068" stroke-width="5"/>
+ <circle cx="77" cy="60" r="10" fill="#ffbf5e"/>
+</g>
+<g transform="translate(500)" stroke-width="6">
+ <path d="M9 12L64 21L94 50L64 79L9 88L26 51Z" fill="#ff2944"/>
+ <path d="M19 25L80 49L19 75L40 50Z" fill="#ffe529" stroke="none"/>
+ <circle cx="52" cy="50" r="14" fill="white" stroke="none"/>
+</g>
+<g transform="translate(600)" stroke-width="5">
+ <path d="M37 6H63V20L79 15L92 34L78 44V57L92 66L79 85L63 80V94H37V80L21 85L8 66L22 57V44L8 34L21 15L37 20Z" fill="#ff9935"/>
+ <circle cx="50" cy="50" r="25" fill="#e62974" stroke="#fffb99" stroke-width="7"/>
+ <circle cx="50" cy="50" r="12" fill="white" stroke="none"/>
+</g>
+<g transform="translate(700)">
+ <path d="M9 28L32 8L83 18L94 56L75 88L25 90L6 61Z" fill="#e73498" stroke-width="7"/>
+ <path d="M24 59L47 29L56 53L72 35L56 73L44 50Z" fill="#ffffa4" stroke="#fff68a" stroke-width="9"/>
+</g>
+<g transform="translate(800)">
+ <path d="M7 8L95 50L7 92L23 50Z" fill="#ff5636" stroke-width="7"/>
+ <path d="M18 29L83 50L18 71L29 50Z" fill="#ffdd3c" stroke="none"/>
+ <path d="M31 42H63V58H31Z" fill="white" stroke="none"/>
+</g>
+<g transform="translate(900)">
+ <path d="M44 67L4 30L38 44L25 7L49 38L71 4L64 40L95 22L61 68L80 80L52 73L18 84Z" fill="#ff573a" stroke-width="2"/>
+ <path d="M43 65L24 44L46 52L51 23L57 54L83 38L61 67Z" fill="#fffd82" stroke="none"/>
+</g>
+</svg>

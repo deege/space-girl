@@ -36,6 +36,8 @@ namespace SpaceGirl.Tests
             record.ticks = 16094;
             record.enemiesDefeated = 18;
             record.hitsTaken = record.rescues = 1;
+            record.grazes = 12;
+            record.recordsCollected = 4;
             record.accuracy = new WeaponAccuracy { fireFired = 12, fireHits = 8, bombsFired = 3, bombHits = 1 };
             first.Save(record);
             IRunSaveStore reopened = new EasySaveRunStore(directory);
@@ -44,7 +46,7 @@ namespace SpaceGirl.Tests
             Assert.That(StageEntry.TryRestore(saved, out var entry), Is.True);
             Assert.That((entry.Score, entry.Hearts, entry.Power, entry.ChargeKind, entry.Charges, entry.Kittens),
                 Is.EqualTo((7450, 2, 3, (PrismKind?)PrismKind.Groundwave, 2, 1)));
-            Assert.That(entry.History.Value, Is.EqualTo(new FlightStats(16094, 18, 1, 1, record.accuracy)));
+            Assert.That(entry.History.Value, Is.EqualTo(new FlightStats(16094, 18, 1, 1, record.accuracy, 12, 4)));
             reopened.Clear();
             reopened.Clear();
             Assert.That(first.Load(), Is.Null);

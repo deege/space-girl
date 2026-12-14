@@ -7,7 +7,7 @@ namespace SpaceGirl
     internal sealed class GardenClips
     {
         [Tooltip("Main menu music and shared one-shot cues. Level music is assigned on each Campaign Stage.")]
-        public AudioClip groove, shot, bomb, impact, burst, hurt, power;
+        public AudioClip groove, shot, bomb, impact, burst, hurt, power, graze;
     }
 
     /// <summary>Exposes the live audio preferences to the settings screen.</summary>
@@ -140,7 +140,8 @@ namespace SpaceGirl
                 case Cue.Hurt: clip = clips.hurt; break;
                 case Cue.Power: clip = clips.power; break;
                 case Cue.PrismCycle: case Cue.PrismRelease: clip = clips.power; break;
-                case Cue.Rescue: clip = clips.power; break;
+                case Cue.Graze: clip = clips.graze; break;
+                case Cue.Record: case Cue.Rescue: clip = clips.power; break;
                 case Cue.BossPhase: clip = clips.burst; break;
                 case Cue.Impact: case Cue.Land: case Cue.Terrain: clip = clips.impact; break;
                 default: return;

@@ -12,6 +12,7 @@ namespace SpaceGirl
         public Wave[] waves;
         public GardenPatrol[] patrols;
         public GardenIslandData[] islands;
+        public CanyonPassage passage;
         public GardenRescueData[] rescues;
         public GardenSection[] sections;
         public int kittenCap, kittenLossPerHit, kittenFireCadence;
@@ -26,7 +27,11 @@ namespace SpaceGirl
     internal sealed class Wave
     {
         public string id, enemy, attack, phaseTitle;
-        internal bool Fires => attack != "swoop";
+        internal bool Fires => attack is not ("swoop" or "rotor" or "gate");
+        // Generator arm length or vertical beam length in playfield pixels, signed for direction.
+        public int span;
+        // Nonzero X places a record at this offset from the generator on entry.
+        public int vinylX, vinylY;
         // A mounted enemy follows the named island instead of its own flight path.
         public string islandId;
         public bool boss, rooted, soloist;
@@ -78,6 +83,7 @@ namespace SpaceGirl
         public string id;
         public int tick, y, speed, width, height, bob, startX;
         public bool anchoredToRoute;
+        public bool vinyl, vinylBelow;
     }
 
     [Serializable]

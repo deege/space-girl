@@ -77,13 +77,13 @@ ROWS = [("LanternMidge", midge), ("SunSkate", skate), ("BellBloom", bell),
         ("VelvetSnaptrapRest", trap), ("VelvetSnaptrapOpen", trap)]
 
 
-def bake():
+def bake(rows=ROWS, source=SOURCE, art=ART):
     """Pack the original view boxes into square cells. GardenField restores each aspect ratio."""
     sheet = ET.Element("svg", xmlns="http://www.w3.org/2000/svg",
-                       width=str(CELL * FRAMES), height=str(CELL * len(ROWS)))
-    for row, (name, pose) in enumerate(ROWS):
+                       width=str(CELL * FRAMES), height=str(CELL * len(rows)))
+    for row, (name, pose) in enumerate(rows):
         for frame in range(FRAMES):
-            layers = ET.parse(SOURCE / f"{name}.svg").getroot()
+            layers = ET.parse(source / f"{name}.svg").getroot()
             pose(layers, tau * frame / FRAMES)
             x, y, w, h = map(float, layers.get("viewBox").split())
             layers.tag = "g"
@@ -103,7 +103,7 @@ def bake():
     with TemporaryDirectory() as folder:
         svg = Path(folder) / "EnemyPoses.svg"
         ET.ElementTree(sheet).write(svg, encoding="utf-8")
-        run(["swift", SOURCE / "export_svg.swift", svg, ART / "EnemyPoses.png"], check=True)
+        run(["swift", SOURCE / "export_svg.swift", svg, art / "EnemyPoses.png"], check=True)
 
 
 if __name__ == "__main__":

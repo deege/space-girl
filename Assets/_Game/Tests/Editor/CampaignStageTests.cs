@@ -50,6 +50,16 @@ namespace SpaceGirl.Tests
             Assert.That(floor.X, Is.GreaterThan(lip.X));
             Assert.That(floor.Y, Is.LessThan(lip.Y - 5));
             int arena = data.waves.Single(wave => wave.boss).tick;
+            var previous = route.PositionAt(0);
+            for (int tick = 30; tick <= arena; tick += 30)
+            {
+                var current = route.PositionAt(tick);
+                Assert.That(current.X, Is.GreaterThan(previous.X));
+                if (tick <= 2350) Assert.That(current.Y, Is.Zero.Within(.001f));
+                else if (tick >= 3450) Assert.That(current.Y, Is.EqualTo(-19f).Within(.001f));
+                else Assert.That(lip.Y - current.Y, Is.EqualTo(current.X - lip.X).Within(.001f));
+                previous = current;
+            }
             Assert.That(route.PositionAt(arena + 1000), Is.EqualTo(route.PositionAt(arena)));
             var beam = data.islands.Single(island => island.id == "trestle-crossbeam");
             var start = route.PositionAt(beam.tick);
@@ -59,6 +69,90 @@ namespace SpaceGirl.Tests
             Assert.That(girder.Position.X, Is.EqualTo(beam.startX - (next.X - start.X) * 100).Within(.01));
             Assert.That(girder.Position.Y, Is.EqualTo(beam.y + (next.Y - start.Y) * 100).Within(.01));
             Assert.That(girder.Position.Y, Is.InRange(0f, 720f));
+        }
+
+        /// <summary>Checks the actual shaft's tile geometry and confirms that the same lane cannot clear both bends.</summary>
+        [Test]
+        public void PressTunnelRequiresSteeringAndOpensAtBothEnds()
+        {
+            var stage = Stage("ChromeCanyon");
+            var tunnel = stage.Load().passage;
+            Assert.That(stage.scenery.pressWall.width, Is.EqualTo(CanyonPassage.Panel * 3));
+            Assert.That(tunnel.ceiling.Length, Is.EqualTo(tunnel.floor.Length));
+            for (int i = 1; i < tunnel.ceiling.Length; i++)
+            {
+                Assert.That(tunnel.floor[i] - tunnel.ceiling[i], Is.GreaterThanOrEqualTo(250));
+                Assert.That(Mathf.Abs(tunnel.ceiling[i] - tunnel.ceiling[i - 1]), Is.EqualTo(0).Or.EqualTo(CanyonPassage.Panel));
+                Assert.That(Mathf.Abs(tunnel.floor[i] - tunnel.floor[i - 1]), Is.EqualTo(0).Or.EqualTo(CanyonPassage.Panel));
+            }
+            Assert.That(tunnel.Opening(220, 2474).Y, Is.LessThan(tunnel.Opening(220, 2654).X));
+            Assert.That(tunnel.Opening(220, 2549).X, Is.EqualTo(134).Within(.01f));
+            var data = new GardenStageData { passage = tunnel, minimumTicks = 3800 };
+            var idle = new StationaryPilot();
+            var run = new GardenEncounter(data);
+            while (run.Tick < 2300) run.Step(idle);
+            Assert.That(run.Hearts, Is.EqualTo(3));
+            while (run.Tick < 2640) run.Step(idle);
+            Assert.That(run.Result.Level.HitsTaken, Is.EqualTo(2));
+            Assert.That(run.Torso.Y, Is.GreaterThan(384));
+            var pilot = Pilot().Open(stage.stageId);
+            run = new GardenEncounter(data);
+            while (run.Tick < 3750 && run.Hearts > 0) run.Step(pilot);
+            Assert.That(run.Hearts, Is.EqualTo(3));
+            Assert.That(run.Passage, Is.Null);
+        }
+
+        /// <summary>Holding into a wall stays inside for longer than damage protection. Steering away restores full control.</summary>
+        [TestCase(-1), TestCase(1)]
+        public void WallContactBlocksMovementAndCostsOneHeartPerScrape(int direction)
+        {
+            var tunnel = new CanyonPassage { ceiling = Enumerable.Repeat(200, 8).ToArray(),
+                floor = Enumerable.Repeat(520, 8).ToArray() };
+            var run = new GardenEncounter(new GardenStageData { passage = tunnel, minimumTicks = 400 });
+            var steer = new WallPilot(direction);
+            while (run.Tick < 185 && run.Hearts > 0) run.Step(steer);
+            Assert.That(run.Hearts, Is.EqualTo(2));
+            Assert.That(run.Torso.Y, Is.EqualTo(360 + direction * (160 - GardenEncounter.TorsoRadius)).Within(.01f));
+            var back = new WallPilot(-direction);
+            for (int i = 0; i < 10; i++) run.Step(back);
+            Assert.That(run.Torso.Y, Is.InRange(265f, 455f));
+            for (int i = 0; i < 15; i++) run.Step(steer);
+            Assert.That(run.Hearts, Is.EqualTo(1));
+        }
+
+        /// <summary>Checks that a descending ceiling intercepts fire from both directions.</summary>
+        [Test]
+        public void PressWallsBlockBoltsAndEnemySeeds()
+        {
+            var tunnel = new CanyonPassage { ceiling = new[] { 100, 100, 200, 300, 400, 300, 200, 100, 100 },
+                floor = Enumerable.Repeat(650, 9).ToArray() };
+            var wave = new Wave { id = "caster", attack = "lane-shot", startX = 620, y = 360, firstVolley = 1, lifetime = 120 };
+            var run = new GardenEncounter(new GardenStageData { passage = tunnel, waves = new[] { wave } });
+            var pilot = new LanePilot(false);
+            bool left = false, right = false;
+            while (run.Tick < 100)
+            {
+                run.Step(pilot);
+                foreach (var hit in run.Events.Where(e => e.Source == "shaft-wall"))
+                {
+                    left |= hit.Position.X < 400;
+                    right |= hit.Position.X > 400;
+                }
+            }
+            Assert.That(left && right, Is.True);
+            Assert.That(run.Hearts, Is.EqualTo(3));
+            Assert.That(run.Flowers, Has.Count.EqualTo(1));
+        }
+
+        private sealed class WallPilot : IFlightInput
+        {
+            private readonly int direction;
+
+            /// <summary>Holds vertical movement toward one edge of the test passage.</summary>
+            internal WallPilot(int direction) => this.direction = direction;
+
+            /// <inheritdoc/>
+            public FlightCommand ReadTick(int tick) => new FlightCommand(System.Numerics.Vector2.UnitY * direction);
         }
 
         /// <summary>Checks each route's climbs, dives, scenery and featured enemy against its actual first volley.</summary>
@@ -74,9 +168,19 @@ namespace SpaceGirl.Tests
             var data = stage.Load();
             var route = art.cameraPath.waypoints;
             var slopes = route.Skip(1).Zip(route, (next, previous) => next.position.y - previous.position.y);
-            Assert.That(slopes.Max(), Is.GreaterThan(4));
-            Assert.That(slopes.Min(), Is.LessThan(-4));
-            Assert.That(route.Skip(1).Zip(route, (next, previous) => next.position.x < previous.position.x).Any(back => back), Is.True);
+            if (directory == "ChromeCanyon")
+            {
+                Assert.That(art.enemyPoses && art.canyonParts && art.discoRig && art.dropShaft && art.generators, Is.True);
+                Assert.That(data.waves.Count(w => !string.IsNullOrEmpty(w.islandId)), Is.GreaterThanOrEqualTo(10));
+                Assert.That(data.waves.Single(w => w.enemy == "ChainWorm").health, Is.GreaterThanOrEqualTo(100));
+                Assert.That(data.patrols.Select(p => p.enemy), Does.Contain("ScrapClaw").And.Contain("JackBoot"));
+            }
+            else
+            {
+                Assert.That(slopes.Max(), Is.GreaterThan(4));
+                Assert.That(slopes.Min(), Is.LessThan(-4));
+                Assert.That(route.Skip(1).Zip(route, (next, previous) => next.position.x < previous.position.x).Any(back => back), Is.True);
+            }
             Assert.That(route.Last().tick, Is.EqualTo(data.waves.Single(w => w.boss).tick));
             Assert.That(data.patrols.Any(p => p.risePixels > 0) && data.patrols.Any(p => p.risePixels < 0), Is.True);
 
@@ -298,6 +402,118 @@ namespace SpaceGirl.Tests
             Assert.That((warning, live, 3 - run.Hearts), Is.EqualTo((48, 12, expectedHits)));
         }
 
+        /// <summary>Checks the two ends, clear lane and quarter turn against the same arm used to draw the rotor.</summary>
+        [TestCase(140), TestCase(-140)]
+        public void RotorSweepsBothSidesAndLeavesAGap(int span)
+        {
+            var rotor = new CanyonMachine(new Wave { attack = "rotor", span = span });
+            var side = new System.Numerics.Vector2(120, 0);
+            var above = new System.Numerics.Vector2(0, -120);
+            rotor.Advance(0, 0);
+            Assert.That(rotor.Touches(side, GardenEncounter.TorsoRadius), Is.True);
+            Assert.That(rotor.Touches(-side, GardenEncounter.TorsoRadius), Is.True);
+            Assert.That(rotor.Touches(above, GardenEncounter.TorsoRadius), Is.False);
+            rotor.Advance(60, 60);
+            Assert.That(rotor.Touches(side, GardenEncounter.TorsoRadius), Is.False);
+            Assert.That(rotor.Touches(above, GardenEncounter.TorsoRadius), Is.True);
+            Assert.That(rotor.Touches(above * 1.5f, GardenEncounter.TorsoRadius), Is.False);
+        }
+
+        /// <summary>Checks both gate directions, the one-second warning and the safe route past the tip.</summary>
+        [TestCase(90, 360, 1), TestCase(630, -360, 1), TestCase(90, 240, 0)]
+        public void GateHurtsOnlyInsideItsLiveColumn(int y, int span, int hits)
+        {
+            var wave = new Wave { id = "gate", attack = "gate", enemy = "Generator", startX = 220,
+                y = y, span = span, lifetime = 300 };
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { wave } });
+            var idle = new StationaryPilot();
+            while (run.Tick < 250)
+            {
+                run.Step(idle);
+                var machine = run.Flowers.Single().Machine;
+                Assert.That(machine.Charge > 0, Is.EqualTo(run.Tick >= 120 && run.Tick < 180));
+                Assert.That(machine.Live, Is.EqualTo(run.Tick >= 180 && run.Tick < 240));
+                if (run.Tick < 180) Assert.That(run.Hearts, Is.EqualTo(3));
+            }
+            Assert.That(3 - run.Hearts, Is.EqualTo(hits));
+        }
+
+        /// <summary>Holds position through the entire pass, including the warning and the live window.</summary>
+        [TestCase("lane-shot", 440, 380, 0, 50, 3)]
+        [TestCase("lane-shot", 440, 360, 0, 0, 2)]
+        [TestCase("lane-shot", 440, 390, 0, 0, 3)]
+        [TestCase("rotor", 385, 360, 140, 250, 3)]
+        [TestCase("gate", 245, 90, 360, 500, 3)]
+        [TestCase("gate", 220, 90, 360, 0, 2)]
+        [TestCase("chrome-cutter", 550, 384, 0, 500, 3)]
+        public void OnlyCleanPassesEarnOneGraze(string attack, int x, int y, int span, int points, int hearts)
+        {
+            var wave = new Wave { id = "test", attack = attack, enemy = "Generator", startX = x,
+                y = y, span = span, firstVolley = 60, lifetime = 350 };
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { wave } });
+            var idle = new StationaryPilot();
+            while (run.Tick < 300)
+            {
+                run.Step(idle);
+                if (attack == "gate" && run.Tick < 240) Assert.That(run.Score, Is.Zero);
+            }
+            Assert.That(run.Hearts, Is.EqualTo(hearts));
+            Assert.That(run.Score, Is.EqualTo(points));
+            Assert.That(run.Result.Level.Grazes, Is.EqualTo(points == 0 ? 0 : 1));
+        }
+
+        /// <summary>Every shipped stage offers exactly one complete set, including records carried by machinery.</summary>
+        [Test]
+        public void CampaignOffersFiveRecordsPerLevel()
+        {
+            foreach (var stage in Campaign())
+            {
+                var data = stage.Load();
+                int count = data.islands.Count(island => island.vinyl) + data.waves.Count(wave => wave.vinylX != 0);
+                Assert.That(count, Is.EqualTo(5), stage.title);
+            }
+        }
+
+        /// <summary>Runs the same five platforms twice to check single collection, the final bonus and clean retry.</summary>
+        [Test]
+        public void FifthRecordCompletesAlbumOncePerAttempt()
+        {
+            var stage = new GardenStageData { minimumTicks = 40, islands = Enumerable.Range(0, 5)
+                .Select(i => new GardenIslandData { id = $"record-{i}", tick = i * 5, startX = 200, y = 297,
+                    width = 80, height = 60, vinyl = true, vinylBelow = true }).ToArray() };
+            var pilot = new StationaryPilot();
+            for (int attempt = 0; attempt < 2; attempt++)
+            {
+                var run = new GardenEncounter(stage);
+                while (run.Tick < 40 && !run.Cleared)
+                {
+                    run.Step(pilot);
+                    if (run.Tick == 20) Assert.That(run.Score, Is.EqualTo(2000));
+                }
+                Assert.That(run.Result.Level.RecordsCollected, Is.EqualTo(5));
+                Assert.That(run.Score, Is.EqualTo(12500));
+                Assert.That(run.Records, Is.Empty);
+                Assert.That(run.Hearts, Is.EqualTo(3));
+            }
+        }
+
+        /// <summary>Proves the normal starter shot can disable a machine and expose its reward.</summary>
+        [TestCase("gate"), TestCase("rotor")]
+        public void DestroyingCoreClearsHazardAndDropsPrism(string attack)
+        {
+            var wave = Stage("ChromeCanyon").Load().waves.First(w => w.attack == attack);
+            wave.tick = 0;
+            wave.startX = 780;
+            wave.y = 350;
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { wave } });
+            var pilot = new LanePilot(false);
+            while (run.Tick < 175 && !run.Prism.HasValue) run.Step(pilot);
+            Assert.That(run.Flowers, Is.Empty);
+            Assert.That(run.Prism.HasValue, Is.True);
+            Assert.That(run.Score, Is.EqualTo(500));
+            Assert.That(run.Hearts, Is.EqualTo(3));
+        }
+
         /// <summary>Leaves the laser emitter alive throughout the warning and active beam.</summary>
         private sealed class StationaryPilot : IFlightInput
         {
@@ -342,7 +558,7 @@ namespace SpaceGirl.Tests
             int formation = data.waves.Single(w => w.id == "low-battery-b").tick;
             int courier = data.waves.Single(w => w.id == "cyan-courier").tick;
             var run = new GardenEncounter(data);
-            var controls = new LanePilot(bomb: false, releaseTick: formation + 80);
+            var controls = Pilot().Open("chrome-canyon");
             var defeated = new List<string>();
             bool collected = false, released = false;
             while (run.Hearts > 0 && run.Tick < formation + 220)
@@ -352,7 +568,7 @@ namespace SpaceGirl.Tests
                 {
                     if (evt.Cue == Cue.Power && evt.Source == "Groundwave" && run.Tick > courier) collected = true;
                     if (evt.Cue == Cue.PrismRelease && evt.Source == "Groundwave") released = true;
-                    if (released && evt.Cue == Cue.Burst) defeated.Add(evt.Source);
+                    if (released && evt.Cue == Cue.Burst && evt.Source.StartsWith("low-battery-")) defeated.Add(evt.Source);
                 }
             }
             Assert.That(collected && released, Is.True);
@@ -513,15 +729,13 @@ namespace SpaceGirl.Tests
         private sealed class LanePilot : IFlightInput
         {
             private readonly bool bomb;
-            private readonly int releaseTick;
             private readonly GardenEncounter dodge;
             private readonly IFlightInput approach;
 
             /// <summary>Configures the normal weapon buttons and an optional approach route and reactive boss dodge.</summary>
-            internal LanePilot(bool bomb, int releaseTick = -1, GardenEncounter dodge = null, IFlightInput approach = null)
+            internal LanePilot(bool bomb, GardenEncounter dodge = null, IFlightInput approach = null)
             {
                 this.bomb = bomb;
-                this.releaseTick = releaseTick;
                 this.dodge = dodge;
                 this.approach = approach;
             }
@@ -538,7 +752,7 @@ namespace SpaceGirl.Tests
                 }
                 else if (approach != null) return approach.ReadTick(tick);
                 return new FlightCommand(new System.Numerics.Vector2(0, y), fire: tick >= 20,
-                    bomb: bomb && tick >= 20, release: tick == releaseTick);
+                    bomb: bomb && tick >= 20);
             }
         }
 

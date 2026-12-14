@@ -235,8 +235,20 @@ namespace SpaceGirl.Tests
             var core = world.Find("Railgun center").GetComponent<SpriteRenderer>();
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Z, Key.C));
             bool beam = false, warning = false, live = false, decay = false;
+            bool climbed = false, dived = false;
             while (host.FlightTick is int tick && tick < 1400 && !decay)
             {
+                // Pass the kite formation high, then duck under the ledge guard without bombing the cutter.
+                if (!climbed && tick >= 500)
+                {
+                    InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Z, Key.UpArrow));
+                    climbed = true;
+                }
+                if (!dived && tick >= 800)
+                {
+                    InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Z, Key.DownArrow));
+                    dived = true;
+                }
                 yield return null;
                 if (!beam && tick >= 24)
                 {
@@ -366,7 +378,8 @@ namespace SpaceGirl.Tests
             bool city = track.stageId == "electric-city";
             bool released = false, dodged = false, rescued = false, sawPatrol = false;
             bool firstRailTell = false, armedRailTell = false;
-            int index = -1, gardenCapture = 0;
+            int index = -1, gardenCapture = 0, canyonCapture = 0;
+            int[] canyonTicks = { 352, 480, 612, 860, 1010, 1260, 2490, 2550, 2685, 2725, 5560, 9400, 13090 };
             int[] sectionTicks = { 600, 3800, 7100, 10800, 13150, 14100, 14700, 14930, 15150 };
             while (game.FlightTick is int tick)
             {
@@ -389,9 +402,22 @@ namespace SpaceGirl.Tests
                 if (canyon)
                 {
                     var center = camera.transform.position;
+                    if (canyonCapture < canyonTicks.Length && tick >= canyonTicks[canyonCapture])
+                        SaveFrame("Canyon-" + canyonTicks[canyonCapture++]);
                     if (!viaduct.HasValue && tick >= 2320) { viaduct = center; SaveFrame("viaduct"); }
-                    if (!shaft.HasValue && tick >= 2950) { shaft = center; SaveFrame("descent"); }
-                    if (!foundry.HasValue && tick >= 3440) { foundry = center; SaveFrame("foundry"); }
+                    if (!shaft.HasValue && tick >= 2950)
+                    {
+                        shaft = center;
+                        Assert.That(center.x + center.y, Is.EqualTo(42).Within(.02f));
+                        Assert.That(game.GetComponentsInChildren<SpriteRenderer>().Any(sprite =>
+                            sprite.enabled && sprite.sprite && sprite.sprite.name == "DropShaft" &&
+                            Mathf.Abs(Mathf.DeltaAngle(sprite.transform.eulerAngles.z, -45)) < .01f), Is.True);
+                        var walls = game.GetComponentsInChildren<SpriteRenderer>().Where(sprite =>
+                            sprite.enabled && sprite.sprite && sprite.sprite.name == "Shaft wall").ToArray();
+                        Assert.That(walls.Length, Is.GreaterThanOrEqualTo(20));
+                        SaveFrame("descent");
+                    }
+                    if (!foundry.HasValue && tick >= 3510) { foundry = center; SaveFrame("foundry"); }
                     var warden = game.transform.Find("Midnight Garden/SwitchyardWarden");
                     if (!arena.HasValue && warden) arena = center;
                     if (arena.HasValue) Assert.That(center, Is.EqualTo(arena.Value), "Camera drifted during the Warden fight.");

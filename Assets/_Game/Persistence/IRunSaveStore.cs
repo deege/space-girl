@@ -12,7 +12,7 @@ namespace SpaceGirl
         public string heroine;
         public int score, hearts, power, charges, kittens;
         public string chargeKind;
-        public long ticks, enemiesDefeated, hitsTaken, rescues;
+        public long ticks, enemiesDefeated, hitsTaken, rescues, grazes, recordsCollected;
         public bool missingHistory;
         public bool hasWeaponAccuracy;
         public WeaponAccuracy accuracy;

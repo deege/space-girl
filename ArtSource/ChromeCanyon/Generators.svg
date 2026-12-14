@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="200" viewBox="0 0 500 100" stroke="#21142e" stroke-width="4" stroke-linejoin="round">
+<title>Chrome Canyon · generator, rotor arm, beam projector, live column and warning path</title>
+<defs>
+ <linearGradient id="case" x2="0%" y2="100%"><stop stop-color="#fff1bf"/><stop offset=".29" stop-color="#e77831"/><stop offset=".45" stop-color="#873443"/><stop offset=".65" stop-color="#ffb761"/><stop offset="1" stop-color="#ad3744"/></linearGradient>
+ <linearGradient id="power" x2="0%" y2="100%"><stop stop-color="#abff86"/><stop offset=".56" stop-color="#0df79e"/><stop offset="1" stop-color="#069968"/></linearGradient>
+ <linearGradient id="beam">
+  <stop stop-color="#ff3e06" stop-opacity="0"/><stop offset=".22" stop-color="#f40620" stop-opacity=".55"/><stop offset=".31" stop-color="#fc0a24"/><stop offset=".42" stop-color="#ff972e"/><stop offset=".46" stop-color="#fff9c2"/><stop offset=".54" stop-color="#fff9c2"/><stop offset=".58" stop-color="#ff972e"/><stop offset=".69" stop-color="#fc0a24"/><stop offset=".78" stop-color="#f40620" stop-opacity=".55"/><stop offset="1" stop-color="#ff3e06" stop-opacity="0"/>
+ </linearGradient>
+ <g id="pin"><circle cy="-39" r="6" fill="#253454" stroke-width="2"/><circle cy="-39" r="3" stroke="none" fill="#95f6ff"/></g>
+</defs>
+<g transform="translate(50 50)">
+ <path fill="url(#case)" d="M-20-46H20L46-20V20L20 46H-20L-46 20V-20Z"/>
+ <circle r="37" fill="#19364c"/><circle r="31" fill="url(#power)" stroke="#97ffb5" stroke-width="2"/>
+ <use href="#pin"/><use href="#pin" transform="rotate(90)"/><use href="#pin" transform="rotate(180)"/><use href="#pin" transform="rotate(270)"/>
+ <path d="M3-25L-17 4H-3L-8 25L18-6H4L10-25Z" fill="#fffdd4" stroke-width="5"/>
+</g>
+<g transform="translate(100)">
+ <path d="M2 19H53L64 5H93L98 28V72L91 95H64L50 81H2Z" fill="#f73621" stroke-width="4"/>
+ <path d="M2 38L26 18L52 28L67 15H88L92 37V63L88 85H67L52 72L26 82L2 62Z" fill="url(#case)"/>
+ <path d="M2 30H72L83 46V54L72 70H2Z" fill="#293043"/>
+ <path d="M21 35H27L34 50L27 65H21L28 50ZM39 35H45L52 50L45 65H39L46 50ZM57 35H63L70 50L63 65H57L64 50Z" fill="#ffb933" stroke="none"/>
+ <path d="M94 22V78M64 12H88M64 88H88" stroke="#fff6ae" stroke-width="5"/>
+ <path d="M11 21H55M11 79H55" stroke="#ff7030" stroke-width="8"/>
+</g>
+<g transform="translate(200)">
+ <path d="M8 12H92L96 67L73 91H27L4 67Z" fill="url(#case)" stroke-width="6"/>
+ <path d="M15 34H85V65L67 84H33L15 65Z" fill="#2b263e"/>
+ <path d="M21 45H79L65 72H35Z" fill="#ff5630"/>
+ <path d="M34 61H66M6 55L15 75M94 55L85 75" stroke="#ffe183" stroke-width="7"/>
+</g>
+<path d="M300 0H400V100H300Z" stroke="none" fill="url(#beam)"/>
+<g transform="translate(400)" stroke="none">
+ <path d="M25 0H75V100H25Z" fill="#ffab12" opacity=".22"/>
+ <path d="M41 0V100M59 0V100" fill="none" stroke="#ffe169" stroke-width="10" stroke-dasharray="5 4"/>
+</g>
+</svg>

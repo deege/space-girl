@@ -43,7 +43,7 @@ namespace SpaceGirl.Tests
                 File.WriteAllText(path, before);
                 AssetDatabase.ImportAsset(path);
                 var timeline = AssetDatabase.LoadAssetAtPath<TextAsset>(path);
-                var line = before.Split('\n').Single(row => row.Contains($"\"{id}\""));
+                var line = before.Split('\n').Single(row => row.Contains($"\"id\": \"{id}\""));
                 var edited = line.Replace($"\"y\": {spec.y}", $"\"y\": {spec.y + 7}")
                     .Replace($"\"width\": {spec.width}", $"\"width\": {spec.width + 4}")
                     .Replace($"\"height\": {spec.height}", $"\"height\": {spec.height + 2}");

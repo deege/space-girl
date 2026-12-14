@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="200" viewBox="0 -6 120 106" stroke="#1e1431" stroke-width="4" stroke-linejoin="round">
+<title>Bass Cabinet · violet boombox with expanding cones</title>
+<g id="handle">
+ <path fill="none" stroke-width="11" d="M34 33V13H87V33"/>
+ <path fill="none" stroke="#a5deed" d="M34 28V13H87V28"/>
+ <path d="M25 29L11 8"/><circle cx="11" cy="8" r="4" fill="#ffab22" stroke-width="3"/>
+</g>
+<g id="shell">
+ <path fill="#6334a7" d="M13 26H106L114 36V83L105 91H14L6 82V34Z"/>
+ <path fill="#db68fe" d="M8 34L15 25H105L112 34Z"/>
+ <path d="M12 81H108" stroke="#ff66ab" stroke-width="5"/>
+ <path d="M19 31H37M82 31H100" stroke="#fff29a" stroke-width="5"/>
+ <path fill="#241337" d="M46 42H74V74H46Z"/>
+ <path d="M51 68V54M60 68V48M69 68V58" stroke="#46ffe1" stroke-width="5"/>
+ <path d="M46 83H74" stroke-width="5" stroke-dasharray="5 3"/>
+</g>
+<g id="leftBass"><circle cx="29" cy="60" r="19" fill="#ff4394"/><circle cx="29" cy="60" r="14" fill="#392762"/><circle cx="29" cy="60" r="8" fill="#ffd955" stroke-width="2"/><path d="M25 59L29 56" stroke="white" stroke-width="3"/></g>
+<g id="rightBass"><circle cx="91" cy="60" r="19" fill="#ff4394"/><circle cx="91" cy="60" r="14" fill="#392762"/><circle cx="91" cy="60" r="8" fill="#ffd955" stroke-width="2"/><path d="M87 59L91 56" stroke="white" stroke-width="3"/></g>
+<g id="levels"><path d="M52 47V54M60 45V48M68 47V56" stroke="#ffba48" stroke-width="5"/></g>
+</svg>

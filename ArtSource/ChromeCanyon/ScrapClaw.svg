@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="200" viewBox="0 0 120 100" stroke="#241435" stroke-width="4" stroke-linejoin="round">
+<title>Scrap Claw · two articulated salvage jaws and a hydraulic ram</title>
+<g id="ram"><path fill="#94edef" d="M68 40H109V60H68Z"/><path d="M93 40V60"/><path fill="#ff6436" d="M101 30H113V70H101Z"/></g>
+<g id="upperJaw">
+ <path fill="#fe473c" d="M77 36L53 10H27L8 39L30 29L40 35L45 27L58 43Z"/>
+ <path fill="#ffc948" stroke="none" d="M21 29L30 14H50L55 19H34Z"/>
+ <path d="M54 17L46 26M62 25L54 34" stroke-width="5"/>
+</g>
+<g id="lowerJaw">
+ <path fill="#e43735" d="M77 64L53 90H27L8 61L30 71L40 65L45 73L58 57Z"/>
+ <path fill="#ff9931" stroke="none" d="M21 71L30 86H50L55 81H34Z"/>
+ <path d="M54 83L46 74M62 75L54 66" stroke-width="5"/>
+</g>
+<g id="pivot"><path fill="#ff9425" d="M53 30H79L91 44V59L78 72H53L43 57V44Z"/><circle cx="66" cy="50" r="16" fill="#40355f"/><circle cx="61" cy="50" r="9" fill="#73fffb" stroke-width="2"/><circle cx="58" cy="47" r="3" fill="#fff" stroke="none"/></g>
+</svg>

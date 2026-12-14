@@ -21,6 +21,7 @@ namespace SpaceGirl
     {
         [Tooltip("Provisional playtest sprites, centered and sized in playfield pixels.")]
         public Sprite power;
+        [Tooltip("Spinning vinyl collectible on the optional route.")] public Sprite goldRecord;
         [Tooltip("Four charge faces share the Power Prism's 40 px footprint and collision rule.")]
         public Sprite sunburst, groundwave, starLance, spectrumBreak;
         [Tooltip("Icon shown until the kitten is rescued.")] public Sprite kitten;
@@ -423,16 +424,24 @@ namespace SpaceGirl
                 player.color = pilotInk;
             }
             BeginEffects();
+            float shaft = DrawDropShaft(run);
+            if (run.Passage != null && pressPanels[0]) DrawPressWalls(run.Passage, run.Tick - 1);
+            if (shaft < 1 && theme.lightingBpm > 0 && discoParts[0]) DrawFoundryLights(run);
             foreach (var flower in run.Flowers)
             {
                 int remaining = flower.TicksUntilVolley;
                 float tell = Mathf.Clamp01(1 - remaining / 30f);
+                if (flower.Machine != null)
+                {
+                    DrawMachine(flower);
+                    continue;
+                }
                 if (flower.Tail.Count > 0)
                 {
                     DrawWorm(flower);
                     continue;
                 }
-                if (flower.Enemy == "FlarePod")
+                if (flower.Enemy is "FlarePod" or "ForgePod")
                 {
                     DrawFlarePod(flower, tell);
                     continue;
@@ -467,6 +476,16 @@ namespace SpaceGirl
                     island.Height, 12, new Color32(230, 222, 184, 255));
                 var islandCenter = (Vector2)At(island.Position.X, island.Position.Y);
                 mark.transform.localPosition = islandCenter + PivotOffset(mark.sprite, new Vector2(island.Width, island.Height) / Ppu);
+            }
+            foreach (var record in run.Records)
+            {
+                var point = record.Position;
+                var disc = Actor(record, "Gold record", art.goldRecord, 54, 54, 19, Color.yellow);
+                disc.transform.localPosition = At(point.X, point.Y);
+                disc.transform.localRotation = Quaternion.Euler(0, 0, -run.Tick * 2);
+                float arc = run.Tick * .055f;
+                var glint = point + new Point(Mathf.Cos(arc), Mathf.Sin(arc)) * 24;
+                Layer(Fx.Twinkle, glint, 26, 26, 0, reduceFlashes ? .6f : 1, 20);
             }
             foreach (var rescue in run.Rescues)
             {
@@ -652,14 +671,15 @@ namespace SpaceGirl
         /// <summary>Moves the lights with the stage clock. Reduced flashes keeps a steady brightness.</summary>
         private void DrawDiscoLights(IGardenWorldView run)
         {
-            float beat = run.Tick * theme.lightingBpm / (60 * GardenTuning.Hz);
+            float beat = LightingBeat(run);
             float pulse = reduceFlashes ? 0 : Mathf.Cos(beat * 2 * Mathf.PI);
             var lights = Actor(theme.ribbons, "Dance floor", theme.ribbons, 1360, 720, -3, Color.white);
             lights.transform.localPosition = At(640 + 35 * Mathf.Sin(beat * .4f), 360);
             lights.color = new Color(1, 1, 1, .42f + .05f * pulse);
             var disc = Actor(theme.disc, "Disco sun", theme.disc, 282, 282, -17, Color.white);
             var center = run.CameraTravel ?? Point.Zero;
-            disc.transform.localPosition = At(555 + 115 * Mathf.Cos(center.X * .12f), 158 + center.Y * 3);
+            disc.transform.localPosition = theme.discoRig ? At(640, 114) :
+                At(555 + 115 * Mathf.Cos(center.X * .12f), 158 + center.Y * 3);
             disc.transform.localRotation = Quaternion.Euler(0, 0, -beat * 5);
             disc.color = new Color(1, 1, 1, .28f + .03f * pulse);
         }

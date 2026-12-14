@@ -7,6 +7,7 @@ namespace SpaceGirl
     internal interface IGardenWorldView
     {
         int Tick { get; }
+        CanyonPassage Passage { get; }
         Vector2 Torso { get; }
         bool Protected { get; }
         IGardenSection Section { get; }
@@ -18,6 +19,8 @@ namespace SpaceGirl
         IReadOnlyList<IFlowerView> Flowers { get; }
         IReadOnlyList<IIslandView> Islands { get; }
         IReadOnlyList<IGardenActorView> Rescues { get; }
+        IReadOnlyList<IGardenActorView> Records { get; }
+        int RecordsCollected { get; }
         IReadOnlyList<IShotView> Shots { get; }
         IReadOnlyList<PowerTrace> Powers { get; }
         int Power { get; }
@@ -40,6 +43,7 @@ namespace SpaceGirl
     internal interface IFlowerView : IGardenActorView
     {
         string Enemy { get; }
+        CanyonMachine Machine { get; }
         int Age { get; }
         IReadOnlyList<Vector2> Tail { get; }
         int TicksSinceHit { get; }

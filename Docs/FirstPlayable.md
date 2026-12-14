@@ -78,16 +78,22 @@ Ground and island plants show their seed before firing, then recoil as the petal
 | Stage | Patrol | Featured attack | Boss arrives | Enemies/min before boss |
 | --- | --- | --- | ---: | ---: |
 | Midnight Garden | Lantern Midge, Sun Skate, Bell Bloom, Vinyl Fly, Tape Wasp, Ribbon Worm | Ricochets, pollen comets, weaving pairs, arcs and echoes | 3:50 | 74.6 |
-| Chrome Canyon | Copper Hornet | Brass Beetles fire accelerating pairs around your position | 3:44 | 48.8 |
+| Chrome Canyon | Reel Runner, Scrap Claw, Jack Boot, Chain Worm | Bass Cabs fire accelerating pairs around your position | 3:44 | 96.4 |
 | The Sky Is an Ocean | Kite Eel | Velvet Jellies send two waves weaving across each other | 3:52 | 62.6 |
 | The Electric City | Arc Cicada | Neon Bats bank shots off the top and bottom once | 3:59 | 86.4 |
 | Inside the Prism | Splinter Wasp | Mirror Spiders spin six shots outward, then release them in straight lines | 4:08 | 115.9 |
 
-The four later stages use editable camera paths. Watch for bright platform rims sweeping into the playfield as the camera climbs, dives, and doubles back. The record, light beams, and dance floor are decorative. After half health the Tidekeeper, Grid Conductor, and Hollow Sun mix their stage’s featured attack into every other volley.
+The four later stages use editable camera paths. Canyon descends once. The last three stages also climb and double back. Watch for bright platform rims sweeping into the playfield. The record, light beams, and dance floor are decorative. After half health the Tidekeeper, Grid Conductor, and Hollow Sun mix their stage’s featured attack into every other volley.
 
 Before Solar Bloom, 186 shooters and 100 contact-only enemies enter Midnight Garden. On the recorded Garden route, enemies are visible 98% of the time. The longest empty stretch lasts 1.3 seconds.
 
 Solar Bloom alternates scalloped walls with paired rosettes. Follow the mint arrows through each wall, then return to the center between the rosettes. At half health the crown reverses, the gaps narrow and the rosettes grow five lobes.
+
+## Grazing and Perfect Albums
+
+Fly within 16 pixels of the damage boundary and get clear for a gold sparkle and chime. A hostile shot pays 50 points, a rotor pays 250 and a live gate or rail laser pays 500. Warnings, hits and invulnerability do not pay. Each shot or machine pays once, and each new rail volley has a fresh opportunity.
+
+Each campaign stage has five spinning gold records worth 500 points apiece. Fly the torso marker within 21 pixels to collect one. All five in a single attempt earn an extra **10,000 points** for a Perfect Album. Retry resets the set. Practice uses the same placements and keeps its results separate. In Chrome Canyon, watch the first low rotor, the descending crossbeam, the freight loft, the gate in Hot Wax Bend and the low rim at Gold Rush Express. Destroying the generator leaves its record in flight.
 
 ## From Garden to Chrome Canyon
 
@@ -95,7 +101,15 @@ Between campaign levels, the results screen compares **This level** with **Campa
 
 Results show Fire and Ground Bomb accuracy as successful discharges over total discharges. A spread or blast that damages several enemies counts as one success. Terrain impacts, Prism cycles and damage from Prisms or kittens earn no accuracy credit. A dash marks an unused weapon or an earlier save with missing counts. Practice shows only the current flight’s accuracy.
 
-Canyon opens with Rivet Skimmers in **The Chrome Cut**. **Copper Viaduct** introduces high and low rail platforms, a rescue and a fixed cyan Groundwave courier. Collect the fixed cyan Prism and keep it until both rail batteries are visible ahead in **Switchback Foundry**. Press Y on Xbox, Triangle on PlayStation, or C on keyboard. If you miss the pickup, use Ground Bomb.
+Canyon opens with Boiler Trains in **The Chrome Cut**. Flying cassette decks spin their reels. Scrap Claws snap shut and Jack Boots march through the air in trios. Watch the twin speakers of the Bass Cabs pump in time with the lights. Watch for the Chain Worm about 15 seconds in. Its whole body takes damage and stays dangerous until it breaks. Forge Pods launch arcs of sparks. Eleven of the twenty platforms carry guards. Arc Coils fire twice and Spike Presses fan out three spikes. Four guards drop Prisms, and four kitten rescues reward detours.
+
+Look for the green lightning bolt at the center of each rotor and at one end of each gate. Shoot the generator to disable the attached hazard for 500 points. It drops a cycling Prism if there isn't one already on screen. Shots pass through the arms and beams. Fly around the red blade tips or slip between sweeps. The 11 rotors turn once every four seconds, in both directions across the level.
+
+The first of 10 vertical gates appears during the descent. A dashed amber line marks the path for one second before a solid red beam fires for one second. Cross while the beam is off or fly past its far end. The machines keep a fixed 120 BPM tempo even with the decorative lights disabled.
+
+The mirror ball, sweeping beams and chase lights follow a 120 BPM stage clock. **Reduce Flashes** holds the rig steady. The amber warning strip and solid cutter beam remain active.
+
+**Copper Viaduct** introduces high and low rail platforms, a rescue and a fixed cyan Groundwave courier. Collect the fixed cyan Prism and keep it until both rail batteries are visible ahead in **Switchback Foundry**. Press Y on Xbox, Triangle on PlayStation, or C on keyboard. If you miss the pickup, use Ground Bomb.
 
 Two **Chrome Cutter** batteries teach the laser cue before the boss. A shrinking coil and dashed amber line warn you for 0.8 seconds at the battery's height. Move outside the tinted strip. The solid red-orange beam deals damage for 0.2 seconds. The scattered sparks that follow are safe to cross.
 
@@ -105,7 +119,7 @@ In **The Switchyard**, the Warden locks the same warning onto your current lane.
 
 Select `Assets/_Game/Levels/ChromeCanyon/ChromeCanyonRoute.asset` in the Project window and click **Frame route in 2D**. Drag the cyan waypoints in the Scene view. The yellow rectangle previews the 1280 × 720 playfield at the Inspector’s **Preview tick**. Edit arrival ticks under **Waypoints** at 60 ticks per second. **Landmarks** holds the decorative scenery sprites, their positions, dimensions and draw layers. One Unity unit is 100 playfield pixels.
 
-The bridge lip is at 39 seconds. The camera drops ten units into the foundry by 57.5 seconds, climbs the Brass Elevator, dives into Boogie Boiler, and rises to the Warden arena. The descent hoist and casting galleries are decorative landmarks. The pale rims identify the solid crossbeam and sill. Their entry coordinates and sizes use playfield pixels, and `anchoredToRoute` makes their collisions and sprites follow the same camera displacement. The gap is 35 pixels wider than in the initial layout. The two low batteries rise into their firing lanes on entry.
+The bridge lip is at 39 seconds. The camera travels 19 units right and 19 down at 45° through a diagonal shaft until 57.5 seconds, then travels straight through the foundry to the Warden arena. Steel presses close the ceiling and floor around the pilot. Follow the striped rims up to the first opening, dive under the next press and climb back through the laser gate. Contact costs a heart once per scrape, and the walls stop ordinary shots on both sides. The bright strips on the piston heads are solid. The descent hoist and casting galleries are decorative landmarks. The pale rims identify the solid crossbeam and sill. Their entry coordinates and sizes use playfield pixels, and `anchoredToRoute` makes their collisions and sprites follow the same camera displacement. The Canyon timeline’s `passage` profiles are ceiling and floor heights in playfield pixels, sampled every 100 pixels. Each adjacent pair must be level or differ by 100. Orange lines in the Canyon editor show the collision edges. The two low batteries rise into their firing lanes on entry.
 
 To check the turn into the shaft, open **Space Girl → Level Editor → Chrome Canyon**, scrub to frame **2680** (0:44.667), and choose **Play From Here**. Boot reconstructs the lead-in from the current asset and gives you live control at that frame. Pause → Retry goes back to the handoff. See the [editor controls](../README.md#edit-chrome-canyon).
 

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="220" viewBox="0 0 100 110" stroke="#211331" stroke-width="4" stroke-linejoin="round">
+<title>Jack Boot · walking pneumatic press in platform shoes</title>
+<g id="far">
+ <path fill="#82b6e0" d="M57 43H73V86H57Z"/><path d="M54 58H76M54 66H76"/>
+ <path fill="#ad3779" d="M50 71H78L85 94H39V82L50 80Z"/><path d="M39 90H84" stroke-width="6"/>
+</g>
+<g id="near">
+ <path fill="#adf8fa" d="M30 38H45V84H30Z"/><path d="M27 53H48M27 61H48"/>
+ <path fill="#ff4698" d="M24 66H50L54 91H9V80L24 75Z"/><path fill="#ffd65e" d="M9 85H54V95H9Z"/>
+</g>
+<g id="visor">
+ <path fill="#ff4e96" d="M14 18H74L88 34L80 56H18L10 47Z"/>
+ <path fill="#ffe280" d="M13 19L27 10H65L78 19Z"/>
+ <path fill="#382041" d="M8 27H67V46H8Z"/><path stroke="none" fill="#ffea70" d="M14 30L30 35V42H14ZM44 35L60 30V42H44Z"/>
+ <path fill="#a3f3ff" d="M72 24H88V48H72Z"/><path d="M76 32H85M76 40H85" stroke-width="3"/>
+</g>
+</svg>

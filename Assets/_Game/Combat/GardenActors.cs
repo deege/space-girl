@@ -7,6 +7,7 @@ namespace SpaceGirl
     internal sealed class Flower : IFlowerView
     {
         internal readonly Wave Wave;
+        public CanyonMachine Machine { get; }
         private readonly GardenIsland perch;
         public float? RailLaneY { get; internal set; }
         public bool RailLive => RailLaneY.HasValue && TicksSinceVolley < GardenTuning.RailLiveTicks;
@@ -17,6 +18,7 @@ namespace SpaceGirl
         private readonly Vector2[] tail;
         public IReadOnlyList<Vector2> Tail => tail;
         internal int Health, NextVolley, VolleyCount;
+        internal GrazePass Graze;
         internal int? LastVolleyAge;
         internal int? LastHitAge;
         internal float EchoAngle;
@@ -38,7 +40,8 @@ namespace SpaceGirl
         internal Flower(Wave wave, float phase, int firstVolley, GardenIsland perch)
         {
             Wave = wave;
-            tail = wave.enemy == "RibbonWorm" ? new Vector2[9] : Array.Empty<Vector2>();
+            if (wave.attack is "rotor" or "gate") Machine = new CanyonMachine(wave);
+            tail = wave.enemy is "RibbonWorm" or "ChainWorm" ? new Vector2[9] : Array.Empty<Vector2>();
             Phase = phase;
             this.perch = perch;
             Position = perch?.PlantPosition ?? new Vector2(wave.startX > 0 ? wave.startX : 1330,
@@ -71,12 +74,14 @@ namespace SpaceGirl
         }
 
         /// <summary>Retains a long enemy until its last segment leaves the playfield.</summary>
-        internal bool Departed => (tail.Length == 0 ? Position.X : tail[^1].X) < -60;
+        internal bool Departed => Machine?.Rotor == true ? Position.X < -Math.Abs(Machine.Span) - 20 :
+            (tail.Length == 0 ? Position.X : tail[^1].X) < -60;
 
         /// <summary>Advances the flower along its approach and sinusoidal flight path by one tick.</summary>
         internal void Fly()
         {
             Age++;
+            Machine?.Advance(Wave.tick + Age, Age);
             if (perch != null)
             {
                 Position = perch.PlantPosition;
@@ -155,6 +160,55 @@ namespace SpaceGirl
         internal void Fly() => Position.X -= Data.speed / (float)GardenTuning.Hz;
     }
 
+    /// <summary>Tracks one projectile, machine or live rail pulse without paying for lingering or being hit.</summary>
+    internal struct GrazePass
+    {
+        private bool entered, spent;
+
+        /// <summary>Only a clean exit pays. Contact during damage protection also disqualifies that pass.</summary>
+        internal bool ExitedSafely(bool close, bool protectedPilot)
+        {
+            if (spent || (!close && !entered)) return false;
+            if (protectedPilot) spent = true;
+            if (close)
+            {
+                entered = true;
+                return false;
+            }
+            spent = true;
+            return !protectedPilot;
+        }
+    }
+
+    /// <summary>A vinyl pickup follows its platform or coasts along the generator's lane even after a kill.</summary>
+    internal sealed class GardenRecord : IGardenActorView
+    {
+        internal readonly string Source;
+        private readonly GardenIsland platform;
+        private readonly Vector2 offset;
+        public Vector2 Position { get; private set; }
+
+        /// <summary>Tucks a record next to the moving rim, clear of the mounted enemy.</summary>
+        internal GardenRecord(GardenIsland island)
+        {
+            platform = island;
+            Source = island.Data.id;
+            offset = new Vector2(island.Width * .25f, (island.Data.vinylBelow ? 1 : -1) * (island.Height * .5f + 33));
+            Position = island.Position + offset;
+        }
+
+        /// <summary>Starts a record inside a rotor sweep or just beyond a gate.</summary>
+        internal GardenRecord(Wave wave, Vector2 start)
+        {
+            Source = wave.id;
+            Position = start + new Vector2(wave.vinylX, wave.vinylY);
+            offset = new Vector2(-wave.speed / (float)GardenTuning.Hz, 0);
+        }
+
+        /// <summary>Moves on the same tick and projection as the hazard.</summary>
+        internal void Fly() => Position = (platform?.Position ?? Position) + offset;
+    }
+
     internal enum ShotKind { Bolt, Bomb, Seed, Groundwave, Lance, KittenBolt }
     internal enum SeedPattern { Straight, Comet, Wave, Ricochet, Pinwheel, Arc }
     internal enum PrismKind { Power, Sunburst, Groundwave, StarLance, SpectrumBreak }
@@ -171,6 +225,7 @@ namespace SpaceGirl
         internal readonly string Source;
         internal Vector2 Position, Velocity;
         internal int Bounces, SpreadTicks;
+        internal GrazePass Graze;
         Vector2 IGardenActorView.Position => Position;
         Vector2 IShotView.Velocity => Velocity;
         internal readonly HashSet<Flower> HitTargets;
@@ -211,7 +266,7 @@ namespace SpaceGirl
         }
     }
 
-    internal enum Cue { Fire, Bomb, Volley, Impact, Burst, Hurt, Power, Land, Terrain, PrismCycle, PrismRelease, Rescue, Section, BossPhase }
+    internal enum Cue { Fire, Bomb, Volley, Impact, Burst, Hurt, Power, Land, Terrain, PrismCycle, PrismRelease, Rescue, Section, BossPhase, Graze, Record }
     internal readonly struct GardenEvent
     {
         internal readonly Cue Cue;

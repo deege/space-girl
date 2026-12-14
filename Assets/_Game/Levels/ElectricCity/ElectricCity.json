@@ -15,22 +15,22 @@
     {"id": "grid", "title": "The Live Grid", "tick": 14112, "landmarkY": 480, "landmarkSize": 144, "landmarkRate": 0.38, "skyRate": 0.02}
   ],
   "islands": [
-    {"id": "overhead-tram", "tick": 360, "y": 160, "width": 182, "height": 64, "speed": 137, "bob": 5},
-    {"id": "substation", "tick": 1700, "y": 544, "width": 156, "height": 74, "speed": 140, "bob": 9},
+    {"id": "overhead-tram", "vinyl": true, "tick": 360, "y": 160, "width": 182, "height": 64, "speed": 137, "bob": 5},
+    {"id": "substation", "vinyl": true, "vinylBelow": true, "tick": 1700, "y": 544, "width": 156, "height": 74, "speed": 140, "bob": 9},
     {"id": "penthouse-funk-lip", "tick": 2688, "startX": 950, "y": -98, "width": 200, "height": 72, "anchoredToRoute": true},
     {"id": "penthouse-funk-shelf", "tick": 3472, "y": 200, "width": 210, "height": 74, "speed": 185, "bob": 28},
     {"id": "penthouse-funk-counter", "tick": 4256, "y": 510, "width": 171, "height": 70, "speed": 201, "bob": 22},
     {"id": "neon-fire-escape-lip", "tick": 4928, "startX": 950, "y": 818, "width": 200, "height": 72, "anchoredToRoute": true},
-    {"id": "neon-fire-escape-shelf", "tick": 5712, "y": 527, "width": 210, "height": 74, "speed": 185, "bob": 28},
+    {"id": "neon-fire-escape-shelf", "vinyl": true, "vinylBelow": true, "tick": 5712, "y": 527, "width": 210, "height": 74, "speed": 185, "bob": 28},
     {"id": "neon-fire-escape-counter", "tick": 6496, "y": 208, "width": 171, "height": 70, "speed": 201, "bob": 22},
     {"id": "radio-freefall-lip", "tick": 7168, "startX": 950, "y": 818, "width": 200, "height": 72, "anchoredToRoute": true},
     {"id": "radio-freefall-shelf", "tick": 7952, "y": 308, "width": 210, "height": 74, "speed": 185, "bob": 28},
     {"id": "radio-freefall-counter", "tick": 8736, "y": 490, "width": 171, "height": 70, "speed": 201, "bob": 22},
     {"id": "electric-slide-lip", "tick": 9408, "startX": 950, "y": -98, "width": 200, "height": 72, "anchoredToRoute": true},
-    {"id": "electric-slide-shelf", "tick": 10192, "y": 428, "width": 210, "height": 74, "speed": 185, "bob": 28},
+    {"id": "electric-slide-shelf", "vinyl": true, "vinylBelow": true, "tick": 10192, "y": 428, "width": 210, "height": 74, "speed": 185, "bob": 28},
     {"id": "electric-slide-counter", "tick": 10976, "y": 251, "width": 171, "height": 70, "speed": 201, "bob": 22},
     {"id": "midnight-line-shelf", "tick": 12432, "y": 271, "width": 210, "height": 74, "speed": 185, "bob": 28},
-    {"id": "midnight-line-counter", "tick": 13664, "y": 524, "width": 171, "height": 70, "speed": 201, "bob": 22}
+    {"id": "midnight-line-counter", "vinyl": true, "vinylBelow": true, "tick": 13664, "y": 524, "width": 171, "height": 70, "speed": 201, "bob": 22}
   ],
   "rescues": [
     {"id": "tram-kitten", "tick": 80, "y": 430, "speed": 135},

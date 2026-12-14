@@ -69,6 +69,10 @@ save.clearFailed	Could not save this campaign clear or remove the checkpoint.
 hud.level	Level {0} · {1}
 hud.practice	Practice · {0} · {1}
 hud.score	SCORE
+hud.graze	GRAZE +{0}
+notice.record	VINYL {0}/5  +{1}
+notice.album	PERFECT ALBUM  +10,000
+results.vinyl	Grazes  {0}    •    Records  {1} / 5
 hud.hearts	HEARTS
 hud.power	POWER
 hud.kittens	KITTENS

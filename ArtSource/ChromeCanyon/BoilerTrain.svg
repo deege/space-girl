@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="180" viewBox="0 0 130 90" stroke="#201329" stroke-width="4" stroke-linejoin="round">
+<title>Boiler Train · airborne switch engine with a working coupling rod</title>
+<g id="exhaust"><path fill="#78eaff" d="M111 41L126 47L110 51L123 60L102 61Z"/></g>
+<g id="stack"><path fill="#fff1b0" d="M38 26Q23 19 36 12Q36 3 49 9Q68 2 66 15L51 19Z" stroke-width="3"/></g>
+<g id="boiler">
+ <path fill="#e8552b" d="M36 44L26 21H55L49 44ZM76 22H109V67H76Z"/>
+ <path fill="#64f7ff" d="M82 26H100V44H82Z"/>
+ <path fill="#ffe765" d="M68 14H112L118 22H68Z"/>
+ <path fill="#ff8645" d="M25 38H78V67H18V46Z"/><path fill="#3f4861" d="M40 37H70V66H40Z"/>
+ <path d="M47 39V62M61 39V62" stroke="#ffd25b" stroke-width="6"/>
+ <path fill="#ffdb49" d="M16 58H112V69H6Z"/><path fill="#f8452d" d="M8 68H35V78H5Z"/>
+ <circle cx="23" cy="47" r="11" fill="#fffad8"/><path d="M9 41L32 34" stroke-width="6"/>
+</g>
+<g id="wheels"><circle cx="43" cy="68" r="13" fill="#ffd34b"/><circle cx="84" cy="68" r="16" fill="#ffa132"/><circle cx="84" cy="68" r="9" fill="#444660"/></g>
+<g id="rod"><path d="M42 68H84" stroke-width="10" stroke-linecap="round"/><path d="M42 68H84" stroke="#b2f9f8" stroke-linecap="round" stroke-width="5"/></g>
+</svg>

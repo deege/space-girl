@@ -14,17 +14,17 @@
     {"id": "tide", "title": "The Tide Line", "tick": 13688, "landmarkY": 500, "landmarkSize": 135, "landmarkRate": 0.37, "skyRate": 0.021}
   ],
   "islands": [
-    {"id": "high-reef", "tick": 960, "y": 177, "width": 160, "height": 72, "speed": 150, "bob": 8},
-    {"id": "low-reef", "tick": 1600, "y": 553, "width": 166, "height": 70, "speed": 145, "bob": 9},
+    {"id": "high-reef", "vinyl": true, "tick": 960, "y": 177, "width": 160, "height": 72, "speed": 150, "bob": 8},
+    {"id": "low-reef", "vinyl": true, "vinylBelow": true, "tick": 1600, "y": 553, "width": 166, "height": 70, "speed": 145, "bob": 9},
     {"id": "pearl-dive-lip", "tick": 2320, "startX": 950, "y": 818, "width": 200, "height": 72, "anchoredToRoute": true},
     {"id": "pearl-dive-shelf", "tick": 3132, "y": 200, "width": 200, "height": 74, "speed": 173, "bob": 23},
     {"id": "foam-fanfare-lip", "tick": 4640, "startX": 950, "y": -98, "width": 200, "height": 72, "anchoredToRoute": true},
-    {"id": "foam-fanfare-shelf", "tick": 5452, "y": 527, "width": 200, "height": 74, "speed": 173, "bob": 23},
+    {"id": "foam-fanfare-shelf", "vinyl": true, "vinylBelow": true, "tick": 5452, "y": 527, "width": 200, "height": 74, "speed": 173, "bob": 23},
     {"id": "blue-vinyl-whirlpool-lip", "tick": 6960, "startX": 950, "y": 818, "width": 200, "height": 72, "anchoredToRoute": true},
     {"id": "blue-vinyl-whirlpool-shelf", "tick": 7772, "y": 308, "width": 200, "height": 74, "speed": 173, "bob": 23},
     {"id": "jellyfish-jive-lip", "tick": 9280, "startX": 950, "y": -98, "width": 200, "height": 72, "anchoredToRoute": true},
-    {"id": "jellyfish-jive-shelf", "tick": 10092, "y": 428, "width": 200, "height": 74, "speed": 173, "bob": 23},
-    {"id": "breakwater-boogie-shelf", "tick": 12412, "y": 271, "width": 200, "height": 74, "speed": 173, "bob": 23}
+    {"id": "jellyfish-jive-shelf", "vinyl": true, "vinylBelow": true, "tick": 10092, "y": 428, "width": 200, "height": 74, "speed": 173, "bob": 23},
+    {"id": "breakwater-boogie-shelf", "vinyl": true, "tick": 12412, "y": 271, "width": 200, "height": 74, "speed": 173, "bob": 23}
   ],
   "patrols": [
     {"id": "shoal-flight-1", "tick": 125, "spacing": 32, "speed": 248, "sway": 14, "lanes": [150, 195, 235]},

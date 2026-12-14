@@ -21,6 +21,13 @@ MonoBehaviour:
   practicePower: 2
   practicePrism: 2
   scenery:
+    enemyPoses: {fileID: 2800000, guid: a121ce65ecf34764931cabf465e0c3f9, type: 3}
+    canyonParts: {fileID: 2800000, guid: 3923e27decbd4075a930ba357b85da1b, type: 3}
+    generators: {fileID: 2800000, guid: 8b821ed0c559433eb4c05337adbc7a98, type: 3}
+    pressWall: {fileID: 2800000, guid: 9395691eb9ea4e40be1227876ded5af1, type: 3}
+    dropShaft: {fileID: 21300000, guid: 7fc660f4ac3a49a49f9379a0d5dd9cd9, type: 3}
+    discoRig: {fileID: 2800000, guid: 2a94ed704ba24df68e5e8f8c192e3ae8, type: 3}
+    patrolSize: {x: 104, y: 78}
     cameraPath: {fileID: 11400000, guid: 17433b8ed6594a4f95399c0698f66587, type: 2}
     landscape: {fileID: 21300000, guid: cba7ae6d121f4d3f952e920379d10013, type: 3}
     farHills: {fileID: 21300000, guid: 696955cc815743b0b02936814efad2c3, type: 3}

@@ -7,7 +7,7 @@ namespace SpaceGirl
 {
     internal sealed partial class GardenField
     {
-        private readonly Dictionary<Sprite, (Sprite[] frames, int period)> enemyLoops = new();
+        private readonly Dictionary<string, (Sprite[] frames, int period)> enemyLoops = new();
         private Texture2D enemySheet;
         private readonly Sprite[] gardenParts = new Sprite[10];
 
@@ -18,12 +18,40 @@ namespace SpaceGirl
             ClearEnemyPoses();
             enemySheet = theme.enemyPoses;
             if (!enemySheet) return;
+            if (theme.canyonParts)
+            {
+                SliceStrip(theme.canyonParts, gardenParts);
+                if (theme.generators) SliceStrip(theme.generators, machineParts);
+                if (theme.discoRig) SliceStrip(theme.discoRig, discoParts);
+                if (theme.pressWall)
+                {
+                    for (int i = 0; i < pressPanels.Length; i++)
+                    {
+                        var rect = new Rect(i * CanyonPassage.Panel, 0, CanyonPassage.Panel, theme.pressWall.height);
+                        pressPanels[i] = Sprite.Create(theme.pressWall, rect, Vector2.one * .5f, Ppu, 0, SpriteMeshType.FullRect);
+                        pressPanels[i].name = "Shaft wall";
+                    }
+                }
+                gardenParts[0].name = "ChainWorm";
+                gardenParts[4].name = "ForgePod";
+                gardenParts[5].name = "ForgeSpark";
+                gardenParts[6].name = "Gear";
+                gardenParts[7].name = "Volt";
+                gardenParts[8].name = "Spike";
+                gardenParts[9].name = "LaunchPlume";
+                EnemyLoop(GardenPatrol.Enemy, 0, 30, "ReelRunner");
+                EnemyLoop("ScrapClaw", 1, 32);
+                EnemyLoop("JackBoot", 2, 36);
+                EnemyLoop("BassCab", 3, 30);
+                EnemyLoop("BoilerTrain", 4, 20);
+                EnemyLoop("RailBattery", 5, 42);
+                EnemyLoop("ArcCoil", 6, 34);
+                EnemyLoop("SpikePress", 7, 38);
+                return;
+            }
             if (theme.gardenParts)
             {
-                int side = theme.gardenParts.height;
-                for (int i = 0; i < gardenParts.Length; i++)
-                    gardenParts[i] = Sprite.Create(theme.gardenParts, new Rect(i * side, 0, side, side),
-                        Vector2.one * .5f, Ppu, 0, SpriteMeshType.FullRect);
+                SliceStrip(theme.gardenParts, gardenParts);
                 gardenParts[0].name = "RibbonWorm";
                 gardenParts[4].name = "FlarePod";
                 gardenParts[5].name = "FlareSeed";
@@ -32,20 +60,28 @@ namespace SpaceGirl
                 gardenParts[8].name = "CrownThorn";
                 gardenParts[9].name = "ShootingBloom";
             }
-            EnemyLoop(theme.patrol, 0, 16);
-            EnemyLoop(theme.sunSkate, 1, 19);
-            EnemyLoop(theme.bellBloom, 2, 50);
-            EnemyLoop(theme.tapeWasp, 3, 13);
-            EnemyLoop(theme.vinylFly, 4, 26);
-            EnemyLoop(theme.flyer, 5, 36);
-            EnemyLoop(theme.turretRest, 6, 60);
-            EnemyLoop(theme.turret, 7, 60);
+            EnemyLoop(GardenPatrol.Enemy, 0, 16, "LanternMidge");
+            EnemyLoop(GardenPatrol.Skate, 1, 19);
+            EnemyLoop(GardenPatrol.Bell, 2, 50);
+            EnemyLoop(GardenPatrol.Tape, 3, 13);
+            EnemyLoop(GardenPatrol.Vinyl, 4, 26);
+            EnemyLoop("PetalPunk", 5, 36);
+            EnemyLoop("VelvetSnaptrapRest", 6, 60);
+            EnemyLoop("VelvetSnaptrapOpen", 7, 60);
+        }
+
+        /// <summary>Splits a stage strip into its square cells once on entry.</summary>
+        private static void SliceStrip(Texture2D sheet, Sprite[] parts)
+        {
+            int side = sheet.height;
+            for (int i = 0; i < parts.Length; i++)
+                parts[i] = Sprite.Create(sheet, new Rect(i * side, 0, side, side),
+                    Vector2.one * .5f, Ppu, 0, SpriteMeshType.FullRect);
         }
 
         /// <summary>Slices one padded row once per stage, keeping the body centered through each stroke.</summary>
-        private void EnemyLoop(Sprite source, int row, int period)
+        private void EnemyLoop(string key, int row, int period, string spriteName = null)
         {
-            if (!source) return;
             const int border = 4;
             var frames = new Sprite[12];
             int cell = enemySheet.width / frames.Length;
@@ -55,18 +91,25 @@ namespace SpaceGirl
             {
                 var rect = new Rect(i * cell + border, y, size, size);
                 frames[i] = Sprite.Create(enemySheet, rect, Vector2.one * .5f, Ppu, 0, SpriteMeshType.FullRect);
-                frames[i].name = source.name;
+                frames[i].name = spriteName ?? key;
             }
-            enemyLoops.Add(source, (frames, period));
+            enemyLoops.Add(key, (frames, period));
         }
 
-        /// <summary>Releases runtime sprites when leaving the Garden or closing the field.</summary>
+        /// <summary>Releases runtime sprites when changing stages or closing the field.</summary>
         private void ClearEnemyPoses()
         {
             foreach (var loop in enemyLoops.Values)
                 foreach (var frame in loop.frames) Object.Destroy(frame);
             enemyLoops.Clear();
             foreach (var part in gardenParts) Object.Destroy(part);
+            foreach (var part in machineParts) Object.Destroy(part);
+            System.Array.Clear(machineParts, 0, machineParts.Length);
+            foreach (var part in discoParts) Object.Destroy(part);
+            foreach (var panel in pressPanels) Object.Destroy(panel);
+            System.Array.Clear(pressPanels, 0, pressPanels.Length);
+            System.Array.Clear(gardenParts, 0, gardenParts.Length);
+            System.Array.Clear(discoParts, 0, discoParts.Length);
         }
 
         /// <summary>Turns each plate along the same curve used for contact and tapers the last links.</summary>
@@ -104,13 +147,22 @@ namespace SpaceGirl
                 GardenPatrol.Tape => (100, 76),
                 GardenPatrol.Enemy when theme.patrolSize.x > 0 && theme.patrolSize.y > 0 =>
                     (theme.patrolSize.x, theme.patrolSize.y),
+                "ScrapClaw" => (99, 82),
+                "JackBoot" => (75, 83),
+                "BoilerTrain" => (108, 75),
+                "BassCab" => (114, 95),
+                "RailBattery" => (117, 109),
+                "ArcCoil" or "SpikePress" => (98, 98),
                 "PetalPunk" => (78, 74),
                 "VelvetSnaptrap" => (108, 120),
                 "EchoBud" => (92, 118),
                 "ThornCrown" => (122, 118),
                 _ => flower.Rooted ? (93, 104) : flower.Soloist ? (76, 72) : (60, 57)
             };
-            if (sprite && enemyLoops.TryGetValue(sprite, out var loop))
+            string key = theme.gardenParts && flower.Rooted
+                ? (sprite == theme.turretRest ? "VelvetSnaptrapRest" : "VelvetSnaptrapOpen")
+                : flower.Enemy;
+            if (enemyLoops.TryGetValue(key, out var loop))
                 sprite = loop.frames[flower.Age % loop.period * loop.frames.Length / loop.period];
             mark.sprite = sprite ? sprite : square;
             Size(mark, width, height, flower.Rooted ? 1 : 1 + tell * .12f);
@@ -128,7 +180,7 @@ namespace SpaceGirl
             }
             float kick = Mathf.Clamp01(1 - flower.TicksSinceHit / 12f);
             mark.color = HitTint(normal, flower.TicksSinceHit, 9);
-            if (flower.Rooted && GroundSeed(flower.Enemy))
+            if (flower.Rooted && !flower.RailLaneY.HasValue && GroundSeed(flower.Enemy))
                 ShootPlant(mark, flower, tell);
             float tilt = flower.Rooted ? 0 : 13 * tell;
             if (vinyl) tilt += 22 * Mathf.Sin(flower.Position.Y * .02f);
@@ -407,9 +459,11 @@ namespace SpaceGirl
             var (debris, chip) = hit.Enemy switch
             {
                 "PetalPunk" or "VelvetSnaptrap" or "ThornCrown" or "FlarePod" or GardenPatrol.Bell => (Fx.Petals, Fx.Petal),
+                "ScrapClaw" or "ChainWorm" or "ForgePod" => (Fx.Vinyl, Fx.Gold),
+                "Generator" or "ArcCoil" or "SpikePress" or "JackBoot" => (Fx.Tape, Fx.PrismChip),
                 "RibbonWorm" => (Fx.Petals, Fx.Ribbon),
                 "EchoBud" => (Fx.Petals, Fx.Ribbon),
-                GardenPatrol.Vinyl or "BrassBeetle" or "RivetSkimmer" => (Fx.Vinyl, Fx.Groove),
+                GardenPatrol.Vinyl or "BassCab" or "BoilerTrain" => (Fx.Vinyl, Fx.Groove),
                 GardenPatrol.Tape or "RailBattery" or "SwitchDrone" => (Fx.Tape, Fx.Ribbon),
                 "NeonBat" or "CoilTurret" => (Fx.Bass, Fx.Groove),
                 "RibbonRay" or "VelvetJelly" => (Fx.Lava, Fx.Ribbon),
@@ -480,6 +534,14 @@ namespace SpaceGirl
                     break;
                 case Cue.PrismCycle:
                     Burst(Fx.Twinkle, point, tick, 8, 64);
+                    break;
+                case Cue.Graze:
+                    Burst(Fx.Twinkle, point - new Point(14, 20), tick, 11, 42);
+                    Scatter(Fx.Gold, point, tick, 4, 55);
+                    break;
+                case Cue.Record:
+                    Burst(Fx.Spectrum, point, tick, 18, 138);
+                    Scatter(Fx.Gold, point, tick, 9, 100);
                     break;
                 case Cue.Rescue:
                 case Cue.Power:

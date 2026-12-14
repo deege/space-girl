@@ -26,7 +26,7 @@ namespace SpaceGirl
     {
         public string runId, stageId, difficulty;
         public int score;
-        public long ticks, enemiesDefeated, hitsTaken, rescues;
+        public long ticks, enemiesDefeated, hitsTaken, rescues, grazes, recordsCollected;
         public bool hasWeaponAccuracy;
         public WeaponAccuracy accuracy;
     }
@@ -47,6 +47,7 @@ namespace SpaceGirl
             if (clear == null || !Guid.TryParseExact(clear.runId, "N", out _) ||
                 string.IsNullOrEmpty(clear.stageId) || string.IsNullOrEmpty(clear.difficulty) ||
                 clear.score < 0 || clear.ticks <= 0 || clear.enemiesDefeated < 0 || clear.hitsTaken < 0 || clear.rescues < 0 ||
+                clear.grazes < 0 || clear.recordsCollected < 0 ||
                 (clear.hasWeaponAccuracy && !clear.accuracy.IsValid()))
                 throw new ArgumentException("Invalid campaign clear.", nameof(clear));
             if (clears.Exists(item => item.runId == clear.runId && item.stageId == clear.stageId)) return false;

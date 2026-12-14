@@ -472,6 +472,7 @@ namespace SpaceGirl
                     runId = campaignIdentity.Id, stageId = campaign[stageIndex].stageId, difficulty = difficulty.ToString(),
                     score = result.ScoreEarned, ticks = result.Level.Ticks, enemiesDefeated = result.Level.EnemiesDefeated,
                     hitsTaken = result.Level.HitsTaken, rescues = result.Level.Rescues,
+                    grazes = result.Level.Grazes, recordsCollected = result.Level.RecordsCollected,
                     hasWeaponAccuracy = result.Level.Accuracy.HasValue, accuracy = result.Level.Accuracy.GetValueOrDefault()
                 }, next);
             if (next != null) SaveStore.Save(next);

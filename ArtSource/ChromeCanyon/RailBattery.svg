@@ -1,7 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="84" height="88" viewBox="0 0 84 88">
-<path d="M6 69l13-20h45l14 20v11H6z" fill="#657987" stroke="#25343e" stroke-width="4"/>
-  <path d="M16 44l12-15h30l11 16-5 17H22z" fill="#c98b60" stroke="#25343e" stroke-width="4"/>
-  <path d="M28 39L7 21l6-9 32 21z" fill="#adc1c7" stroke="#293e48" stroke-width="4"/>
-  <circle cx="45" cy="43" r="8" fill="#344750"/><circle cx="43" cy="41" r="4" fill="#b9ffdf"/>
-  <path d="M14 71h55" stroke="#d7c6a6" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="208" viewBox="-5 -2 120 108" stroke="#1f172e" stroke-width="4" stroke-linejoin="round">
+<title>Rail battery · low caterpillar chassis, copper elevation gear</title>
+<g id="bogies">
+ <rect x="13" y="71" width="91" height="27" rx="13" fill="#543451" stroke-width="6"/>
+ <path d="M22 84H96" stroke="#adcee2" stroke-width="12" stroke-dasharray="10 6"/>
+</g>
+<g id="tread"><path d="M35 96H94" stroke-dasharray="8 6" stroke-width="5" stroke="#a7aeac"/></g>
+<g id="barrel">
+ <path fill="#9fbad3" d="M14 29H66V47H14Z"/><path d="M25 35H61" stroke="#effff3"/>
+ <path fill="#ffab36" d="M5 24H23V52H5Z"/><path d="M7 32V45" stroke="#fc4144" stroke-width="6"/>
+ <path fill="#f55e27" d="M47 11H79L96 28V55H42V23Z"/>
+ <path d="M52 17H73L82 24H49Z" stroke="none" fill="#ffdb62"/>
+ <path d="M63 31H89L81 42H61Z" fill="#56eaff"/>
+</g>
+<g id="chassis">
+ <path fill="#697588" d="M30 50H89L104 73H15Z"/><path d="M32 63H88" stroke="#ffd455" stroke-width="10"/>
+ <path d="M35 68L43 57M52 68L60 57M69 68L77 57" stroke-width="6"/>
+ <circle cx="52" cy="44" r="12" fill="#ffbf34"/><circle cx="52" cy="44" r="5" fill="#45365d"/>
+</g>
 </svg>

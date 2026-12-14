@@ -7,6 +7,8 @@ namespace SpaceGirl
     {
         [SerializeField, Tooltip("Sunset Vinyl tabs, counter icons and Prism symbols from the 12 × 3 tile sheet.")]
         private Texture2D sunsetVinyl;
+        private Text grazeAward, vinylCount;
+        private int grazeUntil, lastRecords = -1;
         private RawImage[] heartSlots, powerSlots, kittenSlots;
         private RawImage prismSymbol, leftRibbon, rightRibbon, kittenTab;
         internal TouchFlight Touch { get; } = new();
@@ -71,6 +73,9 @@ namespace SpaceGirl
             shadow.effectDistance = new Vector2(0, -2);
             Tile(top, "Glint", 4, 2, .5f, -120);
             Tile(top, "Glint", 4, 2, .5f, 120);
+            grazeAward = BonusLabel(top, "Graze", -343, 111);
+            Tile(top, "Records", 3, 2, 1, -271, 32);
+            vinylCount = BonusLabel(top, "Album progress", -232, 44);
             Caption(hearts, 1, -161, 86, RecordCarousel.Cream);
             heartSlots = Slots(hearts, 0, 31);
 
@@ -96,6 +101,17 @@ namespace SpaceGirl
             notice.rectTransform.offsetMin = new Vector2(545, -13);
             notice.rectTransform.offsetMax = new Vector2(-250 - margin, 13);
             boss.fontStyle = FontStyle.BoldAndItalic;
+        }
+
+        /// <summary>Fits record progress and temporary graze points between the score and health at maximum scale.</summary>
+        private Text BonusLabel(Transform parent, string label, int x, int width)
+        {
+            var counter = new GameObject(label, typeof(RectTransform)).AddComponent<Text>();
+            counter.rectTransform.SetParent(parent, false);
+            counter.font = score.font;
+            counter.raycastTarget = false;
+            Caption(counter, 1, x, width, RecordCarousel.Gold, 17);
+            return counter;
         }
 
         /// <summary>Shortens the ribbons symmetrically before they reach the kitten tab.</summary>

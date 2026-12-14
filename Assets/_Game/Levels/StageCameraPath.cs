@@ -21,6 +21,7 @@ namespace SpaceGirl
             public string label;
             [Min(0), Tooltip("Arrival on the stage clock, in ticks at 60 Hz.")] public int tick;
             [Tooltip("Camera center in Unity units, relative to the Boot camera. Positive Y is up.")] public Vector2 position;
+            [Tooltip("Travel in a straight line at constant speed from the previous waypoint.")] public bool linear;
         }
 
         [Serializable]
@@ -42,7 +43,7 @@ namespace SpaceGirl
             return new Point(position.x, position.y);
         }
 
-        /// <summary>Interpolates with a continuous velocity at bends and eases to rest at the final waypoint.</summary>
+        /// <summary>Interpolates authored straight legs or smooth curves and eases to rest at the final waypoint.</summary>
         internal Vector2 Sample(int tick)
         {
             if (waypoints.Length == 0) return Vector2.zero;
@@ -53,6 +54,7 @@ namespace SpaceGirl
                 var a = waypoints[end - 1];
                 float duration = b.tick - a.tick;
                 float t = Mathf.Clamp01((tick - a.tick) / duration);
+                if (b.linear) return Vector2.Lerp(a.position, b.position, t);
                 float u = 1 - t;
                 return (u * u * (1 + 2 * t)) * a.position + (t * t * (3 - 2 * t)) * b.position +
                     (duration * u * t) * (u * Tangent(end - 1) - t * Tangent(end));

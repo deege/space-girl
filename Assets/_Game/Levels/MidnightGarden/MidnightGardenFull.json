@@ -11,18 +11,18 @@
     { "id": "clearing", "title": "Solar Bloom Clearing", "tick": 13200, "landmarkY": 600, "landmarkSize": 120, "skyRate": 0.01, "landmarkRate": 0.12 }
   ],
   "islands": [
-    { "id": "planter-intro", "tick": 3120, "y": 208, "speed": 125, "width": 170, "height": 95, "bob": 13 },
+    { "id": "planter-intro", "vinyl": true, "tick": 3120, "y": 208, "speed": 125, "width": 170, "height": 95, "bob": 13 },
     { "id": "planter-split", "tick": 3820, "y": 386, "speed": 135, "width": 175, "height": 96, "bob": 14 },
     { "id": "planter-with-petals", "tick": 4390, "y": 510, "speed": 135, "width": 180, "height": 100, "bob": 18 },
     { "id": "cream-ledge", "tick": 5664, "y": 328, "speed": 140, "width": 195, "height": 96, "bob": 10 },
-    { "id": "canopy-high", "tick": 6150, "y": 165, "speed": 140, "width": 190, "height": 110, "bob": 10 },
+    { "id": "canopy-high", "vinyl": true, "tick": 6150, "y": 165, "speed": 140, "width": 190, "height": 110, "bob": 10 },
     { "id": "canopy-step", "tick": 6650, "y": 454, "speed": 150, "width": 190, "height": 100, "bob": 13 },
     { "id": "canopy-center", "tick": 7240, "y": 380, "speed": 132, "width": 196, "height": 116, "bob": 12 },
     { "id": "canopy-arch", "tick": 7990, "y": 293, "speed": 145, "width": 185, "height": 108, "bob": 15 },
-    { "id": "canopy-low", "tick": 8510, "y": 570, "speed": 145, "width": 190, "height": 105, "bob": 14 },
-    { "id": "fissure-high", "tick": 9940, "y": 195, "speed": 155, "width": 175, "height": 95, "bob": 18 },
+    { "id": "canopy-low", "vinyl": true, "vinylBelow": true, "tick": 8510, "y": 570, "speed": 145, "width": 190, "height": 105, "bob": 14 },
+    { "id": "fissure-high", "vinyl": true, "tick": 9940, "y": 195, "speed": 155, "width": 175, "height": 95, "bob": 18 },
     { "id": "mint-ledge", "tick": 10884, "y": 440, "speed": 150, "width": 205, "height": 104, "bob": 12 },
-    { "id": "fissure-low", "tick": 11060, "y": 535, "speed": 150, "width": 185, "height": 105, "bob": 14 },
+    { "id": "fissure-low", "vinyl": true, "vinylBelow": true, "tick": 11060, "y": 535, "speed": 150, "width": 185, "height": 105, "bob": 14 },
     { "id": "fissure-gate", "tick": 12100, "y": 345, "speed": 160, "width": 200, "height": 110, "bob": 18 }
   ],
   "rescues": [

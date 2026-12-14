@@ -100,7 +100,13 @@ namespace SpaceGirl.Tests
             string path = Application.isEditor ? "Tools/Playtests/Campaign.json" :
                 Path.Combine(Application.streamingAssetsPath, "Campaign.json");
             var track = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(path)).stages.Single(s => s.stageId == "chrome-canyon");
-            yield return FlyWithGamepad(Game.GetComponent<GardenGame>(), track, true);
+            float previousInterval = Time.captureDeltaTime;
+            try
+            {
+                Time.captureFramerate = GardenTuning.Hz;
+                yield return FlyWithGamepad(Game.GetComponent<GardenGame>(), track, true);
+            }
+            finally { Time.captureDeltaTime = previousInterval; }
             yield return ViewEndStats("Victory");
             Assert.That(Label("kicker").text, Is.EqualTo("PRACTICE CLEAR · NORMAL"));
             Assert.That(Label("levelStats").text, Does.Contain("This level"));

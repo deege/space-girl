@@ -8,10 +8,10 @@ namespace SpaceGirl
         /// <summary>Uses the firing plant's silhouette for both the growing seed and its entire flight.</summary>
         private Sprite GroundSeed(string source) => source switch
         {
-            "FlarePod" => gardenParts[5],
-            "VelvetSnaptrap" => gardenParts[6],
-            "EchoBud" => gardenParts[7],
-            "ThornCrown" => gardenParts[8],
+            "FlarePod" or "ForgePod" => gardenParts[5],
+            "VelvetSnaptrap" or "RailBattery" => gardenParts[6],
+            "EchoBud" or "ArcCoil" => gardenParts[7],
+            "ThornCrown" or "SpikePress" => gardenParts[8],
             _ => null
         };
 
@@ -38,7 +38,7 @@ namespace SpaceGirl
         private void ShootPlant(SpriteRenderer plant, IFlowerView flower, float tell)
         {
             int elapsed = flower.TicksSinceVolley;
-            if (flower.Enemy == "EchoBud")
+            if (flower.Enemy is "EchoBud" or "ArcCoil")
             {
                 if (elapsed >= 24) elapsed -= 24;
                 else tell = Mathf.Clamp01((elapsed - 12) / 12f);
@@ -59,7 +59,7 @@ namespace SpaceGirl
                 float open = Mathf.SmoothStep(0, 1, tell);
                 int span = Mathf.RoundToInt(10 + 62 * open);
                 Layer(gardenParts[9], mouth + new Point(0, 7), span, span, 0, new Color(1, 1, 1, open), 13);
-                bool triple = flower.Enemy == "FlarePod";
+                bool triple = flower.Enemy is "FlarePod" or "ForgePod";
                 int count = triple ? 3 : 1;
                 int size = Mathf.RoundToInt(7 + (triple ? 22 : 27) * open);
                 for (int i = 0; i < count; i++)
@@ -69,7 +69,7 @@ namespace SpaceGirl
                     Layer(GroundSeed(flower.Enemy), point, size, size, 115 - side * 24, Color.white, 14);
                 }
             }
-            int duration = flower.Enemy == "FlarePod" ? 25 : 17;
+            int duration = flower.Enemy is "FlarePod" or "ForgePod" ? 25 : 17;
             if (elapsed >= duration) return;
             float age = elapsed / (float)duration;
             int width = Mathf.RoundToInt(70 + 82 * age);
@@ -83,7 +83,7 @@ namespace SpaceGirl
             mark.transform.localPosition = At(shot.Position.X, shot.Position.Y);
             float angle = -Mathf.Atan2(shot.Velocity.Y, shot.Velocity.X) * Mathf.Rad2Deg;
             float age = shot.TravelTicks;
-            bool ring = shot.GroundSource == "VelvetSnaptrap";
+            bool ring = shot.GroundSource is "VelvetSnaptrap" or "RailBattery";
             if (ring) angle += age * 7;
             mark.transform.localRotation = Quaternion.Euler(0, 0, angle);
             int size = ring ? 22 : shot.Pattern == SeedPattern.Comet ? 33 : 29;

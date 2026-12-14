@@ -8,6 +8,7 @@ namespace SpaceGirl
     internal static class GardenTuning
     {
         internal const int Hz = 60;
+        internal const int AlbumSize = 5, GrazeWidth = 16;
         internal const int RailChargeTicks = 48, RailLiveTicks = 12, RailHalfHeight = 11;
         internal const int MaxPower = 3, ChargeCap = 2;
         internal const int FireCadence = 9, BombCadence = 28;
@@ -39,6 +40,12 @@ namespace SpaceGirl
         private readonly float volleyIntervalScale;
         private int defeated, hitsTaken, collectedRescues;
         private int dischargeCount;
+        private int grazes;
+        private bool touchingWall;
+        public CanyonPassage Passage { get; private set; }
+        public int RecordsCollected { get; private set; }
+        public IReadOnlyList<IGardenActorView> Records { get; }
+        private readonly List<GardenRecord> records = new();
         private WeaponAccuracy accuracy;
         public Heroine Heroine { get; }
         private readonly HashSet<int> prismContacts = new();
@@ -79,11 +86,12 @@ namespace SpaceGirl
             Powers = powers.AsReadOnly();
             Islands = islands.AsReadOnly();
             Rescues = rescues.AsReadOnly();
+            Records = records.AsReadOnly();
             timeline = stage.OpenTimeline();
             middleRate = Math.Max(.35f, stage.sections is { Length: > 0 } ? stage.sections[0].landmarkRate : .4f);
         }
 
-        public StageResult Result => new StageResult(this, entrance, new FlightStats(Tick, defeated, hitsTaken, collectedRescues, accuracy));
+        public StageResult Result => new StageResult(this, entrance, new FlightStats(Tick, defeated, hitsTaken, collectedRescues, accuracy, grazes, RecordsCollected));
         public IGardenWorldView World => this;
         public IReadOnlyList<IFlowerView> Flowers { get; }
         public IReadOnlyList<IShotView> Shots { get; }
@@ -165,6 +173,10 @@ namespace SpaceGirl
             AdvanceScenery();
             Torso = Vector2.Clamp(Torso + command.Movement * (FlightSpeed / GardenTuning.Hz),
                 new Vector2(64, 33), new Vector2(1237, 686));
+            Passage = stage.passage?.ceiling is { Length: > 1 } path &&
+                stage.passage.Left(Tick) <= 1400 && stage.passage.Left(Tick) + (path.Length - 1) * CanyonPassage.Panel >= -100
+                ? stage.passage : null;
+            if (Passage != null) ConstrainPilot();
             FireWeapons(command);
             MoveIslands();
             MoveFlowers();
@@ -173,6 +185,7 @@ namespace SpaceGirl
             MoveShots();
             MovePrism();
             MoveRescues();
+            MoveRecords();
             Cleared = Hearts > 0 && Tick >= stage.minimumTicks - 1 && timeline.Finished && flowers.Count == 0 &&
                 !shots.Exists(s => s.Kind == ShotKind.Seed) && !Prism.HasValue && !powers.Exists(p => p.Star);
             Tick++;
@@ -204,6 +217,7 @@ namespace SpaceGirl
                     ?? throw new InvalidOperationException($"Missing island {wave.islandId} for {wave.id}.");
             var flower = new Flower(wave, phase, VolleyInterval(wave.firstVolley), perch);
             flowers.Add(flower);
+            if (wave.vinylX != 0) records.Add(new GardenRecord(wave, flower.Position));
             WaveSpawned?.Invoke(flower);
         }
 
@@ -211,7 +225,12 @@ namespace SpaceGirl
         private int VolleyInterval(int ticks) => (int)Math.Round(ticks * volleyIntervalScale);
 
         /// <inheritdoc/>
-        void IGardenSpawns.Spawn(GardenIslandData island) => islands.Add(new GardenIsland(island, CameraTravel));
+        void IGardenSpawns.Spawn(GardenIslandData island)
+        {
+            var platform = new GardenIsland(island, CameraTravel);
+            islands.Add(platform);
+            if (island.vinyl) records.Add(new GardenRecord(platform));
+        }
 
         /// <inheritdoc/>
         void IGardenSpawns.Spawn(GardenRescueData rescue) => rescues.Add(new GardenRescue(rescue));
@@ -373,13 +392,27 @@ namespace SpaceGirl
             foreach (var flower in flowers)
             {
                 flower.Fly();
-                if (flower.Touches(Torso, flower.Radius + TorsoRadius))
+                if (Passage != null && string.IsNullOrEmpty(flower.Wave.islandId))
+                {
+                    var gap = Passage.Opening(flower.Position.X, Tick, flower.Radius + 13);
+                    flower.Position.Y = Math.Clamp(flower.Position.Y, gap.X, gap.Y);
+                }
+                if (flower.Touches(Torso, flower.Radius + TorsoRadius) ||
+                    flower.Machine?.Touches(Torso - flower.Position, TorsoRadius) == true)
                     Hurt(flower.Wave.id);
+                if (flower.Machine is CanyonMachine machine)
+                    Graze(ref flower.Graze, machine.Touches(Torso - flower.Position, TorsoRadius + GardenTuning.GrazeWidth),
+                        machine.Rotor ? 250 : 500, flower.Wave.id);
                 bool cutter = flower.Wave.attack == "chrome-cutter";
                 bool rail = cutter || flower.Wave.attack == "rail-salvo";
                 if (rail && flower.TicksUntilVolley == GardenTuning.RailChargeTicks)
                     flower.RailLaneY = cutter ? flower.Position.Y : Torso.Y;
-                if (rail && flower.TicksSinceVolley == GardenTuning.RailLiveTicks) flower.RailLaneY = null;
+                if (rail && flower.TicksSinceVolley == GardenTuning.RailLiveTicks)
+                {
+                    Graze(ref flower.Graze, false, 500, flower.Wave.id);
+                    flower.Graze = default;
+                    flower.RailLaneY = null;
+                }
                 if (flower.Wave.attack == "pollen" && flower.TicksSinceVolley == 22)
                     PollenComets(flower);
                 // Repeat the original bearing so one deliberate dodge clears both beats.
@@ -466,9 +499,25 @@ namespace SpaceGirl
         /// <summary>Checks the torso against the horizontal strip the emitter marked before firing.</summary>
         private void HitRail(Flower warden)
         {
-            if (warden.RailLaneY is float y && Torso.X - TorsoRadius <= warden.RailMuzzleX &&
-                Math.Abs(Torso.Y - y) <= GardenTuning.RailHalfHeight + TorsoRadius)
-                Hurt(warden.Wave.id);
+            if (warden.RailLaneY is not float y) return;
+            bool inFront = Torso.X - TorsoRadius <= warden.RailMuzzleX;
+            float clearance = Math.Abs(Torso.Y - y) - GardenTuning.RailHalfHeight - TorsoRadius;
+            if (inFront && clearance <= 0) Hurt(warden.Wave.id);
+            Graze(ref warden.Graze, inFront && clearance <= GardenTuning.GrazeWidth, 500, warden.Wave.id);
+        }
+
+        /// <summary>Keep steering available along the wall, even during protection. Charge once per continuous scrape.</summary>
+        private void ConstrainPilot()
+        {
+            var gap = Passage.Opening(Torso.X, Tick, TorsoRadius);
+            float y = Math.Clamp(Torso.Y, gap.X, gap.Y);
+            if (Torso.Y != y)
+            {
+                Torso = new Vector2(Torso.X, y);
+                if (!touchingWall) Hurt(y == gap.X ? "shaft-ceiling" : "shaft-floor");
+                touchingWall = true;
+            }
+            else if (y > gap.X + 3 && y < gap.Y - 3) touchingWall = false;
         }
 
         /// <summary>Advances islands and applies damage on entry into a continuous torso overlap.</summary>
@@ -485,6 +534,24 @@ namespace SpaceGirl
             islands.RemoveAll(island => island.Position.X < -island.Data.width);
         }
 
+        /// <summary>Award each record once. Completing the five-record set adds the Perfect Album bonus.</summary>
+        private void MoveRecords()
+        {
+            for (int i = records.Count - 1; i >= 0; i--)
+            {
+                var record = records[i];
+                record.Fly();
+                if (Hearts > 0 && Overlaps(record.Position, Torso, 21))
+                {
+                    int award = 500 + (++RecordsCollected == GardenTuning.AlbumSize ? 10000 : 0);
+                    Score += award;
+                    events.Add(new GardenEvent(Cue.Record, record.Position, record.Source, award));
+                    records.RemoveAt(i);
+                }
+                else if (record.Position.X < -40) records.RemoveAt(i);
+            }
+        }
+
         /// <summary>Moves kitten pickups, awards collected rescues, and removes passing pickups.</summary>
         private void MoveRescues()
         {
@@ -492,6 +559,11 @@ namespace SpaceGirl
             {
                 var rescue = rescues[index];
                 rescue.Fly();
+                if (Passage != null)
+                {
+                    var gap = Passage.Opening(rescue.Position.X, Tick, 24);
+                    rescue.Position.Y = Math.Clamp(rescue.Data.y, gap.X, gap.Y);
+                }
                 if (Overlaps(rescue.Position, Torso, 31))
                 {
                     int award = 0;
@@ -682,6 +754,15 @@ namespace SpaceGirl
         {
             if (shot.Kind == ShotKind.Groundwave) return false;
             float radius = shot.Kind == ShotKind.Bomb ? 8 : shot.Kind == ShotKind.Seed ? 6 : 5;
+            if (Passage != null)
+            {
+                var gap = Passage.Opening(shot.Position.X, Tick, radius);
+                if (shot.Position.Y < gap.X || shot.Position.Y > gap.Y)
+                {
+                    CueAt(shot.Kind == ShotKind.Bomb ? Cue.Land : Cue.Terrain, shot.Position, "shaft-wall");
+                    return true;
+                }
+            }
             foreach (var island in islands)
             {
                 if (Math.Abs(island.Position.X - shot.Position.X) >= island.Data.width / 2f - 10 + radius ||
@@ -715,7 +796,12 @@ namespace SpaceGirl
         {
             if (shot.Kind == ShotKind.Seed)
             {
-                if (!Overlaps(shot.Position, Torso, TorsoRadius + 6)) return false;
+                if (!Overlaps(shot.Position, Torso, TorsoRadius + 6))
+                {
+                    Graze(ref shot.Graze, Overlaps(shot.Position, Torso, TorsoRadius + 6 + GardenTuning.GrazeWidth),
+                        50, shot.Source);
+                    return false;
+                }
                 Hurt(shot.Source);
                 return true;
             }
@@ -763,8 +849,9 @@ namespace SpaceGirl
                 return;
             }
             defeated++;
-            Score += flower.Boss ? 5000 : flower.Enemy == "RibbonWorm" ? 500 : flower.Rooted ? 250 : 100;
-            if (flower.Wave.prism)
+            Score += flower.Boss ? 5000 : flower.Tail.Count > 0 || flower.Machine != null ? 500 : flower.Rooted ? 250 : 100;
+            // Optional machinery rewards must never replace an uncollected courier Prism.
+            if (flower.Wave.prism && (flower.Machine == null || !Prism.HasValue))
             {
                 Prism = flower.Position;
                 PrismColor = Enum.TryParse(flower.Wave.prismColor, true, out PrismKind kind)
@@ -782,6 +869,11 @@ namespace SpaceGirl
         {
             if (!Prism.HasValue) return;
             var position = Prism.Value - new Vector2(2.7f, 0);
+            if (Passage != null)
+            {
+                var gap = Passage.Opening(position.X, Tick, 24);
+                position.Y = Math.Clamp(position.Y, gap.X, gap.Y);
+            }
             if (Overlaps(position, Torso, 27))
             {
                 if (PrismColor == PrismKind.Power)
@@ -811,6 +903,15 @@ namespace SpaceGirl
             Kittens = Math.Max(0, Kittens - stage.kittenLossPerHit);
             protectedUntil = Tick + 100;
             CueAt(Cue.Hurt, Torso, source);
+        }
+
+        /// <summary>Resolve a single safe pass after leaving the near-miss band or when a live beam ends.</summary>
+        private void Graze(ref GrazePass pass, bool close, int award, string source)
+        {
+            if (!pass.ExitedSafely(close, Protected || Hearts == 0)) return;
+            grazes++;
+            Score += award;
+            events.Add(new GardenEvent(Cue.Graze, Torso, source, award));
         }
 
         /// <summary>Tests circular contact against an inclusive combined radius in playfield pixels.</summary>
