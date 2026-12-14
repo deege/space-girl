@@ -44,12 +44,13 @@ namespace SpaceGirl
         public Shader flightInk;
 
         /// <summary>Matches each path to a silhouette while supporting scenes with only the standard seed.</summary>
-        internal Sprite Seed(SeedPattern pattern)
+        internal Sprite Seed(SeedPattern pattern, Sprite electricSpark = null)
         {
             var sprite = pattern switch
             {
                 SeedPattern.Comet => comet,
                 SeedPattern.Wave => ripple,
+                SeedPattern.Spark => electricSpark ? electricSpark : ripple,
                 SeedPattern.Ricochet => ricochet,
                 SeedPattern.Pinwheel => pinwheel,
                 _ => seed
@@ -514,7 +515,8 @@ namespace SpaceGirl
                 bool kittenShot = shot.Kind == ShotKind.KittenBolt;
                 var mark = Actor(shot, seed ? "Seed" : bomb ? "Ground Bomb" : wave ? "Groundwave" :
                     lance ? "Star Lance" : kittenShot ? "Kitten bolt" : "Bolt",
-                    seed ? art.Seed(shot.Pattern) : bomb ? art.bomb : art.bolt, seed ? 14 : bomb ? 16 : wave ? 48 : lance ? 68 : kittenShot ? 13 : 23,
+                    seed ? art.Seed(shot.Pattern, theme.electricSpark) : bomb ? art.bomb : art.bolt,
+                    seed ? 14 : bomb ? 16 : wave ? 48 : lance ? 68 : kittenShot ? 13 : 23,
                     seed ? 14 : bomb ? 12 : wave ? 10 : lance ? 7 : 5, seed ? 32 : 25, Color.white);
                 mark.transform.localPosition = At(shot.Position.X, shot.Position.Y);
                 if (shot.Pattern != SeedPattern.Straight)

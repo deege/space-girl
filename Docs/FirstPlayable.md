@@ -79,7 +79,7 @@ Ground and island plants show their seed before firing, then recoil as the petal
 | --- | --- | --- | ---: | ---: | ---: |
 | Midnight Garden | Lantern Midge, Sun Skate, Bell Bloom, Vinyl Fly, Tape Wasp, Ribbon Worm | Ricochets, pollen comets, weaving pairs, arcs and echoes | 3:50 | 77.7 | 51.7 |
 | Chrome Canyon | Reel Runner, Scrap Claw, Jack Boot, Chain Worm | Bass Cabs fire accelerating pairs around your position | 3:44 | 96.4 | 61.6 |
-| The Sky Is an Ocean | Kite Eel | Velvet Jellies aim weaving pairs across your flight path | 3:52 | 77.6 | 77.6 |
+| The Sky Is an Ocean | Fish schools, crustaceans, sharks, eels and sea cucumbers | Electric Eels and Velvet Jellies aim weaving pairs across your flight path | 3:52 | 87.4 | 79.1 |
 | The Electric City | Arc Cicada | Neon Bats bank shots off the top and bottom once | 3:59 | 95.9 | 95.9 |
 | Inside the Prism | Splinter Wasp | Mirror Spiders spin six shots outward, then release them in straight lines | 4:08 | 124.7 | 124.7 |
 
@@ -129,7 +129,19 @@ To check the turn into the shaft, open **Space Girl → Level Editor → Chrome 
 
 ## The Sky Is an Ocean
 
-Collect the violet spear in **Violet Shoal**, then line up your firing hand with the row of ribbon rays. With two or more rays on your firing line, press your Prism Release binding to pierce the formation. **Drifting Reef** offers another charge and a differently placed row. During the Tidekeeper Ray fight, fly through the moving opening in each curtain of shots. The gap narrows at half health. Defeating the Ray saves the City entrance and opens the Ocean results.
+Collect the violet spear in **Violet Shoal**, then line up your firing hand with the row of Ribbon Rays. With two or more rays on your firing line, press your Prism Release binding to pierce the formation. **Drifting Reef** offers another charge and a second row of rays. Clownfish fire straight ahead like the Kite Eels. Sun Angelfish follow with ripples.
+
+In **Pearl Dive**, sidestep the Sailfish’s aimed shots and save a Star Lance for the four Hammerheads swimming single file below center. Blue arcs crawl along each Electric Eel. The two pink sparks it fires weave across your position at launch. Move off that line before the pair crosses again. Cuttlefish trail a moving band of color across their backs and fire ripples straight down their lanes.
+
+In **Foam Fanfare**, Snap Crabs spread out from the middle and fire forked volleys. Rock Lobsters repeat their shot along the same line. In **Blue Vinyl Whirlpool**, Sun Angelfish dive from above as the camera doubles back, then rise from below as it moves forward. Neon Tetras aim weaving pairs, and Star Puffers fire fans with an accelerating center shot.
+
+In **Jellyfish Jive**, dodge the upper jelly’s aimed volley, then watch for ripples from below. **Breakwater Boogie** sends vertical lines of Reef Sharks with a wide gap that shifts between formations. Follow the opening into **The Tide Line**, where the Tidekeeper Ray fires denser curtains of shots. The gap narrows at half health. Defeating the Ray saves the City entrance and opens the Ocean results.
+
+Six reef guards ride the shelves. A Snap Crab lifts both claws before firing a forked pair. At the first guarded reef, bomb the crab from above or slip underneath for the record. A Garden Eel rises from its burrow to aim a single shot, then ducks back down. A Giant Clam opens to fire five slow pearls. Its closed shell deflects ordinary forward fire and kitten shots. Time your fire for the exposed pearl or drop two Ground Bombs through its armor.
+
+Eight beds of four Sea Cucumbers crawl along the bottom. They hurt on contact and never fire. A single well-placed Ground Bomb can destroy one. Groundwave can sweep the whole bed.
+
+After editing the animated enemy drawings, run `python3 ArtSource/SkyOcean/ocean_poses.py` on macOS to rebuild `EnemyPoses.png`. Keep the row order in `SkyOcean.asset` aligned with the exporter. Each row specifies the enemy ID, cycle length in ticks and display size in pixels. The shelf guards use frames 0–6 to open in sync with their volley and reverse those frames to close.
 
 ## The Electric City
 

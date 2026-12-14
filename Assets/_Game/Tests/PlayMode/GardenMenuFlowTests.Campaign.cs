@@ -212,6 +212,51 @@ namespace SpaceGirl.Tests
             Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo("Main Menu"));
         }
 
+        /// <summary>Checks the Ocean swim and reef rows, lightning shots and pearl fans through Boot.</summary>
+        [UnityTest, Timeout(360000)]
+        public IEnumerator OceanSchoolsAndElectricEels()
+        {
+            slot.Current = StageEntry.Practice(2, PrismKind.StarLance).Checkpoint("sky-ocean");
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            yield return PadChoose("Continue");
+            var stage = Resources.FindObjectsOfTypeAll<CampaignStage>().Single(s => s.stageId == "sky-ocean");
+            var art = stage.scenery;
+            var rows = art.enemyRows.Select(row => row.enemy).ToArray();
+            var seen = new HashSet<string>();
+            bool spark = false, pearl = false;
+            var world = Game.transform.Find("Midnight Garden");
+            string path = Application.isEditor ? "Tools/Playtests/Campaign.json" :
+                Path.Combine(Application.streamingAssetsPath, "Campaign.json");
+            var track = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(path)).stages.Single(s => s.stageId == stage.stageId);
+            var game = Game.GetComponent<GardenGame>();
+            var flight = FlyWithGamepad(game, track, false);
+            float previousInterval = Time.captureDeltaTime;
+            try
+            {
+                Time.captureFramerate = GardenTuning.Hz;
+                while (flight.MoveNext())
+                {
+                    if (game.FlightTick % 30 == 0)
+                        foreach (var mark in world.GetComponentsInChildren<SpriteRenderer>())
+                        {
+                            if (!mark.enabled || !mark.sprite) continue;
+                            if (mark.name == "Seed" && mark.sprite == art.electricSpark) spark = true;
+                            if (mark.name == "Seed" && mark.sprite == art.pearl) pearl = true;
+                            if (mark.sprite.texture != art.enemyPoses || !seen.Add(mark.name)) continue;
+                            int row = (int)((art.enemyPoses.height - mark.sprite.rect.center.y) / (art.enemyPoses.width / 12));
+                            Assert.That(rows[row], Is.EqualTo(mark.name));
+                        }
+                    yield return flight.Current;
+                }
+            }
+            finally { Time.captureDeltaTime = previousInterval; }
+            Assert.That(seen, Is.EquivalentTo(rows));
+            Assert.That(spark, Is.True);
+            Assert.That(pearl, Is.True);
+            Assert.That(slot.Current.stageId, Is.EqualTo("electric-city"));
+        }
+
         /// <summary>Checks the friendly beam, battery warning, live strip and harmless fragments through Boot.</summary>
         [UnityTest]
         public IEnumerator ChromeCutterTelegraphsBeforeFiring()

@@ -36,6 +36,15 @@ namespace SpaceGirl
     [Serializable]
     internal sealed class StageArt
     {
+        /// <summary>One twelve-frame swim or flight cycle in the stage's pose sheet.</summary>
+        [Serializable]
+        internal struct EnemyPoseRow
+        {
+            [Tooltip("Enemy ID from the stage timeline.")] public string enemy;
+            [Min(1), Tooltip("Duration of a complete cycle in simulation ticks.")] public int period;
+            [Tooltip("Display width and height in playfield pixels.")] public Vector2Int size;
+        }
+
         [Tooltip("Optional timed camera route with world-space scenery.")] public StageCameraPath cameraPath;
         [Tooltip("Backdrop and optional sky used behind complete panoramas.")] public Sprite landscape, sky;
         [Tooltip("Repeating far, middle, and ground scenery strips.")] public Sprite farHills, midCanopy, groundEdge;
@@ -48,6 +57,10 @@ namespace SpaceGirl
         [Tooltip("Light enemy that flies in staggered patrols and fires along its lane.")] public Sprite patrol;
         [Tooltip("Stage animation sheet with twelve poses per enemy row.")]
         public Texture2D enemyPoses;
+        [Tooltip("Named rows from top to bottom. Leave empty for the Garden and Canyon sheets.")]
+        public EnemyPoseRow[] enemyRows;
+        [Tooltip("Paired lightning shots from the Electric Eel.")] public Sprite electricSpark;
+        [Tooltip("Slow fan fired from an open Giant Clam.")] public Sprite pearl;
         [Tooltip("Ribbon Worm, Flare Pod, four ground seeds and the launch petals from GardenParts.svg.")]
         public Texture2D gardenParts;
         [Tooltip("Chain Worm, Forge Pod, mechanical shots and launch plume from CanyonParts.svg.")]

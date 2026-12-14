@@ -35,6 +35,52 @@ MonoBehaviour:
     island: {fileID: 21300000, guid: 7f6942d8b0d140c7b21f997d862f0ab9, type: 3}
     distantPlanter: {fileID: 21300000, guid: 694ec74954e14d69a7156a67dc02161c, type: 3}
     patrol: {fileID: 21300000, guid: 9829707e6ee140efafba0701d26a416c, type: 3}
+    enemyPoses: {fileID: 2800000, guid: bc098eeeac3f499f93643f0e02a24d63, type: 3}
+    enemyRows:
+    - enemy: SnapCrab
+      period: 36
+      size: {x: 76, y: 58}
+    - enemy: RockLobster
+      period: 34
+      size: {x: 92, y: 60}
+    - enemy: Clownfish
+      period: 22
+      size: {x: 68, y: 48}
+    - enemy: SunAngelfish
+      period: 32
+      size: {x: 54, y: 62}
+    - enemy: StarPuffer
+      period: 44
+      size: {x: 64, y: 58}
+    - enemy: NeonTetra
+      period: 18
+      size: {x: 72, y: 42}
+    - enemy: Sailfish
+      period: 24
+      size: {x: 88, y: 52}
+    - enemy: ReefShark
+      period: 33
+      size: {x: 94, y: 56}
+    - enemy: Hammerhead
+      period: 42
+      size: {x: 88, y: 62}
+    - enemy: ElectricEel
+      period: 29
+      size: {x: 105, y: 68}
+    - enemy: Cuttlefish
+      period: 42
+      size: {x: 86, y: 60}
+    - enemy: GardenEel
+      period: 60
+      size: {x: 84, y: 112}
+    - enemy: GiantClam
+      period: 60
+      size: {x: 112, y: 104}
+    - enemy: SeaCucumber
+      period: 51
+      size: {x: 78, y: 52}
+    electricSpark: {fileID: 21300000, guid: 712bde6e9f1846b6a1290b4330ce6552, type: 3}
+    pearl: {fileID: 21300000, guid: 8fdc4860a1e04a31be349b77d5dad403, type: 3}
     flyer: {fileID: 21300000, guid: 323627899ac24f1aae71b342f4586ec5, type: 3}
     boss: {fileID: 21300000, guid: 807091f34b0a454c9a0ea5961be632a7, type: 3}
     soloist: {fileID: 21300000, guid: 30cf93001c054f70996f630f766ed037, type: 3}

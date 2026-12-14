@@ -648,6 +648,57 @@ namespace SpaceGirl.Tests
             Assert.That(defeated, Is.EquivalentTo(new[] { "pearl-1", "pearl-2", "pearl-3" }));
         }
 
+        /// <summary>Checks the number of shots and the Garden Eel's head travel relative to a bobbing shelf.</summary>
+        [TestCase("SnapCrab", 2, 0)]
+        [TestCase("GardenEel", 1, 44)]
+        [TestCase("GiantClam", 5, 0)]
+        public void ReefGuardOpensFiresAndSettles(string enemy, int count, int rise)
+        {
+            var stage = Stage("SkyOcean").Load();
+            var guard = stage.waves.First(w => w.enemy == enemy && !string.IsNullOrEmpty(w.islandId));
+            var shelf = stage.islands.Single(i => i.id == guard.islandId);
+            shelf.tick = guard.tick = 0;
+            var run = new GardenEncounter(new GardenStageData { islands = new[] { shelf }, waves = new[] { guard } });
+            var idle = new StationaryPilot();
+            run.Step(idle);
+            float start = run.Flowers.Single().Position.Y - run.Islands.Single().Position.Y;
+            while (run.Tick < guard.firstVolley) run.Step(idle);
+            Assert.That(run.Flowers.Single().Position.Y - run.Islands.Single().Position.Y, Is.EqualTo(start - rise).Within(.01f));
+            Assert.That(run.Shots.Count(s => s.GroundSource == enemy), Is.EqualTo(count));
+            while (run.Tick < guard.firstVolley + 48) run.Step(idle);
+            Assert.That(run.Flowers.Single().Position.Y - run.Islands.Single().Position.Y, Is.EqualTo(start).Within(.01f));
+        }
+
+        /// <summary>Ordinary fire bounces off the closed shell, then destroys the clam during its opening.</summary>
+        [Test]
+        public void ClamShieldsThePearlBetweenVolleys()
+        {
+            var clam = Stage("SkyOcean").Load().waves.First(w => w.enemy == "GiantClam");
+            clam.tick = 0;
+            var shelf = new GardenIslandData { id = clam.islandId, startX = 740, y = 425, width = 200, height = 74 };
+            var run = new GardenEncounter(new GardenStageData { islands = new[] { shelf }, waves = new[] { clam } });
+            var pilot = new LanePilot(false);
+            while (run.Tick < clam.firstVolley - 20 && !run.Cleared) run.Step(pilot);
+            Assert.That(run.Flowers.Single().TicksSinceHit, Is.EqualTo(int.MaxValue));
+            while (run.Tick < clam.firstVolley + 45 && !run.Cleared) run.Step(pilot);
+            Assert.That(run.Flowers, Is.Empty);
+            Assert.That(run.Score, Is.EqualTo(250));
+        }
+
+        /// <summary>Sea cucumbers are contact-only targets within reach of the starter ground bomb.</summary>
+        [Test]
+        public void GroundBombClearsACucumberBed()
+        {
+            var bed = Stage("SkyOcean").Load().patrols.First(p => p.enemy == "SeaCucumber");
+            bed.tick = 0;
+            Assert.That(bed.Members().All(w => w.rooted && !w.Fires), Is.True);
+            var run = new GardenEncounter(new GardenStageData { patrols = new[] { bed } });
+            var pilot = new LanePilot(true);
+            while (!run.Cleared && run.Tick < 720) run.Step(pilot);
+            Assert.That(run.Result.Level.EnemiesDefeated, Is.EqualTo(bed.lanes.Length));
+            Assert.That(run.Result.Level.Accuracy.Value.bombHits, Is.Positive);
+        }
+
         /// <summary>Clears the Ocean with starter fire, missed pickups and no Prism release.</summary>
         [Test]
         public void SkyOceanCanClearWithoutPrisms()

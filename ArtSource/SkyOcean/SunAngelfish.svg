@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="96" viewBox="0 0 84 96" stroke="#291939" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path id="tail" fill="#ff8b46" d="M52 44L78 28Q73 47 78 64L52 54Z"/>
+  <g id="sails" fill="#ffba37">
+    <path d="M23 32Q31 11 65 5Q49 19 55 41L55 57Q48 74 65 91Q33 85 22 61Z"/>
+    <path d="M36 31L50 15M37 67L50 81" stroke="#fff595" stroke-width="4"/>
+  </g>
+  <path d="M5 49L20 32 39 21Q53 24 64 46L51 66 37 73 18 61Z" fill="#ffec61"/>
+  <path fill="#5635a1" stroke="none" d="M25 31L36 25Q25 45 33 68L22 61Q17 47 25 31ZM43 25L53 33Q49 45 55 56L45 67Q35 49 43 25Z"/>
+  <path id="fin" d="M31 46L51 43 43 57Q33 55 31 46Z" fill="#ff8b46" stroke-width="3"/>
+  <circle cx="17" cy="45" r="5.8" fill="#fff9df" stroke-width="3"/>
+  <circle cx="15" cy="44" r="2.8" stroke="none" fill="#261736"/>
+  <path d="M13 54l4-1" stroke-width="3"/>
+</svg>

@@ -27,7 +27,7 @@ namespace SpaceGirl
     internal sealed class Wave
     {
         public string id, enemy, attack, phaseTitle;
-        internal bool Fires => attack is not ("swoop" or "rotor" or "gate");
+        internal bool Fires => attack is not ("swoop" or "rotor" or "gate" or "contact");
         // Generator arm length or vertical beam length in playfield pixels, signed for direction.
         public int span;
         // Nonzero X places a record at this offset from the generator on entry.
@@ -52,6 +52,7 @@ namespace SpaceGirl
         internal const string Vinyl = "VinylFly", Tape = "TapeWasp";
         internal const string Skate = "SunSkate", Bell = "BellBloom";
         public string id, enemy;
+        public bool rooted;
         public int tick, spacing, speed, sway;
         // A signed offset brings the formation in from above or below its destination lanes.
         public int startX, risePixels, riseTicks;
@@ -66,6 +67,7 @@ namespace SpaceGirl
                 yield return new Wave
                 {
                     id = $"{id}-{index + 1}", enemy = string.IsNullOrEmpty(enemy) ? Enemy : enemy,
+                    rooted = rooted,
                     attack = string.IsNullOrEmpty(attack) ? "lane-shot" : attack,
                     tick = tick + index * spacing, y = lanes[index], speed = speed, sway = sway,
                     startX = startX, risePixels = risePixels, riseTicks = riseTicks,

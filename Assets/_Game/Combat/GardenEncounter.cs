@@ -451,6 +451,11 @@ namespace SpaceGirl
                     }
                 }
                 else if (flower.Wave.attack == "tide-wall") TideVolley(flower);
+                else if (flower.Wave.attack == "pearl-fan")
+                {
+                    for (int pearl = -2; pearl <= 2; pearl++)
+                        Seed(flower, angle + pearl * .26f, 170);
+                }
                 else if (flower.Wave.attack == "diamond-bloom") DiamondVolley(flower);
                 else if (flower.Wave.attack == "split-coil") CoilVolley(flower);
                 else if (flower.Wave.attack == "comet") CometVolley(flower, angle);
@@ -631,9 +636,10 @@ namespace SpaceGirl
         {
             var drift = heading * 248;
             var swing = new Vector2(heading.Y, -heading.X) * 148;
+            var pattern = flower.Enemy == "ElectricEel" ? SeedPattern.Spark : SeedPattern.Wave;
             for (int side = -1; side <= 1; side += 2)
                 shots.Add(new Shot(ShotKind.Seed, flower.Position, drift, 1, flower.Wave.id)
-                    { Pattern = SeedPattern.Wave, WaveDrift = drift, WaveSwing = swing * side });
+                    { Pattern = pattern, WaveDrift = drift, WaveSwing = swing * side });
         }
 
         /// <summary>Banks a pair off opposite rims of the playfield, once each.</summary>
@@ -848,6 +854,12 @@ namespace SpaceGirl
                 float radius = flower.Radius + (landed ? 55 : 5);
                 if (shot.Kind == ShotKind.Groundwave) radius += 26;
                 if (!flower.Touches(shot.Position, radius)) continue;
+                if (flower.Enemy == "GiantClam" && ReefPose.Opening(flower) < .5f &&
+                    shot.Kind is ShotKind.Bolt or ShotKind.KittenBolt)
+                {
+                    CueAt(Cue.Terrain, shot.Position, flower.Wave.id);
+                    return true;
+                }
                 Damage(flower, shot.Damage, landed ? flower.Position : shot.Position);
                 if (shot.DischargeId != 0 && successfulDischarges.Add(shot.DischargeId))
                 {

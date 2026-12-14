@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="76" viewBox="0 0 128 76" stroke="#241738" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path id="tail" d="M91 43L122 21 114 43 122 62 91 49Z" fill="#75b8ff"/>
+  <g id="sail">
+    <path d="M39 36L52 6 60 14 72 8 75 18 88 15 86 26 98 28 91 43Z" fill="#5c5af6"/>
+    <path d="M51 32L55 17M62 32L69 18M73 34L81 23" stroke="#66f5ff" stroke-width="4"/>
+  </g>
+  <path d="M5 46L37 36Q63 21 91 39L106 43 99 50Q64 66 33 51Z" fill="#53dbe9"/>
+  <path d="M34 46Q65 39 100 47Q64 62 37 50Z" fill="#fff4c7" stroke="none"/>
+  <path id="fin" fill="#5b60ee" d="M55 45L86 63 65 61Z" stroke-width="3"/>
+  <path d="M38 37L53 35Q48 49 38 37Z" fill="#fff6b1" stroke-width="3"/>
+  <path d="M45 37v2M68 36l-3 4m13-2l-3 3" stroke-width="3"/>
+</svg>

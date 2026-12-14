@@ -12,6 +12,7 @@ namespace SpaceGirl
             "VelvetSnaptrap" or "RailBattery" => gardenParts[6],
             "EchoBud" or "ArcCoil" => gardenParts[7],
             "ThornCrown" or "SpikePress" => gardenParts[8],
+            "GiantClam" => theme.pearl,
             _ => null
         };
 
@@ -83,6 +84,11 @@ namespace SpaceGirl
             mark.transform.localPosition = At(shot.Position.X, shot.Position.Y);
             float angle = -Mathf.Atan2(shot.Velocity.Y, shot.Velocity.X) * Mathf.Rad2Deg;
             float age = shot.TravelTicks;
+            if (shot.GroundSource == "GiantClam")
+            {
+                Size(mark, 22, 22);
+                return;
+            }
             bool ring = shot.GroundSource is "VelvetSnaptrap" or "RailBattery";
             if (ring) angle += age * 7;
             mark.transform.localRotation = Quaternion.Euler(0, 0, angle);

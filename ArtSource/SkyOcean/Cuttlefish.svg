@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="84" viewBox="-3 -2 126 88" stroke="#27163e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path id="skirt" fill="#61f5cf" d="M47 30Q47 7 65 16Q77 4 91 17Q114 14 114 42Q114 70 91 67Q77 80 65 68Q47 77 47 54Z"/>
+  <path fill="#c64ed1" d="M42 29Q83 7 111 42Q83 77 42 55Z"/>
+  <path fill="#ff94aa" stroke="none" d="M53 35Q85 19 106 42Q85 54 55 49Z"/>
+  <g id="stripes" fill="none" stroke="#fff9ad" stroke-width="5">
+    <path d="M66 26Q76 41 66 55"/><path d="M79 28Q89 41 79 54"/><path d="M92 33Q100 41 92 49"/>
+  </g>
+  <g id="arms" fill="none">
+    <g stroke-width="12"><path d="M39 36Q23 35 20 24T9 21"/><path d="M38 43Q19 54 10 41"/><path d="M41 49Q28 51 23 64T10 63"/></g>
+    <g stroke="#ff849e" stroke-width="5"><path d="M39 36Q23 35 20 24T9 21"/><path d="M38 43Q19 54 10 41"/><path d="M41 49Q28 51 23 64T10 63"/></g>
+  </g>
+  <path fill="#ff769b" d="M29 44Q30 20 48 21Q67 23 63 46Q61 60 47 61Q30 60 29 44Z"/>
+  <ellipse cx="44" cy="39" rx="14" ry="13" fill="#fff4ac"/>
+  <path d="M33 37L38 43 43 37 49 42 55 35" fill="none" stroke-width="5"/>
+  <path d="M41 55l7 1" stroke="#fff4ac" stroke-width="3"/>
+</svg>

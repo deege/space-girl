@@ -4,6 +4,17 @@ using System.Numerics;
 
 namespace SpaceGirl
 {
+    /// <summary>Keeps reef hit locations, shell protection and the animated windup on the same tick.</summary>
+    internal static class ReefPose
+    {
+        /// <summary>Open over half a second, hold through the shot, then settle back into the reef.</summary>
+        internal static float Opening(IFlowerView enemy) => Math.Clamp(Math.Max(
+            1 - enemy.TicksUntilVolley / 30f, (48 - enemy.TicksSinceVolley) / 24f), 0, 1);
+
+        /// <summary>Tracks the Garden Eel's head relative to its fixed burrow, in playfield pixels.</summary>
+        internal static float HeadOffset(IFlowerView enemy) => 22 - 44 * Opening(enemy);
+    }
+
     internal sealed class Flower : IFlowerView
     {
         internal readonly Wave Wave;
@@ -47,7 +58,8 @@ namespace SpaceGirl
         public int TicksUntilVolley => NextVolley - Age;
         public int TicksSinceVolley => LastVolleyAge.HasValue ? Age - LastVolleyAge.Value : int.MaxValue;
         public bool Solar => Wave.attack == "solar-fan";
-        public int Radius => Solar ? (InSecondPhase ? 202 : 182) : Boss ? 86 : Rooted ? 34 : 22;
+        public int Radius => Solar ? (InSecondPhase ? 202 : 182) : Boss ? 86 :
+            Enemy == "GardenEel" ? 17 : Enemy == "SeaCucumber" ? 21 : Rooted ? 34 : 22;
         public int? SolarGap => Solar && VolleyCount % 2 == 0 ? (VolleyCount % 4 == 0 ? 274 : 446) : (int?)null;
         internal int MaxHealth { get; }
 
@@ -100,6 +112,7 @@ namespace SpaceGirl
             if (Perch != null)
             {
                 Position = Perch.PlantPosition;
+                if (Enemy == "GardenEel") Position.Y += ReefPose.HeadOffset(this);
                 return;
             }
             Position.X -= Wave.speed / (float)GardenTuning.Hz;
@@ -230,7 +243,7 @@ namespace SpaceGirl
     }
 
     internal enum ShotKind { Bolt, Bomb, Seed, Groundwave, Lance, KittenBolt }
-    internal enum SeedPattern { Straight, Comet, Wave, Ricochet, Pinwheel, Arc }
+    internal enum SeedPattern { Straight, Comet, Wave, Ricochet, Pinwheel, Arc, Spark }
     internal enum PrismKind { Power, Sunburst, Groundwave, StarLance, SpectrumBreak }
 
     internal sealed class Shot : IShotView
@@ -283,7 +296,7 @@ namespace SpaceGirl
             if (Pattern == SeedPattern.Arc) Velocity.Y += 360f * ticks / GardenTuning.Hz;
             else if (Pattern == SeedPattern.Comet && TravelTicks <= 54)
                 Velocity *= 1 + .016f * ticks;
-            else if (Pattern == SeedPattern.Wave)
+            else if (Pattern is SeedPattern.Wave or SeedPattern.Spark)
                 Velocity = WaveDrift + WaveSwing * (float)Math.Cos(TravelTicks / 21);
             else if (Pattern == SeedPattern.Ricochet && Bounces == 0 &&
                 ((Position.Y <= 10 && Velocity.Y < 0) || (Position.Y >= 710 && Velocity.Y > 0)))
