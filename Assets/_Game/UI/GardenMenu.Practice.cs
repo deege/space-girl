@@ -10,7 +10,8 @@ namespace SpaceGirl
         private GameObject albumRow;
 
         /// <summary>Fits the reached stages between the menu heading and Back, in campaign order.</summary>
-        private void ShowAlbums(IReadOnlyList<CampaignStage> stages, Texture2D vinyl, int focus, Action<int> select, Action back)
+        private void ShowAlbums(IReadOnlyList<CampaignStage> stages, Texture2D vinyl, Action<AudioClip[]> preview,
+            int focus, Action<int> select, Action back)
         {
             const int gap = 18;
             int width = Mathf.Min(282, Mathf.FloorToInt((card.rect.width + gap) / stages.Count) - gap);
@@ -33,7 +34,8 @@ namespace SpaceGirl
                 rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.zero;
                 rect.sizeDelta = new Vector2(width, height + peek);
                 rect.anchoredPosition = new Vector2(i * (width + gap), 0);
-                DrawAlbum(button, stages[i].practiceCover, vinyl, width, height, peek);
+                DrawAlbum(button, stages[i].practiceCover, vinyl, width, height, peek,
+                    active => preview(active ? stages[index].musicPlaylist : null));
                 button.Bind(text.FromSource(stages[i].title), () => { if (Time.frameCount > menuFrame) select(index); },
                     () => { if (Time.frameCount > menuFrame) back(); });
             }
@@ -50,7 +52,8 @@ namespace SpaceGirl
         }
 
         /// <summary>Layers the sliding vinyl behind the stage illustration and its localized title.</summary>
-        private static void DrawAlbum(GardenMenuButton button, Sprite cover, Texture2D vinyl, int width, int height, int peek)
+        private static void DrawAlbum(GardenMenuButton button, Sprite cover, Texture2D vinyl, int width, int height,
+            int peek, Action<bool> preview)
         {
             int size = width - 12;
             var disc = new GameObject("Vinyl", typeof(RectTransform)).AddComponent<RawImage>();
@@ -58,7 +61,7 @@ namespace SpaceGirl
             disc.rectTransform.SetParent(button.transform, false);
             disc.rectTransform.anchorMin = disc.rectTransform.anchorMax = disc.rectTransform.pivot = new Vector2(.5f, 1);
             disc.rectTransform.sizeDelta = Vector2.one * size;
-            button.gameObject.AddComponent<PracticeRecord>().Initialize(disc.rectTransform, peek);
+            button.gameObject.AddComponent<PracticeRecord>().Initialize(disc.rectTransform, peek, preview);
             var sleeve = new GameObject("Sleeve", typeof(RectTransform)).AddComponent<Image>();
             sleeve.rectTransform.SetParent(button.transform, false);
             sleeve.rectTransform.sizeDelta = new Vector2(width, height);

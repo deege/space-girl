@@ -26,6 +26,9 @@ namespace SpaceGirl
         /// <summary>Starts the first assigned track and repeats the playlist in order.</summary>
         void StartPlaylist(params AudioClip[] tracks);
 
+        /// <summary>Samples the first assigned track, or fades back to the underlying playlist for null.</summary>
+        void Preview(AudioClip[] tracks);
+
         /// <summary>Advances to the next track when the current one finishes.</summary>
         void UpdateMusic();
 
@@ -43,6 +46,9 @@ namespace SpaceGirl
     {
         private readonly AudioSource music, effects;
         private readonly GardenClips clips;
+        private const float PreviewFade = .16f;
+        private AudioSource preview;
+        private float previewRemaining, previewMix;
 
         private AudioClip[] playlist = Array.Empty<AudioClip>();
         private int trackIndex;
@@ -71,6 +77,7 @@ namespace SpaceGirl
         /// <inheritdoc/>
         public void StartPlaylist(params AudioClip[] tracks)
         {
+            if (preview && preview.clip) EndPreview();
             music.Stop();
             playlist = tracks == null ? Array.Empty<AudioClip>() : Array.FindAll(tracks, clip => clip != null);
             trackIndex = 0;
@@ -80,8 +87,54 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
+        public void Preview(AudioClip[] tracks)
+        {
+            var clip = tracks == null ? null : Array.Find(tracks, track => track != null);
+            if (!clip)
+            {
+                previewRemaining = Mathf.Min(previewRemaining, previewMix * PreviewFade);
+                return;
+            }
+
+            if (!preview) preview = music.gameObject.AddComponent<AudioSource>();
+            preview.Stop();
+            preview.clip = clip;
+            previewRemaining = Mathf.Min(6f, clip.length);
+            previewMix = 0;
+            ApplyGains();
+            preview.Play();
+        }
+
+        /// <summary>Crossfades once without interrupting the underlying music's playback position.</summary>
+        private void UpdatePreview()
+        {
+            if (!preview || !preview.clip || AudioListener.pause) return;
+            previewRemaining -= Time.unscaledDeltaTime;
+            if (previewRemaining <= 0 || preview.clip.loadState == AudioDataLoadState.Failed)
+            {
+                EndPreview();
+                return;
+            }
+            float nextMix = Mathf.Min(previewMix + Time.unscaledDeltaTime / PreviewFade,
+                Mathf.Clamp01(previewRemaining / PreviewFade));
+            if (previewMix == nextMix) return;
+            previewMix = nextMix;
+            ApplyGains();
+        }
+
+        /// <summary>Releases the sample before a new run takes over the mix.</summary>
+        private void EndPreview()
+        {
+            preview.Stop();
+            preview.clip = null;
+            previewMix = 0;
+            ApplyGains();
+        }
+
+        /// <inheritdoc/>
         public void UpdateMusic()
         {
+            UpdatePreview();
             if (playlist.Length < 2 || music.isPlaying || AudioListener.pause ||
                 music.clip.loadState == AudioDataLoadState.Loading) return;
             trackIndex = (trackIndex + 1) % playlist.Length;
@@ -119,7 +172,9 @@ namespace SpaceGirl
         private void ApplyGains()
         {
             float master = Levels.master / 100f;
-            music.volume = musicMix * master * (Levels.music / 100f);
+            float gain = musicMix * master * (Levels.music / 100f);
+            music.volume = gain * (1 - previewMix);
+            if (preview) preview.volume = gain * previewMix;
             effects.volume = master * (Levels.effects / 100f);
         }
 

@@ -99,6 +99,37 @@ namespace SpaceGirl.Tests
                 Assert.That(disc.rectTransform.anchoredPosition.y, Is.LessThan(0));
         }
 
+        /// <summary>Samples each focused stage once and restores the menu mix on timeout and confirmation.</summary>
+        [UnityTest]
+        public IEnumerator PracticeMusicFollowsTheSelectedAlbum()
+        {
+            var unlocks = new EasySavePracticeStore(profile);
+            unlocks.Unlock("midnight-garden");
+            unlocks.Unlock("chrome-canyon");
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            var stages = Resources.FindObjectsOfTypeAll<CampaignStage>();
+            var garden = stages.First(s => s.stageId == "midnight-garden").musicPlaylist.First(clip => clip);
+            var canyon = stages.First(s => s.stageId == "chrome-canyon").musicPlaylist.First(clip => clip);
+            var music = Game.GetComponents<AudioSource>().Single(source => source.loop);
+            float volume = music.volume;
+            yield return PadChoose("Practice");
+            yield return new WaitForSecondsRealtime(.45f);
+            var sample = Game.GetComponents<AudioSource>().Single(source => source.clip == garden && !source.loop);
+            Assert.That(sample.isPlaying, Is.True);
+            Assert.That(sample.volume, Is.EqualTo(volume).Within(.001f));
+            Assert.That(music.volume, Is.Zero);
+            yield return new WaitForSecondsRealtime(6f);
+            Assert.That(sample.isPlaying, Is.False);
+            Assert.That(music.volume, Is.EqualTo(volume).Within(.001f));
+            yield return Tap(true, Key.None, GamepadButton.DpadRight);
+            yield return WaitForTrack(sample, canyon);
+            yield return Tap(false, Key.Enter, default);
+            yield return new WaitForSecondsRealtime(.2f);
+            Assert.That(sample.isPlaying, Is.False);
+            Assert.That(music.volume, Is.EqualTo(volume).Within(.001f));
+        }
+
         /// <summary>Resumes a real checkpoint, reloads unlocks, retries and clears Canyon in Practice, then rechecks the saved file and HUD.</summary>
         [UnityTest, Timeout(360000)]
         public IEnumerator PracticeControllerPreservesCampaign()

@@ -17,7 +17,8 @@ namespace SpaceGirl
         void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action quit, string demoStage);
 
         /// <summary>Offers an album for each reached stage before heroine and difficulty selection.</summary>
-        void Practice(IReadOnlyList<CampaignStage> stages, Texture2D vinyl, Action<CampaignStage, PracticeDifficulty> start,
+        void Practice(IReadOnlyList<CampaignStage> stages, Texture2D vinyl, Action<AudioClip[]> preview,
+            Action<CampaignStage, PracticeDifficulty> start,
             Action<Action<Heroine>, Action> choose, Action back, string message);
 
         /// <summary>Previews the albums and returns only the confirmed selection.</summary>
@@ -155,7 +156,8 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void Practice(IReadOnlyList<CampaignStage> stages, Texture2D vinyl, Action<CampaignStage, PracticeDifficulty> start,
+        public void Practice(IReadOnlyList<CampaignStage> stages, Texture2D vinyl, Action<AudioClip[]> preview,
+            Action<CampaignStage, PracticeDifficulty> start,
             Action<Action<Heroine>, Action> choose, Action back, string message)
         {
             string help = stages.Count == 0 ? text["practice.locked"] : text["practice.choose"];
@@ -166,7 +168,7 @@ namespace SpaceGirl
             {
                 Show(text["practice.select"], text["menu.practice"], message == null ? help : message + "\n" + help,
                     back, new[] { (text["menu.back"], back) }, settings: true);
-                if (stages.Count > 0) ShowAlbums(stages, vinyl, focus, Records, back);
+                if (stages.Count > 0) ShowAlbums(stages, vinyl, preview, focus, Records, back);
             }
 
             /// <summary>Keeps the stage fixed while changing heroine or difficulty.</summary>
