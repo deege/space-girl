@@ -25,6 +25,7 @@ namespace SpaceGirl.Editor
             SharedGardenArt + "Power.png", SharedGardenArt + "Sunburst.png",
             SharedGardenArt + "Groundwave.png", SharedGardenArt + "StarLance.png",
             SharedGardenArt + "SpectrumBreak.png", SharedGardenArt + "RescueKitten.png",
+            SharedGardenArt + "SpaceKittens.png", SharedGardenArt + "GoldRecord.png",
             SharedGardenArt + "Ring.png", SharedGardenArt + "BonusStar.png", SharedGardenArt + "Arc.png"
         };
 
