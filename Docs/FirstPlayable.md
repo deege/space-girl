@@ -77,17 +77,19 @@ Ground and island plants show their seed before firing, then recoil as the petal
 
 | Stage | Patrol | Featured attack | Boss arrives | Enemies/min | Shooters/min |
 | --- | --- | --- | ---: | ---: | ---: |
-| Midnight Garden | Lantern Midge, Sun Skate, Bell Bloom, Vinyl Fly, Tape Wasp, Ribbon Worm | Ricochets, pollen comets, weaving pairs, arcs and echoes | 3:50 | 77.7 | 51.7 |
-| Chrome Canyon | Reel Runner, Scrap Claw, Jack Boot, Chain Worm | Bass Cabs fire accelerating pairs around your position | 3:44 | 96.4 | 61.6 |
-| The Sky Is an Ocean | Fish schools, crustaceans, sharks, eels and sea cucumbers | Electric Eels and Velvet Jellies aim weaving pairs across your flight path | 3:52 | 171.5 | 94.1 |
-| The Electric City | Arc Cicada | Neon Bats bank shots off the top and bottom once | 3:59 | 95.9 | 95.9 |
-| Inside the Prism | Splinter Wasp | Mirror Spiders spin six shots outward, then release them in straight lines | 4:08 | 124.7 | 124.7 |
+| Midnight Garden | Lantern Midge, Sun Skate, Bell Bloom, Vinyl Fly, Tape Wasp, Ribbon Worm | Ricochets, pollen comets, weaving pairs, arcs and echoes | 3:50 | 79.0 | 53.0 |
+| Chrome Canyon | Reel Runner, Scrap Claw, Jack Boot, Chain Worm | Bass Cabs fire accelerating pairs around your position | 3:44 | 97.2 | 62.4 |
+| The Sky Is an Ocean | Fish schools, crustaceans, sharks, eels and sea cucumbers | Electric Eels and Velvet Jellies aim weaving pairs across your flight path | 3:52 | 172.0 | 94.7 |
+| The Electric City | Arc Cicada | Neon Bats bank shots off the top and bottom once | 3:59 | 96.9 | 96.9 |
+| Inside the Prism | Splinter Wasp | Mirror Spiders spin six shots outward, then release them in straight lines | 4:08 | 125.4 | 125.4 |
+
+During longer gaps between dodges, watch for a lone attacker arriving high or low. It aims at your position one second after entry on Normal and repeats the shot along the same line 0.4 seconds later. Shift lanes and let both shots pass before returning.
 
 Both rates count scheduled arrivals before the boss. Shooters exclude contact-only formations, rotors and gates. After the opening lessons in levels 3–5, watch for a second pair entering across the screen from the first formation. Ocean alternates weaving shots and fans, City adds delayed echoes, and Prism mixes fans with accelerating comets.
 
 The four later stages use editable camera paths. Canyon descends once. The last three stages also climb and double back. Watch for bright platform rims sweeping into the playfield. The record, light beams, and dance floor are decorative. After half health the Tidekeeper, Grid Conductor, and Hollow Sun mix their stage’s featured attack into every other volley.
 
-Before Solar Bloom, 198 shooters and 100 contact-only enemies enter Midnight Garden. On the recorded Garden route, enemies are visible 99% of the time. The longest empty stretch lasts 1.2 seconds.
+Before Solar Bloom, 203 shooters and 100 contact-only enemies enter Midnight Garden. On the recorded Garden route, enemies are visible 99% of the time. The longest empty stretch lasts 1.2 seconds.
 
 Echo Buds and a Thorn Crown guard the three records above the islands. Clear the guard early or let its volley pass before approaching. For the two records below the islands, watch for Petal Punks firing along the lower rim. A second attacker aims across the exit. The cream kitten has an escort behind it, while the mint kitten follows a Petal Punk.
 

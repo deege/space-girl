@@ -540,6 +540,37 @@ namespace SpaceGirl.Tests
             Assert.That(run.Hearts, Is.EqualTo(3));
         }
 
+        /// <summary>Each new echo covers the resting lane but leaves time to step clear after both shots launch.</summary>
+        [TestCase("MidnightGarden")]
+        [TestCase("ChromeCanyon")]
+        [TestCase("SkyOcean")]
+        [TestCase("ElectricCity")]
+        [TestCase("InsideThePrism")]
+        public void BackbeatsRewardALateSidestep(string directory)
+        {
+            var echoes = Stage(directory).Load().waves.Where(w => w.id.StartsWith("backbeat-")).ToArray();
+            Assert.That(echoes, Is.Not.Empty);
+            var idle = new StationaryPilot();
+            var dodge = new WallPilot(1);
+            foreach (var wave in echoes)
+            {
+                wave.tick = 0;
+                var data = new GardenStageData { waves = new[] { wave }, minimumTicks = 300 };
+                foreach (Heroine heroine in System.Enum.GetValues(typeof(Heroine)))
+                {
+                    var parked = new GardenEncounter(data, StageEntry.Starter, heroine: heroine);
+                    var moving = new GardenEncounter(data, StageEntry.Starter, heroine: heroine);
+                    while (moving.Tick < 280)
+                    {
+                        parked.Step(idle);
+                        moving.Step(moving.Tick is >= 120 and < 130 ? dodge : idle);
+                    }
+                    Assert.That(parked.Hearts, Is.EqualTo(2), wave.id);
+                    Assert.That(moving.Hearts, Is.EqualTo(3), $"{wave.id} {heroine}");
+                }
+            }
+        }
+
         /// <summary>Leaves the laser emitter alive throughout the warning and active beam.</summary>
         private sealed class StationaryPilot : IFlightInput
         {
@@ -957,11 +988,18 @@ namespace SpaceGirl.Tests
         {
             var replay = Pilot();
             int firstSolo = data.waves.First(w => w.soloist).tick;
+            var sidesteps = data.waves.Where(w => w.id.StartsWith("backbeat-"))
+                .SelectMany(w => new[] { w.tick + 145, w.tick + 248 }).ToHashSet();
             var commands = replay.stages.Single(track => track.stageId == stage.stageId).commands;
             commands[0].tick = 20;
             foreach (var command in commands)
             {
-                if (command.tick < firstSolo) command.y = command.x = 0;
+                // Keep the echo dodges but skip the pickup detours. Stay between the Ocean's pearl lanes.
+                if (sidesteps.Contains(command.tick))
+                {
+                    if (stage.stageId == "sky-ocean") command.y *= .35f;
+                }
+                else if (command.tick < firstSolo) command.y = command.x = 0;
                 command.fire = true;
                 command.bomb = bomb;
                 command.release = false;

@@ -622,6 +622,7 @@ namespace SpaceGirl.Tests
             int returnDelay = heroine == Heroine.DiscoQueen ? 48 : heroine == Heroine.SpaceRacer ? 69 : 79;
             var dodges = stage.patrols.Where(p => p.enemy == GardenPatrol.Tape)
                 .Select(p => p.tick + sidestep).ToArray();
+            var backbeats = stage.waves.Where(w => w.id.StartsWith("backbeat-")).Select(w => w.tick + 105).ToArray();
             var route = new Route(t =>
             {
                 if (t < 25) return default;
@@ -630,6 +631,11 @@ namespace SpaceGirl.Tests
                 {
                     if (t - start is >= 0 and < 10) move = Vector2.UnitY;
                     if (t - start - returnDelay is >= 0 and < 10) move = -Vector2.UnitY;
+                }
+                foreach (int start in backbeats)
+                {
+                    if (t - start is >= 0 and < 10) move = Vector2.UnitY;
+                    if (t - start is >= 103 and < 113) move = -Vector2.UnitY;
                 }
                 foreach (var (start, duration) in legs)
                     if (t >= start && t < start + Math.Abs(duration)) move = Math.Sign(duration) * Vector2.UnitY;
