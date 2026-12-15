@@ -482,9 +482,13 @@ namespace SpaceGirl
 
         /// <summary>Fits the world camera and UI frame to the current window.</summary>
         private void Resize()
+            => Layout(Screen.width, Screen.height);
+
+        /// <summary>Applies the same layout to the active window and offscreen test surfaces.</summary>
+        internal void Layout(int surfaceWidth, int surfaceHeight)
         {
-            width = Mathf.Max(1, Screen.width);
-            height = Mathf.Max(1, Screen.height);
+            width = Mathf.Max(1, surfaceWidth);
+            height = Mathf.Max(1, surfaceHeight);
             field.Layout(width, height);
             menu.Layout(width, height);
         }

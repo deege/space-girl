@@ -537,8 +537,52 @@ namespace SpaceGirl.Tests
                 Path.Combine(Application.temporaryCachePath, "CampaignGamepad");
             Directory.CreateDirectory(directory);
             string path = Path.Combine(directory, name + ".png");
-            ScreenCapture.CaptureScreenshot(path);
+            if (Application.isBatchMode) CaptureOffscreen(path);
+            else ScreenCapture.CaptureScreenshot(path);
             TestContext.WriteLine($"Captured {path}");
+        }
+
+        /// <summary>Renders Boot and its overlay into a texture when the player has no display surface.</summary>
+        private static void CaptureOffscreen(string path)
+        {
+            var host = Object.FindFirstObjectByType<GardenGame>();
+            var camera = host.GetComponent<Camera>();
+            var overlay = Object.FindFirstObjectByType<GardenMenu>().GetComponentInParent<Canvas>();
+            var previous = RenderTexture.active;
+            var target = RenderTexture.GetTemporary(1280, 800, 24);
+            var image = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
+            var original = camera.targetTexture;
+            var viewport = camera.rect;
+            var distance = overlay.planeDistance;
+            var scale = overlay.scaleFactor;
+            try
+            {
+                camera.targetTexture = target;
+                camera.rect = new Rect(0, 0, 1, 1);
+                overlay.renderMode = RenderMode.ScreenSpaceCamera;
+                overlay.worldCamera = camera;
+                overlay.planeDistance = camera.nearClipPlane + 1;
+                overlay.scaleFactor = 1;
+                host.Layout(target.width, target.height);
+                Canvas.ForceUpdateCanvases();
+                camera.Render();
+                RenderTexture.active = target;
+                image.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
+                File.WriteAllBytes(path, image.EncodeToPNG());
+            }
+            finally
+            {
+                overlay.renderMode = RenderMode.ScreenSpaceOverlay;
+                overlay.worldCamera = null;
+                overlay.planeDistance = distance;
+                overlay.scaleFactor = scale;
+                camera.targetTexture = original;
+                camera.rect = viewport;
+                host.Layout(Screen.width, Screen.height);
+                RenderTexture.active = previous;
+                RenderTexture.ReleaseTemporary(target);
+                Object.Destroy(image);
+            }
         }
     }
 }
