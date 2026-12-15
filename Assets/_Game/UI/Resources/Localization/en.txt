@@ -15,6 +15,14 @@ award.high-tide	High Tide  —  Clear The Sky Is an Ocean
 award.campaign-clear	Encore  —  Finish the campaign
 award.one-credit	1CC  —  Finish without retries
 award.perfect-album	Perfect Album  —  Clear a stage with five vinyl
+challenge.attack	Score Attack
+challenge.rush	Boss Rush
+challenge.locked	Finish the campaign to unlock Boss Rush.
+challenge.start	Start Attempt
+challenge.restart	Restart Attempt
+challenge.empty	No scores yet
+challenge.kit	One attempt   ·   Three hearts   ·   Power 1   ·   No Prism
+challenge.hud	{0} · {1} · {2}
 menu.arcade	Arcade
 menu.tutorial	Flight School
 lesson.1	[Move] Steer. Only the marker on your chest takes hits.

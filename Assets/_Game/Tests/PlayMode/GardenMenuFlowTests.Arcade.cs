@@ -1,0 +1,153 @@
+using System.Collections;
+using System.IO;
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using UnityEngine.UI;
+
+namespace SpaceGirl.Tests
+{
+    internal sealed partial class GardenMenuFlowTests
+    {
+        /// <summary>Exercise both locks before an arrival, then verify a defeat and a fresh single-stage restart.</summary>
+        [UnityTest, Timeout(120000)]
+        public IEnumerator ScoreAttackUsesReachedStages()
+        {
+            yield return Choose("Arcade");
+            Assert.That(Label("hint").text, Does.Contain("unlock Boss Rush"));
+            Assert.That(canvas.GetComponentsInChildren<Button>().Any(b => b.GetComponentInChildren<Text>().text == "Boss Rush"), Is.False);
+            yield return Choose("Score Attack");
+            Assert.That(canvas.GetComponentsInChildren<Button>().Length, Is.EqualTo(1));
+            yield return Choose("Back");
+            yield return Choose("Back");
+            yield return Choose("Play");
+            yield return Tap(false, Key.Enter, GamepadButton.South);
+            yield return Tap(false, Key.Escape, GamepadButton.Start);
+            yield return Choose("Main Menu");
+            yield return Choose("Arcade");
+            yield return Choose("Score Attack");
+            yield return Choose("Midnight Garden");
+            yield return Tap(false, Key.Enter, GamepadButton.South);
+            yield return Choose("Start Attempt");
+            var game = Game.GetComponent<GardenGame>();
+            Assert.That(game.Ranked, Is.False);
+            AssertFreshHud();
+            SaveFrame("Attack");
+            while (game.FlightTick < 3600) yield return null;
+            Assert.That(game.FlightTick, Is.Null);
+            float timeout = Time.realtimeSinceStartup + 12;
+            while ((!Label("title").isActiveAndEnabled || Label("title").text != "Score Attack") &&
+                Time.realtimeSinceStartup < timeout) yield return null;
+            var scores = new ArcadeScores(profile);
+            Assert.That(scores.Read("midnight-garden", "Normal").Single().cleared, Is.False);
+            SaveFrame("Attack-defeat");
+            yield return Choose("Restart Attempt");
+            AssertFreshHud();
+            yield return Tap(false, Key.Escape, GamepadButton.Start);
+            yield return Choose("Restart Attempt");
+            Assert.That(scores.Read("midnight-garden", "Normal").Length, Is.EqualTo(1));
+            Assert.That(slot.Current, Is.Null);
+        }
+
+        /// <summary>Fly a full stage on the standard kit without spending an eligible campaign entrance.</summary>
+        [UnityTest, Timeout(360000)]
+        public IEnumerator ScoreAttackCompletesWithoutConsumingContinue()
+        {
+            var store = new EasySaveRunStore(profile);
+            var entrance = StageEntry.Starter.Checkpoint("chrome-canyon");
+            entrance.runId = System.Guid.NewGuid().ToString("N");
+            entrance.ranked = entrance.recordsEligible = true;
+            store.Save(entrance);
+            var path = Path.Combine(profile, "Campaign.es3");
+            byte[] original = File.ReadAllBytes(path);
+            campaignStore = store;
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            yield return PadChoose("Arcade");
+            yield return PadChoose("Score Attack");
+            yield return PadChoose("Midnight Garden");
+            yield return Tap(true, Key.None, GamepadButton.South);
+            yield return PadChoose("Start Attempt");
+            string route = Application.isEditor ? "Tools/Playtests/Campaign.json" :
+                Path.Combine(Application.streamingAssetsPath, "Campaign.json");
+            var track = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(route)).stages.First();
+            yield return FlyWithGamepad(Game.GetComponent<GardenGame>(), track, false);
+            Assert.That(Label("title").text, Is.EqualTo("Score Attack"));
+            var scores = new ArcadeScores(profile);
+            var score = scores.Read("midnight-garden", "Normal").Single();
+            Assert.That(score.cleared && score.points > 0, Is.True);
+            Assert.That(scores.Read("chrome-canyon", "Normal"), Is.Empty);
+            Assert.That(store.LoadLedger().clears, Is.Empty);
+            Assert.That(File.ReadAllBytes(path), Is.EqualTo(original));
+            SaveFrame("Attack-complete");
+        }
+
+        /// <summary>Shorten boss health in memory while exercising all five transitions and the real campaign disk slot.</summary>
+        [UnityTest, Timeout(90000)]
+        public IEnumerator BossRushPreservesCampaign()
+        {
+            var store = new EasySaveRunStore(profile);
+            store.RecordClear(new CampaignStageClear
+            {
+                runId = System.Guid.NewGuid().ToString("N"), stageId = "inside-the-prism", difficulty = "Hard", ticks = 15000
+            }, null);
+            var entrance = StageEntry.Starter.Checkpoint("chrome-canyon");
+            entrance.runId = System.Guid.NewGuid().ToString("N");
+            entrance.ranked = entrance.recordsEligible = true;
+            store.Save(entrance);
+            var path = Path.Combine(profile, "Campaign.es3");
+            byte[] original = File.ReadAllBytes(path);
+            campaignStore = store;
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            yield return PadChoose("Arcade");
+            SaveFrame("Arcade-unlocked");
+            yield return PadChoose("Boss Rush");
+            yield return Tap(true, Key.None, GamepadButton.DpadDown);
+            yield return Tap(true, Key.None, GamepadButton.South);
+            yield return PadChoose("Start Attempt");
+            var game = Game.GetComponent<GardenGame>();
+            Assert.That(game.Ranked, Is.False);
+            string[] bosses = { "SolarBloom", "SwitchyardWarden", "Tidekeeper", "GridConductor", "HollowSun" };
+            int hearts = 3;
+            foreach (string name in bosses)
+            {
+                var current = (GardenEncounter)game.FlightWorld;
+                Assert.That(current.Difficulty, Is.EqualTo(PracticeDifficulty.Hard));
+                Assert.That(current.Hearts, Is.EqualTo(hearts));
+                Assert.That(current.Power, Is.EqualTo(1));
+                Assert.That(current.Charges, Is.Zero);
+                while (game.FlightTick < 12) yield return null;
+                var boss = (Flower)current.Flowers.Single();
+                Assert.That(boss.Enemy, Is.EqualTo(name));
+                if (name == "SolarBloom")
+                {
+                    while (current.Hearts == 3 && game.FlightTick < 700) yield return null;
+                    Assert.That(current.Hearts, Is.EqualTo(2));
+                    InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Z));
+                }
+                boss.Health = 1;
+                SaveFrame("Rush-" + name);
+                while (game.FlightWorld == current && current.Tick < 1100) yield return null;
+                Assert.That(current.Cleared, Is.True, name);
+                hearts = current.Hearts;
+            }
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+            var scores = new ArcadeScores(profile);
+            Assert.That(scores.Read("boss-rush", "Hard").Single().cleared, Is.True);
+            Assert.That(scores.Read("boss-rush", "Normal"), Is.Empty);
+            Assert.That(scores.Read("chrome-canyon", "Hard"), Is.Empty);
+            Assert.That(File.ReadAllBytes(path), Is.EqualTo(original));
+            SaveFrame("Rush-complete");
+            yield return PadChoose("Restart Attempt");
+            yield return null;
+            Assert.That(game.FlightWorld.Flowers.Single().Enemy, Is.EqualTo("SolarBloom"));
+            Assert.That(((GardenEncounter)game.FlightWorld).Hearts, Is.EqualTo(3));
+            Assert.That(File.ReadAllBytes(path), Is.EqualTo(original));
+        }
+    }
+}

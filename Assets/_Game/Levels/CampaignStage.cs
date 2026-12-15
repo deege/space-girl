@@ -26,6 +26,33 @@ namespace SpaceGirl
 
         internal StageEntry PracticeEntry => StageEntry.Practice(practicePower, practicePrism);
 
+        /// <summary>Isolate the authored boss and its arena, with no approach waves, pickups or terrain.</summary>
+        internal GardenStageData BossArena()
+        {
+            var data = Load();
+            var boss = Array.Find(data.waves, wave => wave.boss || wave.enemy == "SolarBloom");
+            var section = data.sections == null ? null : Array.FindLast(data.sections, s => s.tick <= boss.tick);
+            if (section != null) section.tick = 0;
+            var arena = data.cameraPath == null ? null : new ArenaCamera(data.cameraPath.PositionAt(boss.tick));
+            boss.tick = 0;
+            return new GardenStageData
+            {
+                seed = data.seed, cameraPath = arena, waves = new[] { boss },
+                sections = section == null ? Array.Empty<GardenSection>() : new[] { section }
+            };
+        }
+
+        private sealed class ArenaCamera : IStageCameraPath
+        {
+            private readonly System.Numerics.Vector2 center;
+
+            /// <summary>Freeze the camera at the boss entrance instead of replaying the canyon descent.</summary>
+            internal ArenaCamera(System.Numerics.Vector2 center) => this.center = center;
+
+            /// <inheritdoc/>
+            public System.Numerics.Vector2 PositionAt(int tick) => center;
+        }
+
         /// <summary>Loads this stage's authored tracks into a fresh, scene-independent definition.</summary>
         internal GardenStageData Load()
         {

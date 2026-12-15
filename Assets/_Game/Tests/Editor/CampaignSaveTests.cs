@@ -153,6 +153,25 @@ namespace SpaceGirl.Tests
             Assert.That(StageEntry.TryRestore(saved, out _), Is.True);
         }
 
+        /// <summary>Arcade totals survive relaunch without overwriting the other mode or another difficulty.</summary>
+        [Test]
+        public void ArcadeBoardsAreIndependent()
+        {
+            var scores = new ArcadeScores(directory);
+            foreach (string key in new[] { "boss-rush", "chrome-canyon", "midnight-garden" })
+                foreach (string level in new[] { "Easy", "Normal", "Hard" })
+                    foreach (int points in new[] { 300, 500, 200, 400, 100, 600 })
+                        scores.Post(key, level, new ArcadeScore { heroine = "SpaceRacer", points = points, cleared = true });
+            var reopened = new ArcadeScores(directory);
+            reopened.Post("boss-rush", "Easy", new ArcadeScore { heroine = "GlamRock", points = 700 });
+            Assert.That(reopened.Read("boss-rush", "Easy")[0].points, Is.EqualTo(700));
+            Assert.That(reopened.Read("boss-rush", "Normal")[0].points, Is.EqualTo(600));
+            Assert.That(reopened.Read("midnight-garden", "Easy")[0].points, Is.EqualTo(600));
+            Assert.That(Array.ConvertAll(reopened.Read("chrome-canyon", "Hard"), s => s.points),
+                Is.EqualTo(new[] { 600, 500, 400, 300, 200 }));
+            Assert.That(File.Exists(Path.Combine(directory, "Campaign.es3")), Is.False);
+        }
+
         /// <summary>Keep retries in personal bests, segregate ranked scores and award milestones only once.</summary>
         [Test]
         public void RecordsSurviveReloadAndRespectEligibility()

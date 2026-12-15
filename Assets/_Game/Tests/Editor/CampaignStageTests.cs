@@ -260,6 +260,27 @@ namespace SpaceGirl.Tests
             Assert.That(run.Cleared, Is.True, $"Stopped at tick {run.Tick} with {run.Hearts} hearts.");
         }
 
+        /// <summary>Verify the five unmodified boss waves start alone with no approach pickups or terrain.</summary>
+        [Test]
+        public void BossRushOpensEveryArena()
+        {
+            foreach (var stage in Campaign())
+            {
+                var arena = stage.BossArena();
+                var authored = stage.Load().waves.Single(w => w.boss || w.enemy == "SolarBloom");
+                Assert.That(arena.waves.Single().tick, Is.Zero);
+                Assert.That(arena.waves[0].health, Is.EqualTo(authored.health));
+                Assert.That(arena.waves[0].id, Is.EqualTo(authored.id));
+                Assert.That(arena.cameraPath?.PositionAt(60), Is.EqualTo(stage.Load().cameraPath?.PositionAt(authored.tick)));
+                var run = new GardenEncounter(arena);
+                run.Step(new StationaryPilot());
+                Assert.That(run.Flowers.Single().Boss, Is.True);
+                Assert.That(run.Events.Count(e => e.Cue == Cue.BossEnter), Is.EqualTo(1));
+                Assert.That(run.Records, Is.Empty);
+                Assert.That(run.Islands, Is.Empty);
+            }
+        }
+
         /// <summary>Check each album's opening route and the first boss warning and attack on every setting.</summary>
         [Test]
         public void CampaignDifficultyChangesEveryBoss()

@@ -9,7 +9,7 @@ namespace SpaceGirl
 {
     /// <summary>Owns scene adapters and the active Garden run for the player and development routes.</summary>
     [RequireComponent(typeof(Camera))]
-    internal sealed class GardenGame : MonoBehaviour
+    internal sealed partial class GardenGame : MonoBehaviour
     {
         [SerializeField, Tooltip("Gameplay bindings. Menu navigation uses the project's UI actions.")]
         private InputActionAsset controls;
@@ -50,7 +50,7 @@ namespace SpaceGirl
         private GardenStageData stageData;
         private StageEntry stageEntry;
         private int stageIndex;
-        private enum RunKind { Campaign, Practice, Development, Demo, Tutorial }
+        private enum RunKind { Campaign, Practice, Development, Demo, Tutorial, BossRush, ScoreAttack }
         private RunKind runKind;
         private bool CampaignRun => runKind == RunKind.Campaign;
         private PracticeDifficulty difficulty;
@@ -171,6 +171,7 @@ namespace SpaceGirl
         {
             SaveStore ??= new EasySaveRunStore(directory);
             PracticeStore ??= new EasySavePracticeStore(directory);
+            Scores ??= new ArcadeScores(directory);
             try
             {
                 savedUnlocks.UnionWith(PracticeStore.Load());
@@ -240,7 +241,8 @@ namespace SpaceGirl
             CampaignClearLedger ledger = null;
             try { ledger = (SaveStore as ICampaignProgressStore)?.LoadLedger() ?? new CampaignClearLedger(); }
             catch (Exception error) { Debug.LogWarning($"Could not read local records: {error.Message}"); }
-            menu.Arcade(Tutorial, MainMenu, ledger, campaign);
+            menu.Arcade(Tutorial, MainMenu, ledger, campaign, ShowScoreAttack,
+                ledger?.unlocked.Contains(CampaignClearLedger.Campaign) == true ? ChooseBossRush : null);
         }
 
         /// <summary>Use an empty Garden timeline and the standard first kit for each lesson.</summary>
@@ -441,6 +443,7 @@ namespace SpaceGirl
             string title = text.FromSource(stage.title);
             string label = CampaignRun ? text.Format("hud.level", stageIndex + 1, title) : title;
             if (runKind == RunKind.Practice) label = text.Format("hud.practice", text["practice." + difficulty], title);
+            if (Challenge) label = text.Format("challenge.hud", ChallengeTitle, text["practice." + difficulty], stageIndex + 1);
             if (runKind == RunKind.Tutorial) label = text["menu.tutorial"];
             menu.SetStage(label, stage.bossTitle);
             field.BeginRun(activeStage.sections, stage.scenery, selectedAlbum, activeStage == shortStageData ? shortArt : null);
@@ -453,9 +456,9 @@ namespace SpaceGirl
         {
             RestoreClock();
             enteredFrame = Time.frameCount;
+            if (!flying) input.EnterFlight();
             flying = true;
             remainder = 0;
-            input.EnterFlight();
             menu.Flight();
             menu.Read(run);
             field.Render(run.World, bank);
@@ -478,12 +481,17 @@ namespace SpaceGirl
             StopFlight();
             timeScaleBeforePause = Time.timeScale;
             Time.timeScale = 0;
-            menu.Pause(Resume, Retry, MainMenu);
+            menu.Pause(Resume, Challenge ? StartChallenge : Retry, MainMenu, Challenge);
         }
 
         /// <summary>Stops the simulation on the deciding tick and finishes the last-heart sequence before stats.</summary>
         private IEnumerator Finish()
         {
+            if (Rush && run.Cleared && stageIndex + 1 < campaign.Length)
+            {
+                AdvanceRush();
+                yield break;
+            }
             StopFlight();
             if (!run.Cleared)
             {
@@ -492,6 +500,11 @@ namespace SpaceGirl
                 sound.Play(new GardenEvent(Cue.Defeat, run.World.Torso, null), stageEntry.Heroine);
                 yield return field.ExplodePilot(run.World);
                 yield return menu.Defeated();
+            }
+            if (Challenge)
+            {
+                ShowBoard(new ArcadeScore { heroine = run.Heroine.ToString(), points = run.Score, cleared = run.Cleared });
+                yield break;
             }
             bool hasNext = run.Cleared && CampaignRun && stageIndex + 1 < campaign.Length;
             if (pilot != input) Debug.Log($"Replay result {campaign[stageIndex].stageId} clear={run.Cleared} tick={run.World.Tick} score={run.Score} hits={run.Result.Level.HitsTaken}.");

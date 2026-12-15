@@ -16,7 +16,7 @@ Under **Settings → Audio**, use up/down to choose Master, Music, or Sound effe
 
 Under **Settings → Display**, use left/right to scale the flight HUD from 80% to 115% in 5% steps. Use up/down and the confirm button to switch **Reduce flashes** and **Screen shake** independently. Reduced flashes holds the dance floor and record lights steady, keeps the pilot visible after damage and dims impacts, Sunburst, and the Warden’s rail shot. Screen shake starts on and can be turned off for both hits and the final explosion. Reduce flashes starts off and the HUD starts at 100%. Changes save immediately in `Display.es3`.
 
-**Play** opens the record collection. Pick a heroine to start the full Midnight Garden. Retry, Next Level and Continue keep that record. Destroy the first Petal Punk and collect its green Prism to upgrade the selected heroine’s primary fire. The five authored sections teach open fire, a lone floating island, canopy routing, combined threats, then Solar Bloom. Solid islands have a bright rim, damage the torso once per continuous overlap, and stop friendly shots and hostile seeds. Dim planters and the scrolling hill strips are decorative. Bomb the rooted Snaptraps or fly through the gap in their rings. Each heroine can defeat Solar Bloom with starting gear. Top-row **0** saves one PNG per press under the player's persistent data directory in `Screenshots/`.
+**Play** opens the record collection. Move left or right to choose a heroine. Move up or down or tap the difficulty label to choose Easy, Normal or Hard. Normal is the default. Confirm to start Midnight Garden. Retry, Next Level and Continue keep both choices. Destroy the first Petal Punk and collect its green Prism to upgrade the selected heroine’s primary fire. The five authored sections teach open fire, a lone floating island, canopy routing, combined threats, then Solar Bloom. Solid islands have a bright rim, damage the torso once per continuous overlap, and stop friendly shots and hostile seeds. Dim planters and the scrolling hill strips are decorative. Bomb the rooted Snaptraps or fly through the gap in their rings. Each heroine can defeat Solar Bloom with starting gear. Top-row **0** saves one PNG per press under the player's persistent data directory in `Screenshots/`.
 
 Browse the records with Left and Right, confirm with Enter or the south button, or go back with Esc or the east button. Retry keeps the selected heroine. Return to the Main Menu to switch.
 
@@ -174,6 +174,19 @@ The Cut Door, Mirror Gallery and Blind Iris bring back the five Prism colors bef
 ## End of a run
 
 Losing your last heart freezes the encounter while the pilot explodes. **DEFEATED** appears briefly, then stats open automatically. Beating the Hollow Sun or clearing a single-stage run opens **Victory**. Press Enter or the controller’s south button to **View Stats** after a victory. The stats screen offers **Main Menu** and **Retry Level**.
+
+## Arcade
+
+Open **Main Menu → Arcade** to play a lesson, review local results or start a challenge. Flight School and the challenges leave the campaign checkpoint and its 1CC eligibility alone.
+
+- **Flight School** uses live controls for steering, fire, bombs, Prism cycling and release, grazing and vinyl. Press Pause to skip. Replay it at any time.
+- **Records** shows stage bests and the top five one-credit campaign clears for each difficulty. Choose **Next Difficulty** to switch tables. Achievements cover the Garden, Ocean, campaign finish, 1CC and Perfect Album. Old clears still count toward achievements. Ranked scores require a verified no-retry finish.
+- **Score Attack** offers the same reached stages as Practice. Pick a stage, heroine and difficulty. Check the table before starting a single attempt.
+- **Boss Rush** opens after a campaign clear. Fight Solar Bloom, the Switchyard Warden, the Tidekeeper, the Grid Conductor and the Hollow Sun in order. Health, Groove and score carry across all five fights.
+
+Each challenge starts with three hearts, Power 1, no kittens and no Prism charges. Finishing or losing posts the score. **Restart Attempt** always starts over, including from the first boss in Boss Rush. Abandoning an active attempt from Pause posts nothing. The top five scores per mode and difficulty live in `Arcade.es3`, with a separate Score Attack table for each stage.
+
+In Canyon and Ocean, match the small cyan or violet badge above an enemy with the finishing Prism attack for a 500-point bonus before Groove. The marked formations also fall to ordinary attacks.
 
 ## Practice a reached level
 

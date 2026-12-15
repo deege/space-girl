@@ -13,8 +13,14 @@ namespace SpaceGirl
         /// <summary>Connects the settings presenter to the gameplay bindings, audio mix, and display preferences.</summary>
         void SetSettings(IControlBindings bindings, IAudioSettings audio, IDisplaySettings display);
 
-        /// <summary>Offers the standalone flight lesson.</summary>
-        void Arcade(Action tutorial, Action back, CampaignClearLedger ledger, CampaignStage[] stages);
+        /// <summary>Present the stage albums unlocked for Score Attack.</summary>
+        void AttackStages(CampaignStage[] stages, Texture2D vinyl, Action<AudioClip[]> preview, Action<CampaignStage> pick, Action back);
+
+        /// <summary>Show the selected challenge table and offer a new single attempt.</summary>
+        void Board(string mode, string stage, PracticeDifficulty difficulty, ArcadeScore[] scores, ArcadeScore result, Action start, Action back);
+
+        /// <summary>Offer training, local records and unlocked challenge modes.</summary>
+        void Arcade(Action tutorial, Action back, CampaignClearLedger ledger, CampaignStage[] stages, Action attack, Action rush);
 
         /// <summary>Offers Continue first when a campaign checkpoint is available.</summary>
         void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action quit, string demoStage, Action arcade);
@@ -28,7 +34,7 @@ namespace SpaceGirl
         void ChooseRecord(ShortGardenArt art, FlightCels[] albums, Action<FlightCels> start, Action back, Action<PracticeDifficulty> level = null);
 
         /// <summary>Offers resume, retry, and return to title while gameplay is paused.</summary>
-        void Pause(Action resume, Action retry, Action mainMenu);
+        void Pause(Action resume, Action retry, Action mainMenu, bool challenge);
 
         /// <summary>Shows the timed defeat message without accepting menu input.</summary>
         IEnumerator Defeated();
@@ -146,13 +152,15 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void Arcade(Action tutorial, Action back, CampaignClearLedger ledger, CampaignStage[] stages)
+        public void Arcade(Action tutorial, Action back, CampaignClearLedger ledger, CampaignStage[] stages, Action attack, Action rush)
         {
             var choices = new List<(string, Action)> { (text["menu.tutorial"], tutorial) };
+            choices.Add((text["challenge.attack"], attack));
+            if (rush != null) choices.Add((text["challenge.rush"], rush));
             if (ledger != null) choices.Add((text["menu.records"], () => Records(ledger, stages,
-                () => Arcade(tutorial, back, ledger, stages))));
+                () => Arcade(tutorial, back, ledger, stages, attack, rush))));
             choices.Add((text["menu.back"], back));
-            Show(text["menu.campaign"], text["menu.arcade"], text[ledger == null ? "records.failed" : "menu.select"], back, choices);
+            Show(text["menu.campaign"], text["menu.arcade"], text[ledger == null ? "records.failed" : rush == null ? "challenge.locked" : "menu.select"], back, choices);
         }
 
         /// <inheritdoc/>
@@ -211,11 +219,11 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void Pause(Action resume, Action retry, Action mainMenu)
+        public void Pause(Action resume, Action retry, Action mainMenu, bool challenge)
         {
             Show(stageLabel.text, text["menu.paused"], text["menu.controls"], resume,
-                new (string, Action)[] { (text["menu.resume"], resume), (text["menu.retry"], retry), (text["menu.main"], mainMenu),
-                    (text["menu.settings"], () => Settings(() => Pause(resume, retry, mainMenu))) });
+                new (string, Action)[] { (text["menu.resume"], resume), (text[challenge ? "challenge.restart" : "menu.retry"], retry), (text["menu.main"], mainMenu),
+                    (text["menu.settings"], () => Settings(() => Pause(resume, retry, mainMenu, challenge))) });
             settingsButton = buttons[3].gameObject;
         }
 

@@ -5,6 +5,34 @@ namespace SpaceGirl
 {
     internal sealed partial class GardenMenu
     {
+        /// <inheritdoc/>
+        public void AttackStages(CampaignStage[] stages, UnityEngine.Texture2D vinyl,
+            Action<UnityEngine.AudioClip[]> preview, Action<CampaignStage> pick, Action back)
+        {
+            Show(text["practice.select"], text["challenge.attack"],
+                text[stages.Length == 0 ? "practice.locked" : "challenge.kit"], back,
+                new[] { (text["menu.back"], back) }, settings: true);
+            if (stages.Length > 0) ShowAlbums(stages, vinyl, preview, 0, i => pick(stages[i]), back);
+        }
+
+        /// <inheritdoc/>
+        public void Board(string mode, string stage, PracticeDifficulty difficulty, ArcadeScore[] scores,
+            ArcadeScore result, Action start, Action back)
+        {
+            string category = text["practice." + difficulty];
+            if (stage != null) category += "   ·   " + text.FromSource(stage);
+            string details = result == null ? text["challenge.kit"] :
+                text[result.cleared ? "results.clear" : "results.ended"] + $"    {result.points:D6}";
+            details += "\n\n" + (scores == null ? text["records.failed"] : scores.Length == 0 ? text["challenge.empty"] :
+                string.Join("\n", scores.Select((s, i) => $"{i + 1}    {text["record." + s.heroine]}    {s.points:D6}" +
+                    (s.cleared ? "    " + text["results.clear"] : ""))));
+            Show(category, mode, details, back, new[]
+            {
+                (text[result == null ? "challenge.start" : "challenge.restart"], start),
+                (text[result == null ? "menu.back" : "menu.arcade"], back)
+            });
+        }
+
         /// <summary>Separate ranked campaign totals from stage personal bests, including older clear history.</summary>
         private void Records(CampaignClearLedger ledger, CampaignStage[] stages, Action back)
         {
