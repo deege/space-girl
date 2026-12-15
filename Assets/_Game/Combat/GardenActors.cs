@@ -348,7 +348,7 @@ namespace SpaceGirl
         }
     }
 
-    internal enum Cue { Fire, Bomb, Volley, Impact, Burst, Hurt, Power, Land, Terrain, PrismCycle, PrismRelease, Rescue, Section, BossPhase, Graze, Record, BossEnter, Double, Triple, MaxGroove, GrooveBreak, Extend }
+    internal enum Cue { Fire, Bomb, Volley, Impact, Burst, Hurt, Power, Land, Terrain, PrismCycle, PrismRelease, Rescue, Section, BossPhase, Graze, Record, BossEnter, Double, Triple, MaxGroove, GrooveBreak, Extend, Warning, Defeat }
     internal readonly struct GardenEvent
     {
         internal readonly Cue Cue;

@@ -66,8 +66,8 @@ namespace SpaceGirl
         private IGardenRun run;
         private bool flying;
         /// <summary>Current simulation tick while flying. Menus and the completed stage have no active flight clock.</summary>
+        internal int? FlightTick => FlightWorld?.Tick;
         internal IGardenWorldView FlightWorld => flying ? run.World : null;
-        internal int? FlightTick => flying ? run.World.Tick : null;
         private bool captureSceneryJoins;
         private int nextSceneryCapture;
         private static readonly int[] SceneryOffsets = { -160, 0, 160 };
@@ -461,7 +461,7 @@ namespace SpaceGirl
             {
                 // Hold the impact pose briefly so the player can see what hit them.
                 yield return new WaitForSecondsRealtime(.1f);
-                sound.Play(Cue.Burst);
+                sound.Play(new GardenEvent(Cue.Defeat, run.World.Torso, null), stageEntry.Heroine);
                 yield return field.ExplodePilot(run.World);
                 yield return menu.Defeated();
             }
@@ -561,7 +561,7 @@ namespace SpaceGirl
                         Debug.Log($"Replay {evt.Cue} {evt.Source} at tick {run.World.Tick}.");
                     if (evt.Cue == Cue.BossEnter && campaign[stageIndex].bossMusic)
                         sound.StartPlaylist(campaign[stageIndex].bossMusic);
-                    sound.Play(evt.Cue);
+                    sound.Play(evt, selectedAlbum?.Heroine ?? Heroine.GlamRock, run.World.RecordsCollected == GardenTuning.AlbumSize);
                     field.Feedback(evt, run.World.Tick);
                     menu.Feedback(evt, run);
                     if (evt.Cue == Cue.Section) sound.Section(run.World.Section.Id);

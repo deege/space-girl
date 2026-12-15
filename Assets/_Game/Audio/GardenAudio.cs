@@ -39,12 +39,14 @@ namespace SpaceGirl
         void Section(string id);
 
         /// <summary>Plays the one-shot assigned to a confirmed encounter cue.</summary>
-        void Play(Cue cue);
+        void Play(GardenEvent hit, Heroine artist, bool album = false);
     }
 
     internal sealed class GardenAudio : IGardenAudio
     {
         private readonly AudioSource music, effects;
+        private readonly AudioSource[] repeated = new AudioSource[4];
+        private int voice;
         private readonly GardenClips clips;
         private readonly System.Collections.Generic.Dictionary<string, AudioClip> arcade = new();
         private const float PreviewFade = .16f;
@@ -158,7 +160,7 @@ namespace SpaceGirl
             bool preview = levels.effects != Levels.effects;
             Levels = levels;
             ApplyGains();
-            if (preview && effects.volume > 0 && !effects.isPlaying) Play(Cue.Impact);
+            if (preview && effects.volume > 0 && !effects.isPlaying) Play(new GardenEvent(Cue.Impact, default, null), Heroine.GlamRock);
             try
             {
                 store.Save(levels);
@@ -179,6 +181,8 @@ namespace SpaceGirl
             music.volume = gain * (1 - previewMix);
             if (preview) preview.volume = gain * previewMix;
             effects.volume = master * (Levels.effects / 100f);
+            foreach (var source in repeated)
+                if (source) source.volume = effects.volume;
         }
 
         /// <inheritdoc/>
@@ -186,28 +190,39 @@ namespace SpaceGirl
             id == "clearing" ? 1.06f :
             id == "fissure" ? 1.04f : id == "canopy" ? 1.02f : 1;
 
-        /// <inheritdoc/>
-        public void Play(Cue cue)
+        /// <summary>Maps a confirmed event to one replaceable clip without touching the music mix.</summary>
+        internal static string Stem(GardenEvent hit, Heroine artist, bool album = false) => hit.Cue switch
         {
-            AudioClip clip;
-            switch (cue)
+            Cue.Fire => artist == Heroine.GlamRock ? "Lightning" : artist == Heroine.DiscoQueen ? "Fan" : "BurstShot",
+            Cue.Bomb => artist == Heroine.GlamRock ? "Fireball" : artist == Heroine.DiscoQueen ? "Disc" : "VerticalDrop",
+            Cue.PrismRelease => HeroineArsenal.Name(artist, Enum.Parse<PrismKind>(hit.Source)).Replace(" ", ""),
+            Cue.Power => hit.PrismLevel > 1 ? "LevelUp" : hit.PrismLevel == 1 ? "Pickup" : "Power",
+            Cue.Record when album => "Album",
+            Cue.Burst when hit.Boss => "Finale",
+            Cue.Section or Cue.Volley or Cue.BossEnter => null,
+            _ => hit.Cue.ToString()
+        };
+
+        /// <inheritdoc/>
+        public void Play(GardenEvent hit, Heroine artist, bool album = false)
+        {
+            string stem = Stem(hit, artist, album);
+            if (stem == null) return;
+            var clip = arcade[stem];
+            if (hit.Cue == Cue.Fire || hit.Cue == Cue.Impact || hit.Cue == Cue.Terrain ||
+                hit.Cue == Cue.Land || hit.Cue == Cue.Burst && !hit.Boss)
             {
-                case Cue.Fire: clip = clips.shot; break;
-                case Cue.Bomb: clip = clips.bomb; break;
-                case Cue.Burst: clip = clips.burst; break;
-                case Cue.Hurt: clip = clips.hurt; break;
-                case Cue.Power: clip = clips.power; break;
-                case Cue.PrismCycle: case Cue.PrismRelease: clip = clips.power; break;
-                case Cue.Graze: clip = clips.graze; break;
-                case Cue.Record: case Cue.Rescue: clip = clips.power; break;
-                case Cue.BossPhase: clip = clips.burst; break;
-                case Cue.Impact: case Cue.Land: case Cue.Terrain: clip = clips.impact; break;
-                case Cue.Double: case Cue.Triple: case Cue.MaxGroove: case Cue.GrooveBreak: case Cue.Extend:
-                    clip = arcade[cue.ToString()];
-                    break;
-                default: return;
+                // Bound rapid impacts independently so they never steal a warning or repitch a reward.
+                int index = voice++ % repeated.Length;
+                var source = repeated[index] ??= effects.gameObject.AddComponent<AudioSource>();
+                source.Stop();
+                source.volume = effects.volume;
+                source.pitch = .95f + (voice * 7 % 11) * .01f;
+                source.PlayOneShot(clip, hit.Cue == Cue.Fire ? .24f :
+                    hit.Cue == Cue.Impact || hit.Cue == Cue.Terrain ? .25f : .43f);
+                return;
             }
-            effects.PlayOneShot(clip, cue == Cue.Fire ? 0.27f : 0.65f);
+            effects.PlayOneShot(clip, hit.Cue == Cue.Warning ? .85f : .65f);
         }
     }
 }

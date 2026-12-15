@@ -677,7 +677,8 @@ namespace SpaceGirl
                     break;
                 case Cue.Impact:
                     Burst(Artist == Heroine.DiscoQueen ? Fx.Twinkle : Artist == Heroine.SpaceRacer ? Fx.Crackle : Fx.Ink,
-                        point, tick, 9, 35);
+                        point, tick, 9, 43);
+                    Scatter(Fx.Gold, point, tick, 3, 41);
                     break;
                 case Cue.Terrain:
                     Burst(Fx.Crackle, point, tick, 8, 42);
@@ -712,7 +713,8 @@ namespace SpaceGirl
                     break;
                 case Cue.Rescue:
                 case Cue.Power:
-                    Burst(Fx.Spectrum, point, tick, 17, 135);
+                    Burst(hit.PrismLevel > 0 ? Fx.Spectrum : Fx.Groove, point, tick, 17, 135);
+                    if (hit.PrismLevel > 1) Scatter(Fx.PrismChip, point, tick, 6, 110);
                     break;
                 case Cue.PrismRelease:
                     if (hit.Source == nameof(PrismKind.Groundwave))

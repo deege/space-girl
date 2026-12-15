@@ -431,6 +431,8 @@ namespace SpaceGirl
                 if (flower.Machine is CanyonMachine machine)
                     Graze(ref flower.Graze, machine.Touches(Torso - flower.Position, TorsoRadius + GardenTuning.GrazeWidth),
                         machine.Rotor ? 250 : 500, flower.Wave.id);
+                if (flower.Boss && flower.TicksUntilVolley == 30)
+                    CueAt(Cue.Warning, flower.Position, flower.Wave.id);
                 bool cutter = flower.Wave.attack == "chrome-cutter";
                 bool rail = cutter || flower.Wave.attack == "rail-salvo";
                 if (rail && flower.TicksUntilVolley == GardenTuning.RailChargeTicks)
@@ -968,7 +970,8 @@ namespace SpaceGirl
                     Charges = 1;
                 }
                 Prism = null;
-                CueAt(Cue.Power, Torso, PrismColor == PrismKind.Power ? "green-power" : PrismColor.ToString());
+                events.Add(new GardenEvent(Cue.Power, Torso, PrismColor == PrismKind.Power ? "green-power" : PrismColor.ToString(),
+                    prismLevel: PrismColor == PrismKind.Power ? 0 : Charges));
             }
             else Prism = position.X < -25 ? (Vector2?)null : position;
         }
