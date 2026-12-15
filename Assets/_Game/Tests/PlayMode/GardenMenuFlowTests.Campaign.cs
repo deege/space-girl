@@ -404,7 +404,9 @@ namespace SpaceGirl.Tests
             Assert.That(ledger.clears.Select(clear => clear.stageId), Is.EqualTo(tracks.Select(track => track.stageId)));
             Assert.That(ledger.clears.Select(clear => clear.runId).Distinct().Count(), Is.EqualTo(1));
             Assert.That(ledger.clears.All(clear => clear.hasWeaponAccuracy && clear.accuracy.IsValid()), Is.True);
-            Assert.That(ledger.unlocked, Is.EqualTo(new[] { CampaignClearLedger.FirstLight }));
+            Assert.That(ledger.unlocked, Is.SupersetOf(new[] { CampaignClearLedger.FirstLight,
+                CampaignClearLedger.HighTide, CampaignClearLedger.Campaign, CampaignClearLedger.OneCredit }));
+            Assert.That(ledger.Leaders("Normal").Single().totalScore, Is.EqualTo(ledger.clears.Sum(c => c.score)));
         }
 
         /// <summary>Reads the exact HUD values that must survive a stage change or a disk checkpoint.</summary>

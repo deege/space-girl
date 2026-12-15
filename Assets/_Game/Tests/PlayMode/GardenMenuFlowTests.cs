@@ -124,6 +124,36 @@ namespace SpaceGirl.Tests
 #endif
         }
 
+        /// <summary>Read offline results through Boot after reloading a disposable disk profile.</summary>
+        [UnityTest]
+        public IEnumerator LocalRecordsAfterRelaunch()
+        {
+            var store = new EasySaveRunStore(profile);
+            store.RecordClear(new CampaignStageClear
+            {
+                runId = System.Guid.NewGuid().ToString("N"), stageId = "inside-the-prism", difficulty = "Normal",
+                heroine = "DiscoQueen", score = 65000, totalScore = 1023000, ranked = true, ticks = 15000, recordsCollected = 5
+            }, null);
+            campaignStore = new EasySaveRunStore(profile);
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            yield return PadChoose("Arcade");
+            yield return PadChoose("Records");
+            yield return PadChoose("1CC High Scores");
+            Assert.That(Label("hint").text, Does.Contain("Disco Queen").And.Contain("1023000"));
+            SaveFrame("Leaders");
+            yield return PadChoose("Next Difficulty");
+            Assert.That(Label("hint").text, Does.Not.Contain("1023000"));
+            yield return PadChoose("Back");
+            yield return PadChoose("Stage Bests");
+            Assert.That(Label("hint").text, Does.Contain("065000"));
+            SaveFrame("Bests");
+            yield return PadChoose("Back");
+            yield return PadChoose("Achievements");
+            Assert.That(Label("hint").text, Does.Contain("Earned   ·   Perfect Album"));
+            SaveFrame("Achievements");
+        }
+
         /// <summary>Vertical navigation selects a difficulty without changing albums or adding a confirmation screen.</summary>
         [UnityTest]
         public IEnumerator CampaignDifficultySurvivesRetry()

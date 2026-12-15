@@ -76,6 +76,7 @@ namespace SpaceGirl
             if (ledger == null || ledger.version != CampaignClearLedger.CurrentVersion ||
                 ledger.clears == null || ledger.unlocked == null)
                 throw new InvalidDataException("Unsupported campaign clear history.");
+            ledger.RestoreAwards();
             return ledger;
         }
 

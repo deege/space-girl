@@ -1,6 +1,20 @@
 menu.title	Space Girl
 menu.campaign	CAMPAIGN
 record.difficulty	Difficulty   {0}
+menu.records	Records
+records.failed	Local records unavailable
+records.ranked	1CC High Scores
+records.best	Stage Bests
+records.awards	Achievements
+records.next	Next Difficulty
+records.empty	Complete a campaign without retries to rank here.
+records.locked	Locked
+records.earned	Earned
+award.first-light	First Light  —  Clear Midnight Garden
+award.high-tide	High Tide  —  Clear The Sky Is an Ocean
+award.campaign-clear	Encore  —  Finish the campaign
+award.one-credit	1CC  —  Finish without retries
+award.perfect-album	Perfect Album  —  Clear a stage with five vinyl
 menu.arcade	Arcade
 menu.tutorial	Flight School
 lesson.1	[Move] Steer. Only the marker on your chest takes hits.

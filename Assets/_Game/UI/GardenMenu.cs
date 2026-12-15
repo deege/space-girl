@@ -14,7 +14,7 @@ namespace SpaceGirl
         void SetSettings(IControlBindings bindings, IAudioSettings audio, IDisplaySettings display);
 
         /// <summary>Offers the standalone flight lesson.</summary>
-        void Arcade(Action tutorial, Action back);
+        void Arcade(Action tutorial, Action back, CampaignClearLedger ledger, CampaignStage[] stages);
 
         /// <summary>Offers Continue first when a campaign checkpoint is available.</summary>
         void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action quit, string demoStage, Action arcade);
@@ -146,9 +146,14 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void Arcade(Action tutorial, Action back) =>
-            Show(text["menu.campaign"], text["menu.arcade"], text["menu.select"], back,
-                new[] { (text["menu.tutorial"], tutorial), (text["menu.back"], back) });
+        public void Arcade(Action tutorial, Action back, CampaignClearLedger ledger, CampaignStage[] stages)
+        {
+            var choices = new List<(string, Action)> { (text["menu.tutorial"], tutorial) };
+            if (ledger != null) choices.Add((text["menu.records"], () => Records(ledger, stages,
+                () => Arcade(tutorial, back, ledger, stages))));
+            choices.Add((text["menu.back"], back));
+            Show(text["menu.campaign"], text["menu.arcade"], text[ledger == null ? "records.failed" : "menu.select"], back, choices);
+        }
 
         /// <inheritdoc/>
         public void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action quit, string demoStage, Action arcade)

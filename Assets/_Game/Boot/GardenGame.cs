@@ -237,7 +237,10 @@ namespace SpaceGirl
             StopFlight();
             field.Attract(campaign[0].scenery);
             sound.StartPlaylist(clips.groove);
-            menu.Arcade(Tutorial, MainMenu);
+            CampaignClearLedger ledger = null;
+            try { ledger = (SaveStore as ICampaignProgressStore)?.LoadLedger() ?? new CampaignClearLedger(); }
+            catch (Exception error) { Debug.LogWarning($"Could not read local records: {error.Message}"); }
+            menu.Arcade(Tutorial, MainMenu, ledger, campaign);
         }
 
         /// <summary>Use an empty Garden timeline and the standard first kit for each lesson.</summary>
@@ -531,6 +534,7 @@ namespace SpaceGirl
                 return progress.RecordClear(new CampaignStageClear
                 {
                     runId = campaignIdentity.Id, stageId = campaign[stageIndex].stageId, difficulty = difficulty.ToString(),
+                    heroine = result.Exit.Heroine.ToString(), totalScore = result.Exit.Score, ranked = ranked && !hasNext,
                     score = result.ScoreEarned, ticks = result.Level.Ticks, enemiesDefeated = result.Level.EnemiesDefeated,
                     hitsTaken = result.Level.HitsTaken, rescues = result.Level.Rescues,
                     grazes = result.Level.Grazes, recordsCollected = result.Level.RecordsCollected,

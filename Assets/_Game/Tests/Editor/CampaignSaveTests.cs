@@ -130,7 +130,7 @@ namespace SpaceGirl.Tests
             var completed = new EasySaveRunStore(directory);
             Assert.That(completed.Load(), Is.Null);
             Assert.That(completed.LoadLedger().clears.Count, Is.EqualTo(2));
-            Assert.That(completed.LoadLedger().unlocked, Is.EqualTo(new[] { CampaignClearLedger.FirstLight }));
+            Assert.That(completed.LoadLedger().unlocked, Is.EqualTo(new[] { CampaignClearLedger.FirstLight, CampaignClearLedger.Campaign }));
             Assert.That(completed.RecordClear(Clear(CampaignRunIdentity.Start(false), "midnight-garden", 950), null), Is.False);
             Assert.That(completed.LoadLedger().clears.Count, Is.EqualTo(3));
         }
@@ -151,6 +151,33 @@ namespace SpaceGirl.Tests
             saved.recordsEligible = true;
             Assert.That(CampaignRunIdentity.Resume(saved, false).Eligible, Is.False);
             Assert.That(StageEntry.TryRestore(saved, out _), Is.True);
+        }
+
+        /// <summary>Keep retries in personal bests, segregate ranked scores and award milestones only once.</summary>
+        [Test]
+        public void RecordsSurviveReloadAndRespectEligibility()
+        {
+            var store = new EasySaveRunStore(directory);
+            foreach (int score in new[] { 400, 700, 600, 550, 300, 200, 900, 800 })
+            {
+                var clear = Clear(CampaignRunIdentity.Start(false), "inside-the-prism", score);
+                clear.totalScore = score * 10;
+                clear.ranked = score != 900;
+                clear.heroine = nameof(Heroine.SpaceRacer);
+                clear.difficulty = score == 800 ? "Hard" : "Normal";
+                clear.recordsCollected = 5;
+                store.RecordClear(clear, null);
+                store.RecordClear(clear, null);
+            }
+            var ledger = new EasySaveRunStore(directory).LoadLedger();
+            Assert.That(ledger.clears.Count, Is.EqualTo(8));
+            Assert.That(ledger.Best("inside-the-prism", "Normal"), Is.EqualTo(900));
+            Assert.That(Array.ConvertAll(ledger.Leaders("Normal"), item => item.totalScore),
+                Is.EqualTo(new[] { 7000, 6000, 5500, 4000, 3000 }));
+            Assert.That(ledger.Leaders("Hard")[0].totalScore, Is.EqualTo(8000));
+            Assert.That(ledger.Leaders("Easy"), Is.Empty);
+            Assert.That(ledger.unlocked, Is.EquivalentTo(new[] { CampaignClearLedger.Campaign,
+                CampaignClearLedger.OneCredit, CampaignClearLedger.Album }));
         }
 
         /// <summary>Creates one confirmed clear for the persistence test's run.</summary>
