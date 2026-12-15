@@ -545,9 +545,9 @@ namespace SpaceGirl.Tests
         /// <summary>Renders Boot and its overlay into a texture when the player has no display surface.</summary>
         private static void CaptureOffscreen(string path)
         {
-            var host = Object.FindFirstObjectByType<GardenGame>();
+            var host = Object.FindAnyObjectByType<GardenGame>();
             var camera = host.GetComponent<Camera>();
-            var overlay = Object.FindFirstObjectByType<GardenMenu>().GetComponentInParent<Canvas>();
+            var overlay = Object.FindAnyObjectByType<GardenMenu>().GetComponentInParent<Canvas>();
             var previous = RenderTexture.active;
             var target = RenderTexture.GetTemporary(1280, 800, 24);
             var image = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);

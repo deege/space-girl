@@ -475,6 +475,7 @@ namespace SpaceGirl
                 {
                     bool broken = flower.InSecondPhase && theme.bossPhaseTwo;
                     mark.sprite = broken ? theme.bossPhaseTwo : sprite ? sprite : square;
+                    if (flower.InSecondPhase && tell > 0) DrawBossCharge(flower, tell);
                     if (flower.Solar) DrawSolarBloom(mark, flower, run.Tick, tell);
                     else Size(mark, 190, 190, flower.InSecondPhase ? 1.12f : 1);
                     mark.color = flower.InSecondPhase && !broken ? new Color32(255, 210, 168, 255) : Color.white;
@@ -694,6 +695,21 @@ namespace SpaceGirl
                 At(555 + 115 * Mathf.Cos(center.X * .12f), 158 + center.Y * 3);
             disc.transform.localRotation = Quaternion.Euler(0, 0, -beat * 5);
             disc.color = new Color(1, 1, 1, .28f + .03f * pulse);
+        }
+
+        /// <summary>Preview the active bank, current direction or returning attack before the volley.</summary>
+        private void DrawBossCharge(IFlowerView boss, float charge)
+        {
+            var side = new Point(-55, boss.Bank * 49);
+            float opacity = Mathf.Min(charge * 2, reduceFlashes ? .65f : 1);
+            if (boss.Attack == "split-coil")
+                Layer(Fx.Coil, boss.Position + side, 82, 82, boss.Age * 3, opacity, 14);
+            else if (boss.Attack == "rail-salvo")
+                Layer(Fx.Arc, boss.Position + side, 78, 78, 0, opacity, 14);
+            else if (boss.Attack == "tide-wall")
+                Layer(Fx.Wave, boss.Position + new Point(-78, boss.Bank * charge * 95), 98, 72, 0, opacity, 14);
+            else if (boss.Attack == "diamond-bloom")
+                Layer(boss.Bank < 0 ? Fx.Nova : Fx.Mirror, boss.Position, 205, 205, boss.Bank * charge * 90, opacity, 14);
         }
 
         /// <summary>Spins the outer rays independently and marks the next safe lane before the wave launches.</summary>

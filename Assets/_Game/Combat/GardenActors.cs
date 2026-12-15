@@ -66,7 +66,10 @@ namespace SpaceGirl
         public bool Solar => Wave.attack == "solar-fan";
         public int Radius => Solar ? (InSecondPhase ? 202 : 182) : Boss ? 86 :
             Enemy == "GardenEel" ? 17 : Enemy == "SeaCucumber" ? 21 : Rooted ? 34 : 22;
-        public int? SolarGap => Solar && VolleyCount % 2 == 0 ? (VolleyCount % 4 == 0 ? 274 : 446) : (int?)null;
+        public int Bank => VolleyCount % 2 == 0 ? -1 : 1;
+        public string Attack => Wave.attack;
+        public int? SolarGap => Solar && VolleyCount % 2 == 0
+            ? 360 + (VolleyCount % 4 == 0 ? -1 : 1) * (InSecondPhase ? 114 : 86) : (int?)null;
         internal int MaxHealth { get; }
 
         /// <summary>Places a flower on its entry lane and initializes health and the first volley from its wave.</summary>

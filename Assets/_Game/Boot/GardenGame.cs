@@ -66,6 +66,7 @@ namespace SpaceGirl
         private IGardenRun run;
         private bool flying;
         /// <summary>Current simulation tick while flying. Menus and the completed stage have no active flight clock.</summary>
+        internal IGardenWorldView FlightWorld => flying ? run.World : null;
         internal int? FlightTick => flying ? run.World.Tick : null;
         private bool captureSceneryJoins;
         private int nextSceneryCapture;

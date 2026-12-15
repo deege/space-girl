@@ -202,6 +202,7 @@ namespace SpaceGirl.Tests
             var data = stage.Load();
             var boss = data.waves.Single(w => w.enemy == "SolarBloom");
             boss.tick = 60;
+            boss.health = 240;
             var early = new TextAsset(JsonUtility.ToJson(new GardenStageData { waves = new[] { boss }, sections = data.sections }));
             var music = Game.GetComponents<AudioSource>().Single(source => source.loop);
             var game = Game.GetComponent<GardenGame>();
@@ -218,6 +219,11 @@ namespace SpaceGirl.Tests
                 Assert.That(music.loop && music.isPlaying, Is.True);
                 Assert.That(music.time, Is.GreaterThan(.1f));
                 SaveFrame("Boss-arrival");
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Z));
+                while (game.FlightTick < 410 && !game.FlightWorld.Flowers.Any(f => f.InSecondPhase)) yield return null;
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                Assert.That(game.FlightWorld.Flowers.Any(f => f.InSecondPhase), Is.True);
+                SaveFrame("Eclipse");
                 yield return Tap(false, Key.Escape, GamepadButton.Start);
                 Assert.That(music.clip, Is.SameAs(stage.bossMusic));
                 stage.bossMusic = null;

@@ -464,9 +464,10 @@ namespace SpaceGirl
                     for (int lane = -lanes; lane <= lanes; lane++)
                     {
                         if (lane == 0) continue;
-                        var origin = flower.Position + new Vector2(-35, lane * 46);
+                        var origin = flower.Position + new Vector2(-35, lane * 46 + (flower.InSecondPhase ? flower.Bank * 23 : 0));
                         shots.Add(new Shot(ShotKind.Seed, origin, new Vector2(-265, 0), 1, flower.Wave.id));
                     }
+                    flower.VolleyCount++;
                 }
                 else if (flower.Wave.attack == "tide-wall") TideVolley(flower);
                 else if (flower.Wave.attack == "pearl-fan")
@@ -638,7 +639,12 @@ namespace SpaceGirl
         /// <summary>Sends two hollow diamonds past the core. The broken corona doubles their facets and narrows the lane between them.</summary>
         private void DiamondVolley(Flower sun)
         {
-            if (sun.InSecondPhase && sun.VolleyCount++ % 2 == 0) PinwheelVolley(sun);
+            if (sun.InSecondPhase)
+            {
+                if (sun.Bank < 0) PinwheelVolley(sun);
+                else RicochetVolley(sun);
+                sun.VolleyCount++;
+            }
             int facets = sun.InSecondPhase ? 8 : 4;
             float separation = sun.InSecondPhase ? 81 : 112;
             for (int bank = -1; bank <= 1; bank += 2)
@@ -693,17 +699,19 @@ namespace SpaceGirl
             }
         }
 
-        /// <summary>Fires from the high coil, adding its mirrored lower fan at half health.</summary>
+        /// <summary>Fires from the high coil, alternating the dominant bank at half health.</summary>
         private void CoilVolley(Flower conductor)
         {
-            if (conductor.InSecondPhase && conductor.VolleyCount++ % 2 == 0) RicochetVolley(conductor);
+            if (conductor.InSecondPhase && conductor.Bank < 0) RicochetVolley(conductor);
             for (int bank = -1; bank <= (conductor.InSecondPhase ? 1 : -1); bank += 2)
             {
                 var origin = conductor.Position + new Vector2(-55, bank * 49);
-                for (int ray = -2; ray <= 2; ray++)
+                int width = conductor.InSecondPhase ? (bank == conductor.Bank ? 3 : 1) : 2;
+                for (int ray = -width; ray <= width; ray++)
                     shots.Add(new Shot(ShotKind.Seed, origin, new Vector2(-250, bank * (32 + ray * 36)),
                         1, conductor.Wave.id));
             }
+            if (conductor.InSecondPhase) conductor.VolleyCount++;
         }
 
         /// <summary>Opens five steady lanes before the faster second beat.</summary>
@@ -764,14 +772,15 @@ namespace SpaceGirl
         /// <summary>Sends a curtain of seeds with an opening that shifts between volleys and narrows in phase two.</summary>
         private void TideVolley(Flower ray)
         {
+            float current = ray.InSecondPhase ? ray.Bank * 7 : 0;
             if (ray.InSecondPhase && ray.VolleyCount++ % 2 == 0) RippleVolley(ray, -Vector2.UnitX);
             float gapY = ray.Position.Y + 80 * (float)Math.Sin(ray.Age / 95f);
-            float halfGap = ray.InSecondPhase ? 55 : 76;
+            float halfGap = ray.InSecondPhase ? 73 : 76;
             for (int y = 24; y < 720; y += 32)
             {
                 if (Math.Abs(y - gapY) <= halfGap) continue;
                 shots.Add(new Shot(ShotKind.Seed, new Vector2(ray.Position.X - 40, y),
-                    new Vector2(-255, 0), 1, ray.Wave.id));
+                    new Vector2(-255, current), 1, ray.Wave.id));
             }
         }
 

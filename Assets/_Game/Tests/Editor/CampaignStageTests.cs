@@ -260,6 +260,35 @@ namespace SpaceGirl.Tests
             Assert.That(run.Cleared, Is.True, $"Stopped at tick {run.Tick} with {run.Hearts} hearts.");
         }
 
+        /// <summary>Each transformed boss advertises the bank it uses and reverses it on release.</summary>
+        [Test]
+        public void TransformedBossesAlternateBanks()
+        {
+            foreach (var stage in Campaign())
+            {
+                var wave = stage.Load().waves.Single(w => w.boss || w.enemy == "SolarBloom");
+                wave.tick = 0;
+                var run = new GardenEncounter(new GardenStageData { waves = new[] { wave } });
+                var idle = new StationaryPilot();
+                run.Step(idle);
+                var boss = (Flower)run.Flowers.Single();
+                boss.Health = boss.MaxHealth / 2;
+                if (boss.Solar) Assert.That(boss.SolarGap, Is.EqualTo(246));
+                foreach (int bank in new[] { -1, 1 })
+                {
+                    Assert.That(boss.Bank, Is.EqualTo(bank), stage.title);
+                    while (boss.TicksUntilVolley > 1 && run.Tick < 500) run.Step(idle);
+                    if (boss.Attack == "rail-salvo") Assert.That(boss.RailLaneY, Is.Not.Null);
+                    run.Step(idle);
+                    Assert.That(boss.Bank, Is.EqualTo(-bank), stage.title);
+                    Assert.That(run.Shots.Count, Is.Positive);
+                }
+                if (boss.Solar) Assert.That(boss.SolarGap, Is.EqualTo(474));
+                if (boss.Attack == "tide-wall")
+                    Assert.That(run.Shots.Select(s => s.Velocity.Y), Is.SupersetOf(new float[] { -7, 7 }));
+            }
+        }
+
         /// <summary>Checks all boss kills, per-level stats, and carryover at the actual campaign boundary.</summary>
         [Test]
         public void CampaignBossesClearWithCarryover()

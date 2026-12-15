@@ -55,6 +55,8 @@ namespace SpaceGirl
         int? SolarGap { get; }
         bool Rooted { get; }
         bool InSecondPhase { get; }
+        int Bank { get; }
+        string Attack { get; }
         float? RailLaneY { get; }
         bool RailLive { get; }
         Vector2 RailMuzzle { get; }
