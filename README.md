@@ -34,6 +34,19 @@ For batch builds use `-batchmode -quit -projectPath "$PWD" -executeMethod SpaceG
 
 ### Mac, iPhone and iPad
 
+For local playtesting from the project root, connect and unlock your paired devices with Developer Mode enabled. Xcode must already have your Apple account and signing team configured.
+
+| Command | Effect |
+| --- | --- |
+| `Tools/deploy-ios.py iphone --check` | Check device availability, the current export and team settings without building or installing. |
+| `Tools/deploy-ios.py iphone --fresh` | With Unity closed, build Mac and export the current game to iOS, advance the version once, then install and launch on iPhone. |
+| `Tools/deploy-ios.py ipad` | Build and deploy the existing export to iPad, keeping the version. |
+| `Tools/deploy-ios.py both` | Check both devices first, then deploy the same export to each in turn. |
+
+Use `iphone`, `ipad` or `both` with either option. Use `--fresh` after Unity changes. The helper uses the current export's team unless you set `SG_APPLE_TEAM`. It runs the scheme's ReleaseForRunning configuration, lets Xcode update provisioning, and replaces and relaunches the game on each selected device. If several devices of one kind are available, disconnect the extras first.
+
+#### Manual Xcode workflow
+
 Install Mac and iOS Build Support for the pinned editor and the iOS platform in Xcode. Close Unity and run `Tools/build-apple.sh`. To preselect a signing team, set `SG_APPLE_TEAM` to your Apple development team ID for the command.
 
 The universal Mac build advances `version.txt` once. The landscape iPhone/iPad export reuses that number. For example, patch 3 produces version `1.0.3` and Apple build `3` for both. If the iOS export fails, the Mac build keeps its number.

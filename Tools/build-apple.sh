@@ -15,4 +15,6 @@ build StandaloneOSX BuildMac
 SG_APPLE_BUILD=$(tr -d '[:space:]' < version.txt)
 export SG_APPLE_BUILD
 build iOS ExportIOS
-open -a Xcode "Builds/Full/v1.0.$SG_APPLE_BUILD/iOS/Unity-iPhone.xcodeproj"
+if [[ "${SG_SKIP_XCODE:-0}" != 1 ]]; then
+    open -a Xcode "Builds/Full/v1.0.$SG_APPLE_BUILD/iOS/Unity-iPhone.xcodeproj"
+fi
