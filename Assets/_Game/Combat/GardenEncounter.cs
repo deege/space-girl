@@ -229,7 +229,10 @@ namespace SpaceGirl
             if (!string.IsNullOrEmpty(wave.islandId))
                 perch = islands.Find(island => island.Data.id == wave.islandId)
                     ?? throw new InvalidOperationException($"Missing island {wave.islandId} for {wave.id}.");
-            var flower = new Flower(wave, phase, VolleyInterval(wave.firstVolley), perch);
+            var flower = new Flower(wave, phase, VolleyInterval(wave.firstVolley), perch)
+            {
+                WarningTicks = Difficulty == PracticeDifficulty.Easy ? 42 : Difficulty == PracticeDifficulty.Hard ? 24 : 30
+            };
             flowers.Add(flower);
             if (flower.Boss)
             {
@@ -431,11 +434,11 @@ namespace SpaceGirl
                 if (flower.Machine is CanyonMachine machine)
                     Graze(ref flower.Graze, machine.Touches(Torso - flower.Position, TorsoRadius + GardenTuning.GrazeWidth),
                         machine.Rotor ? 250 : 500, flower.Wave.id);
-                if (flower.Boss && flower.TicksUntilVolley == 30)
+                if (flower.Boss && flower.TicksUntilVolley == flower.WarningTicks)
                     CueAt(Cue.Warning, flower.Position, flower.Wave.id);
                 bool cutter = flower.Wave.attack == "chrome-cutter";
                 bool rail = cutter || flower.Wave.attack == "rail-salvo";
-                if (rail && flower.TicksUntilVolley == GardenTuning.RailChargeTicks)
+                if (rail && flower.TicksUntilVolley == flower.WarningTicks + 18)
                     flower.RailTarget = Torso;
                 if (rail && flower.TicksSinceVolley == GardenTuning.RailLiveTicks)
                 {
@@ -446,7 +449,7 @@ namespace SpaceGirl
                 if (flower.Wave.attack == "pollen" && flower.TicksSinceVolley == 22)
                     PollenComets(flower);
                 // Repeat the original bearing so one deliberate dodge clears both beats.
-                if (flower.Wave.attack == "echo" && flower.TicksSinceVolley == 24)
+                if (Difficulty != PracticeDifficulty.Easy && flower.Wave.attack == "echo" && flower.TicksSinceVolley == 24)
                     Seed(flower, flower.EchoAngle, 295);
                 if (flower.TicksUntilVolley != 0)
                 {
@@ -462,7 +465,7 @@ namespace SpaceGirl
                 if (rail)
                 {
                     HitRail(flower);
-                    int lanes = cutter ? 0 : flower.InSecondPhase ? 3 : 1;
+                    int lanes = cutter ? 0 : (flower.InSecondPhase ? 3 : 1) + Density;
                     for (int lane = -lanes; lane <= lanes; lane++)
                     {
                         if (lane == 0) continue;
@@ -525,6 +528,7 @@ namespace SpaceGirl
                 {
                     flower.EchoAngle = angle;
                     Seed(flower, angle, 295);
+                    if (Difficulty == PracticeDifficulty.Hard) Seed(flower, angle, 260);
                 }
                 else if (flower.Wave.attack == "flare-arc")
                 {
@@ -638,6 +642,8 @@ namespace SpaceGirl
             }
         }
 
+        private int Density => Difficulty == PracticeDifficulty.Easy ? -1 : Difficulty == PracticeDifficulty.Hard ? 1 : 0;
+
         /// <summary>Sends two hollow diamonds past the core. The broken corona doubles their facets and narrows the lane between them.</summary>
         private void DiamondVolley(Flower sun)
         {
@@ -647,8 +653,8 @@ namespace SpaceGirl
                 else RicochetVolley(sun);
                 sun.VolleyCount++;
             }
-            int facets = sun.InSecondPhase ? 8 : 4;
-            float separation = sun.InSecondPhase ? 81 : 112;
+            int facets = (sun.InSecondPhase ? 8 : 4) + 2 * Density;
+            float separation = (sun.InSecondPhase ? 81 : 112) - 7 * Density;
             for (int bank = -1; bank <= 1; bank += 2)
             {
                 var center = sun.Position + new Vector2(-54, bank * separation);
@@ -708,7 +714,7 @@ namespace SpaceGirl
             for (int bank = -1; bank <= (conductor.InSecondPhase ? 1 : -1); bank += 2)
             {
                 var origin = conductor.Position + new Vector2(-55, bank * 49);
-                int width = conductor.InSecondPhase ? (bank == conductor.Bank ? 3 : 1) : 2;
+                int width = (conductor.InSecondPhase ? (bank == conductor.Bank ? 3 : 1) : 2) + Density;
                 for (int ray = -width; ray <= width; ray++)
                     shots.Add(new Shot(ShotKind.Seed, origin, new Vector2(-250, bank * (32 + ray * 36)),
                         1, conductor.Wave.id));
@@ -740,7 +746,7 @@ namespace SpaceGirl
             float x = bloom.Position.X - 110;
             if (bloom.SolarGap is int gap)
             {
-                int halfGap = bloom.InSecondPhase ? 51 : 69;
+                int halfGap = (bloom.InSecondPhase ? 51 : 69) - 22 * Density;
                 for (int y = 8; y < 720; y += 22)
                 {
                     if (Math.Abs(y - gap) <= halfGap) continue;
@@ -751,7 +757,7 @@ namespace SpaceGirl
             }
             else
             {
-                int petals = bloom.InSecondPhase ? 28 : 18;
+                int petals = (bloom.InSecondPhase ? 28 : 18) + 4 * Density;
                 for (int side = -1; side <= 1; side += 2)
                 {
                     var origin = new Vector2(x, bloom.Wave.y + side * 156);
@@ -777,7 +783,7 @@ namespace SpaceGirl
             float current = ray.InSecondPhase ? ray.Bank * 7 : 0;
             if (ray.InSecondPhase && ray.VolleyCount++ % 2 == 0) RippleVolley(ray, -Vector2.UnitX);
             float gapY = ray.Position.Y + 80 * (float)Math.Sin(ray.Age / 95f);
-            float halfGap = ray.InSecondPhase ? 73 : 76;
+            float halfGap = (ray.InSecondPhase ? 73 : 76) - 24 * Density;
             for (int y = 24; y < 720; y += 32)
             {
                 if (Math.Abs(y - gapY) <= halfGap) continue;
@@ -989,7 +995,7 @@ namespace SpaceGirl
             if (Reserve > 0) Reserve--;
             else Hearts--;
             Kittens = Math.Max(0, Kittens - stage.kittenLossPerHit);
-            protectedUntil = Tick + 100;
+            protectedUntil = Tick + (Difficulty == PracticeDifficulty.Easy ? 150 : 100);
             CueAt(Cue.Hurt, Torso, source);
         }
 

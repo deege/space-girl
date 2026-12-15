@@ -56,6 +56,7 @@ namespace SpaceGirl
         bool Rooted { get; }
         bool InSecondPhase { get; }
         int Bank { get; }
+        int WarningTicks { get; }
         string Attack { get; }
         string PrismTarget { get; }
         float? RailLaneY { get; }

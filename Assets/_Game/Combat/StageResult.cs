@@ -28,7 +28,11 @@ namespace SpaceGirl
     /// <summary>Campaign state at a stage entrance. Retry reuses this value and Play starts a new one.</summary>
     internal readonly struct StageEntry
     {
-        internal static StageEntry Starter => new StageEntry(0, 3, 1, null, 0, 0, new FlightStats(0, 0, 0, 0, default(WeaponAccuracy)));
+        internal static StageEntry Starter => Fresh(PracticeDifficulty.Normal);
+
+        /// <summary>Start every campaign at three hearts with a fresh score and history.</summary>
+        internal static StageEntry Fresh(PracticeDifficulty difficulty) =>
+            new StageEntry(0, 3, 1, null, 0, 0, new FlightStats(0, 0, 0, 0, default(WeaponAccuracy)), difficulty: difficulty);
         internal readonly int Score, Hearts, Power, Charges, Kittens, Reserve, Groove;
         internal readonly PracticeDifficulty Difficulty;
         internal readonly FlightStats? History;

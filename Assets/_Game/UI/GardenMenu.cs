@@ -25,7 +25,7 @@ namespace SpaceGirl
             Action<Action<Heroine>, Action> choose, Action back, string message);
 
         /// <summary>Previews the albums and returns only the confirmed selection.</summary>
-        void ChooseRecord(ShortGardenArt art, FlightCels[] albums, Action<FlightCels> start, Action back);
+        void ChooseRecord(ShortGardenArt art, FlightCels[] albums, Action<FlightCels> start, Action back, Action<PracticeDifficulty> level = null);
 
         /// <summary>Offers resume, retry, and return to title while gameplay is paused.</summary>
         void Pause(Action resume, Action retry, Action mainMenu);
@@ -335,13 +335,13 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void ChooseRecord(ShortGardenArt art, FlightCels[] albums, Action<FlightCels> start, Action back)
+        public void ChooseRecord(ShortGardenArt art, FlightCels[] albums, Action<FlightCels> start, Action back, Action<PracticeDifficulty> level = null)
         {
             overlay.gameObject.SetActive(false);
             if (!records) records = RecordCarousel.Create(frame, art, title.font, text);
             records.SetPrompts(prompts);
             records.Fit(frame.sizeDelta.y);
-            records.Open(albums, start, back);
+            records.Open(albums, start, back, level);
             navigation.SetSelectedGameObject(records.gameObject);
         }
 

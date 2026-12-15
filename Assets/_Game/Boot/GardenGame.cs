@@ -310,12 +310,13 @@ namespace SpaceGirl
                 NewRun();
             }
             else if (sceneryTour) StartRoute(stageData);
-            else ChooseAlbum(_ =>
+            else menu.ChooseRecord(shortArt, Albums, album =>
             {
+                selectedAlbum = album;
                 campaignIdentity = CampaignRunIdentity.Start(replayRequested);
                 ranked = campaignIdentity.Eligible;
-                EnterStage(0, StageEntry.Starter);
-            }, MainMenu);
+                EnterStage(0, StageEntry.Fresh(difficulty));
+            }, MainMenu, level => difficulty = level);
         }
 
         /// <summary>Opens the short encounter for record tests without changing the campaign save.</summary>

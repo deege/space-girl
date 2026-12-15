@@ -523,7 +523,7 @@ namespace SpaceGirl
             int width = Mathf.CeilToInt(length);
             float angle = Mathf.Atan2(direction.Y, -direction.X) * Mathf.Rad2Deg;
             bool live = source.RailLive;
-            float charge = 1 - Mathf.Clamp01((float)source.TicksUntilVolley / GardenTuning.RailChargeTicks);
+            float charge = 1 - Mathf.Clamp01((float)source.TicksUntilVolley / (source.WarningTicks + 18));
             railBand.enabled = railCore.enabled = true;
             railBand.transform.localPosition = railCore.transform.localPosition = At(center.X, center.Y);
             railBand.transform.localRotation = railCore.transform.localRotation = Quaternion.Euler(0, 0, angle);

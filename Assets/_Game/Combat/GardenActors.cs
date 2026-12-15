@@ -66,6 +66,7 @@ namespace SpaceGirl
         public bool Solar => Wave.attack == "solar-fan";
         public int Radius => Solar ? (InSecondPhase ? 202 : 182) : Boss ? 86 :
             Enemy == "GardenEel" ? 17 : Enemy == "SeaCucumber" ? 21 : Rooted ? 34 : 22;
+        public int WarningTicks { get; internal set; } = 30;
         public int Bank => VolleyCount % 2 == 0 ? -1 : 1;
         public string Attack => Wave.attack;
         public string PrismTarget => Wave.prismTarget;

@@ -436,7 +436,7 @@ namespace SpaceGirl
             foreach (var flower in run.Flowers)
             {
                 int remaining = flower.TicksUntilVolley;
-                float tell = Mathf.Clamp01(1 - remaining / 30f);
+                float tell = Mathf.Clamp01(1 - (float)remaining / flower.WarningTicks);
                 if (flower.Enemy == "JetSquid")
                 {
                     DrawJetSquid(flower);
@@ -732,7 +732,7 @@ namespace SpaceGirl
                 int span = bloom.InSecondPhase ? 540 : 510;
                 Size(rays, span, span, 1 + .045f * charge);
             }
-            if (theme.solarGate && bloom.SolarGap is int gap && bloom.TicksUntilVolley <= 42)
+            if (theme.solarGate && bloom.SolarGap is int gap && bloom.TicksUntilVolley <= bloom.WarningTicks + 12)
             {
                 var gate = Actor("solar-gap", "Solar wave opening", theme.solarGate, 48, 84, 29, Color.white);
                 gate.transform.localPosition = At(bloom.Position.X - 222, gap);

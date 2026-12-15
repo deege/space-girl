@@ -1,5 +1,6 @@
 menu.title	Space Girl
 menu.campaign	CAMPAIGN
+record.difficulty	Difficulty   {0}
 menu.arcade	Arcade
 menu.tutorial	Flight School
 lesson.1	[Move] Steer. Only the marker on your chest takes hits.

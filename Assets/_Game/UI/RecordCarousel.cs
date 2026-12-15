@@ -19,7 +19,10 @@ namespace SpaceGirl
         private readonly Vector2[] from = new Vector2[3];
         private readonly float[] fromSize = new float[3];
         private RawImage vinyl, play, playGlyph, backGlyph;
-        private Text abilities, caption, back;
+        private Text abilities, caption, back, difficulty;
+        private RawImage vertical;
+        private Action<PracticeDifficulty> chooseDifficulty;
+        private int level;
         private Image body, arm;
         private Font font;
         private FlightCels[] albums;
@@ -82,6 +85,12 @@ namespace SpaceGirl
                 cover.raycastTarget = true;
                 sleeves[index] = cover;
             }
+            difficulty = Label("Campaign difficulty", 320, 27, -414, 236);
+            difficulty.raycastTarget = true;
+            difficulty.color = Gold;
+            vertical = Element<RawImage>(transform, "Difficulty control", 48, 48, -578, 236);
+            vertical.color = Gold;
+            vertical.raycastTarget = true;
             abilities = Label("Abilities", 1100, 29, 0, -230);
             play = Element<RawImage>(transform, "Play record", 540, 78, 0, -312);
             play.texture = art.playButton;
@@ -102,6 +111,8 @@ namespace SpaceGirl
         /// <summary>Shows the current menu controls without changing the record selection or pointer targets.</summary>
         internal void SetPrompts(ControlPrompts prompts)
         {
+            vertical.texture = ControlGlyphs.Load(prompts.MenuIcon().StartsWith("keyboard") ?
+                "keyboard_arrows_vertical" : prompts.Touch ? "touch_tap" : ControlGlyphs.Pad(prompts.Family, "dpad_vertical"));
             playGlyph.texture = ControlGlyphs.Load(prompts.MenuIcon());
             playGlyph.enabled = playGlyph.texture;
             backGlyph.texture = ControlGlyphs.Load(prompts.MenuIcon(true));
@@ -112,8 +123,12 @@ namespace SpaceGirl
         internal void Fit(float height) => transform.localScale = Vector3.one * Mathf.Min(1, height / 800);
 
         /// <summary>Reopens the collection at the last selection without replaying an old transition.</summary>
-        internal void Open(FlightCels[] choices, Action<FlightCels> start, Action exit)
+        internal void Open(FlightCels[] choices, Action<FlightCels> start, Action exit, Action<PracticeDifficulty> choose)
         {
+            chooseDifficulty = choose;
+            difficulty.gameObject.SetActive(choose != null);
+            vertical.gameObject.SetActive(choose != null);
+            SetDifficulty(1);
             albums = choices;
             confirm = start;
             cancel = exit;
@@ -122,6 +137,16 @@ namespace SpaceGirl
             Select(selected);
             moved -= 1;
             Update();
+        }
+
+        /// <summary>Cycle a campaign difficulty independently of horizontal album navigation.</summary>
+        private void SetDifficulty(int index)
+        {
+            if (chooseDifficulty == null) return;
+            level = (index + 3) % 3;
+            var choice = (PracticeDifficulty)level;
+            difficulty.text = text.Format("record.difficulty", text["practice." + choice]);
+            chooseDifficulty(choice);
         }
 
         /// <summary>Captures actual starting positions so a quick reversal continues without a jump.</summary>
@@ -173,6 +198,8 @@ namespace SpaceGirl
         /// <inheritdoc/>
         public void OnMove(AxisEventData data)
         {
+            if (data.moveDir == MoveDirection.Up) SetDifficulty(level - 1);
+            if (data.moveDir == MoveDirection.Down) SetDifficulty(level + 1);
             if (data.moveDir == MoveDirection.Left) Select((selected + 2) % 3);
             if (data.moveDir == MoveDirection.Right) Select((selected + 1) % 3);
         }
@@ -197,7 +224,8 @@ namespace SpaceGirl
         {
             if (data.button != PointerEventData.InputButton.Left) return;
             var target = data.pointerPressRaycast.gameObject;
-            if (target == play.gameObject) OnSubmit(data);
+            if (target == difficulty.gameObject || target == vertical.gameObject) SetDifficulty(level + 1);
+            else if (target == play.gameObject) OnSubmit(data);
             else if (target == back.gameObject) OnCancel(data);
             else
             {

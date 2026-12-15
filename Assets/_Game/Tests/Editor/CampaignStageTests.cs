@@ -260,6 +260,40 @@ namespace SpaceGirl.Tests
             Assert.That(run.Cleared, Is.True, $"Stopped at tick {run.Tick} with {run.Hearts} hearts.");
         }
 
+        /// <summary>Check each album's opening route and the first boss warning and attack on every setting.</summary>
+        [Test]
+        public void CampaignDifficultyChangesEveryBoss()
+        {
+            foreach (var stage in Campaign())
+            {
+                int previous = -1;
+                foreach (PracticeDifficulty level in System.Enum.GetValues(typeof(PracticeDifficulty)))
+                {
+                    foreach (Heroine artist in System.Enum.GetValues(typeof(Heroine)))
+                    {
+                        var route = new GardenEncounter(stage.Load(), StageEntry.Fresh(level), level, artist);
+                        var pilot = Pilot().Open(stage.stageId);
+                        while (route.Tick < 1200 && route.Hearts > 0) route.Step(pilot);
+                        Assert.That(route.Hearts, Is.Positive, $"{stage.title} {artist} {level}");
+                    }
+                    var boss = stage.Load().waves.Single(w => w.boss || w.enemy == "SolarBloom");
+                    boss.tick = 0;
+                    var run = new GardenEncounter(new GardenStageData { waves = new[] { boss } }, StageEntry.Fresh(level), level);
+                    var idle = new StationaryPilot();
+                    int warning = -1;
+                    while (run.Tick < 400 && !run.Events.Any(e => e.Cue == Cue.Volley))
+                    {
+                        run.Step(idle);
+                        if (run.Events.Any(e => e.Cue == Cue.Warning)) warning = run.Tick;
+                    }
+                    Assert.That(run.Tick - warning, Is.EqualTo(level == PracticeDifficulty.Easy ? 42 :
+                        level == PracticeDifficulty.Normal ? 30 : 24), stage.title);
+                    Assert.That(run.Shots.Count, Is.GreaterThan(previous), $"{stage.title} {level}");
+                    previous = run.Shots.Count;
+                }
+            }
+        }
+
         /// <summary>Each transformed boss advertises the bank it uses and reverses it on release.</summary>
         [Test]
         public void TransformedBossesAlternateBanks()

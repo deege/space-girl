@@ -124,6 +124,27 @@ namespace SpaceGirl.Tests
 #endif
         }
 
+        /// <summary>Vertical navigation selects a difficulty without changing albums or adding a confirmation screen.</summary>
+        [UnityTest]
+        public IEnumerator CampaignDifficultySurvivesRetry()
+        {
+            yield return Choose("Play");
+            Assert.That(Label("Campaign difficulty").text, Does.EndWith("Normal"));
+            yield return Tap(false, Key.UpArrow, GamepadButton.DpadUp);
+            Assert.That(Label("Campaign difficulty").text, Does.EndWith("Easy"));
+            SaveFrame("Easy");
+            yield return Tap(true, Key.UpArrow, GamepadButton.DpadUp);
+            Assert.That(Label("Campaign difficulty").text, Does.EndWith("Hard"));
+            SaveFrame("Hard");
+            yield return Tap(true, Key.Enter, GamepadButton.South);
+            var game = Game.GetComponent<GardenGame>();
+            Assert.That(((GardenEncounter)game.FlightWorld).Difficulty, Is.EqualTo(PracticeDifficulty.Hard));
+            yield return Tap(true, Key.Escape, GamepadButton.Start);
+            yield return PadChoose("Retry");
+            Assert.That(((GardenEncounter)game.FlightWorld).Difficulty, Is.EqualTo(PracticeDifficulty.Hard));
+            Assert.That(game.Ranked, Is.False);
+        }
+
         /// <summary>Skip on pad, replay on keyboard and finish each exercise without consuming a save.</summary>
         [UnityTest]
         public IEnumerator FlightSchoolIsRepeatable()
