@@ -104,9 +104,12 @@ namespace SpaceGirl.Tests
         [UnityTest, Timeout(180000)]
         public IEnumerator RecordCollectionDesktop()
         {
-            Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
-            yield return new WaitForSecondsRealtime(.5f);
-            Assert.That((Screen.width, Screen.height), Is.EqualTo((1280, 800)));
+            if (!Application.isBatchMode)
+            {
+                Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
+                yield return new WaitForSecondsRealtime(.5f);
+                Assert.That((Screen.width, Screen.height), Is.EqualTo((1280, 800)));
+            }
             slot.Current = StageEntry.Starter.Checkpoint("chrome-canyon");
             foreach (var heroine in new[] { Heroine.GlamRock, Heroine.DiscoQueen, Heroine.SpaceRacer })
             {
@@ -116,7 +119,7 @@ namespace SpaceGirl.Tests
                 if (heroine != Heroine.GlamRock)
                     yield return Tap(pad, Key.RightArrow, GamepadButton.DpadRight);
                 yield return new WaitForSecondsRealtime(.35f);
-                SaveFrame(heroine + "-sleeve");
+                Assert.That(SaveFrame(heroine + "-sleeve"), Is.EqualTo((1280, 800)));
                 yield return null;
                 yield return Tap(pad, Key.Enter, GamepadButton.South);
                 AssertFreshHud();

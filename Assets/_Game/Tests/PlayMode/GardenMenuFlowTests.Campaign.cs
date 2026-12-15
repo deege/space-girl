@@ -419,6 +419,26 @@ namespace SpaceGirl.Tests
         /// <summary>Queues real gamepad states through the gameplay action map and verifies the rendered Canyon cues.</summary>
         private IEnumerator FlyWithGamepad(GardenGame game, FlightReplay.Track track, bool canyon)
         {
+            int sync = QualitySettings.vSyncCount;
+            float interval = Time.captureDeltaTime;
+            try
+            {
+                // Queue precisely one controller sample per tick, independent of the batch display's refresh rate.
+                if (Application.isBatchMode) QualitySettings.vSyncCount = 0;
+                Time.captureFramerate = GardenTuning.Hz;
+                var flight = PlayTrack(game, track, canyon);
+                while (flight.MoveNext()) yield return flight.Current;
+            }
+            finally
+            {
+                Time.captureDeltaTime = interval;
+                if (Application.isBatchMode) QualitySettings.vSyncCount = sync;
+            }
+        }
+
+        /// <summary>Check the authored route and its visible cues in a deterministic frame loop.</summary>
+        private IEnumerator PlayTrack(GardenGame game, FlightReplay.Track track, bool canyon)
+        {
             var notice = Label("notice");
             var rail = game.transform.Find("Midnight Garden/Railgun center").GetComponent<SpriteRenderer>();
             var pilot = game.transform.Find("Midnight Garden/Space Girl");
@@ -532,20 +552,22 @@ namespace SpaceGirl.Tests
         }
 
         /// <summary>Saves a rendered test-player frame for visual review of the campaign flow.</summary>
-        private static void SaveFrame(string name)
+        private static (int width, int height) SaveFrame(string name)
         {
-            if (Application.isEditor) return;
+            if (Application.isEditor) return default;
             string directory = System.Environment.GetEnvironmentVariable("SPACE_GIRL_PLAYTEST_CAPTURES") ??
                 Path.Combine(Application.temporaryCachePath, "CampaignGamepad");
             Directory.CreateDirectory(directory);
             string path = Path.Combine(directory, name + ".png");
-            if (Application.isBatchMode) CaptureOffscreen(path);
+            var pixels = (Screen.width, Screen.height);
+            if (Application.isBatchMode) pixels = CaptureOffscreen(path);
             else ScreenCapture.CaptureScreenshot(path);
             TestContext.WriteLine($"Captured {path}");
+            return pixels;
         }
 
         /// <summary>Renders Boot and its overlay into a texture when the player has no display surface.</summary>
-        private static void CaptureOffscreen(string path)
+        private static (int width, int height) CaptureOffscreen(string path)
         {
             var host = Object.FindAnyObjectByType<GardenGame>();
             var camera = host.GetComponent<Camera>();
@@ -573,6 +595,7 @@ namespace SpaceGirl.Tests
                 RenderTexture.active = target;
                 image.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
                 File.WriteAllBytes(path, image.EncodeToPNG());
+                return (camera.pixelWidth, camera.pixelHeight);
             }
             finally
             {
