@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1460" viewBox="0 0 1024 1460">
+  <defs>
+    <linearGradient id="current" x2="0" y2="1">
+      <stop stop-color="#042544"/><stop offset=".5" stop-color="#1d4666"/><stop offset="1" stop-color="#181b43"/>
+    </linearGradient>
+    <g id="foam" fill="none" stroke="#b0fbef" stroke-width="2">
+      <circle r="12"/><path d="M-7 -2Q-5 -8 0 -8" stroke-width="3"/>
+      <circle cx="-37" cy="13" r="5"/><circle cx="-58" cy="6" r="2"/>
+    </g>
+    <g id="tide" fill="none" stroke-linecap="round">
+      <path d="M0 0C187 0 200 35 390 14S747 0 1024 0" stroke="#699ab1" stroke-width="7"/>
+      <path d="M0 10C208 10 214 49 390 26S704 10 1024 10" stroke="#75cbd5" stroke-width="3"/>
+      <path d="M45 36h132m28 0h35m175 -43h154m103 33h291" stroke="#c0fff2" stroke-width="3"/>
+    </g>
+  </defs>
+  <rect width="1024" height="1460" fill="url(#current)" opacity=".76"/>
+  <g opacity=".3">
+    <use xlink:href="#tide" y="230"/><use xlink:href="#tide" y="451"/>
+    <use xlink:href="#tide" y="617"/><use xlink:href="#tide" y="837"/><use xlink:href="#tide" y="1054"/>
+    <use xlink:href="#tide" y="1214"/>
+    <use xlink:href="#foam" transform="translate(96 322) scale(1.4)"/><use xlink:href="#foam" x="521" y="369"/>
+    <use xlink:href="#foam" x="765" y="521"/><use xlink:href="#foam" x="268" y="567"/>
+    <use xlink:href="#foam" x="523" y="755"/><use xlink:href="#foam" x="147" y="905"/>
+    <use xlink:href="#foam" transform="translate(935 944) scale(1.6)"/><use xlink:href="#foam" x="370" y="1130"/>
+  </g>
+</svg>

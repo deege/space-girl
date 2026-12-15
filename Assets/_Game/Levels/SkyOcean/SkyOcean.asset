@@ -36,6 +36,7 @@ MonoBehaviour:
     distantPlanter: {fileID: 21300000, guid: 694ec74954e14d69a7156a67dc02161c, type: 3}
     patrol: {fileID: 21300000, guid: 9829707e6ee140efafba0701d26a416c, type: 3}
     enemyPoses: {fileID: 2800000, guid: bc098eeeac3f499f93643f0e02a24d63, type: 3}
+    generators: {fileID: 2800000, guid: 68ff7e6992c14a0aae26faf05b827162, type: 3}
     enemyRows:
     - enemy: SnapCrab
       period: 36
@@ -66,7 +67,7 @@ MonoBehaviour:
       size: {x: 88, y: 62}
     - enemy: ElectricEel
       period: 29
-      size: {x: 105, y: 68}
+      size: {x: 184, y: 68}
     - enemy: Cuttlefish
       period: 42
       size: {x: 86, y: 60}
@@ -79,6 +80,8 @@ MonoBehaviour:
     - enemy: SeaCucumber
       period: 51
       size: {x: 78, y: 52}
+    pressWall: {fileID: 2800000, guid: e1257344c54145199a79cb45306f2b69, type: 3}
+    dropShaft: {fileID: 21300000, guid: 0ce31836d7b84542a8c6082683b9a1b4, type: 3}
     electricSpark: {fileID: 21300000, guid: 712bde6e9f1846b6a1290b4330ce6552, type: 3}
     pearl: {fileID: 21300000, guid: 8fdc4860a1e04a31be349b77d5dad403, type: 3}
     flyer: {fileID: 21300000, guid: 323627899ac24f1aae71b342f4586ec5, type: 3}

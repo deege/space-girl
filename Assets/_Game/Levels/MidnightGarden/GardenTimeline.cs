@@ -12,6 +12,7 @@ namespace SpaceGirl
         public Wave[] waves;
         public GardenPatrol[] patrols;
         public GardenIslandData[] islands;
+        public int[] bubbleVentTicks;
         public CanyonPassage passage;
         public GardenRescueData[] rescues;
         public GardenSection[] sections;

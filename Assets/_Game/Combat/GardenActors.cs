@@ -7,6 +7,12 @@ namespace SpaceGirl
     /// <summary>Keeps reef hit locations, shell protection and the animated windup on the same tick.</summary>
     internal static class ReefPose
     {
+        internal const int VentRadius = 60, VentTop = 140;
+        internal const int SquidStop = 315, SquidLaunch = SquidStop + GardenTuning.Hz;
+
+        /// <summary>Follows the same 150 px/s current as the cucumber beds.</summary>
+        internal static float VentX(int age) => 1330 - age * 2.5f;
+
         /// <summary>Open over half a second, hold through the shot, then settle back into the reef.</summary>
         internal static float Opening(IFlowerView enemy) => Math.Clamp(Math.Max(
             1 - enemy.TicksUntilVolley / 30f, (48 - enemy.TicksSinceVolley) / 24f), 0, 1);
@@ -95,6 +101,13 @@ namespace SpaceGirl
         internal bool Touches(Vector2 point, float radius)
         {
             if (Vector2.DistanceSquared(Position, point) <= radius * radius) return true;
+            if (Enemy == "ElectricEel")
+            {
+                // The narrow core is hittable. Spare the player contact with the outer sparks.
+                float behind = Math.Clamp(point.X - Position.X, 0, 134);
+                float reach = radius - 9;
+                return Vector2.DistanceSquared(Position + new Vector2(behind, 0), point) <= reach * reach;
+            }
             foreach (var link in tail)
                 if (Vector2.DistanceSquared(link, point) <= radius * radius) return true;
             return false;
@@ -102,6 +115,7 @@ namespace SpaceGirl
 
         /// <summary>Retains a long enemy until its last segment leaves the playfield.</summary>
         internal bool Departed => Machine?.Rotor == true ? Position.X < -Math.Abs(Machine.Span) - 20 :
+            Enemy == "ElectricEel" ? Position.X < -165 :
             (tail.Length == 0 ? Position.X : tail[^1].X) < -60;
 
         /// <summary>Advances the flower along its approach and sinusoidal flight path by one tick.</summary>
@@ -109,6 +123,12 @@ namespace SpaceGirl
         {
             Age++;
             Machine?.Advance(Wave.tick + Age, Age);
+            if (Enemy == "JetSquid" && Age > ReefPose.SquidStop)
+            {
+                // Stop drifting for the warning, then launch straight up through that exact lane.
+                if (Age > ReefPose.SquidLaunch) Position.Y -= 12;
+                return;
+            }
             if (Perch != null)
             {
                 Position = Perch.PlantPosition;

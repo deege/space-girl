@@ -53,16 +53,21 @@ def hammerhead(layers, t):
 def eel(layers, t):
     """Send a bend down the spine while keeping the head and the fin steady."""
     tail = layers[0]
-    neck, hip, tip = 10*sin(t), 15*sin(t-1.5), 17*sin(t-3)
-    tail[0].set("d", f"M36 32C62 {-23+neck} 94 {83+hip} 136 {34+tip}"
-                     f"C102 {108+hip} 67 {15+neck} 42 53Z")
-    tail[1].set("d", f"M41 32C62 {neck-8} 94 {86+hip} 130 {41+tip}")
+    neck, hip, bend, tip = 10*sin(t), 15*sin(t-1.5), 14*sin(t-3), 18*sin(t-4.5)
+    tail[0].set("d", f"M36 32C69 {-13+neck} 106 {78+hip} 145 {34+bend}"
+                     f"S211 {66+tip} 249 {30+tip}C219 {85+tip} 184 {16+bend} 148 {55+bend}"
+                     f"S71 {15+neck} 42 53Z")
+    tail[1].set("d", f"M41 32C69 {-4+neck} 106 {84+hip} 145 {40+bend}S211 {71+tip} 245 {35+tip}")
     tail[2].set("d", f"M41 37L65 {24+neck} 62 {36+neck} 92 {42+hip} 87 {50+hip} "
-                     f"121 {53+tip*.5} 77 {57+hip*.5} 81 {47+hip*.5} 50 44 54 35Z")
+                     f"121 {53+bend*.5} 77 {57+hip*.5} 81 {47+hip*.5} 50 44 54 35Z")
+    tail[3].set("d", f"M128 {49+bend}L166 {29+bend} 161 {40+bend} 199 {39+tip*.5} 194 {46+tip*.5} "
+                     f"234 {45+tip} 188 {54+tip*.5} 192 {46+tip*.5} 150 {49+bend} 154 {40+bend}Z")
     # Keep both arcs attached as the tail turns. Stagger the kinks along the current.
     a, b, c = 6*sin(3*t), 7*cos(3*t), 5*sin(3*t-2)
     arc = (f"M53 10L{75+a} {3+b} {71+a} {16+b} {99+b} {8+c} {92+b} {23+c} "
-           f"{121+c} {17+tip*.6} 132 {39+tip}M32 58L{48+c} {73+a} "
+           f"{121+c} {17+bend*.6} 132 {39+bend}L155 {12+c} 160 {22+b} 183 {7+c} 177 {20+b} "
+           f"210 {13+a} 206 {28+b} 240 {19+tip} 246 {33+tip}M125 {55+bend}L145 {73+a} "
+           f"151 {58+b} 175 {68+c} 170 {55+c} 202 {71+a} 198 {59+a} 222 {60+tip}M32 58L{48+c} {73+a} "
            f"{54+c} {60+a} {74+a} {72+c} 82 {55+hip*.5}")
     for stroke in layers.find(".//*[@id='arcs']"):
         stroke.set("d", arc)

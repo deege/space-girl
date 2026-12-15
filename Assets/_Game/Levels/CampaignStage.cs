@@ -69,9 +69,9 @@ namespace SpaceGirl
         public Texture2D discoRig;
         [Tooltip("Seamless wall along the straight descent, painted along the sprite's X axis.")]
         public Sprite dropShaft;
-        [Tooltip("Industrial passage panels, ordered by rising, level and descending rim.")]
+        [Tooltip("One or more sets of passage panels, each ordered by rising, level and descending rim.")]
         public Texture2D pressWall;
-        [Tooltip("Green power core, rotor blade, gate nozzle and the two laser states.")]
+        [Tooltip("Core, blade or warning arrow, nozzle, live beam and charge. Ocean adds a vent, bubble and squid.")]
         public Texture2D generators;
         [Tooltip("Patrol artwork size in playfield pixels. Leave zero for the standard 60 × 57 frame.")]
         public Vector2Int patrolSize;

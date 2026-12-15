@@ -8,6 +8,7 @@ namespace SpaceGirl
     {
         int Tick { get; }
         CanyonPassage Passage { get; }
+        IReadOnlyList<int> BubbleVentTicks { get; }
         Vector2 Torso { get; }
         bool Protected { get; }
         IGardenSection Section { get; }

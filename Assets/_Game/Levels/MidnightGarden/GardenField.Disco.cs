@@ -5,8 +5,8 @@ namespace SpaceGirl
 {
     internal sealed partial class GardenField
     {
-        private readonly Sprite[] machineParts = new Sprite[5];
-        private readonly Sprite[] pressPanels = new Sprite[3];
+        private Sprite[] machineParts = System.Array.Empty<Sprite>();
+        private Sprite[] pressPanels = new Sprite[3];
         private Sprite rimLamp;
         private readonly Sprite[] discoParts = new Sprite[5];
         private static readonly Color[] Lamps =
@@ -63,22 +63,24 @@ namespace SpaceGirl
             const int width = CanyonPassage.Panel;
             var passage = run.Passage;
             float x = passage.Left(run.Tick - 1);
+            float y = passage.Top(run.Tick - 1);
             float chase = LightingBeat(run) * 8;
             for (int i = 0; i < passage.ceiling.Length - 1; i++, x += width)
             {
                 if (x < -width || x > PlayfieldWidth) continue;
                 float phase = chase - i * 4;
-                DrawPanel(x + width / 2, passage.ceiling[i], passage.ceiling[i + 1], true, phase);
-                DrawPanel(x + width / 2, passage.floor[i], passage.floor[i + 1], false, phase);
+                DrawPanel(x + width / 2, y + passage.ceiling[i], y + passage.ceiling[i + 1], true, phase, i + 2);
+                DrawPanel(x + width / 2, y + passage.floor[i], y + passage.floor[i + 1], false, phase, i);
             }
         }
 
         /// <summary>Turning a floor panel upside down preserves its slope and places its mass above the lip.</summary>
-        private void DrawPanel(float x, int left, int right, bool ceiling, float phase)
+        private void DrawPanel(float x, float left, float right, bool ceiling, float phase, int index)
         {
             int height = theme.pressWall.height;
             int slope = System.Math.Sign(right - left);
-            var panel = pressPanels[1 + slope];
+            // Anchor each three-slope set to the passage so its decoration travels with the rock.
+            var panel = pressPanels[index % (pressPanels.Length / 3) * 3 + 1 + slope];
             float y = ceiling ? Mathf.Max(left, right) - height / 2 : Mathf.Min(left, right) + height / 2;
             Layer(panel, new Point(x, y), CanyonPassage.Panel + 1, height, ceiling ? 180 : 0, Color.white, 17);
             if (!rimLamp) return;
@@ -128,6 +130,7 @@ namespace SpaceGirl
                     Layer(theme.dropShaft, origin + along * (1024 * tile - offset), 1025, 1460, angle,
                         new Color(1, 1, 1, blend), 3);
 
+                if (!discoParts[2]) return blend;
                 // The nearer banks of bulbs slide past faster than the steel behind them.
                 float beat = LightingBeat(run);
                 int first = Mathf.FloorToInt(travel / 80);

@@ -17,7 +17,22 @@ namespace SpaceGirl
             if (enemySheet == theme.enemyPoses) return;
             ClearEnemyPoses();
             enemySheet = theme.enemyPoses;
+            if (theme.pressWall)
+            {
+                pressPanels = new Sprite[theme.pressWall.width / CanyonPassage.Panel];
+                for (int i = 0; i < pressPanels.Length; i++)
+                {
+                    var rect = new Rect(i * CanyonPassage.Panel, 0, CanyonPassage.Panel, theme.pressWall.height);
+                    pressPanels[i] = Sprite.Create(theme.pressWall, rect, Vector2.one * .5f, Ppu, 0, SpriteMeshType.FullRect);
+                    pressPanels[i].name = "Shaft wall";
+                }
+            }
             if (!enemySheet) return;
+            if (theme.generators)
+            {
+                machineParts = new Sprite[theme.generators.width / theme.generators.height];
+                SliceStrip(theme.generators, machineParts);
+            }
             if (theme.enemyRows is { Length: > 0 })
             {
                 for (int i = 0; i < theme.enemyRows.Length; i++)
@@ -30,7 +45,6 @@ namespace SpaceGirl
             if (theme.canyonParts)
             {
                 SliceStrip(theme.canyonParts, gardenParts);
-                if (theme.generators) SliceStrip(theme.generators, machineParts);
                 if (theme.discoRig)
                 {
                     SliceStrip(theme.discoRig, discoParts);
@@ -40,15 +54,6 @@ namespace SpaceGirl
                     var bulb = new Rect(strip.x + strip.width * .01f, strip.center.y - size / 2, size, size);
                     rimLamp = Sprite.Create(theme.discoRig, bulb, Vector2.one * .5f, Ppu, 0, SpriteMeshType.FullRect);
                     rimLamp.name = "Rim lamp";
-                }
-                if (theme.pressWall)
-                {
-                    for (int i = 0; i < pressPanels.Length; i++)
-                    {
-                        var rect = new Rect(i * CanyonPassage.Panel, 0, CanyonPassage.Panel, theme.pressWall.height);
-                        pressPanels[i] = Sprite.Create(theme.pressWall, rect, Vector2.one * .5f, Ppu, 0, SpriteMeshType.FullRect);
-                        pressPanels[i].name = "Shaft wall";
-                    }
                 }
                 gardenParts[0].name = "ChainWorm";
                 gardenParts[4].name = "ForgePod";
@@ -105,10 +110,12 @@ namespace SpaceGirl
             int cell = enemySheet.width / frames.Length;
             int side = cell - 2 * border;
             int y = enemySheet.height - (row + 1) * cell + border;
+            // Keep the eel's mouth at the shot origin as its longer tail flexes behind it.
+            var pivot = key == "ElectricEel" ? new Vector2(.125f, .5f) : Vector2.one * .5f;
             for (int i = 0; i < frames.Length; i++)
             {
                 var rect = new Rect(i * cell + border, y, side, side);
-                frames[i] = Sprite.Create(enemySheet, rect, Vector2.one * .5f, Ppu, 0, SpriteMeshType.FullRect);
+                frames[i] = Sprite.Create(enemySheet, rect, pivot, Ppu, 0, SpriteMeshType.FullRect);
                 frames[i].name = spriteName ?? key;
             }
             enemyLoops.Add(key, (frames, period, size));

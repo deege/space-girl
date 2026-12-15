@@ -8,6 +8,7 @@ namespace SpaceGirl
     internal static class GardenTuning
     {
         internal const int Hz = 60;
+        internal const float VentLiftPerSecond = 134.375f;
         internal const int AlbumSize = 5, GrazeWidth = 16;
         internal const int RailChargeTicks = 48, RailLiveTicks = 12, RailHalfHeight = 11;
         internal const int MaxPower = 3, ChargeCap = 3;
@@ -44,6 +45,7 @@ namespace SpaceGirl
         private int grazes;
         private bool touchingWall;
         public CanyonPassage Passage { get; private set; }
+        public IReadOnlyList<int> BubbleVentTicks => stage.bubbleVentTicks ?? Array.Empty<int>();
         public int RecordsCollected { get; private set; }
         public IReadOnlyList<IGardenActorView> Records { get; }
         private readonly List<GardenRecord> records = new();
@@ -174,6 +176,13 @@ namespace SpaceGirl
             AdvanceScenery();
             Torso = Vector2.Clamp(Torso + command.Movement * (FlightSpeed / GardenTuning.Hz),
                 new Vector2(64, 33), new Vector2(1237, 686));
+            foreach (int start in BubbleVentTicks)
+            {
+                if (start > Tick) break;
+                float offset = Torso.X - ReefPose.VentX(Tick - start);
+                if (Torso.Y > ReefPose.VentTop && offset >= -ReefPose.VentRadius && offset < ReefPose.VentRadius)
+                    Torso = new Vector2(Torso.X, Math.Max(ReefPose.VentTop, Torso.Y - GardenTuning.VentLiftPerSecond / GardenTuning.Hz));
+            }
             Passage = stage.passage?.ceiling is { Length: > 1 } path &&
                 stage.passage.Left(Tick) <= 1400 && stage.passage.Left(Tick) + (path.Length - 1) * CanyonPassage.Panel >= -100
                 ? stage.passage : null;
@@ -459,6 +468,11 @@ namespace SpaceGirl
                 else if (flower.Wave.attack == "diamond-bloom") DiamondVolley(flower);
                 else if (flower.Wave.attack == "split-coil") CoilVolley(flower);
                 else if (flower.Wave.attack == "comet") CometVolley(flower, angle);
+                else if (flower.Wave.attack == "sun-ripple")
+                {
+                    RippleVolley(flower, -Vector2.UnitX);
+                    Seed(flower, (float)Math.PI, 144, SeedPattern.Comet);
+                }
                 else if (flower.Wave.attack == "ripple") RippleVolley(flower, -Vector2.UnitX);
                 else if (flower.Wave.attack == "weave") RippleVolley(flower, Vector2.Normalize(aim));
                 else if (flower.Wave.attack == "ricochet") RicochetVolley(flower);
@@ -486,6 +500,12 @@ namespace SpaceGirl
                     // Leave the lane aimed at the torso empty for a clearly navigable gap.
                     for (int ray = 1; ray < 16; ray++)
                         Seed(flower, angle + ray * (float)Math.PI / 8, 190);
+                }
+                else if (flower.Wave.attack == "jet-stream")
+                {
+                    // Separate in flight without filling the gaps between shark lanes.
+                    for (int speed = 215; speed <= 355; speed += 70)
+                        shots.Add(new Shot(ShotKind.Seed, flower.Position, new Vector2(-speed, 0), 1, flower.Wave.id));
                 }
                 else if (flower.Wave.attack == "lane-shot")
                     shots.Add(new Shot(ShotKind.Seed, flower.Position, new Vector2(-285, 0), 1, flower.Wave.id));
@@ -536,10 +556,12 @@ namespace SpaceGirl
         private void ConstrainPilot()
         {
             var gap = Passage.Opening(Torso.X, Tick, TorsoRadius);
+            // At the bottom of the screen, slide left along the 45-degree ceiling instead of leaving the field.
+            float back = Math.Max(0, gap.X - 686);
             float y = Math.Clamp(Torso.Y, gap.X, gap.Y);
-            if (Torso.Y != y)
+            if (Torso.Y != y || back > 0)
             {
-                Torso = new Vector2(Torso.X, y);
+                Torso = new Vector2(Torso.X - back, y - back);
                 if (!touchingWall) Hurt(y == gap.X ? "shaft-ceiling" : "shaft-floor");
                 touchingWall = true;
             }

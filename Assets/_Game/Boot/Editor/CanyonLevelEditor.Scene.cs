@@ -37,14 +37,15 @@ namespace SpaceGirl.Editor
         {
             using var ink = new Handles.DrawingScope(new Color(1, .65f, .2f));
             float x = passage.Left(tick - 1);
+            float y = passage.Top(tick - 1);
             for (int i = 1; i < passage.ceiling.Length; i++, x += CanyonPassage.Panel)
             {
                 if (x < -CanyonPassage.Panel || x > 1280) continue;
                 float next = x + CanyonPassage.Panel;
-                Handles.DrawLine(Center + (Vector2)GardenField.At(x, passage.ceiling[i - 1]),
-                    Center + (Vector2)GardenField.At(next, passage.ceiling[i]), 4);
-                Handles.DrawLine(Center + (Vector2)GardenField.At(x, passage.floor[i - 1]),
-                    Center + (Vector2)GardenField.At(next, passage.floor[i]), 4);
+                Handles.DrawLine(Center + (Vector2)GardenField.At(x, y + passage.ceiling[i - 1]),
+                    Center + (Vector2)GardenField.At(next, y + passage.ceiling[i]), 4);
+                Handles.DrawLine(Center + (Vector2)GardenField.At(x, y + passage.floor[i - 1]),
+                    Center + (Vector2)GardenField.At(next, y + passage.floor[i]), 4);
             }
         }
 

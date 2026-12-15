@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1500" height="1200" viewBox="0 0 1500 1200" stroke-linejoin="round" stroke-linecap="round">
+  <title>SkyOcean / CoralWall</title>
+  <defs>
+    <g id="antler">
+      <path stroke="#221d4e" stroke-width="15" d="M0 0Q-1-23 5-46L1-76M2-22Q-29-29-27-54L-33-74M-22-37L-45-42-51-55M-45-43L-43-64M-28-57L-16-66-17-84M-19-68L-8-75M3-50L-7-59-6-70M3-60L15-75 14-87M5-39L28-51 26-70M28-52L42-61 43-78M29-60L38-74M0-17Q28-21 38-36L51-42M24-24L24-36M39-37L41-48" fill="none"/>
+      <path stroke="#ba386c" stroke-width="10" d="M0 0Q-1-23 5-46L1-76M2-22Q-29-29-27-54L-33-74M-22-37L-45-42-51-55M-45-43L-43-64M-28-57L-16-66-17-84M-19-68L-8-75M3-50L-7-59-6-70M3-60L15-75 14-87M5-39L28-51 26-70M28-52L42-61 43-78M29-60L38-74M0-17Q28-21 38-36L51-42M24-24L24-36M39-37L41-48" fill="none"/>
+      <path stroke="#ff796e" stroke-width="7" transform="translate(-1 -2)" d="M0 0Q-1-23 5-46L1-76M2-22Q-29-29-27-54L-33-74M-22-37L-45-42-51-55M-45-43L-43-64M-28-57L-16-66-17-84M-19-68L-8-75M3-50L-7-59-6-70M3-60L15-75 14-87M5-39L28-51 26-70M28-52L42-61 43-78M29-60L38-74M0-17Q28-21 38-36L51-42M24-24L24-36M39-37L41-48" fill="none"/>
+      <path d="M-51-55L-49-51M-43-64V-60M-33-74L-32-70M-17-84V-80M1-76V-72M14-87V-83M43-78V-75M26-70V-67M51-42L47-40M-8-75L-11-73" fill="none" stroke="#ffd08b" stroke-width="6"/>
+      <path d="M-4-10L-4-17M-27-51L-25-46M11-45L17-48" stroke="#ffb18d" stroke-width="3"/>
+    </g>
+    <g id="sponges">
+      <g transform="rotate(-24) scale(.85)">
+      <path d="M-6 0Q-5-23-13-52Q0-60 13-52Q5-19 7 0Z" fill="#9561d4" stroke="#241d4d" stroke-width="4"/>
+      <path d="M-9-47L-2-44-3-10Z" fill="#f599ec"/>
+      <ellipse cy="-52" rx="14" ry="7" fill="#462361" stroke="#241d4d" stroke-width="4"/>
+      <ellipse cy="-52" rx="12" ry="6" fill="none" stroke="#ffacdb" stroke-width="4"/>
+      <path d="M4-35L2-31M3-24V-22" stroke="#593d94" stroke-width="3"/>
+    </g>
+      <g transform="rotate(29) scale(.7)">
+      <path d="M-6 0Q-5-23-13-52Q0-60 13-52Q5-19 7 0Z" fill="#9561d4" stroke="#241d4d" stroke-width="4"/>
+      <path d="M-9-47L-2-44-3-10Z" fill="#f599ec"/>
+      <ellipse cy="-52" rx="14" ry="7" fill="#462361" stroke="#241d4d" stroke-width="4"/>
+      <ellipse cy="-52" rx="12" ry="6" fill="none" stroke="#ffacdb" stroke-width="4"/>
+      <path d="M4-35L2-31M3-24V-22" stroke="#593d94" stroke-width="3"/>
+    </g>
+      <g transform="rotate(3) scale(1.05 1.23)">
+      <path d="M-6 0Q-5-23-13-52Q0-60 13-52Q5-19 7 0Z" fill="#9561d4" stroke="#241d4d" stroke-width="4"/>
+      <path d="M-9-47L-2-44-3-10Z" fill="#f599ec"/>
+      <ellipse cy="-52" rx="14" ry="7" fill="#462361" stroke="#241d4d" stroke-width="4"/>
+      <ellipse cy="-52" rx="12" ry="6" fill="none" stroke="#ffacdb" stroke-width="4"/>
+      <path d="M4-35L2-31M3-24V-22" stroke="#593d94" stroke-width="3"/>
+    </g>
+      <g transform="translate(-4 3) rotate(-8) scale(.62 .55)">
+      <path d="M-6 0Q-5-23-13-52Q0-60 13-52Q5-19 7 0Z" fill="#9561d4" stroke="#241d4d" stroke-width="4"/>
+      <path d="M-9-47L-2-44-3-10Z" fill="#f599ec"/>
+      <ellipse cy="-52" rx="14" ry="7" fill="#462361" stroke="#241d4d" stroke-width="4"/>
+      <ellipse cy="-52" rx="12" ry="6" fill="none" stroke="#ffacdb" stroke-width="4"/>
+      <path d="M4-35L2-31M3-24V-22" stroke="#593d94" stroke-width="3"/>
+    </g>
+    </g>
+    <g id="kelp" stroke="#191e48" stroke-width="4">
+      <path d="M0 0Q-55-15-43-61Q-12-44-6-15Q-37-84 3-101Q21-68 7-23Q26-74 49-68Q51-28 0 0Z" fill="#207596"/>
+      <path d="M0 0Q-19-30-15-70Q8-59 4-20Q13-65 34-85Q41-50 0 0Z" fill="#39c7ba"/>
+      <path d="M-10-16Q-24-28-36-48M9-14L37-49M-2-80L1-88" fill="none" stroke="#71e1c9" stroke-width="3"/>
+    </g>
+    <g id="shell">
+      <path d="M-27-7Q-45-19-32-27Q-33-39-21-38Q-15-53-4-44Q8-55 17-42Q31-47 31-32Q47-29 35-14L9 0H-8Z" fill="#ec629e" stroke="#261b4e" stroke-width="5"/>
+      <path d="M-27-19Q-32-24-28-29M-19-29Q-23-36-16-38M-9-30L-10-40M3-32L6-43M15-29L22-37M26-23L31-27" stroke="#ffbd9b" stroke-width="5" fill="none"/>
+      <path d="M-28-14Q0-24 28-14Q2 14-28-14Z" fill="#5a316d" stroke="#28174e" stroke-width="4"/>
+      <circle cy="-18" r="11" fill="#ac9cf7" stroke="#372357" stroke-width="3"/>
+      <circle cx="-2" cy="-21" r="8" fill="#fff4cf"/><circle cx="-4" cy="-24" r="3" fill="white"/>
+      <path d="M-29-12Q0 3 29-12" fill="none" stroke="#ffb588" stroke-width="4"/>
+    </g>
+    <g id="star">
+      <path d="M0-28Q6-8 9-8L27-9Q23-3 13 4L17 23Q9 19 0 12Q-9 19-18 22L-13 4Q-24-4-27-10L-7-8Z" fill="#ff8854" stroke="#321f53" stroke-width="4"/>
+      <path d="M0-17V-7M-14-4L-7-1M14-4L7-1M-10 13L-5 7M10 13L5 7" stroke="#ffde89" stroke-width="4"/>
+    </g>
+    <linearGradient id="depth" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#a55a8f"/><stop offset=".1" stop-color="#503969"/><stop offset=".26" stop-color="#322758"/><stop offset=".5" stop-color="#211e44"/><stop offset="1" stop-color="#141832"/>
+    </linearGradient>
+    <g id="rim">
+      <rect width="100" height="1200" fill="url(#depth)"/>
+      <path d="M0 82Q28 67 51 90T100 82V151Q61 143 40 172L0 151ZM0 216Q28 176 74 208L100 216V328L52 303 35 265 0 270Z" fill="#392c5f"/>
+      <path d="M0 104Q18 100 23 114Q53 77 76 109L100 104V134L83 122 50 152 14 123 0 134ZM0 201L28 171 49 190 78 168 100 201Q51 179 40 219Z" fill="#745082"/>
+      <path d="M0 249Q24 227 39 258Q75 220 100 249V274Q39 266 25 291L0 274ZM0 387L47 339 70 381 100 387V454L58 412 0 454Z" fill="#28234c"/>
+      <path d="M0 0H100V65Q74 90 42 65T0 65Z" fill="#71578e"/>
+      <path d="M0 15H100V26L68 33 35 25 0 26Z" fill="#a55082"/>
+      <path d="M0 0H100V14Q79 22 43 14T0 14Z" fill="#ff946e"/>
+      <path d="M0 3H100" stroke="#ffe2ae" stroke-width="6"/>
+      <path d="M0 14Q25 9 48 16T100 14" fill="none" stroke="#ffcb87" stroke-width="3"/>
+    </g>
+    <g id="pebbles" stroke="#31234f" stroke-width="4">
+      <path d="M0 84Q8 74 25 76Q40 56 58 75Q79 61 100 84V100Q70 86 60 109Q46 106 36 94L0 100Z" fill="#533563"/>
+      <path d="M11 82L21 81M35 74L45 72M69 78L80 77" stroke="#d87c9b" fill="none"/>
+    </g>
+  </defs>
+  <g transform="matrix(1 -1 0 1.4 0 100)">
+    <use xlink:href="#rim"/>
+    <use xlink:href="#antler" transform="translate(52 85) matrix(1 0.48 0 .84 0 0) rotate(-5) scale(0.65)"/>
+    <use xlink:href="#star" transform="translate(18 49) matrix(1 0.48 0 .84 0 0) rotate(19) scale(0.38)"/>
+    <use xlink:href="#kelp" transform="translate(50 202) matrix(1 0.48 0 .84 0 0) rotate(-2) scale(0.8)"/>
+    <use xlink:href="#shell" transform="translate(60 198) matrix(1 0.48 0 .84 0 0) rotate(10) scale(0.68)"/>
+    <use xlink:href="#sponges" transform="translate(55 347) matrix(1 0.48 0 .84 0 0) rotate(0) scale(1.1)"/>
+    <use xlink:href="#pebbles"/>
+  </g>
+  <g transform="matrix(1 0 0 1 100 0)">
+    <use xlink:href="#rim"/>
+    <use xlink:href="#antler" transform="translate(52 85) rotate(-5) scale(0.65)"/>
+    <use xlink:href="#star" transform="translate(18 49) rotate(19) scale(0.38)"/>
+    <use xlink:href="#kelp" transform="translate(50 202) rotate(-2) scale(0.8)"/>
+    <use xlink:href="#shell" transform="translate(60 198) rotate(10) scale(0.68)"/>
+    <use xlink:href="#sponges" transform="translate(55 347) rotate(0) scale(1.1)"/>
+    <use xlink:href="#pebbles"/>
+  </g>
+  <g transform="matrix(1 1 0 1.4 200 0)">
+    <use xlink:href="#rim"/>
+    <use xlink:href="#antler" transform="translate(52 85) matrix(1 -0.48 0 .84 0 0) rotate(-5) scale(0.65)"/>
+    <use xlink:href="#star" transform="translate(18 49) matrix(1 -0.48 0 .84 0 0) rotate(19) scale(0.38)"/>
+    <use xlink:href="#kelp" transform="translate(50 202) matrix(1 -0.48 0 .84 0 0) rotate(-2) scale(0.8)"/>
+    <use xlink:href="#shell" transform="translate(60 198) matrix(1 -0.48 0 .84 0 0) rotate(10) scale(0.68)"/>
+    <use xlink:href="#sponges" transform="translate(55 347) matrix(1 -0.48 0 .84 0 0) rotate(0) scale(1.1)"/>
+    <use xlink:href="#pebbles"/>
+  </g>
+  <g transform="matrix(1 -1 0 1.4 300 100)">
+    <use xlink:href="#rim"/>
+    <use xlink:href="#kelp" transform="translate(46 87) matrix(1 0.48 0 .84 0 0) rotate(0) scale(0.63)"/>
+    <use xlink:href="#shell" transform="translate(50 80) matrix(1 0.48 0 .84 0 0) rotate(5) scale(0.75)"/>
+    <use xlink:href="#sponges" transform="translate(37 174) matrix(1 0.48 0 .84 0 0) rotate(0) scale(0.93)"/>
+    <use xlink:href="#star" transform="translate(75 134) matrix(1 0.48 0 .84 0 0) rotate(-9) scale(0.58)"/>
+    <use xlink:href="#antler" transform="translate(42 310) matrix(1 0.48 0 .84 0 0) rotate(-7) scale(0.6)"/>
+    <use xlink:href="#pebbles"/>
+  </g>
+  <g transform="matrix(1 0 0 1 400 0)">
+    <use xlink:href="#rim"/>
+    <use xlink:href="#kelp" transform="translate(46 87) rotate(0) scale(0.63)"/>
+    <use xlink:href="#shell" transform="translate(50 80) rotate(5) scale(0.75)"/>
+    <use xlink:href="#sponges" transform="translate(37 174) rotate(0) scale(0.93)"/>
+    <use xlink:href="#star" transform="translate(75 134) rotate(-9) scale(0.58)"/>
+    <use xlink:href="#antler" transform="translate(42 310) rotate(-7) scale(0.6)"/>
+    <use xlink:href="#pebbles"/>
+  </g>
+  <g transform="matrix(1 1 0 1.4 500 0)">
+    <use xlink:href="#rim"/>
+    <use xlink:href="#kelp" transform="translate(46 87) matrix(1 -0.48 0 .84 0 0) rotate(0) scale(0.63)"/>
+    <use xlink:href="#shell" transform="translate(50 80) matrix(1 -0.48 0 .84 0 0) rotate(5) scale(0.75)"/>
+    <use xlink:href="#sponges" transform="translate(37 174) matrix(1 -0.48 0 .84 0 0) rotate(0) scale(0.93)"/>
+    <use xlink:href="#star" transform="translate(75 134) matrix(1 -0.48 0 .84 0 0) rotate(-9) scale(0.58)"/>
+    <use xlink:href="#antler" transform="translate(42 310) matrix(1 -0.48 0 .84 0 0) rotate(-7) scale(0.6)"/>
+    <use xlink:href="#pebbles"/>
+  </g>
+  <g transform="matrix(1 -1 0 1.4 600 100)">
+    <use xlink:href="#rim"/>
+    <use xlink:href="#sponges" transform="translate(35 85) matrix(1 0.48 0 .84 0 0) rotate(-2) scale(0.86)"/>
+    <use xlink:href="#star" transform="translate(76 58) matrix(1 0.48 0 .84 0 0) rotate(22) scale(0.6)"/>
+    <use xlink:href="#antler" transform="translate(54 196) matrix(1 0.48 0 .84 0 0) rotate(12) scale(0.73)"/>
+    <use xlink:href="#shell" transform="translate(44 293) matrix(1 0.48 0 .84 0 0) rotate(0) scale(0.9)"/>
+    <use xlink:href="#pebbles"/>
+  </g>
+  <g transform="matrix(1 0 0 1 700 0)">
+    <use xlink:href="#rim"/>
+    <use xlink:href="#sponges" transform="translate(35 85) rotate(-2) scale(0.86)"/>
+    <use xlink:href="#star" transform="translate(76 58) rotate(22) scale(0.6)"/>
+    <use xlink:href="#antler" transform="translate(54 196) rotate(12) scale(0.73)"/>
+    <use xlink:href="#shell" transform="translate(44 293) rotate(0) scale(0.9)"/>
+    <use xlink:href="#pebbles"/>
+  </g>
+  <g transform="matrix(1 1 0 1.4 800 0)">
+    <use xlink:href="#rim"/>
+    <use xlink:href="#sponges" transform="translate(35 85) matrix(1 -0.48 0 .84 0 0) rotate(-2) scale(0.86)"/>
+    <use xlink:href="#star" transform="translate(76 58) matrix(1 -0.48 0 .84 0 0) rotate(22) scale(0.6)"/>
+    <use xlink:href="#antler" transform="translate(54 196) matrix(1 -0.48 0 .84 0 0) rotate(12) scale(0.73)"/>
+    <use xlink:href="#shell" transform="translate(44 293) matrix(1 -0.48 0 .84 0 0) rotate(0) scale(0.9)"/>
+    <use xlink:href="#pebbles"/>
+  </g>
+  <g transform="matrix(1 -1 0 1.4 900 100)">
+    <use xlink:href="#rim"/>
+    <use xlink:href="#antler" transform="translate(62 86) matrix(1 0.48 0 .84 0 0) rotate(9) scale(0.52)"/>
+    <use xlink:href="#kelp" transform="translate(27 88) matrix(1 0.48 0 .84 0 0) rotate(-1) scale(0.52)"/>
+    <use xlink:href="#shell" transform="translate(49 153) matrix(1 0.48 0 .84 0 0) rotate(-13) scale(0.85)"/>
+    <use xlink:href="#star" transform="translate(28 211) matrix(1 0.48 0 .84 0 0) rotate(-8) scale(0.46)"/>
+    <use xlink:href="#kelp" transform="translate(56 336) matrix(1 0.48 0 .84 0 0) rotate(5) scale(0.89)"/>
+    <use xlink:href="#pebbles"/>
+  </g>
+  <g transform="matrix(1 0 0 1 1000 0)">
+    <use xlink:href="#rim"/>
+    <use xlink:href="#antler" transform="translate(62 86) rotate(9) scale(0.52)"/>
+    <use xlink:href="#kelp" transform="translate(27 88) rotate(-1) scale(0.52)"/>
+    <use xlink:href="#shell" transform="translate(49 153) rotate(-13) scale(0.85)"/>
+    <use xlink:href="#star" transform="translate(28 211) rotate(-8) scale(0.46)"/>
+    <use xlink:href="#kelp" transform="translate(56 336) rotate(5) scale(0.89)"/>
+    <use xlink:href="#pebbles"/>
+  </g>
+  <g transform="matrix(1 1 0 1.4 1100 0)">
+    <use xlink:href="#rim"/>
+    <use xlink:href="#antler" transform="translate(62 86) matrix(1 -0.48 0 .84 0 0) rotate(9) scale(0.52)"/>
+    <use xlink:href="#kelp" transform="translate(27 88) matrix(1 -0.48 0 .84 0 0) rotate(-1) scale(0.52)"/>
+    <use xlink:href="#shell" transform="translate(49 153) matrix(1 -0.48 0 .84 0 0) rotate(-13) scale(0.85)"/>
+    <use xlink:href="#star" transform="translate(28 211) matrix(1 -0.48 0 .84 0 0) rotate(-8) scale(0.46)"/>
+    <use xlink:href="#kelp" transform="translate(56 336) matrix(1 -0.48 0 .84 0 0) rotate(5) scale(0.89)"/>
+    <use xlink:href="#pebbles"/>
+  </g>
+  <g transform="matrix(1 -1 0 1.4 1200 100)">
+    <use xlink:href="#rim"/>
+    <use xlink:href="#kelp" transform="translate(68 85) matrix(1 0.48 0 .84 0 0) rotate(7) scale(0.57)"/>
+    <use xlink:href="#star" transform="translate(30 55) matrix(1 0.48 0 .84 0 0) rotate(-13) scale(0.72)"/>
+    <use xlink:href="#sponges" transform="translate(65 180) matrix(1 0.48 0 .84 0 0) rotate(3) scale(0.86)"/>
+    <use xlink:href="#antler" transform="translate(35 168) matrix(1 0.48 0 .84 0 0) rotate(-7) scale(0.54)"/>
+    <use xlink:href="#star" transform="translate(60 288) matrix(1 0.48 0 .84 0 0) rotate(22) scale(0.67)"/>
+    <use xlink:href="#pebbles"/>
+  </g>
+  <g transform="matrix(1 0 0 1 1300 0)">
+    <use xlink:href="#rim"/>
+    <use xlink:href="#kelp" transform="translate(68 85) rotate(7) scale(0.57)"/>
+    <use xlink:href="#star" transform="translate(30 55) rotate(-13) scale(0.72)"/>
+    <use xlink:href="#sponges" transform="translate(65 180) rotate(3) scale(0.86)"/>
+    <use xlink:href="#antler" transform="translate(35 168) rotate(-7) scale(0.54)"/>
+    <use xlink:href="#star" transform="translate(60 288) rotate(22) scale(0.67)"/>
+    <use xlink:href="#pebbles"/>
+  </g>
+  <g transform="matrix(1 1 0 1.4 1400 0)">
+    <use xlink:href="#rim"/>
+    <use xlink:href="#kelp" transform="translate(68 85) matrix(1 -0.48 0 .84 0 0) rotate(7) scale(0.57)"/>
+    <use xlink:href="#star" transform="translate(30 55) matrix(1 -0.48 0 .84 0 0) rotate(-13) scale(0.72)"/>
+    <use xlink:href="#sponges" transform="translate(65 180) matrix(1 -0.48 0 .84 0 0) rotate(3) scale(0.86)"/>
+    <use xlink:href="#antler" transform="translate(35 168) matrix(1 -0.48 0 .84 0 0) rotate(-7) scale(0.54)"/>
+    <use xlink:href="#star" transform="translate(60 288) matrix(1 -0.48 0 .84 0 0) rotate(22) scale(0.67)"/>
+    <use xlink:href="#pebbles"/>
+  </g>
+</svg>

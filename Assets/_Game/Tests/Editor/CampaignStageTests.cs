@@ -623,6 +623,122 @@ namespace SpaceGirl.Tests
             Assert.That((run.Power, run.Charges, run.Kittens), Is.EqualTo((1, 0, 0)));
         }
 
+        /// <summary>Checks horizontal travel on either side of the straight descent and its playable coral gap.</summary>
+        [Test]
+        public void PearlDiveSlopesDownBetweenSolidReefs()
+        {
+            var stage = Stage("SkyOcean");
+            var data = stage.Load();
+            var route = data.cameraPath;
+            int start = data.sections.Single(s => s.id == "pearl-dive").tick;
+            int end = start + 10 * GardenTuning.Hz;
+            var lip = route.PositionAt(start);
+            var bottom = route.PositionAt(end);
+            Assert.That(route.PositionAt(start - 180).Y, Is.EqualTo(lip.Y).Within(.001f));
+            Assert.That(route.PositionAt(end + 180).Y, Is.EqualTo(bottom.Y).Within(.001f));
+            Assert.That(stage.scenery.dropShaft, Is.Not.Null);
+            Assert.That(stage.scenery.pressWall.width, Is.EqualTo(5 * 3 * CanyonPassage.Panel));
+            for (int tick = start; tick <= end; tick++)
+            {
+                var delta = route.PositionAt(tick) - lip;
+                float distance = (tick - start) / (float)GardenTuning.Hz;
+                Assert.That(delta.X, Is.EqualTo(distance).Within(.001f));
+                Assert.That(delta.Y, Is.EqualTo(-distance).Within(.001f));
+                Assert.That(data.passage.Top(tick), Is.EqualTo(delta.Y * 100).Within(.001f));
+                var gap = data.passage.Opening(340, tick);
+                Assert.That((gap.Y - gap.X) / Mathf.Sqrt(2), Is.InRange(350f, 450f));
+            }
+            int middle = (start + end) / 2;
+            var slope = data.passage.Opening(700, middle) - data.passage.Opening(250, middle);
+            Assert.That(slope.X, Is.EqualTo(450).Within(.01f));
+            Assert.That(slope.Y, Is.EqualTo(450).Within(.01f));
+        }
+
+        /// <summary>Sliding into the lower corner must leave a way out and keep forward shots level.</summary>
+        [Test]
+        public void PearlDiveKeepsPilotOnScreenAndFiringHorizontally()
+        {
+            var tunnel = Stage("SkyOcean").Load().passage;
+            var run = new GardenEncounter(new GardenStageData { passage = tunnel, minimumTicks = 3300 });
+            var input = new FlightReplay { stages = new[] { new FlightReplay.Track
+            {
+                stageId = "dive",
+                commands = new[]
+                {
+                    new FlightReplay.Command { x = 1 },
+                    new FlightReplay.Command { tick = 2500, x = -1 },
+                    new FlightReplay.Command { tick = 2538, x = -1, y = -1 },
+                    new FlightReplay.Command { tick = 2601, fire = true }
+                }
+            } } }.Open("dive");
+            while (run.Tick < 2500 && run.Hearts > 0)
+            {
+                run.Step(input);
+                Assert.That(run.Torso.Y, Is.InRange(33f, 686f));
+            }
+            Assert.That(run.Hearts, Is.EqualTo(2));
+            Assert.That(run.Torso.X, Is.InRange(800f, 1000f));
+            while (run.Tick < 2602 && run.Hearts > 0) run.Step(input);
+            Assert.That(run.Torso.X, Is.LessThan(650));
+            Assert.That(run.Torso.Y, Is.LessThan(400));
+            var shot = run.Shots.Single(s => s.Kind == ShotKind.Bolt);
+            Assert.That(shot.Velocity.X, Is.Positive);
+            Assert.That(shot.Velocity.Y, Is.Zero);
+        }
+
+        /// <summary>Checks the moving school leaders shoot and their followers leave room between volleys.</summary>
+        [Test]
+        public void OceanSchoolsMixFastAndSlowShootersWithContactFish()
+        {
+            var patrols = Stage("SkyOcean").Load().patrols;
+            var pairs = patrols.Where(p => p.id.EndsWith("-pair")).ToArray();
+            Assert.That(pairs.Max(p => p.speed), Is.GreaterThanOrEqualTo(2 * pairs.Min(p => p.speed)));
+            Assert.That(pairs.Select(p => p.attack).Distinct().Count(), Is.GreaterThanOrEqualTo(4));
+            foreach (var pair in pairs)
+            {
+                var school = patrols.Single(p => p.id == pair.id.Replace("-pair", "-school"));
+                Assert.That(school.speed, Is.EqualTo(pair.speed));
+                Assert.That(school.Members().All(fish => !fish.Fires), Is.True);
+                Assert.That(pair.Members().All(fish => fish.Fires), Is.True);
+            }
+        }
+
+        /// <summary>Checks actual school volleys, including the clear lane between neighboring shark streams.</summary>
+        [TestCase("Clownfish", "jet-stream")]
+        [TestCase("ReefShark", "jet-stream")]
+        [TestCase("SunAngelfish", "sun-ripple")]
+        public void OceanFishFireThreeDistinctShots(string enemy, string attack)
+        {
+            var fish = Stage("SkyOcean").Load().patrols.First(p => p.enemy == enemy && p.attack == attack).Members().First();
+            fish.tick = 0;
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { fish } });
+            var pilot = new StationaryPilot();
+            while (run.Tick < fish.firstVolley) run.Step(pilot);
+            var shots = run.Shots.Where(s => s.Kind == ShotKind.Seed).ToArray();
+            Assert.That(shots.Length, Is.EqualTo(3));
+            Assert.That(shots.Select(s => s.Velocity).Distinct().Count(), Is.EqualTo(3));
+            if (attack == "jet-stream")
+                Assert.That(shots.All(s => s.Velocity.X < 0 && s.Velocity.Y == 0), Is.True);
+            else
+            {
+                Assert.That(shots.Count(s => s.Pattern == SeedPattern.Wave), Is.EqualTo(2));
+                Assert.That(shots.Count(s => s.Pattern == SeedPattern.Comet), Is.EqualTo(1));
+            }
+        }
+
+        /// <summary>Tests the extended body independently of the lightning drawn above and below it.</summary>
+        [Test]
+        public void ElectricEelTailStaysHittableAfterTheHeadLeaves()
+        {
+            var eel = new Flower(new Wave { enemy = "ElectricEel", speed = 180, startX = 60, y = 340 }, 0, 95, null);
+            for (int tick = 0; tick < 50; tick++) eel.Fly();
+            Assert.That(eel.Departed, Is.False);
+            Assert.That(eel.Touches(new System.Numerics.Vector2(40, 340), eel.Radius), Is.True);
+            Assert.That(eel.Touches(new System.Numerics.Vector2(40, 370), eel.Radius), Is.False);
+            for (int tick = 0; tick < 30; tick++) eel.Fly();
+            Assert.That(eel.Departed, Is.True);
+        }
+
         /// <summary>Verifies one violet charge pierces all three first-shoal rays along a single firing lane.</summary>
         [Test]
         public void StarLancePiercesTheFirstShoal()
@@ -685,13 +801,75 @@ namespace SpaceGirl.Tests
             Assert.That(run.Score, Is.EqualTo(250));
         }
 
+        /// <summary>A drifting column should lift an idle pilot, allow countersteering and leave no residual drift.</summary>
+        [Test]
+        public void BubbleCurrentOnlyLiftsInsideTheColumn()
+        {
+            var ocean = Stage("SkyOcean");
+            Assert.That(ocean.Load().bubbleVentTicks, Is.Not.Empty.And.Ordered);
+            var sheet = ocean.scenery.generators;
+            Assert.That(sheet.width, Is.EqualTo(8 * sheet.height));
+            var data = new GardenStageData { bubbleVentTicks = new[] { 0 }, minimumTicks = 540 };
+            var run = new GardenEncounter(data);
+            var pilot = new StationaryPilot();
+            while (run.Tick < 420) run.Step(pilot);
+            Assert.That(run.Torso.Y, Is.EqualTo(360));
+            while (run.Tick < 444) run.Step(pilot);
+            float midpoint = run.Torso.Y;
+            Assert.That(midpoint, Is.EqualTo(306.25f).Within(.01f));
+            run.Step(new WallPilot(1));
+            Assert.That(run.Torso.Y, Is.GreaterThan(midpoint));
+            while (run.Tick < 480) run.Step(pilot);
+            var exit = run.Torso;
+            while (run.Tick < 520) run.Step(pilot);
+            Assert.That(run.Torso, Is.EqualTo(exit));
+            Assert.That(run.Hearts, Is.EqualTo(3));
+        }
+
+        /// <summary>The warning marks the exact lane where the squid breaks upward through an idle pilot.</summary>
+        [Test]
+        public void JetSquidStopsBeforeLaunching()
+        {
+            var wave = Stage("SkyOcean").Load().waves.First(w => w.enemy == "JetSquid" && w.speed == 210);
+            wave.tick = 0;
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { wave } });
+            var pilot = new StationaryPilot();
+            while (run.Tick < ReefPose.SquidStop) run.Step(pilot);
+            var start = run.Flowers.Single().Position;
+            while (run.Tick < ReefPose.SquidLaunch) run.Step(pilot);
+            Assert.That(run.Flowers.Single().Position, Is.EqualTo(start));
+            Assert.That(run.Hearts, Is.EqualTo(3));
+            while (run.Tick < ReefPose.SquidLaunch + 30) run.Step(pilot);
+            var end = run.Flowers.Single().Position;
+            Assert.That(end.X, Is.EqualTo(start.X));
+            Assert.That(end.Y, Is.LessThan(run.Torso.Y));
+            Assert.That(run.Hearts, Is.EqualTo(2));
+        }
+
+        /// <summary>Bombing an urchin removes its rising arc before the live column reaches the pilot.</summary>
+        [TestCase(false, 2)]
+        [TestCase(true, 3)]
+        public void VoltUrchinCanBeDisarmed(bool bomb, int hearts)
+        {
+            var wave = Stage("SkyOcean").Load().waves.First(w => w.enemy == "VoltUrchin" && w.span < -350);
+            wave.tick = 0;
+            wave.startX = 1120;
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { wave } });
+            IFlightInput pilot = bomb ? new LanePilot(true) : new StationaryPilot();
+            while (run.Tick < 400 && !run.Cleared) run.Step(pilot);
+            Assert.That(run.Hearts, Is.EqualTo(hearts));
+            Assert.That(run.Result.Level.EnemiesDefeated, Is.EqualTo(bomb ? 1 : 0));
+        }
+
         /// <summary>Sea cucumbers are contact-only targets within reach of the starter ground bomb.</summary>
         [Test]
         public void GroundBombClearsACucumberBed()
         {
-            var bed = Stage("SkyOcean").Load().patrols.First(p => p.enemy == "SeaCucumber");
+            var beds = Stage("SkyOcean").Load().patrols.Where(p => p.enemy == "SeaCucumber").ToArray();
+            Assert.That(beds.Sum(b => b.lanes.Length), Is.GreaterThanOrEqualTo(100));
+            Assert.That(beds.SelectMany(b => b.Members()).All(w => w.rooted && !w.Fires), Is.True);
+            var bed = beds.First();
             bed.tick = 0;
-            Assert.That(bed.Members().All(w => w.rooted && !w.Fires), Is.True);
             var run = new GardenEncounter(new GardenStageData { patrols = new[] { bed } });
             var pilot = new LanePilot(true);
             while (!run.Cleared && run.Tick < 720) run.Step(pilot);

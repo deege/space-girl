@@ -425,6 +425,11 @@ namespace SpaceGirl
                 player.color = pilotInk;
             }
             BeginEffects();
+            foreach (int start in run.BubbleVentTicks)
+            {
+                if (start >= run.Tick) break;
+                DrawBubbleVent(run.Tick - 1 - start);
+            }
             float shaft = DrawDropShaft(run);
             if (run.Passage != null && pressPanels[0]) DrawPressWalls(run);
             if (shaft < 1 && theme.lightingBpm > 0 && discoParts[0]) DrawFoundryLights(run);
@@ -432,6 +437,11 @@ namespace SpaceGirl
             {
                 int remaining = flower.TicksUntilVolley;
                 float tell = Mathf.Clamp01(1 - remaining / 30f);
+                if (flower.Enemy == "JetSquid")
+                {
+                    DrawJetSquid(flower);
+                    continue;
+                }
                 if (flower.Machine != null)
                 {
                     DrawMachine(flower);
