@@ -58,7 +58,7 @@ Extend the local clear ledger with confirmed award sources after their counting 
 
 - Put new behavior with its owner. Add a game-owned interface when another system needs to call it. Wire concrete adapters in Boot. Keep Unity Input System, uGUI, storage, and platform types inside their adapters.
 - Document every C# method and constructor, including Unity callbacks, private helpers, and tests. Use `<inheritdoc/>` for implementations that honor an already documented contract.
-- Run the method documentation check from the repository root with `dotnet run --project Tools/MethodDocs` using .NET SDK 8. The check includes editor and player methods. The pinned macOS Unity installation includes that SDK at `/Applications/Unity/Hub/Editor/6000.6.10f1/Unity.app/Contents/Resources/Scripting/DotNetSdk/dotnet`.
+- Run the method documentation check from the repository root with `dotnet run --project Tools/MethodDocs` using .NET SDK 8. The check includes editor and player methods. Unity 6.7 bundles .NET SDK 10, so use a separate .NET 8 installation for this check.
 - Pair changes to simulation rules with a seeded input regression. For scene wiring, use the Boot → Play → Pause → Retry → Main Menu path with keyboard and controller. Check desktop at 1280 × 800 with the 1280 × 720 playfield, and record physical Steam Deck results separately.
 
 The local planning folder holds the design brief, milestone handoff, input and Practice rules, weapon progression, metrics, and packaging policy. The tracked playtest guide lists the current entry points and player checks. [Campaign playtest](FirstPlayable.md)

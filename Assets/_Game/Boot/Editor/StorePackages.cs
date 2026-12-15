@@ -38,10 +38,16 @@ namespace SpaceGirl.Editor
             Run("/usr/bin/ditto", $"-c -k --norsrc --noextattr \"{Path.Combine(work, "Mac")}\" \"{prefix}Mac.zip\"");
         }
 
+        /// <summary>Shortens the Apple launcher label while keeping the full product name for save paths.</summary>
+        internal static void SetAppleDisplayName(string plist) =>
+            Run("/usr/bin/plutil", $"-replace CFBundleDisplayName -string \"UV Chrome\" \"{plist}\"");
+
         /// <summary>Re-signs the combined Intel and ARM libraries locally and verifies the finished bundle.</summary>
-        internal static void SignMac(string app, string version)
+        internal static void SignMac(string app, int buildNumber)
         {
-            Run("/usr/bin/plutil", $"-replace CFBundleVersion -string {version} \"{app}/Contents/Info.plist\"");
+            if (Path.GetFileName(app) == "UltravioletChrome.app")
+                SetAppleDisplayName(Path.Combine(app, "Contents", "Info.plist"));
+            Run("/usr/bin/plutil", $"-replace CFBundleVersion -string {buildNumber} \"{app}/Contents/Info.plist\"");
             Run("/usr/bin/codesign", $"--force --deep --sign - --timestamp=none \"{app}\"");
             Run("/usr/bin/codesign", $"--verify --deep --strict \"{app}\"");
         }

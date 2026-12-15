@@ -9,13 +9,14 @@ using UnityEngine;
 
 namespace SpaceGirl.Editor
 {
-    /// <summary>Builds a versioned set of desktop players without changing the playtest configuration.</summary>
+    /// <summary>Builds versioned players without changing the playtest configuration.</summary>
     internal static class DistributionBuild
     {
         private const string Boot = "Assets/_Game/Boot/Boot.unity";
         private const string Counter = "version.txt";
         private const BuildTarget Windows = BuildTarget.StandaloneWindows64;
         private const BuildTarget Mac = BuildTarget.StandaloneOSX;
+        private const string FullName = "Ultraviolet Chrome";
 
         /// <summary>Builds the local 64-bit Windows campaign.</summary>
         [MenuItem("Build/Full/Build Windows")]
@@ -24,6 +25,52 @@ namespace SpaceGirl.Editor
         /// <summary>Builds the local universal macOS campaign.</summary>
         [MenuItem("Build/Full/Build Mac")]
         public static void BuildMac() => Build(Boot, null, null, Mac);
+
+        /// <summary>Exports iPhone and iPad together under the Mac build's reserved version.</summary>
+        public static void ExportIOS()
+        {
+            string number = File.ReadAllText(Counter).Trim();
+            if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.iOS ||
+                number != Environment.GetEnvironmentVariable("SG_APPLE_BUILD") ||
+                !int.TryParse(number, NumberStyles.None, CultureInfo.InvariantCulture, out int patch) || patch < 1)
+                throw new BuildFailedException("Use Tools/build-apple.sh to export the matching iOS build.");
+
+            string version = $"1.0.{patch}";
+            string root = Path.GetFullPath(Path.Combine("Builds", "Full", "v" + version));
+            string output = Path.Combine(root, "iOS");
+            if (!Directory.Exists(Path.Combine(root, "Mac", "UltravioletChrome.app")) || Directory.Exists(output))
+                throw new BuildFailedException($"Expected a Mac build and no existing iOS export in {root}.");
+
+            string previousName = PlayerSettings.productName;
+            string previousVersion = PlayerSettings.bundleVersion;
+            string previousNumber = PlayerSettings.iOS.buildNumber;
+            string previousTeam = PlayerSettings.iOS.appleDeveloperTeamID;
+            try
+            {
+                PlayerSettings.productName = FullName;
+                PlayerSettings.bundleVersion = version;
+                PlayerSettings.iOS.buildNumber = number;
+                PlayerSettings.iOS.appleDeveloperTeamID = Environment.GetEnvironmentVariable("SG_APPLE_TEAM") ?? previousTeam;
+                var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+                {
+                    scenes = new[] { Boot },
+                    locationPathName = output,
+                    target = BuildTarget.iOS,
+                    options = BuildOptions.CleanBuildCache | BuildOptions.DetailedBuildReport
+                });
+                if (report.summary.result != BuildResult.Succeeded)
+                    throw new BuildFailedException($"iOS export ended with {report.summary.result}.");
+                StorePackages.SetAppleDisplayName(Path.Combine(output, "Info.plist"));
+                DemoPlaytestBuild.WriteReceipt(report, output, Path.Combine(root, "iOS-assets.tsv"), "campaign", null);
+            }
+            finally
+            {
+                PlayerSettings.iOS.appleDeveloperTeamID = previousTeam;
+                PlayerSettings.iOS.buildNumber = previousNumber;
+                PlayerSettings.bundleVersion = previousVersion;
+                PlayerSettings.productName = previousName;
+            }
+        }
 
         /// <summary>Builds both campaign players and their matching store packages.</summary>
         [MenuItem("Build/Full/Build All")]
@@ -66,14 +113,14 @@ namespace SpaceGirl.Editor
             try
             {
                 PlayerSettings.bundleVersion = version;
-                PlayerSettings.productName = stage == null ? "Ultraviolet Chrome" : "Ultraviolet Chrome Demo";
+                PlayerSettings.productName = stage == null ? FullName : FullName + " Demo";
                 PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Standalone,
                     stage == null ? "com.deege.ultravioletchrome" : "com.deege.ultravioletchrome.demo");
                 foreach (var target in targets)
                 {
                     if (target == Mac)
                         EditorUserBuildSettings.SetPlatformSettings(macTarget, "Architecture", OSArchitecture.x64ARM64.ToString());
-                    BuildPlayer(work, scene, stage, audit, target);
+                    BuildPlayer(work, scene, stage, audit, target, patch);
                 }
 
                 if (targets.Length == 2)
@@ -95,7 +142,7 @@ namespace SpaceGirl.Editor
         }
 
         /// <summary>Moves only player files out of Unity's output, keeping symbols and backups out of depots.</summary>
-        private static void BuildPlayer(string work, string scene, string stage, Action<IEnumerable<string>> audit, BuildTarget target)
+        private static void BuildPlayer(string work, string scene, string stage, Action<IEnumerable<string>> audit, BuildTarget target, int patch)
         {
             string platform = target == Mac ? "Mac" : "Windows";
             string player = Path.Combine(work, platform);
@@ -125,7 +172,7 @@ namespace SpaceGirl.Editor
                 else File.Move(path, destination);
             }
             Directory.Delete(output, true);
-            if (target == Mac) StorePackages.SignMac(Path.Combine(player, launcher), PlayerSettings.bundleVersion);
+            if (target == Mac) StorePackages.SignMac(Path.Combine(player, launcher), patch);
             DemoPlaytestBuild.WriteReceipt(report, player, Path.Combine(work, platform + "-assets.tsv"),
                 stage ?? "campaign", audit);
         }

@@ -32,6 +32,14 @@ Look in `Builds/Full/v<version>/` or `Builds/Demo/v<version>/`. Run the app in `
 
 For batch builds use `-batchmode -quit -projectPath "$PWD" -executeMethod SpaceGirl.Editor.DistributionBuild.BuildAll`. For a demo substitute `BuildDemo` and add `-sg-demo-stage <stage-id>`. Supply `-sg-source-revision <revision>` to label the size reports.
 
+### Mac, iPhone and iPad
+
+Install Mac and iOS Build Support for the pinned editor and the iOS platform in Xcode. Close Unity and run `Tools/build-apple.sh`. To preselect a signing team, set `SG_APPLE_TEAM` to your Apple development team ID for the command.
+
+The universal Mac build advances `version.txt` once. The landscape iPhone/iPad export reuses that number. For example, patch 3 produces version `1.0.3` and Apple build `3` for both. If the iOS export fails, the Mac build keeps its number.
+
+Launch `Builds/Full/v<version>/Mac/UltravioletChrome.app` directly. The script opens `iOS/Unity-iPhone.xcodeproj` from the same version folder in Xcode. Select the **Unity-iPhone** scheme, confirm your team under **Signing & Capabilities**, choose an iPhone or iPad running iOS/iPadOS 16 or later and press **⌘R**. Running again keeps the version. Rerun the script after Unity content or code changes.
+
 ## Edit Chrome Canyon
 
 In Unity, open **Space Girl → Level Editor → Chrome Canyon**. Pick **Copper Viaduct** and move the frame slider toward **Switchback Foundry** to see the descent. **Frame playfield** brings the game rectangle back into view after panning.
