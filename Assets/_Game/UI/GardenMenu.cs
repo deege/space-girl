@@ -13,8 +13,11 @@ namespace SpaceGirl
         /// <summary>Connects the settings presenter to the gameplay bindings, audio mix, and display preferences.</summary>
         void SetSettings(IControlBindings bindings, IAudioSettings audio, IDisplaySettings display);
 
+        /// <summary>Offers the standalone flight lesson.</summary>
+        void Arcade(Action tutorial, Action back);
+
         /// <summary>Offers Continue first when a campaign checkpoint is available.</summary>
-        void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action quit, string demoStage);
+        void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action quit, string demoStage, Action arcade);
 
         /// <summary>Offers an album for each reached stage before heroine and difficulty selection.</summary>
         void Practice(IReadOnlyList<CampaignStage> stages, Texture2D vinyl, Action<AudioClip[]> preview,
@@ -143,7 +146,12 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action quit, string demoStage)
+        public void Arcade(Action tutorial, Action back) =>
+            Show(text["menu.campaign"], text["menu.arcade"], text["menu.select"], back,
+                new[] { (text["menu.tutorial"], tutorial), (text["menu.back"], back) });
+
+        /// <inheritdoc/>
+        public void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action quit, string demoStage, Action arcade)
         {
             string help = demoStage == null ? text["menu.select"] : text.Format("menu.demo", text.FromSource(demoStage));
             var options = new List<(string, Action)>();
@@ -152,7 +160,8 @@ namespace SpaceGirl
             if (practice != null) options.Add((text["menu.practice"], practice));
             int settingsIndex = options.Count;
             options.Add((text["menu.settings"], () => Settings(() =>
-                MainMenu(play, resume, slotMessage, practice, quit, demoStage))));
+                MainMenu(play, resume, slotMessage, practice, quit, demoStage, arcade))));
+            if (arcade != null) options.Add((text["menu.arcade"], arcade));
             if (ShowQuit && quit != null) options.Add((text["menu.quit"], quit));
             Show(text["menu.campaign"], text["menu.title"], slotMessage == null ? help : slotMessage + "\n\n" + help,
                 null, options, main: true);
@@ -339,6 +348,8 @@ namespace SpaceGirl
         /// <inheritdoc/>
         public void Flight()
         {
+            if (lessonBand) lessonBand.SetActive(false);
+            shownLesson = 0;
             lastCharges = -1;
             grazeUntil = 0;
             grazeAward.text = "";
@@ -349,9 +360,45 @@ namespace SpaceGirl
             ShowNotice("");
         }
 
+        private int shownLesson;
+        private GameObject lessonBand;
+        private ControlPrompts lessonPrompts;
+
+        /// <summary>Show the current binding glyphs in a persistent strip above the flight lane.</summary>
+        private void ShowLesson(int step)
+        {
+            if (shownLesson == step) return;
+            shownLesson = step;
+            if (!lessonBand)
+            {
+                lessonBand = new GameObject("Flight lesson", typeof(Image));
+                var background = lessonBand.GetComponent<Image>();
+                background.color = new Color32(9, 27, 55, 235);
+                background.raycastTarget = false;
+                var rect = background.rectTransform;
+                rect.SetParent(hud.transform, false);
+                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, 1);
+                rect.anchoredPosition = new Vector2(0, -62);
+                rect.sizeDelta = new Vector2(820, 64);
+                var label = new GameObject("Instruction", typeof(Text)).GetComponent<Text>();
+                label.rectTransform.SetParent(rect, false);
+                label.rectTransform.sizeDelta = new Vector2(772, 60);
+                label.font = title.font;
+                label.fontSize = 21;
+                label.alignment = TextAnchor.MiddleLeft;
+                label.color = RecordCarousel.Cream;
+                label.raycastTarget = false;
+                lessonPrompts = label.gameObject.AddComponent<ControlPrompts>();
+                lessonPrompts.Initialize(label, controls, prompts);
+            }
+            lessonBand.SetActive(true);
+            lessonPrompts.Show(text["lesson." + step] + "     " + text["lesson.skip"]);
+        }
+
         /// <inheritdoc/>
         public void Read(IGardenRun state)
         {
+            if (state is GardenEncounter { LessonStep: > 0 } lesson) ShowLesson(lesson.LessonStep);
             if (lastRecords != state.World.RecordsCollected)
             {
                 lastRecords = state.World.RecordsCollected;

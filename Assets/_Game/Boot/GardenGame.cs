@@ -50,7 +50,7 @@ namespace SpaceGirl
         private GardenStageData stageData;
         private StageEntry stageEntry;
         private int stageIndex;
-        private enum RunKind { Campaign, Practice, Development, Demo }
+        private enum RunKind { Campaign, Practice, Development, Demo, Tutorial }
         private RunKind runKind;
         private bool CampaignRun => runKind == RunKind.Campaign;
         private PracticeDifficulty difficulty;
@@ -227,7 +227,29 @@ namespace SpaceGirl
                 }
             }
             menu.MainMenu(StartPlay, resume, slotMessage, singleStageDemo ? null : ShowPractice,
-                Application.Quit, singleStageDemo ? campaign[0].title : null);
+                Application.Quit, singleStageDemo ? campaign[0].title : null, singleStageDemo ? null : Arcade);
+        }
+
+        /// <summary>Return to the optional activities without reading or writing a campaign entrance.</summary>
+        private void Arcade()
+        {
+            RestoreClock();
+            StopFlight();
+            field.Attract(campaign[0].scenery);
+            sound.StartPlaylist(clips.groove);
+            menu.Arcade(Tutorial, MainMenu);
+        }
+
+        /// <summary>Use an empty Garden timeline and the standard first kit for each lesson.</summary>
+        private void Tutorial()
+        {
+            stageIndex = 0;
+            selectedAlbum = Albums[0];
+            stageEntry = StageEntry.Starter;
+            activeStage = new GardenStageData { waves = Array.Empty<Wave>(), sections = campaign[0].Load().sections, minimumTicks = int.MaxValue };
+            runKind = RunKind.Tutorial;
+            difficulty = PracticeDifficulty.Normal;
+            NewRun();
         }
 
         /// <summary>Records a campaign arrival once and keeps the stage available this session if writing fails.</summary>
@@ -408,12 +430,14 @@ namespace SpaceGirl
             {
                 var encounter = new GardenEncounter(activeStage, stageEntry, difficulty, selectedAlbum?.Heroine ?? Heroine.GlamRock);
                 run = encounter;
+                if (runKind == RunKind.Tutorial) encounter.BeginLesson();
                 if (playtest != null) pilot = playtest.Begin(encounter, track);
             }
             if (pilot != input) Debug.Log($"Replay entered {stage.stageId} at score {run.Score}, hearts {run.Hearts}.");
             string title = text.FromSource(stage.title);
             string label = CampaignRun ? text.Format("hud.level", stageIndex + 1, title) : title;
             if (runKind == RunKind.Practice) label = text.Format("hud.practice", text["practice." + difficulty], title);
+            if (runKind == RunKind.Tutorial) label = text["menu.tutorial"];
             menu.SetStage(label, stage.bossTitle);
             field.BeginRun(activeStage.sections, stage.scenery, selectedAlbum, activeStage == shortStageData ? shortArt : null);
             nextSceneryCapture = 0;
@@ -540,7 +564,8 @@ namespace SpaceGirl
                 input.Sample();
                 if (input.PausePressed)
                 {
-                    Pause();
+                    if (runKind == RunKind.Tutorial) Arcade();
+                    else Pause();
                     return;
                 }
                 if (input.CapturePressed) StartCoroutine(Capture());
@@ -565,6 +590,15 @@ namespace SpaceGirl
                     field.Feedback(evt, run.World.Tick);
                     menu.Feedback(evt, run);
                     if (evt.Cue == Cue.Section) sound.Section(run.World.Section.Id);
+                }
+                if (runKind == RunKind.Tutorial && run is GardenEncounter lesson)
+                {
+                    lesson.Teach();
+                    if (lesson.LessonStep > 9 || run.Hearts == 0)
+                    {
+                        Arcade();
+                        return;
+                    }
                 }
                 if (run.Cleared || run.Hearts == 0) break;
             }

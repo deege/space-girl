@@ -23,13 +23,13 @@ namespace SpaceGirl
         internal bool Touch => device is Touchscreen || (device == null && Application.isMobilePlatform);
 
         /// <summary>Uses touch on phones and a connected pad on controller-only systems before the first input.</summary>
-        internal void Initialize(Text target, IControlBindings controls)
+        internal void Initialize(Text target, IControlBindings controls, ControlPrompts source = null)
         {
             label = target;
             bindings = controls;
             pad = Gamepad.current;
             Family = ControlGlyphs.Family(pad);
-            device = previous = Application.isMobilePlatform ? Touchscreen.current : (InputDevice)Keyboard.current ?? pad;
+            device = previous = source ? source.device : Application.isMobilePlatform ? Touchscreen.current : (InputDevice)Keyboard.current ?? pad;
         }
 
         /// <summary>Ignores pointer motion and analog noise when choosing a prompt set.</summary>

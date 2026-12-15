@@ -124,6 +124,46 @@ namespace SpaceGirl.Tests
 #endif
         }
 
+        /// <summary>Skip on pad, replay on keyboard and finish each exercise without consuming a save.</summary>
+        [UnityTest]
+        public IEnumerator FlightSchoolIsRepeatable()
+        {
+            var checkpoint = slot.Current = StageEntry.Starter.Checkpoint("chrome-canyon");
+            SaveFrame("Arcade-menu");
+            yield return PadChoose("Arcade");
+            yield return PadChoose("Flight School");
+            var game = Game.GetComponent<GardenGame>();
+            Assert.That(game.Ranked, Is.False);
+            SaveFrame("Lesson-controller");
+            yield return Tap(true, Key.Escape, GamepadButton.Start);
+            yield return Choose("Flight School");
+            var lesson = (GardenEncounter)game.FlightWorld;
+            yield return Exercise(1, Key.RightArrow);
+            yield return Exercise(2, Key.Z);
+            yield return Exercise(3, Key.X);
+            yield return Exercise(4, Key.Z);
+            SaveFrame("Lesson-prism");
+            yield return Exercise(5);
+            yield return Exercise(6, Key.C);
+            SaveFrame("Lesson-graze");
+            yield return Exercise(7);
+            yield return Exercise(8);
+            yield return Exercise(9);
+            Assert.That(game.FlightTick, Is.Null);
+            Assert.That(Label("title").text, Is.EqualTo("Arcade"));
+            Assert.That(slot.Current, Is.SameAs(checkpoint));
+
+            /// <summary>Keep the input active until the simulation confirms the requested action.</summary>
+            IEnumerator Exercise(int step, params Key[] keys)
+            {
+                Assert.That(lesson.LessonStep, Is.EqualTo(step));
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys));
+                int deadline = lesson.Tick + 260;
+                while (game.FlightTick < deadline && lesson.LessonStep == step) yield return null;
+                Assert.That(lesson.LessonStep, Is.EqualTo(step + 1));
+            }
+        }
+
         /// <summary>Display marked rays in the opening Ocean formation and finish them with a violet charge.</summary>
         [UnityTest]
         public IEnumerator VioletMatchesMarkedRays()
@@ -153,7 +193,7 @@ namespace SpaceGirl.Tests
             };
             yield return SceneManager.UnloadSceneAsync(boot);
             yield return LoadBoot();
-            AssertMenuChoices("Quit", "Continue", "Play", "Practice", "Settings");
+            AssertMenuChoices("Quit", "Continue", "Play", "Practice", "Settings", "Arcade");
             yield return Tap(false, Key.F, GamepadButton.West);
             SaveFrame("KeyboardContinue");
             yield return null;
@@ -357,7 +397,7 @@ namespace SpaceGirl.Tests
         [UnityTest]
         public IEnumerator XboxMenuSubmit()
         {
-            AssertMenuChoices("Quit", "Play", "Practice", "Settings");
+            AssertMenuChoices("Quit", "Play", "Practice", "Settings", "Arcade");
             var pad = InputSystem.AddDevice(new UnityEngine.InputSystem.Layouts.InputDeviceDescription
             {
                 interfaceName = "HID", manufacturer = "Microsoft", product = "Custom Xbox Controller",

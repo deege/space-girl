@@ -1,5 +1,17 @@
 menu.title	Space Girl
 menu.campaign	CAMPAIGN
+menu.arcade	Arcade
+menu.tutorial	Flight School
+lesson.1	[Move] Steer. Only the marker on your chest takes hits.
+lesson.2	[Fire] Fire forward. Hold for continuous shots.
+lesson.3	[Ground Bomb] Drop a bomb on targets below you.
+lesson.4	[Fire] Shoot the green Prism to change its color.
+lesson.5	[Move] Fly into the Prism to store its charge.
+lesson.6	[Prism Release] Release Sunburst to clear bullets.
+lesson.7	[Move] Hold steady. Let the shot skim the marker to graze.
+lesson.8	[Move] Catch the gold vinyl. Five make a Perfect Album.
+lesson.9	Kills, grazes and vinyl build Groove. A hit breaks it.
+lesson.skip	[Pause] Skip
 menu.select	[submit] Select
 menu.demo	Demo   •   {0}
 menu.continue	Continue
