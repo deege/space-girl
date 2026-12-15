@@ -76,6 +76,9 @@ namespace SpaceGirl
         private int menuFrame;
         private int hudPercent = 100;
 
+        /// <summary>iOS and Android players leave the game through the operating system.</summary>
+        private static bool ShowQuit => Application.platform is not (RuntimePlatform.IPhonePlayer or RuntimePlatform.Android);
+
         /// <summary>Styles the shared HUD and gives menus an opaque backdrop over the attract scene.</summary>
         private void Awake()
         {
@@ -149,7 +152,7 @@ namespace SpaceGirl
             int settingsIndex = options.Count;
             options.Add((text["menu.settings"], () => Settings(() =>
                 MainMenu(play, resume, slotMessage, practice, quit, demoStage))));
-            options.Add((text["menu.quit"], quit));
+            if (ShowQuit && quit != null) options.Add((text["menu.quit"], quit));
             Show(text["menu.campaign"], text["menu.title"], slotMessage == null ? help : slotMessage + "\n\n" + help,
                 null, options, main: true);
             settingsButton = buttons[settingsIndex].gameObject;
@@ -230,7 +233,7 @@ namespace SpaceGirl
             if (practice != null) options.Add((text["results.practice"], practice));
             options.Add((text["results.retry"], retry));
             if (next != null) options.Add((text["menu.main"], mainMenu));
-            if (quit != null) options.Add((text["results.quit"], quit));
+            if (ShowQuit && quit != null) options.Add((text["results.quit"], quit));
             var kit = result.Exit;
             levelStats.text = FormatStats(text["results.level"], result.ScoreEarned, result.Level);
             campaignStats.gameObject.SetActive(campaign);

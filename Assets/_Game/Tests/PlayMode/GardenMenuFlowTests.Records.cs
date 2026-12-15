@@ -25,6 +25,7 @@ namespace SpaceGirl.Tests
             menu.Results(stage.Result, true, true, "The Sky Is an Ocean", "The Electric City",
                 () => { }, null, null, () => { }, "Checkpoint saved", null, PracticeDifficulty.Normal);
             yield return null;
+            AssertMenuChoices("Quit Game", "Next Level", "Retry Level", "Main Menu");
             Canvas.ForceUpdateCanvases();
             var heading = Label("title");
             var hint = Label("hint");

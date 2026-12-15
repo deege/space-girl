@@ -36,6 +36,16 @@ namespace SpaceGirl.Tests
         private GameObject Game => boot.GetRootGameObjects().Single(go => go.GetComponent<GardenGame>());
         private Button FirstChoice => canvas.GetComponentInChildren<Button>();
 
+        /// <summary>Checks the visible choices in order, including the exit action only on supported builds.</summary>
+        private void AssertMenuChoices(string quitLabel, params string[] choices)
+        {
+#if UNITY_EDITOR || (!UNITY_IOS && !UNITY_ANDROID)
+            choices = choices.Append(quitLabel).ToArray();
+#endif
+            Assert.That(canvas.GetComponentsInChildren<Button>().Select(b => b.GetComponentInChildren<Text>().text),
+                Is.EqualTo(choices));
+        }
+
         /// <summary>Finds an authored HUD or menu label even when its screen is hidden.</summary>
         private Text Label(string name) =>
             canvas.GetComponentsInChildren<Text>(true).Single(label => label.name == name);
@@ -125,8 +135,7 @@ namespace SpaceGirl.Tests
             };
             yield return SceneManager.UnloadSceneAsync(boot);
             yield return LoadBoot();
-            Assert.That(canvas.GetComponentsInChildren<Button>().Select(b => b.GetComponentInChildren<Text>().text),
-                Is.EqualTo(new[] { "Continue", "Play", "Practice", "Settings", "Quit" }));
+            AssertMenuChoices("Quit", "Continue", "Play", "Practice", "Settings");
             yield return Tap(false, Key.F, GamepadButton.West);
             SaveFrame("KeyboardContinue");
             yield return null;
@@ -254,8 +263,7 @@ namespace SpaceGirl.Tests
         [UnityTest]
         public IEnumerator XboxMenuSubmit()
         {
-            Assert.That(canvas.GetComponentsInChildren<Button>().Select(b => b.GetComponentInChildren<Text>().text),
-                Is.EqualTo(new[] { "Play", "Practice", "Settings", "Quit" }));
+            AssertMenuChoices("Quit", "Play", "Practice", "Settings");
             var pad = InputSystem.AddDevice(new UnityEngine.InputSystem.Layouts.InputDeviceDescription
             {
                 interfaceName = "HID", manufacturer = "Microsoft", product = "Custom Xbox Controller",
