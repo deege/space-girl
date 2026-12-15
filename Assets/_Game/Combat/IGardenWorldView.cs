@@ -57,6 +57,7 @@ namespace SpaceGirl
         bool InSecondPhase { get; }
         int Bank { get; }
         string Attack { get; }
+        string PrismTarget { get; }
         float? RailLaneY { get; }
         bool RailLive { get; }
         Vector2 RailMuzzle { get; }

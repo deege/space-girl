@@ -43,6 +43,26 @@ namespace SpaceGirl.Tests
             y = y, health = health, firstVolley = 999, lifetime = 500
         };
 
+        /// <summary>Compare ordinary fire against a saved violet charge in the same marked lane.</summary>
+        [TestCase(Heroine.GlamRock)]
+        [TestCase(Heroine.DiscoQueen)]
+        [TestCase(Heroine.SpaceRacer)]
+        public void VioletFinishAddsOneMatchPerTarget(Heroine hero)
+        {
+            var row = new[] { Target(520, 360), Target(685, 360), Target(850, 360) };
+            foreach (var wave in row) wave.prismTarget = nameof(PrismKind.StarLance);
+            var normal = Start(hero, PrismKind.StarLance, row);
+            var violet = Start(hero, PrismKind.StarLance, row);
+            Fly(normal, 100);
+            Fly(violet, 100);
+            Release(violet);
+            Fly(violet, 170);
+            Fly(normal, 300, new FlightCommand(Vector2.Zero, fire: true));
+            Assert.That(normal.Flowers, Is.Empty);
+            Assert.That(violet.Flowers, Is.Empty);
+            Assert.That(violet.Score - normal.Score, Is.EqualTo(1500));
+        }
+
         /// <summary>Fires one ranked charge and checks that the release keeps its level after the stock drops.</summary>
         private static GardenEncounter Cast(Heroine hero, PrismKind kind, int level, params Wave[] waves)
         {

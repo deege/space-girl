@@ -902,7 +902,9 @@ namespace SpaceGirl
                     CueAt(Cue.Terrain, shot.Position, flower.Wave.id);
                     return true;
                 }
-                Damage(flower, shot.Damage, landed ? flower.Position : shot.Position);
+                Damage(flower, shot.Damage, landed ? flower.Position : shot.Position,
+                    shot.Kind == ShotKind.Lance ? PrismKind.StarLance :
+                    shot.Kind == ShotKind.Groundwave ? PrismKind.Groundwave : null);
                 if (shot.DischargeId != 0 && successfulDischarges.Add(shot.DischargeId))
                 {
                     if (bomb) accuracy.bombHits++;
@@ -917,7 +919,7 @@ namespace SpaceGirl
         }
 
         /// <summary>Applies flower damage, emits phase or defeat cues, and grants the score and authored drop.</summary>
-        private void Damage(Flower flower, int damage, Vector2? contact = null)
+        private void Damage(Flower flower, int damage, Vector2? contact = null, PrismKind? prism = null)
         {
             bool phaseOne = flower.Boss && flower.Health > flower.MaxHealth / 2;
             flower.Health -= damage;
@@ -931,6 +933,7 @@ namespace SpaceGirl
             }
             defeated++;
             Award(flower.Boss ? 5000 : flower.Tail.Count > 0 || flower.Machine != null ? 500 : flower.Rooted ? 250 : 100, true);
+            int match = prism.HasValue && flower.PrismTarget == prism.Value.ToString() ? Award(500) : 0;
             // Optional machinery rewards must never replace an uncollected courier Prism.
             if (flower.Wave.prism && (flower.Machine == null || !Prism.HasValue))
             {
@@ -941,7 +944,7 @@ namespace SpaceGirl
                 prismContacts.Clear();
                 lastPrismCycleTick = -1;
             }
-            events.Add(new GardenEvent(Cue.Burst, flower.Position, flower.Wave.id,
+            events.Add(new GardenEvent(Cue.Burst, flower.Position, flower.Wave.id, match,
                 enemy: flower.Enemy, boss: flower.Boss, tail: flower.Tail));
         }
 

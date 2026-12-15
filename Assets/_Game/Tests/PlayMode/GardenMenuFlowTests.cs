@@ -124,6 +124,24 @@ namespace SpaceGirl.Tests
 #endif
         }
 
+        /// <summary>Display marked rays in the opening Ocean formation and finish them with a violet charge.</summary>
+        [UnityTest]
+        public IEnumerator VioletMatchesMarkedRays()
+        {
+            slot.Current = StageEntry.Practice(1, PrismKind.StarLance).Checkpoint("sky-ocean");
+            slot.Current.heroine = nameof(Heroine.DiscoQueen);
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            yield return Choose("Continue");
+            var game = Game.GetComponent<GardenGame>();
+            while (game.FlightTick < 685) yield return null;
+            Assert.That(Game.GetComponentsInChildren<SpriteRenderer>().Count(s => s.name == "Prism target"), Is.EqualTo(3));
+            SaveFrame("Marked-rays");
+            yield return Tap(false, Key.C, GamepadButton.North);
+            while (game.FlightTick < 760) yield return null;
+            Assert.That(game.FlightWorld.Flowers.Any(f => f.PrismTarget == nameof(PrismKind.StarLance)), Is.False);
+        }
+
         /// <summary>Restarts Boot with a checkpoint and submits the focused Continue button with a virtual gamepad.</summary>
         [UnityTest]
         public IEnumerator ContinueRestoresTheSavedCanyonLoadout()

@@ -68,6 +68,7 @@ namespace SpaceGirl
             Enemy == "GardenEel" ? 17 : Enemy == "SeaCucumber" ? 21 : Rooted ? 34 : 22;
         public int Bank => VolleyCount % 2 == 0 ? -1 : 1;
         public string Attack => Wave.attack;
+        public string PrismTarget => Wave.prismTarget;
         public int? SolarGap => Solar && VolleyCount % 2 == 0
             ? 360 + (VolleyCount % 4 == 0 ? -1 : 1) * (InSecondPhase ? 114 : 86) : (int?)null;
         internal int MaxHealth { get; }

@@ -103,17 +103,20 @@ namespace SpaceGirl
             }
         }
 
-        /// <summary>Finds the closest visible target of the requested type, skipping previous lightning hits.</summary>
+        /// <summary>Favor marked targets, then the nearest visible enemy not already struck.</summary>
         private Flower Nearest(Vector2 from, bool ground, ICollection<Flower> struck = null)
         {
             Flower closest = null;
+            string match = ground ? nameof(PrismKind.Groundwave) : nameof(PrismKind.StarLance);
             float distance = float.MaxValue;
             foreach (var flower in flowers)
             {
                 if (flower.Rooted != ground || !InPlayfield(flower.Position) ||
                     struck?.Contains(flower) == true) continue;
                 float d = Vector2.DistanceSquared(from, flower.Position);
-                if (d >= distance) continue;
+                bool marked = flower.PrismTarget == match;
+                bool preferred = closest?.PrismTarget == match;
+                if (marked == preferred ? d >= distance : preferred) continue;
                 distance = d;
                 closest = flower;
             }
@@ -154,13 +157,13 @@ namespace SpaceGirl
             var basePoint = target.Position + new Vector2(0, 48);
             powers.Add(new PowerTrace(PrismKind.Groundwave, Tick + PowerTrace.GroundLife(Heroine),
                 basePoint, basePoint - new Vector2(0, 115 + 40 * (level - 1)), level));
-            Strike(target, damage);
+            Strike(target, damage, PrismKind.Groundwave);
         }
 
         /// <summary>Uses the same scoring and drop logic as projectiles without counting a Fire attempt.</summary>
-        private void Strike(Flower target, int damage)
+        private void Strike(Flower target, int damage, PrismKind kind = PrismKind.StarLance)
         {
-            Damage(target, damage);
+            Damage(target, damage, prism: kind);
             if (target.Health <= 0) flowers.Remove(target);
         }
 
@@ -245,7 +248,7 @@ namespace SpaceGirl
                     break;
                 }
             }
-            if (hit != null && damage) Strike(hit, 14);
+            if (hit != null && damage) Strike(hit, hit.PrismTarget == nameof(PrismKind.StarLance) ? 24 : 14);
         }
 
         /// <summary>Intercepts seeds only where a moving shield is actually drawn.</summary>

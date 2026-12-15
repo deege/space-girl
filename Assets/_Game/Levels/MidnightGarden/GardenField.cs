@@ -481,6 +481,12 @@ namespace SpaceGirl
                     mark.color = flower.InSecondPhase && !broken ? new Color32(255, 210, 168, 255) : Color.white;
                 }
                 else DrawEnemy(mark, flower, sprite, tell);
+                if (!string.IsNullOrEmpty(flower.PrismTarget))
+                {
+                    var icon = flower.PrismTarget == nameof(PrismKind.Groundwave) ? art.groundwave : art.starLance;
+                    var badge = Actor((flower, "target"), "Prism target", icon, 26, 26, 16, Color.white);
+                    badge.transform.localPosition = At(flower.Position.X, flower.Position.Y - flower.Radius - 22);
+                }
             }
             foreach (var island in run.Islands)
             {

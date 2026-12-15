@@ -403,6 +403,9 @@ namespace SpaceGirl
                 effect = text.Upper(text.FromSource(HeroineArsenal.Name(state.Heroine, kind)));
             switch (evt.Cue)
             {
+                case Cue.Burst when evt.ScoreAwarded > 0:
+                    Notify(text.Format("notice.match", evt.ScoreAwarded));
+                    break;
                 case Cue.PrismRelease when evt.Source == nameof(PrismKind.SpectrumBreak) && state.Heroine == Heroine.GlamRock:
                     Notify(text.Format("notice.spectrum", evt.ScoreAwarded));
                     break;

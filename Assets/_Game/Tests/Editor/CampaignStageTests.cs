@@ -702,7 +702,11 @@ namespace SpaceGirl.Tests
                 {
                     if (evt.Cue == Cue.Power && evt.Source == "Groundwave" && run.Tick > courier) collected = true;
                     if (evt.Cue == Cue.PrismRelease && evt.Source == "Groundwave") released = true;
-                    if (released && evt.Cue == Cue.Burst && evt.Source.StartsWith("low-battery-")) defeated.Add(evt.Source);
+                    if (released && evt.Cue == Cue.Burst && evt.Source.StartsWith("low-battery-"))
+                    {
+                        Assert.That(evt.ScoreAwarded, Is.GreaterThanOrEqualTo(500));
+                        defeated.Add(evt.Source);
+                    }
                 }
             }
             Assert.That(collected && released, Is.True);

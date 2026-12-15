@@ -40,6 +40,7 @@ namespace SpaceGirl
         public int tick, y, speed, sway, firstVolley, repeat, lifetime;
         public bool prism;
         public string prismColor;
+        public string prismTarget;
         public bool prismLocked;
         public int health, holdX;
         public int startX, risePixels, riseTicks;
