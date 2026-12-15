@@ -701,6 +701,7 @@ namespace SpaceGirl
                 case Cue.PrismCycle:
                     Burst(Fx.Twinkle, point, tick, 8, 64);
                     break;
+                case Cue.Extend:
                 case Cue.Graze:
                     Burst(Fx.Twinkle, point - new Point(14, 20), tick, 11, 42);
                     Scatter(Fx.Gold, point, tick, 4, 55);

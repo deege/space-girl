@@ -29,16 +29,21 @@ namespace SpaceGirl
     internal readonly struct StageEntry
     {
         internal static StageEntry Starter => new StageEntry(0, 3, 1, null, 0, 0, new FlightStats(0, 0, 0, 0, default(WeaponAccuracy)));
-        internal readonly int Score, Hearts, Power, Charges, Kittens;
+        internal readonly int Score, Hearts, Power, Charges, Kittens, Reserve, Groove;
+        internal readonly PracticeDifficulty Difficulty;
         internal readonly FlightStats? History;
         internal readonly PrismKind? ChargeKind;
         internal readonly Heroine Heroine;
 
         /// <summary>Records score, remaining hearts, equipment, and allies for a stage start.</summary>
         private StageEntry(int score, int hearts, int power, PrismKind? kind, int charges, int kittens, FlightStats? history,
-            Heroine heroine = Heroine.GlamRock)
+            Heroine heroine = Heroine.GlamRock, PracticeDifficulty difficulty = PracticeDifficulty.Normal,
+            int reserve = 0, int groove = 0)
         {
             Heroine = heroine;
+            Difficulty = difficulty;
+            Reserve = reserve;
+            Groove = groove;
             History = history;
             Score = score;
             Hearts = hearts;
@@ -56,6 +61,7 @@ namespace SpaceGirl
         internal RunCheckpoint Checkpoint(string nextStageId) => new RunCheckpoint
         {
             version = RunCheckpoint.CurrentVersion, stageId = nextStageId, heroine = Heroine.ToString(), score = Score, hearts = Hearts,
+            difficulty = Difficulty.ToString(), reserve = Reserve, groove = Groove,
             power = Power, chargeKind = ChargeKind?.ToString(), charges = Charges, kittens = Kittens,
             missingHistory = !History.HasValue, ticks = History.GetValueOrDefault().Ticks,
             enemiesDefeated = History.GetValueOrDefault().EnemiesDefeated, hitsTaken = History.GetValueOrDefault().HitsTaken,
@@ -93,13 +99,21 @@ namespace SpaceGirl
                 history = new FlightStats(save.ticks, save.enemiesDefeated, save.hitsTaken, save.rescues,
                     hasAccuracy ? save.accuracy : null, save.grazes, save.recordsCollected);
             }
-            entry = new StageEntry(save.score, save.hearts, save.power, kind, save.charges, save.kittens, history, heroine);
+            var difficulty = PracticeDifficulty.Normal;
+            if (save.version >= 6 && (!System.Enum.TryParse(save.difficulty, out difficulty) ||
+                difficulty.ToString() != save.difficulty || !System.Enum.IsDefined(typeof(PracticeDifficulty), difficulty) ||
+                save.reserve < 0 || save.reserve > GrooveScoring.Capacity(difficulty) ||
+                save.reserve > 0 && save.hearts != Starter.Hearts || save.groove is < 0 or > GrooveScoring.Maximum)) return false;
+            entry = new StageEntry(save.score, save.hearts, save.power, kind, save.charges, save.kittens, history, heroine,
+                difficulty, save.version >= 6 ? save.reserve : 0, save.version >= 6 ? save.groove : 0);
             return true;
         }
 
         /// <summary>Copies confirmed run values before discarding the outgoing encounter.</summary>
         internal StageEntry(IGardenReadout run, FlightStats? history)
-            : this(run.Score, run.Hearts, run.Power, run.ChargeKind, run.Charges, run.Kittens, history, run.Heroine) { }
+            : this(run.Score, run.Hearts, run.Power, run.ChargeKind, run.Charges, run.Kittens, history, run.Heroine,
+                (run as IGardenRun)?.Difficulty ?? PracticeDifficulty.Normal, (run as IGardenRun)?.Reserve ?? 0,
+                (run as IGardenRun)?.Groove ?? 0) { }
     }
 
     /// <summary>Immutable stage totals shown between encounters and at the end of the campaign.</summary>

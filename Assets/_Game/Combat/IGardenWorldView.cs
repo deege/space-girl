@@ -83,6 +83,10 @@ namespace SpaceGirl
     {
         IGardenWorldView World { get; }
         bool Cleared { get; }
+        int Groove { get; }
+        int Multiplier { get; }
+        int Reserve { get; }
+        PracticeDifficulty Difficulty { get; }
         StageResult Result { get; }
         IReadOnlyList<GardenEvent> Events { get; }
 

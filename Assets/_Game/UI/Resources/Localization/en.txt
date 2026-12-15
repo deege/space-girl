@@ -69,6 +69,9 @@ save.clearFailed	Could not save this campaign clear or remove the checkpoint.
 hud.level	Level {0} · {1}
 hud.practice	Practice · {0} · {1}
 hud.score	SCORE
+hud.groove	GROOVE ×{0}
+notice.extend	EXTRA HEART
+results.oneCredit	1CC • ONE-CREDIT CLEAR
 hud.graze	GRAZE +{0}
 notice.record	VINYL {0}/5  +{1}
 notice.album	PERFECT ALBUM  +10,000

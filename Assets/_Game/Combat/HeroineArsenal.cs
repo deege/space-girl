@@ -202,7 +202,7 @@ namespace SpaceGirl
                     power.Start = power.End = power.Start + new Vector2(-4, dy);
                     if (Overlaps(power.Start, Torso, 32))
                     {
-                        Score += 50 * power.Level;
+                        Award(50 * power.Level);
                         CueAt(Cue.Impact, power.Start, "bonus-star");
                         powers.RemoveAt(i);
                     }

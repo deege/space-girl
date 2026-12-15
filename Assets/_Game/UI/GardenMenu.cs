@@ -69,6 +69,7 @@ namespace SpaceGirl
         private readonly List<GardenMenuButton> buttons = new();
         private GameText text;
         private string bossName;
+        private int lastReserve = -1, lastGroove = -1;
         private int lastHealth = -1, lastPower = -1, lastScore = -1, lastKittens = -1, lastCharges = -1;
         private PrismKind? lastKind;
         private float noticeUntil;
@@ -361,6 +362,11 @@ namespace SpaceGirl
                 grazeUntil = 0;
                 grazeAward.text = "";
             }
+            if (lastReserve != state.Reserve)
+            {
+                lastReserve = state.Reserve;
+                hearts.text = lastReserve == 0 ? text["hud.hearts"] : $"+{lastReserve} ♥";
+            }
             if (lastHealth != state.Hearts) Fill(heartSlots, state.Hearts);
             if (lastPower != state.Power) Fill(powerSlots, state.Power);
             if (lastCharges != state.Charges || lastKind != state.ChargeKind)
@@ -374,7 +380,13 @@ namespace SpaceGirl
             boss.transform.parent.gameObject.SetActive(state.BossMaxHealth > 0);
             if (state.BossMaxHealth > 0)
                 boss.text = $"{bossName}   {Mathf.CeilToInt(100f * state.BossHealth / state.BossMaxHealth)}%";
-            if (lastScore != state.Score) score.text = $"<size=18><color=#F4D35E>{text["hud.score"]}</color></size>  {state.Score:000000}";
+            if (lastScore != state.Score || lastGroove != state.Groove)
+            {
+                lastGroove = state.Groove;
+                string caption = lastGroove == 0 ? text["hud.score"] : text.Format("hud.groove", state.Multiplier);
+                score.text = $"<size=15><color=#F4D35E>{caption}</color></size>  {state.Score:000000}";
+                grooveFill.rectTransform.sizeDelta = new Vector2(198f * lastGroove / GrooveScoring.Maximum, 3);
+            }
             lastHealth = state.Hearts;
             lastPower = state.Power;
             lastScore = state.Score;
@@ -394,6 +406,7 @@ namespace SpaceGirl
                 case Cue.PrismRelease when evt.Source == nameof(PrismKind.SpectrumBreak) && state.Heroine == Heroine.GlamRock:
                     Notify(text.Format("notice.spectrum", evt.ScoreAwarded));
                     break;
+                case Cue.Extend: Notify(text["notice.extend"]); break;
                 case Cue.Power:
                     Notify(evt.Source == "green-power" ? text.Format("notice.power", state.Power) :
                         text.Format("notice.charge", effect, state.Charges));

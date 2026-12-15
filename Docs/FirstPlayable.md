@@ -101,6 +101,14 @@ Fly within 16 pixels of the damage boundary and get clear for a gold sparkle and
 
 Each campaign stage has five spinning gold records worth 500 points apiece. Fly the torso marker within 21 pixels to collect one. All five in a single attempt earn an extra **10,000 points** for a Perfect Album. Retry resets the set. Practice uses the same placements and keeps its results separate. In Chrome Canyon, watch the first low rotor, the descending crossbeam, the freight loft, the gate in Hot Wax Bend and the low rim at Gold Rush Express. Destroying the generator leaves its record in flight.
 
+### Groove and one-credit clears
+
+Each defeat, safe graze and record pickup adds one step to Groove. The next award pays double after 12 steps, triple after 32 and five times the usual points after 64. The Perfect Album bonus stays at 10,000. Damage breaks Groove even when a reserve heart replaces the lost heart. Boss grazes pay during the first 30 seconds of each fight.
+
+Earn a heart at 100,000, 250,000, 450,000, 700,000 and 1,000,000 points. Each later gap grows by another 50,000. At full health, Easy banks every extra heart, Normal banks one and Hard banks none. The heart counter shows the reserve when one is available. [Sound effects](SoundEffects.md) lists the individual cues.
+
+For a ranked one-credit clear, finish all five stages without retrying. You may spend earned hearts and quit between stages. Once you start a saved stage, loading that entrance again counts as a retry.
+
 ## From Garden to Chrome Canyon
 
 Between campaign levels, the results screen compares **This level** with **Campaign total** for score, flight time, enemies defeated, hits taken and rescues. The loadout is shown separately. **Next Level** has initial focus. Press Enter or the controller’s south button to enter **Level 2 · Chrome Canyon**. Score, remaining hearts, Power, stored Prism charges and surviving kittens carry over.

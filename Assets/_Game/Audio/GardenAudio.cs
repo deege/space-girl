@@ -46,6 +46,7 @@ namespace SpaceGirl
     {
         private readonly AudioSource music, effects;
         private readonly GardenClips clips;
+        private readonly System.Collections.Generic.Dictionary<string, AudioClip> arcade = new();
         private const float PreviewFade = .16f;
         private AudioSource preview;
         private float previewRemaining, previewMix;
@@ -62,6 +63,7 @@ namespace SpaceGirl
         {
             this.store = store;
             this.clips = clips;
+            foreach (var clip in Resources.LoadAll<AudioClip>("Arcade")) arcade.Add(clip.name, clip);
             try { Levels = store.Load(); }
             catch (Exception error)
             {
@@ -200,6 +202,9 @@ namespace SpaceGirl
                 case Cue.Record: case Cue.Rescue: clip = clips.power; break;
                 case Cue.BossPhase: clip = clips.burst; break;
                 case Cue.Impact: case Cue.Land: case Cue.Terrain: clip = clips.impact; break;
+                case Cue.Double: case Cue.Triple: case Cue.MaxGroove: case Cue.GrooveBreak: case Cue.Extend:
+                    clip = arcade[cue.ToString()];
+                    break;
                 default: return;
             }
             effects.PlayOneShot(clip, cue == Cue.Fire ? 0.27f : 0.65f);

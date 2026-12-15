@@ -7,6 +7,7 @@ namespace SpaceGirl
     {
         [SerializeField, Tooltip("Sunset Vinyl tabs, counter icons and Prism symbols from the 12 × 3 tile sheet.")]
         private Texture2D sunsetVinyl;
+        private Image grooveFill;
         private Text grazeAward, vinylCount;
         private int grazeUntil, lastRecords = -1;
         private RawImage[] heartSlots, powerSlots, kittenSlots;
@@ -68,6 +69,12 @@ namespace SpaceGirl
             Caption(stageLabel, 0, 206, 298, RecordCarousel.Navy, 20);
             Caption(score, .5f, 0, 214, RecordCarousel.Cream, 27);
             score.supportRichText = true;
+            grooveFill = new GameObject("Groove", typeof(RectTransform)).AddComponent<Image>();
+            grooveFill.transform.SetParent(score.transform, false);
+            grooveFill.raycastTarget = false;
+            grooveFill.color = RecordCarousel.Gold;
+            grooveFill.rectTransform.sizeDelta = new Vector2(0, 3);
+            grooveFill.rectTransform.anchoredPosition = new Vector2(0, -17);
             var shadow = score.gameObject.AddComponent<Shadow>();
             shadow.effectColor = new Color32(249, 87, 56, 255);
             shadow.effectDistance = new Vector2(0, -2);

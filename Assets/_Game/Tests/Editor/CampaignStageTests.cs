@@ -500,6 +500,54 @@ namespace SpaceGirl.Tests
             }
         }
 
+        /// <summary>Cross a score milestone with a vinyl, restore the exit and absorb a direct hit.</summary>
+        [TestCase(PracticeDifficulty.Easy, 2, 3, 3)]
+        [TestCase(PracticeDifficulty.Normal, 0, 1, 3)]
+        [TestCase(PracticeDifficulty.Normal, 1, 1, 3)]
+        [TestCase(PracticeDifficulty.Hard, 0, 0, 2)]
+        public void ReservesAndGrooveSurviveStageBoundary(PracticeDifficulty difficulty, int initial, int banked, int hearts)
+        {
+            var save = StageEntry.Starter.Checkpoint("midnight-garden");
+            save.difficulty = difficulty.ToString();
+            save.score = 99500;
+            save.reserve = initial;
+            save.groove = 11;
+            Assert.That(StageEntry.TryRestore(save, out var entry), Is.True);
+            var stage = new GardenStageData { islands = new[] { new GardenIslandData { id = "lp", startX = 200,
+                y = 297, width = 80, height = 60, vinyl = true, vinylBelow = true } } };
+            var run = new GardenEncounter(stage, entry, difficulty);
+            var idle = new StationaryPilot();
+            run.Step(idle);
+            Assert.That((run.Score, run.Reserve, run.Multiplier), Is.EqualTo((100000, banked, 2)));
+            Assert.That(run.Events.Any(e => e.Cue == Cue.Double), Is.True);
+            Assert.That(StageEntry.TryRestore(run.Result.Exit.Checkpoint("chrome-canyon"), out var next), Is.True);
+            Assert.That(next.Difficulty, Is.EqualTo(difficulty));
+            var hit = new GardenStageData { waves = new[] { new Wave { id = "hit", startX = 220, y = 360,
+                enemy = "Patrol", attack = "contact", lifetime = 60 } } };
+            var resumed = new GardenEncounter(hit, next, next.Difficulty);
+            resumed.Step(idle);
+            Assert.That((resumed.Hearts, resumed.Reserve, resumed.Groove), Is.EqualTo((hearts, System.Math.Max(0, banked - 1), 0)));
+            Assert.That(resumed.Events.Any(e => e.Cue == Cue.GrooveBreak), Is.True);
+        }
+
+        /// <summary>Checks the rates paid on both sides of each multiplier boundary and prevents repeated extends.</summary>
+        [TestCase(11, 1, 2)]
+        [TestCase(31, 2, 3)]
+        [TestCase(63, 3, 5)]
+        public void VinylPaysCurrentGrooveBeforeRaisingIt(int groove, int rate, int next)
+        {
+            var save = StageEntry.Starter.Checkpoint("midnight-garden");
+            save.score = 100000;
+            save.groove = groove;
+            save.hearts = 2;
+            Assert.That(StageEntry.TryRestore(save, out var entry), Is.True);
+            var stage = new GardenStageData { islands = new[] { new GardenIslandData { id = "lp", startX = 200,
+                y = 297, width = 80, height = 60, vinyl = true, vinylBelow = true } } };
+            var run = new GardenEncounter(stage, entry);
+            run.Step(new StationaryPilot());
+            Assert.That((run.Score, run.Hearts, run.Multiplier), Is.EqualTo((100000 + 500 * rate, 2, next)));
+        }
+
         /// <summary>Runs the same five platforms twice to check single collection, the final bonus and clean retry.</summary>
         [Test]
         public void FifthRecordCompletesAlbumOncePerAttempt()

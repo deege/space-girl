@@ -41,6 +41,8 @@ namespace SpaceGirl
         private GardenPlaytest playtest;
         private bool replayRequested;
         private CampaignRunIdentity campaignIdentity;
+        private bool ranked;
+        internal bool Ranked => CampaignRun && ranked;
         private IGardenMenu menu;
         private GameText text;
         private IGardenField field;
@@ -288,6 +290,7 @@ namespace SpaceGirl
             else ChooseAlbum(_ =>
             {
                 campaignIdentity = CampaignRunIdentity.Start(replayRequested);
+                ranked = campaignIdentity.Eligible;
                 EnterStage(0, StageEntry.Starter);
             }, MainMenu);
         }
@@ -343,6 +346,7 @@ namespace SpaceGirl
         {
             selectedAlbum = Albums[(int)entry.Heroine];
             campaignIdentity = CampaignRunIdentity.Resume(checkpoint, replayRequested);
+            ranked = campaignIdentity.Eligible && checkpoint.version >= 6 && checkpoint.ranked;
             EnterStage(index, entry);
         }
 
@@ -350,12 +354,41 @@ namespace SpaceGirl
         private void EnterStage(int index, StageEntry entry)
         {
             runKind = RunKind.Campaign;
-            difficulty = PracticeDifficulty.Normal;
+            difficulty = entry.Difficulty;
+            if (index > 0 && ranked) ConsumeRankedEntrance();
             RememberStage(campaign[index].stageId);
             stageEntry = entry;
             stageIndex = index;
             activeStage = campaign[index].Load();
             if (playtest != null) activeStage.seed = playtest.Seed;
+            NewRun();
+        }
+
+        /// <summary>Mark the saved entrance as used before play. The live attempt retains its eligibility.</summary>
+        private void ConsumeRankedEntrance()
+        {
+            try
+            {
+                var saved = SaveStore.Load();
+                if (saved == null || saved.runId != campaignIdentity.Id || !saved.ranked) return;
+                saved.ranked = false;
+                SaveStore.Save(saved);
+            }
+            catch (Exception error)
+            {
+                ranked = false;
+                Debug.LogWarning($"Could not verify ranked entrance: {error.Message}");
+            }
+        }
+
+        /// <summary>Restarts at the original loadout and disqualifies even a retry from a clear screen.</summary>
+        private void Retry()
+        {
+            if (CampaignRun && ranked)
+            {
+                ranked = false;
+                ConsumeRankedEntrance();
+            }
             NewRun();
         }
 
@@ -416,7 +449,7 @@ namespace SpaceGirl
             StopFlight();
             timeScaleBeforePause = Time.timeScale;
             Time.timeScale = 0;
-            menu.Pause(Resume, NewRun, MainMenu);
+            menu.Pause(Resume, Retry, MainMenu);
         }
 
         /// <summary>Stops the simulation on the deciding tick and finishes the last-heart sequence before stats.</summary>
@@ -440,6 +473,7 @@ namespace SpaceGirl
                 {
                     bool firstLight = CommitCampaignClear(hasNext);
                     if (hasNext) saveMessage = text["save.saved"];
+                    else if (ranked) saveMessage = text["results.oneCredit"];
                     if (firstLight)
                         saveMessage = text["save.firstLight"] + (hasNext ? "\n" + saveMessage : "");
                 }
@@ -450,7 +484,7 @@ namespace SpaceGirl
                 }
             }
             menu.Results(run.Result, run.Cleared, CampaignRun, campaign[stageIndex].title, hasNext ? campaign[stageIndex + 1].title : null,
-                hasNext ? NextStage : null, NewRun, MainMenu, hasNext ? Application.Quit : null, saveMessage,
+                hasNext ? NextStage : null, Retry, MainMenu, hasNext ? Application.Quit : null, saveMessage,
                 runKind == RunKind.Practice ? ShowPractice : null, difficulty);
             playtest?.Results();
         }
@@ -465,6 +499,7 @@ namespace SpaceGirl
             {
                 next.runId = campaignIdentity.Id;
                 next.recordsEligible = eligible;
+                next.ranked = eligible && ranked;
             }
             if (eligible && SaveStore is ICampaignProgressStore progress)
                 return progress.RecordClear(new CampaignStageClear

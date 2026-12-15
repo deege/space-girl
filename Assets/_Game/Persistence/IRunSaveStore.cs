@@ -6,7 +6,7 @@ namespace SpaceGirl
     [Serializable]
     public sealed class RunCheckpoint
     {
-        public const int CurrentVersion = 5;
+        public const int CurrentVersion = 6;
         public int version;
         public string stageId;
         public string heroine;
@@ -18,6 +18,9 @@ namespace SpaceGirl
         public WeaponAccuracy accuracy;
         public string runId;
         public bool recordsEligible;
+        public bool ranked;
+        public string difficulty = "Normal";
+        public int reserve, groove;
     }
 
     /// <summary>Owns one local campaign checkpoint. A missing slot loads as null. Storage errors propagate to the host.</summary>

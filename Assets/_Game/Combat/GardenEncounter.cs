@@ -75,6 +75,10 @@ namespace SpaceGirl
                 _ => 1f
             };
             entrance = entry;
+            Difficulty = difficulty;
+            Reserve = entry.Reserve;
+            Groove = entry.Groove;
+            while (GrooveScoring.Threshold(milestone) <= entry.Score) milestone++;
             Score = entry.Score;
             Hearts = entry.Hearts;
             Power = entry.Power;
@@ -227,7 +231,11 @@ namespace SpaceGirl
                     ?? throw new InvalidOperationException($"Missing island {wave.islandId} for {wave.id}.");
             var flower = new Flower(wave, phase, VolleyInterval(wave.firstVolley), perch);
             flowers.Add(flower);
-            if (flower.Boss) CueAt(Cue.BossEnter, flower.Position, wave.id);
+            if (flower.Boss)
+            {
+                bossEntered = Tick;
+                CueAt(Cue.BossEnter, flower.Position, wave.id);
+            }
             if (wave.vinylX != 0) records.Add(new GardenRecord(wave, flower.Position));
             WaveSpawned?.Invoke(flower);
         }
@@ -390,7 +398,7 @@ namespace SpaceGirl
                     break;
                 case PrismKind.SpectrumBreak:
                     award = shots.RemoveAll(VisibleHostile) * GardenTuning.SpectrumBulletScore * level;
-                    Score += award;
+                    award = Award(award);
                     break;
             }
             events.Add(new GardenEvent(Cue.PrismRelease, muzzle, kind.ToString(), award, prismLevel: level));
@@ -592,8 +600,8 @@ namespace SpaceGirl
                 record.Fly();
                 if (Hearts > 0 && Overlaps(record.Position, Torso, 21))
                 {
-                    int award = 500 + (++RecordsCollected == GardenTuning.AlbumSize ? 10000 : 0);
-                    Score += award;
+                    int award = Award(500, true);
+                    if (++RecordsCollected == GardenTuning.AlbumSize) award += Award(10000, fixedBonus: true);
                     events.Add(new GardenEvent(Cue.Record, record.Position, record.Source, award));
                     records.RemoveAt(i);
                 }
@@ -618,7 +626,7 @@ namespace SpaceGirl
                     int award = 0;
                     if (Kittens < (stage.kittenCap > 0 ? stage.kittenCap : 3)) Kittens++;
                     else award = 100;
-                    Score += award;
+                    award = Award(award);
                     collectedRescues++;
                     events.Add(new GardenEvent(Cue.Rescue, Torso, rescue.Data.id, award));
                     rescues.RemoveAt(index);
@@ -911,7 +919,7 @@ namespace SpaceGirl
                 return;
             }
             defeated++;
-            Score += flower.Boss ? 5000 : flower.Tail.Count > 0 || flower.Machine != null ? 500 : flower.Rooted ? 250 : 100;
+            Award(flower.Boss ? 5000 : flower.Tail.Count > 0 || flower.Machine != null ? 500 : flower.Rooted ? 250 : 100, true);
             // Optional machinery rewards must never replace an uncollected courier Prism.
             if (flower.Wave.prism && (flower.Machine == null || !Prism.HasValue))
             {
@@ -941,7 +949,7 @@ namespace SpaceGirl
                 if (PrismColor == PrismKind.Power)
                 {
                     if (Power < GardenTuning.MaxPower) Power++;
-                    else Score += 100;
+                    else Award(100);
                 }
                 else if (ChargeKind == PrismColor)
                     Charges = Math.Min(GardenTuning.ChargeCap, Charges + 1);
@@ -961,7 +969,10 @@ namespace SpaceGirl
         {
             if (Protected || Hearts == 0) return;
             hitsTaken++;
-            Hearts--;
+            if (Groove > 0) CueAt(Cue.GrooveBreak, Torso, source);
+            Groove = 0;
+            if (Reserve > 0) Reserve--;
+            else Hearts--;
             Kittens = Math.Max(0, Kittens - stage.kittenLossPerHit);
             protectedUntil = Tick + 100;
             CueAt(Cue.Hurt, Torso, source);
@@ -971,8 +982,9 @@ namespace SpaceGirl
         private void Graze(ref GrazePass pass, bool close, int award, string source)
         {
             if (!pass.ExitedSafely(close, Protected || Hearts == 0)) return;
+            if (bossEntered.HasValue && Tick - bossEntered.Value >= 30 * GardenTuning.Hz) return;
             grazes++;
-            Score += award;
+            award = Award(award, true);
             events.Add(new GardenEvent(Cue.Graze, Torso, source, award));
         }
 

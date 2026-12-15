@@ -165,6 +165,33 @@ namespace SpaceGirl.Tests
             Assert.That(Label("hint").text, Does.Contain("incompatible"));
         }
 
+        /// <summary>Only the first visit to a clean boundary retains its rank. Retry preserves the original kit.</summary>
+        [UnityTest]
+        public IEnumerator RankedCheckpointIsConsumedOnce()
+        {
+            var saved = StageEntry.Starter.Checkpoint("chrome-canyon");
+            saved.runId = System.Guid.NewGuid().ToString("N");
+            saved.ranked = saved.recordsEligible = true;
+            saved.groove = 64;
+            saved.reserve = 1;
+            slot.Current = saved;
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            yield return Choose("Continue");
+            Assert.That(slot.Current.ranked, Is.False);
+            Assert.That(Game.GetComponent<GardenGame>().Ranked, Is.True);
+            Assert.That(Label("score").text, Does.Contain("GROOVE ×5"));
+            SaveFrame("Groove");
+            yield return Tap(false, Key.Escape, GamepadButton.Start);
+            yield return Choose("Retry");
+            Assert.That(Game.GetComponent<GardenGame>().Ranked, Is.False);
+            Assert.That(Label("hearts").text, Does.Contain("+1"));
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            yield return Choose("Continue");
+            Assert.That(Game.GetComponent<GardenGame>().Ranked, Is.False);
+        }
+
         /// <summary>Brings the real boss forward to check a single transition, pause, retry and empty-slot fallback.</summary>
         [UnityTest]
         public IEnumerator BossMusicFollowsTheEncounter()
