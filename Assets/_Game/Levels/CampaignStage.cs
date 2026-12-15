@@ -16,6 +16,8 @@ namespace SpaceGirl
         [Tooltip("Seeded section, wave, terrain and rescue tracks.")] public TextAsset timeline;
         [Tooltip("Music clips in playback order. The list repeats after the last clip. Leave empty for silence.")]
         public AudioClip[] musicPlaylist = Array.Empty<AudioClip>();
+        [Tooltip("Loops from boss arrival. Leave empty to continue the stage playlist.")]
+        public AudioClip bossMusic;
         [SerializeField, Range(1, GardenTuning.MaxPower), Tooltip("Regular weapon power on every Practice attempt.")]
         private int practicePower = 1;
         [SerializeField, Tooltip("One starting charge in Practice. Power means no stored charge.")]

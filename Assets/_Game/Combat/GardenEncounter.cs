@@ -227,6 +227,7 @@ namespace SpaceGirl
                     ?? throw new InvalidOperationException($"Missing island {wave.islandId} for {wave.id}.");
             var flower = new Flower(wave, phase, VolleyInterval(wave.firstVolley), perch);
             flowers.Add(flower);
+            if (flower.Boss) CueAt(Cue.BossEnter, flower.Position, wave.id);
             if (wave.vinylX != 0) records.Add(new GardenRecord(wave, flower.Position));
             WaveSpawned?.Invoke(flower);
         }

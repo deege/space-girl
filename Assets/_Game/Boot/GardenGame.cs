@@ -523,6 +523,8 @@ namespace SpaceGirl
                 {
                     if (pilot != input && (evt.Cue == Cue.Hurt || evt.Cue == Cue.BossPhase))
                         Debug.Log($"Replay {evt.Cue} {evt.Source} at tick {run.World.Tick}.");
+                    if (evt.Cue == Cue.BossEnter && campaign[stageIndex].bossMusic)
+                        sound.StartPlaylist(campaign[stageIndex].bossMusic);
                     sound.Play(evt.Cue);
                     field.Feedback(evt, run.World.Tick);
                     menu.Feedback(evt, run);

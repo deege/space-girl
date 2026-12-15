@@ -189,6 +189,10 @@ See [Art and stage handoff](ArtAndStageHandoff.md) for how to supply art, level 
 2. In **Music Playlist**, replace Garden Groove in slot 0 with your clip. Add and reorder slots for multiple tracks. Level entry and retry start the first clip. The list skips empty slots and loops. Clear all slots for silence.
 3. In stages 2–5, set **Scenery → Lighting Bpm** to the song’s tempo. The lights run from the stage clock. They don’t detect beats, follow playlist changes, or alter enemy timing. Zero turns the light show off.
 
+4. Assign **Boss Music** for a single looping track from the moment the boss enters. Leave it empty to keep the playlist playing. Pause and results lower the mix. Retry starts the opening track again. Practice previews always use the stage playlist. Put a theme shared between stages in `Assets/_Game/Audio/` so the demo audit can include it without pulling in another stage.
+
+For new music, use a clean loop without trailing silence. The chart above gives the target length to the boss for each stage. The three remaining stages need about 3:52, 3:59 and 4:08 of music before that transition. Boss fights vary in length, so the theme must loop until results or retry.
+
 ### Edit stage art
 
 The stage folders under `ArtSource/` contain editable SVGs. Export the runtime PNGs to the matching `Assets/_Game/Levels/<stage>/Art/` folder. The Garden uses five continuous SVG panoramas, a separate night sky and scrolling ribbon layers. The section masters and combat icons live under `ArtSource/MidnightGarden/`. Export each panorama with `swift ArtSource/MidnightGarden/export_svg.swift --panorama source.svg Section.png` to produce numbered 640 × 540 panels.

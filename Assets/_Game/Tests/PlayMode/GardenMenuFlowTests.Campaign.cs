@@ -555,6 +555,7 @@ namespace SpaceGirl.Tests
             var viewport = camera.rect;
             var distance = overlay.planeDistance;
             var scale = overlay.scaleFactor;
+            int order = overlay.sortingOrder;
             try
             {
                 camera.targetTexture = target;
@@ -563,6 +564,7 @@ namespace SpaceGirl.Tests
                 overlay.worldCamera = camera;
                 overlay.planeDistance = camera.nearClipPlane + 1;
                 overlay.scaleFactor = 1;
+                overlay.sortingOrder = 100;
                 host.Layout(target.width, target.height);
                 Canvas.ForceUpdateCanvases();
                 camera.Render();
@@ -576,6 +578,7 @@ namespace SpaceGirl.Tests
                 overlay.worldCamera = null;
                 overlay.planeDistance = distance;
                 overlay.scaleFactor = scale;
+                overlay.sortingOrder = order;
                 camera.targetTexture = original;
                 camera.rect = viewport;
                 host.Layout(Screen.width, Screen.height);

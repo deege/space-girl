@@ -165,6 +165,49 @@ namespace SpaceGirl.Tests
             Assert.That(Label("hint").text, Does.Contain("incompatible"));
         }
 
+        /// <summary>Brings the real boss forward to check a single transition, pause, retry and empty-slot fallback.</summary>
+        [UnityTest]
+        public IEnumerator BossMusicFollowsTheEncounter()
+        {
+            var stage = Resources.FindObjectsOfTypeAll<CampaignStage>().First(s => s.stageId == "midnight-garden");
+            var timeline = stage.timeline;
+            var authored = stage.bossMusic;
+            var data = stage.Load();
+            var boss = data.waves.Single(w => w.enemy == "SolarBloom");
+            boss.tick = 60;
+            var early = new TextAsset(JsonUtility.ToJson(new GardenStageData { waves = new[] { boss }, sections = data.sections }));
+            var music = Game.GetComponents<AudioSource>().Single(source => source.loop);
+            var game = Game.GetComponent<GardenGame>();
+            try
+            {
+                stage.timeline = early;
+                stage.bossMusic = music.clip;
+                yield return Choose("Play");
+                yield return Tap(false, Key.Enter, GamepadButton.South);
+                var opening = stage.musicPlaylist[0];
+                Assert.That(music.clip, Is.SameAs(opening));
+                while (game.FlightTick < 80) yield return null;
+                Assert.That(music.clip, Is.SameAs(stage.bossMusic));
+                Assert.That(music.loop && music.isPlaying, Is.True);
+                Assert.That(music.time, Is.GreaterThan(.1f));
+                SaveFrame("Boss-arrival");
+                yield return Tap(false, Key.Escape, GamepadButton.Start);
+                Assert.That(music.clip, Is.SameAs(stage.bossMusic));
+                stage.bossMusic = null;
+                yield return Choose("Retry");
+                Assert.That(music.clip, Is.SameAs(opening));
+                while (game.FlightTick < 80) yield return null;
+                Assert.That(music.clip, Is.SameAs(opening));
+                Assert.That(music.time, Is.GreaterThan(.8f));
+            }
+            finally
+            {
+                stage.timeline = timeline;
+                stage.bossMusic = authored;
+                Object.Destroy(early);
+            }
+        }
+
         /// <summary>Plays an ordered level playlist through Boot, including pause, wraparound and retry.</summary>
         [UnityTest]
         public IEnumerator LevelMusicLoopsInInspectorOrder()

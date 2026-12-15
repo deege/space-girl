@@ -79,6 +79,7 @@ namespace SpaceGirl
         {
             if (preview && preview.clip) EndPreview();
             music.Stop();
+            music.pitch = 1f;
             playlist = tracks == null ? Array.Empty<AudioClip>() : Array.FindAll(tracks, clip => clip != null);
             trackIndex = 0;
             music.loop = playlist.Length == 1;
