@@ -188,7 +188,9 @@ Each challenge starts with three hearts, Power 1, no kittens and no Prism charge
 
 In Canyon and Ocean, match the small cyan or violet badge above an enemy with the finishing Prism attack for a 500-point bonus before Groove. The marked formations also fall to ordinary attacks.
 
-## Practice a reached level
+## Practice a level
+
+In the Unity Editor and development builds, all levels are available in Practice immediately. This shortcut leaves saved unlocks and Score Attack eligibility unchanged. Release builds use the campaign unlock rules below.
 
 Open **Main Menu → Practice** and move left or right to browse level albums. When the record slides out, you’ll hear up to six seconds of the first assigned track. Moving away or leaving the album row fades the preview out. Select a cover, pick your heroine’s record, then choose **Easy**, **Normal**, or **Hard**. A level unlocks on its first campaign visit, including arrival through Continue. Unlocks persist after quitting or finishing the campaign. A fresh profile opens its first level by choosing Play. Older checkpoints recover the preceding stages. For campaigns completed before unlock tracking, revisit each level once if the checkpoint has already been cleared.
 

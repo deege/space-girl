@@ -34,22 +34,39 @@ namespace SpaceGirl.Tests
             yield return Tap(true, Key.None, GamepadButton.South);
         }
 
-        /// <summary>Shows an empty Practice list on first launch and unlocks only Garden on its first campaign entry.</summary>
+        /// <summary>Checks that test access to every stage leaves permanent unlocks tied to campaign entry.</summary>
         [UnityTest]
-        public IEnumerator PracticeRequiresCampaignArrival()
+        public IEnumerator PracticeRespectsCampaignUnlocks()
         {
             var unlocks = new EasySavePracticeStore(profile);
             yield return PadChoose("Practice");
-            Assert.That(Label("hint").text, Does.Contain("Play a level in Campaign"));
-            yield return PadChoose("Back");
+            if (Debug.isDebugBuild)
+            {
+                Assert.That(canvas.GetComponentsInChildren<Button>().Select(b => b.GetComponentInChildren<Text>().text),
+                    Is.EqualTo(new[] { "Midnight Garden", "Chrome Canyon", "The Sky Is an Ocean", "The Electric City", "Inside the Prism", "Back" }));
+                yield return PadChoose("Inside the Prism");
+                yield return Tap(true, Key.Enter, GamepadButton.South);
+                yield return PadChoose("Normal");
+                Assert.That(Label("stage-name").text, Is.EqualTo("PRACTICE · NORMAL · INSIDE THE PRISM"));
+                yield return Tap(true, Key.None, GamepadButton.Start);
+                yield return PadChoose("Main Menu");
+            }
+            else
+            {
+                Assert.That(Label("hint").text, Does.Contain("Play a level in Campaign"));
+                yield return PadChoose("Back");
+            }
+            Assert.That(unlocks.Load(), Is.Empty);
+            Assert.That(slot.Current, Is.Null);
             yield return PadChoose("Play");
             yield return Tap(true, Key.Enter, GamepadButton.South);
             Assert.That(unlocks.Load(), Is.EqualTo(new[] { "midnight-garden" }));
             yield return Tap(true, Key.None, GamepadButton.Start);
             yield return PadChoose("Main Menu");
             yield return PadChoose("Practice");
-            Assert.That(canvas.GetComponentsInChildren<Button>().Select(b => b.GetComponentInChildren<Text>().text),
-                Is.EqualTo(new[] { "Midnight Garden", "Back" }));
+            if (!Debug.isDebugBuild)
+                Assert.That(canvas.GetComponentsInChildren<Button>().Select(b => b.GetComponentInChildren<Text>().text),
+                    Is.EqualTo(new[] { "Midnight Garden", "Back" }));
             Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentsInChildren<Image>()
                 .Any(image => image.sprite && image.sprite.name == "MidnightGardenSleeve"), Is.True);
             yield return PadChoose("Midnight Garden");

@@ -275,14 +275,17 @@ namespace SpaceGirl
             }
         }
 
-        /// <summary>Offers the reached stages in campaign order with the local unlock status.</summary>
-        private void ShowPractice() => menu.Practice(Array.FindAll(campaign, stage => reached.Contains(stage.stageId)),
+        /// <summary>Allows every stage in the Editor and development builds without granting campaign unlocks.</summary>
+        private bool CanPractice(CampaignStage stage) => Debug.isDebugBuild || reached.Contains(stage.stageId);
+
+        /// <summary>Offers available Practice stages in campaign order.</summary>
+        private void ShowPractice() => menu.Practice(Array.FindAll(campaign, CanPractice),
             shortArt.vinyl, sound.Preview, StartPractice, ChooseAlbum, MainMenu, unlockMessage);
 
         /// <summary>Starts a single-stage attempt from its authored kit on the selected difficulty.</summary>
         private void StartPractice(CampaignStage stage, PracticeDifficulty selected)
         {
-            if (!reached.Contains(stage.stageId)) return;
+            if (!CanPractice(stage)) return;
             stageIndex = Array.IndexOf(campaign, stage);
             stageEntry = stage.PracticeEntry;
             activeStage = stage.Load();
