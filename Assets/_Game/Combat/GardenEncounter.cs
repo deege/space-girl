@@ -8,7 +8,7 @@ namespace SpaceGirl
     internal static class GardenTuning
     {
         internal const int Hz = 60;
-        internal const float VentLiftPerSecond = 134.375f;
+        internal const float VentLiftPerSecond = 268.75f;
         internal const int AlbumSize = 5, GrazeWidth = 16;
         internal const int RailChargeTicks = 48, RailLiveTicks = 12, RailHalfHeight = 11;
         internal const int MaxPower = 3, ChargeCap = 3;

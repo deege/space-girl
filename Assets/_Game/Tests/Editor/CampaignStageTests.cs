@@ -968,7 +968,7 @@ namespace SpaceGirl.Tests
             Assert.That(run.Score, Is.EqualTo(250));
         }
 
-        /// <summary>A drifting column should lift an idle pilot, allow countersteering and leave no residual drift.</summary>
+        /// <summary>A drifting column lifts an idle pilot, lets even the slowest heroine steer down and leaves no residual drift.</summary>
         [Test]
         public void BubbleCurrentOnlyLiftsInsideTheColumn()
         {
@@ -977,13 +977,13 @@ namespace SpaceGirl.Tests
             var sheet = ocean.scenery.generators;
             Assert.That(sheet.width, Is.EqualTo(8 * sheet.height));
             var data = new GardenStageData { bubbleVentTicks = new[] { 0 }, minimumTicks = 540 };
-            var run = new GardenEncounter(data);
+            var run = new GardenEncounter(data, StageEntry.Starter, heroine: Heroine.DiscoQueen);
             var pilot = new StationaryPilot();
             while (run.Tick < 420) run.Step(pilot);
             Assert.That(run.Torso.Y, Is.EqualTo(360));
             while (run.Tick < 444) run.Step(pilot);
             float midpoint = run.Torso.Y;
-            Assert.That(midpoint, Is.EqualTo(306.25f).Within(.01f));
+            Assert.That(midpoint, Is.EqualTo(252.5f).Within(.01f));
             run.Step(new WallPilot(1));
             Assert.That(run.Torso.Y, Is.GreaterThan(midpoint));
             while (run.Tick < 480) run.Step(pilot);
