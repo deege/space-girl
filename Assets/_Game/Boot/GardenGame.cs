@@ -28,7 +28,8 @@ namespace SpaceGirl
         [SerializeField, Tooltip("Canvas that presents the campaign menus and flight HUD.")]
         private GardenMenu menuView;
         [SerializeField] private GardenArt art;
-        [SerializeField] private GardenClips clips;
+        [SerializeField, Tooltip("Shared menu music and gameplay cues. Edit via Space Girl → Sound Library.")]
+        private SoundLibrary sounds;
 
         // Tests supply an isolated slot before Start. A standalone player uses its local profile.
         internal IRunSaveStore SaveStore { private get; set; }
@@ -137,7 +138,7 @@ namespace SpaceGirl
             input = new GardenInput(controls, BindingStore, menuView.Touch);
             menu = menuView;
             field = new GardenField(GetComponent<Camera>(), art, campaign[0].scenery);
-            sound = new GardenAudio(gameObject, clips, AudioStore);
+            sound = new GardenAudio(gameObject, sounds, AudioStore);
             menu.SetSettings(input.Bindings, sound, new DisplaySettings(DisplayStore, prefs =>
             {
                 menu.ScaleHud(prefs.hudPercent);
@@ -196,7 +197,7 @@ namespace SpaceGirl
 #endif
             RestoreClock();
             StopFlight();
-            sound.StartPlaylist(clips.groove);
+            sound.StartPlaylist(sounds.menu.Gain, sounds.menu.Clip);
             sound.Section(null);
             run = null;
             selectedAlbum = null;
@@ -237,7 +238,7 @@ namespace SpaceGirl
             RestoreClock();
             StopFlight();
             field.Attract(campaign[0].scenery);
-            sound.StartPlaylist(clips.groove);
+            sound.StartPlaylist(sounds.menu.Gain, sounds.menu.Clip);
             CampaignClearLedger ledger = null;
             try { ledger = (SaveStore as ICampaignProgressStore)?.LoadLedger() ?? new CampaignClearLedger(); }
             catch (Exception error) { Debug.LogWarning($"Could not read local records: {error.Message}"); }
@@ -425,7 +426,7 @@ namespace SpaceGirl
         private void NewRun()
         {
             var stage = campaign[stageIndex];
-            sound.StartPlaylist(stage.musicPlaylist);
+            sound.StartPlaylist(stage.musicLevel * .01f, stage.musicPlaylist);
             var track = CampaignRun || runKind == RunKind.Demo ? replay?.Open(stage.stageId) : null;
             pilot = track ?? input;
             bank = 0;
@@ -603,7 +604,7 @@ namespace SpaceGirl
                     if (pilot != input && (evt.Cue == Cue.Hurt || evt.Cue == Cue.BossPhase))
                         Debug.Log($"Replay {evt.Cue} {evt.Source} at tick {run.World.Tick}.");
                     if (evt.Cue == Cue.BossEnter && campaign[stageIndex].bossMusic)
-                        sound.StartPlaylist(campaign[stageIndex].bossMusic);
+                        sound.StartPlaylist(campaign[stageIndex].bossLevel * .01f, campaign[stageIndex].bossMusic);
                     sound.Play(evt, selectedAlbum?.Heroine ?? Heroine.GlamRock, run.World.RecordsCollected == GardenTuning.AlbumSize);
                     field.Feedback(evt, run.World.Tick);
                     menu.Feedback(evt, run);

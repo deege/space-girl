@@ -18,7 +18,7 @@ MonoBehaviour:
   bossTitle: Tidekeeper Ray
   timeline: {fileID: 4900000, guid: 07a9a50e665d4ee9b743d935f23e9db5, type: 3}
   musicPlaylist:
-  - {fileID: 8300000, guid: fdb06fe030a3569da915bc77b05e265c, type: 3}
+  - {fileID: 8300000, guid: 4966e432e5e94fb7a7248a3487b5dbe6, type: 3}
   practicePower: 2
   practicePrism: 3
   scenery:
@@ -89,4 +89,4 @@ MonoBehaviour:
     soloist: {fileID: 21300000, guid: 30cf93001c054f70996f630f766ed037, type: 3}
     disc: {fileID: 21300000, guid: 12ae9d6cfd384f84b89764cf1987a1ec, type: 3}
     ribbons: {fileID: 21300000, guid: a2728b86cdbe48bf9a9f2c9d804291a8, type: 3}
-    lightingBpm: 124.14
+    lightingBpm: 136

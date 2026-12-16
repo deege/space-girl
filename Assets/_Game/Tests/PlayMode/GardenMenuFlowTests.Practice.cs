@@ -109,7 +109,8 @@ namespace SpaceGirl.Tests
             yield return SceneManager.UnloadSceneAsync(boot);
             yield return LoadBoot();
             var stages = Resources.FindObjectsOfTypeAll<CampaignStage>();
-            var garden = stages.First(s => s.stageId == "midnight-garden").musicPlaylist.First(clip => clip);
+            var stage = stages.First(s => s.stageId == "midnight-garden");
+            var garden = stage.musicPlaylist.First(clip => clip);
             var canyon = stages.First(s => s.stageId == "chrome-canyon").musicPlaylist.First(clip => clip);
             var music = Game.GetComponents<AudioSource>().Single(source => source.loop);
             float volume = music.volume;
@@ -117,7 +118,7 @@ namespace SpaceGirl.Tests
             yield return new WaitForSecondsRealtime(.45f);
             var sample = Game.GetComponents<AudioSource>().Single(source => source.clip == garden && !source.loop);
             Assert.That(sample.isPlaying, Is.True);
-            Assert.That(sample.volume, Is.EqualTo(volume).Within(.001f));
+            Assert.That(sample.volume, Is.EqualTo(.24f * stage.musicLevel * .01f).Within(.001f));
             Assert.That(music.volume, Is.Zero);
             yield return new WaitForSecondsRealtime(6f);
             Assert.That(sample.isPlaying, Is.False);

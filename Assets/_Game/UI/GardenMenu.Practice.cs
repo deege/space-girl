@@ -10,7 +10,7 @@ namespace SpaceGirl
         private GameObject albumRow;
 
         /// <summary>Fits the reached stages between the menu heading and Back, in campaign order.</summary>
-        private void ShowAlbums(IReadOnlyList<CampaignStage> stages, Texture2D vinyl, Action<AudioClip[]> preview,
+        private void ShowAlbums(IReadOnlyList<CampaignStage> stages, Texture2D vinyl, Action<CampaignStage> preview,
             int focus, Action<int> select, Action back)
         {
             const int gap = 18;
@@ -35,7 +35,7 @@ namespace SpaceGirl
                 rect.sizeDelta = new Vector2(width, height + peek);
                 rect.anchoredPosition = new Vector2(i * (width + gap), 0);
                 DrawAlbum(button, stages[i].practiceCover, vinyl, width, height, peek,
-                    active => preview(active ? stages[index].musicPlaylist : null));
+                    active => preview(active ? stages[index] : null));
                 button.Bind(text.FromSource(stages[i].title), () => { if (Time.frameCount > menuFrame) select(index); },
                     () => { if (Time.frameCount > menuFrame) back(); });
             }

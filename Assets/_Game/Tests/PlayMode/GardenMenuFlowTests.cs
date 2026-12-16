@@ -309,6 +309,7 @@ namespace SpaceGirl.Tests
             var stage = Resources.FindObjectsOfTypeAll<CampaignStage>().First(s => s.stageId == "midnight-garden");
             var timeline = stage.timeline;
             var authored = stage.bossMusic;
+            int playlistLevel = stage.musicLevel, bossLevel = stage.bossLevel;
             var data = stage.Load();
             var boss = data.waves.Single(w => w.enemy == "SolarBloom");
             boss.tick = 60;
@@ -320,12 +321,16 @@ namespace SpaceGirl.Tests
             {
                 stage.timeline = early;
                 stage.bossMusic = music.clip;
+                stage.musicLevel = 50;
+                stage.bossLevel = 75;
                 yield return Choose("Play");
                 yield return Tap(false, Key.Enter, GamepadButton.South);
                 var opening = stage.musicPlaylist[0];
+                Assert.That(music.volume, Is.EqualTo(.43f * .5f).Within(.001f));
                 Assert.That(music.clip, Is.SameAs(opening));
                 while (game.FlightTick < 80) yield return null;
                 Assert.That(music.clip, Is.SameAs(stage.bossMusic));
+                Assert.That(music.volume, Is.EqualTo(.43f * .75f).Within(.001f));
                 Assert.That(music.loop && music.isPlaying, Is.True);
                 Assert.That(music.time, Is.GreaterThan(.1f));
                 SaveFrame("Boss-arrival");
@@ -347,6 +352,8 @@ namespace SpaceGirl.Tests
             {
                 stage.timeline = timeline;
                 stage.bossMusic = authored;
+                stage.musicLevel = playlistLevel;
+                stage.bossLevel = bossLevel;
                 Object.Destroy(early);
             }
         }

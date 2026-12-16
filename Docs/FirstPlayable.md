@@ -207,12 +207,12 @@ See [Art and stage handoff](ArtAndStageHandoff.md) for how to supply art, level 
 ### Replace a stage soundtrack
 
 1. Import your track into `Assets/_Game/Levels/<stage>/`. Select the matching Campaign Stage asset, for example [ElectricCity.asset](../Assets/_Game/Levels/ElectricCity/ElectricCity.asset).
-2. In **Music Playlist**, replace Garden Groove in slot 0 with your clip. Add and reorder slots for multiple tracks. Level entry and retry start the first clip. The list skips empty slots and loops. Clear all slots for silence.
+2. In **Music Playlist**, replace the track in slot 0 with your clip. Add and reorder slots for multiple tracks. Level entry and retry start the first clip. The list skips empty slots and loops. Clear all slots for silence.
 3. In stages 2–5, set **Scenery → Lighting Bpm** to the song’s tempo. The lights run from the stage clock. They don’t detect beats, follow playlist changes, or alter enemy timing. Zero turns the light show off.
 
 4. Assign **Boss Music** for a single looping track from the moment the boss enters. Leave it empty to keep the playlist playing. Pause and results lower the mix. Retry starts the opening track again. Practice previews always use the stage playlist. Put a theme shared between stages in `Assets/_Game/Audio/` so the demo audit can include it without pulling in another stage.
 
-For new music, use a clean loop without trailing silence. The chart above gives the target length to the boss for each stage. The three remaining stages need about 3:52, 3:59 and 4:08 of music before that transition. Boss fights vary in length, so the theme must loop until results or retry.
+For new music, use a clean loop without trailing silence. The chart above gives the target length to the boss for each stage. Ocean uses the 5:59 version of *The Sky Is an Ocean* with lighting set to 136 BPM. The Electric City and Inside the Prism still need about 3:59 and 4:08 of music respectively before that transition. Boss fights vary in length, so the theme must loop until results or retry.
 
 ### Edit stage art
 
@@ -229,7 +229,7 @@ The chest star marks the center of the 13 px circular hitbox. In level flight th
 | Input | `Input/GardenControls.inputactions` defines gameplay. The project's existing UI actions handle menu navigation. Human controls and test routes supply one `FlightCommand` per tick. |
 | Encounter | `Levels/MidnightGarden/MidnightGardenFull.json` defines the five-section main stage; `MidnightGarden.json` retains the short development encounter and `PrismTest.json` the weapon wave. `Levels/ChromeCanyon/ChromeCanyon.json` defines eight sections ending at the Warden. Garden uses seed 1971, Canyon uses 1972 and both simulate at 60 Hz. `Combat/GardenEncounter.cs` owns collision, damage, pickup and completion. Prototype weapon values are grouped in `GardenTuning` there. |
 | Presentation | Edit the title, pause, stats and flight HUD in `UI/GardenCanvas.prefab`. The Boot scene references its `GardenMenu` presenter. The Canvas uses the project’s UI action map for navigation, selection, Cancel and pointer clicks. `Levels/MidnightGarden/GardenField.cs` renders the playfield with SpriteRenderers. `Player/FlightCape.cs` draws the fabric as a native TrailRenderer and keeps its sections at a fixed length through turns. Each stage asset supplies its own scenery, enemies and boss. SVG masters are outside Unity under `ArtSource/`. Export one with `swift ArtSource/MidnightGarden/export_svg.swift source.svg destination.png` at its declared dimensions with transparency. |
-| Audio | `Audio/GardenAudio.cs` plays the original groove and event cues. Regenerate the WAVs with `python3 ArtSource/Audio/render_garden.py`. |
+| Audio | Open **Space Girl → Sound Library** to [preview and edit sounds](SoundEffects.md). `Audio/GardenAudio.cs` plays the cues and stage playlists. |
 
 Paths in the table are relative to `Assets/_Game/` unless they begin with `ArtSource/`.
 

@@ -326,15 +326,7 @@ MonoBehaviour:
     impact: {fileID: 21300000, guid: fb5a8400e8a445dfba890113d0409d69, type: 3}
     unlit: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
     capeMaterial: {fileID: 2100000, guid: 9e2fc9f77ee54eb99167ec780fcb87bc, type: 2}
-  clips:
-    graze: {fileID: 8300000, guid: 587a574e776f46fe9113173f63b42847, type: 3}
-    groove: {fileID: 8300000, guid: 55777891012042bc9f8691fa1b0deaed, type: 3}
-    shot: {fileID: 8300000, guid: a934007c66e650dcaf2850e0ff01a5db, type: 3}
-    bomb: {fileID: 8300000, guid: 9c023347148f5eb29ad95acf84c2d5a2, type: 3}
-    impact: {fileID: 8300000, guid: 0880c7585ab65f7492d36ecdcc580987, type: 3}
-    burst: {fileID: 8300000, guid: 57534376d2cc5828add0badd05430611, type: 3}
-    hurt: {fileID: 8300000, guid: 08fc06fc69b05d10baddb2e109d1568e, type: 3}
-    power: {fileID: 8300000, guid: aa5ba06ab9c959f1bcf5b49b92e1c5f1, type: 3}
+  sounds: {fileID: 11400000, guid: 371dea737a784200bf09be2a14d30cbe, type: 2}
 --- !u!1001 &384121778
 PrefabInstance:
   m_ObjectHideFlags: 0

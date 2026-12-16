@@ -7,7 +7,7 @@ namespace SpaceGirl
     {
         /// <inheritdoc/>
         public void AttackStages(CampaignStage[] stages, UnityEngine.Texture2D vinyl,
-            Action<UnityEngine.AudioClip[]> preview, Action<CampaignStage> pick, Action back)
+            Action<CampaignStage> preview, Action<CampaignStage> pick, Action back)
         {
             Show(text["practice.select"], text["challenge.attack"],
                 text[stages.Length == 0 ? "practice.locked" : "challenge.kit"], back,

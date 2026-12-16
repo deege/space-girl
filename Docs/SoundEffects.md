@@ -1,49 +1,71 @@
-# Arcade sounds
+# Space Girl sound list
 
-Click a file to hear or replace that cue. Keep its name and Unity .meta file when replacing it.
-To synthesize just one sound, edit its notes, duration, pitch sweep or noise in
-[the generator](../Tools/arcade_sounds.py) and run `python3 Tools/arcade_sounds.py Extend` with its filename stem.
-With no argument the tool overwrites every listed WAV. Files are mono 44.1 kHz, 16-bit PCM.
+In Unity, exit Play Mode and choose **Space Girl → Sound Library**. The Inspector shows the current sounds. The links and previews below play the originals.
 
-| Trigger | WAV | Gain | Pitch |
-| --- | --- | --- | --- |
-| Glam Rock shot | [Lightning.wav](../Assets/_Game/Audio/Resources/Arcade/Lightning.wav) | 0.24 | 0.95–1.05 |
-| Glam Rock bomb | [Fireball.wav](../Assets/_Game/Audio/Resources/Arcade/Fireball.wav) | 0.65 | 1.0 |
-| Glam Rock Sunburst | [Sunburst.wav](../Assets/_Game/Audio/Resources/Arcade/Sunburst.wav) | 0.65 | 1.0 |
-| Glam Rock Groundwave | [Groundwave.wav](../Assets/_Game/Audio/Resources/Arcade/Groundwave.wav) | 0.65 | 1.0 |
-| Glam Rock Star Lance | [StarLance.wav](../Assets/_Game/Audio/Resources/Arcade/StarLance.wav) | 0.65 | 1.0 |
-| Glam Rock Spectrum Break | [SpectrumBreak.wav](../Assets/_Game/Audio/Resources/Arcade/SpectrumBreak.wav) | 0.65 | 1.0 |
-| Disco Queen shot | [Fan.wav](../Assets/_Game/Audio/Resources/Arcade/Fan.wav) | 0.24 | 0.95–1.05 |
-| Disco Queen bouncing disc | [Disc.wav](../Assets/_Game/Audio/Resources/Arcade/Disc.wav) | 0.65 | 1.0 |
-| Disco Queen Mirrors | [Mirrors.wav](../Assets/_Game/Audio/Resources/Arcade/Mirrors.wav) | 0.65 | 1.0 |
-| Disco Queen Bass Drop | [BassDrop.wav](../Assets/_Game/Audio/Resources/Arcade/BassDrop.wav) | 0.65 | 1.0 |
-| Disco Queen Chain Flash | [ChainFlash.wav](../Assets/_Game/Audio/Resources/Arcade/ChainFlash.wav) | 0.65 | 1.0 |
-| Disco Queen Star Party | [StarParty.wav](../Assets/_Game/Audio/Resources/Arcade/StarParty.wav) | 0.65 | 1.0 |
-| Space Racer shot | [BurstShot.wav](../Assets/_Game/Audio/Resources/Arcade/BurstShot.wav) | 0.24 | 0.95–1.05 |
-| Space Racer vertical drop | [VerticalDrop.wav](../Assets/_Game/Audio/Resources/Arcade/VerticalDrop.wav) | 0.65 | 1.0 |
-| Space Racer Slipstream | [Slipstream.wav](../Assets/_Game/Audio/Resources/Arcade/Slipstream.wav) | 0.65 | 1.0 |
-| Space Racer Pile Driver | [PileDriver.wav](../Assets/_Game/Audio/Resources/Arcade/PileDriver.wav) | 0.65 | 1.0 |
-| Space Racer Laser Line | [LaserLine.wav](../Assets/_Game/Audio/Resources/Arcade/LaserLine.wav) | 0.65 | 1.0 |
-| Space Racer Time Warp | [TimeWarp.wav](../Assets/_Game/Audio/Resources/Arcade/TimeWarp.wav) | 0.65 | 1.0 |
-| Green power upgrade | [Power.wav](../Assets/_Game/Audio/Resources/Arcade/Power.wav) | 0.65 | 1.0 |
-| Prism color change | [PrismCycle.wav](../Assets/_Game/Audio/Resources/Arcade/PrismCycle.wav) | 0.65 | 1.0 |
-| New Prism charge | [Pickup.wav](../Assets/_Game/Audio/Resources/Arcade/Pickup.wav) | 0.65 | 1.0 |
-| Stacked Prism charge | [LevelUp.wav](../Assets/_Game/Audio/Resources/Arcade/LevelUp.wav) | 0.65 | 1.0 |
-| Kitten rescue | [Rescue.wav](../Assets/_Game/Audio/Resources/Arcade/Rescue.wav) | 0.65 | 1.0 |
-| Safe graze | [Graze.wav](../Assets/_Game/Audio/Resources/Arcade/Graze.wav) | 0.65 | 1.0 |
-| Vinyl pickup | [Record.wav](../Assets/_Game/Audio/Resources/Arcade/Record.wav) | 0.65 | 1.0 |
-| Perfect Album | [Album.wav](../Assets/_Game/Audio/Resources/Arcade/Album.wav) | 0.65 | 1.0 |
-| Enemy hit | [Impact.wav](../Assets/_Game/Audio/Resources/Arcade/Impact.wav) | 0.25 | 0.95–1.05 |
-| Enemy explosion | [Burst.wav](../Assets/_Game/Audio/Resources/Arcade/Burst.wav) | 0.43 | 0.95–1.05 |
-| Bomb impact | [Land.wav](../Assets/_Game/Audio/Resources/Arcade/Land.wav) | 0.43 | 0.95–1.05 |
-| Terrain impact | [Terrain.wav](../Assets/_Game/Audio/Resources/Arcade/Terrain.wav) | 0.25 | 0.95–1.05 |
-| Pilot hit | [Hurt.wav](../Assets/_Game/Audio/Resources/Arcade/Hurt.wav) | 0.65 | 1.0 |
-| Pilot defeat | [Defeat.wav](../Assets/_Game/Audio/Resources/Arcade/Defeat.wav) | 0.65 | 1.0 |
-| Boss attack warning | [Warning.wav](../Assets/_Game/Audio/Resources/Arcade/Warning.wav) | 0.85 | 1.0 |
-| Boss transformation | [BossPhase.wav](../Assets/_Game/Audio/Resources/Arcade/BossPhase.wav) | 0.65 | 1.0 |
-| Boss explosion | [Finale.wav](../Assets/_Game/Audio/Resources/Arcade/Finale.wav) | 0.65 | 1.0 |
-| Groove ×2 | [Double.wav](../Assets/_Game/Audio/Resources/Arcade/Double.wav) | 0.65 | 1.0 |
-| Groove ×3 | [Triple.wav](../Assets/_Game/Audio/Resources/Arcade/Triple.wav) | 0.65 | 1.0 |
-| Groove ×5 | [MaxGroove.wav](../Assets/_Game/Audio/Resources/Arcade/MaxGroove.wav) | 0.65 | 1.0 |
-| Lost streak | [GrooveBreak.wav](../Assets/_Game/Audio/Resources/Arcade/GrooveBreak.wav) | 0.65 | 1.0 |
-| Extra heart | [Extend.wav](../Assets/_Game/Audio/Resources/Arcade/Extend.wav) | 0.65 | 1.0 |
+1. Filter effects by trigger or clip name. Click **Play** on any row, even when collapsed. **Stop** or another preview ends playback. Previews use the editor volume, including for muted sounds.
+2. Expand a sound effect or **Main menu and Arcade**. Drag an imported clip into **Clip**. Choose **None** to restore **Original**. Keep replacements outside `Resources/Arcade` so the generator leaves them alone.
+3. Set **Level (%)** to 100 for the original mix or 0 to mute just that sound. In Play Mode the player's Master and Music or Sound effects settings also apply.
+4. Save the project. Include [SoundLibrary.asset](../Assets/_Game/Audio/SoundLibrary.asset), any edited stage assets and new clips with their `.meta` files when committing. Rebuild to hear changes on device.
+
+## Music
+
+Expand a stage in the same Inspector to [edit its playlist and boss loop](FirstPlayable.md#replace-a-stage-soundtrack). The stage's **Play** button previews the first assigned track. **Playlist Level** also controls Practice and Score Attack samples. **Boss Level** applies only to an assigned boss loop. All five bosses currently continue the stage playlist. Stages that share a track can be edited independently.
+
+| Where it plays | Original track |
+| --- | --- |
+| Main menu and Arcade | [Ultraviolet Chrome.mp3](../Assets/_Game/Audio/Ultraviolet%20Chrome.mp3) |
+| [Midnight Garden](../Assets/_Game/Levels/MidnightGarden/MidnightGarden.asset) | [Midnight Garden.mp3](../Assets/_Game/Levels/MidnightGarden/Midnight%20Garden.mp3) |
+| [Chrome Canyon](../Assets/_Game/Levels/ChromeCanyon/ChromeCanyon.asset) | [Chrome Canyon Groove.mp3](../Assets/_Game/Levels/ChromeCanyon/Chrome%20Canyon%20Groove.mp3) |
+| [The Sky Is an Ocean](../Assets/_Game/Levels/SkyOcean/SkyOcean.asset) | [The Sky Is an Ocean.mp3](../Assets/_Game/Levels/SkyOcean/The%20Sky%20Is%20an%20Ocean.mp3) |
+| [The Electric City](../Assets/_Game/Levels/ElectricCity/ElectricCity.asset) | [GardenGroove.wav](../Assets/_Game/Audio/GardenGroove.wav) |
+| [Inside the Prism](../Assets/_Game/Levels/InsideThePrism/InsideThePrism.asset) | [GardenGroove.wav](../Assets/_Game/Audio/GardenGroove.wav) |
+
+## Sound effects
+
+Gain and pitch show the original mix before the library and player settings. The Sound effects slider also plays **Enemy hit**. The seven older one-shots directly under `Audio/` are unused.
+
+To resynthesize one original, edit [the generator](../Tools/arcade_sounds.py) and run `python3 Tools/arcade_sounds.py Extend` with the WAV's filename stem. With no argument it overwrites all 40 original WAVs. Keep their filenames and `.meta` files intact.
+
+<!-- Generated by Tools/arcade_sounds.py -->
+| Trigger | Original WAV | Gain | Pitch | Preview |
+| --- | --- | --- | --- | --- |
+| Glam Rock shot | [Lightning.wav](../Assets/_Game/Audio/Resources/Arcade/Lightning.wav) | 0.24 | 0.95–1.05 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Lightning.wav" aria-label="Glam Rock shot"></audio> |
+| Glam Rock bomb | [Fireball.wav](../Assets/_Game/Audio/Resources/Arcade/Fireball.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Fireball.wav" aria-label="Glam Rock bomb"></audio> |
+| Glam Rock Sunburst | [Sunburst.wav](../Assets/_Game/Audio/Resources/Arcade/Sunburst.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Sunburst.wav" aria-label="Glam Rock Sunburst"></audio> |
+| Glam Rock Groundwave | [Groundwave.wav](../Assets/_Game/Audio/Resources/Arcade/Groundwave.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Groundwave.wav" aria-label="Glam Rock Groundwave"></audio> |
+| Glam Rock Star Lance | [StarLance.wav](../Assets/_Game/Audio/Resources/Arcade/StarLance.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/StarLance.wav" aria-label="Glam Rock Star Lance"></audio> |
+| Glam Rock Spectrum Break | [SpectrumBreak.wav](../Assets/_Game/Audio/Resources/Arcade/SpectrumBreak.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/SpectrumBreak.wav" aria-label="Glam Rock Spectrum Break"></audio> |
+| Disco Queen shot | [Fan.wav](../Assets/_Game/Audio/Resources/Arcade/Fan.wav) | 0.24 | 0.95–1.05 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Fan.wav" aria-label="Disco Queen shot"></audio> |
+| Disco Queen bouncing disc | [Disc.wav](../Assets/_Game/Audio/Resources/Arcade/Disc.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Disc.wav" aria-label="Disco Queen bouncing disc"></audio> |
+| Disco Queen Mirrors | [Mirrors.wav](../Assets/_Game/Audio/Resources/Arcade/Mirrors.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Mirrors.wav" aria-label="Disco Queen Mirrors"></audio> |
+| Disco Queen Bass Drop | [BassDrop.wav](../Assets/_Game/Audio/Resources/Arcade/BassDrop.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/BassDrop.wav" aria-label="Disco Queen Bass Drop"></audio> |
+| Disco Queen Chain Flash | [ChainFlash.wav](../Assets/_Game/Audio/Resources/Arcade/ChainFlash.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/ChainFlash.wav" aria-label="Disco Queen Chain Flash"></audio> |
+| Disco Queen Star Party | [StarParty.wav](../Assets/_Game/Audio/Resources/Arcade/StarParty.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/StarParty.wav" aria-label="Disco Queen Star Party"></audio> |
+| Space Racer shot | [BurstShot.wav](../Assets/_Game/Audio/Resources/Arcade/BurstShot.wav) | 0.24 | 0.95–1.05 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/BurstShot.wav" aria-label="Space Racer shot"></audio> |
+| Space Racer vertical drop | [VerticalDrop.wav](../Assets/_Game/Audio/Resources/Arcade/VerticalDrop.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/VerticalDrop.wav" aria-label="Space Racer vertical drop"></audio> |
+| Space Racer Slipstream | [Slipstream.wav](../Assets/_Game/Audio/Resources/Arcade/Slipstream.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Slipstream.wav" aria-label="Space Racer Slipstream"></audio> |
+| Space Racer Pile Driver | [PileDriver.wav](../Assets/_Game/Audio/Resources/Arcade/PileDriver.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/PileDriver.wav" aria-label="Space Racer Pile Driver"></audio> |
+| Space Racer Laser Line | [LaserLine.wav](../Assets/_Game/Audio/Resources/Arcade/LaserLine.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/LaserLine.wav" aria-label="Space Racer Laser Line"></audio> |
+| Space Racer Time Warp | [TimeWarp.wav](../Assets/_Game/Audio/Resources/Arcade/TimeWarp.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/TimeWarp.wav" aria-label="Space Racer Time Warp"></audio> |
+| Green power upgrade | [Power.wav](../Assets/_Game/Audio/Resources/Arcade/Power.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Power.wav" aria-label="Green power upgrade"></audio> |
+| Prism color change | [PrismCycle.wav](../Assets/_Game/Audio/Resources/Arcade/PrismCycle.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/PrismCycle.wav" aria-label="Prism color change"></audio> |
+| New Prism charge | [Pickup.wav](../Assets/_Game/Audio/Resources/Arcade/Pickup.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Pickup.wav" aria-label="New Prism charge"></audio> |
+| Stacked Prism charge | [LevelUp.wav](../Assets/_Game/Audio/Resources/Arcade/LevelUp.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/LevelUp.wav" aria-label="Stacked Prism charge"></audio> |
+| Kitten rescue | [Rescue.wav](../Assets/_Game/Audio/Resources/Arcade/Rescue.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Rescue.wav" aria-label="Kitten rescue"></audio> |
+| Safe graze | [Graze.wav](../Assets/_Game/Audio/Resources/Arcade/Graze.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Graze.wav" aria-label="Safe graze"></audio> |
+| Vinyl pickup | [Record.wav](../Assets/_Game/Audio/Resources/Arcade/Record.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Record.wav" aria-label="Vinyl pickup"></audio> |
+| Perfect Album | [Album.wav](../Assets/_Game/Audio/Resources/Arcade/Album.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Album.wav" aria-label="Perfect Album"></audio> |
+| Enemy hit | [Impact.wav](../Assets/_Game/Audio/Resources/Arcade/Impact.wav) | 0.25 | 0.95–1.05 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Impact.wav" aria-label="Enemy hit"></audio> |
+| Enemy explosion | [Burst.wav](../Assets/_Game/Audio/Resources/Arcade/Burst.wav) | 0.43 | 0.95–1.05 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Burst.wav" aria-label="Enemy explosion"></audio> |
+| Bomb impact | [Land.wav](../Assets/_Game/Audio/Resources/Arcade/Land.wav) | 0.43 | 0.95–1.05 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Land.wav" aria-label="Bomb impact"></audio> |
+| Terrain impact | [Terrain.wav](../Assets/_Game/Audio/Resources/Arcade/Terrain.wav) | 0.25 | 0.95–1.05 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Terrain.wav" aria-label="Terrain impact"></audio> |
+| Pilot hit | [Hurt.wav](../Assets/_Game/Audio/Resources/Arcade/Hurt.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Hurt.wav" aria-label="Pilot hit"></audio> |
+| Pilot defeat | [Defeat.wav](../Assets/_Game/Audio/Resources/Arcade/Defeat.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Defeat.wav" aria-label="Pilot defeat"></audio> |
+| Boss attack warning | [Warning.wav](../Assets/_Game/Audio/Resources/Arcade/Warning.wav) | 0.85 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Warning.wav" aria-label="Boss attack warning"></audio> |
+| Boss transformation | [BossPhase.wav](../Assets/_Game/Audio/Resources/Arcade/BossPhase.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/BossPhase.wav" aria-label="Boss transformation"></audio> |
+| Boss explosion | [Finale.wav](../Assets/_Game/Audio/Resources/Arcade/Finale.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Finale.wav" aria-label="Boss explosion"></audio> |
+| Groove ×2 | [Double.wav](../Assets/_Game/Audio/Resources/Arcade/Double.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Double.wav" aria-label="Groove ×2"></audio> |
+| Groove ×3 | [Triple.wav](../Assets/_Game/Audio/Resources/Arcade/Triple.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Triple.wav" aria-label="Groove ×3"></audio> |
+| Groove ×5 | [MaxGroove.wav](../Assets/_Game/Audio/Resources/Arcade/MaxGroove.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/MaxGroove.wav" aria-label="Groove ×5"></audio> |
+| Lost streak | [GrooveBreak.wav](../Assets/_Game/Audio/Resources/Arcade/GrooveBreak.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/GrooveBreak.wav" aria-label="Lost streak"></audio> |
+| Extra heart | [Extend.wav](../Assets/_Game/Audio/Resources/Arcade/Extend.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Extend.wav" aria-label="Extra heart"></audio> |

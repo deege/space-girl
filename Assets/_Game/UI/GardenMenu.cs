@@ -14,7 +14,7 @@ namespace SpaceGirl
         void SetSettings(IControlBindings bindings, IAudioSettings audio, IDisplaySettings display);
 
         /// <summary>Present the stage albums unlocked for Score Attack.</summary>
-        void AttackStages(CampaignStage[] stages, Texture2D vinyl, Action<AudioClip[]> preview, Action<CampaignStage> pick, Action back);
+        void AttackStages(CampaignStage[] stages, Texture2D vinyl, Action<CampaignStage> preview, Action<CampaignStage> pick, Action back);
 
         /// <summary>Show the selected challenge table and offer a new single attempt.</summary>
         void Board(string mode, string stage, PracticeDifficulty difficulty, ArcadeScore[] scores, ArcadeScore result, Action start, Action back);
@@ -26,7 +26,7 @@ namespace SpaceGirl
         void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action quit, string demoStage, Action arcade);
 
         /// <summary>Offers an album for each reached stage before heroine and difficulty selection.</summary>
-        void Practice(IReadOnlyList<CampaignStage> stages, Texture2D vinyl, Action<AudioClip[]> preview,
+        void Practice(IReadOnlyList<CampaignStage> stages, Texture2D vinyl, Action<CampaignStage> preview,
             Action<CampaignStage, PracticeDifficulty> start,
             Action<Action<Heroine>, Action> choose, Action back, string message);
 
@@ -182,7 +182,7 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void Practice(IReadOnlyList<CampaignStage> stages, Texture2D vinyl, Action<AudioClip[]> preview,
+        public void Practice(IReadOnlyList<CampaignStage> stages, Texture2D vinyl, Action<CampaignStage> preview,
             Action<CampaignStage, PracticeDifficulty> start,
             Action<Action<Heroine>, Action> choose, Action back, string message)
         {
