@@ -9,7 +9,7 @@ In Unity, exit Play Mode and choose **Space Girl → Sound Library**. The Inspec
 
 ## Music
 
-Expand a stage in the same Inspector to [edit its playlist and boss loop](FirstPlayable.md#replace-a-stage-soundtrack). The stage's **Play** button previews the first assigned track. **Playlist Level** also controls Practice and Score Attack samples. **Boss Level** applies only to an assigned boss loop. All five bosses currently continue the stage playlist. Stages that share a track can be edited independently.
+Expand a stage in the same Inspector to [edit its playlist and boss loop](FirstPlayable.md#replace-a-stage-soundtrack). The stage's **Play** button previews the first assigned track. **Playlist Level** also controls Practice and Score Attack samples. **Boss Level** applies only to an assigned boss loop. All eight finales currently continue the stage playlist. Stages that share a track can be edited independently.
 
 | Where it plays | Original track |
 | --- | --- |
@@ -19,6 +19,7 @@ Expand a stage in the same Inspector to [edit its playlist and boss loop](FirstP
 | [The Sky Is an Ocean](../Assets/_Game/Levels/SkyOcean/SkyOcean.asset) | [The Sky Is an Ocean.mp3](../Assets/_Game/Levels/SkyOcean/The%20Sky%20Is%20an%20Ocean.mp3) |
 | [The Electric City](../Assets/_Game/Levels/ElectricCity/ElectricCity.asset) | [The Electric City.mp3](../Assets/_Game/Levels/ElectricCity/The%20Electric%20City.mp3) |
 | [Pinball Paradise](../Assets/_Game/Levels/PinballParadise/PinballParadise.asset) | [Pinball Paradise.mp3](../Assets/_Game/Levels/PinballParadise/Pinball%20Paradise.mp3) |
+| [The Haunted Drive-In](../Assets/_Game/Levels/HauntedDriveIn/HauntedDriveIn.asset) | [Double Feature.wav](../Assets/_Game/Levels/HauntedDriveIn/Double%20Feature.wav) |
 | [Inside the Prism](../Assets/_Game/Levels/InsideThePrism/InsideThePrism.asset) | [GardenGroove.wav](../Assets/_Game/Audio/GardenGroove.wav) |
 
 ## Sound effects

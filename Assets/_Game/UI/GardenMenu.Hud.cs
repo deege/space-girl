@@ -66,7 +66,8 @@ namespace SpaceGirl
             top.sizeDelta = bottom.sizeDelta = Vector2.zero;
             Tile(top, "Stage tab", 0, 0, 0, 205, 410, 12).transform.SetAsFirstSibling();
             Tile(top, "Vinyl", 3, 2, 0, 32);
-            Caption(stageLabel, 0, 206, 298, RecordCarousel.Navy, 20);
+            Caption(stageLabel, 0, 211, 316, RecordCarousel.Navy, 20);
+            stageLabel.resizeTextMinSize = 12;
             Caption(score, .5f, 0, 214, RecordCarousel.Cream, 27);
             score.supportRichText = true;
             grooveFill = new GameObject("Groove", typeof(RectTransform)).AddComponent<Image>();

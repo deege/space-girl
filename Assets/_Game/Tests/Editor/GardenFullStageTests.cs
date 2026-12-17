@@ -339,9 +339,11 @@ namespace SpaceGirl.Tests
         [Test]
         public void PollenHasTwoDistinctSpeeds()
         {
-            var midge = FullStage().patrols.First(p => p.attack == "pollen").Members().First();
+            var pollen = FullStage().patrols.Where(p => p.attack == "pollen").ToArray();
+            var midge = pollen.First().Members().First();
+            Assert.That(midge.repeat, Is.Zero);
+            Assert.That(pollen.Last().Members().First().repeat, Is.Positive);
             midge.tick = 0;
-            midge.repeat = 0;
             var run = new GardenEncounter(new GardenStageData { waves = new[] { midge } });
             var idle = new Route(t => default);
             while (run.Tick < midge.firstVolley + 21) run.Step(idle);

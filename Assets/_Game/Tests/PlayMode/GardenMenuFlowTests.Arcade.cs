@@ -112,7 +112,7 @@ namespace SpaceGirl.Tests
             yield return PadChoose("Start Attempt");
             var game = Game.GetComponent<GardenGame>();
             Assert.That(game.Ranked, Is.False);
-            string[] bosses = { "SolarEmpress", "IronMaestro", "BaronBellows", "MadameInkwell", "Thunderhead", "LuckySevens", "PrismPyramid" };
+            string[] bosses = { "SolarEmpress", "IronMaestro", "BaronBellows", "MadameInkwell", "Thunderhead", "LuckySevens", "ReelMonster", "PrismPyramid" };
             int hearts = 3;
             foreach (string name in bosses)
             {

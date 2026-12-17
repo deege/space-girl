@@ -33,6 +33,7 @@ namespace SpaceGirl
         internal Vector2? RailTarget;
         public float? RailLaneY => RailTarget?.Y;
         public bool RailLive => RailLaneY.HasValue && TicksSinceVolley < GardenTuning.RailLiveTicks;
+        public Vector2 LungeDirection { get; internal set; }
         public Vector2 RailMuzzle => Wave.attack == "rail-salvo"
             ? new Vector2(Position.X - 44, RailLaneY ?? Position.Y)
             : Position - new Vector2(44, 14);
@@ -63,6 +64,7 @@ namespace SpaceGirl
         public BossAct Act { get; internal set; }
         public bool Boss => Wave.boss || Wave.midBoss || Wave.enemy == "SolarBloom";
         public bool Soloist => Wave.soloist;
+        public int SolidIn { get; internal set; }
         public string Enemy => Wave.enemy;
         public int TicksSinceHit => LastHitAge.HasValue ? Age - LastHitAge.Value : int.MaxValue;
         public bool InSecondPhase => Boss && Health <= MaxHealth / 2;
@@ -85,6 +87,7 @@ namespace SpaceGirl
         internal Flower(Wave wave, float phase, int firstVolley, GardenIsland perch)
         {
             Wave = wave;
+            if (wave.enemy is "BooCrew" or "PhantomCruiser") SolidIn = HauntedDriveIn.Warning + 1;
             if (wave.attack == "playback") Recording = new TapeLoop();
             if (wave.attack is "rotor" or "gate") Machine = new CanyonMachine(wave);
             tail = wave.enemy is "RibbonWorm" or "ChainWorm" or "KiteViper" ? new Vector2[9] : Array.Empty<Vector2>();
@@ -113,6 +116,14 @@ namespace SpaceGirl
         /// <summary>Tests the complete moving silhouette once per shot or pilot contact.</summary>
         internal bool Touches(Vector2 point, float radius)
         {
+            if (SolidIn > 0) return false;
+            if (Enemy == "SpectralProjector")
+            {
+                float lens = radius - Radius + 54;
+                return Vector2.DistanceSquared(Position + HauntedDriveIn.Lens, point) <= lens * lens;
+            }
+            if (Enemy is "PhantomCruiser" or "ScreamCrawler")
+                return CanyonMachine.HitsSegment(point - Position, new Vector2(25, 0), radius, true);
             if (Vector2.DistanceSquared(Position, point) <= radius * radius) return true;
             if (Enemy == "Zeppelin") return CanyonMachine.HitsSegment(point - Position, new Vector2(50, 0), radius - 12, true);
             if (Enemy == "ElectricEel")
@@ -182,11 +193,12 @@ namespace SpaceGirl
         internal readonly GardenIslandData Data;
         Vector2 IGardenActorView.Position => Position;
         internal Vector2 Position;
-        internal int Age;
+        public int Age { get; private set; }
         internal Vector2 Travel { get; private set; }
         private readonly Vector2? entryCamera;
         internal bool Touching;
         public Vector2 Arm { get; private set; }
+        public string Prop => Data.prop;
         public int Width => Data.width;
         public int Height => Data.height;
         // Sink the leaves into the leading half of the rim, keeping the mouth clear.
@@ -204,6 +216,10 @@ namespace SpaceGirl
         internal bool Touches(Vector2 point, float radius)
         {
             var offset = point - Position;
+            if (Prop == "film")
+                offset.Y -= HauntedDriveIn.Curl(Math.Clamp(offset.X, -Width / 2f, Width / 2f), Age);
+            if (Prop == "speaker" && offset.Y > -Height * .16f + radius)
+                return Math.Abs(offset.X) < 7 + radius && offset.Y < Height / 2f + radius;
             if (Data.spin == 0)
                 return Math.Abs(offset.X) < Width / 2f - 10 + radius && Math.Abs(offset.Y) < Height / 2f - 10 + radius;
             float hub = Height / 2f + radius;
@@ -302,7 +318,7 @@ namespace SpaceGirl
     }
 
     internal enum ShotKind { Bolt, Bomb, Seed, Groundwave, Lance, KittenBolt }
-    internal enum SeedPattern { Straight, Comet, Wave, Ricochet, Pinwheel, Arc, Spark, Sandbag, Hoop }
+    internal enum SeedPattern { Straight, Comet, Wave, Ricochet, Pinwheel, Arc, Spark, Sandbag, Hoop, FilmFrame, FilmSpark, Fang, Stereo }
     internal enum PrismKind { Power, Sunburst, Groundwave, StarLance, SpectrumBreak }
 
     internal sealed class Shot : IShotView
@@ -311,6 +327,8 @@ namespace SpaceGirl
         public SeedPattern Pattern { get; internal set; }
         public string GroundSource { get; internal set; }
         public float TravelTicks { get; private set; }
+        public float BurstIn { get; internal set; }
+        internal float StereoReach => Pattern == SeedPattern.Stereo ? HauntedDriveIn.StereoReach(TravelTicks) : 0;
         public TapeLoop Playback { get; internal set; }
 
         /// <summary>Retraces one recorded second, respecting slow motion and the usual seed collisions.</summary>

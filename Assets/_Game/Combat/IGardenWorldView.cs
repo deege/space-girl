@@ -47,6 +47,7 @@ namespace SpaceGirl
 
     internal interface IFlowerView : IGardenActorView
     {
+        int SolidIn { get; }
         string Enemy { get; }
         CanyonMachine Machine { get; }
         IFlowerView LinkedPlug { get; }
@@ -70,6 +71,7 @@ namespace SpaceGirl
         string PrismTarget { get; }
         float? RailLaneY { get; }
         bool RailLive { get; }
+        Vector2 LungeDirection { get; }
         Vector2 RailMuzzle { get; }
         Vector2 RailDirection { get; }
         int TicksUntilVolley { get; }
@@ -79,6 +81,8 @@ namespace SpaceGirl
     internal interface IIslandView : IGardenActorView
     {
         Vector2 Arm { get; }
+        string Prop { get; }
+        int Age { get; }
         int Width { get; }
         int Height { get; }
     }
@@ -90,6 +94,7 @@ namespace SpaceGirl
         TapeLoop Playback { get; }
         string GroundSource { get; }
         float TravelTicks { get; }
+        float BurstIn { get; }
         Vector2 Velocity { get; }
     }
 

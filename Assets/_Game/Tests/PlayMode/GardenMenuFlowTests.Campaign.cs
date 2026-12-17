@@ -409,7 +409,7 @@ namespace SpaceGirl.Tests
             string path = Application.isEditor ? "Tools/Playtests/Campaign.json" :
                 Path.Combine(Application.streamingAssetsPath, "Campaign.json");
             var tracks = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(path)).stages;
-            string[] names = { "Midnight Garden", "Chrome Canyon", "The Great Balloon Race", "The Sky Is an Ocean", "The Electric City", "Pinball Paradise", "Inside the Prism" };
+            string[] names = { "Midnight Garden", "Chrome Canyon", "The Great Balloon Race", "The Sky Is an Ocean", "The Electric City", "Pinball Paradise", "The Haunted Drive-In", "Inside the Prism" };
             var reached = new List<string>();
             string[] previousHud = null;
             for (int index = 0; index < tracks.Length; index++)
@@ -584,7 +584,8 @@ namespace SpaceGirl.Tests
                 }
                 if (!sawPatrol && tick >= 320)
                 {
-                    var patrol = game.transform.Find("Midnight Garden/Patrol");
+                    var patrol = game.transform.Find(track.stageId == "haunted-drive-in"
+                        ? "Midnight Garden/BooCrew" : "Midnight Garden/Patrol");
                     if (patrol && Camera.main.WorldToViewportPoint(patrol.position).x is > .05f and < .85f)
                     {
                         Assert.That(patrol.GetComponent<SpriteRenderer>().sprite, Is.Not.Null);

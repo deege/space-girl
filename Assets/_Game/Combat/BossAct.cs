@@ -206,24 +206,38 @@ namespace SpaceGirl
             }
         }
 
-        /// <summary>The lit film frame previews where the creature will reach.</summary>
+        private int clawStart = -1000;
+        private float clawHeight;
+
+        /// <summary>Lock the reach lane on the third attack, even if the monster changes phase mid-swing.</summary>
+        internal void WindUpClaw(int cycle)
+        {
+            clawStart = age;
+            clawHeight = 360 + (cycle % 2 == 0 ? -1 : 1) * (Phase == 2 ? 68 : 135);
+        }
+
+        /// <summary>The beam follows the lens. The monster alternates its upper and lower arms.</summary>
         private void Projection()
         {
-            float height = 360 + side * (Phase == 2 ? 30 : 135);
-            var start = new Vector2(center.X - 50, height);
-            var end = new Vector2(109, height);
-            if (beat < .29f) Line(start, end, 4, BossPart.Warning, false);
-            float reach = Ramp(.29f, .15f) - Ramp(.61f, .23f);
             if (Support)
             {
-                if (reach > 0) Line(start, end, 22, BossPart.Bolt);
+                var lens = center + HauntedDriveIn.Lens;
+                var target = new Vector2(0, 360 + side * 150);
+                if (beat < .29f) Line(lens, target, 4, BossPart.Warning, false);
+                else if (beat < .84f) Line(lens, target, 22, BossPart.Bolt);
                 return;
             }
-            var wrist = Vector2.Lerp(start, end, reach);
-            Line(start, wrist, 66, BossPart.Arm);
-            Orb(wrist, 83);
-            for (int i = 0; i < 3; i++)
-                Orb(new Vector2(936 - beat * 1030, 360 - side * (91 + i * 64)), 35, 3);
+
+            int swing = age - clawStart;
+            if (swing >= 104) return;
+            var shoulder = new Vector2(center.X + 148, clawHeight);
+            var end = new Vector2(112, clawHeight);
+            if (swing < 32) Line(shoulder, end, 4, BossPart.Warning, false);
+            float reach = Math.Clamp((swing - 32) / 23f, 0, 1) - Math.Clamp((swing - 74) / 30f, 0, 1);
+            var wrist = Vector2.Lerp(shoulder, end, reach);
+            bool solid = swing < 74;
+            if (reach > 0) Line(shoulder, wrist, 66, BossPart.Arm, solid);
+            Orb(wrist, 83, live: solid);
         }
 
         /// <summary>The skate traces a comet pass. Saturn surrounds it with counter-orbiting moons.</summary>

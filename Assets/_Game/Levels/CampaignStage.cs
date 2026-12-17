@@ -105,6 +105,8 @@ namespace SpaceGirl
         public Texture2D raceParts;
         [Tooltip("Chrome balls, table mechanisms, lamps and reel symbols in square cells.")]
         public Texture2D pinParts;
+        [Tooltip("Drive-in signs, obstacles, lighting cues and projectiles in square cells.")]
+        public Texture2D driveInParts;
         [Tooltip("Flywheel behind the lower wire ramps in Pinball Paradise.")]
         public Sprite pinFlywheel;
         [Tooltip("Named rows from top to bottom. Leave empty for the Garden and Canyon sheets.")]

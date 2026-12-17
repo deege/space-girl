@@ -56,7 +56,7 @@ namespace SpaceGirl
         internal const string Vinyl = "VinylFly", Tape = "TapeWasp";
         internal const string Skate = "SunSkate", Bell = "BellBloom";
         public string id, enemy;
-        public bool rooted;
+        public bool rooted, singleVolley;
         public int tick, spacing, speed, sway;
         // A signed offset brings the formation in from above or below its destination lanes.
         public int startX, risePixels, riseTicks;
@@ -78,7 +78,8 @@ namespace SpaceGirl
                     // Fire the weave on approach, before the dive crosses the pilot's firing lane.
                     health = enemy == Tape || attack is "bass-ring" or "playback" ? 24 : 12,
                     firstVolley = attack is "lane-change" or "playback" ? 150 : enemy == Vinyl ? 48 : 95,
-                    repeat = enemy is Tape or Vinyl || attack is "lane-change" or "arc-link" or "bass-ring" or "playback" or "pin-pass"
+                    repeat = singleVolley || enemy is Tape or Vinyl or "BooCrew" or "FlyingSaucer" or "GraveyardGreaser" ||
+                        attack is "lane-change" or "arc-link" or "bass-ring" or "playback" or "pin-pass"
                         ? 0 : attack == "pollen" ? 115 : 155,
                     lifetime = int.MaxValue
                 };
@@ -89,6 +90,7 @@ namespace SpaceGirl
     internal sealed class GardenIslandData
     {
         public string id;
+        public string prop;
         public int tick, y, speed, width, height, bob, startX;
         // Signed ticks per revolution. Zero keeps the usual rectangular platform.
         public int spin;

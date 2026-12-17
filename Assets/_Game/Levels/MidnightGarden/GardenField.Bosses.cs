@@ -372,6 +372,7 @@ namespace SpaceGirl
             else if (actor.Enemy == "ReelMonster")
             {
                 Cell(1, 655, 0, 7);
+                if (actor.SolidIn > 0) tint.a = .25f;
                 float emerge = Mathf.SmoothStep(0, 1, (age - 78) / 60);
                 Cell(0, (230 + 370 * emerge) * pulse, 4 * wave, 12, (-28 + wave * 27) * emerge);
             }
@@ -422,7 +423,12 @@ namespace SpaceGirl
                     actor.Enemy == "ReelMonster" ? 0 : 13 * Mathf.Sin(actor.Age * .05f + a.X * .005f);
                 int size = Mathf.RoundToInt(width * (
                     part.Ink == 2 && actor.Enemy == "SolarEmpress" ? 1.8f : 1.22f));
-                if (actor.Enemy == "ReelMonster" && part.Ink == 2) size = 263;
+                if (actor.Enemy == "ReelMonster" && part.Ink == 2)
+                {
+                    Layer(bossParts[2], a + new Point(49, 0), 226, 226, 0,
+                        new Color(1, 1, 1, part.Live ? 1f : .24f), 14);
+                    return;
+                }
                 if (actor.Enemy == "BaronBellows" && part.Ink == 1)
                     Layer(bossParts[1], (a + part.B) / 2, 516, 516, 0, Color.white, 14);
                 else if (actor.Enemy == "MadameInkwell" && part.Ink == 4)
@@ -437,8 +443,8 @@ namespace SpaceGirl
             float angle = -Mathf.Atan2(reach.Y, reach.X) * Mathf.Rad2Deg;
             if (actor.Enemy == "SpectralProjector")
             {
-                Layer(bossParts[3], a, 93, 93, 26, Color.white, 10);
-                Layer(Fx.Flash, a, 65, 65, 0, .8f, 11);
+                DrawProjector(part, actor.Age, length, angle);
+                if (part.Live) return;
             }
             if (part.Ink == BossPart.Warning)
             {
@@ -458,6 +464,11 @@ namespace SpaceGirl
                     Layer(bossParts[3], middle, length + 56, width * 10, angle + 180, Color.white, 12);
                     return;
                 }
+                if (actor.Enemy == "ReelMonster")
+                {
+                    DrawMonsterArm(part, length);
+                    return;
+                }
                 bool tentacle = actor.Enemy == "MadameInkwell";
                 Layer(tentacle ? bossParts[3] : square, middle, length + 18, width + 10, angle,
                     new Color32(39, 18, 61, 255), 8);
@@ -471,8 +482,7 @@ namespace SpaceGirl
                 }
                 return;
             }
-            Color ray = actor.Enemy == "SpectralProjector" ? new Color32(177, 255, 127, 255) :
-                part.Ink >= BossPart.Spectrum ? Spectrum[part.Ink - BossPart.Spectrum] :
+            Color ray = part.Ink >= BossPart.Spectrum ? Spectrum[part.Ink - BossPart.Spectrum] :
                 part.Ink == BossPart.Heat ? new Color32(255, 124, 12, 255) : Color.cyan;
             Layer(square, middle, length + 6, width + 15, angle, new Color(ray.r, ray.g, ray.b, .21f), 8);
             Layer(square, middle, length + 5, width + 4, angle, new Color32(21, 9, 43, 255), 8);

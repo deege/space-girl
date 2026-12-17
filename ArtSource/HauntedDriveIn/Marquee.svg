@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="720">
+<title>Dead Man’s Curve • twin cinema marquee</title>
+<defs>
+  <linearGradient id="enamel" x2="0" y2="1"><stop stop-color="#633050"/><stop offset=".16" stop-color="#362044"/><stop offset=".55" stop-color="#201b38"/><stop offset="1" stop-color="#120f2c"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#fffab1"/><stop offset=".32" stop-color="#ffb456"/><stop offset="1" stop-color="#ff4647" stop-opacity="0"/></radialGradient>
+  <g id="bulb"><circle r="13" fill="url(#halo)"/><circle r="5" fill="#fff5b1"/><circle cx="-1" cy="-1" r="3" fill="#fffdf3"/></g>
+  <g id="star"><path fill="#ab5472" d="M0 -27L6 -6 27 0 6 6 0 27 -6 6 -27 0 -6 -6Z"/><path fill="#ffb888" d="M0 -14L3 -3 11 0 3 3 0 14 -3 3 -11 0 -3 -3Z"/></g>
+  <g id="flute">
+    <path d="M0 0H100V720H0Z" fill="url(#enamel)"/>
+    <path d="M0 0V720M99 0V720" stroke="#170e29" stroke-width="4"/>
+    <path d="M6 0V720M94 0V720" stroke="#844361" stroke-width="2" opacity=".55"/>
+    <path fill="#0d102c" opacity=".65" d="M17 52L50 92 83 52V720H17Z"/>
+    <path d="M17 52L50 92 83 52M26 78L50 109 74 78M35 108L50 126 65 108" fill="none" stroke="#ac536b" stroke-width="4"/>
+    <path d="M32 133V720M42 146V720M58 146V720M68 133V720" stroke="#432447" stroke-width="4"/>
+  </g>
+</defs>
+<g transform="translate(0 0)">
+  <use xlink:href="#flute" y="100"/>
+  <path d="M0 100L100 0V100H0Z" fill="#632f52"/>
+  <g transform="matrix(1 -1 0 1.414 0 100)">
+    <rect y="0" width="100" height="52" fill="#19102e"/>
+    <rect y="0" width="100" height="7" fill="#fc4f76"/>
+    <rect y="0" width="100" height="3" fill="#fff7ac"/>
+    <rect y="10" width="100" height="27" fill="#8e254c"/>
+    <rect y="39" width="100" height="4" fill="#ff6780"/>
+    <rect y="46" width="100" height="2" fill="#fcac75"/>
+  </g>
+  <use xlink:href="#bulb" x="10" y="123"/>
+  <use xlink:href="#bulb" x="30" y="103"/>
+  <use xlink:href="#bulb" x="50" y="83"/>
+  <use xlink:href="#bulb" x="70" y="63"/>
+  <use xlink:href="#bulb" x="90" y="43"/>
+</g>
+<g transform="translate(100 0)">
+  <use xlink:href="#flute" y="0"/>
+  <g transform="matrix(1 0 0 1 0 0)">
+    <rect y="0" width="100" height="52" fill="#19102e"/>
+    <rect y="0" width="100" height="7" fill="#fc4f76"/>
+    <rect y="0" width="100" height="3" fill="#fff7ac"/>
+    <rect y="10" width="100" height="27" fill="#8e254c"/>
+    <rect y="39" width="100" height="4" fill="#ff6780"/>
+    <rect y="46" width="100" height="2" fill="#fcac75"/>
+  </g>
+  <use xlink:href="#bulb" x="12" y="23"/>
+  <use xlink:href="#bulb" x="37" y="23"/>
+  <use xlink:href="#bulb" x="63" y="23"/>
+  <use xlink:href="#bulb" x="88" y="23"/>
+</g>
+<g transform="translate(200 0)">
+  <use xlink:href="#flute" y="100"/>
+  <path d="M0 0L100 100V100H0Z" fill="#632f52"/>
+  <g transform="matrix(1 1 0 1.414 0 0)">
+    <rect y="0" width="100" height="52" fill="#19102e"/>
+    <rect y="0" width="100" height="7" fill="#fc4f76"/>
+    <rect y="0" width="100" height="3" fill="#fff7ac"/>
+    <rect y="10" width="100" height="27" fill="#8e254c"/>
+    <rect y="39" width="100" height="4" fill="#ff6780"/>
+    <rect y="46" width="100" height="2" fill="#fcac75"/>
+  </g>
+  <use xlink:href="#bulb" x="10" y="43"/>
+  <use xlink:href="#bulb" x="30" y="63"/>
+  <use xlink:href="#bulb" x="50" y="83"/>
+  <use xlink:href="#bulb" x="70" y="103"/>
+  <use xlink:href="#bulb" x="90" y="123"/>
+</g>
+<g transform="translate(300 0)">
+  <use xlink:href="#flute" y="100"/>
+  <path d="M0 100L100 0V100H0Z" fill="#632f52"/>
+  <use xlink:href="#star" x="50" y="280"/>
+  <g transform="matrix(1 -1 0 1.414 0 100)">
+    <rect y="0" width="100" height="52" fill="#19102e"/>
+    <rect y="0" width="100" height="7" fill="#fc4f76"/>
+    <rect y="0" width="100" height="3" fill="#fff7ac"/>
+    <rect y="10" width="100" height="27" fill="#8e254c"/>
+    <rect y="39" width="100" height="4" fill="#ff6780"/>
+    <rect y="46" width="100" height="2" fill="#fcac75"/>
+  </g>
+  <use xlink:href="#bulb" x="10" y="123"/>
+  <use xlink:href="#bulb" x="30" y="103"/>
+  <use xlink:href="#bulb" x="50" y="83"/>
+  <use xlink:href="#bulb" x="70" y="63"/>
+  <use xlink:href="#bulb" x="90" y="43"/>
+</g>
+<g transform="translate(400 0)">
+  <use xlink:href="#flute" y="0"/>
+  <use xlink:href="#star" x="50" y="180"/>
+  <g transform="matrix(1 0 0 1 0 0)">
+    <rect y="0" width="100" height="52" fill="#19102e"/>
+    <rect y="0" width="100" height="7" fill="#fc4f76"/>
+    <rect y="0" width="100" height="3" fill="#fff7ac"/>
+    <rect y="10" width="100" height="27" fill="#8e254c"/>
+    <rect y="39" width="100" height="4" fill="#ff6780"/>
+    <rect y="46" width="100" height="2" fill="#fcac75"/>
+  </g>
+  <use xlink:href="#bulb" x="12" y="23"/>
+  <use xlink:href="#bulb" x="37" y="23"/>
+  <use xlink:href="#bulb" x="63" y="23"/>
+  <use xlink:href="#bulb" x="88" y="23"/>
+</g>
+<g transform="translate(500 0)">
+  <use xlink:href="#flute" y="100"/>
+  <path d="M0 0L100 100V100H0Z" fill="#632f52"/>
+  <use xlink:href="#star" x="50" y="280"/>
+  <g transform="matrix(1 1 0 1.414 0 0)">
+    <rect y="0" width="100" height="52" fill="#19102e"/>
+    <rect y="0" width="100" height="7" fill="#fc4f76"/>
+    <rect y="0" width="100" height="3" fill="#fff7ac"/>
+    <rect y="10" width="100" height="27" fill="#8e254c"/>
+    <rect y="39" width="100" height="4" fill="#ff6780"/>
+    <rect y="46" width="100" height="2" fill="#fcac75"/>
+  </g>
+  <use xlink:href="#bulb" x="10" y="43"/>
+  <use xlink:href="#bulb" x="30" y="63"/>
+  <use xlink:href="#bulb" x="50" y="83"/>
+  <use xlink:href="#bulb" x="70" y="103"/>
+  <use xlink:href="#bulb" x="90" y="123"/>
+</g>
+</svg>

@@ -289,7 +289,7 @@ namespace SpaceGirl
                 }
             }
             completePanorama = panoramaPanels.Count > 0 && panoramaSections.Count == sections.Count;
-            if (!shortArt && (completePanorama || theme.cameraPath))
+            if (!shortArt && (completePanorama || theme.cameraPath || theme.driveInParts))
             {
                 AddBand(theme.skyDetails, -4, .09f, -19);
                 AddBand(theme.skyline, 728, .32f, -14);
@@ -500,6 +500,7 @@ namespace SpaceGirl
                     DrawEnemy(mark, flower, sprite, tell);
                     if (theme.raceParts) DrawRacer(mark, flower);
                     if (run.Pinball && pinParts[0]) DrawPinEnemy(flower);
+                    if (theme.driveInParts) DrawDriveInEnemy(mark, flower);
                     DrawCityPatrol(flower, tell);
                 }
                 if (!string.IsNullOrEmpty(flower.PrismTarget))
@@ -511,6 +512,11 @@ namespace SpaceGirl
             }
             foreach (var island in run.Islands)
             {
+                if (theme.driveInParts)
+                {
+                    DrawDriveInProp(island, run.Tick);
+                    continue;
+                }
                 if (island.Arm != Point.Zero)
                 {
                     float angle = -Mathf.Atan2(island.Arm.Y, island.Arm.X) * Mathf.Rad2Deg;
@@ -549,6 +555,18 @@ namespace SpaceGirl
             }
             foreach (var shot in run.Shots)
             {
+                if (shot.Pattern is SeedPattern.FilmFrame or SeedPattern.FilmSpark or SeedPattern.Fang or SeedPattern.Stereo)
+                {
+                    DrawDriveInShot(shot);
+                    continue;
+                }
+                if (theme.driveInParts && shot.GroundSource is "FlyingSaucer" or "PopcornPoltergeist")
+                {
+                    bool ray = shot.GroundSource == "FlyingSaucer";
+                    Layer(driveInParts[ray ? 10 : 9], shot.Position, ray ? 35 : 23, ray ? 13 : 23,
+                        ray ? 0 : shot.TravelTicks * 5, Color.white, 32);
+                    continue;
+                }
                 if (shot.GroundSource != null && GroundSeed(shot.GroundSource) is Sprite groundSeed)
                 {
                     DrawGroundSeed(shot, groundSeed);

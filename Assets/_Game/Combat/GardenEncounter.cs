@@ -435,14 +435,16 @@ namespace SpaceGirl
         /// <summary>Advances enemy movement, contact damage, telegraphed volleys, and ordinary despawns.</summary>
         private void MoveFlowers()
         {
+            bool driveIn = stage.campaignSlot == 7;
+            if (driveIn) HauntedDriveIn.Advance(flowers, Tick, Torso);
             foreach (var flower in flowers)
             {
-                flower.Fly();
+                if (!driveIn) flower.Fly();
                 if (Course.Count > 0 && !flower.Boss) FlyRacer(flower);
                 if (Pinball && !flower.Boss) MovePinEnemy(flower);
                 if (flower.Act is BossAct act)
                 {
-                    act.Advance(flower);
+                    if (!driveIn) act.Advance(flower);
                     Torso = new Vector2(Math.Clamp(Torso.X + act.Wind, 64, 1237), Torso.Y);
                     if (act.Touches(Torso, TorsoRadius)) Hurt(flower.Wave.id);
                 }
@@ -475,6 +477,8 @@ namespace SpaceGirl
                 // Repeat the original bearing so one deliberate dodge clears both beats.
                 if (Difficulty != PracticeDifficulty.Easy && flower.Wave.attack == "echo" && flower.TicksSinceVolley == 24)
                     Seed(flower, flower.EchoAngle, 295);
+                if (flower.SolidIn > 0 && flower.TicksUntilVolley == 0)
+                    flower.NextVolley++;
                 if (flower.TicksUntilVolley != 0)
                 {
                     if (flower.RailLive) HitRail(flower);
@@ -487,7 +491,8 @@ namespace SpaceGirl
                 var aim = Torso - flower.Position;
                 if (aim.LengthSquared() < 1) aim = -Vector2.UnitX;
                 float angle = (float)Math.Atan2(aim.Y, aim.X);
-                if (flower.Act != null)
+                if (flower.Act != null && driveIn) DriveInBossVolley(flower);
+                else if (flower.Act != null)
                 {
                     // The first shot in alternating volleys closes the pilot's previous firing lane.
                     if (flower.Bank < 0) Seed(flower, angle, 248 + 6 * stage.campaignSlot);
@@ -501,6 +506,7 @@ namespace SpaceGirl
                     }
                     flower.VolleyCount++;
                 }
+                else if (driveIn) DriveInVolley(flower, angle);
                 else if (Pinball) PinVolley(flower, angle);
                 else if (flower.Enemy == "WeatherBalloon")
                 {
@@ -914,8 +920,10 @@ namespace SpaceGirl
                     shot.Velocity.Y = -310 + 60 * shot.Bounces++;
                     CueAt(Cue.Land, shot.Position, shot.Source);
                 }
-                if (Shielded(shot) || CyclePrism(shot) || HitIsland(shot) || Hit(shot) || shot.Position.X < -20 || shot.Position.X > 1340 ||
-                    shot.Position.Y < -16 || shot.Position.Y > 736)
+                if (Shielded(shot) || CyclePrism(shot) || HitIsland(shot) || Hit(shot) ||
+                    (shot.Pattern == SeedPattern.FilmFrame && BurstFrame(shot, rate)) ||
+                    shot.Position.X < -20 || shot.Position.X > 1340 ||
+                    Math.Abs(shot.Position.Y - FieldCenter.Y) > 376 + shot.StereoReach)
                     shots.RemoveAt(i);
             }
         }
@@ -965,9 +973,16 @@ namespace SpaceGirl
         {
             if (shot.Kind == ShotKind.Seed)
             {
-                if (!Overlaps(shot.Position, Torso, TorsoRadius + 6))
+                float radius = TorsoRadius + (shot.Pattern == SeedPattern.FilmFrame ? 14 : 6);
+                var contact = shot.Position;
+                if (shot.Pattern == SeedPattern.Stereo)
                 {
-                    Graze(ref shot.Graze, Overlaps(shot.Position, Torso, TorsoRadius + 6 + GardenTuning.GrazeWidth),
+                    float reach = shot.StereoReach;
+                    contact.Y += Math.Clamp(Torso.Y - contact.Y, -reach, reach);
+                }
+                if (!Overlaps(contact, Torso, radius))
+                {
+                    Graze(ref shot.Graze, Overlaps(contact, Torso, radius + GardenTuning.GrazeWidth),
                         50, shot.Source);
                     return false;
                 }

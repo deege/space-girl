@@ -43,7 +43,7 @@ namespace SpaceGirl.Tests
             if (Debug.isDebugBuild)
             {
                 Assert.That(canvas.GetComponentsInChildren<Button>().Select(b => b.GetComponentInChildren<Text>().text),
-                    Is.EqualTo(new[] { "Midnight Garden", "Chrome Canyon", "The Great Balloon Race", "The Sky Is an Ocean", "The Electric City", "Pinball Paradise", "Inside the Prism", "Back" }));
+                    Is.EqualTo(new[] { "Midnight Garden", "Chrome Canyon", "The Great Balloon Race", "The Sky Is an Ocean", "The Electric City", "Pinball Paradise", "The Haunted Drive-In", "Inside the Prism", "Back" }));
                 yield return PadChoose("Inside the Prism");
                 yield return Tap(true, Key.Enter, GamepadButton.South);
                 yield return PadChoose("Normal");
@@ -78,19 +78,44 @@ namespace SpaceGirl.Tests
             Assert.That(slot.Current, Is.Null);
         }
 
+        /// <summary>Compare the first flight of ghosts against the collision clock in the actual Practice view.</summary>
+        [UnityTest]
+        public IEnumerator DriveInGhostsShowTheirCollisionWindow()
+        {
+            if (!Debug.isDebugBuild) Assert.Ignore("Full Practice list requires a development player.");
+            yield return PadChoose("Practice");
+            yield return PadChoose("The Haunted Drive-In");
+            yield return Tap(true, Key.None, GamepadButton.South);
+            yield return PadChoose("Normal");
+            var game = Game.GetComponent<GardenGame>();
+            Assert.That(Label("stage-name").text, Does.EndWith("THE HAUNTED DRIVE-IN"));
+            foreach (int tick in new[] { 147, 171, 207 })
+            {
+                while (game.FlightTick < tick) yield return null;
+                var ghost = game.FlightWorld.Flowers.First(f => f.Enemy == "BooCrew");
+                var mark = Game.transform.Find("Midnight Garden/BooCrew").GetComponent<SpriteRenderer>();
+                Assert.That(mark.sprite.name, Is.EqualTo("BooCrew"));
+                Assert.That(mark.color.a == 1, Is.EqualTo(ghost.SolidIn == 0));
+                Assert.That(ghost.SolidIn == 0, Is.EqualTo(tick == 207));
+                var file = Path.Combine(Application.temporaryCachePath, $"DriveIn-{tick}.png");
+                Assert.That(CaptureOffscreen(file), Is.EqualTo((1280, 800)));
+                TestContext.WriteLine(file);
+            }
+        }
+
         /// <summary>Checks the full sleeve row, exclusive vinyl reveal and focus after canceling a heroine choice.</summary>
         [UnityTest]
         public IEnumerator PracticeAlbumsFollowFocus()
         {
             var unlocks = new EasySavePracticeStore(profile);
-            foreach (string id in new[] { "midnight-garden", "chrome-canyon", "balloon-race", "sky-ocean", "electric-city", "pinball-paradise", "inside-the-prism" })
+            foreach (string id in new[] { "midnight-garden", "chrome-canyon", "balloon-race", "sky-ocean", "electric-city", "pinball-paradise", "haunted-drive-in", "inside-the-prism" })
                 unlocks.Unlock(id);
             yield return SceneManager.UnloadSceneAsync(boot);
             yield return LoadBoot();
             yield return PadChoose("Practice");
             var covers = canvas.GetComponentsInChildren<Image>()
                 .Where(image => image.sprite && image.sprite.name.EndsWith("Sleeve")).Select(image => image.sprite);
-            Assert.That(covers.Distinct().Count(), Is.EqualTo(7));
+            Assert.That(covers.Distinct().Count(), Is.EqualTo(8));
             yield return new WaitForSecondsRealtime(.25f);
             var gardenDisc = (RectTransform)EventSystem.current.currentSelectedGameObject.transform.Find("Vinyl");
             Assert.That(gardenDisc.anchoredPosition.y, Is.Zero);

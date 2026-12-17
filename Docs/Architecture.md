@@ -1,6 +1,6 @@
 # Space Girl application design
 
-Play in the Boot scene opens the record collection. Confirming a heroine starts Midnight Garden. Its boss clear opens level stats, where Next Level starts Chrome Canyon. The Warden clear leads to The Great Balloon Race. Baron Bellows opens The Sky Is an Ocean, Madame Inkwell opens The Electric City, and the Grid Conductor opens Pinball Paradise. Lucky Sevens saves the entrance to Inside the Prism, where defeating the Hollow Sun completes the campaign. The development routes Short Garden and Prism Test use the same combat simulation and end at their own results.
+Play in the Boot scene opens the record collection. Confirming a heroine starts Midnight Garden. Its boss clear opens level stats, where Next Level starts Chrome Canyon. The Warden clear leads to The Great Balloon Race. Baron Bellows opens The Sky Is an Ocean, Madame Inkwell opens The Electric City, and the Grid Conductor opens Pinball Paradise. Lucky Sevens opens The Haunted Drive-In. The Reel Monster saves the entrance to Inside the Prism, where defeating the Hollow Sun completes the campaign. The development routes Short Garden and Prism Test use the same combat simulation and end at their own results.
 
 ## Who owns what
 
@@ -21,15 +21,15 @@ The run advances at 60 ticks per second. A frame can advance zero or several tic
 
 ## Stage boundaries
 
-The Boot scene references seven stage assets in play order. They share a renderer that switches the backdrop, terrain, enemies and boss when a stage starts. Player sprites, shots and sound effects are shared. Each stage owns an ordered music playlist. Boot selects it on entry or retry, and the audio adapter handles playback and looping.
+The Boot scene references eight stage assets in play order. They share a renderer that switches the backdrop, terrain, enemies and boss when a stage starts. Player sprites, shots and sound effects are shared. Each stage owns an ordered music playlist. Boot selects it on entry or retry, and the audio adapter handles playback and looping.
 
 A clear or a fatal hit freezes the stage result. Between levels, stats open with Next Level selected. Victory opens with View Stats selected. On defeat, the pilot explodes and a timed DEFEATED message leads directly to stats. End-of-run stats focus Main Menu.
 
-Next Level keeps the chosen heroine and copies the exit score, hearts, Power, Prism kind and stock, and surviving kittens into a new encounter. Time, actors, shots and per-stage counters start fresh. Each stage entrance also carries prior flight ticks, defeats, hits and rescues for cumulative results. Retry starts from that same snapshot, so discarded attempts do not add to the totals. Main Menu → Play restores the starter kit. The checked-in seven-stage pilot exercises the complete route through the ordinary flight-input interface.
+Next Level keeps the chosen heroine and copies the exit score, hearts, Power, Prism kind and stock, and surviving kittens into a new encounter. Time, actors, shots and per-stage counters start fresh. Each stage entrance also carries prior flight ticks, defeats, hits and rescues for cumulative results. Retry starts from that same snapshot, so discarded attempts do not add to the totals. Main Menu → Play restores the starter kit. The checked-in eight-stage pilot exercises the complete route through the ordinary flight-input interface.
 
 ### Boss encounters
 
-Boot keeps the three future arenas in `bossPreviews`. The unranked Boss Revue combines those with the campaign stages by `campaignSlot`. Demo packaging clears the preview references. Campaign progression, checkpoints, Practice and Boss Rush continue to use the seven complete stages.
+Boot keeps the two future arenas in `bossPreviews`. The unranked Boss Revue combines those with the campaign stages by `campaignSlot`. Demo packaging clears the preview references. Campaign progression, checkpoints, Practice and Boss Rush continue to use the eight complete stages.
 
 A `midBoss` wave uses a bounded appearance on the scrolling route, awards 1,500 base points on defeat and leaves the stage playlist running. A `boss` wave owns the finale and loops its assigned boss music. `BossArena` isolates either wave and removes its retreat timer. `BossAct` computes live attack parts in playfield pixels each tick. The same points and widths drive hit tests and the field’s pooled sprite layers.
 
@@ -54,9 +54,9 @@ Practice uses the same stage asset and simulation as Campaign. Choose a record a
 | Canyon production pass | Review the paired battery formation, the Warden’s locked lane, and scenery contrast on a physical controller with the current placeholder layout. Replace sprites through the stage asset and assign the first Canyon track to its playlist when ready. | Clear the Warden with the starter kit, compare both salvo phases at 1280 × 800, and verify controller readability on hardware. |
 | One-stage demo | Select one stage by ID at build time and package only its dependencies and shared assets. The Full build owns the ordered Campaign catalog. | Build a Garden-only and a Canyon-only demo from the same revision. Inspect packed assets and install size, then play each selected stage offline to results. |
 
-## After the seven-stage run
+## After the eight-stage run
 
-Review pacing across the seven stages and both Hollow Sun phases with the existing transition tests and controller route. Keep Prism capacity, kitten loss, and Continue equipment rules adjustable until those reviews settle them.
+Review pacing across the eight stages and both Hollow Sun phases with the existing transition tests and controller route. Keep Prism capacity, kitten loss, and Continue equipment rules adjustable until those reviews settle them.
 
 Extend the local clear ledger with confirmed award sources after their counting rules are tested. Evaluate additional achievements from eligible Campaign outcomes. Put Steam achievement and leaderboard delivery behind separate adapters so an offline retry can use the same local record. Final ranking rules and demo eligibility still need a product decision.
 

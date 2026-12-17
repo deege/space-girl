@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="128" stroke-linejoin="round" stroke-linecap="round">
+<title>Mist</title>
+<defs>
+<linearGradient id="ghost" x2="0" y2="1"><stop offset="0.000" stop-color="#fff9dd"/><stop offset="0.333" stop-color="#cafff9"/><stop offset="0.667" stop-color="#54e7d8"/><stop offset="1.000" stop-color="#3887cc"/></linearGradient>
+<linearGradient id="chrome" x2="0" y2="1"><stop offset="0.000" stop-color="#fff9dd"/><stop offset="0.333" stop-color="#98ebff"/><stop offset="0.667" stop-color="#5c6094"/><stop offset="1.000" stop-color="#cafff9"/></linearGradient>
+<linearGradient id="paint" x2="0" y2="1"><stop offset="0.000" stop-color="#ff9b5e"/><stop offset="0.500" stop-color="#ff416b"/><stop offset="1.000" stop-color="#931669"/></linearGradient>
+<linearGradient id="jacket" x2="0" y2="1"><stop offset="0.000" stop-color="#b75dd9"/><stop offset="0.500" stop-color="#672477"/><stop offset="1.000" stop-color="#1b103d"/></linearGradient>
+<radialGradient id="mist"><stop stop-color="#acb1ed" stop-opacity=".23"/><stop offset="1" stop-color="#a6cfe3" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="157" cy="68" rx="110" ry="40" fill="url(#mist)" stroke="none" stroke-width="3"/><ellipse cx="244" cy="108" rx="134" ry="45" fill="url(#mist)" stroke="none" stroke-width="3"/><ellipse cx="331" cy="85" rx="126" ry="58" fill="url(#mist)" stroke="none" stroke-width="3"/><ellipse cx="418" cy="94" rx="103" ry="63" fill="url(#mist)" stroke="none" stroke-width="3"/><ellipse cx="505" cy="72" rx="129" ry="66" fill="url(#mist)" stroke="none" stroke-width="3"/><ellipse cx="592" cy="67" rx="93" ry="67" fill="url(#mist)" stroke="none" stroke-width="3"/><ellipse cx="679" cy="66" rx="95" ry="49" fill="url(#mist)" stroke="none" stroke-width="3"/><ellipse cx="766" cy="86" rx="92" ry="67" fill="url(#mist)" stroke="none" stroke-width="3"/><ellipse cx="853" cy="71" rx="93" ry="39" fill="url(#mist)" stroke="none" stroke-width="3"/><ellipse cx="940" cy="74" rx="117" ry="58" fill="url(#mist)" stroke="none" stroke-width="3"/><ellipse cx="1027" cy="106" rx="112" ry="57" fill="url(#mist)" stroke="none" stroke-width="3"/><ellipse cx="1114" cy="104" rx="122" ry="60" fill="url(#mist)" stroke="none" stroke-width="3"/><ellipse cx="1201" cy="70" rx="125" ry="47" fill="url(#mist)" stroke="none" stroke-width="3"/><ellipse cx="1288" cy="110" rx="137" ry="62" fill="url(#mist)" stroke="none" stroke-width="3"/><ellipse cx="1375" cy="73" rx="108" ry="63" fill="url(#mist)" stroke="none" stroke-width="3"/>
+<!-- Front row, with the curb aligned to the ground bomb plane. -->
+<defs>
+  <linearGradient id="road" x2="0" y2="1"><stop stop-color="#493659"/><stop offset=".48" stop-color="#221f41"/><stop offset="1" stop-color="#10112c"/></linearGradient>
+  <g id="bay">
+    <path fill="#17132d" d="M0 53h200v8H0z"/>
+    <path fill="#ffd79e" opacity=".6" d="M10 61h6l60 44H58z"/>
+    <path fill="#a58399" d="M25 48h110l7 5H20z"/>
+    <path fill="#3c3252" d="M20 53h122v5H20z"/>
+    <path stroke="#ffd568" stroke-width="4" d="M30 53h12m77 0h12"/>
+    <path stroke="#956488" fill="none" d="M100 67h59m-49 5h20m43 18h-49m33-4h38"/>
+  </g>
+  <g id="post" stroke="#18142e" stroke-width="3">
+    <ellipse fill="#15152a" cx="0" cy="54" rx="19" ry="3"/>
+    <path d="M-4 54V9h8v45" fill="url(#chrome)"/>
+    <path d="M11 17q18 27 0 29" fill="none"/>
+    <rect x="-13" y="4" width="26" height="31" rx="6" fill="#766689"/>
+    <path stroke="#e49d99" d="M-8 9H8"/>
+    <path d="M-7 16H7m-14 6H7m-14 6H7"/>
+  </g>
+</defs>
+<path fill="url(#road)" d="M0 49H1600v79H0z"/>
+<path stroke="#f8878d" stroke-width="2" d="M0 49H1600"/>
+<use xlink:href="#bay" x="0"/>
+<use xlink:href="#post" x="166"/>
+<use xlink:href="#bay" x="200"/>
+<use xlink:href="#bay" x="400"/>
+<use xlink:href="#post" x="566"/>
+<use xlink:href="#bay" x="600"/>
+<use xlink:href="#bay" x="800"/>
+<use xlink:href="#post" x="966"/>
+<use xlink:href="#bay" x="1000"/>
+<use xlink:href="#bay" x="1200"/>
+<use xlink:href="#post" x="1366"/>
+<use xlink:href="#bay" x="1400"/>
+</svg>

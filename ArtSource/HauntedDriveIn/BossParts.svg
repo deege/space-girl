@@ -8,6 +8,10 @@
 <linearGradient id="bone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffed"/><stop offset="0.5" stop-color="#ffd7a1"/><stop offset="1" stop-color="#779f70"/></linearGradient>
 <radialGradient id="lagoon" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#eafc87"/><stop offset="0.33" stop-color="#72d783"/><stop offset="0.67" stop-color="#188779"/><stop offset="1" stop-color="#142347"/></radialGradient>
 <linearGradient id="silverScreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3bacf"/><stop offset="0.5" stop-color="#f4efc6"/><stop offset="1" stop-color="#86b3b2"/></linearGradient>
+<linearGradient id="hide" x2="0" y2="1">
+  <stop offset="0" stop-color="#e4fb92"/><stop offset=".3" stop-color="#7ada7c"/>
+  <stop offset=".62" stop-color="#1d977a"/><stop offset="1" stop-color="#092545"/>
+</linearGradient>
 </defs>
 <g id="body">
 <g transform="translate(160 160)">
@@ -432,7 +436,10 @@
 </g>
 <g id="attack">
 <g transform="translate(800 160)">
-<rect x="-34" y="-37" width="180" height="74" rx="30" fill="url(#lagoon)" stroke="#160e29" stroke-width="5"/>
+<path d="M-24 -27Q16 -52 58 -39L92 -61L87 -37L130 -51L118 -30L151 -17L149 25Q101 57 51 42L-26 25Z" fill="url(#hide)" stroke="#160e29" stroke-width="5"/>
+<path d="M20 -33Q50 -7 20 34L-1 31Q14 -1 1 -31Z" fill="url(#lagoon)" stroke="#160e29" stroke-width="4"/>
+<path d="M43 -33Q86 -32 127 -8L85 -12L114 15L52 3Q55 -17 43 -33Z" fill="url(#lagoon)" stroke="#160e29" stroke-width="4"/>
+<path d="M39 19L52 30L59 20M65 23L78 33L85 24M92 24L104 31L110 23" fill="none" stroke="#81f3b3" stroke-width="3"/>
 <g transform="translate(-26 0)">
 <g transform="rotate(-39)">
 <path d="M40 -17Q-28 -32 -72 -7L-65 8L17 15" fill="url(#lagoon)" stroke="#160e29" stroke-width="3"/>
@@ -463,25 +470,19 @@
 </g>
 </g>
 </g>
-<g id="detail">
-<g transform="translate(1120 160)">
-<g transform="rotate(26)">
-<rect x="-76" y="-116" width="151" height="232" rx="8" fill="#160e29" stroke="#ffefc5" stroke-width="7"/>
-<rect x="49" y="-105" width="17" height="24" rx="0" fill="#ffffed"/>
-<rect x="49" y="-62" width="17" height="24" rx="0" fill="#ffffed"/>
-<rect x="49" y="-19" width="17" height="24" rx="0" fill="#ffffed"/>
-<rect x="49" y="24" width="17" height="24" rx="0" fill="#ffffed"/>
-<rect x="49" y="67" width="17" height="24" rx="0" fill="#ffffed"/>
-<g transform="scale(-1 1)">
-<rect x="49" y="-105" width="17" height="24" rx="0" fill="#ffffed"/>
-<rect x="49" y="-62" width="17" height="24" rx="0" fill="#ffffed"/>
-<rect x="49" y="-19" width="17" height="24" rx="0" fill="#ffffed"/>
-<rect x="49" y="24" width="17" height="24" rx="0" fill="#ffffed"/>
-<rect x="49" y="67" width="17" height="24" rx="0" fill="#ffffed"/>
-</g>
-<rect x="-38" y="-86" width="76" height="174" rx="0" fill="url(#lagoon)"/>
-</g>
-</g>
+<g id="forearm" transform="translate(1120 160)" stroke="#160e29" stroke-width="2.4">
+  <path d="M-155 -12Q-116 -12 -82 -21Q-47 -29 7 -13Q47 -31 95 -24L154 -17L154 16Q94 34 36 22L10 16Q-55 30 -110 19L-155 14Z" fill="url(#hide)"/>
+  <path d="M-128 -10Q-90 -18 -39 -18Q-89 -12 -128 2Z" fill="#dcff8a" stroke="none"/>
+  <path d="M-147 11Q-91 12 -31 -3L-73 12L7 3Q-59 28 -147 11Z" fill="#0d475b" stroke="none"/>
+  <path d="M-94 -17L-63 -35L-67 -21L-32 -43L-43 -20L-5 -34L-26 -14Z" fill="url(#hide)"/>
+  <path d="M-97 -16Q-59 -32 -20 -11L-64 -13L-81 -6Z" fill="url(#lagoon)" stroke-width="1.6"/>
+  <path d="M-23 -14Q6 -25 47 -9L5 -4L29 17L6 20L-12 15Q-1 13 0 5Z" fill="url(#hide)"/>
+  <path d="M10 -14Q28 -16 44 -43L43 -24Q60 -28 77 -56L73 -27L105 -41L97 -23L138 -34L121 -17Z" fill="url(#hide)"/>
+  <path d="M26 -15Q78 -37 144 -16L107 -6L45 -5Z" fill="url(#hide)"/>
+  <path d="M12 -7Q82 -21 138 -4Q113 12 65 10Z" fill="url(#hide)"/>
+  <path d="M30 4Q68 20 141 5L120 20Q63 28 30 4Z" fill="url(#hide)"/>
+  <path d="M-21 -13L-7 -13L4 -1M34 -15L60 -23M37 -8L86 -11" fill="none" stroke="#d7ff94" stroke-width="2"/>
+  <path d="M-105 5L-101 9L-98 4M-95 3L-91 7L-88 2M-85 1L-81 5L-78 0M-67 16L-62 19L-58 15M-53 15L-49 18L-45 14M15 10L19 13L23 10" fill="none" stroke="#72e7a3" stroke-width="1.5"/>
 </g>
 <g id="support">
 <g transform="translate(1440 160)">
