@@ -27,7 +27,7 @@
     { "id": "fissure-gate", "tick": 12100, "y": 345, "speed": 160, "width": 200, "height": 110, "bob": 18 }
   ],
   "rescues": [
-    { "id": "cream-kitten", "tick": 5680, "y": 425, "speed": 140 },
+    { "id": "cream-kitten", "tick": 1770, "y": 425, "speed": 140 },
     { "id": "mint-kitten", "tick": 10900, "y": 275, "speed": 150 }
   ],
   "patrols": [
