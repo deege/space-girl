@@ -25,6 +25,16 @@ namespace SpaceGirl.Tests
             var art = stage.scenery;
             var sprites = new[] { art.skyDetails, art.skyline, art.foreground, art.overhead, art.nearEdge };
             var marks = Game.GetComponentsInChildren<SpriteRenderer>();
+            var sky = marks.Single(m => m.sprite == art.sky);
+            var panel = marks.First(m => m.enabled && m.sprite == art.panoramas[0].panels[0]);
+            Assert.That(art.gardenMotion, Is.Not.Null);
+            Assert.That(art.gardenMotion.isSupported, Is.True);
+            Assert.That(sky.sharedMaterial.shader, Is.EqualTo(art.gardenMotion));
+            Assert.That(panel.sharedMaterial.shader, Is.EqualTo(art.gardenMotion));
+            Assert.That(marks.Where(m => m.sprite == art.foreground).All(m => m.sharedMaterial == panel.sharedMaterial));
+            Assert.That(sky.sharedMaterial.GetFloat("_Moon"), Is.EqualTo(1));
+            Assert.That(panel.sharedMaterial.GetFloat("_Moon"), Is.Zero);
+            float seconds = sky.sharedMaterial.GetFloat("_GardenSeconds");
             var left = new List<Transform>();
             foreach (var sprite in sprites)
             {
@@ -38,6 +48,8 @@ namespace SpaceGirl.Tests
             var host = Game.GetComponent<GardenGame>();
             int tick = host.FlightTick.Value;
             while (host.FlightTick < tick + 12) yield return null;
+            Assert.That(sky.sharedMaterial.GetFloat("_GardenSeconds"), Is.GreaterThan(seconds));
+            Assert.That(panel.sharedMaterial.GetFloat("_GardenSeconds"), Is.EqualTo(sky.sharedMaterial.GetFloat("_GardenSeconds")));
             float previous = 0;
             for (int i = 0; i < left.Count; i++)
             {
@@ -70,8 +82,8 @@ namespace SpaceGirl.Tests
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState());
                 while (game.FlightTick < 140 && flower.color == Color.white) yield return null;
                 Assert.That(flower.color.g, Is.LessThan(.4f));
-                Assert.That(flower.transform.localScale.x, Is.LessThan(size.x));
-                Assert.That(flower.transform.localScale.y, Is.GreaterThan(size.y));
+                Assert.That(flower.transform.localScale, Is.EqualTo(size), "Recoil keeps the Petal Punk's silhouette.");
+                Assert.That(Quaternion.Angle(flower.transform.localRotation, Quaternion.identity), Is.GreaterThan(1));
                 if (!Application.isBatchMode) SaveFrame("Garden-recoil");
                 int recovery = game.FlightTick.Value + 15;
                 while (game.FlightTick < recovery) yield return null;
@@ -116,6 +128,7 @@ namespace SpaceGirl.Tests
             yield return Tap(false, Key.Enter, GamepadButton.South);
             var game = Game.GetComponent<GardenGame>();
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Z, Key.X));
+            var widths = new List<float>();
             foreach (var (arrival, actor, sprite) in new[]
             {
                 (215, GardenPatrol.Skate, "SunSkate"), (367, GardenPatrol.Bell, "BellBloom"),
@@ -138,12 +151,18 @@ namespace SpaceGirl.Tests
                 if (sprite == "FlareSeed")
                     Assert.That(matches.Length, Is.EqualTo(3), "The pod should launch the same three seeds it displayed.");
                 if (actor != "Seed" && actor != "FlarePod" && actor != "RibbonWorm")
+                {
                     Assert.That(matches[0].sprite.texture.name, Is.EqualTo("EnemyPoses"), sprite);
+                    var scale = matches[0].transform.localScale;
+                    Assert.That(matches.All(m => m.transform.localScale == scale), Is.True, sprite);
+                    widths.Add(matches[0].sprite.bounds.size.x * scale.x);
+                }
                 if (actor == GardenPatrol.Skate)
                     Assert.That(matches.Select(m => m.sprite.rect.x).Distinct().Count(), Is.GreaterThan(1),
                         "Staggered arrivals should be at different points in their wingbeats.");
                 if (!Application.isBatchMode) SaveFrame("Garden-" + sprite);
             }
+            Assert.That(widths.Max(), Is.GreaterThan(widths.Min() * 1.5f), "Garden flyer size range");
             InputSystem.QueueStateEvent(keyboard, new KeyboardState());
             yield return null;
         }

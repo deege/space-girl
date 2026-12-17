@@ -362,6 +362,7 @@ namespace SpaceGirl
         private void StartRoute(GardenStageData route)
         {
             stageIndex = 0;
+            route.enemyRadii ??= stageData.enemyRadii;
             stageEntry = StageEntry.Starter;
             activeStage = route;
             runKind = RunKind.Development;

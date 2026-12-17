@@ -11,8 +11,10 @@ namespace SpaceGirl
         public Texture2D recordShop, vinyl, playButton;
         [Tooltip("One row of three square sleeve illustrations in heroine order.")]
         public Texture2D sleeves;
-        [Tooltip("Six columns per action. The final row contains the independent firing arm.")]
+        [Tooltip("Six columns. Five rows of continuous flight, one hit reaction and one firing gesture.")]
         public Texture2D[] cels;
+        [Tooltip("Additive vertex colors for the pilots' boot trails and stardust.")]
+        public Shader flightMagic;
         [Tooltip("Three primary shots and three ground attacks in heroine order, then six fan colors.")]
         public Texture2D attacks;
     }
@@ -20,22 +22,27 @@ namespace SpaceGirl
     /// <summary>Owns the sliced sprites for one heroine. The menu and flight use the same chest pivot.</summary>
     internal sealed class FlightCels : System.IDisposable
     {
-        private const int Frames = 6;
-        private readonly Sprite[,] poses = new Sprite[7, Frames];
+        private const int Columns = 6, FlightFrames = 30;
+        private readonly Sprite[,] poses = new Sprite[7, FlightFrames];
         internal readonly Sprite Bolt, Bomb;
         private readonly Sprite[] fan;
         internal readonly Heroine Heroine;
+        internal readonly Shader MagicShader;
 
         /// <summary>Reads the seven authored rows from top to bottom, with two texture pixels per playfield pixel.</summary>
         internal FlightCels(ShortGardenArt art, Heroine heroine)
         {
             Heroine = heroine;
+            MagicShader = art.flightMagic;
             var sheet = art.cels[(int)heroine];
-            for (int row = 0; row < 7; row++)
+            for (int row = 0; row < poses.GetLength(0); row++)
             {
-                for (int frame = 0; frame < Frames; frame++)
+                // Steering banks the same continuous flight cycle. Keep action names for replay diagnostics.
+                int count = row < 5 ? FlightFrames : Columns;
+                for (int frame = 0; frame < count; frame++)
                 {
-                    var cell = new Rect(frame * 384, (6 - row) * 224, 384, 224);
+                    int strip = row < 5 ? frame / Columns : row;
+                    var cell = new Rect(frame % Columns * 384, (6 - strip) * 224, 384, 224);
                     var sprite = Sprite.Create(sheet, cell, new Vector2(118f / 192, .5f), 200, 0, SpriteMeshType.FullRect);
                     sprite.name = $"{heroine}-{row}-{frame}";
                     poses[row, frame] = sprite;
@@ -60,15 +67,16 @@ namespace SpaceGirl
         private static Sprite Attack(Texture2D sheet, int column) =>
             Sprite.Create(sheet, new Rect(column * 64, 0, 64, 64), Vector2.one * .5f, 100, 0, SpriteMeshType.FullRect);
 
-        /// <summary>Times cruise and directional follow-through to each pilot's pace. A hit always lasts 18 ticks.</summary>
-        internal Sprite Body(int row, int age)
+        /// <summary>Keeps the hair and kick cycle running through changes of direction.</summary>
+        internal int FlightFrame(int tick)
         {
-            int beat = Heroine == Heroine.SpaceRacer ? 4 : Heroine == Heroine.DiscoQueen ? 6 : 5;
-            if (row == 0) return poses[row, age / beat % Frames];
-            if (row == 5) return poses[row, Mathf.Min(age / 3, Frames - 1)];
-            int frame = age / (beat - 2);
-            return poses[row, frame < Frames ? frame : 5 - (age / beat % 2)];
+            int period = Heroine == Heroine.SpaceRacer ? 44 : Heroine == Heroine.DiscoQueen ? 52 : 60;
+            return tick % period * FlightFrames / period;
         }
+
+        /// <summary>Only the six-frame wince restarts on entry. It lasts eighteen ticks.</summary>
+        internal Sprite Body(int row, int tick, int sinceHit = 0) =>
+            poses[row, row == 5 ? Mathf.Clamp(sinceHit / 3, 0, Columns - 1) : FlightFrame(tick)];
 
         /// <summary>Returns to the ready pose after the brief flash and recoil.</summary>
         internal Sprite Arm(int age)

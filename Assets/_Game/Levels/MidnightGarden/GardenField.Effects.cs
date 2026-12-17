@@ -44,9 +44,10 @@ namespace SpaceGirl
                 for (int i = 0; i < theme.enemyRows.Length; i++)
                 {
                     var row = theme.enemyRows[i];
-                    EnemyLoop(row.enemy, i, row.period, size: row.size);
+                    string name = theme.gardenParts && row.enemy == GardenPatrol.Enemy ? "LanternMidge" : row.enemy;
+                    EnemyLoop(row.enemy, i, row.period, name, row.size);
                 }
-                return;
+                if (!theme.gardenParts) return;
             }
             if (theme.canyonParts)
             {
@@ -88,15 +89,9 @@ namespace SpaceGirl
                 gardenParts[7].name = "EchoSeed";
                 gardenParts[8].name = "CrownThorn";
                 gardenParts[9].name = "ShootingBloom";
+                EnemyLoop("VelvetSnaptrapRest", 6, 60);
+                EnemyLoop("VelvetSnaptrapOpen", 7, 60);
             }
-            EnemyLoop(GardenPatrol.Enemy, 0, 16, "LanternMidge");
-            EnemyLoop(GardenPatrol.Skate, 1, 19);
-            EnemyLoop(GardenPatrol.Bell, 2, 50);
-            EnemyLoop(GardenPatrol.Tape, 3, 13);
-            EnemyLoop(GardenPatrol.Vinyl, 4, 26);
-            EnemyLoop("PetalPunk", 5, 36);
-            EnemyLoop("VelvetSnaptrapRest", 6, 60);
-            EnemyLoop("VelvetSnaptrapOpen", 7, 60);
         }
 
         /// <summary>Splits a stage strip into its square cells once on entry.</summary>
@@ -184,10 +179,6 @@ namespace SpaceGirl
             bool crown = flower.Enemy == "ThornCrown";
             var (width, height) = flower.Enemy switch
             {
-                GardenPatrol.Skate => (96, 56),
-                GardenPatrol.Bell => (72, 84),
-                GardenPatrol.Vinyl => (84, 84),
-                GardenPatrol.Tape => (100, 76),
                 GardenPatrol.Enemy when theme.patrolSize.x > 0 && theme.patrolSize.y > 0 =>
                     (theme.patrolSize.x, theme.patrolSize.y),
                 "ScrapClaw" => (99, 82),
@@ -196,7 +187,6 @@ namespace SpaceGirl
                 "BassCab" => (114, 95),
                 "RailBattery" => (117, 109),
                 "ArcCoil" or "SpikePress" => (98, 98),
-                "PetalPunk" => (78, 74),
                 "VelvetSnaptrap" => (108, 120),
                 "EchoBud" => (92, 118),
                 "ThornCrown" => (122, 118),
@@ -219,8 +209,8 @@ namespace SpaceGirl
                 if (flower.Rooted && flower.Enemy == "SnapCrab") (width, height) = (124, 98);
             }
             mark.sprite = sprite ? sprite : square;
-            // Keep Saturn's silhouettes stable through windup and recoil. Tilt and hit tint still apply.
-            bool fixedSize = theme.ringRoad;
+            // Preserve the size of each flyer through windup and recoil. Tilt and hit tint still apply.
+            bool fixedSize = theme.ringRoad || (theme.gardenParts && !flower.Rooted);
             Size(mark, width, height, flower.Rooted || fixedSize ? 1 : 1 + tell * .12f);
             Color normal = sprite ? Color.white : flower.Rooted ? new Color32(250, 135, 98, 255) : new Color32(255, 197, 55, 255);
             if (bud)

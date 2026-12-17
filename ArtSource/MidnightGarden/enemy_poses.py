@@ -49,26 +49,29 @@ def bell(layers, t):
 def wasp(layers, t):
     move(layers[:2], 0, 0, f"scale({.96+.04*cos(t)} {1.12*cos(t)})")
     move(layers[2:3], 0, 10, f"scale(1 {.84+.16*sin(t)})")
-    move(layers[14:], 0, -27, f"rotate({22*sin(t)})")
+    move(layers[14:15], 0, -27, f"rotate({22*sin(t)})")
+    # Five teeth per reel. Advance one tooth during each wing cycle.
+    for reel in layers.find("{*}g[@id='TapeWasp-detail']").findall("{*}g"):
+        move(reel[:], 0, 0, f"rotate({72*t/tau})")
 
 
 def vinyl(layers, t):
     move(layers[:1], 0, 0, f"translate(0 {-15*sin(2*t)}) scale({.94+.06*cos(2*t)} 1)")
     move(layers[4:5], 0, 0, f"rotate({360*t/tau})")
-    move(layers[10:], 24, -33, f"scale({.72+.28*cos(2*t)})")
+    move(layers[10:11], 24, -33, f"scale({.72+.28*cos(2*t)})")
 
 
 def punk(layers, t):
     # Nine identical petals advance exactly one step per loop.
     move(layers[:9], 0, 0, f"rotate({40*t/tau}) scale({.93+.07*cos(t)})")
     move(layers[13:14], 0, 9, f"scale(1 {1+.36*sin(t)})")
-    move(layers[14:], -22, -10, f"rotate({90*t/tau}) scale({.83+.3*cos(t)})")
+    move(layers[14:15], -22, -10, f"rotate({90*t/tau}) scale({.83+.3*cos(t)})")
 
 
 def trap(layers, t):
     # Keep both leaves fixed. The open jaw still follows the simulation's fire cue.
     move(layers[2:], 0, 22, f"rotate({6*sin(t)}) scale(1 {.94+.06*cos(t)})")
-    if len(layers) == 8:
+    if layers.find("{*}g[@id='VelvetSnaptrapOpen-detail']") is not None:
         move(layers[5:7], 0, -2, f"scale(1 {.84+.16*sin(t)})")
 
 

@@ -27,6 +27,7 @@ MonoBehaviour:
     bossFaces: {fileID: 2800000, guid: 58aba3cc46cd40bcb7fd581637e9e28a, type: 3}
     landscape: {fileID: 21300000, guid: 148f4a48bae44d778a50f77d6800cfc3, type: 3}
     sky: {fileID: 21300000, guid: c9b42e16932e4ec2915a7c8d917d0201, type: 3}
+    gardenMotion: {fileID: 4800000, guid: 88918f1525be41899e37d727b531cafa, type: 3}
     farHills: {fileID: 21300000, guid: 28c050c5187f4f81bad7cc828125a4b6, type: 3}
     midCanopy: {fileID: 21300000, guid: 078b4a27f50b4e00b3028fa58e12460d, type: 3}
     groundEdge: {fileID: 21300000, guid: 2f659a30e46f41c68ae17272e66c7874, type: 3}
@@ -40,7 +41,25 @@ MonoBehaviour:
     patrol: {fileID: 21300000, guid: d76f8e39ea8b4316bf9ec19801b7ef19, type: 3}
     enemyPoses: {fileID: 2800000, guid: 9d04ace1abb74c5d984e04d6def24677, type: 3}
     gardenParts: {fileID: 2800000, guid: d144810e30c048e8aea88c3903fc6639, type: 3}
-    patrolSize: {x: 88, y: 64}
+    enemyRows:
+    - enemy: Patrol
+      period: 16
+      size: {x: 72, y: 52}
+    - enemy: SunSkate
+      period: 19
+      size: {x: 94, y: 55}
+    - enemy: BellBloom
+      period: 50
+      size: {x: 96, y: 112}
+    - enemy: TapeWasp
+      period: 13
+      size: {x: 128, y: 96}
+    - enemy: VinylFly
+      period: 26
+      size: {x: 108, y: 108}
+    - enemy: PetalPunk
+      period: 36
+      size: {x: 78, y: 74}
     sunSkate: {fileID: 21300000, guid: b5b0fcba6ea44b27bccb10ca17e5a505, type: 3}
     bellBloom: {fileID: 21300000, guid: 889f4df0702e4ad0b05a4fc24230663a, type: 3}
     vinylFly: {fileID: 21300000, guid: e50f30be56f1489fb07c7f4eb2bce0fe, type: 3}

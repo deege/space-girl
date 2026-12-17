@@ -1,448 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2304" height="1568" stroke-linejoin="round" stroke-linecap="round">
-<title>GlamRock · six frames per row, chest pivot (236,112). Composite Fire behind the body.</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="448" viewBox="0 0 768 448" stroke-linecap="round" stroke-linejoin="round">
+<title>GlamRock · Space Girl flight</title>
+<desc>Four art units per playfield pixel. Torso anchor 472,224.</desc>
 <defs>
-<g id="boots">
-<path fill="#ff0073" stroke="#210e32" stroke-width="3" d="M228 376L210 434Q197 434 178 455L157 460Q147 430 163 414L189 391L189 385L166 400L171 384Q187 369 203 378L215 376Z"/>
-<path fill="#9c004a" d="M224 390Q180 433 177 455L158 460L157 442L189 418L208 395Z"/>
-<path fill="#ff78bc" d="M162 443Q167 418 194 405L179 414L198 389Q188 416 162 443M172 389Q189 368 208 390Q187 379 172 389"/>
-<path fill="none" stroke="#210e32" stroke-width="2" d="M179 455Q165 424 205 397M188 392Q196 379 211 387M190 430L217 404"/>
-</g>
-<g id="train">
-<g transform="translate(0 0) rotate(0 0 0) scale(1)">
-<path fill="#ff0073" stroke="#210e32" stroke-width="3" d="M228 376L210 434Q197 434 178 455L157 460Q147 430 163 414L189 391L189 385L166 400L171 384Q187 369 203 378L215 376Z"/>
-<path fill="#9c004a" d="M224 390Q180 433 177 455L158 460L157 442L189 418L208 395Z"/>
-<path fill="#ff78bc" d="M162 443Q167 418 194 405L179 414L198 389Q188 416 162 443M172 389Q189 368 208 390Q187 379 172 389"/>
-<path fill="none" stroke="#210e32" stroke-width="2" d="M179 455Q165 424 205 397M188 392Q196 379 211 387M190 430L217 404"/>
-</g>
-<path fill="#fff" stroke="#210e32" stroke-width="3" d="M488 298Q444 274 396 313L343 341Q298 329 224 347L213 457L351 375Q382 359 439 354L486 337Z"/>
-<path fill="#cdc9ff" d="M214 455L353 363L414 336L445 334L461 349L364 369Z"/>
-<path fill="#ff0073" d="M214 455L280 365L237 345L265 340L305 361L264 426ZM273 340L319 358L293 407L307 380L327 357Z"/>
-<path fill="none" stroke="#8573a9" stroke-width="2" d="M341 342L367 357L346 351M342 340L357 341M223 349L224 395"/>
-</g>
-<g id="front">
-<g transform="translate(195 -1) rotate(0 0 0) scale(1)">
-<path fill="#ff0073" stroke="#210e32" stroke-width="3" d="M228 376L210 434Q197 434 178 455L157 460Q147 430 163 414L189 391L189 385L166 400L171 384Q187 369 203 378L215 376Z"/>
-<path fill="#9c004a" d="M224 390Q180 433 177 455L158 460L157 442L189 418L208 395Z"/>
-<path fill="#ff78bc" d="M162 443Q167 418 194 405L179 414L198 389Q188 416 162 443M172 389Q189 368 208 390Q187 379 172 389"/>
-<path fill="none" stroke="#210e32" stroke-width="2" d="M179 455Q165 424 205 397M188 392Q196 379 211 387M190 430L217 404"/>
-</g>
-<path fill="#fff" stroke="#210e32" stroke-width="3" d="M459 299C424 297 399 337 443 350L493 353L427 360L406 450L550 376Q583 354 556 337C533 322 485 303 459 299Z"/>
-<path fill="#cdc9ff" d="M408 447L527 369L548 365L539 374ZM420 327Q427 348 494 341Q533 340 561 354L530 353L455 352Q425 350 420 327"/>
-<path fill="#ff0073" d="M407 449L479 375L441 359L474 355L500 372L463 420ZM486 354L511 370L489 407L499 402L523 369L498 354Z"/>
-<path fill="none" stroke="#745686" stroke-width="2" d="M492 352Q528 351 547 362L531 354L558 358M516 349Q542 340 558 346M426 361L424 397"/>
-</g>
-<g id="bodice">
-<path fill="#fff" stroke="#210e32" stroke-width="3" d="M438 300Q458 282 495 302C521 265 507 235 551 217L536 198Q571 198 591 211L611 208L643 232Q625 230 606 250Q605 290 563 300L516 322Q471 303 438 300Z"/>
-<path fill="#cdc9ff" d="M447 298Q480 291 501 305L519 307L553 288L576 285L550 306L517 322L489 309ZM571 219L550 208Q576 211 577 229L579 277L547 220"/>
-<path fill="#ff0073" d="M568 289L513 274L516 260L570 282L522 236L538 224L573 281L548 218L561 218L576 283L573 229L583 265L593 239L580 284L610 249L604 270L580 288L599 282Q592 294 578 294L534 314L554 297L511 319L497 309L556 291L503 298L510 286Z"/>
-<path fill="#ffae76" stroke="#210e32" stroke-width="2.5" d="M583 200L597 178L626 190L610 219L581 269Z"/>
-<path fill="#d55b41" d="M596 183L621 202L612 213L597 199L581 226L584 201Z"/>
-<path fill="#fff" stroke="#210e32" stroke-width="2" d="M581 276Q595 233 621 213L641 231Q619 223 581 276M580 270Q577 213 540 200L583 204Z"/>
-<path fill="none" stroke="#696095" stroke-width="2" d="M576 253L565 226L573 231M606 237L618 227L615 233M483 294L489 308M488 295L494 308"/>
-<path fill="#6707a7" stroke="#210e32" stroke-width="3" d="M555 287C557 270 587 268 585 284C584 301 553 310 555 287Z"/>
-<path fill="#b249ff" d="M557 288Q562 266 581 281Q566 277 557 288"/>
-<path fill="#fff" d="M577 279L584 282L581 286Z"/>
-</g>
-<g id="elbow">
-<path fill="#fff" stroke="#210e32" stroke-width="3" d="M548 222C533 209 475 230 455 220Q433 218 423 232L358 279Q379 298 443 280L456 245Q491 257 540 247Q556 238 548 222Z"/>
-<path fill="#cdc9ff" d="M362 279Q390 278 434 258L441 276Q390 296 362 279M452 232L462 241L522 246L477 249L456 245L447 261Z"/>
-<path fill="#ffae76" stroke="#210e32" stroke-width="2.5" d="M420 264Q435 253 446 263L458 271Q465 285 456 284Q454 292 448 290Q442 296 438 293Q431 300 426 293Q411 288 420 264Z"/>
-<path fill="none" stroke="#210e32" stroke-width="1.8" d="M430 295L424 283M439 293L432 281M448 290L441 278M456 284L449 273L441 271M421 265Q403 266 359 279M450 230L462 240M445 229Q454 236 449 253M523 223L541 239"/>
-</g>
-<g id="profile">
-<path fill="#ffae76" stroke="#210e32" stroke-width="2.8" d="M592 184Q585 145 627 146Q640 149 638 169L650 178L644 184L646 189L643 193L647 201Q648 214 615 204L600 196Z"/>
-<path fill="#d55b41" d="M598 173L630 180L614 194L645 204L622 206Q603 200 596 190M614 168L638 167L630 163Z"/>
-<path fill="#fff" d="M621 171L637 169L631 176Z"/>
-<path fill="#241029" d="M618 169Q633 160 638 166Q628 165 618 169M613 167Q623 171 637 168L637 174L633 175L632 170L624 172L632 177Z"/>
-<path fill="#9d0039" d="M627 186L645 186L646 193Q633 195 627 186"/>
-<path fill="#fff" d="M630 187L645 187L644 190L635 190Z"/>
-<path fill="none" stroke="#210e32" stroke-width="1.7" d="M647 182L642 182M627 156L634 161"/>
-</g>
-<g id="mane">
-<path fill="#cd0045" stroke="#210e32" stroke-width="2.5" d="M610 188Q605 205 573 202C552 196 517 224 480 222Q411 212 397 244Q395 221 424 211Q367 221 365 246Q357 225 383 206Q329 221 336 248Q324 233 341 208Q298 218 310 239Q291 203 356 178L323 185Q355 143 395 155Q427 170 453 161Q417 136 395 148Q427 122 468 152Q508 170 570 137L593 131L623 132Q672 147 641 169Q644 155 627 151L606 179Z"/>
-<path fill="#81003d" d="M335 218Q367 193 413 193T542 174Q570 155 591 178Q566 169 551 190L577 187Q550 191 513 212L534 193Q504 223 445 215L476 201Q398 208 365 229L386 207Z"/>
-<path fill="#f90051" d="M304 224Q326 161 424 185Q449 197 491 165Q520 142 562 149Q528 127 598 139Q620 125 632 147Q608 135 588 166Q566 200 531 176Q496 162 463 198Q430 227 389 202Q343 192 304 224M345 167Q372 140 414 168L462 179Q421 182 394 169T345 167"/>
-<path fill="#ff4781" d="M330 194Q366 167 409 191Q430 197 467 180Q427 208 396 193Q357 178 330 194M454 189Q483 155 524 154L511 160Q541 158 569 168C517 163 516 143 454 189M560 145Q623 119 636 153Q604 128 560 145"/>
-<path fill="none" stroke="#65002c" stroke-width="2" d="M327 207Q367 181 417 205Q445 215 473 190T544 174Q569 187 604 150M410 173Q444 187 485 159M470 214Q502 174 539 186Q565 196 586 173M587 145Q599 144 619 137M395 155Q435 149 456 171M344 226Q358 204 396 211M467 148Q476 155 495 156"/>
-<path fill="#f90051" stroke="#68002a" stroke-width="2" d="M639 163Q635 137 617 153Q597 174 620 178Q612 187 600 179Q603 189 617 185Q590 205 584 172Q575 198 553 195Q591 185 577 162Q613 114 639 148Z"/>
-<path fill="none" stroke="#ff6598" stroke-width="2" d="M589 164Q584 190 606 185M601 149Q622 133 632 143M374 158L394 163M469 181L486 168M483 212L510 194"/>
-</g>
-<g id="reach">
-<path fill="#ffae76" stroke="#210e32" stroke-width="2.7" d="M748 175L784 161L831 139Q840 137 826 147L833 145Q846 144 813 160L801 171L819 170Q830 177 820 178L789 175Q779 175 751 198Z"/>
-<path fill="#d55b41" d="M755 186L780 175L804 171L785 179L753 196Z"/>
-<path fill="none" stroke="#210e32" stroke-width="1.8" d="M826 147L803 157M819 173L820 177M800 165L808 157"/>
-<path fill="#fff" stroke="#210e32" stroke-width="3" d="M597 264Q633 220 671 211L692 196L760 171L741 252L684 231L605 268Z"/>
-<path fill="#cdc9ff" d="M614 260L690 221L742 239L741 249L688 230L606 267M696 213L750 189L739 232L737 206Z"/>
-<path fill="none" stroke="#9182ba" stroke-width="2" d="M667 221L702 203L681 219L694 197M737 238L746 199M713 221L729 227"/>
-</g>
-<g id="wince">
-<path fill="#ffae76" stroke="#210e32" stroke-width="2.8" d="M592 184Q585 145 627 146Q640 149 638 169L650 178L644 184L646 189L643 193L647 201Q648 214 615 204L600 196Z"/>
-<path fill="#d55b41" d="M598 173L630 180L614 194L645 204L622 206Q603 200 596 190M614 168L638 167L630 163Z"/>
-<path fill="#fff" d="M621 171L637 169L631 176Z"/>
-<path fill="#241029" d="M618 169Q633 160 638 166Q628 165 618 169M613 167Q623 171 637 168L637 174L633 175L632 170L624 172L632 177Z"/>
-<path fill="#9d0039" d="M627 186L645 186L646 193Q633 195 627 186"/>
-<path fill="#fff" d="M630 187L645 187L644 190L635 190Z"/>
-<path fill="none" stroke="#210e32" stroke-width="1.7" d="M647 182L642 182M627 156L634 161"/>
-<path fill="#ffae76" d="M618 168h19v10h-19Z"/><path d="M618 174l15 -3l-9 7" fill="none" stroke="#241029" stroke-width="3"/></g>
-<g id="spark"><path fill="#ff1181" d="M-61 0L-14 -9L0 -45L8 -12L26 -24L19 -5L56 0L11 9L0 40L-7 13L-27 26L-16 5Z"/><path fill="white" d="M-34 0L-6 -6L0 -23L6 -7L39 0L7 5L0 23L-5 7Z"/></g>
+  <g id="platform">
+    <path fill="#f40864" stroke="#250e32" stroke-width="9" d="M213 296L191 354Q163 359 143 389L117 389Q110 360 149 333L163 320L142 324L149 310Q164 296 183 305Z"/>
+    <path fill="#940e54" d="M120 381Q142 375 183 320L184 351Q157 358 143 383Z"/>
+    <path fill="#ffabb9" d="M125 369Q136 346 166 332L149 351ZM153 315Q166 304 176 314Z"/>
+  </g>
+  <g id="closed-eye">
+    <path fill="#250e32" d="M500 110L512 116L508 110Q524 124 537 117Q524 131 500 110Z"/>
+  </g>
 </defs>
-<!-- Cruise -->
-<g transform="translate(0 0)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(0 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(0 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(0 535 233)"/>
-<g transform="rotate(0 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(0 612 165)"/>
-</g></g>
+<g id="far-leg">
+  <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#platform"/>
+  <path fill="#fff4da" stroke="#250e32" stroke-width="10" d="M424 249Q401 226 357 251L291 284Q243 264 189 282L172 390L307 314Q350 311 395 297L434 276Z"/>
+  <path fill="#c89de6" d="M409 264L361 262Q352 286 290 295L195 371L307 309Q370 304 409 281Z"/>
+  <path fill="#fc0866" d="M196 285L235 304L179 379L224 354L261 299L220 280ZM243 280L272 300L252 337L278 323L288 298Z"/>
+  <path fill="#ff914c" d="M212 283L248 301L210 356L240 304Z"/>
 </g>
-<g transform="translate(384 0)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(-3 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(4 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(3 535 233)"/>
-<g transform="rotate(-2 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(-2 612 165)"/>
-</g></g>
+<g id="fire-arm">
+  <path fill="#ffb474" stroke="#250e32" stroke-width="8" d="M599 146L643 130L688 104Q702 101 698 113L668 130L688 130Q700 139 685 143L654 144L610 168Z"/>
+  <path fill="#ed624e" d="M610 155L658 136L650 141L610 164Z"/>
+  <path fill="#fff8d9" stroke="#250e32" stroke-width="10" d="M479 184L546 166L625 123L613 210L557 191L495 227Z"/>
+  <path fill="#caadea" d="M492 211L561 178L612 190L609 203L557 185L495 222Z"/>
+  <path fill="#ff0969" d="M569 160L613 143L585 168L611 168L558 181L577 164Z"/>
 </g>
-<g transform="translate(768 0)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(-5 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(7 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(5 535 233)"/>
-<g transform="rotate(-3 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(-4 612 165)"/>
-</g></g>
+<g id="sunburst-suit">
+  <path fill="#fff9df" stroke="#250e32" stroke-width="10" d="M362 256Q411 232 410 195L392 146L455 161L509 169L541 193Q523 195 518 217Q516 236 491 240Q459 267 420 283Z"/>
+  <path fill="#fb0867" d="M381 255L471 224L403 233L404 214L472 224L413 194L410 173L472 224L444 164L470 168L473 221L509 174L523 188L473 225L514 208L510 227L472 225L467 251L448 262L471 226L423 273Z"/>
+  <path fill="#ffb776" stroke="#250e32" stroke-width="8" d="M468 149L467 181L477 203L513 159L509 126Z"/>
+  <path fill="#eb604b" d="M472 158L477 190L485 167L502 165L506 150Z"/>
+  <path fill="#fffbe6" stroke="#250e32" stroke-width="7" d="M474 215L445 180L412 141L462 152ZM485 203L511 165L538 182L514 183Z"/>
+  <path fill="#642073" stroke="#250e32" stroke-width="6" d="M471 196L480 214L503 208L489 225L501 243L478 239L464 258L462 236L439 233L459 220Z"/>
+  <path fill="#ffe06b" d="M472 208L477 220L491 217L481 227L488 236L474 232L468 242L467 230L454 229L466 224Z"/>
 </g>
-<g transform="translate(1152 0)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(-2 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(2 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(2 535 233)"/>
-<g transform="rotate(-1 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(0 612 165)"/>
-</g></g>
+<g id="near-leg">
+  <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#platform" transform="translate(147 5)"/>
+  <path fill="#fffae7" stroke="#250e32" stroke-width="10" d="M425 257Q369 226 349 258Q334 286 373 300L342 300L318 396L439 331Q512 302 454 273Z"/>
+  <path fill="#cbade8" d="M354 265Q362 280 402 283L468 290Q444 296 392 295L369 293Q348 281 354 265M467 305L384 331L332 383L437 326Z"/>
+  <path fill="#fc0866" d="M347 305L381 316L326 385L374 360L408 313L378 304ZM397 303L424 314L402 344L429 330L446 313Z"/>
+  <path fill="#ff914c" d="M355 305L392 314L350 368L385 316Z"/>
+  <path fill="#250e32" d="M370 295Q406 289 465 303L377 304Z"/>
 </g>
-<g transform="translate(1536 0)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(2 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(-3 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(-2 535 233)"/>
-<g transform="rotate(2 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(3 612 165)"/>
-</g></g>
+<g id="back-arm">
+  <path fill="#fffbe4" stroke="#250e32" stroke-width="9" d="M436 180L364 172L295 233L374 243L385 206L446 215Q467 211 455 191Z"/>
+  <path fill="#ccb0ea" d="M365 182L365 211L312 230L371 237L381 201L446 211L383 195Z"/>
+  <path fill="#ffae6b" stroke="#250e32" stroke-width="7" d="M350 230Q364 206 384 221L396 233Q399 240 390 239Q391 251 382 247Q376 256 369 248Q347 251 350 230Z"/>
+  <path fill="none" stroke="#ab3d4f" stroke-width="4" d="M363 235L369 246M374 233L380 244M383 230L390 238"/>
 </g>
-<g transform="translate(1920 0)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(3 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(-2 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(-4 535 233)"/>
-<g transform="rotate(1 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(2 612 165)"/>
-</g></g>
+<g id="portrait">
+  <path fill="#ffbc83" stroke="#250e32" stroke-width="7" d="M463 115Q461 83 507 82Q535 82 542 112Q541 118 554 125Q559 130 545 132L544 137Q549 139 545 142Q546 146 542 148Q545 159 537 161Q516 163 490 142L472 140Z"/>
+  <path fill="#ef725a" d="M479 130L508 136L503 145L530 158Q513 155 491 140ZM536 129L550 128L543 132Z"/>
+  <path fill="#ffe9a1" d="M541 120L551 127L542 126ZM515 132L531 127L520 136Z"/>
+  <path fill="#ff0869" d="M502 91L532 98L518 121L532 122L495 150L509 128L492 126Z"/>
+  <path fill="#4e1137" d="M508 101Q523 97 537 109L516 104Z"/>
+  <g id="eye">
+    <path fill="#fffbea" d="M512 118L533 113L536 122Q529 129 512 118Z"/>
+    <path fill="#250e32" d="M496 108L514 112L505 103Q518 112 539 110L534 115L531 115Q535 126 526 125Q520 124 522 117L515 121Z"/>
+    <circle cx="529" cy="117" r="2.4" fill="white"/>
+  </g>
+  <g id="smile">
+    <path fill="#ba103f" d="M527 140C534 142 539 133 544 137Q547 139 545 142Q545 147 539 147Q532 146 527 140Z"/>
+    <path fill="#f33953" d="M531 143Q538 144 545 141Q544 148 537 146Z"/>
+    <path fill="#520c34" d="M523 137Q531 142 538 140L545 141Q532 147 523 137Z"/>
+    <path fill="#ff9f8e" d="M535 144L541 144Q539 146 535 144Z"/>
+  </g>
 </g>
-<!-- Climb -->
-<g transform="translate(0 224)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(0 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(0 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(0 535 233)"/>
-<g transform="rotate(0 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(0 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(384 224)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(-4 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(5 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(-4 535 233)"/>
-<g transform="rotate(-6 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(-6 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(768 224)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(-8 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(10 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(-8 535 233)"/>
-<g transform="rotate(-9 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(-9 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(1152 224)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(-11 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(16 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(-10 535 233)"/>
-<g transform="rotate(-12 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(-12 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(1536 224)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(-12 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(13 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(-12 535 233)"/>
-<g transform="rotate(-12 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(-14 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(1920 224)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(-10 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(10 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(-10 535 233)"/>
-<g transform="rotate(-10 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(-11 612 165)"/>
-</g></g>
-</g>
-<!-- Dive -->
-<g transform="translate(0 448)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(0 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(0 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(0 535 233)"/>
-<g transform="rotate(0 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(0 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(384 448)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(6 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(5 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(4 535 233)"/>
-<g transform="rotate(4 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(6 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(768 448)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(13 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(12 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(9 535 233)"/>
-<g transform="rotate(9 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(12 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(1152 448)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(20 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(17 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(11 535 233)"/>
-<g transform="rotate(15 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(18 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(1536 448)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(26 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(18 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(15 535 233)"/>
-<g transform="rotate(17 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(22 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(1920 448)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(23 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(14 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(11 535 233)"/>
-<g transform="rotate(15 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(19 612 165)"/>
-</g></g>
-</g>
-<!-- Accelerate -->
-<g transform="translate(0 672)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(0 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(0 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(0 535 233)"/>
-<g transform="rotate(0 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(0 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(384 672)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(-4 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(8 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(-4 535 233)"/>
-<g transform="rotate(5 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(-2 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(768 672)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(2 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(18 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(-9 535 233)"/>
-<g transform="rotate(3 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(1 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(1152 672)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(10 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(30 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(5 535 233)"/>
-<g transform="rotate(-2 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(5 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(1536 672)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(14 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(36 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(9 535 233)"/>
-<g transform="rotate(-4 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(5 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(1920 672)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(12 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(32 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(6 535 233)"/>
-<g transform="rotate(-3 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(3 612 165)"/>
-</g></g>
-</g>
-<!-- Brake -->
-<g transform="translate(0 896)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(0 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(0 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(0 535 233)"/>
-<g transform="rotate(0 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(0 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(384 896)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(-3 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(-3 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(4 535 233)"/>
-<g transform="rotate(-5 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(4 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(768 896)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(-7 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(-7 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(12 535 233)"/>
-<g transform="rotate(-8 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(10 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(1152 896)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(-10 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(-11 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(23 535 233)"/>
-<g transform="rotate(-12 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(16 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(1536 896)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(-13 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(-13 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(18 535 233)"/>
-<g transform="rotate(-10 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(13 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(1920 896)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(-11 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(-10 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(15 535 233)"/>
-<g transform="rotate(-7 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(9 612 165)"/>
-</g></g>
-</g>
-<!-- Hit -->
-<g transform="translate(0 1120)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(0 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(0 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(0 535 233)"/>
-<g transform="rotate(0 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(0 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(384 1120)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(14 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(-15 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(22 535 233)"/>
-<g transform="rotate(-13 603 192)"><use xlink:href="#wince" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(12 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(768 1120)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(24 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(-18 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(25 535 233)"/>
-<g transform="rotate(-17 603 192)"><use xlink:href="#wince" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(21 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(1152 1120)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(11 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(-9 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(15 535 233)"/>
-<g transform="rotate(-10 603 192)"><use xlink:href="#wince" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(9 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(1536 1120)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(-4 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(5 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(7 535 233)"/>
-<g transform="rotate(3 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(-5 612 165)"/>
-</g></g>
-</g>
-<g transform="translate(1920 1120)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#train" transform="translate(0 0) rotate(0 453 318)"/>
-<use xlink:href="#bodice" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#front" transform="translate(0 0) rotate(0 450 320)"/>
-<use xlink:href="#elbow" transform="translate(0 0) rotate(0 535 233)"/>
-<g transform="rotate(0 603 192)"><use xlink:href="#profile" transform="translate(0 0) rotate(0 0 0)"/>
-<use xlink:href="#mane" transform="translate(0 0) rotate(0 612 165)"/>
-</g></g>
-</g>
-<!-- Fire -->
-<g transform="translate(0 1344)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#reach" transform="translate(0 0) rotate(0 608 247)"/>
-</g>
-</g>
-<g transform="translate(384 1344)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#reach" transform="translate(0 0) rotate(16 608 247)"/>
-<g transform="translate(806.9135802469136 215.6172839506173) scale(1)"><use xlink:href="#spark"/></g>
-</g>
-</g>
-<g transform="translate(768 1344)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#reach" transform="translate(0 0) rotate(20 608 247)"/>
-<g transform="translate(806.9135802469136 215.6172839506173) scale(0.83)"><use xlink:href="#spark"/></g>
-</g>
-</g>
-<g transform="translate(1152 1344)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#reach" transform="translate(0 0) rotate(17 608 247)"/>
-<g transform="translate(806.9135802469136 215.6172839506173) scale(0.62)"><use xlink:href="#spark"/></g>
-</g>
-</g>
-<g transform="translate(1536 1344)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#reach" transform="translate(0 0) rotate(12 608 247)"/>
-<g transform="translate(806.9135802469136 215.6172839506173) scale(0.31)"><use xlink:href="#spark"/></g>
-</g>
-</g>
-<g transform="translate(1920 1344)"><g transform="translate(236 112) scale(0.405) translate(-560 -265)">
-<use xlink:href="#reach" transform="translate(0 0) rotate(5 608 247)"/>
-</g>
+<g id="electric-mane">
+  <path fill="#af075a" stroke="#250e32" stroke-width="6" d="M398 117C291 121 276 75 167 136Q205 127 242 137C213 151 196 164 181 192C227 144 319 182 398 117Z"/>
+  <path fill="#ff4074" d="M198 125Q260 93 327 121Q257 114 198 125Z"/>
+  <path fill="#fa0969" stroke="#250e32" stroke-width="10" d="M502 132Q487 161 452 162C385 159 368 215 306 185Q340 188 354 159C300 187 276 141 216 198Q223 163 259 143Q212 140 184 168C227 72 326 149 363 102Q328 108 302 77Q340 92 387 75Q417 64 447 82C481 44 542 60 552 98L546 108Q538 86 518 90L502 112Q484 101 486 123Q488 133 502 132Z"/>
+  <path fill="#990a52" d="M487 143C441 172 419 118 359 158Q383 150 397 157Q357 169 335 186C380 189 395 158 450 157Q479 157 487 143M236 174Q255 141 310 149Q264 151 236 174M446 84L424 108L466 87Q455 134 483 141Q462 110 497 78Z"/>
+  <path fill="#ff6492" d="M206 141C285 76 310 172 397 98Q366 146 285 133Q243 124 206 141M340 91Q376 94 402 82L430 83L390 92ZM459 83Q509 45 539 87Q501 64 459 83Z"/>
+  <path fill="#ffbdd2" d="M245 118Q285 113 313 127L274 121ZM377 133Q397 104 444 102Q403 111 377 133M482 75Q501 64 517 75L497 72Z"/>
+  <path fill="#250e32" d="M264 152C352 140 370 175 408 126C383 182 326 146 264 152M499 82Q472 98 486 120Q487 104 506 108L497 119Q495 135 507 130Q488 147 478 126Q466 101 499 82Z"/>
+  <path fill="#ffe477" stroke="#250e32" stroke-width="4" d="M487 131L495 139L507 135L501 146L507 154L495 151L489 160L488 149L478 144L488 141Z"/>
 </g>
 </svg>

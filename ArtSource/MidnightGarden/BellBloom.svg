@@ -2,7 +2,7 @@
 <title>Bell Bloom · inverted foxglove with trailing stamens</title>
 <path d="M38 70 C44 100 15 91 18 111 M54 74 Q49 100 65 114 M73 68 C62 88 96 85 89 102" stroke-width="10" fill="none"/>
 <path d="M38 70 C44 100 15 91 18 111 M54 74 Q49 100 65 114 M73 68 C62 88 96 85 89 102" stroke-width="4" stroke="#FFCD3D" fill="none"/>
-<path d="M18 104 Q31 115 16 120 Q7 114 18 104 M63 107 Q77 111 66 123 Q55 121 63 107 M90 95 Q100 106 88 111 Q79 107 90 95" fill="url(#BellBloom-sunset)" stroke-width="3"/>
+<path d="M18 104 Q31 115 16 120 Q7 114 18 104 M63 107 Q77 111 66 123 Q55 121 63 107 M90 95 Q100 106 88 111 Q79 107 90 95" fill="#44efda" stroke-width="3"/>
 <path d="M45 36 Q11 33 14 9 Q38 9 48 26 Q45 8 65 3 L62 24 Q78 11 96 16 Q89 40 59 37Z" fill="url(#BellBloom-honey)" stroke-width="4"/>
 <path d="M23 16 L40 28 L25 24 M64 32 L87 20 L77 30" stroke="none" fill="#FFF9CF"/>
 <path d="M4 77 Q22 65 23 47 C28 12 81 17 84 48 Q86 65 104 74 Q88 92 69 83 Q54 97 39 84 Q15 91 4 77Z" fill="url(#BellBloom-sunset)" stroke-width="5"/>
@@ -13,6 +13,8 @@
 <path d="M35 50 L51 56 Q39 64 35 50 M73 49 L58 56 Q71 62 73 49" fill="#FFF9CF" stroke="none"/>
 <path d="M53 26 L58 36 L53 44 L47 36Z" fill="#FFF9CF" stroke="none"/>
 <g stroke="none" id="BellBloom-detail">
+<path d="M17 74Q29 83 39 76Q53 88 69 76Q79 82 92 73" fill="none" stroke="#fff2a9" stroke-width="3"/>
+<path d="M27 44Q30 31 44 29L37 35L36 41Z M65 30Q75 32 79 43L71 39Z" fill="#fff7cd"/>
 <g transform="translate(53 35)">
 <g transform="translate(0 0)">
 <g transform="scale(0.77 0.77)">

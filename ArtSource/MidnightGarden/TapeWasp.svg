@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="240" height="180" viewBox="-64 -48 128 96" stroke="#271134" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
   <path d="M-27 4Q-69 -7 -54 -28Q-42 -41 -24 -12M27 4Q69 -7 54 -28Q42 -41 24 -12" fill="url(#TapeWasp-teal)"/>
-  <path d="M-36 -3L-51 -21M36 -3L51 -21" stroke="#26bdb7"/>
+  <path d="M-39 -9L-54 -22M-42 -7L-55 -12M39 -9L54 -22M42 -7L55 -12" stroke="#fff9cf" stroke-width="2.5"/>
   <path d="M-22 13Q-38 45 -52 24L-37 26L-30 9M22 13Q38 45 52 24L37 26L30 9M-9 25L0 43L9 25" fill="url(#TapeWasp-honey)"/>
   <path d="M-40 -12L-32 -30Q-30 -34 -24 -34H24Q30 -34 32 -30L40 -12" fill="url(#TapeWasp-sunset)"/>
   <rect x="-41" y="-23" width="82" height="54" rx="7" fill="#452150"/>
@@ -14,19 +14,20 @@
   <path d="M-23 25H23" stroke="#150d27" stroke-width="5"/>
   <g fill="none" stroke="#fff8ca" stroke-width="3"><ellipse cy="-29" rx="5" ry="3.4"/><ellipse cy="-36" rx="5" ry="3.4"/></g>
 <g stroke="none" id="TapeWasp-detail">
-<g transform="translate(27 12)">
-<circle cx="0" cy="0" r="5.4" fill="#160e29"/>
-<circle cx="0" cy="0" r="4" fill="#43ffe6" stroke="#160e29" stroke-width="1.5"/>
-<circle cx="-1.12" cy="-1.36" r="1.08" fill="#ffffed"/>
+<g transform="translate(-26 12)">
+  <circle r="8.3" fill="#210e30"/>
+  <circle r="5.9" fill="#54fae3"/>
+  <path fill="#1c1939" d="M-1.5 -6H1.5V-2L5 -4L6 -1L2 1L5 4L2 6L0 3L-2 6L-5 4L-2 1L-6 -1L-5 -4L-1.5 -2Z"/>
+  <circle r="1.8" fill="#fff8cb"/>
 </g>
-<g transform="scale(-1 1)">
-<g transform="translate(27 12)">
-<circle cx="0" cy="0" r="5.4" fill="#160e29"/>
-<circle cx="0" cy="0" r="4" fill="#43ffe6" stroke="#160e29" stroke-width="1.5"/>
-<circle cx="-1.12" cy="-1.36" r="1.08" fill="#ffffed"/>
+<g transform="translate(26 12)">
+  <circle r="8.3" fill="#210e30"/>
+  <circle r="5.9" fill="#54fae3"/>
+  <path fill="#1c1939" d="M-1.5 -6H1.5V-2L5 -4L6 -1L2 1L5 4L2 6L0 3L-2 6L-5 4L-2 1L-6 -1L-5 -4L-1.5 -2Z"/>
+  <circle r="1.8" fill="#fff8cb"/>
 </g>
-</g>
-<path d="M-27 -14H22" fill="none" stroke="#ffaf35" stroke-width="2"/>
+<path d="M-28 -16H28" fill="none" stroke="#ffaf35" stroke-width="2"/>
+<path fill="#ffc139" d="M-36 -24L-31 -30H-24L-29 -24ZM36 -24L31 -30H24L29 -24Z"/>
 <path d="M-12 25v3" fill="none" stroke="#ffefc5" stroke-width="2"/>
 <path d="M-4 25v3" fill="none" stroke="#ffefc5" stroke-width="2"/>
 <path d="M4 25v3" fill="none" stroke="#ffefc5" stroke-width="2"/>

@@ -111,6 +111,10 @@ namespace SpaceGirl
         private readonly SpriteRenderer player, prize, scenery, landmark, hitbox, pulse;
         private readonly SpriteRenderer railBand, railCore;
         private readonly SpriteRenderer[] farTiles, middleTiles, panoramaTiles, groundTiles;
+        private static readonly int GardenSeconds = Shader.PropertyToID("_GardenSeconds");
+        private Material moonMaterial, flowerMaterial;
+        private readonly MaterialPropertyBlock panelTexture = new();
+        private bool animateGarden;
         private readonly List<Sprite> panoramaPanels = new List<Sprite>();
         private readonly List<float> panoramaJoins = new List<float>();
         private readonly HashSet<string> panoramaSections = new HashSet<string>();
@@ -315,6 +319,18 @@ namespace SpaceGirl
         /// <summary>Preserves the authored stage colors when moving between gameplay and the menu.</summary>
         private void SetBackdrop(Sprite backdrop)
         {
+            animateGarden = theme.gardenMotion && backdrop == theme.sky;
+            if (animateGarden && !moonMaterial)
+            {
+                moonMaterial = new Material(theme.gardenMotion);
+                moonMaterial.SetFloat("_Moon", 1);
+                flowerMaterial = new Material(theme.gardenMotion);
+            }
+            scenery.sharedMaterial = animateGarden ? moonMaterial : art.unlit;
+            foreach (var tile in panoramaTiles) tile.sharedMaterial = animateGarden ? flowerMaterial : art.unlit;
+            foreach (var band in sceneryBands)
+                if (band.left.sprite == theme.foreground)
+                    band.left.sharedMaterial = band.right.sharedMaterial = animateGarden ? flowerMaterial : art.unlit;
             scenery.sprite = backdrop ? backdrop : square;
             scenery.color = backdrop ? Color.white : new Color32(16, 20, 34, 255);
             Size(scenery, 1304, 720);
@@ -396,6 +412,12 @@ namespace SpaceGirl
             if (theme.lightingBpm > 0 && theme.disc && theme.ribbons) DrawDiscoLights(run);
             var section = run.Section;
             scenery.transform.localPosition = At(640 - 11 * Mathf.Sin(run.SkyPhase), 360);
+            if (animateGarden)
+            {
+                float seconds = run.Tick / (float)GardenTuning.Hz;
+                moonMaterial.SetFloat(GardenSeconds, seconds);
+                flowerMaterial.SetFloat(GardenSeconds, seconds);
+            }
             var centerOffset = travel ?? Point.Zero;
             BeginEffects();
             ScrollBands(travel.HasValue ? centerOffset.X * Ppu : run.GroundScroll, centerOffset.Y, musicSeconds, run.Tick);
@@ -421,7 +443,7 @@ namespace SpaceGirl
             {
                 pilot.localPosition = At(run.Torso.X, run.Torso.Y);
                 pilot.localRotation = Quaternion.Euler(0, 0, recoil);
-                illustrated.Render(run, pilotInk, sinceHit);
+                illustrated.Render(run, pilotInk, sinceHit, reduceFlashes);
             }
             else
             {
@@ -746,6 +768,13 @@ namespace SpaceGirl
                 tile.enabled = sprite != null;
                 if (sprite == null || tile.sprite == sprite) continue;
                 tile.sprite = sprite;
+                // Bind the panel immediately, including the first render after changing targets.
+                if (animateGarden)
+                {
+                    panelTexture.SetTexture("_MainTex", sprite.texture);
+                    tile.SetPropertyBlock(panelTexture);
+                }
+                else tile.SetPropertyBlock(null);
                 tile.color = new Color32(211, 211, 227, 255);
                 Size(tile, TileWidth, PanoramaHeight);
             }
@@ -860,6 +889,9 @@ namespace SpaceGirl
         public void Dispose()
         {
             flightRig?.Dispose();
+            illustrated.Dispose();
+            Object.Destroy(moonMaterial);
+            Object.Destroy(flowerMaterial);
             ClearBossParts();
             ClearEnemyPoses();
             foreach (var frame in kittenFrames) Object.Destroy(frame);

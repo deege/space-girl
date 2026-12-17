@@ -2,11 +2,12 @@
   <g fill="url(#VinylFly-teal)" stroke-width="3.5">
     <path d="M-29 -19Q-64 -35 -57 -4Q-48 7 -34 6M29 -19Q64 -35 57 -4Q48 7 34 6"/>
     <path fill="url(#VinylFly-teal)" d="M-29 0Q-64 0 -52 16Q-45 25 -31 15M29 0Q64 0 52 16Q45 25 31 15"/>
+    <path d="M-56 -14Q-52 -21 -40 -15L-52 -11ZM56 -14Q52 -21 40 -15L52 -11Z" fill="#fff7c1" stroke="none"/>
   </g>
   <circle r="46" fill="url(#VinylFly-honey)" stroke-width="4"/>
   <circle r="41" fill="#241537"/>
-  <g fill="none" stroke="#7f518e" stroke-width="1.6">
-    <circle r="37"/><circle r="33"/><circle r="29"/>
+  <g fill="none" stroke="#a36fbb" stroke-width="2">
+    <circle r="36"/><circle r="30"/>
   </g>
   <g stroke="none">
     <path fill="url(#VinylFly-teal)" d="M-40 -10A41 41 0 0 1 -23 -34L23 34A41 41 0 0 1 40 10Z"/>
@@ -20,6 +21,7 @@
   <path d="M-10 10Q0 22 12 7Q3 10 -10 10" fill="white" stroke-width="2"/>
   <path d="M24 -46L26 -36L35 -33L26 -31L23 -19L21 -30L12 -34L21 -36Z" stroke="none" fill="#fff9c8"/>
 <g stroke="none" id="VinylFly-detail">
+<path d="M-16 40L-10 37L-8 43ZM16 40L10 37L8 43Z" fill="#ffdc58"/>
 <g transform="translate(41 0)">
 <path d="M-11 -24Q8 3 -15 28" fill="none" stroke="#ffefc5" stroke-width="2.2"/>
 <circle cx="-2" cy="0" r="2.5" fill="#43ffe6"/>

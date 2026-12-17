@@ -155,6 +155,9 @@ namespace SpaceGirl
             selected = index;
             moved = Time.unscaledTime;
             var heroine = albums[index].Heroine;
+            // The far arm reaches over the mirror cape and behind the other two costumes.
+            if (heroine == Heroine.DiscoQueen) arm.transform.SetAsLastSibling();
+            else body.transform.SetAsLastSibling();
             abilities.text = text["abilities." + heroine];
             caption.text = text.Format("record.play", text["record." + heroine]);
             for (int i = 0; i < sleeves.Length; i++)

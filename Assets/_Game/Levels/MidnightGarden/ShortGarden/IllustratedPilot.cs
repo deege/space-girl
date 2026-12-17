@@ -8,8 +8,10 @@ namespace SpaceGirl
     {
         private const int Cruise = 0, Climb = 1, Dive = 2, Accelerate = 3, Brake = 4, Hit = 5;
         private readonly SpriteRenderer body, arm;
+        private readonly FlightMagic magic;
         private Point previous;
-        private int lastTick, row, started, fired;
+        private int lastTick, row, fired;
+        private float pitch;
         internal FlightCels Album { get; private set; }
 
         /// <summary>Attaches the body and firing cels below the existing torso marker.</summary>
@@ -17,6 +19,7 @@ namespace SpaceGirl
         {
             body = Layer(pilot, "Drawn heroine", material, 19);
             arm = Layer(pilot, "Firing gesture", material, 18);
+            magic = new FlightMagic(pilot);
         }
 
         /// <summary>Creates one full-size sprite layer with a common origin at the pilot's chest.</summary>
@@ -35,7 +38,9 @@ namespace SpaceGirl
             Album = album;
             body.enabled = arm.enabled = album != null;
             row = Cruise;
-            started = 0;
+            arm.sortingOrder = album?.Heroine == Heroine.DiscoQueen ? 20 : 18;
+            magic.Reset(album);
+            pitch = 0;
             lastTick = -1;
             fired = -100;
         }
@@ -44,25 +49,29 @@ namespace SpaceGirl
         internal void Fire(int tick) => fired = tick;
 
         /// <summary>Sample movement once per new tick so repeated renders cannot cancel a held pose.</summary>
-        internal void Render(IGardenWorldView run, Color tint, int sinceHit)
+        internal void Render(IGardenWorldView run, Color tint, int sinceHit, bool reduceFlashes)
         {
             int tick = run.Tick;
             if (lastTick != tick)
             {
                 var delta = lastTick < 0 ? Point.Zero : run.Torso - previous;
-                int next = sinceHit < 18 ? Hit : delta.Y < 0 ? Climb : delta.Y > 0 ? Dive :
+                row = sinceHit < 18 ? Hit : delta.Y < 0 ? Climb : delta.Y > 0 ? Dive :
                     delta.X > 0 ? Accelerate : delta.X < 0 ? Brake : Cruise;
-                if (next != row)
-                {
-                    row = next;
-                    started = tick;
-                }
+                float target = row == Climb ? 9 : row == Dive ? -12 : row == Accelerate ? -6 : row == Brake ? 13 : 0;
+                pitch = Mathf.MoveTowards(pitch, target, (tick - lastTick) * 2.5f);
                 previous = run.Torso;
                 lastTick = tick;
             }
-            body.sprite = Album.Body(row, tick - started);
+            float bank = pitch - 4.3f * Mathf.Cos(tick * Mathf.PI / 90) - 1.7f * Mathf.Sin(tick * Mathf.PI / 180);
+            body.transform.localRotation = arm.transform.localRotation = Quaternion.Euler(0, 0, bank);
+            body.sprite = Album.Body(row, tick, sinceHit);
             arm.sprite = Album.Arm(tick - fired);
             body.color = arm.color = tint;
+            magic.Render(tick, run.Torso, bank + body.transform.parent.localEulerAngles.z,
+                row == Hit ? sinceHit : -1, tint.a * (reduceFlashes ? .5f : 1));
         }
+
+        /// <summary>Releases the trail mesh owned by the field.</summary>
+        internal void Dispose() => magic.Dispose();
     }
 }

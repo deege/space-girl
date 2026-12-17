@@ -35,7 +35,9 @@ Each volley counts as one Fire attempt. A fan or burst can change a given Prism 
 | Violet | Star Lance fires one lance, three parallel lances, then a 1.5-second piercing rainbow beam | Chain Flash hits up to 5 / 7 / 9 flyers for 75 / 100 / 125 damage | Laser Line tracks the hand for one second with 1 / 2 / 3 beams |
 | Obsidian | Spectrum Break awards 10 / 20 / 30 points per cleared shot | Star Party creates 50 / 100 / 150 point stars with increasing pull | Time Warp slows new shots to 35% / 20% / 5% speed for 2.5 seconds |
 
-The editable flight sheets in `ArtSource/MidnightGarden/ShortGarden/` have six 384 × 224 cells per row. Cruise, climb, dive, accelerate, brake and hit share a chest pivot at (236, 112). Composite the seventh row behind the body, using its first frame for the resting arm. Export with `swift ArtSource/MidnightGarden/export_svg.swift source.svg output.png`. The three album covers share a separate raster texture, `Sleeves.png`.
+Edit the layered pilot SVGs in `ArtSource/MidnightGarden/ShortGarden/`. Run `python3 ArtSource/MidnightGarden/ShortGarden/flight_poses.py` on macOS to bake all three flight sheets. Each row has six 384 × 224 cells with a chest pivot at (236, 112). The first 30 frames loop through steering changes, followed by six hit frames and six independent firing gestures. Disco Queen reaches over her cape. The other pilots fire with their far arm. The album covers still use `Sleeves.png`.
+
+`FlightMagic` traces each boot's recent path on the simulation clock. The wake drifts left during a hover and shortens its history at speed to keep turns compact. Keep boot positions and hip rotations aligned with the SVGs and exporter when changing the legs. The ribbons and sparks are decorative, freeze on pause and dim with Reduced Flashes.
 
 Shoot a floating Prism with forward fire to cycle green → amber → cyan → violet → green, then fly into it. The first green tutorial drop and rare obsidian drops are fixed. Green upgrades regular fire independently. Collecting a different special replaces the current one at Level 1. Matching pickups raise it to Level 2 and then Level 3. The HUD shows the level of the **next** release, which also equals the remaining charge count. Each release spends one level. Level 1 empties the slot. The table shows levels in ascending order. All three obsidian specials clear visible enemy shots.
 
@@ -67,7 +69,9 @@ Set `singleVolley` on a patrol to limit each member to one attack per pass. A bu
 
 Sun Skates sweep across the Garden in fast gold chevrons. Bell Blooms drift in slower, bobbing trios. Both formations deal contact damage and can be shot down before they cross your lane. Neither fires projectiles.
 
-Garden enemies animate from their own age in simulation ticks. Wings, petals and record grooves move independently of the collision bodies. The rooted plants keep their leaves fixed across the resting and attack loops. After editing the enemy SVGs, run `python3 ArtSource/MidnightGarden/enemy_poses.py` on macOS to regenerate the twelve poses per row in `EnemyPoses.png`.
+Each Garden flyer has one display size across formations, from the 72 × 52 Lantern Midge to the 128 × 96 Tape Wasp. The first six rows of `EnemyPoses.png` follow the order in `MidnightGarden.asset`. The collision radius is a quarter of the display width, rounded down. The long-tailed Sun Skate uses height instead. Wings, petals and record grooves animate independently of these cores. The two remaining rows hold the rooted plants’ resting and attack poses. After editing the enemy SVGs, run `python3 ArtSource/MidnightGarden/enemy_poses.py` on macOS to regenerate the twelve poses per row.
+
+`GardenMotion.shader` uses the stage clock for the moon bands and the two layers of swaying flowers. Keep the disk center and radius aligned with `GardenSky.svg`. The panorama edges and flower roots stay fixed during the sway.
 
 The first Flare Pod opens and launches three gold-and-pink seeds about seven seconds into the Garden. Watch for them arcing back down. Pods return in the canopy and fissure. The single Ribbon Worm enters about twelve seconds in. Its head and nine trailing segments share 96 health. Eight standard starter bolts anywhere along the body earn one defeat and 500 points.
 

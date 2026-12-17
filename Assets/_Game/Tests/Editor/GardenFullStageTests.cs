@@ -1,10 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Numerics;
 using NUnit.Framework;
-using JsonUtility = UnityEngine.JsonUtility;
+using UnityEditor;
 
 namespace SpaceGirl.Tests
 {
@@ -22,9 +21,34 @@ namespace SpaceGirl.Tests
             public FlightCommand ReadTick(int tick) => command(tick);
         }
 
-        /// <summary>Loads the same full Garden timeline selected by Play.</summary>
-        private static GardenStageData FullStage() => JsonUtility.FromJson<GardenStageData>(
-            File.ReadAllText("Assets/_Game/Levels/MidnightGarden/MidnightGardenFull.json"));
+        /// <summary>Loads the timeline and sprite-derived collision radii used by Play.</summary>
+        private static GardenStageData FullStage() => AssetDatabase.LoadAssetAtPath<CampaignStage>(
+            "Assets/_Game/Levels/MidnightGarden/MidnightGarden.asset").Load();
+
+        /// <summary>Solos and formations share one solid core, independent of the current pose.</summary>
+        [TestCase(GardenPatrol.Enemy, 18)]
+        [TestCase(GardenPatrol.Skate, 13)]
+        [TestCase(GardenPatrol.Bell, 24)]
+        [TestCase(GardenPatrol.Tape, 32)]
+        [TestCase(GardenPatrol.Vinyl, 27)]
+        [TestCase("PetalPunk", 19)]
+        public void GardenFlyerCoresFollowTheirArt(string enemy, int radius)
+        {
+            var run = new GardenEncounter(new GardenStageData
+            {
+                enemyRadii = FullStage().enemyRadii,
+                patrols = new[] { new GardenPatrol { enemy = enemy, lanes = new[] { 120, 240 } } },
+                waves = new[] { new Wave { enemy = enemy, y = 500, attack = "contact", lifetime = 60 } }
+            });
+            run.Step(new Route(_ => default));
+            Assert.That(run.Flowers.Count, Is.EqualTo(3));
+            foreach (Flower flyer in run.Flowers)
+            {
+                Assert.That(flyer.Radius, Is.EqualTo(radius));
+                Assert.That(flyer.Touches(flyer.Position + Vector2.UnitY * radius, flyer.Radius), Is.True);
+                Assert.That(flyer.Touches(flyer.Position + Vector2.UnitY * (radius + 1), flyer.Radius), Is.False);
+            }
+        }
 
         /// <summary>Checks that an undefeated boss stays in range after its wave lifetime and clears only on a kill.</summary>
         [TestCase(0)]
@@ -585,11 +609,11 @@ namespace SpaceGirl.Tests
             {
                 Heroine.DiscoQueen => (66, new[]
                 {
-                    (120, -24), (1094, 16), (1184, -16), (1819, -10), (1909, 10), (2673, 10),
+                    (120, -24), (1094, 16), (1184, -16), (1819, -10), (1909, 10), (2667, 10),
                     (2763, -10), (3308, 10), (3341, 34), (3398, -10), (3925, -10), (4015, 10),
                     (4168, 22), (4258, -22), (4735, -10), (4825, 10), (6900, -16), (7480, 16),
                     (7537, 16), (7627, -16), (8695, -10), (8785, 10), (8804, 10), (8894, -10),
-                    (10381, -28), (11072, -10), (11162, 10), (11375, -10), (11465, 10), (12938, -10),
+                    (10381, -28), (11048, -10), (11162, 10), (11375, -10), (11465, 10), (12938, -10),
                     (13028, 10), (13800, 4)
                 }),
                 Heroine.SpaceRacer => (41, new[]
@@ -601,8 +625,8 @@ namespace SpaceGirl.Tests
                     (6740, -10), (6860, -10), (6950, 10), (7440, 22), (7530, -22), (7961, -10),
                     (8051, 10), (8242, -16), (8362, 16), (8703, -10), (8714, 16), (8793, 10),
                     (8804, -16), (8885, 14), (9284, -10), (9374, 10), (9414, 10), (9504, -10),
-                    (9637, -14), (10117, -10), (10207, 10), (10741, 10), (10831, -10), (11082, -10),
-                    (11172, 10), (11385, -10), (11475, 10), (11887, -10), (11977, 10), (12111, -10),
+                    (9637, -14), (10117, -10), (10207, 10), (10741, 10), (10831, -10), (11057, -10),
+                    (11172, 10), (11385, -12), (11475, 10), (11887, -10), (11977, 10), (12111, -10),
                     (12201, 10), (12912, -16), (13002, 16), (13030, 14), (13800, -12)
                 }),
                 _ => (51, new[]

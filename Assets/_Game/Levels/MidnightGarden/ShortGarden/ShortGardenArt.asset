@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05007607fbdf46f7a30ad8e6847a7d71, type: 3}
   m_Name: ShortGardenArt
   m_EditorClassIdentifier:
+  flightMagic: {fileID: 4800000, guid: 9c43f0d0b0e34a3da3d70bb56d6283af, type: 3}
   night: {fileID: 21300000, guid: 320ec682a04e44338ea34ff367ea0f4e, type: 3}
   daisies: {fileID: 21300000, guid: af94f744965945b7bb51dfcc972083c4, type: 3}
   waves: {fileID: 21300000, guid: 8e17bc7a06744e6883d105c2c8172759, type: 3}

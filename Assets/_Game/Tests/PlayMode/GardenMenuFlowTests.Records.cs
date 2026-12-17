@@ -9,6 +9,57 @@ namespace SpaceGirl.Tests
 {
     internal sealed partial class GardenMenuFlowTests
     {
+        /// <summary>Checks all three record selections, animated flight, pause and cleanup through Boot.</summary>
+        [UnityTest]
+        public IEnumerator RecordFlightMagicFollowsThePilot()
+        {
+            var pilot = Game.transform.Find("Midnight Garden/Space Girl");
+            var pose = pilot.Find("Drawn heroine").GetComponent<SpriteRenderer>();
+            var trail = pilot.Find("Flight magic").GetComponent<MeshRenderer>();
+            var mesh = trail.GetComponent<MeshFilter>().sharedMesh;
+            foreach (var heroine in new[] { Heroine.GlamRock, Heroine.DiscoQueen, Heroine.SpaceRacer })
+            {
+                Assert.That(trail.enabled, Is.False);
+                yield return PadChoose("Play");
+                if (heroine != Heroine.GlamRock)
+                    yield return Tap(true, Key.None, GamepadButton.DpadRight);
+                yield return Tap(false, Key.Enter, GamepadButton.South);
+                AssertFreshHud();
+                Assert.That(pose.sprite.texture.name, Is.EqualTo(heroine.ToString()));
+                Assert.That(pose.sprite.pivot, Is.EqualTo(new Vector2(236, 112)));
+                Assert.That(trail.enabled, Is.True);
+                Assert.That(trail.sortingOrder, Is.LessThan(pose.sortingOrder));
+                Assert.That(mesh.bounds.min.x, Is.LessThan(-1));
+                var before = mesh.vertices;
+                var cel = pose.sprite;
+                yield return new WaitForSecondsRealtime(.23f);
+                Assert.That(pose.sprite, Is.Not.EqualTo(cel));
+                Assert.That(mesh.vertices, Is.Not.EqualTo(before));
+                var directory = System.Environment.GetEnvironmentVariable("SPACE_GIRL_PLAYTEST_CAPTURES");
+                if (!string.IsNullOrEmpty(directory))
+                {
+                    System.IO.Directory.CreateDirectory(directory);
+                    CaptureOffscreen(System.IO.Path.Combine(directory, heroine + "-flight.png"));
+                }
+                var game = Game.GetComponent<GardenGame>();
+                var origin = game.FlightWorld.Torso;
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.UpArrow, Key.Z));
+                int deadline = game.FlightTick.Value + 60;
+                while (game.FlightWorld.Torso.Y > origin.Y - 120 && game.FlightTick < deadline) yield return null;
+                Assert.That(mesh.bounds.min.y, Is.LessThan(-.9f), "Wake extends below climbing boots");
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.DownArrow, Key.Z));
+                deadline = game.FlightTick.Value + 90;
+                while (game.FlightWorld.Torso.Y < origin.Y && game.FlightTick < deadline) yield return null;
+                Assert.That(mesh.bounds.max.y, Is.GreaterThan(.4f), "Wake curls above diving boots");
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                yield return Tap(true, Key.None, GamepadButton.Start);
+                var paused = mesh.vertices;
+                yield return new WaitForSecondsRealtime(.12f);
+                Assert.That(mesh.vertices, Is.EqualTo(paused));
+                yield return PadChoose("Main Menu");
+            }
+        }
+
         /// <summary>Checks the longest results heading and checkpoint footer inside the shorter playfield frame.</summary>
         [UnityTest]
         public IEnumerator AlbumResultsFitWidescreen()
@@ -260,7 +311,7 @@ namespace SpaceGirl.Tests
             Assert.That(pose.sprite.name, Does.StartWith("DiscoQueen-"));
             Assert.That(slot.Current, Is.Null);
             var garden = Game.transform.Find("Midnight Garden");
-            Assert.That(garden.Find("Garden").GetComponent<SpriteRenderer>().sprite.name, Is.EqualTo("Night"));
+            Assert.That(garden.Find("Garden").GetComponent<SpriteRenderer>().sprite.name, Is.EqualTo("GardenSky"));
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Z));
             yield return new WaitForSecondsRealtime(.42f);
             SaveFrame("Album-Garden");

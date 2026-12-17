@@ -7,7 +7,7 @@
     <path d="M56 55 Q39 71 18 42 Q21 40 22 35 Q9 32 8 19 L13 18 L3 5 Q41 6 57 29Z" fill="url(#LanternMidge-honey)" stroke-width="4"/>
     <path d="M53 37 Q42 15 11 10 L24 21 L15 21 Q26 35 47 37 L28 39 Q39 55 55 47Z" fill="url(#LanternMidge-honey)" stroke="none"/>
     <path d="M17 9 Q43 13 51 30 Q34 18 27 19Z" fill="#FFF9CF" stroke="none"/>
-    <path d="M47 42 Q42 25 29 25 Q19 36 47 42Z" fill="url(#LanternMidge-sunset)" stroke="#FFF9CF" stroke-width="3"/>
+    <path d="M47 42Q42 22 26 24Q21 38 47 42Z" fill="#4bf1d9" stroke="#451036" stroke-width="3"/>
     <path d="M62 35 Q56 12 47 10" fill="none" stroke-width="5"/>
     <circle cx="47" cy="10" r="5" stroke-width="3" fill="url(#LanternMidge-honey)"/>
   </g>
@@ -15,7 +15,7 @@
 <use xlink:href="#wing"/><use xlink:href="#wing" transform="translate(132 0) scale(-1 1)"/>
 <path d="M50 47 Q46 68 66 88 Q86 68 82 47Z" fill="url(#LanternMidge-sunset)" stroke-width="5"/>
 <path d="M52 57 Q66 64 80 57 L77 68 Q66 74 55 68Z" fill="url(#LanternMidge-honey)" stroke-width="3"/>
-<path d="M66 68 L61 74 L66 81 L71 74Z" fill="#FFF9CF" stroke="none"/>
+<path d="M66 64L58 73L66 83L74 73Z" fill="#FFF9CF" stroke="none"/>
 <path d="M42 35 L50 37 Q66 14 82 37 L90 35 L85 53 Q66 70 47 53Z" fill="#451036" stroke-width="4"/>
 <path d="M51 36 Q65 18 81 36 L66 40Z" fill="url(#LanternMidge-sunset)" stroke="none"/>
 <path d="M48 40 L64 47 Q53 56 48 40 M84 40 L68 47 Q79 56 84 40" fill="#FFF9CF" stroke="none"/>
@@ -30,9 +30,7 @@
 </g>
 </g>
 </g>
-<g transform="scale(-1 1)">
-</g>
-<path d="M52 39L61 43M72 43L80 39" fill="none" stroke="#ffaf35" stroke-width="1.6"/>
+<path d="M51 38L61 42M71 42L81 38" fill="none" stroke="#ffaf35" stroke-width="2.5"/>
 </g>
 <defs id="LanternMidge-inks">
 <radialGradient id="LanternMidge-honey" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.33" stop-color="#ffce36"/><stop offset="0.67" stop-color="#fc7620"/><stop offset="1" stop-color="#972440"/></radialGradient>

@@ -67,12 +67,15 @@ namespace SpaceGirl
         {
             var data = JsonUtility.FromJson<GardenStageData>(timeline.text);
             data.cameraPath = scenery?.cameraPath;
-            // Saturn's square poses leave the outer half for skates, jets and orbiting lights.
-            if (stageId == "saturn-disco")
+            if (stageId is "saturn-disco" or "midnight-garden")
             {
                 data.enemyRadii = new();
                 foreach (var row in scenery.enemyRows)
-                    data.enemyRadii.Add(row.enemy, row.size.x / 4);
+                {
+                    // Use the central half of the sprite. The Sun Skate's long tail adds width without bulk.
+                    int span = row.enemy == GardenPatrol.Skate ? row.size.y : row.size.x;
+                    data.enemyRadii.Add(row.enemy, span / 4);
+                }
             }
             return data;
         }
@@ -92,6 +95,8 @@ namespace SpaceGirl
 
         [Tooltip("Optional timed camera route with world-space scenery.")] public StageCameraPath cameraPath;
         [Tooltip("Backdrop and optional sky used behind complete panoramas.")] public Sprite landscape, sky;
+        [Tooltip("Optional animated bands in the Garden sky and wind in its flower panoramas.")]
+        public Shader gardenMotion;
         [Tooltip("Repeating far, middle, and ground scenery strips.")] public Sprite farHills, midCanopy, groundEdge;
         [Tooltip("Wide looping sky and horizon illustrations behind the stage landmarks.")]
         public Sprite skyDetails, skyline;
@@ -120,7 +125,7 @@ namespace SpaceGirl
         public Texture2D mirrorTurn;
         [Tooltip("Flywheel behind the lower wire ramps in Pinball Paradise.")]
         public Sprite pinFlywheel;
-        [Tooltip("Named rows from top to bottom. Leave empty for the Garden and Canyon sheets.")]
+        [Tooltip("Named rows from top to bottom. Garden lists its flyers only. Canyon uses fixed rows.")]
         public EnemyPoseRow[] enemyRows;
         [Tooltip("Paired lightning shots from the Electric Eel.")] public Sprite electricSpark;
         [Tooltip("Slow fan fired from an open Giant Clam.")] public Sprite pearl;
