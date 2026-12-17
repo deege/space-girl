@@ -190,6 +190,7 @@ namespace SpaceGirl
                     Torso = new Vector2(Torso.X, Math.Max(ReefPose.VentTop, Torso.Y - GardenTuning.VentLiftPerSecond / GardenTuning.Hz));
             }
             if (Course.Count > 0) FlyCourse();
+            if (Pinball) PlayTable();
             Passage = stage.passage?.ceiling is { Length: > 1 } path &&
                 stage.passage.Left(Tick) <= 1400 && stage.passage.Left(Tick) + (path.Length - 1) * CanyonPassage.Panel >= -100
                 ? stage.passage : null;
@@ -198,6 +199,7 @@ namespace SpaceGirl
             FireWeapons(command);
             MoveIslands();
             MoveFlowers();
+            if (Pinball) RollBalls();
             ExpandPulse();
             AdvancePowers();
             MoveShots();
@@ -437,6 +439,7 @@ namespace SpaceGirl
             {
                 flower.Fly();
                 if (Course.Count > 0 && !flower.Boss) FlyRacer(flower);
+                if (Pinball && !flower.Boss) MovePinEnemy(flower);
                 if (flower.Act is BossAct act)
                 {
                     act.Advance(flower);
@@ -498,6 +501,7 @@ namespace SpaceGirl
                     }
                     flower.VolleyCount++;
                 }
+                else if (Pinball) PinVolley(flower, angle);
                 else if (flower.Enemy == "WeatherBalloon")
                 {
                     LaunchRacers(flower, 3);
@@ -971,6 +975,7 @@ namespace SpaceGirl
                 return true;
             }
 
+            if (Pinball && HitTable(shot)) return true;
             bool bomb = shot.Kind == ShotKind.Bomb;
             bool landed = bomb && shot.Position.Y >= Ground;
             if (landed)
@@ -1022,6 +1027,8 @@ namespace SpaceGirl
             if (flower.Health > 0)
             {
                 flower.LastHitAge = flower.Age;
+                if (flower.Enemy == "PopStar" && flower.TicksSinceVolley > 48)
+                    flower.NextVolley = Math.Min(flower.NextVolley, flower.Age + 14);
                 if (flower.Act != null && !flower.Wave.midBoss &&
                     phase != BossAct.PhaseAt(flower.Health, flower.MaxHealth))
                     CueAt(Cue.BossPhase, flower.Position, phase == 0 ? flower.Wave.phaseTitle : "Final movement");
@@ -1030,6 +1037,11 @@ namespace SpaceGirl
                     CueAt(Cue.BossPhase, flower.Position, flower.Wave.phaseTitle ?? "Solar Bloom opens");
                 CueAt(Cue.Impact, contact ?? flower.Position, flower.Wave.id);
                 return;
+            }
+            if (flower.Enemy == "EightBall")
+            {
+                Serve(flower.Position, new Vector2(-268, -181), 1);
+                Serve(flower.Position, new Vector2(-293, 192), 2);
             }
             defeated++;
             Award(flower.Wave.midBoss ? 1500 : flower.Boss ? 5000 : flower.Tail.Count > 0 || flower.Machine != null ? 500 : flower.Rooted ? 250 : 100, true);

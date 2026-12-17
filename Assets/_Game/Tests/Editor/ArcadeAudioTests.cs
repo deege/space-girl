@@ -32,7 +32,7 @@ namespace SpaceGirl.Tests
             names.Add(GardenAudio.Stem(new GardenEvent(Cue.Power, default, null, prismLevel: 2), default));
             names.Add(GardenAudio.Stem(new GardenEvent(Cue.Record, default, null), default, true));
             names.Add(GardenAudio.Stem(new GardenEvent(Cue.Burst, default, null, boss: true), default));
-            Assert.That(names.Count, Is.EqualTo(40));
+            Assert.That(names.Count, Is.EqualTo(47));
             var library = AssetDatabase.LoadAssetAtPath<SoundLibrary>(SoundLibraryEditor.LibraryPath);
             Assert.That(library.menu.Clip, Is.Not.Null);
             Assert.That(library.effects.Select(entry => entry.original.name), Is.EquivalentTo(names));

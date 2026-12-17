@@ -409,7 +409,7 @@ namespace SpaceGirl.Tests
             string path = Application.isEditor ? "Tools/Playtests/Campaign.json" :
                 Path.Combine(Application.streamingAssetsPath, "Campaign.json");
             var tracks = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(path)).stages;
-            string[] names = { "Midnight Garden", "Chrome Canyon", "The Great Balloon Race", "The Sky Is an Ocean", "The Electric City", "Inside the Prism" };
+            string[] names = { "Midnight Garden", "Chrome Canyon", "The Great Balloon Race", "The Sky Is an Ocean", "The Electric City", "Pinball Paradise", "Inside the Prism" };
             var reached = new List<string>();
             string[] previousHud = null;
             for (int index = 0; index < tracks.Length; index++)

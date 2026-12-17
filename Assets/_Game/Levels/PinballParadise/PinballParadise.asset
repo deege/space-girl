@@ -17,8 +17,63 @@ MonoBehaviour:
   midBossTitle: King Bumper
   bossTitle: Lucky Sevens
   timeline: {fileID: 4900000, guid: 4877dd2a29914065a5278f33976852de, type: 3}
+  practiceCover: {fileID: 21300000, guid: b127adf0deff4512b3de6eeaa16cd4ab, type: 3}
+  musicPlaylist:
+  - {fileID: 8300000, guid: cd9305f4dee34feb867349f7f08476a0, type: 3}
+  musicLevel: 78
   practicePower: 2
+  practicePrism: 1
   scenery:
+    cameraPath: {fileID: 11400000, guid: e5c10f1aedb543a9bceb567209860c0d, type: 2}
     bossParts: {fileID: 2800000, guid: 4a00d09b1e8b4917856e39a957a58c7a, type: 3}
     bossFaces: {fileID: 2800000, guid: 986fc20c3c304d0985510006272ef3fc, type: 3}
-    landscape: {fileID: 21300000, guid: c40da541f3464d36a0a832830ea34493, type: 3}
+    landscape: {fileID: 21300000, guid: 87a417757e2a425f97d7322355fd5da2, type: 3}
+    skyDetails: {fileID: 21300000, guid: e7065bb9480a4c11b88f54f1f6c714e1, type: 3}
+    skyline: {fileID: 21300000, guid: fdd29d96ed564b6cb5b9ff73908a3e31, type: 3}
+    foreground: {fileID: 21300000, guid: 86ad16e9c904466f9769a291a547eae4, type: 3}
+    overhead: {fileID: 21300000, guid: 12664d69d0a541419bb789df25e81fe8, type: 3}
+    nearEdge: {fileID: 21300000, guid: e0fe0c798a1741f4bcdfb02cefccec54, type: 3}
+    pinFlywheel: {fileID: 21300000, guid: 697fc27406704883a8136f1225b341da, type: 3}
+    skylinePulse: 0.14
+    dropShaft: {fileID: 21300000, guid: 7f90f1f5410d490093f3fc1d34037b7d, type: 3}
+    runningLights: {fileID: 21300000, guid: 3d513a4455d14f17b9996ac5b5d7a6c5, type: 3}
+    lightingBpm: 128
+    pinParts: {fileID: 2800000, guid: 110766a6f8fb4430bb5d8857185b7055, type: 3}
+    enemyPoses: {fileID: 2800000, guid: 906d7783035e4a21ae4e0ce4a352f85b, type: 3}
+    enemyRows:
+    - enemy: PopStar
+      period: 64
+      size: {x: 97, y: 97}
+    - enemy: FlipJack
+      period: 72
+      size: {x: 123, y: 123}
+    - enemy: SlingShot
+      period: 34
+      size: {x: 102, y: 102}
+    - enemy: EightBall
+      period: 76
+      size: {x: 100, y: 100}
+    - enemy: Jackpot
+      period: 54
+      size: {x: 112, y: 112}
+    - enemy: ShortCircuit
+      period: 44
+      size: {x: 98, y: 98}
+    - enemy: Tilt
+      period: 62
+      size: {x: 113, y: 113}
+    - enemy: BallHog
+      period: 80
+      size: {x: 131, y: 131}
+    - enemy: DoubleTrouble
+      period: 60
+      size: {x: 95, y: 95}
+    - enemy: HotQuarter
+      period: 52
+      size: {x: 81, y: 81}
+    - enemy: ChromeComet
+      period: 36
+      size: {x: 107, y: 107}
+    - enemy: PinWizard
+      period: 88
+      size: {x: 162, y: 162}

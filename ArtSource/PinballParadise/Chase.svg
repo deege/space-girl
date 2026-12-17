@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="32" viewBox="0 0 1024 32" stroke-linecap="round" stroke-linejoin="round">
+<title>Pinball Paradise · Chase</title>
+<defs>
+<radialGradient id="glass" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffffed"/><stop offset="0.25" stop-color="#43ffe6"/><stop offset="0.5" stop-color="#15b8ca"/><stop offset="0.75" stop-color="#224290"/><stop offset="1" stop-color="#160e29"/></radialGradient>
+<radialGradient id="opal" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffffed"/><stop offset="0.33" stop-color="#fde37d"/><stop offset="0.67" stop-color="#e89839"/><stop offset="1" stop-color="#ae355b"/></radialGradient>
+</defs>
+<rect x="0" y="1" width="1024" height="30" rx="0" fill="#160e29" stroke="#ffaf35" stroke-width="2"/>
+<g transform="translate(16 16)">
+<g transform="scale(0.19 0.19)">
+<path d="M-57 -61L18 -61L65 0L18 61H-57L-8 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="5"/>
+<path d="M-28 -50H9L50 0L9 50H-28L13 0Z" fill="#ffaf35"/>
+</g>
+</g>
+<g transform="translate(48 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(80 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#opal)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(112 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(144 16)">
+<g transform="scale(0.19 0.19)">
+<path d="M-57 -61L18 -61L65 0L18 61H-57L-8 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="5"/>
+<path d="M-28 -50H9L50 0L9 50H-28L13 0Z" fill="#ffaf35"/>
+</g>
+</g>
+<g transform="translate(176 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(208 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#opal)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(240 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(272 16)">
+<g transform="scale(0.19 0.19)">
+<path d="M-57 -61L18 -61L65 0L18 61H-57L-8 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="5"/>
+<path d="M-28 -50H9L50 0L9 50H-28L13 0Z" fill="#ffaf35"/>
+</g>
+</g>
+<g transform="translate(304 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(336 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#opal)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(368 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(400 16)">
+<g transform="scale(0.19 0.19)">
+<path d="M-57 -61L18 -61L65 0L18 61H-57L-8 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="5"/>
+<path d="M-28 -50H9L50 0L9 50H-28L13 0Z" fill="#ffaf35"/>
+</g>
+</g>
+<g transform="translate(432 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(464 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#opal)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(496 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(528 16)">
+<g transform="scale(0.19 0.19)">
+<path d="M-57 -61L18 -61L65 0L18 61H-57L-8 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="5"/>
+<path d="M-28 -50H9L50 0L9 50H-28L13 0Z" fill="#ffaf35"/>
+</g>
+</g>
+<g transform="translate(560 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(592 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#opal)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(624 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(656 16)">
+<g transform="scale(0.19 0.19)">
+<path d="M-57 -61L18 -61L65 0L18 61H-57L-8 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="5"/>
+<path d="M-28 -50H9L50 0L9 50H-28L13 0Z" fill="#ffaf35"/>
+</g>
+</g>
+<g transform="translate(688 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(720 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#opal)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(752 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(784 16)">
+<g transform="scale(0.19 0.19)">
+<path d="M-57 -61L18 -61L65 0L18 61H-57L-8 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="5"/>
+<path d="M-28 -50H9L50 0L9 50H-28L13 0Z" fill="#ffaf35"/>
+</g>
+</g>
+<g transform="translate(816 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(848 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#opal)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(880 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(912 16)">
+<g transform="scale(0.19 0.19)">
+<path d="M-57 -61L18 -61L65 0L18 61H-57L-8 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="5"/>
+<path d="M-28 -50H9L50 0L9 50H-28L13 0Z" fill="#ffaf35"/>
+</g>
+</g>
+<g transform="translate(944 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(976 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#opal)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(1008 16)">
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="8" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-2.16" cy="-2.88" r="1.84" fill="#ffffed"/>
+</g>
+</g>
+</svg>

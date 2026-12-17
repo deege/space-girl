@@ -178,3 +178,31 @@ MonoBehaviour:
     original: {fileID: 8300000, guid: 6cc0833f956bd41959d9093c06dafa53, type: 3}
     clip: {fileID: 0}
     level: 100
+  - label: Low bumper
+    original: {fileID: 8300000, guid: b8f9170540034eab8b4b3104a9c70486, type: 3}
+    clip: {fileID: 0}
+    level: 62
+  - label: High bumper
+    original: {fileID: 8300000, guid: ca3fa1f9f5104124947e4060ea2dcd66, type: 3}
+    clip: {fileID: 0}
+    level: 60
+  - label: Rail bounce
+    original: {fileID: 8300000, guid: cb0ccb1c98174c3e8c64a3512da812cf, type: 3}
+    clip: {fileID: 0}
+    level: 52
+  - label: Flipper solenoid
+    original: {fileID: 8300000, guid: b64306fe36b74ad6ba65aa50b2b73ad8, type: 3}
+    clip: {fileID: 0}
+    level: 65
+  - label: Ball launch
+    original: {fileID: 8300000, guid: 0933fa30618a44de990d84901bca0a24, type: 3}
+    clip: {fileID: 0}
+    level: 73
+  - label: Jackpot bells
+    original: {fileID: 8300000, guid: b031751fcaac4a448da35c5169df1573, type: 3}
+    clip: {fileID: 0}
+    level: 64
+  - label: Multiball call
+    original: {fileID: 8300000, guid: a1b0cccfd91b49c98957e597396aa4be, type: 3}
+    clip: {fileID: 0}
+    level: 100

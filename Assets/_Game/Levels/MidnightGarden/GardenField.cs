@@ -436,6 +436,7 @@ namespace SpaceGirl
                 DrawBubbleVent(run.Tick - 1 - start);
             }
             float shaft = DrawDropShaft(run);
+            if (run.Pinball && pinParts[0]) DrawTable(run, musicSeconds, shaft);
             if (run.Passage != null && pressPanels[0]) DrawPressWalls(run);
             if (shaft < 1 && theme.lightingBpm > 0 && discoParts[0]) DrawFoundryLights(run);
             foreach (var flower in run.Flowers)
@@ -498,6 +499,7 @@ namespace SpaceGirl
                 {
                     DrawEnemy(mark, flower, sprite, tell);
                     if (theme.raceParts) DrawRacer(mark, flower);
+                    if (run.Pinball && pinParts[0]) DrawPinEnemy(flower);
                     DrawCityPatrol(flower, tell);
                 }
                 if (!string.IsNullOrEmpty(flower.PrismTarget))

@@ -184,7 +184,7 @@ namespace SpaceGirl
         private float DrawDropShaft(IGardenWorldView run)
         {
             if (!theme.dropShaft || run.CameraTravel is not Point cameraCenter) return 0;
-            if (theme.raceParts && run.Course.Count == 0) return 0;
+            if (theme.raceParts && run.Course.Count == 0 || theme.pinParts && !run.Pinball) return 0;
             var route = theme.cameraPath.waypoints;
             for (int i = 1; i < route.Length; i++)
             {

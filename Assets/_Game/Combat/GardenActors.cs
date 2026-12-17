@@ -53,7 +53,7 @@ namespace SpaceGirl
         public int Age { get; private set; }
         private readonly Vector2[] tail;
         public IReadOnlyList<Vector2> Tail => tail;
-        internal int Health, NextVolley, VolleyCount;
+        internal int Health, NextVolley, VolleyCount, StoredBalls;
         internal GrazePass Graze;
         internal int? LastVolleyAge;
         internal int? LastHitAge;
@@ -71,7 +71,7 @@ namespace SpaceGirl
         public int TicksSinceVolley => LastVolleyAge.HasValue ? Age - LastVolleyAge.Value : int.MaxValue;
         public bool Solar => Wave.attack == "solar-fan";
         public int Radius => Act?.Radius ?? (Wave.midBoss && Solar ? 96 : Solar ? (InSecondPhase ? 202 : 182) : Boss ? 86 :
-            Enemy == "Zeppelin" ? 47 : Enemy == "WeatherBalloon" ? 23 + Math.Min(Age / 5, 31) :
+            Enemy == "PinWizard" ? 41 : Enemy == "Zeppelin" ? 47 : Enemy == "WeatherBalloon" ? 23 + Math.Min(Age / 5, 31) :
             Enemy == "GardenEel" ? 17 : Enemy == "SeaCucumber" ? 21 : Rooted ? 34 : 22);
         public int WarningTicks { get; internal set; } = 30;
         public int Bank => VolleyCount % 2 == 0 ? -1 : 1;
@@ -395,7 +395,8 @@ namespace SpaceGirl
         }
     }
 
-    internal enum Cue { Fire, Bomb, Volley, Impact, Burst, Hurt, Power, Land, Terrain, PrismCycle, PrismRelease, Rescue, Section, BossPhase, Graze, Record, MidBossEnter, BossEnter, Double, Triple, MaxGroove, GrooveBreak, Extend, Warning, Defeat }
+    internal enum Cue { Fire, Bomb, Volley, Impact, Burst, Hurt, Power, Land, Terrain, PrismCycle, PrismRelease, Rescue, Section, BossPhase, Graze, Record, MidBossEnter, BossEnter, Double, Triple, MaxGroove, GrooveBreak, Extend, Warning, Defeat,
+        PinLow, PinHigh, PinRail, Flipper, Plunger, Jackpot, Multiball }
     internal readonly struct GardenEvent
     {
         internal readonly Cue Cue;

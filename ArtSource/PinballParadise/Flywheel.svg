@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" stroke-linecap="round" stroke-linejoin="round">
+<title>Pinball Paradise · Flywheel</title>
+<defs>
+<linearGradient id="electrum" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.2" stop-color="#ffca49"/><stop offset="0.4" stop-color="#b74616"/><stop offset="0.6" stop-color="#ffe590"/><stop offset="0.8" stop-color="#e58b18"/><stop offset="1" stop-color="#812434"/></linearGradient>
+<linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffed"/><stop offset="0.17" stop-color="#bbf5ff"/><stop offset="0.33" stop-color="#6278a3"/><stop offset="0.5" stop-color="#291749"/><stop offset="0.67" stop-color="#f8f9ee"/><stop offset="0.83" stop-color="#7d9dad"/><stop offset="1" stop-color="#334678"/></linearGradient>
+<radialGradient id="glass" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffffed"/><stop offset="0.25" stop-color="#43ffe6"/><stop offset="0.5" stop-color="#15b8ca"/><stop offset="0.75" stop-color="#224290"/><stop offset="1" stop-color="#160e29"/></radialGradient>
+<linearGradient id="cherry" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffbf57"/><stop offset="0.33" stop-color="#ff2523"/><stop offset="0.67" stop-color="#bc002c"/><stop offset="1" stop-color="#59082b"/></linearGradient>
+<radialGradient id="bloom" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffffff"/><stop offset="0.33" stop-color="#ffe9b4"/><stop offset="0.67" stop-color="#ff9743"/><stop offset="1" stop-color="#bd1e32"/></radialGradient>
+<linearGradient id="nickel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#695483"/><stop offset="0.14" stop-color="#def1ea"/><stop offset="0.29" stop-color="#8dadbe"/><stop offset="0.43" stop-color="#28244f"/><stop offset="0.57" stop-color="#190d28"/><stop offset="0.71" stop-color="#9a617a"/><stop offset="0.86" stop-color="#fff7cc"/><stop offset="1" stop-color="#935472"/></linearGradient>
+</defs>
+<g transform="translate(160 160)">
+<g transform="rotate(0)">
+<g transform="translate(0 0)">
+<rect x="-14" y="-146" width="28" height="44" rx="3" fill="url(#nickel)" stroke="#160e29" stroke-width="4"/>
+</g>
+</g>
+<g transform="rotate(18)">
+<g transform="translate(0 0)">
+<rect x="-14" y="-146" width="28" height="44" rx="3" fill="url(#nickel)" stroke="#160e29" stroke-width="4"/>
+</g>
+</g>
+<g transform="rotate(36)">
+<g transform="translate(0 0)">
+<rect x="-14" y="-146" width="28" height="44" rx="3" fill="url(#nickel)" stroke="#160e29" stroke-width="4"/>
+</g>
+</g>
+<g transform="rotate(54)">
+<g transform="translate(0 0)">
+<rect x="-14" y="-146" width="28" height="44" rx="3" fill="url(#nickel)" stroke="#160e29" stroke-width="4"/>
+</g>
+</g>
+<g transform="rotate(72)">
+<g transform="translate(0 0)">
+<rect x="-14" y="-146" width="28" height="44" rx="3" fill="url(#nickel)" stroke="#160e29" stroke-width="4"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 0)">
+<rect x="-14" y="-146" width="28" height="44" rx="3" fill="url(#nickel)" stroke="#160e29" stroke-width="4"/>
+</g>
+</g>
+<g transform="rotate(108)">
+<g transform="translate(0 0)">
+<rect x="-14" y="-146" width="28" height="44" rx="3" fill="url(#nickel)" stroke="#160e29" stroke-width="4"/>
+</g>
+</g>
+<g transform="rotate(126)">
+<g transform="translate(0 0)">
+<rect x="-14" y="-146" width="28" height="44" rx="3" fill="url(#nickel)" stroke="#160e29" stroke-width="4"/>
+</g>
+</g>
+<g transform="rotate(144)">
+<g transform="translate(0 0)">
+<rect x="-14" y="-146" width="28" height="44" rx="3" fill="url(#nickel)" stroke="#160e29" stroke-width="4"/>
+</g>
+</g>
+<g transform="rotate(162)">
+<g transform="translate(0 0)">
+<rect x="-14" y="-146" width="28" height="44" rx="3" fill="url(#nickel)" stroke="#160e29" stroke-width="4"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 0)">
+<rect x="-14" y="-146" width="28" height="44" rx="3" fill="url(#nickel)" stroke="#160e29" stroke-width="4"/>
+</g>
+</g>
+<g transform="rotate(198)">
+<g transform="translate(0 0)">
+<rect x="-14" y="-146" width="28" height="44" rx="3" fill="url(#nickel)" stroke="#160e29" stroke-width="4"/>
+</g>
+</g>
+<g transform="rotate(216)">
+<g transform="translate(0 0)">
+<rect x="-14" y="-146" width="28" height="44" rx="3" fill="url(#nickel)" stroke="#160e29" stroke-width="4"/>
+</g>
+</g>
+<g transform="rotate(234)">
+<g transform="translate(0 0)">
+<rect x="-14" y="-146" width="28" height="44" rx="3" fill="url(#nickel)" stroke="#160e29" stroke-width="4"/>
+</g>
+</g>
+<g transform="rotate(252)">
+<g transform="translate(0 0)">
+<rect x="-14" y="-146" width="28" height="44" rx="3" fill="url(#nickel)" stroke="#160e29" stroke-width="4"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 0)">
+<rect x="-14" y="-146" width="28" height="44" rx="3" fill="url(#nickel)" stroke="#160e29" stroke-width="4"/>
+</g>
+</g>
+<g transform="rotate(288)">
+<g transform="translate(0 0)">
+<rect x="-14" y="-146" width="28" height="44" rx="3" fill="url(#nickel)" stroke="#160e29" stroke-width="4"/>
+</g>
+</g>
+<g transform="rotate(306)">
+<g transform="translate(0 0)">
+<rect x="-14" y="-146" width="28" height="44" rx="3" fill="url(#nickel)" stroke="#160e29" stroke-width="4"/>
+</g>
+</g>
+<g transform="rotate(324)">
+<g transform="translate(0 0)">
+<rect x="-14" y="-146" width="28" height="44" rx="3" fill="url(#nickel)" stroke="#160e29" stroke-width="4"/>
+</g>
+</g>
+<g transform="rotate(342)">
+<g transform="translate(0 0)">
+<rect x="-14" y="-146" width="28" height="44" rx="3" fill="url(#nickel)" stroke="#160e29" stroke-width="4"/>
+</g>
+</g>
+<circle cx="0" cy="0" r="128" fill="url(#chrome)" stroke="#160e29" stroke-width="5"/>
+<circle cx="0" cy="0" r="118" fill="#160b22" stroke="#ffaf35" stroke-width="4"/>
+<circle cx="0" cy="0" r="96" fill="none" stroke="url(#electrum)" stroke-width="6"/>
+<g transform="rotate(0)">
+<g transform="translate(0 0)">
+<path d="M-8 -106L10 -107L18 -20H-14Z" fill="url(#nickel)" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(0 -112)">
+<circle cx="0" cy="0" r="7" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-1.89" cy="-2.52" r="1.61" fill="#ffffed"/>
+</g>
+</g>
+</g>
+<g transform="rotate(36)">
+<g transform="translate(0 0)">
+<path d="M-8 -106L10 -107L18 -20H-14Z" fill="url(#nickel)" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(0 -112)">
+<circle cx="0" cy="0" r="7" fill="url(#bloom)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-1.89" cy="-2.52" r="1.61" fill="#ffffed"/>
+</g>
+</g>
+</g>
+<g transform="rotate(72)">
+<g transform="translate(0 0)">
+<path d="M-8 -106L10 -107L18 -20H-14Z" fill="url(#nickel)" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(0 -112)">
+<circle cx="0" cy="0" r="7" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-1.89" cy="-2.52" r="1.61" fill="#ffffed"/>
+</g>
+</g>
+</g>
+<g transform="rotate(108)">
+<g transform="translate(0 0)">
+<path d="M-8 -106L10 -107L18 -20H-14Z" fill="url(#nickel)" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(0 -112)">
+<circle cx="0" cy="0" r="7" fill="url(#bloom)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-1.89" cy="-2.52" r="1.61" fill="#ffffed"/>
+</g>
+</g>
+</g>
+<g transform="rotate(144)">
+<g transform="translate(0 0)">
+<path d="M-8 -106L10 -107L18 -20H-14Z" fill="url(#nickel)" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(0 -112)">
+<circle cx="0" cy="0" r="7" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-1.89" cy="-2.52" r="1.61" fill="#ffffed"/>
+</g>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 0)">
+<path d="M-8 -106L10 -107L18 -20H-14Z" fill="url(#nickel)" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(0 -112)">
+<circle cx="0" cy="0" r="7" fill="url(#bloom)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-1.89" cy="-2.52" r="1.61" fill="#ffffed"/>
+</g>
+</g>
+</g>
+<g transform="rotate(216)">
+<g transform="translate(0 0)">
+<path d="M-8 -106L10 -107L18 -20H-14Z" fill="url(#nickel)" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(0 -112)">
+<circle cx="0" cy="0" r="7" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-1.89" cy="-2.52" r="1.61" fill="#ffffed"/>
+</g>
+</g>
+</g>
+<g transform="rotate(252)">
+<g transform="translate(0 0)">
+<path d="M-8 -106L10 -107L18 -20H-14Z" fill="url(#nickel)" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(0 -112)">
+<circle cx="0" cy="0" r="7" fill="url(#bloom)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-1.89" cy="-2.52" r="1.61" fill="#ffffed"/>
+</g>
+</g>
+</g>
+<g transform="rotate(288)">
+<g transform="translate(0 0)">
+<path d="M-8 -106L10 -107L18 -20H-14Z" fill="url(#nickel)" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(0 -112)">
+<circle cx="0" cy="0" r="7" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-1.89" cy="-2.52" r="1.61" fill="#ffffed"/>
+</g>
+</g>
+</g>
+<g transform="rotate(324)">
+<g transform="translate(0 0)">
+<path d="M-8 -106L10 -107L18 -20H-14Z" fill="url(#nickel)" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(0 -112)">
+<circle cx="0" cy="0" r="7" fill="url(#bloom)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-1.89" cy="-2.52" r="1.61" fill="#ffffed"/>
+</g>
+</g>
+</g>
+<circle cx="0" cy="0" r="46" fill="url(#cherry)" stroke="#160b22" stroke-width="5"/>
+<circle cx="0" cy="0" r="39" fill="url(#nickel)" stroke="#ffefc5" stroke-width="4"/>
+<circle cx="0" cy="0" r="18" fill="#160e29" stroke="#160b22" stroke-width="4"/>
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="14" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-3.78" cy="-5.04" r="3.22" fill="#ffffed"/>
+</g>
+</g>
+</svg>

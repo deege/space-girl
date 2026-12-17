@@ -1,4 +1,4 @@
-# Six-stage campaign playtest
+# Seven-stage campaign playtest
 
 Open `Assets/_Game/Boot/Boot.unity` in Unity 6000.7.0f1 and press Play. For the macOS development player, use **Space Girl → Build macOS Playtest**. It writes `Builds/TwoStageCampaign/Space Girl.app` and reports build size in the Console.
 
@@ -82,6 +82,7 @@ Ground and island plants show their seed before firing, then recoil as the petal
 | The Great Balloon Race | Balloon Bandits, wingmen, stunt aircraft and kites | Weather balloons split and Zeppelins launch planes | 3:40 | 97.1 | 91.9 |
 | The Sky Is an Ocean | Fish schools, crustaceans, sharks, eels and sea cucumbers | Electric Eels and Velvet Jellies aim weaving pairs across your flight path | 3:52 | 172.2 | 94.9 |
 | The Electric City | Arc Cicadas, street traffic, electrical gear and disco dancers | Neon Bats, Mirror Balls and Vinyl Wheels bank shots off the top and bottom once | 3:59 | 97.2 | 97.2 |
+| Pinball Paradise | Pop Star, Flip Jack, Sling Shot, Eight Ball, Jackpot, Short Circuit, Tilt, Ball Hog, Double Trouble, Hot Quarter, Chrome Comet and Pin Wizard | Pin Wizards launch two orbiting balls in opposite directions | 4:00 | 209.8 | 122.5 |
 | Inside the Prism | Splinter Wasp | Mirror Spiders spin six shots outward, then release them in straight lines | 4:08 | 125.6 | 125.6 |
 
 During longer gaps between dodges, watch for a lone attacker arriving high or low. It aims at your position one second after entry on Normal and repeats the shot along the same line 0.4 seconds later. Shift lanes and let both shots pass before returning.
@@ -108,7 +109,7 @@ Each defeat, safe graze and record pickup adds one step to Groove. The next awar
 
 Earn a heart at 100,000, 250,000, 450,000, 700,000 and 1,000,000 points. Each later gap grows by another 50,000. At full health, Easy banks every extra heart, Normal banks one and Hard banks none. The heart counter shows the reserve when one is available. [Sound effects](SoundEffects.md) lists the individual cues.
 
-For a ranked one-credit clear, finish all six stages without retrying. You may spend earned hearts and quit between stages. Once you start a saved stage, loading that entrance again counts as a retry.
+For a ranked one-credit clear, finish all seven stages without retrying. You may spend earned hearts and quit between stages. Once you start a saved stage, loading that entrance again counts as a retry.
 
 ## From Garden to Chrome Canyon
 
@@ -191,6 +192,18 @@ Run `python3 -B ArtSource/ElectricCity/city_poses.py` on macOS after editing the
 
 In **Last Tram Home**, fly into the rooftop kitten’s bubble to rescue it. In **Blackout Arcade**, shoot the courier on the center lane and collect the black Prism with the rainbow rim. Its color is fixed. When the switchbanks fill the screen with shots, press Prism Release. Spectrum Break removes visible hostile bullets and awards 10 points per bullet. The HUD shows the points you actually earned. The Switchmaster brings its second bank of coils online at half health. At the **Live Grid**, move away from the dashed paths before the Grid Conductor energizes the lightning.
 
+## Pinball Paradise
+
+The starfield, illustrated backglass, wire ramps, score reels and lower apron scroll at five speeds. The brass wheels behind the wire ramps turn in opposite directions. These layers are decorative. The bright running lights mark the edges of the playable lanes on climbs and dives.
+
+Watch for winding strings of Hot Quarters and diving Chrome Comets. A Pin Wizard spins two balls around his hat before launching them high and low. Ball Hogs pull loose pinballs in and spit them back in a spread.
+
+Shoot a steel ball to turn its rim turquoise. It flies back toward the enemy for 2¼ seconds and can hit one regular attacker. Aim just above or below its center to change the return angle. Shoot all three drop targets in a bank for a 500-point finish before Groove.
+
+Bumpers shove you aside. Watch the warning lights before a flipper swings and dodge the striped spinners. Magnets draw you in before they push you away. Follow the running lights through the diagonal lanes.
+
+King Bumper appears at 1:50. At 2:55 the table dims for **Multiball**. On each of four calls, five balls fan out on Easy, six on Normal and seven on Hard. The gold rings shrink for 1.4 seconds while the balls are safe. Shoot or dodge them as they break formation. Lucky Sevens takes over the table at 4:00.
+
 ## Inside the Prism
 
 The Cut Door, Mirror Gallery and Blind Iris bring back the five Prism colors before the Heart of the Prism. Corona fires paired diamonds during Double Exposure. During the finale the Hollow Sun rises as a pyramid and splits the light into seven rays. Track the moving gap while dodging the aimed shots. Editable art lives in `ArtSource/InsideThePrism/`.
@@ -229,8 +242,8 @@ Open **Main Menu → Arcade** to play a lesson, review local results or start a 
 - **Flight School** uses live controls for steering, fire, bombs, Prism cycling and release, grazing and vinyl. Press Pause to skip. Replay it at any time.
 - **Records** shows stage bests and the top five one-credit campaign clears for each difficulty. Choose **Next Difficulty** to switch tables. Achievements cover the Garden, Ocean, campaign finish, 1CC and Perfect Album. Old clears still count toward achievements. Ranked scores require a verified no-retry finish.
 - **Score Attack** offers the same reached stages as Practice. Pick a stage, heroine and difficulty. Check the table before starting a single attempt.
-- **Boss Revue** opens all twenty encounters as individual practices. Choose a side, stage, opponent, heroine and difficulty. Everyone starts at Power 1 with three hearts. The four future stages have dedicated arena artwork and use the menu music while their full routes and songs are pending.
-- **Boss Rush** opens after a campaign clear. Fight Solar Bloom, the Switchyard Warden, Baron Bellows, Madame Inkwell, the Grid Conductor and the Hollow Sun in order. Health, Groove and score carry across all six fights.
+- **Boss Revue** opens all twenty encounters as individual practices. Choose a side, stage, opponent, heroine and difficulty. Everyone starts at Power 1 with three hearts. The three future stages have dedicated arena artwork and use the menu music while their full routes and songs are pending.
+- **Boss Rush** opens after a campaign clear. Fight Solar Bloom, the Switchyard Warden, Baron Bellows, Madame Inkwell, the Grid Conductor, Lucky Sevens and the Hollow Sun in order. Health, Groove and score carry across all seven fights.
 
 Each challenge starts with three hearts, Power 1, no kittens and no Prism charges. Finishing or losing posts the score. **Restart Attempt** always starts over, including from the first boss in Boss Rush. Abandoning an active attempt from Pause posts nothing. The top five scores per mode and difficulty live in `Arcade.es3`, with a separate Score Attack table for each stage.
 
@@ -242,11 +255,11 @@ In the Unity Editor and development builds, all levels are available in Practice
 
 Open **Main Menu → Practice** and move left or right to browse level albums. When the record slides out, you’ll hear up to six seconds of the first assigned track. Moving away or leaving the album row fades the preview out. Select a cover, pick your heroine’s record, then choose **Easy**, **Normal**, or **Hard**. A level unlocks on its first campaign visit, including arrival through Continue. Unlocks persist after quitting or finishing the campaign. A fresh profile opens its first level by choosing Play. Older checkpoints recover the preceding stages. For campaigns completed before unlock tracking, revisit each level once if the checkpoint has already been cleared.
 
-Every attempt starts with zero score, three hearts, and no kittens. Midnight Garden starts at Power 1. The other levels start at Power 2 with one charge. Canyon grants cyan, Ocean and Inside the Prism grant violet, and Balloon Race and City grant amber. The difficulty menu previews the effect for your chosen record. Normal uses campaign attack timings. Easy makes the intervals between enemy volleys 25% longer, and Hard makes them 20% shorter. Retry restores the same kit and difficulty. Results show the current attempt and offer **Practice Levels** to choose another.
+Every attempt starts with zero score, three hearts, and no kittens. Midnight Garden starts at Power 1. The other levels start at Power 2 with one charge. Canyon grants cyan, Ocean and Inside the Prism grant violet, and Balloon Race, City and Pinball grant amber. The difficulty menu previews the effect for your chosen record. Normal uses campaign attack timings. Easy makes the intervals between enemy volleys 25% longer, and Hard makes them 20% shorter. Retry restores the same kit and difficulty. Results show the current attempt and offer **Practice Levels** to choose another.
 
 ## Quit at a stage boundary
 
-Clearing Midnight Garden writes the next stage entrance before the Garden results appear. Once the screen says **Checkpoint saved**, choose **Quit Game** or close the player. Relaunch and choose **Continue** to start Chrome Canyon with the same heroine and previous score, hearts, Power, Prism type, charge count and surviving kittens. Clearing Chrome Canyon saves The Great Balloon Race, beating Baron Bellows saves The Sky Is an Ocean, clearing the Ocean saves The Electric City, and clearing the City saves Inside the Prism. Retry uses that same entrance. A fresh Play run keeps the previous checkpoint until it earns a new one. Clearing the final stage removes the checkpoint. Short Garden, Prism Test and the scenery tour use separate development routes.
+Clearing Midnight Garden writes the next stage entrance before the Garden results appear. Once the screen says **Checkpoint saved**, choose **Quit Game** or close the player. Relaunch and choose **Continue** to start Chrome Canyon with the same heroine and previous score, hearts, Power, Prism type, charge count and surviving kittens. Clearing Chrome Canyon saves The Great Balloon Race, beating Baron Bellows saves The Sky Is an Ocean, and clearing the Ocean saves The Electric City. Clearing the City saves Pinball Paradise. Beat Lucky Sevens to save Inside the Prism. Retry uses that same entrance. A fresh Play run keeps the previous checkpoint until it earns a new one. Clearing the final stage removes the checkpoint. Short Garden, Prism Test and the scenery tour use separate development routes.
 
 The desktop profile keeps its current checkpoint and local Campaign clear history in `Campaign.es3`. The first live Campaign clear of Midnight Garden awards First Light on its results screen. Stage retries share the same run ID and each stage keeps its first recorded clear. Play starts a new run ID. Start a fresh Campaign to earn local records if your checkpoint predates run IDs. A development player can use `SPACE_GIRL_SAVE_DIRECTORY` for a scratch profile. Replays without an explicit scratch directory use the `Replay` subfolder.
 
@@ -258,11 +271,11 @@ See [Art and stage handoff](ArtAndStageHandoff.md) for how to supply art, level 
 
 1. Import your track into `Assets/_Game/Levels/<stage>/`. Select the matching Campaign Stage asset, for example [ElectricCity.asset](../Assets/_Game/Levels/ElectricCity/ElectricCity.asset).
 2. In **Music Playlist**, replace the track in slot 0 with your clip. Add and reorder slots for multiple tracks. Level entry and retry start the first clip. The list skips empty slots and loops. Clear all slots for silence.
-3. In stages 2–5, set **Scenery → Lighting Bpm** to the song’s tempo. The disco lights follow the stage clock. Zero turns the light show off. **Skyline Pulse** uses the audio playback position and stays steady with **Reduce Flashes**. When changing the City song, clear **Skyline Beat Times** to use the new tempo or supply playback times every 32 beats for a track with tempo changes. Enemy timing is independent of the music.
+3. In stages 2–6, set **Scenery → Lighting Bpm** to the song’s tempo. The disco lights follow the stage clock. Zero turns the light show off. **Skyline Pulse** uses the audio playback position and stays steady with **Reduce Flashes**. When changing the City song, clear **Skyline Beat Times** to use the new tempo or supply playback times every 32 beats for a track with tempo changes. Enemy timing is independent of the music.
 
 4. Assign **Boss Music** for a single looping track from the moment the boss enters. Leave it empty to keep the playlist playing. Pause and results lower the mix. Retry starts the opening track again. Practice previews always use the stage playlist. Put a theme shared between stages in `Assets/_Game/Audio/` so the demo audit can include it without pulling in another stage.
 
-For new music, use a clean loop without trailing silence. The chart above gives the target length to the boss for each stage. Ocean uses the 5:59 version of *The Sky Is an Ocean* with lighting set to 136 BPM. The 4:00 version of *The Electric City* uses 130.3 BPM and measured beat times for the skyline. Inside the Prism still needs about 4:08 of music before that transition. Boss fights vary in length, so the theme must loop until results or retry.
+For new music, use a clean loop without trailing silence. The chart above gives the target length to the boss for each stage. Ocean uses the 5:59 version of *The Sky Is an Ocean* with lighting set to 136 BPM. The 4:00 version of *The Electric City* uses 130.3 BPM and measured beat times for the skyline. The four-minute Pinball Paradise theme drives the cabinet lights at 128 BPM. Inside the Prism still needs about 4:08 of music before that transition. Boss fights vary in length, so the theme must loop until results or retry.
 
 ### Edit stage art
 
@@ -275,6 +288,7 @@ The campaign palettes use the following reference colors. Keep the pilot, HUD, p
 | The Great Balloon Race | Sunset Grandstand | `#38225e` | `#995691` | `#231751` | `#ff3139` and `#ffca49` | `#43ffe6` |
 | The Sky Is an Ocean | Daybreak | `#136794` | `#52aece` | `#96dfdc` | `#ff6047` and `#5e32b9` | `#fff6ae` |
 | The Electric City | Neon Boulevard | `#100824` | `#391271` | `#9761f2` | `#29ffd7` and `#ffa72d` | `#ffff89` |
+| Pinball Paradise | Burgundy Backglass | `#260f2d` | `#5e112e` | `#f4aa37` | `#ef304c` and `#43ffe6` | `#ffefc5` |
 | Inside the Prism | Ruby Glass | `#230c1d` | `#86163b` | `#cb4164` | `#64fff1` and `#fadd5b` | `#fffaff` |
 
 The stage folders under `ArtSource/` contain editable SVGs. Export the runtime PNGs to the matching `Assets/_Game/Levels/<stage>/Art/` folder. The Garden uses five continuous SVG panoramas, a separate night sky and scrolling ribbon layers. The section masters and combat icons live under `ArtSource/MidnightGarden/`. Export each panorama with `swift ArtSource/MidnightGarden/export_svg.swift --panorama source.svg Section.png` to produce numbered 640 × 540 panels.
@@ -336,7 +350,7 @@ In Test Runner, run the **SpaceGirl.EditorTests** Edit Mode assembly. Replay tes
 
 For desktop review, launch the development player at 1280 × 800. Check short taps, reversals and diagonal flight on a physical controller. Hold each weapon, collect Power, pause, return to the menu and play again. Hold 0 during flight and check for one capture. At ultrawide resolution the combat area should keep the same proportions and the HUD should remain inside it. Record hardware, build size and any timing or readability issues with the playtest.
 
-To repeat the recorded six-stage flight on macOS, run this command from the project root after building. Press Enter on **Play** and again on **Next Level**. The development player replays movement and weapons through the same input contract used for live flight. Launch the app normally for manual control.
+To repeat the recorded seven-stage flight on macOS, run this command from the project root after building. Press Enter on **Play** and again on **Next Level**. The development player replays movement and weapons through the same input contract used for live flight. Launch the app normally for manual control.
 
 ```sh
 open -n 'Builds/TwoStageCampaign/Space Girl.app' --args -screen-width 1280 -screen-height 800 -screen-fullscreen 0 -sg-replay "$PWD/Tools/Playtests/Campaign.json"

@@ -11,6 +11,7 @@ namespace SpaceGirl
         public int seed, campaignSlot;
         public Wave[] waves;
         public RaceObstacle[] course;
+        public PinFixture[] table;
         public GardenPatrol[] patrols;
         public GardenIslandData[] islands;
         public int[] bubbleVentTicks;
@@ -77,7 +78,7 @@ namespace SpaceGirl
                     // Fire the weave on approach, before the dive crosses the pilot's firing lane.
                     health = enemy == Tape || attack is "bass-ring" or "playback" ? 24 : 12,
                     firstVolley = attack is "lane-change" or "playback" ? 150 : enemy == Vinyl ? 48 : 95,
-                    repeat = enemy is Tape or Vinyl || attack is "lane-change" or "arc-link" or "bass-ring" or "playback"
+                    repeat = enemy is Tape or Vinyl || attack is "lane-change" or "arc-link" or "bass-ring" or "playback" or "pin-pass"
                         ? 0 : attack == "pollen" ? 115 : 155,
                     lifetime = int.MaxValue
                 };

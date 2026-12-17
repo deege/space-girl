@@ -29,6 +29,7 @@ namespace SpaceGirl
             }
             if (!enemySheet) return;
             if (theme.raceParts) SliceStrip(theme.raceParts, raceParts);
+            if (theme.pinParts) SliceStrip(theme.pinParts, pinParts);
             if (theme.generators)
             {
                 machineParts = new Sprite[theme.generators.width / theme.generators.height];
@@ -128,6 +129,8 @@ namespace SpaceGirl
             foreach (var loop in enemyLoops.Values)
                 foreach (var frame in loop.frames) Object.Destroy(frame);
             enemyLoops.Clear();
+            foreach (var part in pinParts) Object.Destroy(part);
+            System.Array.Clear(pinParts, 0, pinParts.Length);
             foreach (var part in raceParts) Object.Destroy(part);
             System.Array.Clear(raceParts, 0, raceParts.Length);
             foreach (var part in gardenParts) Object.Destroy(part);
