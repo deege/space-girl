@@ -311,7 +311,7 @@ namespace SpaceGirl.Tests
             var authored = stage.bossMusic;
             int playlistLevel = stage.musicLevel, bossLevel = stage.bossLevel;
             var data = stage.Load();
-            var boss = data.waves.Single(w => w.enemy == "SolarBloom");
+            var boss = data.waves.Single(w => w.boss);
             boss.tick = 60;
             boss.health = 240;
             var early = new TextAsset(JsonUtility.ToJson(new GardenStageData { waves = new[] { boss }, sections = data.sections }));

@@ -1,16 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="260" height="180" viewBox="0 0 130 90" stroke="#201329" stroke-width="4" stroke-linejoin="round">
 <title>Boiler Train · airborne switch engine with a working coupling rod</title>
-<g id="exhaust"><path fill="#78eaff" d="M111 41L126 47L110 51L123 60L102 61Z"/></g>
-<g id="stack"><path fill="#fff1b0" d="M38 26Q23 19 36 12Q36 3 49 9Q68 2 66 15L51 19Z" stroke-width="3"/></g>
+<g id="exhaust"><path fill="url(#BoilerTrain-iron)" d="M111 41L126 47L110 51L123 60L102 61Z"/></g>
+<g id="stack"><path fill="#FFF9CF" d="M38 26Q23 19 36 12Q36 3 49 9Q68 2 66 15L51 19Z" stroke-width="3"/></g>
 <g id="boiler">
- <path fill="#e8552b" d="M36 44L26 21H55L49 44ZM76 22H109V67H76Z"/>
- <path fill="#64f7ff" d="M82 26H100V44H82Z"/>
- <path fill="#ffe765" d="M68 14H112L118 22H68Z"/>
- <path fill="#ff8645" d="M25 38H78V67H18V46Z"/><path fill="#3f4861" d="M40 37H70V66H40Z"/>
- <path d="M47 39V62M61 39V62" stroke="#ffd25b" stroke-width="6"/>
- <path fill="#ffdb49" d="M16 58H112V69H6Z"/><path fill="#f8452d" d="M8 68H35V78H5Z"/>
- <circle cx="23" cy="47" r="11" fill="#fffad8"/><path d="M9 41L32 34" stroke-width="6"/>
+ <path fill="url(#BoilerTrain-gold)" d="M36 44L26 21H55L49 44ZM76 22H109V67H76Z"/>
+ <path fill="url(#BoilerTrain-iron)" d="M82 26H100V44H82Z"/>
+ <path fill="url(#BoilerTrain-gold)" d="M68 14H112L118 22H68Z"/>
+ <path fill="url(#BoilerTrain-gold)" d="M25 38H78V67H18V46Z"/><path fill="url(#BoilerTrain-iron)" d="M40 37H70V66H40Z"/>
+ <path d="M47 39V62M61 39V62" stroke="#FFCE4E" stroke-width="6"/>
+ <path fill="url(#BoilerTrain-gold)" d="M16 58H112V69H6Z"/><path fill="url(#BoilerTrain-gold)" d="M8 68H35V78H5Z"/>
+ <circle cx="23" cy="47" r="11" fill="#FFF9CF"/><path d="M9 41L32 34" stroke-width="6"/>
 </g>
-<g id="wheels"><circle cx="43" cy="68" r="13" fill="#ffd34b"/><circle cx="84" cy="68" r="16" fill="#ffa132"/><circle cx="84" cy="68" r="9" fill="#444660"/></g>
-<g id="rod"><path d="M42 68H84" stroke-width="10" stroke-linecap="round"/><path d="M42 68H84" stroke="#b2f9f8" stroke-linecap="round" stroke-width="5"/></g>
+<g id="wheels"><circle cx="43" cy="68" r="13" fill="url(#BoilerTrain-gold)"/><circle cx="84" cy="68" r="16" fill="url(#BoilerTrain-gold)"/><circle cx="84" cy="68" r="9" fill="url(#BoilerTrain-iron)"/></g>
+<g id="rod"><path d="M42 68H84" stroke-width="10" stroke-linecap="round"/><path d="M42 68H84" stroke="#FFF9CF" stroke-linecap="round" stroke-width="5"/></g>
+<g stroke="none" id="BoilerTrain-detail">
+<path d="M84 28H94L84 41Z" fill="#ffefc5"/>
+<path d="M30 26H50M35 32H48" fill="none" stroke="#160e29" stroke-width="2.3"/>
+<circle cx="35" cy="41" r="2.35" fill="#ffaf35" stroke="#160e29" stroke-width="1.5"/>
+<circle cx="34.34" cy="40.2" r="0.63" fill="#ffffed"/>
+<circle cx="44" cy="41" r="2.35" fill="#ffaf35" stroke="#160e29" stroke-width="1.5"/>
+<circle cx="43.34" cy="40.2" r="0.63" fill="#ffffed"/>
+<circle cx="53" cy="41" r="2.35" fill="#ffaf35" stroke="#160e29" stroke-width="1.5"/>
+<circle cx="52.34" cy="40.2" r="0.63" fill="#ffffed"/>
+<circle cx="62" cy="41" r="2.35" fill="#ffaf35" stroke="#160e29" stroke-width="1.5"/>
+<circle cx="61.34" cy="40.2" r="0.63" fill="#ffffed"/>
+</g>
+<defs id="BoilerTrain-inks">
+<linearGradient id="BoilerTrain-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffed"/><stop offset="0.25" stop-color="#4ae3ee"/><stop offset="0.5" stop-color="#087994"/><stop offset="0.75" stop-color="#7deffa"/><stop offset="1" stop-color="#17558a"/></linearGradient>
+<linearGradient id="BoilerTrain-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
+</defs>
 </svg>

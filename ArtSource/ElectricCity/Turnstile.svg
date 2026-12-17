@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="60" viewBox="0 0 300 60" stroke="#100e24" stroke-width="4" stroke-linejoin="round">
+<title>Midnight Line · locked turnstile</title>
+<rect x="2" y="18" width="296" height="24" rx="12" fill="#ffd13d"/>
+<path d="M23 23H277M23 37H277" stroke="#fff8c4" stroke-width="2"/>
+<path d="M27 20L39 40M47 20L59 40M67 20L79 40M87 20L99 40M107 20L119 40M181 20L193 40M201 20L213 40M221 20L233 40M241 20L253 40M261 20L273 40" stroke-width="10"/>
+<g fill="#fffcd5" stroke="#f55219">
+ <circle cx="13" cy="30" r="8"/><circle cx="287" cy="30" r="8"/>
+</g>
+<circle cx="150" cy="30" r="28" fill="#e8faff"/>
+<circle cx="150" cy="30" r="22" fill="#13213a" stroke="#32d8ee"/>
+<path d="M142 29V23A8 8 0 0 1 158 23V29" fill="none" stroke="#fffad3" stroke-width="5"/>
+<rect x="137" y="26" width="26" height="17" rx="3" fill="#ffd33c" stroke="none"/>
+<path d="M150 31V38"/>
+</svg>

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5307fb1fadee4fc4a9e9512fd84ec2dc, type: 3}
+  m_Name: SaturnDisco
+  m_EditorClassIdentifier:
+  stageId: saturn-disco
+  title: Saturn’s Roller Disco
+  midBossTitle: Rocket Skate
+  bossTitle: Saturn Ascendant
+  timeline: {fileID: 4900000, guid: c26b54c778924e1d8236191f5de7085a, type: 3}
+  practicePower: 2
+  scenery:
+    bossParts: {fileID: 2800000, guid: c65e47a9931a41e3bd0ba936a095650b, type: 3}
+    bossFaces: {fileID: 2800000, guid: ff0e772a1b6a477c80fa59d635c66fa2, type: 3}
+    landscape: {fileID: 21300000, guid: 29be0bcb80984f9f84d7969fffa80269, type: 3}

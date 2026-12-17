@@ -7,7 +7,7 @@
     <path d="M43 84l-4 1m7-19l5 1m4-17l-4 1" stroke="#974960"/>
   </g>
   <g id="head">
-    <path d="M23 40Q17 28 30 20Q48 10 58 28L56 44Q35 54 23 40Z" fill="#ffac47"/>
+    <path d="M23 40Q17 28 30 20Q48 10 58 28L56 44Q35 54 23 40Z" fill="url(#GardenEel-honey)"/>
     <path d="M24 35Q35 31 49 41Q37 53 24 39Z" fill="#fff4bc" stroke="none"/>
     <circle cx="34" cy="25" r="10" fill="#fffbe0"/>
     <circle cx="31" cy="26" r="4.5" fill="#251635" stroke="none"/>
@@ -15,4 +15,14 @@
   </g>
   <path d="M9 96Q26 85 37 94L41 97Q51 86 73 93L77 101 55 105 27 106 6 102Z" fill="#ef9c82"/>
   <path d="M18 98l7-2m25 3l9-3" stroke="#ffe8a5"/>
+<g stroke="none" id="GardenEel-detail">
+<circle cx="32" cy="99" r="1.9" fill="#ffefc5"/>
+<circle cx="38" cy="99" r="1.9" fill="#ffefc5"/>
+<circle cx="44" cy="99" r="1.9" fill="#ffefc5"/>
+<circle cx="50" cy="99" r="1.9" fill="#ffefc5"/>
+<circle cx="56" cy="99" r="1.9" fill="#ffefc5"/>
+</g>
+<defs id="GardenEel-inks">
+<radialGradient id="GardenEel-honey" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.33" stop-color="#ffce36"/><stop offset="0.67" stop-color="#fc7620"/><stop offset="1" stop-color="#972440"/></radialGradient>
+</defs>
 </svg>

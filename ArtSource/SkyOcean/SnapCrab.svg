@@ -1,21 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="104" height="80" viewBox="-3 -2 110 84" stroke="#261738" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-  <g id="legs" fill="#f65767">
+  <g id="legs" fill="url(#SnapCrab-sunset)">
     <path d="M34 40Q9 37 7 56L30 50Q9 60 17 70L39 58Q25 69 32 76L48 59Z"/>
     <path d="M70 40Q95 37 97 56L74 50Q95 60 87 70L65 58Q79 69 72 76L56 59Z"/>
   </g>
-  <g id="leftClaw" fill="#ff7752">
-    <path d="M33 47Q11 47 12 30L24 24Q22 37 39 36Z" fill="#ce3266"/>
+  <g id="leftClaw" fill="url(#SnapCrab-sunset)">
+    <path d="M33 47Q11 47 12 30L24 24Q22 37 39 36Z" fill="url(#SnapCrab-sunset)"/>
     <path d="M18 34Q-3 26 11 7L21 20L30 6Q43 31 18 34Z"/>
     <path stroke="#ffdb84" stroke-width="3" d="M10 19Q10 25 16 27"/>
   </g>
-  <g id="rightClaw" fill="#ff7752">
-    <path d="M71 47Q93 47 92 30L80 24Q82 37 65 36Z" fill="#ce3266"/>
+  <g id="rightClaw" fill="url(#SnapCrab-sunset)">
+    <path d="M71 47Q93 47 92 30L80 24Q82 37 65 36Z" fill="url(#SnapCrab-sunset)"/>
     <path d="M86 34Q107 26 93 7L83 20L74 6Q61 31 86 34Z"/>
     <path stroke="#ffdb84" stroke-width="3" d="M94 19Q94 25 88 27"/>
   </g>
-  <path fill="#ff6252" d="M24 46Q28 28 52 29Q76 28 80 46L75 58Q53 76 29 58Z"/>
-  <path fill="#ffbc64" stroke="none" d="M31 53Q52 61 73 53Q54 73 31 53Z"/>
+  <path fill="url(#SnapCrab-sunset)" d="M24 46Q28 28 52 29Q76 28 80 46L75 58Q53 76 29 58Z"/>
+  <path fill="url(#SnapCrab-honey)" stroke="none" d="M31 53Q52 61 73 53Q54 73 31 53Z"/>
   <g fill="#fff4bd"><ellipse cx="42" cy="32" rx="8" ry="11"/><ellipse cx="62" cy="32" rx="8" ry="11"/></g>
   <path d="M40 31v4m20-4v4M45 49q7 6 14 0" fill="none"/>
   <path stroke="#ffe496" stroke-width="3" d="M32 46l4 1m32 0l4-1"/>
+<g stroke="none" id="SnapCrab-detail">
+<circle cx="36" cy="57" r="1.55" fill="#ffefc5"/>
+<circle cx="44" cy="59.15" r="1.55" fill="#ffefc5"/>
+<circle cx="52" cy="60" r="1.55" fill="#ffefc5"/>
+<circle cx="60" cy="59.03" r="1.55" fill="#ffefc5"/>
+<circle cx="68" cy="56.82" r="1.55" fill="#ffefc5"/>
+<path d="M45 42L52 38L59 42L52 46Z" fill="#f24923"/>
+</g>
+<defs id="SnapCrab-inks">
+<radialGradient id="SnapCrab-sunset" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fff098"/><stop offset="0.33" stop-color="#ff8351"/><stop offset="0.67" stop-color="#fb374f"/><stop offset="1" stop-color="#a51547"/></radialGradient>
+<radialGradient id="SnapCrab-honey" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.33" stop-color="#ffce36"/><stop offset="0.67" stop-color="#fc7620"/><stop offset="1" stop-color="#972440"/></radialGradient>
+</defs>
 </svg>

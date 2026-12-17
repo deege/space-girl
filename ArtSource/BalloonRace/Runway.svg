@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="32" viewBox="0 0 1024 32" stroke-linecap="round" stroke-linejoin="round">
+<title>Runway</title>
+<defs>
+<radialGradient id="opal" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffffed"/><stop offset="0.33" stop-color="#fde37d"/><stop offset="0.67" stop-color="#e89839"/><stop offset="1" stop-color="#ae355b"/></radialGradient>
+</defs>
+<rect x="0" y="4" width="1024" height="24" rx="0" fill="#160e29"/>
+<rect x="0" y="13" width="1024" height="6" rx="0" fill="#ffaf35"/>
+<g transform="translate(32 16)">
+<path d="M-23 -12H8L23 0L8 12H-23L-10 0Z" fill="#43ffe6" stroke="#160e29" stroke-width="2"/>
+<path d="M-1 -7L8 0L-1 7" fill="none" stroke="#ffefc5" stroke-width="4"/>
+</g>
+<g transform="translate(96 16)">
+<path d="M-23 -12H8L23 0L8 12H-23L-10 0Z" fill="url(#opal)" stroke="#160e29" stroke-width="2"/>
+<path d="M-1 -7L8 0L-1 7" fill="none" stroke="#ffefc5" stroke-width="4"/>
+</g>
+<g transform="translate(160 16)">
+<path d="M-23 -12H8L23 0L8 12H-23L-10 0Z" fill="url(#opal)" stroke="#160e29" stroke-width="2"/>
+<path d="M-1 -7L8 0L-1 7" fill="none" stroke="#ffefc5" stroke-width="4"/>
+</g>
+<g transform="translate(224 16)">
+<path d="M-23 -12H8L23 0L8 12H-23L-10 0Z" fill="url(#opal)" stroke="#160e29" stroke-width="2"/>
+<path d="M-1 -7L8 0L-1 7" fill="none" stroke="#ffefc5" stroke-width="4"/>
+</g>
+<g transform="translate(288 16)">
+<path d="M-23 -12H8L23 0L8 12H-23L-10 0Z" fill="#43ffe6" stroke="#160e29" stroke-width="2"/>
+<path d="M-1 -7L8 0L-1 7" fill="none" stroke="#ffefc5" stroke-width="4"/>
+</g>
+<g transform="translate(352 16)">
+<path d="M-23 -12H8L23 0L8 12H-23L-10 0Z" fill="url(#opal)" stroke="#160e29" stroke-width="2"/>
+<path d="M-1 -7L8 0L-1 7" fill="none" stroke="#ffefc5" stroke-width="4"/>
+</g>
+<g transform="translate(416 16)">
+<path d="M-23 -12H8L23 0L8 12H-23L-10 0Z" fill="url(#opal)" stroke="#160e29" stroke-width="2"/>
+<path d="M-1 -7L8 0L-1 7" fill="none" stroke="#ffefc5" stroke-width="4"/>
+</g>
+<g transform="translate(480 16)">
+<path d="M-23 -12H8L23 0L8 12H-23L-10 0Z" fill="url(#opal)" stroke="#160e29" stroke-width="2"/>
+<path d="M-1 -7L8 0L-1 7" fill="none" stroke="#ffefc5" stroke-width="4"/>
+</g>
+<g transform="translate(544 16)">
+<path d="M-23 -12H8L23 0L8 12H-23L-10 0Z" fill="#43ffe6" stroke="#160e29" stroke-width="2"/>
+<path d="M-1 -7L8 0L-1 7" fill="none" stroke="#ffefc5" stroke-width="4"/>
+</g>
+<g transform="translate(608 16)">
+<path d="M-23 -12H8L23 0L8 12H-23L-10 0Z" fill="url(#opal)" stroke="#160e29" stroke-width="2"/>
+<path d="M-1 -7L8 0L-1 7" fill="none" stroke="#ffefc5" stroke-width="4"/>
+</g>
+<g transform="translate(672 16)">
+<path d="M-23 -12H8L23 0L8 12H-23L-10 0Z" fill="url(#opal)" stroke="#160e29" stroke-width="2"/>
+<path d="M-1 -7L8 0L-1 7" fill="none" stroke="#ffefc5" stroke-width="4"/>
+</g>
+<g transform="translate(736 16)">
+<path d="M-23 -12H8L23 0L8 12H-23L-10 0Z" fill="url(#opal)" stroke="#160e29" stroke-width="2"/>
+<path d="M-1 -7L8 0L-1 7" fill="none" stroke="#ffefc5" stroke-width="4"/>
+</g>
+<g transform="translate(800 16)">
+<path d="M-23 -12H8L23 0L8 12H-23L-10 0Z" fill="#43ffe6" stroke="#160e29" stroke-width="2"/>
+<path d="M-1 -7L8 0L-1 7" fill="none" stroke="#ffefc5" stroke-width="4"/>
+</g>
+<g transform="translate(864 16)">
+<path d="M-23 -12H8L23 0L8 12H-23L-10 0Z" fill="url(#opal)" stroke="#160e29" stroke-width="2"/>
+<path d="M-1 -7L8 0L-1 7" fill="none" stroke="#ffefc5" stroke-width="4"/>
+</g>
+<g transform="translate(928 16)">
+<path d="M-23 -12H8L23 0L8 12H-23L-10 0Z" fill="url(#opal)" stroke="#160e29" stroke-width="2"/>
+<path d="M-1 -7L8 0L-1 7" fill="none" stroke="#ffefc5" stroke-width="4"/>
+</g>
+<g transform="translate(992 16)">
+<path d="M-23 -12H8L23 0L8 12H-23L-10 0Z" fill="url(#opal)" stroke="#160e29" stroke-width="2"/>
+<path d="M-1 -7L8 0L-1 7" fill="none" stroke="#ffefc5" stroke-width="4"/>
+</g>
+</svg>

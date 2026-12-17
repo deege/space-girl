@@ -15,6 +15,7 @@ MonoBehaviour:
   stageId: midnight-garden
   title: Midnight Garden
   practiceCover: {fileID: 21300000, guid: 5f4015fd6cb14a239cd3e77e568b25fa, type: 3}
+  midBossTitle: Sunbud
   bossTitle: Solar Bloom
   timeline: {fileID: 4900000, guid: 41d2df84415c452da32cbd6d7aeeae28, type: 3}
   musicPlaylist:
@@ -22,11 +23,13 @@ MonoBehaviour:
   practicePower: 1
   practicePrism: 0
   scenery:
+    bossParts: {fileID: 2800000, guid: 478634d1dc0249fd894605476d46ac80, type: 3}
+    bossFaces: {fileID: 2800000, guid: 58aba3cc46cd40bcb7fd581637e9e28a, type: 3}
     landscape: {fileID: 21300000, guid: 148f4a48bae44d778a50f77d6800cfc3, type: 3}
-    sky: {fileID: 21300000, guid: 320ec682a04e44338ea34ff367ea0f4e, type: 3}
+    sky: {fileID: 21300000, guid: c9b42e16932e4ec2915a7c8d917d0201, type: 3}
     farHills: {fileID: 21300000, guid: 28c050c5187f4f81bad7cc828125a4b6, type: 3}
     midCanopy: {fileID: 21300000, guid: 078b4a27f50b4e00b3028fa58e12460d, type: 3}
-    groundEdge: {fileID: 21300000, guid: 8e17bc7a06744e6883d105c2c8172759, type: 3}
+    groundEdge: {fileID: 21300000, guid: 2f659a30e46f41c68ae17272e66c7874, type: 3}
     skyDetails: {fileID: 21300000, guid: 41902ca76aa74a27b913d73e12682c22, type: 3}
     skyline: {fileID: 21300000, guid: b38ace2e6ab3444fbf32ceacaf5a5fef, type: 3}
     overhead: {fileID: 21300000, guid: 106c731f9ebf417a8b53ae5a68f2eb3f, type: 3}

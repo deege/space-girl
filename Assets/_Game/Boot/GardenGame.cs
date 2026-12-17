@@ -15,6 +15,8 @@ namespace SpaceGirl
         private InputActionAsset controls;
         [SerializeField, Tooltip("Campaign stages in play order. Each owns its timeline, artwork, and boss name.")]
         private CampaignStage[] campaign;
+        [SerializeField, Tooltip("Standalone boss pairs for future stages, outside Campaign saves and unlocks.")]
+        private CampaignStage[] bossPreviews;
         [SerializeField, Tooltip("Set on the generated one-stage demo scene to isolate it from campaign progress.")]
         private bool singleStageDemo;
         [SerializeField, Tooltip("Short verified Garden encounter retained as a development fallback.")]
@@ -51,7 +53,7 @@ namespace SpaceGirl
         private GardenStageData stageData;
         private StageEntry stageEntry;
         private int stageIndex;
-        private enum RunKind { Campaign, Practice, Development, Demo, Tutorial, BossRush, ScoreAttack }
+        private enum RunKind { Campaign, Practice, Development, Demo, Tutorial, BossRush, ScoreAttack, BossPractice }
         private RunKind runKind;
         private bool CampaignRun => runKind == RunKind.Campaign;
         private PracticeDifficulty difficulty;
@@ -65,7 +67,7 @@ namespace SpaceGirl
         private CanyonRehearsal rehearsal;
 #endif
         private IGardenRun run;
-        private bool flying;
+        private bool flying, finishingBoss;
         /// <summary>Current simulation tick while flying. Menus and the completed stage have no active flight clock.</summary>
         internal int? FlightTick => FlightWorld?.Tick;
         internal IGardenWorldView FlightWorld => flying ? run.World : null;
@@ -243,7 +245,7 @@ namespace SpaceGirl
             try { ledger = (SaveStore as ICampaignProgressStore)?.LoadLedger() ?? new CampaignClearLedger(); }
             catch (Exception error) { Debug.LogWarning($"Could not read local records: {error.Message}"); }
             menu.Arcade(Tutorial, MainMenu, ledger, campaign, ShowScoreAttack,
-                ledger?.unlocked.Contains(CampaignClearLedger.Campaign) == true ? ChooseBossRush : null);
+                ledger?.unlocked.Contains(CampaignClearLedger.Campaign) == true ? ChooseBossRush : null, ShowBossPairs);
         }
 
         /// <summary>Use an empty Garden timeline and the standard first kit for each lesson.</summary>
@@ -428,8 +430,10 @@ namespace SpaceGirl
         /// <summary>Resets the simulation, scenery, and camera bank for the selected route.</summary>
         private void NewRun()
         {
-            var stage = campaign[stageIndex];
-            sound.StartPlaylist(stage.musicLevel * .01f, stage.musicPlaylist);
+            var stage = FlightStage;
+            if (runKind == RunKind.BossPractice && stage.musicPlaylist.Length == 0)
+                sound.StartPlaylist(sounds.menu.Gain, sounds.menu.Clip);
+            else sound.StartPlaylist(stage.musicLevel * .01f, stage.musicPlaylist);
             var track = CampaignRun || runKind == RunKind.Demo ? replay?.Open(stage.stageId) : null;
             pilot = track ?? input;
             bank = 0;
@@ -449,7 +453,7 @@ namespace SpaceGirl
             if (runKind == RunKind.Practice) label = text.Format("hud.practice", text["practice." + difficulty], title);
             if (Challenge) label = text.Format("challenge.hud", ChallengeTitle, text["practice." + difficulty], stageIndex + 1);
             if (runKind == RunKind.Tutorial) label = text["menu.tutorial"];
-            menu.SetStage(label, stage.bossTitle);
+            menu.SetStage(label, stage.bossTitle, stage.midBossTitle);
             field.BeginRun(activeStage.sections, stage.scenery, selectedAlbum, activeStage == shortStageData ? shortArt : null);
             nextSceneryCapture = 0;
             Resume();
@@ -465,7 +469,7 @@ namespace SpaceGirl
             remainder = 0;
             menu.Flight();
             menu.Read(run);
-            field.Render(run.World, bank);
+            RenderFlight();
             sound.Mix(true);
             sound.Section(run.World.Section?.Id);
         }
@@ -491,6 +495,12 @@ namespace SpaceGirl
         /// <summary>Stops the simulation on the deciding tick and finishes the last-heart sequence before stats.</summary>
         private IEnumerator Finish()
         {
+            if (run.Cleared)
+            {
+                finishingBoss = true;
+                yield return field.FinishBoss(run.World.Tick);
+                finishingBoss = false;
+            }
             if (Rush && run.Cleared && stageIndex + 1 < campaign.Length)
             {
                 AdvanceRush();
@@ -529,9 +539,9 @@ namespace SpaceGirl
                     saveMessage = text[hasNext ? "save.failed" : "save.clearFailed"];
                 }
             }
-            menu.Results(run.Result, run.Cleared, CampaignRun, campaign[stageIndex].title, hasNext ? campaign[stageIndex + 1].title : null,
+            menu.Results(run.Result, run.Cleared, CampaignRun, FlightStage.title, hasNext ? campaign[stageIndex + 1].title : null,
                 hasNext ? NextStage : null, Retry, MainMenu, hasNext ? Application.Quit : null, saveMessage,
-                runKind == RunKind.Practice ? ShowPractice : null, difficulty);
+                runKind == RunKind.Practice ? ShowPractice : runKind == RunKind.BossPractice ? ShowBossPairs : null, difficulty);
             playtest?.Results();
         }
 
@@ -580,7 +590,7 @@ namespace SpaceGirl
         {
             sound.UpdateMusic();
             if (width != Screen.width || height != Screen.height) Resize();
-            if (!flying || Time.frameCount == enteredFrame) return;
+            if (!flying || finishingBoss || Time.frameCount == enteredFrame) return;
             if (playtest == null)
             {
                 input.Sample();
@@ -606,8 +616,8 @@ namespace SpaceGirl
                 {
                     if (pilot != input && (evt.Cue == Cue.Hurt || evt.Cue == Cue.BossPhase))
                         Debug.Log($"Replay {evt.Cue} {evt.Source} at tick {run.World.Tick}.");
-                    if (evt.Cue == Cue.BossEnter && campaign[stageIndex].bossMusic)
-                        sound.StartPlaylist(campaign[stageIndex].bossLevel * .01f, campaign[stageIndex].bossMusic);
+                    if (evt.Cue == Cue.BossEnter && FlightStage.bossMusic)
+                        sound.StartPlaylist(FlightStage.bossLevel * .01f, FlightStage.bossMusic);
                     sound.Play(evt, selectedAlbum?.Heroine ?? Heroine.GlamRock, run.World.RecordsCollected == GardenTuning.AlbumSize);
                     field.Feedback(evt, run.World.Tick);
                     menu.Feedback(evt, run);
@@ -624,11 +634,15 @@ namespace SpaceGirl
                 }
                 if (run.Cleared || run.Hearts == 0) break;
             }
-            field.Render(run.World, bank);
+            RenderFlight();
             menu.Read(run);
             if (captureSceneryJoins && activeStage == stageData) CaptureSceneryJoin();
             if (run.Cleared || run.Hearts == 0) StartCoroutine(Finish());
         }
+
+        /// <summary>Samples the soundtrack only for stages with music-driven scenery.</summary>
+        private void RenderFlight() => field.Render(run.World, bank,
+            FlightStage.scenery.skylinePulse > 0 ? sound.MusicSeconds : null);
 
         /// <summary>Saves the approach, center, and exit of each authored panorama join in a scenery tour.</summary>
         private void CaptureSceneryJoin()

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="84" viewBox="0 0 128 84" stroke="#291634" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-  <g id="tail" fill="#f44c8a">
+  <g id="tail" fill="url(#RockLobster-rose)">
     <path d="M93 41Q113 15 122 26L116 39Q128 50 119 55L95 52Z"/>
-    <path d="M56 30Q90 23 107 44L101 56Q80 68 55 57Z" fill="#d32e64"/>
+    <path d="M56 30Q90 23 107 44L101 56Q80 68 55 57Z" fill="url(#RockLobster-sunset)"/>
     <path d="M76 31Q86 41 77 60M91 36Q100 44 91 56" fill="none"/>
     <path d="M107 39l7-7m-7 14l7 2" stroke="#ffb2aa" stroke-width="3"/>
   </g>
@@ -9,14 +9,21 @@
   <path d="M49 36Q28 5 10 12M53 35Q46 10 61 6" stroke-width="3" fill="none"/>
   <path d="M66 38L49 17 34 20" stroke-width="10" fill="none"/>
   <path d="M66 38L49 17 34 20" stroke="#ea417a" stroke-width="4" fill="none"/>
-  <g id="highClaw"><path d="M44 18Q35 3 14 9L26 17 7 20Q24 38 44 24Z" fill="#ff5489"/><path d="M22 25l9-1" stroke="#ffc097" stroke-width="3"/></g>
-  <path d="M30 47L40 34Q61 24 76 39L71 59Q54 65 38 53Z" fill="#ff356e"/>
+  <g id="highClaw"><path d="M44 18Q35 3 14 9L26 17 7 20Q24 38 44 24Z" fill="url(#RockLobster-rose)"/><path d="M22 25l9-1" stroke="#ffc097" stroke-width="3"/></g>
+  <path d="M30 47L40 34Q61 24 76 39L71 59Q54 65 38 53Z" fill="url(#RockLobster-rose)"/>
   <path fill="#ff997d" stroke="none" d="M42 49L69 48 67 57 53 56Z"/>
   <circle cx="46" cy="36" r="9" fill="#fff3c1"/><circle cx="43" cy="36" r="4" fill="#291634" stroke="none"/>
   <g id="lowClaw">
     <path d="M66 50L51 68 35 64" stroke-width="12" fill="none"/>
     <path d="M66 50L51 68 35 64" stroke="#ff618b" stroke-width="6" fill="none"/>
-    <path d="M46 64Q33 48 9 54L24 64 6 67Q32 87 46 64Z" fill="#ff5489"/>
+    <path d="M46 64Q33 48 9 54L24 64 6 67Q32 87 46 64Z" fill="url(#RockLobster-rose)"/>
     <path stroke="#ffc097" stroke-width="3" d="M20 69l10 2"/>
   </g>
+<g stroke="none" id="RockLobster-detail">
+<path d="M45 30L54 37L58 50M54 29Q66 33 67 46" fill="none" stroke="#ffefc5" stroke-width="1.9"/>
+</g>
+<defs id="RockLobster-inks">
+<radialGradient id="RockLobster-rose" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffc695"/><stop offset="0.33" stop-color="#ff6596"/><stop offset="0.67" stop-color="#e62a69"/><stop offset="1" stop-color="#801144"/></radialGradient>
+<radialGradient id="RockLobster-sunset" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fff098"/><stop offset="0.33" stop-color="#ff8351"/><stop offset="0.67" stop-color="#fb374f"/><stop offset="1" stop-color="#a51547"/></radialGradient>
+</defs>
 </svg>

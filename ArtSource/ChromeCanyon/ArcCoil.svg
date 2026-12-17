@@ -1,15 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100" stroke="#1e1738" stroke-width="4" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100" stroke="#1E1738" stroke-width="4" stroke-linejoin="round">
 <title>Arc Coil · twin electrodes on a ceramic insulator stack</title>
 <g id="base">
- <path fill="#2576a2" d="M22 75H77L96 95H4Z"/><path d="M22 88H79" stroke="#5bfbeb" stroke-width="6" stroke-dasharray="11 5"/>
- <path fill="#b7f0fe" d="M33 77V34H66V77Z"/>
+ <path fill="url(#ArcCoil-iron)" d="M22 75H77L96 95H4Z"/><path d="M22 88H79" stroke="#40F9EC" stroke-width="6" stroke-dasharray="11 5"/>
+ <path fill="#FFF9CF" d="M33 77V34H66V77Z"/>
  <path d="M21 47H79M21 61H79M21 74H79" stroke-width="11" stroke-linecap="round"/>
- <path d="M21 46H79M21 60H79M21 73H79" stroke="#6dd6ef" stroke-width="5" stroke-linecap="round"/>
+ <path d="M21 46H79M21 60H79M21 73H79" stroke="#47EBED" stroke-width="5" stroke-linecap="round"/>
 </g>
 <g id="horns">
- <path d="M24 18V36H76V18" stroke-width="12" fill="none"/><path d="M24 18V36H76V18" stroke="#ffa333" fill="none" stroke-width="6"/>
- <circle cx="24" cy="17" r="11" fill="#ffbe36"/><circle cx="76" cy="17" r="11" fill="#ffbe36"/>
+ <path d="M24 18V36H76V18" stroke-width="12" fill="none"/><path d="M24 18V36H76V18" stroke="#FFBD40" fill="none" stroke-width="6"/>
+ <circle cx="24" cy="17" r="11" fill="url(#ArcCoil-gold)"/><circle cx="76" cy="17" r="11" fill="url(#ArcCoil-gold)"/>
 </g>
-<g id="spark"><path d="M29 17L46 11L50 23L57 15L71 17" stroke="#06edff" stroke-width="9" fill="none"/><path d="M29 17L46 11L50 23L57 15L71 17" stroke="white" stroke-width="4" fill="none"/></g>
-<g id="charge"><circle cx="50" cy="52" r="16" fill="#1f2e5b"/><path d="M55 38L38 55H49L45 66L63 49H52Z" stroke="none" fill="#ffed93"/></g>
+<g id="spark"><path d="M29 17L46 11L50 23L57 15L71 17" stroke="#20F4F3" stroke-width="9" fill="none"/><path d="M29 17L46 11L50 23L57 15L71 17" stroke="white" stroke-width="4" fill="none"/></g>
+<g id="charge"><circle cx="50" cy="52" r="16" fill="#1F2E5B"/><path d="M55 38L38 55H49L45 66L63 49H52Z" stroke="none" fill="#FFF9CF"/></g>
+<g stroke="none" id="ArcCoil-detail">
+<circle cx="50" cy="52" r="18" fill="none" stroke="#ffefc5" stroke-width="1.4"/>
+<rect x="28" y="83" width="5" height="6" rx="0" fill="#160e29"/>
+<rect x="38" y="83" width="5" height="6" rx="0" fill="#160e29"/>
+<rect x="48" y="83" width="5" height="6" rx="0" fill="#160e29"/>
+<rect x="58" y="83" width="5" height="6" rx="0" fill="#160e29"/>
+<rect x="68" y="83" width="5" height="6" rx="0" fill="#160e29"/>
+</g>
+<defs id="ArcCoil-inks">
+<linearGradient id="ArcCoil-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffed"/><stop offset="0.25" stop-color="#4ae3ee"/><stop offset="0.5" stop-color="#087994"/><stop offset="0.75" stop-color="#7deffa"/><stop offset="1" stop-color="#17558a"/></linearGradient>
+<linearGradient id="ArcCoil-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
+</defs>
 </svg>

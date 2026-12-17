@@ -1,22 +1,114 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="240" height="180" viewBox="0 0 120 90" stroke="#201333" stroke-width="4" stroke-linejoin="round">
 <title>Reel Runner · flying cassette deck with twin chrome spools</title>
 <g id="jets">
- <path fill="#27e5ff" d="M26 58H46L43 78L35 87L31 72L27 79ZM67 58H87L84 78L76 87L72 72L68 79Z"/>
- <path fill="#fffbd7" stroke="none" d="M32 60H41L36 75ZM73 60H82L77 75Z"/>
+ <path fill="url(#ReelRunner-iron)" d="M26 58H46L43 78L35 87L31 72L27 79ZM67 58H87L84 78L76 87L72 72L68 79Z"/>
+ <path fill="#FFF9CF" stroke="none" d="M32 60H41L36 75ZM73 60H82L77 75Z"/>
 </g>
 <g id="housing">
- <path fill="#ff6421" d="M13 31L28 15L97 15L109 25L103 58L92 68H16L10 58Z"/>
- <path fill="#ffd445" d="M14 24H88L95 30L89 61L81 67H14L8 59L12 28Z"/>
- <path fill="#fff5be" stroke="none" d="M20 18L30 10H86L98 18Z"/>
+ <path fill="url(#ReelRunner-gold)" d="M13 31L28 15L97 15L109 25L103 58L92 68H16L10 58Z"/>
+ <path fill="url(#ReelRunner-gold)" d="M14 24H88L95 30L89 61L81 67H14L8 59L12 28Z"/>
+ <path fill="#FFF9CF" stroke="none" d="M20 18L30 10H86L98 18Z"/>
  <path fill="#462244" d="M22 33H81L78 53H19Z"/>
  <path d="M27 59H69M97 32L105 27M97 42L105 37M95 52L103 47"/>
- <path fill="#28f8e0" stroke="none" d="M41 39H58V45H41Z"/>
+ <path fill="url(#ReelRunner-iron)" stroke="none" d="M41 39H58V45H41Z"/>
 </g>
 <g id="leftSpool">
- <circle cx="32" cy="42" r="13" fill="#faf5e0"/><path d="M32 30V54M20 42H44" stroke-width="5"/><circle cx="32" cy="42" r="4" fill="#3d3152"/>
+ <circle cx="32" cy="42" r="13" fill="#FFF9CF"/><path d="M32 30V54M20 42H44" stroke-width="5"/><circle cx="32" cy="42" r="4" fill="#3D3152"/>
 </g>
 <g id="rightSpool">
- <circle cx="68" cy="42" r="13" fill="#faf5e0"/><path d="M68 30V54M56 42H80" stroke-width="5"/><circle cx="68" cy="42" r="4" fill="#3d3152"/>
+ <circle cx="68" cy="42" r="13" fill="#FFF9CF"/><path d="M68 30V54M56 42H80" stroke-width="5"/><circle cx="68" cy="42" r="4" fill="#3D3152"/>
 </g>
-<g id="meter"><path d="M19 21H77" stroke-width="11"/><path d="M22 21H73" stroke="#fc4982" stroke-width="6" stroke-dasharray="5 3"/></g>
+<g id="meter"><path d="M19 21H77" stroke-width="11"/><path d="M22 21H73" stroke="#FE9C5D" stroke-width="6" stroke-dasharray="5 3"/></g>
+<g stroke="none" id="ReelRunner-detail">
+<g transform="translate(34 42)">
+<g transform="rotate(0)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.3" fill="#43ffe6"/>
+</g>
+</g>
+<g transform="rotate(45)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.3" fill="#43ffe6"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.3" fill="#43ffe6"/>
+</g>
+</g>
+<g transform="rotate(135)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.3" fill="#43ffe6"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.3" fill="#43ffe6"/>
+</g>
+</g>
+<g transform="rotate(225)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.3" fill="#43ffe6"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.3" fill="#43ffe6"/>
+</g>
+</g>
+<g transform="rotate(315)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.3" fill="#43ffe6"/>
+</g>
+</g>
+</g>
+<g transform="translate(68 42)">
+<g transform="rotate(0)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.3" fill="#43ffe6"/>
+</g>
+</g>
+<g transform="rotate(45)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.3" fill="#43ffe6"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.3" fill="#43ffe6"/>
+</g>
+</g>
+<g transform="rotate(135)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.3" fill="#43ffe6"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.3" fill="#43ffe6"/>
+</g>
+</g>
+<g transform="rotate(225)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.3" fill="#43ffe6"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.3" fill="#43ffe6"/>
+</g>
+</g>
+<g transform="rotate(315)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.3" fill="#43ffe6"/>
+</g>
+</g>
+</g>
+<rect x="83" y="28" width="6" height="22" rx="0" fill="#160e29"/>
+<path d="M86 31V44" fill="none" stroke="#ffefc5" stroke-width="2"/>
+</g>
+<defs id="ReelRunner-inks">
+<linearGradient id="ReelRunner-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffed"/><stop offset="0.25" stop-color="#4ae3ee"/><stop offset="0.5" stop-color="#087994"/><stop offset="0.75" stop-color="#7deffa"/><stop offset="1" stop-color="#17558a"/></linearGradient>
+<linearGradient id="ReelRunner-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
+</defs>
 </svg>

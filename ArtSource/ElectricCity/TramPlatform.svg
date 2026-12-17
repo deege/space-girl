@@ -1,3 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="185" height="76" viewBox="0 0 185 76">
-<path d="M4 16l18-8h137l21 10v23l-39 20H47L4 40Z" fill="#45384b" stroke="#ab8798" stroke-width="5"/><path d="M12 19h160v8H12Z" fill="#cdc990"/><path d="M28 39l22 13 12-13 24 14 15-13 25 12 26-15" fill="none" stroke="#946677" stroke-width="5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="185" height="76" viewBox="0 0 185 76" stroke-linejoin="round">
+<title>Electric City · Solid tram platform</title>
+<path d="M4 14L20 4H165L181 14V46L154 70H31L4 46Z" fill="#14132A" stroke="#131229" stroke-width="7"/>
+<path d="M5 14L20 5H165L180 14V46L154 69H31L5 46Z" fill="#3F2868" stroke="#FFFB8D" stroke-width="4"/>
+<path d="M6 14H179V31H6Z" fill="#15142C"/>
+<path d="M7 13H178M7 32H178" stroke="#FFFD8D" stroke-width="4"/>
+<path d="M14 27L24 17M35 27L45 17M56 27L66 17M77 27L87 17M98 27L108 17M119 27L129 17M140 27L150 17M161 27L171 17" stroke="#FFF481" stroke-width="11"/>
+<path d="M13 38H172L151 59H34Z" fill="#14132C"/>
+<path d="M30 44L40 54H68L78 44H107L117 54H145L155 44" stroke="#9662EB" stroke-width="5" fill="none"/>
+<path d="M41 63H144" stroke="#A562E2" stroke-width="4"/>
 </svg>

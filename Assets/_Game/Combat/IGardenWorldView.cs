@@ -7,6 +7,7 @@ namespace SpaceGirl
     internal interface IGardenWorldView
     {
         int Tick { get; }
+        IReadOnlyList<RaceObstacle> Course { get; }
         CanyonPassage Passage { get; }
         IReadOnlyList<int> BubbleVentTicks { get; }
         Vector2 Torso { get; }
@@ -45,9 +46,13 @@ namespace SpaceGirl
     {
         string Enemy { get; }
         CanyonMachine Machine { get; }
+        IFlowerView LinkedPlug { get; }
+        TapeLoop Recording { get; }
+        float LaneChange { get; }
         int Age { get; }
         IReadOnlyList<Vector2> Tail { get; }
         int TicksSinceHit { get; }
+        BossAct Act { get; }
         bool Boss { get; }
         bool Soloist { get; }
         bool Solar { get; }
@@ -55,6 +60,7 @@ namespace SpaceGirl
         int? SolarGap { get; }
         bool Rooted { get; }
         bool InSecondPhase { get; }
+        float HealthFraction { get; }
         int Bank { get; }
         int WarningTicks { get; }
         string Attack { get; }
@@ -69,6 +75,7 @@ namespace SpaceGirl
 
     internal interface IIslandView : IGardenActorView
     {
+        Vector2 Arm { get; }
         int Width { get; }
         int Height { get; }
     }
@@ -77,6 +84,7 @@ namespace SpaceGirl
     {
         ShotKind Kind { get; }
         SeedPattern Pattern { get; }
+        TapeLoop Playback { get; }
         string GroundSource { get; }
         float TravelTicks { get; }
         Vector2 Velocity { get; }

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="72" viewBox="0 0 80 72" stroke="#100E24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<title>Ticket Meter</title>
+<path d="M33 45H47V60L55 64V67H25V64L33 60Z" fill="url(#TicketMeter-gold)"/>
+<path d="M17 40L13 27Q13 5 40 5Q67 5 67 27L63 40L55 53H25Z" fill="url(#TicketMeter-gold)"/>
+<path d="M20 28Q21 11 40 11Q59 11 60 28Z" fill="#FFF8BC" stroke-width="3"/>
+<path d="M42 15Q53 15 56 25H42Z" stroke="none" fill="url(#TicketMeter-sunset)"/>
+<path id="needle" d="M40 27V16"/>
+<path d="M22 33H58L53 45H42L39 40L35 45H25Z" fill="#192139"/>
+<path d="M30 35L27 40M50 35L47 40" stroke="#3AFDDB" stroke-width="3"/>
+<g stroke="none" id="TicketMeter-detail">
+<g transform="translate(40 27)">
+<g transform="rotate(-73)">
+<circle cx="0" cy="-13" r="1.25" fill="#160e29"/>
+</g>
+</g>
+<g transform="translate(40 27)">
+<g transform="rotate(-49)">
+<circle cx="0" cy="-13" r="1.25" fill="#160e29"/>
+</g>
+</g>
+<g transform="translate(40 27)">
+<g transform="rotate(-25)">
+<circle cx="0" cy="-13" r="1.25" fill="#160e29"/>
+</g>
+</g>
+<g transform="translate(40 27)">
+<g transform="rotate(-1)">
+<circle cx="0" cy="-13" r="1.25" fill="#160e29"/>
+</g>
+</g>
+<g transform="translate(40 27)">
+<g transform="rotate(23)">
+<circle cx="0" cy="-13" r="1.25" fill="#160e29"/>
+</g>
+</g>
+<g transform="translate(40 27)">
+<g transform="rotate(47)">
+<circle cx="0" cy="-13" r="1.25" fill="#160e29"/>
+</g>
+</g>
+<g transform="translate(40 27)">
+<g transform="rotate(71)">
+<circle cx="0" cy="-13" r="1.25" fill="#160e29"/>
+</g>
+</g>
+<circle cx="40" cy="28" r="3" fill="#43ffe6" stroke="#160e29" stroke-width="1.5"/>
+<circle cx="39.16" cy="26.98" r="0.81" fill="#ffffed"/>
+</g>
+<defs id="TicketMeter-inks">
+<linearGradient id="TicketMeter-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
+<radialGradient id="TicketMeter-sunset" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fff098"/><stop offset="0.33" stop-color="#ff8351"/><stop offset="0.67" stop-color="#fb374f"/><stop offset="1" stop-color="#a51547"/></radialGradient>
+</defs>
+</svg>

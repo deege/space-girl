@@ -1,7 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="80" height="60" viewBox="0 0 80 60">
-  <g stroke="#302033" stroke-width="2.8" stroke-linejoin="round">
-    <path d="M29 29L39 4l21 6-11 19 23-8-11 14M28 37l17 18 15-5-10-14 23 8-13-13" fill="#ff7ac3"/><path d="M17 33l17-13 28 7 8 7-20 7-22-3Z" fill="#bc5188"/><path d="M37 23l6 6-6 7 17-4" fill="none" stroke="#ffdf71"/>
-    <path d="M8 32l14-9 12 5-3 10-13 3Z" fill="#e8ff68"/>
+  <g stroke="#110e21" stroke-width="3.6" stroke-linejoin="round">
+    <path d="M29 29L39 4l21 6-11 19 23-8-11 14M28 37l17 18 15-5-10-14 23 8-13-13" fill="url(#ArcCicada-gold)"/><path d="M17 33l17-13 28 7 8 7-20 7-22-3Z" fill="url(#ArcCicada-sunset)"/><path d="M37 23l6 6-6 7 17-4" fill="none" stroke="#fff7c0"/>
+    <path d="M8 32l14-9 12 5-3 10-13 3Z" fill="#fff4c1"/>
   </g>
-  <path d="M11 32l12-4-4 7-6 1Z" fill="#47293d"/>
+  <path d="M11 32l12-4-4 7-6 1Z" fill="#0e1231"/>
+<g stroke="none" id="ArcCicada-detail">
+<path d="M11 29L25 26L20 32Z" fill="#160e29"/>
+<path d="M39 22L50 30L38 38" fill="none" stroke="#ffefc5" stroke-width="2.2"/>
+<g transform="translate(55 31)">
+<g transform="translate(0 0)">
+<g transform="scale(0.75 0.75)">
+<path d="M0 -10L7 -2L0 10L-7 -2Z" fill="#43ffe6" stroke="#160e29" stroke-width="1"/>
+<path d="M0 -10V0L-7 -2" fill="#ffffed"/>
+<path d="M7 -2L0 10L0 0" fill="#160e29"/>
+</g>
+</g>
+</g>
+</g>
+<defs id="ArcCicada-inks">
+<linearGradient id="ArcCicada-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
+<radialGradient id="ArcCicada-sunset" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fff098"/><stop offset="0.33" stop-color="#ff8351"/><stop offset="0.67" stop-color="#fb374f"/><stop offset="1" stop-color="#a51547"/></radialGradient>
+</defs>
 </svg>

@@ -9,11 +9,11 @@
     </linearGradient>
   </defs>
   <g id="urchin" stroke="#241643" stroke-width="5">
-    <path fill="#ca52c9" d="M64 3L76 25 97 7 96 34 121 28 109 51 125 62 106 75 122 97 96 94 98 120 76 105 64 125 52 105 29 120 32 93 5 99 21 75 3 62 20 50 6 29 32 33 30 8 52 25Z"/>
-    <circle cx="64" cy="64" r="41" fill="#7734af"/>
+    <path fill="url(#ReefHazards-rose)" d="M64 3L76 25 97 7 96 34 121 28 109 51 125 62 106 75 122 97 96 94 98 120 76 105 64 125 52 105 29 120 32 93 5 99 21 75 3 62 20 50 6 29 32 33 30 8 52 25Z"/>
+    <circle cx="64" cy="64" r="41" fill="url(#ReefHazards-blue)"/>
     <path d="M26 64Q64 40 102 64Q99 99 64 100Q29 99 26 64Z" fill="#302052"/>
     <path d="M30 57L56 71Q26 89 30 57M98 57L72 71Q102 89 98 57" fill="#fff899" stroke="#ffae55" stroke-width="3"/>
-    <path d="M65 19L45 48H60L55 63 82 36H67L76 19Z" fill="#90ffff" stroke-width="3"/>
+    <path d="M65 19L45 48H60L55 63 82 36H67L76 19Z" fill="url(#ReefHazards-teal)" stroke-width="3"/>
     <path d="M49 88L56 82 63 89 70 82 78 88" fill="none" stroke="#e188f7" stroke-width="4"/>
   </g>
   <g id="rise" transform="translate(128)">
@@ -59,6 +59,11 @@
     <path d="M64 4Q97 44 99 71Q99 95 64 94Q29 95 29 71Q31 44 64 4Z" fill="url(#jet)"/>
     <ellipse cx="46" cy="69" rx="16" ry="18" fill="#ffffcb"/><ellipse cx="82" cy="69" rx="16" ry="18" fill="#ffffcb"/>
     <path d="M51 65V60M77 65V60" stroke-width="11"/>
-    <path d="M48 42L64 25 80 42" fill="none" stroke="#fff6aa" stroke-width="7"/>
+    <path d="M48 42L64 25 80 42M54 48L64 37L74 48" fill="none" stroke="#fff6aa" stroke-width="7"/>
   </g>
+<defs id="ReefHazards-inks">
+<radialGradient id="ReefHazards-rose" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffc695"/><stop offset="0.33" stop-color="#ff6596"/><stop offset="0.67" stop-color="#e62a69"/><stop offset="1" stop-color="#801144"/></radialGradient>
+<radialGradient id="ReefHazards-blue" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#befffd"/><stop offset="0.33" stop-color="#6b82ef"/><stop offset="0.67" stop-color="#573ab6"/><stop offset="1" stop-color="#281949"/></radialGradient>
+<radialGradient id="ReefHazards-teal" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffffed"/><stop offset="0.33" stop-color="#54fbea"/><stop offset="0.67" stop-color="#0aa7bc"/><stop offset="1" stop-color="#293379"/></radialGradient>
+</defs>
 </svg>

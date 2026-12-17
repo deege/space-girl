@@ -212,6 +212,77 @@ namespace SpaceGirl.Tests
             Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo("Main Menu"));
         }
 
+        /// <summary>Resume the race from Boot and check the five sections, both bosses and the imported racers.</summary>
+        [UnityTest, Timeout(120000)]
+        public IEnumerator BalloonRaceFromStartingLineToBaron()
+        {
+            string path = Application.isEditor ? "Tools/Playtests/Campaign.json" :
+                Path.Combine(Application.streamingAssetsPath, "Campaign.json");
+            var replay = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(path));
+            var stages = Resources.FindObjectsOfTypeAll<CampaignStage>();
+            var entry = StageEntry.Starter;
+            foreach (string id in new[] { "midnight-garden", "chrome-canyon" })
+            {
+                var lead = new GardenEncounter(stages.Single(s => s.stageId == id).Load(), entry);
+                var controls = replay.Open(id);
+                while (lead.Tick < 20000 && lead.Hearts > 0 && !lead.Cleared) lead.Step(controls);
+                Assert.That(lead.Cleared, Is.True, id);
+                entry = lead.Result.Exit;
+            }
+            slot.Current = entry.Checkpoint("balloon-race");
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            float previous = Time.captureDeltaTime;
+            try
+            {
+                Time.captureFramerate = GardenTuning.Hz;
+                yield return PadChoose("Continue");
+                Assert.That(Label("stage-name").text, Is.EqualTo("LEVEL 3 · THE GREAT BALLOON RACE"));
+                var game = Game.GetComponent<GardenGame>();
+                var menu = Object.FindAnyObjectByType<GardenMenu>();
+                var world = (GardenEncounter)game.FlightWorld;
+                var pilot = replay.Open("balloon-race");
+                // The menu releases the pad before the first recorded shot.
+                Assert.That(world.Tick, Is.LessThan(28));
+                var sections = new HashSet<string>();
+                foreach (int frame in new[] { 344, 810, 2280, 3100, 3380, 4480, 5230, 6580, 8200, 8270, 8980, 10100, 11730, 12400, 13470 })
+                {
+                    while (world.Tick < frame && world.Hearts > 0 && !world.Cleared)
+                    {
+                        world.Step(pilot);
+                        foreach (var evt in world.Events)
+                            if (evt.Cue is Cue.Section or Cue.MidBossEnter or Cue.BossEnter)
+                                menu.Feedback(evt, world);
+                    }
+                    // Hold the same controls while the camera renders between replay batches.
+                    var cmd = pilot.ReadTick(world.Tick);
+                    var pad = new GamepadState { leftStick = new Vector2(cmd.Movement.X, -cmd.Movement.Y) };
+                    if (cmd.Fire) pad = pad.WithButton(GamepadButton.South);
+                    if (cmd.Bomb) pad = pad.WithButton(GamepadButton.West);
+                    InputSystem.QueueStateEvent(gamepad, pad);
+                    yield return null;
+                    yield return null;
+                    Assert.That(world.Tick, Is.GreaterThanOrEqualTo(frame));
+                    sections.Add(world.Section.Id);
+                    if (frame == 6580 || frame == 13470)
+                    {
+                        Assert.That(world.BossHealth, Is.Positive);
+                        int faces = game.GetComponentsInChildren<SpriteRenderer>().Count(mark =>
+                            mark.enabled && mark.sprite && mark.sprite.name.StartsWith("Baron-"));
+                        Assert.That(faces, Is.EqualTo(frame == 6580 ? 0 : 1));
+                    }
+                    if (frame == 344)
+                        Assert.That(Game.GetComponentsInChildren<SpriteRenderer>().Any(mark =>
+                            mark.enabled && mark.sprite && mark.sprite.texture.name == "Racers"), Is.True);
+                    var file = Path.Combine(Application.temporaryCachePath, $"BalloonRace-{frame}.png");
+                    Assert.That(CaptureOffscreen(file), Is.EqualTo((1280, 800)));
+                    TestContext.WriteLine(file);
+                }
+                Assert.That(sections.Count, Is.EqualTo(5));
+            }
+            finally { Time.captureDeltaTime = previous; }
+        }
+
         /// <summary>Checks the Ocean swim and reef rows, lightning shots and pearl fans through Boot.</summary>
         [UnityTest, Timeout(360000)]
         public IEnumerator OceanSchoolsAndElectricEels()
@@ -338,7 +409,7 @@ namespace SpaceGirl.Tests
             string path = Application.isEditor ? "Tools/Playtests/Campaign.json" :
                 Path.Combine(Application.streamingAssetsPath, "Campaign.json");
             var tracks = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(path)).stages;
-            string[] names = { "Midnight Garden", "Chrome Canyon", "The Sky Is an Ocean", "The Electric City", "Inside the Prism" };
+            string[] names = { "Midnight Garden", "Chrome Canyon", "The Great Balloon Race", "The Sky Is an Ocean", "The Electric City", "Inside the Prism" };
             var reached = new List<string>();
             string[] previousHud = null;
             for (int index = 0; index < tracks.Length; index++)
@@ -494,8 +565,8 @@ namespace SpaceGirl.Tests
                     }
                     if (!foundry.HasValue && tick >= 3510) { foundry = center; SaveFrame("foundry"); }
                     var warden = game.transform.Find("Midnight Garden/SwitchyardWarden");
-                    if (!arena.HasValue && warden) arena = center;
-                    if (arena.HasValue) Assert.That(center, Is.EqualTo(arena.Value), "Camera drifted during the Warden fight.");
+                    if (!arena.HasValue && tick >= 13440) arena = center;
+                    if (arena.HasValue) Assert.That(center, Is.EqualTo(arena.Value), "Camera drifted during the finale.");
                     if (warden && rail.enabled && rail.color != Color.white)
                     {
                         string sprite = warden.GetComponent<SpriteRenderer>().sprite.name;
@@ -524,7 +595,7 @@ namespace SpaceGirl.Tests
                 rescued |= notice.text == "KITTEN RESCUED";
                 if (city) released |= notice.text.StartsWith("SPECTRUM BREAK  +") && !notice.text.EndsWith("+0");
                 else released |= notice.text == (ocean ? "STARLANCE RELEASED" : "GROUNDWAVE RELEASED");
-                if (!dodged && arena.HasValue && rail.enabled && rail.color == Color.white &&
+                if (!dodged && canyon && rail.enabled && rail.color == Color.white &&
                     Mathf.Abs(pilot.position.y - rail.transform.position.y) > .18f)
                 {
                     dodged = true;

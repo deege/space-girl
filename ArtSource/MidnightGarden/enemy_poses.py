@@ -84,6 +84,14 @@ def bake(rows=ROWS, source=SOURCE, art=ART):
     for row, (name, pose) in enumerate(rows):
         for frame in range(FRAMES):
             layers = ET.parse(source / f"{name}.svg").getroot()
+            # Share the paint gradients across all twelve frames, outside the articulated layers.
+            palette = layers.find(f"{{*}}defs[@id='{name}-inks']")
+            if palette is not None:
+                layers.remove(palette)
+                if frame == 0:
+                    for node in palette.iter():
+                        node.tag = node.tag.split("}")[-1]
+                    sheet.append(palette)
             pose(layers, tau * frame / FRAMES)
             x, y, w, h = map(float, layers.get("viewBox").split())
             layers.tag = "g"

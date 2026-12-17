@@ -1,17 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100" height="66" viewBox="0 0 100 66" stroke="#241639" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-  <g id="feet" fill="#ff8195">
+  <g id="feet" fill="url(#SeaCucumber-rose)">
     <path d="M23 46Q26 66 36 52Q45 67 51 53Q61 67 68 51Q82 64 82 44Z"/>
   </g>
   <g id="body">
-    <path d="M17 37Q12 17 30 20Q37 5 47 16Q59 4 66 18Q82 10 83 25Q99 30 92 44Q81 57 53 51Q19 55 17 37Z" fill="#77d95c"/>
-    <path d="M23 42Q38 33 65 40L91 37Q91 54 49 49Q29 51 23 42Z" fill="#dafa7b" stroke="none"/>
+    <path d="M17 37Q12 17 30 20Q37 5 47 16Q59 4 66 18Q82 10 83 25Q99 30 92 44Q81 57 53 51Q19 55 17 37Z" fill="url(#SeaCucumber-jade)"/>
+    <path d="M23 42Q38 33 65 40L91 37Q91 54 49 49Q29 51 23 42Z" fill="url(#SeaCucumber-jade)" stroke="none"/>
     <path d="M45 26l3-2m10 8l4-3m10-4h2m5 9l2-1" stroke="#277668" stroke-width="6"/>
     <path d="M41 38h2m23 5h3m13-2h1" stroke="#fff7b0"/>
     <circle cx="30" cy="29" r="8" fill="#fff2aa"/>
     <circle cx="27" cy="29" r="4" fill="#241639" stroke="none"/>
   </g>
   <g id="feelers">
-    <path d="M22 41Q7 57 7 47L12 40Q-2 31 16 32Q10 16 21 26L25 37Z" fill="#ff7ca4" stroke-width="3"/>
+    <path d="M22 41Q7 57 7 47L12 40Q-2 31 16 32Q10 16 21 26L25 37Z" fill="url(#SeaCucumber-rose)" stroke-width="3"/>
     <ellipse cx="21" cy="39" rx="4" ry="6" fill="#733555" stroke-width="3"/>
   </g>
+<g stroke="none" id="SeaCucumber-detail">
+<circle cx="29" cy="43" r="1.8" fill="#ffefc5"/>
+<circle cx="43" cy="45.52" r="1.8" fill="#ffefc5"/>
+<circle cx="57" cy="45.73" r="1.8" fill="#ffefc5"/>
+<circle cx="71" cy="43.42" r="1.8" fill="#ffefc5"/>
+</g>
+<defs id="SeaCucumber-inks">
+<radialGradient id="SeaCucumber-rose" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffc695"/><stop offset="0.33" stop-color="#ff6596"/><stop offset="0.67" stop-color="#e62a69"/><stop offset="1" stop-color="#801144"/></radialGradient>
+<radialGradient id="SeaCucumber-jade" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fdffa2"/><stop offset="0.33" stop-color="#91df55"/><stop offset="0.67" stop-color="#14a482"/><stop offset="1" stop-color="#15384d"/></radialGradient>
+</defs>
 </svg>

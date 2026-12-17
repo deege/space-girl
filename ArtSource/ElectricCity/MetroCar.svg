@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="72" viewBox="0 0 80 72" stroke="#100E24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<title>Metro Car</title>
+<g id="collector"><path d="M41 22L30 14L44 6L55 14L41 22M35 6H53" fill="url(#MetroCar-gold)" stroke-width="3"/></g>
+<path d="M12 49H68L59 62H21Z" fill="url(#MetroCar-iron)"/>
+<rect x="6" y="19" width="68" height="38" rx="8" fill="#FFF2B0"/>
+<path d="M8 43H72V49Q72 55 65 55H15Q8 55 8 49Z" fill="url(#MetroCar-sunset)" stroke="none"/>
+<path d="M10 27H31V41H10ZM39 27H51V39H39ZM57 27H69V39H57Z" fill="url(#MetroCar-iron)" stroke-width="3"/>
+<path d="M12 30L19 34L13 37ZM28 30L21 34L27 37Z" fill="url(#MetroCar-gold)" stroke="none"/>
+<path d="M34 25V54M54 44V54" stroke-width="3"/>
+<path d="M12 49H15M24 49H27M61 49H66" stroke="#FFFCC1" stroke-width="5"/>
+<g stroke="none" id="MetroCar-detail">
+<rect x="13" y="47" width="9" height="3" rx="0" fill="#ffaf35"/>
+<rect x="29" y="47" width="9" height="3" rx="0" fill="#ffaf35"/>
+<rect x="45" y="47" width="9" height="3" rx="0" fill="#ffaf35"/>
+<rect x="61" y="47" width="9" height="3" rx="0" fill="#ffaf35"/>
+<path d="M38 29H45L39 36ZM57 29H64L58 36Z" fill="#ffefc5"/>
+</g>
+<defs id="MetroCar-inks">
+<linearGradient id="MetroCar-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
+<linearGradient id="MetroCar-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffed"/><stop offset="0.25" stop-color="#4ae3ee"/><stop offset="0.5" stop-color="#087994"/><stop offset="0.75" stop-color="#7deffa"/><stop offset="1" stop-color="#17558a"/></linearGradient>
+<radialGradient id="MetroCar-sunset" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fff098"/><stop offset="0.33" stop-color="#ff8351"/><stop offset="0.67" stop-color="#fb374f"/><stop offset="1" stop-color="#a51547"/></radialGradient>
+</defs>
+</svg>

@@ -1,3 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="92" height="102" viewBox="0 0 92 102">
-<path d="M6 89l16-15 16-55 12-13 15 44-2 24 20 15-22 7H23Z" fill="#5a4068" stroke="#301f3b" stroke-width="4"/><path d="M49 10l4 62-24 9L42 24Z" fill="#bc92c4"/><path d="M18 79l17-6 27-34-5 26-26 22z" fill="#edc4c7"/><path d="M40 38l8-14-3 21-9 9z" fill="#fff0cb"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="92" height="102" viewBox="0 0 92 102" stroke-linecap="round" stroke-linejoin="round">
+<title>ShardObelisk</title>
+<defs>
+<linearGradient id="electrum" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.2" stop-color="#ffca49"/><stop offset="0.4" stop-color="#b74616"/><stop offset="0.6" stop-color="#ffe590"/><stop offset="0.8" stop-color="#e58b18"/><stop offset="1" stop-color="#812434"/></linearGradient>
+<radialGradient id="glass" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffffed"/><stop offset="0.25" stop-color="#43ffe6"/><stop offset="0.5" stop-color="#15b8ca"/><stop offset="0.75" stop-color="#224290"/><stop offset="1" stop-color="#160e29"/></radialGradient>
+<linearGradient id="bluedSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#547895"/><stop offset="0.33" stop-color="#1d3350"/><stop offset="0.67" stop-color="#101129"/><stop offset="1" stop-color="#36174b"/></linearGradient>
+<radialGradient id="opal" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffffed"/><stop offset="0.33" stop-color="#fde37d"/><stop offset="0.67" stop-color="#e89839"/><stop offset="1" stop-color="#ae355b"/></radialGradient>
+<linearGradient id="bismuth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffe750"/><stop offset="0.5" stop-color="#fc8948"/><stop offset="0.75" stop-color="#e34885"/><stop offset="1" stop-color="#6322aa"/></linearGradient>
+</defs>
+<g transform="translate(46 51)">
+<path d="M0 43L-41 33L-25 15L-31 -21L-10 -1Z" fill="url(#bismuth)" stroke="#160e29" stroke-width="3"/>
+<path d="M-28 -12L-14 24" fill="none" stroke="#43ffe6" stroke-width="2"/>
+<g transform="scale(-1 1)">
+<path d="M0 43L-41 33L-25 15L-31 -21L-10 -1Z" fill="url(#bismuth)" stroke="#160e29" stroke-width="3"/>
+<path d="M-28 -12L-14 24" fill="none" stroke="#43ffe6" stroke-width="2"/>
+</g>
+<path d="M-19 19L-11 -26L2 -48L20 0L16 23L0 35Z" fill="url(#electrum)" stroke="#160e29" stroke-width="3"/>
+<path d="M-16 15L2 -42L1 32Z" fill="#ffefc5"/>
+<path d="M4 -34L5 23L16 -1Z" fill="url(#bismuth)"/>
+<g transform="translate(1 -1)">
+<g transform="scale(1.64 1.64)">
+<path d="M0 -10L7 -2L0 10L-7 -2Z" fill="url(#glass)" stroke="#160e29" stroke-width="1"/>
+<path d="M0 -10V0L-7 -2" fill="#ffffed"/>
+<path d="M7 -2L0 10L0 0" fill="#160e29"/>
+</g>
+</g>
+<path d="M-41 33L-26 22L0 31L24 22L41 35L27 45H-29Z" fill="url(#bluedSteel)" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(-24 36)">
+<circle cx="0" cy="0" r="3" fill="url(#opal)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-0.81" cy="-1.08" r="0.69" fill="#ffffed"/>
+</g>
+<g transform="translate(-12 36)">
+<circle cx="0" cy="0" r="3" fill="url(#opal)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-0.81" cy="-1.08" r="0.69" fill="#ffffed"/>
+</g>
+<g transform="translate(0 36)">
+<circle cx="0" cy="0" r="3" fill="url(#opal)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-0.81" cy="-1.08" r="0.69" fill="#ffffed"/>
+</g>
+<g transform="translate(12 36)">
+<circle cx="0" cy="0" r="3" fill="url(#opal)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-0.81" cy="-1.08" r="0.69" fill="#ffffed"/>
+</g>
+<g transform="translate(24 36)">
+<circle cx="0" cy="0" r="3" fill="url(#opal)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-0.81" cy="-1.08" r="0.69" fill="#ffffed"/>
+</g>
+</g>
 </svg>

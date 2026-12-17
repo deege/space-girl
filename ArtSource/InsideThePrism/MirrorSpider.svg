@@ -1,10 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
-<g stroke="#160e2e" stroke-linejoin="round" stroke-linecap="round" stroke-width="5">
-<path fill="none" stroke-width="8" stroke="#60e3ff" d="M35 32L18 14L7 33M36 43L13 33L5 54M29 54L10 66L16 82M36 64L27 77L36 91"/><path d="M48 6L18 43L48 84" fill="#883bd5"/>
-<g transform="translate(96 0) scale(-1 1)"><path fill="none" stroke-width="8" stroke="#60e3ff" d="M35 32L18 14L7 33M36 43L13 33L5 54M29 54L10 66L16 82M36 64L27 77L36 91"/><path d="M48 6L18 43L48 84" fill="#883bd5"/></g>
-<path fill="#f5418d" d="M48 6L78 46L48 83L18 46Z"/>
-<path d="M19 42Q28 36 48 42Q66 36 77 42L71 56Q60 67 48 49Q33 68 25 55Z" fill="#160e2e" stroke="#ffe65b" stroke-width="3"/>
-<path d="M41 65Q48 72 55 65" fill="none" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" stroke-linecap="round" stroke-linejoin="round">
+<title>MirrorSpider</title>
+<defs>
+<linearGradient id="electrum" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.2" stop-color="#ffca49"/><stop offset="0.4" stop-color="#b74616"/><stop offset="0.6" stop-color="#ffe590"/><stop offset="0.8" stop-color="#e58b18"/><stop offset="1" stop-color="#812434"/></linearGradient>
+<radialGradient id="glass" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffffed"/><stop offset="0.25" stop-color="#43ffe6"/><stop offset="0.5" stop-color="#15b8ca"/><stop offset="0.75" stop-color="#224290"/><stop offset="1" stop-color="#160e29"/></radialGradient>
+<linearGradient id="bismuth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffe750"/><stop offset="0.5" stop-color="#fc8948"/><stop offset="0.75" stop-color="#e34885"/><stop offset="1" stop-color="#6322aa"/></linearGradient>
+</defs>
+<g transform="translate(48 48)">
+<g transform="rotate(-57)">
+<path d="M15 0L39 -11L47 9L37 -2L13 8Z" fill="url(#electrum)" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(36 -6)">
+<circle cx="0" cy="0" r="3" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-0.81" cy="-1.08" r="0.69" fill="#ffffed"/>
 </g>
-<path fill="#60e3ff" d="M33 39q0 8 8 8q-8 0 -8 8q0 -8 -8 -8q8 0 8 -8Z"/><path fill="#ffe65b" d="M62 39q0 8 8 8q-8 0 -8 8q0 -8 -8 -8q8 0 8 -8Z"/><path fill="#ffe65b" d="M48 16q0 10 10 10q-10 0 -10 10q0 -10 -10 -10q10 0 10 -10Z"/>
+</g>
+<g transform="rotate(-18)">
+<path d="M15 0L39 -11L47 9L37 -2L13 8Z" fill="url(#electrum)" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(36 -6)">
+<circle cx="0" cy="0" r="3" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-0.81" cy="-1.08" r="0.69" fill="#ffffed"/>
+</g>
+</g>
+<g transform="rotate(21)">
+<path d="M15 0L39 -11L47 9L37 -2L13 8Z" fill="url(#electrum)" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(36 -6)">
+<circle cx="0" cy="0" r="3" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-0.81" cy="-1.08" r="0.69" fill="#ffffed"/>
+</g>
+</g>
+<g transform="rotate(60)">
+<path d="M15 0L39 -11L47 9L37 -2L13 8Z" fill="url(#electrum)" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(36 -6)">
+<circle cx="0" cy="0" r="3" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-0.81" cy="-1.08" r="0.69" fill="#ffffed"/>
+</g>
+</g>
+<g transform="scale(-1 1)">
+<g transform="rotate(-57)">
+<path d="M15 0L39 -11L47 9L37 -2L13 8Z" fill="url(#electrum)" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(36 -6)">
+<circle cx="0" cy="0" r="3" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-0.81" cy="-1.08" r="0.69" fill="#ffffed"/>
+</g>
+</g>
+<g transform="rotate(-18)">
+<path d="M15 0L39 -11L47 9L37 -2L13 8Z" fill="url(#electrum)" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(36 -6)">
+<circle cx="0" cy="0" r="3" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-0.81" cy="-1.08" r="0.69" fill="#ffffed"/>
+</g>
+</g>
+<g transform="rotate(21)">
+<path d="M15 0L39 -11L47 9L37 -2L13 8Z" fill="url(#electrum)" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(36 -6)">
+<circle cx="0" cy="0" r="3" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-0.81" cy="-1.08" r="0.69" fill="#ffffed"/>
+</g>
+</g>
+<g transform="rotate(60)">
+<path d="M15 0L39 -11L47 9L37 -2L13 8Z" fill="url(#electrum)" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(36 -6)">
+<circle cx="0" cy="0" r="3" fill="url(#glass)" stroke="#160e29" stroke-width="1.4"/>
+<circle cx="-0.81" cy="-1.08" r="0.69" fill="#ffffed"/>
+</g>
+</g>
+</g>
+<path d="M0 -45L29 -2L0 38L-29 -2Z" fill="url(#bismuth)" stroke="#160e29" stroke-width="3"/>
+<path d="M0 -43L13 -2L0 37L-14 -2Z" fill="url(#glass)" stroke="#160e29" stroke-width="1.6"/>
+<path d="M0 -8L30 -11L19 11L9 13L0 1Z" fill="#160e29" stroke="#ffaf35" stroke-width="2"/>
+<path d="M6 -2L20 -6L14 4L9 4Z" fill="#ffffed"/>
+<path d="M4 13L16 10L9 25Z" fill="#ffefc5" stroke="#160e29" stroke-width="1.5"/>
+<g transform="scale(-1 1)">
+<path d="M0 -8L30 -11L19 11L9 13L0 1Z" fill="#160e29" stroke="#ffaf35" stroke-width="2"/>
+<path d="M6 -2L20 -6L14 4L9 4Z" fill="#ffffed"/>
+<path d="M4 13L16 10L9 25Z" fill="#ffefc5" stroke="#160e29" stroke-width="1.5"/>
+</g>
+<g transform="translate(0 -18)">
+<g transform="scale(0.91 0.91)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+</g>
 </svg>

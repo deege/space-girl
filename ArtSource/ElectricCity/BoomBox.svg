@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="72" viewBox="0 0 80 72" stroke="#100E24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<title>Boom Box</title>
+<path d="M22 25V11H58V25" fill="none" stroke-width="7"/>
+<rect x="5" y="19" width="70" height="41" rx="5" fill="url(#BoomBox-gold)"/>
+<path d="M11 26H69" stroke-width="6"/>
+<path d="M13 26H29M35 26H38" stroke="#3CFFDA" stroke-width="3"/>
+<path d="M56 26H67" stroke="#FF982F" stroke-width="3"/>
+<rect x="35" y="38" width="10" height="13" rx="1" fill="#FFF7C0" stroke-width="3"/>
+<g id="speaker21"><circle cx="21" cy="44" r="12" fill="#201D3D"/><circle cx="21" cy="44" r="8" fill="url(#BoomBox-gold)" stroke="#FFF6BB" stroke-width="2"/><circle cx="21" cy="44" r="3" fill="#1D1530" stroke="none"/></g>
+<g id="speaker59"><circle cx="59" cy="44" r="12" fill="#201D3D"/><circle cx="59" cy="44" r="8" fill="url(#BoomBox-gold)" stroke="#FFF6BB" stroke-width="2"/><circle cx="59" cy="44" r="3" fill="#1D1530" stroke="none"/></g>
+<g stroke="none" id="BoomBox-detail">
+<g transform="translate(21 41)">
+<g transform="rotate(0)">
+<g transform="translate(0 -11)">
+<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(36)">
+<g transform="translate(0 -11)">
+<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(72)">
+<g transform="translate(0 -11)">
+<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(108)">
+<g transform="translate(0 -11)">
+<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(144)">
+<g transform="translate(0 -11)">
+<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -11)">
+<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(216)">
+<g transform="translate(0 -11)">
+<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(252)">
+<g transform="translate(0 -11)">
+<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(288)">
+<g transform="translate(0 -11)">
+<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(324)">
+<g transform="translate(0 -11)">
+<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
+</g>
+</g>
+</g>
+<g transform="translate(59 41)">
+<g transform="rotate(0)">
+<g transform="translate(0 -11)">
+<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(36)">
+<g transform="translate(0 -11)">
+<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(72)">
+<g transform="translate(0 -11)">
+<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(108)">
+<g transform="translate(0 -11)">
+<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(144)">
+<g transform="translate(0 -11)">
+<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -11)">
+<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(216)">
+<g transform="translate(0 -11)">
+<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(252)">
+<g transform="translate(0 -11)">
+<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(288)">
+<g transform="translate(0 -11)">
+<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(324)">
+<g transform="translate(0 -11)">
+<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
+</g>
+</g>
+</g>
+<rect x="38" y="34" width="4" height="3" rx="0" fill="#43ffe6"/>
+<rect x="38" y="39" width="4" height="3" rx="0" fill="#43ffe6"/>
+<rect x="38" y="44" width="4" height="3" rx="0" fill="#43ffe6"/>
+</g>
+<defs id="BoomBox-inks">
+<linearGradient id="BoomBox-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
+</defs>
+</svg>

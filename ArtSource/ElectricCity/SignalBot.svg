@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="72" viewBox="0 0 80 72" stroke="#100e24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<title>Signal Bot</title>
+<path d="M32 12L10 8L18 24H31M32 30L10 26L18 42H31M32 48L10 44L18 60H31M48 12L70 8L62 24H49M48 30L70 26L62 42H49M48 48L70 44L62 60H49" fill="url(#SignalBot-gold)"/>
+<rect x="23" y="4" width="34" height="64" rx="10" fill="url(#SignalBot-gold)"/>
+<rect x="29" y="9" width="22" height="54" rx="9" fill="#221837"/>
+<g stroke="none">
+ <circle cx="40" cy="18" r="7" fill="url(#SignalBot-sunset)"/><circle cx="40" cy="36" r="7" fill="url(#SignalBot-gold)"/><circle cx="40" cy="54" r="7" fill="url(#SignalBot-iron)"/>
+</g>
+<path id="light" d="M37 35L40 32H43" fill="none" stroke="#fff"/>
+<g stroke="none" id="SignalBot-detail">
+<g transform="translate(37 15)">
+<g transform="scale(0.38 0.38)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(37 33)">
+<g transform="scale(0.38 0.38)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+<g transform="translate(37 51)">
+<g transform="scale(0.38 0.38)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+</g>
+<defs id="SignalBot-inks">
+<linearGradient id="SignalBot-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
+<radialGradient id="SignalBot-sunset" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fff098"/><stop offset="0.33" stop-color="#ff8351"/><stop offset="0.67" stop-color="#fb374f"/><stop offset="1" stop-color="#a51547"/></radialGradient>
+<linearGradient id="SignalBot-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffed"/><stop offset="0.25" stop-color="#4ae3ee"/><stop offset="0.5" stop-color="#087994"/><stop offset="0.75" stop-color="#7deffa"/><stop offset="1" stop-color="#17558a"/></linearGradient>
+</defs>
+</svg>

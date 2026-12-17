@@ -15,13 +15,16 @@ MonoBehaviour:
   stageId: electric-city
   title: The Electric City
   practiceCover: {fileID: 21300000, guid: 9d8e46a30f83482fb9a0c414354d146e, type: 3}
+  midBossTitle: Switchmaster
   bossTitle: Grid Conductor
   timeline: {fileID: 4900000, guid: 80e72ec5c8cf41c2bd783b90a5ba255e, type: 3}
   musicPlaylist:
-  - {fileID: 8300000, guid: fdb06fe030a3569da915bc77b05e265c, type: 3}
+  - {fileID: 8300000, guid: 8bf75764f88642fa89e59af5c7f150ab, type: 3}
   practicePower: 2
   practicePrism: 1
   scenery:
+    bossParts: {fileID: 2800000, guid: 7fbd1c8af8c1411980e6ab408eccb807, type: 3}
+    bossFaces: {fileID: 2800000, guid: 8fb601a5f6474945bd82c68a6932c699, type: 3}
     cameraPath: {fileID: 11400000, guid: 01dbb00844204760a798ba949fc66cdf, type: 2}
     landscape: {fileID: 21300000, guid: e7c716e537c84edf93d31a58879175a2, type: 3}
     farHills: {fileID: 21300000, guid: 643730ae5ec9482383f44159cd71ef4d, type: 3}
@@ -34,11 +37,82 @@ MonoBehaviour:
     nearEdge: {fileID: 21300000, guid: 95578548467645f182b36e2825fe7ccf, type: 3}
     island: {fileID: 21300000, guid: 0d0414a26f9d4df084fc18d068289fed, type: 3}
     distantPlanter: {fileID: 21300000, guid: 771c515bdf0742c482b518545e512454, type: 3}
+    enemyPoses: {fileID: 2800000, guid: 227750acb776463593cc98b52cd6b528, type: 3}
+    enemyRows:
+    - enemy: MetroCar
+      period: 36
+      size: {x: 78, y: 70}
+    - enemy: TaxiCab
+      period: 30
+      size: {x: 76, y: 68}
+    - enemy: TicketMeter
+      period: 46
+      size: {x: 68, y: 61}
+    - enemy: SignalBot
+      period: 54
+      size: {x: 68, y: 61}
+    - enemy: RoadCone
+      period: 36
+      size: {x: 68, y: 61}
+    - enemy: PowerPlug
+      period: 32
+      size: {x: 68, y: 61}
+    - enemy: BoomBox
+      period: 28
+      size: {x: 70, y: 63}
+    - enemy: MixTape
+      period: 48
+      size: {x: 66, y: 59}
+    - enemy: RollerSkate
+      period: 24
+      size: {x: 70, y: 63}
+    - enemy: NeonArrow
+      period: 24
+      size: {x: 68, y: 61}
+    - enemy: MirrorBall
+      period: 38
+      size: {x: 68, y: 61}
+    - enemy: VinylWheel
+      period: 54
+      size: {x: 66, y: 59}
+    - enemy: BroadcastBot
+      period: 32
+      size: {x: 68, y: 61}
+    - enemy: DiscoStar
+      period: 46
+      size: {x: 68, y: 61}
+    - enemy: PinwheelFan
+      period: 60
+      size: {x: 68, y: 61}
     patrol: {fileID: 21300000, guid: 6a12392bb0e2480294a50ffa99ce33b6, type: 3}
     flyer: {fileID: 21300000, guid: 2c0bc409e4864df5a3598cb4f59ca6cf, type: 3}
     turret: {fileID: 21300000, guid: 2fa049323a174c0db786ad935f39ca34, type: 3}
     boss: {fileID: 21300000, guid: f805c2980ef64afda2e1d0010098dcfa, type: 3}
+    bossPhaseTwo: {fileID: 21300000, guid: 429693a13b3a440ca7ea1a5b8d6dc881, type: 3}
     soloist: {fileID: 21300000, guid: c7fa36d1ef90465eabc606d4d52a3154, type: 3}
     disc: {fileID: 21300000, guid: 0a52997be5c247f99120898664c6d121, type: 3}
     ribbons: {fileID: 21300000, guid: e2e8d7fb012d47ddaa93ca008d3203fc, type: 3}
-    lightingBpm: 128.57
+    lightingBpm: 130.3
+    skylinePulse: 0.16
+    skylineBeatTimes:
+    - 0.36079
+    - 15.22546
+    - 30.02823
+    - 44.80206
+    - 59.56069
+    - 74.31796
+    - 89.04896
+    - 103.77833
+    - 118.50279
+    - 133.21327
+    - 147.91462
+    - 162.61496
+    - 177.31267
+    - 192.01215
+    - 206.71308
+    - 221.4349
+    - 236.16207
+    dropShaft: {fileID: 21300000, guid: b1b63111f9174b7fb3fc2e05d9dc5e82, type: 3}
+    tapeCue: {fileID: 21300000, guid: c21e20d2603846168d0d2807c849ef7a, type: 3}
+    turnstile: {fileID: 21300000, guid: 546c0fa21e98420991b69ddef19936cd, type: 3}
+    runningLights: {fileID: 21300000, guid: 92a3928edd984ddbbf254f0895776b30, type: 3}

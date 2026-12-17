@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="72" viewBox="0 0 80 72" stroke="#100e24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<title>Disco Star</title>
+<g id="star">
+ <path d="M40 4L49 25L73 26L55 42L61 65L40 53L19 65L25 42L7 26L31 25Z" fill="url(#DiscoStar-gold)"/>
+ <path d="M40 10L46 29H63L50 39L55 57L40 48L25 57L30 39L17 29H34Z" fill="url(#DiscoStar-gold)" stroke="none"/>
+ <path d="M23 30H57L53 40L44 41L40 34L36 41L27 40Z" fill="#241930"/>
+ <path d="M32 32L29 36M49 32L46 36" stroke="#fff" stroke-width="3"/>
+ <path d="M35 45Q40 50 45 45" fill="none" stroke-width="3"/>
+<g stroke="none" id="DiscoStar-detail">
+<g transform="translate(40 24)">
+<g transform="translate(0 0)">
+<g transform="scale(0.52 0.52)">
+<path d="M0 -10L7 -2L0 10L-7 -2Z" fill="#43ffe6" stroke="#160e29" stroke-width="1"/>
+<path d="M0 -10V0L-7 -2" fill="#ffffed"/>
+<path d="M7 -2L0 10L0 0" fill="#160e29"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs id="DiscoStar-inks">
+<linearGradient id="DiscoStar-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
+</defs>
+</svg>

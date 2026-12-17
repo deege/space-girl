@@ -112,7 +112,7 @@ namespace SpaceGirl.Tests
             yield return PadChoose("Start Attempt");
             var game = Game.GetComponent<GardenGame>();
             Assert.That(game.Ranked, Is.False);
-            string[] bosses = { "SolarBloom", "SwitchyardWarden", "Tidekeeper", "GridConductor", "HollowSun" };
+            string[] bosses = { "SolarEmpress", "IronMaestro", "BaronBellows", "MadameInkwell", "Thunderhead", "PrismPyramid" };
             int hearts = 3;
             foreach (string name in bosses)
             {
@@ -124,7 +124,7 @@ namespace SpaceGirl.Tests
                 while (game.FlightTick < 12) yield return null;
                 var boss = (Flower)current.Flowers.Single();
                 Assert.That(boss.Enemy, Is.EqualTo(name));
-                if (name == "SolarBloom")
+                if (name == bosses[0])
                 {
                     while (current.Hearts == 3 && game.FlightTick < 700) yield return null;
                     Assert.That(current.Hearts, Is.EqualTo(2));
@@ -132,7 +132,15 @@ namespace SpaceGirl.Tests
                 }
                 boss.Health = 1;
                 SaveFrame("Rush-" + name);
-                while (game.FlightWorld == current && current.Tick < 1100) yield return null;
+                bool sawShockwave = false;
+                while (game.FlightWorld == current && current.Tick < 1100)
+                {
+                    if (!sawShockwave && current.Flowers.Count == 0)
+                        sawShockwave = game.GetComponentsInChildren<SpriteRenderer>().Any(mark =>
+                            mark.enabled && mark.sprite && mark.sprite.name == "Spectrum" && mark.bounds.size.x > 9);
+                    yield return null;
+                }
+                Assert.That(sawShockwave, Is.True, name);
                 Assert.That(current.Cleared, Is.True, name);
                 hearts = current.Hearts;
             }
@@ -145,7 +153,7 @@ namespace SpaceGirl.Tests
             SaveFrame("Rush-complete");
             yield return PadChoose("Restart Attempt");
             yield return null;
-            Assert.That(game.FlightWorld.Flowers.Single().Enemy, Is.EqualTo("SolarBloom"));
+            Assert.That(game.FlightWorld.Flowers.Single().Enemy, Is.EqualTo(bosses[0]));
             Assert.That(((GardenEncounter)game.FlightWorld).Hearts, Is.EqualTo(3));
             Assert.That(File.ReadAllBytes(path), Is.EqualTo(original));
         }

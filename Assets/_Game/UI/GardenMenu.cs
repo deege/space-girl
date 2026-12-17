@@ -20,7 +20,7 @@ namespace SpaceGirl
         void Board(string mode, string stage, PracticeDifficulty difficulty, ArcadeScore[] scores, ArcadeScore result, Action start, Action back);
 
         /// <summary>Offer training, local records and unlocked challenge modes.</summary>
-        void Arcade(Action tutorial, Action back, CampaignClearLedger ledger, CampaignStage[] stages, Action attack, Action rush);
+        void Arcade(Action tutorial, Action back, CampaignClearLedger ledger, CampaignStage[] stages, Action attack, Action rush, Action pairs);
 
         /// <summary>Offers Continue first when a campaign checkpoint is available.</summary>
         void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action quit, string demoStage, Action arcade);
@@ -46,7 +46,10 @@ namespace SpaceGirl
         void Flight();
 
         /// <summary>Identifies the active level and boss throughout the HUD, pause, and stats screens.</summary>
-        void SetStage(string stageName, string bossName);
+        void SetStage(string stageName, string bossName, string midBossName = null);
+
+        /// <summary>Select a side, stage and opponent for an isolated fight.</summary>
+        void BossPairs(CampaignStage[] stages, Action back, Action<CampaignStage, bool> choose);
 
         /// <summary>Scales HUD content while keeping the edges anchored to the playfield.</summary>
         void ScaleHud(int percent);
@@ -77,7 +80,7 @@ namespace SpaceGirl
         [SerializeField] private Text statLabels, levelStats, campaignStats;
         private readonly List<GardenMenuButton> buttons = new();
         private GameText text;
-        private string bossName;
+        private string bossName, midBossName, finaleName;
         private int lastReserve = -1, lastGroove = -1;
         private int lastHealth = -1, lastPower = -1, lastScore = -1, lastKittens = -1, lastCharges = -1;
         private PrismKind? lastKind;
@@ -152,15 +155,50 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void Arcade(Action tutorial, Action back, CampaignClearLedger ledger, CampaignStage[] stages, Action attack, Action rush)
+        public void Arcade(Action tutorial, Action back, CampaignClearLedger ledger, CampaignStage[] stages, Action attack, Action rush, Action pairs)
         {
             var choices = new List<(string, Action)> { (text["menu.tutorial"], tutorial) };
             choices.Add((text["challenge.attack"], attack));
             if (rush != null) choices.Add((text["challenge.rush"], rush));
             if (ledger != null) choices.Add((text["menu.records"], () => Records(ledger, stages,
-                () => Arcade(tutorial, back, ledger, stages, attack, rush))));
+                () => Arcade(tutorial, back, ledger, stages, attack, rush, pairs))));
+            choices.Add(("Boss Revue", pairs));
             choices.Add((text["menu.back"], back));
             Show(text["menu.campaign"], text["menu.arcade"], text[ledger == null ? "records.failed" : rush == null ? "challenge.locked" : "menu.select"], back, choices);
+        }
+
+        /// <inheritdoc/>
+        public void BossPairs(CampaignStage[] stages, Action back, Action<CampaignStage, bool> choose)
+        {
+            Show("Boss Revue", "Select a side", text["menu.select"], back, new (string, Action)[]
+            {
+                ("Side A  /  01–05", () => Side(0)), ("Side B  /  06–10", () => Side(5)), (text["menu.back"], back)
+            });
+
+            /// <summary>Keep the six standard button slots available for gamepad navigation.</summary>
+            void Side(int start)
+            {
+                var choices = new List<(string, Action)>();
+                for (int i = start; i < start + 5; i++)
+                {
+                    var stage = stages[i];
+                    choices.Add((text.FromSource(stage.title), () => Pair(stage)));
+                }
+                choices.Add((text["menu.back"], Return));
+                Show("Boss Revue", start == 0 ? "Side A" : "Side B", text["menu.select"], Return, choices, settings: true);
+
+                /// <summary>Choose a supporting act or headliner by name.</summary>
+                void Pair(CampaignStage stage) => Show(text.FromSource(stage.title), "Boss Revue", text["menu.select"],
+                    () => Side(start), new (string, Action)[]
+                    {
+                        (text.FromSource(stage.midBossTitle), () => choose(stage, true)),
+                        (text.FromSource(stage.bossTitle), () => choose(stage, false)),
+                        (text["menu.back"], () => Side(start))
+                    }, settings: true);
+            }
+
+            /// <summary>Return to the side selection.</summary>
+            void Return() => BossPairs(stages, back, choose);
         }
 
         /// <inheritdoc/>
@@ -341,10 +379,11 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void SetStage(string stageName, string bossTitle)
+        public void SetStage(string stageName, string bossTitle, string midBossTitle = null)
         {
             stageLabel.text = text.Upper(stageName);
-            bossName = text.Upper(text.FromSource(bossTitle));
+            bossName = finaleName = text.Upper(text.FromSource(bossTitle));
+            midBossName = text.Upper(text.FromSource(midBossTitle ?? bossTitle));
         }
 
         /// <inheritdoc/>
@@ -487,6 +526,8 @@ namespace SpaceGirl
                 case Cue.Rescue:
                     Notify(evt.ScoreAwarded > 0 ? text.Format("notice.rescueBonus", evt.ScoreAwarded) : text["notice.rescue"]);
                     break;
+                case Cue.MidBossEnter: bossName = midBossName; break;
+                case Cue.BossEnter: bossName = finaleName; break;
                 case Cue.Section: case Cue.BossPhase: Notify(text.Upper(text.FromSource(evt.Source))); break;
             }
         }

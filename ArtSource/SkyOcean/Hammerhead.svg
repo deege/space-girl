@@ -1,15 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="124" height="88" viewBox="0 0 124 88" stroke="#1f1738" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-  <path id="tail" d="M81 39Q103 35 117 15L111 44 117 68Q94 51 81 49Z" fill="#57cebf"/>
-  <g id="fins" fill="#378ec3">
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="88" viewBox="0 0 124 88" stroke="#1F1738" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path id="tail" d="M81 39Q103 35 117 15L111 44 117 68Q94 51 81 49Z" fill="url(#Hammerhead-blue)"/>
+  <g id="fins" fill="url(#Hammerhead-blue)">
     <path d="M36 32Q51 13 81 6L66 35 65 55 81 82Q49 72 36 54Z"/>
-    <path d="M57 24L73 13M57 64L73 75" stroke="#7ffce7"/>
+    <path d="M57 24L73 13M57 64L73 75" stroke="#6973C8"/>
   </g>
-  <path d="M30 25Q61 23 89 37L101 44 89 51Q62 65 30 63Z" fill="#52dcca"/>
-  <path d="M35 39Q58 31 93 44Q60 56 35 49Z" stroke="none" fill="#bfffe6"/>
-  <path d="M55 44L77 38 69 44 77 50Z" fill="#4350a2" stroke-width="3"/>
-  <path d="M11 13Q27 7 38 19L31 31 46 35 46 53 31 57 38 69Q27 81 11 75L7 64 13 51 13 37 7 24Z" fill="#56ddca"/>
-  <path d="M17 35L23 27 26 38 26 50 23 61 17 53Z" stroke="none" fill="#abffda"/>
+  <path d="M30 25Q61 23 89 37L101 44 89 51Q62 65 30 63Z" fill="url(#Hammerhead-blue)"/>
+  <path d="M35 39Q58 31 93 44Q60 56 35 49Z" stroke="none" fill="url(#Hammerhead-teal)"/>
+  <path d="M55 44L77 38 69 44 77 50Z" fill="url(#Hammerhead-blue)" stroke-width="3"/>
+  <path d="M11 13Q27 7 38 19L31 31 46 35 46 53 31 57 38 69Q27 81 11 75L7 64 13 51 13 37 7 24Z" fill="url(#Hammerhead-blue)"/>
+  <path d="M17 35L23 27 26 38 26 50 23 61 17 53Z" stroke="none" fill="url(#Hammerhead-teal)"/>
   <path d="M38 41v6m6-6v6" stroke-width="3"/>
-  <g fill="#ffec83" stroke-width="3"><circle cx="17" cy="21" r="7"/><circle cx="17" cy="67" r="7"/></g>
+  <g fill="url(#Hammerhead-jade)" stroke-width="3"><circle cx="17" cy="21" r="7"/><circle cx="17" cy="67" r="7"/></g>
   <path d="M15 20v2m0 44v2"/>
+<g stroke="none" id="Hammerhead-detail">
+<path d="M28 32Q48 22 87 37M26 55Q51 66 78 53" fill="none" stroke="#43ffe6" stroke-width="2.4"/>
+<circle cx="57" cy="33" r="1.6" fill="#ffefc5"/>
+<circle cx="63" cy="34" r="1.6" fill="#ffefc5"/>
+<circle cx="69" cy="35" r="1.6" fill="#ffefc5"/>
+</g>
+<defs id="Hammerhead-inks">
+<radialGradient id="Hammerhead-blue" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#befffd"/><stop offset="0.33" stop-color="#6b82ef"/><stop offset="0.67" stop-color="#573ab6"/><stop offset="1" stop-color="#281949"/></radialGradient>
+<radialGradient id="Hammerhead-teal" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffffed"/><stop offset="0.33" stop-color="#54fbea"/><stop offset="0.67" stop-color="#0aa7bc"/><stop offset="1" stop-color="#293379"/></radialGradient>
+<radialGradient id="Hammerhead-jade" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fdffa2"/><stop offset="0.33" stop-color="#91df55"/><stop offset="0.67" stop-color="#14a482"/><stop offset="1" stop-color="#15384d"/></radialGradient>
+</defs>
 </svg>

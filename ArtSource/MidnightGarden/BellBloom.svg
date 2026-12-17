@@ -1,15 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="216" height="252" viewBox="0 0 108 126" stroke="#281036" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="252" viewBox="-3 -3 114 132" stroke="#281036" stroke-linejoin="round" stroke-linecap="round">
 <title>Bell Bloom · inverted foxglove with trailing stamens</title>
 <path d="M38 70 C44 100 15 91 18 111 M54 74 Q49 100 65 114 M73 68 C62 88 96 85 89 102" stroke-width="10" fill="none"/>
-<path d="M38 70 C44 100 15 91 18 111 M54 74 Q49 100 65 114 M73 68 C62 88 96 85 89 102" stroke-width="4" stroke="#ffab54" fill="none"/>
-<path d="M18 104 Q31 115 16 120 Q7 114 18 104 M63 107 Q77 111 66 123 Q55 121 63 107 M90 95 Q100 106 88 111 Q79 107 90 95" fill="#ff4793" stroke-width="3"/>
-<path d="M45 36 Q11 33 14 9 Q38 9 48 26 Q45 8 65 3 L62 24 Q78 11 96 16 Q89 40 59 37Z" fill="#22dbb3" stroke-width="4"/>
-<path d="M23 16 L40 28 L25 24 M64 32 L87 20 L77 30" stroke="none" fill="#fff1a1"/>
-<path d="M4 77 Q22 65 23 47 C28 12 81 17 84 48 Q86 65 104 74 Q88 92 69 83 Q54 97 39 84 Q15 91 4 77Z" fill="#ff437e" stroke-width="5"/>
-<path d="M13 74 Q30 55 28 40 Q30 32 46 28 Q31 45 33 63Z M60 29 Q77 40 76 57 L92 70 Q78 51 79 42 Q74 31 60 29Z" fill="#ff8e40" stroke="none"/>
-<path d="M6 76 L27 66 Q38 74 53 66 Q64 75 78 65 L102 74 Q91 90 71 82 Q53 96 38 82 Q14 91 6 76Z" fill="#ffc745" stroke-width="3"/>
+<path d="M38 70 C44 100 15 91 18 111 M54 74 Q49 100 65 114 M73 68 C62 88 96 85 89 102" stroke-width="4" stroke="#FFCD3D" fill="none"/>
+<path d="M18 104 Q31 115 16 120 Q7 114 18 104 M63 107 Q77 111 66 123 Q55 121 63 107 M90 95 Q100 106 88 111 Q79 107 90 95" fill="url(#BellBloom-sunset)" stroke-width="3"/>
+<path d="M45 36 Q11 33 14 9 Q38 9 48 26 Q45 8 65 3 L62 24 Q78 11 96 16 Q89 40 59 37Z" fill="url(#BellBloom-honey)" stroke-width="4"/>
+<path d="M23 16 L40 28 L25 24 M64 32 L87 20 L77 30" stroke="none" fill="#FFF9CF"/>
+<path d="M4 77 Q22 65 23 47 C28 12 81 17 84 48 Q86 65 104 74 Q88 92 69 83 Q54 97 39 84 Q15 91 4 77Z" fill="url(#BellBloom-sunset)" stroke-width="5"/>
+<path d="M13 74 Q30 55 28 40 Q30 32 46 28 Q31 45 33 63Z M60 29 Q77 40 76 57 L92 70 Q78 51 79 42 Q74 31 60 29Z" fill="url(#BellBloom-honey)" stroke="none"/>
+<path d="M6 76 L27 66 Q38 74 53 66 Q64 75 78 65 L102 74 Q91 90 71 82 Q53 96 38 82 Q14 91 6 76Z" fill="url(#BellBloom-honey)" stroke-width="3"/>
 <path d="M21 79 Q37 69 54 75 Q75 68 88 78 L72 80 Q53 91 38 80Z" fill="#831052" stroke="none"/>
 <path d="M29 46 Q54 55 79 43 L74 61 L56 66 L34 62Z" fill="#301039" stroke-width="3"/>
-<path d="M35 50 L51 56 Q39 64 35 50 M73 49 L58 56 Q71 62 73 49" fill="#fff8bb" stroke="none"/>
-<path d="M53 26 L58 36 L53 44 L47 36Z" fill="#fffac2" stroke="none"/>
+<path d="M35 50 L51 56 Q39 64 35 50 M73 49 L58 56 Q71 62 73 49" fill="#FFF9CF" stroke="none"/>
+<path d="M53 26 L58 36 L53 44 L47 36Z" fill="#FFF9CF" stroke="none"/>
+<g stroke="none" id="BellBloom-detail">
+<g transform="translate(53 35)">
+<g transform="translate(0 0)">
+<g transform="scale(0.77 0.77)">
+<path d="M0 -10L7 -2L0 10L-7 -2Z" fill="#43ffe6" stroke="#160e29" stroke-width="1"/>
+<path d="M0 -10V0L-7 -2" fill="#ffffed"/>
+<path d="M7 -2L0 10L0 0" fill="#160e29"/>
+</g>
+</g>
+</g>
+<circle cx="32" cy="67" r="2" fill="#ffefc5"/>
+<circle cx="43" cy="69.87" r="2" fill="#ffefc5"/>
+<circle cx="54" cy="71" r="2" fill="#ffefc5"/>
+<circle cx="65" cy="69.7" r="2" fill="#ffefc5"/>
+<circle cx="76" cy="66.77" r="2" fill="#ffefc5"/>
+</g>
+<defs id="BellBloom-inks">
+<radialGradient id="BellBloom-sunset" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fff098"/><stop offset="0.33" stop-color="#ff8351"/><stop offset="0.67" stop-color="#fb374f"/><stop offset="1" stop-color="#a51547"/></radialGradient>
+<radialGradient id="BellBloom-honey" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.33" stop-color="#ffce36"/><stop offset="0.67" stop-color="#fc7620"/><stop offset="1" stop-color="#972440"/></radialGradient>
+</defs>
 </svg>

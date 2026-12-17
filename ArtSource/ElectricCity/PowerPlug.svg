@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="72" viewBox="0 0 80 72" stroke="#100e24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<title>Power Plug</title>
+<g id="cord">
+ <path d="M50 35Q61 37 61 24T69 14" fill="none" stroke-width="11"/>
+ <path d="M50 35Q61 37 61 24T69 14" fill="none" stroke="#ff8521" stroke-width="5"/>
+</g>
+<path d="M30 18H8L5 21V28H30ZM30 54H8L5 51V44H30Z" fill="#fff5bb"/>
+<path d="M26 13H39Q60 13 60 36T39 59H26Z" fill="url(#PowerPlug-gold)"/>
+<rect x="21" y="10" width="10" height="52" rx="5" fill="url(#PowerPlug-sunset)"/>
+<path d="M35 24L52 29L49 40Q41 46 35 39Z" fill="#1d1835"/>
+<path d="M39 30V36" stroke="#fff"/>
+<path d="M37 48L47 46" stroke-width="3"/>
+<g stroke="none" id="PowerPlug-detail">
+<path d="M10 22H19" fill="none" stroke="#f24923" stroke-width="2"/>
+<path d="M10 48H19" fill="none" stroke="#f24923" stroke-width="2"/>
+<path d="M25 20h3" fill="none" stroke="#ffefc5" stroke-width="2"/>
+<path d="M25 30h3" fill="none" stroke="#ffefc5" stroke-width="2"/>
+<path d="M25 40h3" fill="none" stroke="#ffefc5" stroke-width="2"/>
+<path d="M25 50h3" fill="none" stroke="#ffefc5" stroke-width="2"/>
+<path d="M35 19H45" fill="none" stroke="#ffefc5" stroke-width="2"/>
+</g>
+<defs id="PowerPlug-inks">
+<linearGradient id="PowerPlug-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
+<radialGradient id="PowerPlug-sunset" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fff098"/><stop offset="0.33" stop-color="#ff8351"/><stop offset="0.67" stop-color="#fb374f"/><stop offset="1" stop-color="#a51547"/></radialGradient>
+</defs>
+</svg>

@@ -1,72 +1,103 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2000" height="200" viewBox="0 0 1000 100" stroke="#251238" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <title>Ribbon Worm, Flare Pod and ground volleys · ten square cells</title>
 <g id="worm-head">
-  <path d="M37 37 Q34 15 62 4 L58 19 Q77 8 90 19 L72 33 L92 36 L78 53Z" fill="#ff307e"/>
-  <path d="M48 26 L56 13 L53 24 L78 17 L63 28" stroke="none" fill="#ffd047"/>
+  <path d="M37 37 Q34 15 62 4 L58 19 Q77 8 90 19 L72 33 L92 36 L78 53Z" fill="url(#GardenParts-rose)"/>
+  <path d="M48 26 L56 13 L53 24 L78 17 L63 28" stroke="none" fill="url(#GardenParts-honey)"/>
   <path d="M27 46 Q3 19 14 14 Q25 10 21 25" fill="none"/>
-  <circle cx="16" cy="15" r="7" fill="#ffbb26"/>
-  <path d="M11 59 Q8 37 35 30 Q66 16 86 46 Q97 71 69 84 Q41 98 17 73 L5 71Z" fill="#bcf039"/>
-  <path d="M15 66 Q26 83 59 61 L82 43 Q96 74 63 84 Q34 92 15 66" fill="#13cdb2" stroke="none"/>
+  <circle cx="16" cy="15" r="7" fill="url(#GardenParts-honey)"/>
+  <path d="M11 59 Q8 37 35 30 Q66 16 86 46 Q97 71 69 84 Q41 98 17 73 L5 71Z" fill="url(#GardenParts-jade)"/>
+  <path d="M15 66 Q26 83 59 61 L82 43 Q96 74 63 84 Q34 92 15 66" fill="url(#GardenParts-teal)" stroke="none"/>
   <path d="M8 48 L26 49 Q35 35 73 34 L65 45 Q58 68 29 59 Q8 69 8 48Z" fill="#291136"/>
   <path d="M31 54 L59 42 Q52 63 31 54 M13 53 L23 54 Q14 60 13 53" fill="#fffbc7" stroke="none"/>
   <path d="M39 50 L47 47 L44 54Z" stroke="none" fill="#241335"/>
   <path d="M12 65 Q30 73 61 61 Q43 94 12 65" fill="#621243"/>
   <path d="M24 69 L31 76 L35 68 M40 67 L44 73 L50 65" fill="#fffad6" stroke="none"/>
   <path d="M21 40 Q29 30 46 31 L37 35Z" fill="#ffffbc" stroke="none"/>
-  <circle cx="69" cy="61" r="6" fill="#ff4b75" stroke-width="2"/>
+  <circle cx="69" cy="61" r="6" fill="url(#GardenParts-rose)" stroke-width="2"/>
+</g>
+<g stroke="none"><circle cx="57" cy="25" r="2.2" fill="#ffefc5"/>
+<circle cx="63" cy="28" r="2.2" fill="#ffefc5"/>
+<circle cx="69" cy="31" r="2.2" fill="#ffefc5"/>
+<circle cx="75" cy="34" r="2.2" fill="#ffefc5"/>
 </g>
 <g id="worm-link" transform="translate(100 0)">
-  <path d="M32 36 Q41 12 73 4 L63 23 L83 21 L65 46Z" fill="#ff3473" stroke-width="5"/>
-  <path d="M23 66 Q16 85 35 94 L52 78 L74 91 L71 59" fill="#ff9132" stroke-width="5"/>
-  <path d="M5 55 Q4 25 40 21 Q75 13 93 46 Q99 71 71 80 Q24 93 5 55Z" fill="#0ac3ad" stroke-width="5"/>
-  <path d="M6 50 Q10 17 56 21 Q79 22 90 41 L60 38 L69 51 L41 48 L56 64 Q20 73 6 50Z" fill="#bbf233"/>
+  <path d="M32 36 Q41 12 73 4 L63 23 L83 21 L65 46Z" fill="url(#GardenParts-rose)" stroke-width="5"/>
+  <path d="M23 66 Q16 85 35 94 L52 78 L74 91 L71 59" fill="url(#GardenParts-honey)" stroke-width="5"/>
+  <path d="M5 55 Q4 25 40 21 Q75 13 93 46 Q99 71 71 80 Q24 93 5 55Z" fill="url(#GardenParts-teal)" stroke-width="5"/>
+  <path d="M6 50 Q10 17 56 21 Q79 22 90 41 L60 38 L69 51 L41 48 L56 64 Q20 73 6 50Z" fill="url(#GardenParts-jade)"/>
   <path d="M15 44 Q20 26 52 27 L38 33 Q25 33 15 44" stroke="none" fill="#fffbd3"/>
-  <path d="M36 48 L46 38 L56 48 L46 58Z" fill="#ff4265" stroke-width="3"/>
+  <path d="M36 48 L46 38 L56 48 L46 58Z" fill="url(#GardenParts-sunset)" stroke-width="3"/>
 </g>
 <g id="worm-tail" transform="translate(200 0)">
-  <path d="M5 36 Q47 37 62 14 L59 34 L96 22 Q83 46 51 51 Q70 52 85 71 L54 64 L59 84 Q42 64 5 66Z" fill="#ff3171" stroke-width="5"/>
-  <path d="M18 47 L52 29 L43 44 L81 32 L48 51 L62 60 L18 55Z" fill="#ffc62a" stroke="none"/>
-  <path d="M6 24 Q32 24 46 50 Q34 74 6 76Z" fill="#12d9ba"/>
-  <path d="M7 30 L38 50 L7 58Z" fill="#d6f539" stroke="none"/>
+  <path d="M5 36 Q47 37 62 14 L59 34 L96 22 Q83 46 51 51 Q70 52 85 71 L54 64 L59 84 Q42 64 5 66Z" fill="url(#GardenParts-rose)" stroke-width="5"/>
+  <path d="M18 47 L52 29 L43 44 L81 32 L48 51 L62 60 L18 55Z" fill="url(#GardenParts-honey)" stroke="none"/>
+  <path d="M6 24 Q32 24 46 50 Q34 74 6 76Z" fill="url(#GardenParts-teal)"/>
+  <path d="M7 30 L38 50 L7 58Z" fill="url(#GardenParts-honey)" stroke="none"/>
 </g>
 <g id="pod-roots" transform="translate(300 0)">
   <path d="M39 70 L33 9 H63 L60 68Z" fill="#17c5a2"/>
-  <path d="M48 83 Q30 93 12 71 L23 68 Q6 61 4 31 Q32 31 48 60 Q64 27 95 24 Q96 52 76 63 L88 64 Q68 91 48 83Z" fill="#14dbc2" stroke-width="5"/>
+  <path d="M48 83 Q30 93 12 71 L23 68 Q6 61 4 31 Q32 31 48 60 Q64 27 95 24 Q96 52 76 63 L88 64 Q68 91 48 83Z" fill="url(#GardenParts-teal)" stroke-width="5"/>
   <path d="M14 43 Q38 53 47 77 L23 57 L25 65Z M55 73 Q60 58 86 36 L71 58 L79 55Z" fill="#074a64" stroke="none"/>
-  <path d="M46 86 L29 71 L44 71 L51 52 L57 69 L70 67 L58 85Z" fill="#e0f844"/>
+  <path d="M46 86 L29 71 L44 71 L51 52 L57 69 L70 67 L58 85Z" fill="url(#GardenParts-honey)"/>
 </g>
 <g id="pod-bell" transform="translate(400 0)">
-  <path d="M14 27 Q9 6 32 17 Q43 1 55 15 Q79 3 79 25 Q95 30 82 48 Q108 75 68 89 Q24 101 14 60 Q-3 50 14 27Z" fill="#ff4265" stroke-width="5"/>
-  <path d="M13 30 Q14 6 57 17 Q90 25 78 46 Q49 62 13 30Z" fill="#ffb52e"/>
+  <path d="M14 27 Q9 6 32 17 Q43 1 55 15 Q79 3 79 25 Q95 30 82 48 Q108 75 68 89 Q24 101 14 60 Q-3 50 14 27Z" fill="url(#GardenParts-sunset)" stroke-width="5"/>
+  <path d="M13 30 Q14 6 57 17 Q90 25 78 46 Q49 62 13 30Z" fill="url(#GardenParts-honey)"/>
   <ellipse cx="44" cy="31" rx="25" ry="11" transform="rotate(12 44 31)" fill="#510f3a"/>
-  <path d="M21 30 Q44 25 65 40 Q37 41 21 30" stroke="none" fill="#ff7637"/>
-  <path d="M15 43 Q44 66 79 51 L90 67 Q51 100 21 72Z" stroke="none" fill="#ff8c2a"/>
+  <path d="M21 30 Q44 25 65 40 Q37 41 21 30" stroke="none" fill="url(#GardenParts-sunset)"/>
+  <path d="M15 43 Q44 66 79 51 L90 67 Q51 100 21 72Z" stroke="none" fill="url(#GardenParts-sunset)"/>
   <path d="M14 49 L39 61 L81 52 Q77 79 41 70 Q23 81 14 49Z" fill="#34143c"/>
   <path d="M21 58 L35 64 Q26 71 21 58 M47 65 L72 58 Q63 71 47 65" fill="#fffbd3" stroke="none"/>
   <path d="M37 80 Q50 86 64 77" fill="none"/>
 </g>
 <!-- Each seed's bright core stays at the collision center, with forward travel to the right. -->
-<g id="flare-seed" transform="translate(500 0)" stroke-width="6">
-  <path d="M6 11 Q34 9 55 24 Q71 23 92 50 Q72 76 55 76 Q30 92 6 89 L23 64 L5 50 L23 36Z" fill="#ff367b"/>
-  <path d="M13 18 Q47 26 61 44 L30 37Z M13 82 Q47 74 61 56 L30 63Z" fill="#ffdb32" stroke="none"/>
-  <path d="M25 50 Q45 5 86 50 Q45 95 25 50Z" stroke="#fff4a0" stroke-width="5" fill="#ffb300"/>
-  <path d="M31 50 Q49 28 69 50 Q49 72 31 50Z" fill="#fff" stroke="none"/>
+<g stroke="none" id="flare-seed">
+<g transform="translate(550 50)">
+<path d="M-41 -37L-8 -21Q14 -35 45 0Q12 37 -8 21L-41 37L-25 0Z" fill="#ff245b" stroke="#190c2c" stroke-width="8"/>
+<path d="M-33 -19L33 0L-33 19L-18 0Z" fill="#ffea45"/>
+<circle cx="0" cy="0" r="16" fill="#ffffed"/>
 </g>
-<g id="briar-ring" transform="translate(600 0)" stroke-width="6">
-  <path d="M50 5 L62 26 L89 28 L76 50 L89 72 L62 74 L50 95 L38 74 L11 72 L24 50 L11 28 L38 26Z" fill="#ffba1c"/>
-  <circle cx="50" cy="50" r="24" fill="#ff3265" stroke="#fff58a" stroke-width="7"/>
-  <circle cx="50" cy="50" r="12" fill="#fff" stroke="none"/>
 </g>
-<g id="echo-seed" transform="translate(700 0)" stroke-width="6">
-  <path d="M18 13 Q-7 50 18 87 L31 77 Q15 50 31 23Z" fill="#ffe837"/>
-  <circle cx="58" cy="50" r="35" fill="#ff3583"/>
-  <circle cx="54" cy="50" r="24" fill="#8e1650" stroke="#ffe75e" stroke-width="9"/>
-  <circle cx="52" cy="50" r="12" fill="#fff" stroke="none"/>
+<g stroke="none" id="briar-ring">
+<g transform="translate(650 50)">
+<g transform="rotate(0)">
+<path d="M-15 -27L0 -47L15 -27Z" fill="#ffaf35" stroke="#190c2c" stroke-width="6"/>
 </g>
-<g id="crown-thorn" transform="translate(800 0)" stroke-width="6">
-  <path d="M6 12 L52 25 L44 9 L95 50 L44 91 L52 75 L6 88 L24 50Z" fill="#ff4362"/>
-  <path d="M20 29 L85 50 L20 71 L33 50Z" fill="#ffce21" stroke="none"/>
-  <path d="M26 50 L49 37 L76 50 L49 63Z" fill="white" stroke="none"/>
+<g transform="rotate(60)">
+<path d="M-15 -27L0 -47L15 -27Z" fill="#ffaf35" stroke="#190c2c" stroke-width="6"/>
+</g>
+<g transform="rotate(120)">
+<path d="M-15 -27L0 -47L15 -27Z" fill="#ffaf35" stroke="#190c2c" stroke-width="6"/>
+</g>
+<g transform="rotate(180)">
+<path d="M-15 -27L0 -47L15 -27Z" fill="#ffaf35" stroke="#190c2c" stroke-width="6"/>
+</g>
+<g transform="rotate(240)">
+<path d="M-15 -27L0 -47L15 -27Z" fill="#ffaf35" stroke="#190c2c" stroke-width="6"/>
+</g>
+<g transform="rotate(300)">
+<path d="M-15 -27L0 -47L15 -27Z" fill="#ffaf35" stroke="#190c2c" stroke-width="6"/>
+</g>
+<circle cx="0" cy="0" r="35" fill="#ff245b" stroke="#190c2c" stroke-width="6"/>
+<circle cx="0" cy="0" r="24" fill="#fffff3"/>
+<circle cx="0" cy="0" r="13" fill="#ff245b"/>
+</g>
+</g>
+<g stroke="none" id="echo-seed">
+<g transform="translate(750 50)">
+<circle cx="0" cy="0" r="34" fill="#ff245b" stroke="#190c2c" stroke-width="7"/>
+<path d="M-24 -37Q-63 0 -24 37" fill="none" stroke="#190c2c" stroke-width="13"/>
+<path d="M-24 -37Q-63 0 -24 37" fill="none" stroke="#ffea45" stroke-width="6"/>
+<circle cx="0" cy="0" r="23" fill="#190c2c"/>
+<circle cx="0" cy="0" r="16" fill="#fffff3"/>
+</g>
+</g>
+<g stroke="none" id="crown-thorn">
+<g transform="translate(850 50)">
+<path d="M-44 -31L-24 -28L-31 -40L44 0L-31 40L-24 28L-44 31L-23 0Z" fill="#ff5427" stroke="#190c2c" stroke-width="7"/>
+<path d="M-27 -20L32 0L-27 20L-17 0Z" fill="#ffea45"/>
+<path d="M-16 -13L22 0L-16 13Z" fill="#ffffed"/>
+</g>
 </g>
 <g id="shooting-bloom" transform="translate(900 0)" stroke-width="2.5">
   <path d="M47 68 Q22 68 4 35 Q33 38 46 60 Q24 35 29 13 Q45 22 50 52 Q54 22 71 13 Q76 35 54 60 Q67 38 96 35 Q78 68 53 68Z" fill="#ff497c"/>
@@ -75,4 +106,11 @@
   <path d="M17 59 Q50 78 83 59 Q50 93 17 59Z" fill="#ffc52a"/>
   <path d="M35 65 L50 42 L65 65 L50 78Z" fill="#fffbd4" stroke="none"/>
 </g>
+<defs id="GardenParts-inks">
+<radialGradient id="GardenParts-rose" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffc695"/><stop offset="0.33" stop-color="#ff6596"/><stop offset="0.67" stop-color="#e62a69"/><stop offset="1" stop-color="#801144"/></radialGradient>
+<radialGradient id="GardenParts-honey" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.33" stop-color="#ffce36"/><stop offset="0.67" stop-color="#fc7620"/><stop offset="1" stop-color="#972440"/></radialGradient>
+<radialGradient id="GardenParts-jade" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fdffa2"/><stop offset="0.33" stop-color="#91df55"/><stop offset="0.67" stop-color="#14a482"/><stop offset="1" stop-color="#15384d"/></radialGradient>
+<radialGradient id="GardenParts-teal" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffffed"/><stop offset="0.33" stop-color="#54fbea"/><stop offset="0.67" stop-color="#0aa7bc"/><stop offset="1" stop-color="#293379"/></radialGradient>
+<radialGradient id="GardenParts-sunset" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fff098"/><stop offset="0.33" stop-color="#ff8351"/><stop offset="0.67" stop-color="#fb374f"/><stop offset="1" stop-color="#a51547"/></radialGradient>
+</defs>
 </svg>

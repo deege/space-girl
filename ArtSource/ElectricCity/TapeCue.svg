@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<title>Tape cue · playback origin</title>
+<path d="M21 6H6V21M43 6H58V21M21 58H6V43M43 58H58V43" stroke="#150d25" stroke-width="9"/>
+<path d="M21 6H6V21M43 6H58V21M21 58H6V43M43 58H58V43" stroke="#ff5625" stroke-width="5"/>
+<path d="M17 6H9M47 58H55M58 9V17M6 47V55" stroke="#fff9ba" stroke-width="3"/>
+</svg>

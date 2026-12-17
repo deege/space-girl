@@ -1,7 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="80" height="60" viewBox="0 0 80 60">
   <g stroke="#302033" stroke-width="2.8" stroke-linejoin="round">
-    <path d="M17 33Q33 25 47 7l-2 18 24-11-13 16 23-1-18 7 13 11-27-8 5 13Q31 45 17 33Z" fill="#46fce6"/><path d="M18 33q19-14 38-5l-9 10-21 1Z" fill="#b69aff"/>
+    <path d="M17 33Q33 25 47 7l-2 18 24-11-13 16 23-1-18 7 13 11-27-8 5 13Q31 45 17 33Z" fill="url(#KiteEel-teal)"/><path d="M18 33q19-14 38-5l-9 10-21 1Z" fill="url(#KiteEel-teal)"/>
     <path d="M8 32l14-9 12 5-3 10-13 3Z" fill="#fff8af"/>
   </g>
   <path d="M11 32l12-4-4 7-6 1Z" fill="#47293d"/>
+<g stroke="none" id="KiteEel-detail">
+<path d="M15 30L29 25L27 32Z" fill="#160e29"/>
+<path d="M40 25L52 30L40 35" fill="none" stroke="#ffefc5" stroke-width="1.6"/>
+</g>
+<defs id="KiteEel-inks">
+<radialGradient id="KiteEel-teal" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffffed"/><stop offset="0.33" stop-color="#54fbea"/><stop offset="0.67" stop-color="#0aa7bc"/><stop offset="1" stop-color="#293379"/></radialGradient>
+</defs>
 </svg>

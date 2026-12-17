@@ -43,7 +43,7 @@ namespace SpaceGirl.Tests
             if (Debug.isDebugBuild)
             {
                 Assert.That(canvas.GetComponentsInChildren<Button>().Select(b => b.GetComponentInChildren<Text>().text),
-                    Is.EqualTo(new[] { "Midnight Garden", "Chrome Canyon", "The Sky Is an Ocean", "The Electric City", "Inside the Prism", "Back" }));
+                    Is.EqualTo(new[] { "Midnight Garden", "Chrome Canyon", "The Great Balloon Race", "The Sky Is an Ocean", "The Electric City", "Inside the Prism", "Back" }));
                 yield return PadChoose("Inside the Prism");
                 yield return Tap(true, Key.Enter, GamepadButton.South);
                 yield return PadChoose("Normal");
@@ -83,14 +83,14 @@ namespace SpaceGirl.Tests
         public IEnumerator PracticeAlbumsFollowFocus()
         {
             var unlocks = new EasySavePracticeStore(profile);
-            foreach (string id in new[] { "midnight-garden", "chrome-canyon", "sky-ocean", "electric-city", "inside-the-prism" })
+            foreach (string id in new[] { "midnight-garden", "chrome-canyon", "balloon-race", "sky-ocean", "electric-city", "inside-the-prism" })
                 unlocks.Unlock(id);
             yield return SceneManager.UnloadSceneAsync(boot);
             yield return LoadBoot();
             yield return PadChoose("Practice");
             var covers = canvas.GetComponentsInChildren<Image>()
                 .Where(image => image.sprite && image.sprite.name.EndsWith("Sleeve")).Select(image => image.sprite);
-            Assert.That(covers.Distinct().Count(), Is.EqualTo(5));
+            Assert.That(covers.Distinct().Count(), Is.EqualTo(6));
             yield return new WaitForSecondsRealtime(.25f);
             var gardenDisc = (RectTransform)EventSystem.current.currentSelectedGameObject.transform.Find("Vinyl");
             Assert.That(gardenDisc.anchoredPosition.y, Is.Zero);

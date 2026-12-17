@@ -28,6 +28,7 @@ namespace SpaceGirl
                 }
             }
             if (!enemySheet) return;
+            if (theme.raceParts) SliceStrip(theme.raceParts, raceParts);
             if (theme.generators)
             {
                 machineParts = new Sprite[theme.generators.width / theme.generators.height];
@@ -127,6 +128,8 @@ namespace SpaceGirl
             foreach (var loop in enemyLoops.Values)
                 foreach (var frame in loop.frames) Object.Destroy(frame);
             enemyLoops.Clear();
+            foreach (var part in raceParts) Object.Destroy(part);
+            System.Array.Clear(raceParts, 0, raceParts.Length);
             foreach (var part in gardenParts) Object.Destroy(part);
             foreach (var part in machineParts) Object.Destroy(part);
             System.Array.Clear(machineParts, 0, machineParts.Length);
@@ -304,6 +307,10 @@ namespace SpaceGirl
         /// <summary>Hides pooled layers on menus, retry and stage transitions.</summary>
         private void ResetEffects()
         {
+            finaleStart = -1;
+            portraitOwner = null;
+            baronFaceStart = -1;
+            baronFace = Expression.Wink;
             bursts.Clear();
             fragments.Clear();
             hurtTick = -100;
@@ -622,6 +629,11 @@ namespace SpaceGirl
         /// <summary>Combines a sharp central strike, a rotating hollow print and a longer spray of individual pieces.</summary>
         private void Shatter(GardenEvent hit, int tick)
         {
+            if (hit.Boss)
+            {
+                StartFinale(hit, tick);
+                return;
+            }
             var (debris, chip) = hit.Enemy switch
             {
                 "PetalPunk" or "VelvetSnaptrap" or "ThornCrown" or "FlarePod" or GardenPatrol.Bell => (Fx.Petals, Fx.Petal),
@@ -634,14 +646,14 @@ namespace SpaceGirl
                 "NeonBat" or "CoilTurret" => (Fx.Bass, Fx.Groove),
                 "RibbonRay" or "VelvetJelly" or "SnapCrab" or "RockLobster" => (Fx.Lava, Fx.Ribbon),
                 "MirrorSpider" or "GlassMoth" or "ShardObelisk" => (Fx.Glass, Fx.PrismChip),
-                _ => hit.Boss ? (Fx.Nova, Fx.PrismChip) : (Fx.Dust, Fx.Gold)
+                _ => (Fx.Dust, Fx.Gold)
             };
             var center = hit.Position;
-            Burst(Fx.Ink, center, tick, 9, hit.Boss ? 260 : 126, -25);
-            if (!reduceFlashes) Burst(Fx.Flash, center, tick, 5, hit.Boss ? 172 : 74);
-            Burst(Fx.Aftershock, center, tick + 1, 15, hit.Boss ? 377 : 188, -48);
-            Burst(debris, center, tick + 3, 19, hit.Boss ? 315 : 155, 113);
-            Scatter(chip, center, tick, hit.Boss ? 21 : 9, hit.Boss ? 235 : 122);
+            Burst(Fx.Ink, center, tick, 9, 126, -25);
+            if (!reduceFlashes) Burst(Fx.Flash, center, tick, 5, 74);
+            Burst(Fx.Aftershock, center, tick + 1, 15, 188, -48);
+            Burst(debris, center, tick + 3, 19, 155, 113);
+            Scatter(chip, center, tick, 9, 122);
             if (hit.Tail != null)
                 foreach (var link in hit.Tail)
                 {
@@ -649,16 +661,6 @@ namespace SpaceGirl
                     Burst(Fx.Pop, link, tick, 12, 85);
                     Scatter(Fx.Ribbon, link, tick, 3, 65);
                 }
-            if (!hit.Boss) return;
-            Burst(Fx.Spectrum, center, tick, 37, 496);
-            for (int i = 0; i < 3; i++)
-            {
-                var point = center + new Point(i == 1 ? 78 : -85, (i - 1) * 85);
-                int beat = tick + 5 + i * 6;
-                Burst(Fx.Nova, point, beat, 19, 188, -145);
-                Burst(Fx.Ink, point, beat, 9, 115);
-                Scatter(i == 1 ? Fx.Petal : Fx.Gold, point, beat, 7, 112);
-            }
         }
 
         /// <inheritdoc/>
@@ -767,6 +769,8 @@ namespace SpaceGirl
         /// <summary>Fades secondary marks on the flight clock and hides any surplus pooled layers.</summary>
         private void FinishEffects(int tick)
         {
+            worldLayers = usedLayers;
+            if (finaleStart >= 0) DrawFinale(tick - finaleStart);
             if (!railBand.enabled && tick < railEnd + 8 && tick >= railEnd && railEnd > 0)
                 Layer(Fx.Decay, railTrail.center, railTrail.width, 13, railTrail.angle, (railEnd + 8 - tick) / 10f);
             for (int i = bursts.Count - 1; i >= 0; i--)

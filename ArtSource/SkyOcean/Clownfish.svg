@@ -1,13 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="96" height="68" viewBox="0 0 96 68" stroke="#291934" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-  <g id="tail" fill="#ff883e">
+  <g id="tail" fill="url(#Clownfish-sunset)">
     <path d="M61 32Q80 12 90 21Q96 37 89 52Q77 56 61 37Z"/>
-    <path d="M85 24Q88 35 84 47" stroke="#ffe6ac" stroke-width="4" fill="none"/>
+    <path d="M85 24Q88 35 84 47" stroke="#FFE6AC" stroke-width="4" fill="none"/>
   </g>
-  <path d="M24 20Q26 3 48 7L62 17 54 28M32 49Q38 68 57 57L61 46" fill="#ed5540"/>
-  <path d="M6 34Q16 11 39 15Q57 15 73 29V41Q57 56 33 55Q13 53 6 34Z" fill="#ff902f"/>
-  <path fill="#fff6da" stroke-width="3" d="M28 16Q35 33 27 54L39 55Q48 34 39 15ZM56 19L66 24Q62 35 66 46L56 51Q51 36 56 19Z"/>
-  <path id="fin" fill="#ff6744" stroke-width="3" d="M39 34Q63 30 54 47Q43 46 39 34Z"/>
-  <circle cx="20" cy="30" r="7" fill="#fff6da" stroke-width="3"/>
+  <path d="M24 20Q26 3 48 7L62 17 54 28M32 49Q38 68 57 57L61 46" fill="url(#Clownfish-sunset)"/>
+  <path d="M6 34Q16 11 39 15Q57 15 73 29V41Q57 56 33 55Q13 53 6 34Z" fill="url(#Clownfish-sunset)"/>
+  <path fill="#FFF6DA" stroke-width="3" d="M28 16Q35 33 27 54L39 55Q48 34 39 15ZM56 19L66 24Q62 35 66 46L56 51Q51 36 56 19Z"/>
+  <path id="fin" fill="url(#Clownfish-sunset)" stroke-width="3" d="M39 34Q63 30 54 47Q43 46 39 34Z"/>
+  <circle cx="20" cy="30" r="7" fill="#FFF6DA" stroke-width="3"/>
   <circle cx="18" cy="30" r="3.8" fill="#291934" stroke="none"/>
   <path d="M10 41Q16 45 20 40" stroke-width="3" fill="none"/>
+<g stroke="none" id="Clownfish-detail">
+<path d="M10 29Q15 20 25 20M61 22L66 31" fill="none" stroke="#ffefc5" stroke-width="2"/>
+<circle cx="26" cy="37" r="1.5" fill="#ffffed"/>
+</g>
+<defs id="Clownfish-inks">
+<radialGradient id="Clownfish-sunset" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fff098"/><stop offset="0.33" stop-color="#ff8351"/><stop offset="0.67" stop-color="#fb374f"/><stop offset="1" stop-color="#a51547"/></radialGradient>
+</defs>
 </svg>

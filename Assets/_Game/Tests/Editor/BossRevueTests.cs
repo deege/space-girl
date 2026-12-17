@@ -1,0 +1,122 @@
+using System;
+using System.Linq;
+using System.Numerics;
+using NUnit.Framework;
+using UnityEditor;
+
+namespace SpaceGirl.Tests
+{
+    /// <summary>Run the real boss-only routes without powerups or changes to health and timing.</summary>
+    internal sealed class BossRevueTests
+    {
+        private static readonly string[] Stages =
+        {
+            "MidnightGarden", "ChromeCanyon", "BalloonRace", "SkyOcean", "ElectricCity",
+            "PinballParadise", "HauntedDriveIn", "SaturnDisco", "SunFactory", "InsideThePrism"
+        };
+
+        /// <summary>Recovery shortens on each side of the record without changing the finale's original safety window.</summary>
+        [Test]
+        public void RecoveryTapersAcrossTenSlots()
+        {
+            foreach (PracticeDifficulty level in Enum.GetValues(typeof(PracticeDifficulty)))
+                for (int slot = 1; slot < 10; slot++)
+                    Assert.That(GardenEncounter.RecoveryTicks(slot, level),
+                        Is.GreaterThan(GardenEncounter.RecoveryTicks(slot + 1, level)));
+            Assert.That(GardenEncounter.RecoveryTicks(10, PracticeDifficulty.Easy), Is.EqualTo(150));
+            Assert.That(GardenEncounter.RecoveryTicks(10, PracticeDifficulty.Hard), Is.EqualTo(100));
+        }
+
+        /// <summary>Check the difficulty curve and both score-independent encounters in every slot.</summary>
+        [TestCase(PracticeDifficulty.Easy)]
+        [TestCase(PracticeDifficulty.Normal)]
+        [TestCase(PracticeDifficulty.Hard)]
+        public void StarterKitClearsBothEncounters(PracticeDifficulty difficulty)
+        {
+            int cadence = int.MaxValue;
+            for (int i = 0; i < Stages.Length; i++)
+            {
+                var name = Stages[i];
+                var stage = AssetDatabase.LoadAssetAtPath<CampaignStage>($"Assets/_Game/Levels/{name}/{name}.asset");
+                var strip = stage.scenery.bossParts;
+                Assert.That(strip.width, Is.EqualTo(5 * strip.height), name);
+                var faces = stage.scenery.bossFaces;
+                Assert.That(faces, Is.Not.Null, name);
+                int rows = stage.scenery.baronFaces ? 4 : 8;
+                Assert.That(faces.height * 5, Is.EqualTo(faces.width * rows), name);
+                foreach (bool mid in new[] { true, false })
+                {
+                    var arena = stage.BossArena(mid);
+                    Assert.That(arena.campaignSlot, Is.EqualTo(i + 1));
+                    var wave = arena.waves.Single();
+                    Assert.That(wave.midBoss, Is.EqualTo(mid));
+                    Assert.That(wave.boss, Is.Not.EqualTo(mid));
+                    var run = new GardenEncounter(arena, StageEntry.Starter, difficulty);
+                    var pilot = new BossPilot(run, wave.enemy);
+                    run.Step(pilot);
+                    var actor = run.Flowers.Single();
+                    if (!mid)
+                    {
+                        Assert.That(actor.Act.Cadence, Is.LessThan(cadence));
+                        cadence = actor.Act.Cadence;
+                    }
+                    int phases = 0;
+                    bool sawHazard = false;
+                    while (run.Hearts > 0 && !run.Cleared && run.Tick < 4500)
+                    {
+                        run.Step(pilot);
+                        foreach (var evt in run.Events)
+                            if (evt.Cue == Cue.BossPhase) phases++;
+                        if (actor.Act == null || sawHazard) continue;
+                        foreach (var part in actor.Act.Parts)
+                        {
+                            Assert.That(part.Touches(part.A, 0), Is.EqualTo(part.Live), wave.enemy);
+                            sawHazard |= part.Live;
+                        }
+                    }
+                    Assert.That(run.Cleared, Is.True, $"{wave.enemy} stopped at {run.Tick} with {run.BossHealth} HP");
+                    Assert.That(run.Result.Level.EnemiesDefeated, Is.EqualTo(1), wave.enemy);
+                    if (!mid) Assert.That(sawHazard && phases == 2, Is.True, wave.enemy);
+                }
+            }
+        }
+    }
+
+    /// <summary>Hold a firing lane and sidestep approaching projectiles using normal flight commands.</summary>
+    internal sealed class BossPilot : IFlightInput
+    {
+        private readonly GardenEncounter run;
+        private readonly int x, y;
+        private readonly bool bomb;
+        private int bank = 1;
+
+        /// <summary>Leave room for the long sweeps and align with the pyramid's offset eye.</summary>
+        internal BossPilot(GardenEncounter run, string enemy, bool bomb = true)
+        {
+            this.run = run;
+            this.bomb = bomb;
+            x = enemy is "IronMaestro" or "PrismPyramid" ? 90 : 220;
+            y = enemy is "PrismPyramid" or "Tidekeeper" ? 385 : enemy == "SolarBloom" ? 290 :
+                enemy == "ReelMonster" ? 411 : enemy == "MadameInkwell" ? 328 : 360;
+        }
+
+        /// <inheritdoc/>
+        public FlightCommand ReadTick(int tick)
+        {
+            var at = run.Torso;
+            foreach (var shot in run.Shots)
+            {
+                if (shot.Kind != ShotKind.Seed || shot.Velocity.X >= 0) continue;
+                float time = (at.X - shot.Position.X) / shot.Velocity.X;
+                if (time < .02f || time > .21f) continue;
+                float expected = shot.Position.Y + time * shot.Velocity.Y;
+                if (Math.Abs(expected - (y + bank * 16)) >= 16) continue;
+                bank = -bank;
+                break;
+            }
+            var goal = new Vector2(x, y + bank * 16);
+            var motion = Vector2.Clamp((goal - at) / (430f / GardenTuning.Hz), -Vector2.One, Vector2.One);
+            return new FlightCommand(motion, true, bomb);
+        }
+    }
+}

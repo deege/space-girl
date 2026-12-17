@@ -1,4 +1,5 @@
 {
+  "campaignSlot": 4,
   "seed": 1973,
   "kittenCap": 3,
   "kittenLossPerHit": 1,
@@ -246,6 +247,7 @@
     {"id": "squid-6420", "tick": 6420, "enemy": "JetSquid", "attack": "contact", "fixedPhase": true, "y": 642, "speed": 202, "health": 42, "lifetime": 434},
     {"id": "foam-fanfare-solo-9", "tick": 6525, "enemy": "VelvetJelly", "attack": "weave", "y": 188, "speed": 178, "sway": 78, "firstVolley": 110, "repeat": 174, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": -370, "riseTicks": 116, "health": 42},
     {"id": "urchin-6870", "tick": 6870, "enemy": "VoltUrchin", "attack": "gate", "span": -365, "rooted": true, "fixedPhase": true, "y": 643, "speed": 150, "health": 60, "lifetime": 565},
+    {"id": "tidekeeper", "tick": 6900, "enemy": "Tidekeeper", "attack": "tide-wall", "y": 350, "speed": 145, "sway": 24, "firstVolley": 136, "repeat": 240, "lifetime": 720, "holdX": 1040, "health": 468, "phaseTitle": "Tidekeeper \u2022 rising tide", "fixedPhase": true, "midBoss": true},
     {"id": "blue-vinyl-whirlpool-solo-1", "tick": 6989, "enemy": "VelvetJelly", "attack": "weave", "y": 516, "speed": 178, "sway": 78, "firstVolley": 110, "repeat": 174, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": 370, "riseTicks": 116, "health": 42},
     {"id": "squid-7030", "tick": 7030, "enemy": "JetSquid", "attack": "contact", "fixedPhase": true, "y": 642, "speed": 186, "health": 42, "lifetime": 434},
     {"id": "blue-vinyl-whirlpool-solo-2", "tick": 7221, "enemy": "VelvetJelly", "attack": "weave", "y": 188, "speed": 178, "sway": 78, "firstVolley": 110, "repeat": 174, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": -370, "riseTicks": 116, "health": 42},
@@ -295,7 +297,7 @@
     {"id": "breakwater-boogie-solo-8", "tick": 13253, "enemy": "VelvetJelly", "attack": "weave", "y": 188, "speed": 178, "sway": 78, "firstVolley": 110, "repeat": 174, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": -370, "riseTicks": 116, "health": 42},
     {"id": "breakwater-boogie-solo-9", "tick": 13485, "enemy": "VelvetJelly", "attack": "weave", "y": 516, "speed": 178, "sway": 78, "firstVolley": 110, "repeat": 174, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": 370, "riseTicks": 116, "health": 42},
     {"id": "breakwater-boogie-solo-10", "tick": 13717, "enemy": "VelvetJelly", "attack": "ripple", "y": 188, "speed": 178, "sway": 78, "firstVolley": 145, "repeat": 174, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": -370, "riseTicks": 116, "health": 42},
-    {"id": "tidekeeper", "tick": 13920, "enemy": "Tidekeeper", "attack": "tide-wall", "y": 350, "speed": 145, "sway": 24, "firstVolley": 136, "repeat": 240, "lifetime": 99999, "boss": true, "holdX": 1000, "health": 1680, "phaseTitle": "Tidekeeper • rising tide"},
+    {"id": "finale-4", "tick": 13920, "enemy": "MadameInkwell", "attack": "feature", "y": 360, "startX": 1550, "speed": 270, "firstVolley": 152, "repeat": 170, "lifetime": 99999, "boss": true, "holdX": 1030, "health": 1820, "phaseTitle": "Ink tide"},
     {"id": "royal-escort-a", "tick": 13970, "enemy": "RibbonRay", "attack": "fork", "y": 350, "speed": 145, "sway": 0, "firstVolley": 240, "repeat": 240, "lifetime": 590, "health": 72},
     {"id": "royal-escort-b", "tick": 14030, "enemy": "RibbonRay", "attack": "fork", "y": 350, "speed": 145, "sway": 0, "firstVolley": 240, "repeat": 240, "lifetime": 590, "health": 72}
   ],

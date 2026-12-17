@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="72" viewBox="0 0 80 72" stroke="#100e24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<title>Road Cone</title>
+<g id="cone">
+ <path d="M14 57L33 10Q40 4 47 10L66 57Z" fill="url(#RoadCone-sunset)"/>
+ <path d="M29 25L32 17H48L51 25ZM20 50L24 40H56L60 50Z" stroke="none" fill="#fff9cd"/>
+ <path d="M16 27H64L58 40H45L40 34L35 40H22Z" fill="#201937"/>
+ <path d="M27 30L24 35M50 30L47 35" stroke="#fff8c1" stroke-width="3"/>
+<g stroke="none" id="RoadCone-detail">
+<rect x="16" y="59" width="5" height="3" rx="0" fill="#160e29"/>
+<rect x="26" y="59" width="5" height="3" rx="0" fill="#160e29"/>
+<rect x="36" y="59" width="5" height="3" rx="0" fill="#160e29"/>
+<rect x="46" y="59" width="5" height="3" rx="0" fill="#160e29"/>
+<rect x="56" y="59" width="5" height="3" rx="0" fill="#160e29"/>
+</g>
+</g>
+<path d="M10 56H70L75 64H5Z" fill="url(#RoadCone-gold)"/>
+<defs id="RoadCone-inks">
+<radialGradient id="RoadCone-sunset" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fff098"/><stop offset="0.33" stop-color="#ff8351"/><stop offset="0.67" stop-color="#fb374f"/><stop offset="1" stop-color="#a51547"/></radialGradient>
+<linearGradient id="RoadCone-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
+</defs>
+</svg>

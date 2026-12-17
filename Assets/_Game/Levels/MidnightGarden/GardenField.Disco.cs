@@ -14,6 +14,80 @@ namespace SpaceGirl
             new Color32(39, 241, 255, 255), new Color32(255, 91, 196, 255), new Color32(255, 182, 65, 255)
         };
 
+        /// <summary>Shows the cab destination, plug circuit, speaker buildup and recorded flight before they threaten.</summary>
+        private void DrawCityPatrol(IFlowerView enemy, float tell)
+        {
+            int remaining = enemy.TicksUntilVolley;
+            if (enemy.Attack == "lane-change" && remaining is > 24 and <= 78)
+                DrawTurnSignal(enemy);
+            else if (enemy.LinkedPlug is IFlowerView partner)
+                DrawCircuit(enemy, partner);
+            else if (enemy.Attack == "bass-ring" && (tell > 0 || enemy.TicksSinceVolley < 20))
+            {
+                int diameter = tell > 0 ? 128 - Mathf.RoundToInt(60 * tell) : 68 + enemy.TicksSinceVolley * 8;
+                Layer(Fx.Bass, enemy.Position, diameter, diameter, 0, tell > 0 ? .8f : 1 - enemy.TicksSinceVolley / 20f, 9);
+            }
+            else if (enemy.Recording is { Count: > 0 } tape && remaining <= TapeLoop.Warning + GardenTuning.Hz)
+            {
+                DrawTapePath(tape, 0);
+                int size = 36 + Mathf.Min(TapeLoop.Warning, remaining);
+                Layer(theme.tapeCue, tape[0], size, size, 0, Color.white, 30);
+                Layer(art.seed, enemy.Position + new Point(0, -29), 14, 14, 0, Color.white, 14);
+            }
+        }
+
+        /// <summary>Point along the destination lane for nine tenths of a second before the cab cuts across.</summary>
+        private void DrawTurnSignal(IFlowerView enemy)
+        {
+            float sign = Mathf.Sign(enemy.LaneChange);
+            for (int i = 0; i < 2; i++)
+            {
+                var center = enemy.Position + new Point(0, (37 + 19 * i) * sign);
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    var bar = center + new Point(7 * side, 0);
+                    Layer(square, bar, 23, 9, 36 * sign * side, Color.black, 13);
+                    Layer(square, bar, 18, 5, 36 * sign * side, new Color32(255, 228, 72, 255), 14);
+                }
+            }
+        }
+
+        /// <summary>A dashed cable becomes a solid electric arc between the same two collision points.</summary>
+        private void DrawCircuit(IFlowerView enemy, IFlowerView partner)
+        {
+            var offset = partner.Position - enemy.Position;
+            var center = enemy.Position + offset / 2;
+            int length = Mathf.RoundToInt(offset.Length());
+            float angle = -Mathf.Atan2(offset.Y, offset.X) * Mathf.Rad2Deg;
+            if (enemy.TicksSinceVolley == int.MaxValue)
+            {
+                for (int d = 32; d < length - 22; d += 18)
+                    Layer(square, enemy.Position + offset * (d / (float)length), 10, 4, angle, Color.yellow, 9);
+            }
+            else
+            {
+                Layer(square, center, length, 16, angle, new Color32(6, 28, 55, 255), 7);
+                Layer(square, center, length, 12, angle, new Color32(23, 228, 249, 255), 8);
+                Layer(square, center, length, 5, angle, Color.white, 9);
+                float phase = reduceFlashes ? .5f : Mathf.Repeat(enemy.Age / 32f, 1);
+                Layer(Fx.Crackle, enemy.Position + offset * phase, 47, 47, angle, 1, 11);
+            }
+        }
+
+        /// <summary>Trace the part still to play, skipping stationary or overlapping samples.</summary>
+        private void DrawTapePath(TapeLoop tape, int start)
+        {
+            Point previous = new Point(-100, -100);
+            for (int i = start; i < tape.Count; i += 2)
+            {
+                var point = tape[i];
+                if (Point.DistanceSquared(point, previous) < 100) continue;
+                Layer(square, point, 9, 9, 45, new Color32(255, 77, 32, 255), 15);
+                Layer(square, point, 5, 5, 45, Color.white, 16);
+                previous = point;
+            }
+        }
+
         /// <summary>Renders a shootable core above the apparatus. Only the arms follow the angular clock.</summary>
         private void DrawMachine(IFlowerView generator)
         {
@@ -110,20 +184,33 @@ namespace SpaceGirl
         private float DrawDropShaft(IGardenWorldView run)
         {
             if (!theme.dropShaft || run.CameraTravel is not Point cameraCenter) return 0;
+            if (theme.raceParts && run.Course.Count == 0) return 0;
             var route = theme.cameraPath.waypoints;
             for (int i = 1; i < route.Length; i++)
             {
                 var start = route[i - 1];
                 var end = route[i];
-                if (!end.linear || end.position.y >= start.position.y) continue;
-                int inside = Mathf.Min(run.Tick - start.tick, end.tick - run.Tick);
-                float blend = Mathf.SmoothStep(0, 1, (inside + 32) / 64f);
-                if (blend <= 0) continue;
+                if (!end.linear || end.position.y == start.position.y) continue;
+                // The encounter increments Tick after sampling the camera and resolving collision.
+                int frame = theme.runningLights ? run.Tick - 1 : run.Tick;
+                int elapsed = frame - start.tick;
+                int remaining = end.tick - frame;
+                int lead = theme.runningLights ? GardenTuning.Hz : 32;
+                if (elapsed <= -lead || remaining <= -32) continue;
+                float blend = Mathf.SmoothStep(0, 1, (Mathf.Min(elapsed, remaining) + 32) / 64f);
                 var direction = (end.position - start.position).normalized;
                 var along = new Point(direction.x, -direction.y);
                 var across = new Point(-along.Y, along.X);
-                var origin = new Point(640, 360);
+                var origin = GardenEncounter.FieldCenter;
                 float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+                if (theme.runningLights)
+                {
+                    float fade = elapsed < 0 ? Mathf.SmoothStep(0, 1, (elapsed + lead) / 40f) : 1;
+                    if (remaining < 32) fade = blend;
+                    var edge = theme.cameraPath.RailAt(Mathf.Min(frame, end.tick - 1));
+                    DrawRunningLights(origin, along, edge, angle, elapsed, fade);
+                    if (blend <= 0) return 0;
+                }
                 float travel = Vector2.Dot(new Vector2(cameraCenter.X, cameraCenter.Y) - start.position, direction) * Ppu;
                 float offset = Mathf.Repeat(travel + 512, 1024) - 512;
                 for (int tile = -1; tile <= 1; tile++)
@@ -145,6 +232,20 @@ namespace SpaceGirl
                 return blend;
             }
             return 0;
+        }
+
+        /// <summary>Leads each turn with paired light strips that chase forward along the inner cables.</summary>
+        private void DrawRunningLights(Point origin, Point along, Point edge, float angle, int elapsed, float fade)
+        {
+            float offset = reduceFlashes ? 0 : Mathf.Repeat(elapsed * 3 + 512, 1024) - 512;
+            var tint = new Color(1, 1, 1, fade * (reduceFlashes ? .65f : .9f));
+            const int width = GardenEncounter.RailStripWidth;
+            for (int tile = -1; tile <= 1; tile++)
+            {
+                var center = origin + along * (1024 * tile + offset);
+                Layer(theme.runningLights, center + edge, 1024, width, angle, tint, 4);
+                Layer(theme.runningLights, center - edge, 1024, width, angle, tint, 4);
+            }
         }
 
         /// <summary>Locks the foundry rig to the flight clock so pausing and scrubbing preserve the light pattern.</summary>

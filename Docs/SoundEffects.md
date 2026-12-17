@@ -17,7 +17,7 @@ Expand a stage in the same Inspector to [edit its playlist and boss loop](FirstP
 | [Midnight Garden](../Assets/_Game/Levels/MidnightGarden/MidnightGarden.asset) | [Midnight Garden.mp3](../Assets/_Game/Levels/MidnightGarden/Midnight%20Garden.mp3) |
 | [Chrome Canyon](../Assets/_Game/Levels/ChromeCanyon/ChromeCanyon.asset) | [Chrome Canyon Groove.mp3](../Assets/_Game/Levels/ChromeCanyon/Chrome%20Canyon%20Groove.mp3) |
 | [The Sky Is an Ocean](../Assets/_Game/Levels/SkyOcean/SkyOcean.asset) | [The Sky Is an Ocean.mp3](../Assets/_Game/Levels/SkyOcean/The%20Sky%20Is%20an%20Ocean.mp3) |
-| [The Electric City](../Assets/_Game/Levels/ElectricCity/ElectricCity.asset) | [GardenGroove.wav](../Assets/_Game/Audio/GardenGroove.wav) |
+| [The Electric City](../Assets/_Game/Levels/ElectricCity/ElectricCity.asset) | [The Electric City.mp3](../Assets/_Game/Levels/ElectricCity/The%20Electric%20City.mp3) |
 | [Inside the Prism](../Assets/_Game/Levels/InsideThePrism/InsideThePrism.asset) | [GardenGroove.wav](../Assets/_Game/Audio/GardenGroove.wav) |
 
 ## Sound effects

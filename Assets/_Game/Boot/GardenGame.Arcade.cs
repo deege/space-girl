@@ -6,6 +6,34 @@ namespace SpaceGirl
     internal sealed partial class GardenGame
     {
         internal IArcadeScores Scores { private get; set; }
+        private CampaignStage preview;
+        private CampaignStage FlightStage => runKind == RunKind.BossPractice ? preview : campaign[stageIndex];
+
+        /// <summary>Offer both encounters in campaign order without granting stage access or posting scores.</summary>
+        private void ShowBossPairs()
+        {
+            RestoreClock();
+            StopFlight();
+            field.Attract(campaign[0].scenery);
+            sound.StartPlaylist(sounds.menu.Gain, sounds.menu.Clip);
+            var pairs = new CampaignStage[campaign.Length + bossPreviews.Length];
+            foreach (var stage in campaign) pairs[stage.Load().campaignSlot - 1] = stage;
+            foreach (var stage in bossPreviews) pairs[stage.Load().campaignSlot - 1] = stage;
+            menu.BossPairs(pairs, Arcade, (stage, support) =>
+            {
+                menu.ChooseRecord(shortArt, Albums, album =>
+                {
+                    selectedAlbum = album;
+                    runKind = RunKind.BossPractice;
+                    stageIndex = 0;
+                    preview = stage;
+                    activeStage = stage.BossArena(support);
+                    stageEntry = StageEntry.Fresh(difficulty);
+                    NewRun();
+                }, ShowBossPairs, level => difficulty = level);
+            });
+        }
+
         private bool Rush => runKind == RunKind.BossRush;
         private bool Challenge => Rush || runKind == RunKind.ScoreAttack;
         private string ChallengeKey => Rush ? "boss-rush" : campaign[stageIndex].stageId;

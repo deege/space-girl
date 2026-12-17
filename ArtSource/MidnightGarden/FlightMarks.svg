@@ -1,7 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="32" viewBox="0 0 128 32">
   <title>Combat marks • four 32 px cells from left to right</title>
-  <g id="bolt"><rect x="1" y="12" width="30" height="8" rx="4" fill="#84f1dd"/></g>
-  <g id="bomb"><rect x="34" y="5" width="28" height="22" rx="9" fill="#ffb84b" stroke="#ffe2a7" stroke-width="3"/></g>
-  <g id="seed"><circle cx="80" cy="16" r="15" fill="#e14f84"/><circle cx="80" cy="16" r="8" fill="#fff4df"/></g>
+  <g id="bolt" transform="translate(16 16)" stroke-linejoin="round"><path d="M-13 -2L5 -3L14 0L5 3L-13 2L-7 0Z" fill="#43ffe6" stroke="#190c2c" stroke-width="1.7"/>
+<path d="M-5 0H8" fill="none" stroke="#ffffed" stroke-width="2"/></g>
+  <g id="bomb" transform="translate(48 16)" stroke-linejoin="round"><path d="M-13 -10L5 -11L14 0L5 11L-13 10L-7 0Z" fill="#ffaf35" stroke="#190c2c" stroke-width="2.8"/>
+<path d="M-8 -6L5 -7L10 0L5 7L-8 6L0 0Z" fill="#43ffe6"/>
+<circle cx="4" cy="0" r="4" fill="#ffffed"/></g>
+  <g id="seed" transform="translate(80 16)" stroke-linejoin="round"><circle cx="0" cy="0" r="13.9" fill="#ff245b" stroke="#190c2c" stroke-width="4"/>
+<circle cx="0" cy="0" r="8.1" fill="#fffff3"/>
+<circle cx="-6.5" cy="-6.5" r="2" fill="#ffea45"/></g>
   <g id="impact"><circle cx="112" cy="16" r="14" fill="none" stroke="#ffffff" stroke-width="2.5"/></g>
 </svg>

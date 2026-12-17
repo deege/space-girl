@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84829296a1104db4874b8c467745761f, type: 3}
   m_Name: ElectricCityRoute
   m_EditorClassIdentifier:
+  railOffset: 306
   waypoints:
   - label: Start
     tick: 0
@@ -22,33 +23,37 @@ MonoBehaviour:
   - label: Penthouse Funk
     tick: 2688
     position: {x: 42, y: 0}
-  - label: Penthouse Funk bend
-    tick: 3360
-    position: {x: 48, y: 8}
+  - label: Penthouse Funk rooftop
+    tick: 3168
+    position: {x: 50, y: 8}
+    linear: 1
   - label: Neon Fire Escape
     tick: 4928
     position: {x: 67, y: 8}
-  - label: Neon Fire Escape bend
-    tick: 5600
-    position: {x: 73, y: -2}
+  - label: Neon Fire Escape landing
+    tick: 5528
+    position: {x: 77, y: -2}
+    linear: 1
   - label: Neon Fire Escape rewind
     tick: 6048
-    position: {x: 68, y: -2}
+    position: {x: 72, y: -2}
   - label: Radio Freefall
     tick: 7168
     position: {x: 91, y: -2}
-  - label: Radio Freefall bend
-    tick: 7840
+  - label: Radio Freefall landing
+    tick: 7528
     position: {x: 97, y: -8}
+    linear: 1
   - label: Radio Freefall rewind
     tick: 8288
     position: {x: 92, y: -8}
   - label: Electric Slide
     tick: 9408
     position: {x: 119, y: -8}
-  - label: Electric Slide bend
-    tick: 10080
-    position: {x: 125, y: 0}
+  - label: Electric Slide rooftop
+    tick: 9888
+    position: {x: 127, y: 0}
+    linear: 1
   - label: Midnight Line
     tick: 11648
     position: {x: 153, y: 0}

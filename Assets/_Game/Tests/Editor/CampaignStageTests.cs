@@ -256,7 +256,7 @@ namespace SpaceGirl.Tests
             var stage = Stage("ChromeCanyon");
             var run = new GardenEncounter(stage.Load(), stage.PracticeEntry);
             var input = Pilot().Open(stage.stageId);
-            while (!run.Cleared && run.Hearts > 0 && run.Tick < 15000) run.Step(input);
+            while (!run.Cleared && run.Hearts > 0 && run.Tick < 17000) run.Step(input);
             Assert.That(run.Cleared, Is.True, $"Stopped at tick {run.Tick} with {run.Hearts} hearts.");
         }
 
@@ -267,7 +267,7 @@ namespace SpaceGirl.Tests
             foreach (var stage in Campaign())
             {
                 var arena = stage.BossArena();
-                var authored = stage.Load().waves.Single(w => w.boss || w.enemy == "SolarBloom");
+                var authored = stage.Load().waves.Single(w => w.boss);
                 Assert.That(arena.waves.Single().tick, Is.Zero);
                 Assert.That(arena.waves[0].health, Is.EqualTo(authored.health));
                 Assert.That(arena.waves[0].id, Is.EqualTo(authored.id));
@@ -297,7 +297,7 @@ namespace SpaceGirl.Tests
                         while (route.Tick < 1200 && route.Hearts > 0) route.Step(pilot);
                         Assert.That(route.Hearts, Is.Positive, $"{stage.title} {artist} {level}");
                     }
-                    var boss = stage.Load().waves.Single(w => w.boss || w.enemy == "SolarBloom");
+                    var boss = stage.Load().waves.Single(w => w.boss);
                     boss.tick = 0;
                     var run = new GardenEncounter(new GardenStageData { waves = new[] { boss } }, StageEntry.Fresh(level), level);
                     var idle = new StationaryPilot();
@@ -321,7 +321,7 @@ namespace SpaceGirl.Tests
         {
             foreach (var stage in Campaign())
             {
-                var wave = stage.Load().waves.Single(w => w.boss || w.enemy == "SolarBloom");
+                var wave = stage.Load().waves.Single(w => w.boss);
                 wave.tick = 0;
                 var run = new GardenEncounter(new GardenStageData { waves = new[] { wave } });
                 var idle = new StationaryPilot();
@@ -351,12 +351,12 @@ namespace SpaceGirl.Tests
             var entry = StageEntry.Starter;
             var pilot = Pilot();
             var stages = Campaign();
-            Assert.That(stages.Select(stage => stage.stageId), Is.EqualTo(new[] { "midnight-garden", "chrome-canyon", "sky-ocean", "electric-city", "inside-the-prism" }));
+            Assert.That(stages.Select(stage => stage.stageId), Is.EqualTo(new[] { "midnight-garden", "chrome-canyon", "balloon-race", "sky-ocean", "electric-city", "inside-the-prism" }));
             double previousShooterRate = 0;
             foreach (var stage in stages)
             {
                 var data = stage.Load();
-                var boss = data.waves.Single(wave => wave.boss || wave.enemy == "SolarBloom");
+                var boss = data.waves.Single(wave => wave.boss);
                 var run = new GardenEncounter(data, entry);
                 var controls = pilot.Open(stage.stageId);
                 Assert.That(controls, Is.Not.Null);
@@ -403,7 +403,7 @@ namespace SpaceGirl.Tests
                 Assert.That(longestGap, Is.LessThanOrEqualTo(6 * GardenTuning.Hz), stage.title);
                 previousShooterRate = shooterRate;
                 Assert.That(bossKills, Is.EqualTo(1));
-                Assert.That(phases, Is.EqualTo(1));
+                Assert.That(phases, Is.EqualTo(2));
                 Assert.That(sections, Is.EqualTo(data.sections.Length));
                 Assert.That(stats.Level.EnemiesDefeated, Is.EqualTo(kills));
                 Assert.That(stats.Level.HitsTaken, Is.EqualTo(hits));
@@ -454,7 +454,9 @@ namespace SpaceGirl.Tests
             data.rescues = System.Array.Empty<GardenRescueData>();
             var run = new GardenEncounter(data);
             var controls = new LanePilot(bomb: true, dodge: run, approach: Pilot().Open(stage.stageId));
-            while (!run.Cleared && run.Hearts > 0 && run.Tick < 20000) run.Step(controls);
+            var headliner = data.waves.Single(wave => wave.boss);
+            var finale = new BossPilot(run, headliner.enemy);
+            while (!run.Cleared && run.Hearts > 0 && run.Tick < 20000) run.Step(run.Tick >= headliner.tick ? finale : controls);
             Assert.That(run.Cleared, Is.True, $"Stopped at tick {run.Tick} with {run.Hearts} hearts and {run.BossHealth} boss health.");
             Assert.That((run.Power, run.Charges, run.Kittens), Is.EqualTo((1, 0, 0)));
         }
@@ -714,7 +716,9 @@ namespace SpaceGirl.Tests
         [Test]
         public void WardenPunishesStayingInTheMarkedLane()
         {
-            var boss = Stage("ChromeCanyon").Load().waves.Last();
+            var boss = Stage("ChromeCanyon").BossArena(true).waves.Single();
+            // Keep the smaller Warden alive through three full rail cycles.
+            boss.health = 1450;
             boss.tick = 0;
             var run = new GardenEncounter(new GardenStageData { waves = new[] { boss } });
             var controls = new LanePilot(bomb: false);
@@ -1054,9 +1058,219 @@ namespace SpaceGirl.Tests
             data.rescues = System.Array.Empty<GardenRescueData>();
             var run = new GardenEncounter(data);
             var controls = StarterRoute(stage, data, false);
-            while (run.Tick < 20000 && run.Hearts > 0 && !run.Cleared) run.Step(controls);
+            var headliner = data.waves.Single(wave => wave.boss);
+            var finale = new BossPilot(run, headliner.enemy, false);
+            while (run.Tick < 20000 && run.Hearts > 0 && !run.Cleared) run.Step(run.Tick >= headliner.tick ? finale : controls);
             Assert.That(run.Cleared, Is.True, $"Stopped at {run.Tick} with {run.BossHealth} boss health.");
             Assert.That((run.Power, run.Charges), Is.EqualTo((1, 0)));
+        }
+
+        /// <summary>Checks City patrol art coverage and keeps each silhouette tied to a consistent shot pattern.</summary>
+        [Test]
+        public void CityPatrolsHaveDistinctAnimatedAttackCues()
+        {
+            var stage = Stage("ElectricCity");
+            var art = stage.scenery;
+            var patrols = stage.Load().patrols.SelectMany(p => p.Members())
+                .Where(w => w.enemy != GardenPatrol.Enemy).GroupBy(w => w.enemy).ToArray();
+            Assert.That(patrols.Length, Is.GreaterThanOrEqualTo(15));
+            Assert.That(art.enemyRows.Select(row => row.enemy), Is.EquivalentTo(patrols.Select(p => p.Key)));
+            Assert.That(art.enemyPoses.height * 12, Is.EqualTo(art.enemyPoses.width * art.enemyRows.Length));
+            foreach (var patrol in patrols)
+                Assert.That(patrol.Select(w => w.attack).Distinct().Count(), Is.EqualTo(1), patrol.Key);
+            Assert.That(art.bossPhaseTwo, Is.Not.Null.And.Not.EqualTo(art.boss));
+        }
+
+        /// <summary>Isolates the authored attack and cadence from scrolling and neighboring patrols.</summary>
+        private static GardenEncounter CityPatrol(string enemy, int x, params int[] lanes)
+        {
+            var patrol = Stage("ElectricCity").Load().patrols.First(p => p.enemy == enemy);
+            patrol.tick = patrol.speed = patrol.sway = patrol.riseTicks = 0;
+            patrol.startX = x;
+            patrol.lanes = lanes;
+            return new GardenEncounter(new GardenStageData { patrols = new[] { patrol } });
+        }
+
+        /// <summary>The cab holds its lane during the warning and fires once the turn is complete.</summary>
+        [TestCase(180, 300)]
+        [TestCase(520, 400)]
+        public void TaxiChangesLaneBeforeFiring(int entry, int destination)
+        {
+            var run = CityPatrol("TaxiCab", 820, entry);
+            var idle = new StationaryPilot();
+            while (run.Tick < 126) run.Step(idle);
+            Assert.That(run.Flowers.Single().Position.Y, Is.EqualTo(entry));
+            Assert.That(run.Shots, Is.Empty);
+            while (run.Tick < 150) run.Step(idle);
+            Assert.That(run.Shots.Single().Position.Y, Is.EqualTo(destination));
+        }
+
+        /// <summary>The cable between two plugs becomes dangerous only after the charge completes.</summary>
+        [Test]
+        public void PlugWarningIsSafeUntilIgnition()
+        {
+            var run = CityPatrol("PowerPlug", 220, 240, 480);
+            var idle = new StationaryPilot();
+            while (run.Tick < 94) run.Step(idle);
+            Assert.That(run.Hearts, Is.EqualTo(3));
+            run.Step(idle);
+            Assert.That(run.Hearts, Is.EqualTo(2));
+        }
+
+        /// <summary>Either destroyed endpoint breaks the circuit immediately.</summary>
+        [TestCase(350, 520)]
+        [TestCase(160, 350)]
+        public void DestroyingEitherPlugCutsTheArc(int top, int bottom)
+        {
+            var run = CityPatrol("PowerPlug", 640, top, bottom);
+            var pilot = new LanePilot(false);
+            run.Step(pilot);
+            Assert.That(run.Flowers.Count(f => f.LinkedPlug != null), Is.EqualTo(1));
+            while (run.Tick < 100) run.Step(pilot);
+            Assert.That(run.Flowers.Single().LinkedPlug, Is.Null);
+        }
+
+        /// <summary>Each speaker emits a single expanding ring with a gap facing the pilot's side.</summary>
+        [Test]
+        public void SpeakerLeavesAnOpening()
+        {
+            var run = CityPatrol("BoomBox", 800, 360);
+            var idle = new StationaryPilot();
+            while (run.Tick < 95) run.Step(idle);
+            Assert.That(run.Shots.Count, Is.EqualTo(27));
+            Assert.That(run.Shots.All(s => s.Velocity.Length() > 240 && s.Velocity.X > -210), Is.True);
+        }
+
+        /// <summary>Move away during the countdown and verify that playback follows the old positions in order.</summary>
+        [Test]
+        public void MixTapeReplaysOneSecondOfFlight()
+        {
+            var run = CityPatrol("MixTape", 820, 230);
+            var idle = new StationaryPilot();
+            var down = new WallPilot(1);
+            var path = new List<System.Numerics.Vector2>();
+            while (run.Tick < 149)
+            {
+                bool move = run.Tick is >= 50 and < 65 or >= 110 and < 125;
+                run.Step(move ? down : idle);
+                if (run.Tick is >= 42 and < 102) path.Add(run.Torso);
+            }
+            Assert.That(run.Shots, Is.Empty);
+            foreach (var position in path)
+            {
+                run.Step(idle);
+                Assert.That(run.Shots.Single().Position, Is.EqualTo(position));
+            }
+            run.Step(idle);
+            Assert.That(run.Shots, Is.Empty);
+            Assert.That(run.Hearts, Is.EqualTo(3));
+        }
+
+        /// <summary>A rotating arm sweeps into a stationary pilot even when the hub stays clear.</summary>
+        [TestCase(120)]
+        [TestCase(-120)]
+        public void TurnstileSweepsBothWays(int period)
+        {
+            var barrier = new GardenIslandData { startX = 220, y = 260, width = 300, height = 60, spin = period };
+            var run = new GardenEncounter(new GardenStageData { islands = new[] { barrier }, minimumTicks = 60 });
+            var idle = new StationaryPilot();
+            run.Step(idle);
+            Assert.That(run.Hearts, Is.EqualTo(3));
+            while (run.Tick < 30) run.Step(idle);
+            Assert.That(run.Hearts, Is.EqualTo(2));
+            Assert.That(run.Islands.Single().Arm.Y, Is.EqualTo(period > 0 ? 138 : -138).Within(.01f));
+        }
+
+        /// <summary>Neither friendly nor hostile projectiles destroy or pass through the locked hub.</summary>
+        [Test]
+        public void LockedTurnstileBlocksFireFromBothSides()
+        {
+            var barrier = new GardenIslandData { id = "lock", startX = 610, y = 360, width = 300, height = 60, spin = 180 };
+            var wave = new Wave { enemy = "caster", attack = "lane-shot", startX = 960, y = 360, firstVolley = 1, lifetime = 200 };
+            var run = new GardenEncounter(new GardenStageData { islands = new[] { barrier }, waves = new[] { wave } });
+            var pilot = new LanePilot(false);
+            bool left = false, right = false;
+            while (run.Tick < 110)
+            {
+                run.Step(pilot);
+                foreach (var hit in run.Events.Where(e => e.Source == "lock"))
+                {
+                    left |= hit.Position.X < 610;
+                    right |= hit.Position.X > 610;
+                }
+            }
+            Assert.That(left && right, Is.True);
+            Assert.That(run.Islands.Count, Is.EqualTo(1));
+            Assert.That(run.Result.Level.EnemiesDefeated, Is.Zero);
+        }
+
+        /// <summary>Checks the City soundtrack against measured beats near the opening, midpoint and boss entrance.</summary>
+        [Test]
+        public void CitySkylineFollowsTheMusic()
+        {
+            var stage = Stage("ElectricCity");
+            Assert.That(stage.musicPlaylist.Single().name, Is.EqualTo(stage.title));
+            Assert.That(stage.musicPlaylist[0].length, Is.EqualTo(240).Within(.1f));
+            var scenery = stage.scenery;
+            Assert.That(scenery.skylinePulse, Is.Positive);
+            foreach (float seconds in new[] { .82694f, 118.04312f, 239.38267f })
+            {
+                float beat = scenery.SkylineBeat(seconds);
+                Assert.That(beat, Is.EqualTo(Mathf.Round(beat)).Within(.03f));
+            }
+        }
+
+        /// <summary>Press against either wall through every turn and verify that the lit edges contain the torso.</summary>
+        [TestCase(-1)]
+        [TestCase(1)]
+        public void CityRailsGuideThePilotWithoutDamage(int direction)
+        {
+            var route = Stage("ElectricCity").Load().cameraPath;
+            var run = new GardenEncounter(new GardenStageData { cameraPath = route, minimumTicks = 10000 });
+            var pilot = new WallPilot(direction);
+            int turns = 0;
+            while (run.Tick < 10000)
+            {
+                int tick = run.Tick;
+                var edge = route.RailAt(tick);
+                run.Step(pilot);
+                if (edge == System.Numerics.Vector2.Zero) continue;
+                if (route.RailAt(tick - 1) == System.Numerics.Vector2.Zero) turns++;
+                var offset = run.Torso - GardenEncounter.FieldCenter;
+                float distance = Mathf.Abs(System.Numerics.Vector2.Dot(offset, System.Numerics.Vector2.Normalize(edge)));
+                Assert.That(distance + GardenEncounter.TorsoRadius + GardenEncounter.RailStripWidth / 2f,
+                    Is.LessThanOrEqualTo(edge.Length() + .001f), $"Tick {tick}");
+            }
+            Assert.That(turns, Is.EqualTo(4));
+            Assert.That(run.Hearts, Is.EqualTo(3));
+            Assert.That(run.Torso.Y, Is.EqualTo(direction < 0 ? 33 : 686));
+        }
+
+        /// <summary>Checks that each City turn follows the power lines at the same speed as Pearl Dive.</summary>
+        [TestCase("penthouse-funk", 8)]
+        [TestCase("neon-fire-escape", -10)]
+        [TestCase("radio-freefall", -6)]
+        [TestCase("electric-slide", 8)]
+        public void CityFollowsDiagonalPowerLines(string section, int rise)
+        {
+            var stage = Stage("ElectricCity");
+            var data = stage.Load();
+            Assert.That(stage.scenery.dropShaft, Is.Not.Null);
+            Assert.That(stage.scenery.runningLights, Is.Not.Null);
+            int start = data.sections.Single(s => s.id == section).tick;
+            var edge = data.cameraPath.RailAt(start);
+            Assert.That(edge.Length(), Is.EqualTo(306).Within(.001f));
+            Assert.That(edge.X, Is.EqualTo(Mathf.Sign(rise) * edge.Y).Within(.001f));
+            Assert.That(data.cameraPath.RailAt(start - 30).Length(), Is.GreaterThan(edge.Length()));
+            var origin = data.cameraPath.PositionAt(start);
+            int duration = Mathf.Abs(rise) * GardenTuning.Hz;
+            for (int tick = 1; tick <= duration; tick++)
+            {
+                var travel = data.cameraPath.PositionAt(start + tick) - origin;
+                float distance = tick / (float)GardenTuning.Hz;
+                Assert.That(travel.X, Is.EqualTo(distance).Within(.001f));
+                Assert.That(travel.Y, Is.EqualTo(Mathf.Sign(rise) * distance).Within(.001f));
+            }
         }
 
         /// <summary>Rescues the rooftop kitten and converts the authored crossfire with the collected obsidian Prism.</summary>
@@ -1093,7 +1307,9 @@ namespace SpaceGirl.Tests
             data.rescues = System.Array.Empty<GardenRescueData>();
             var run = new GardenEncounter(data);
             var pilot = StarterRoute(stage, data, true);
-            while (!run.Cleared && run.Tick < 20000 && run.Hearts > 0) run.Step(pilot);
+            var headliner = data.waves.Single(wave => wave.boss);
+            var finale = new BossPilot(run, headliner.enemy);
+            while (!run.Cleared && run.Tick < 20000 && run.Hearts > 0) run.Step(run.Tick >= headliner.tick ? finale : pilot);
             Assert.That(run.Cleared, Is.True);
             Assert.That((run.Kittens, run.Charges, run.Power), Is.EqualTo((0, 0, 1)));
         }
@@ -1109,10 +1325,12 @@ namespace SpaceGirl.Tests
             foreach (var wave in data.waves) wave.prism = false;
             var run = new GardenEncounter(data, StageEntry.Starter, difficulty);
             var pilot = StarterRoute(stage, data, true);
+            var headliner = data.waves.Single(wave => wave.boss);
+            var finale = new BossPilot(run, headliner.enemy);
             bool fractured = false;
             while (!run.Cleared && run.Hearts > 0 && run.Tick < 20000)
             {
-                run.Step(pilot);
+                run.Step(run.Tick >= headliner.tick ? finale : pilot);
                 fractured |= run.Events.Any(evt => evt.Cue == Cue.BossPhase);
             }
             Assert.That(fractured && run.Cleared, Is.True, $"Tick {run.Tick}, hearts {run.Hearts}, boss HP {run.BossHealth}.");
@@ -1135,7 +1353,12 @@ namespace SpaceGirl.Tests
                 {
                     if (stage.stageId == "sky-ocean") command.y *= .35f;
                 }
-                else if (command.tick < firstSolo) command.y = command.x = 0;
+                else if (command.tick < firstSolo)
+                {
+                    command.y = 0;
+                    // Keep City's horizontal entry into the first pair of rails.
+                    if (stage.stageId != "electric-city") command.x = 0;
+                }
                 command.fire = true;
                 command.bomb = bomb;
                 command.release = false;

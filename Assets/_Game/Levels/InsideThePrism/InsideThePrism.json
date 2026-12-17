@@ -1,4 +1,5 @@
 {
+  "campaignSlot": 10,
   "seed": 1975,
   "kittenCap": 3,
   "kittenLossPerHit": 1,
@@ -185,6 +186,7 @@
     {"id": "mirrorball-stair-solo-13", "tick": 7202, "enemy": "MirrorSpider", "attack": "pinwheel", "y": 188, "speed": 194, "sway": 104, "firstVolley": 130, "repeat": 156, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": -370, "riseTicks": 104, "health": 54},
     {"id": "mirrorball-stair-solo-14", "tick": 7358, "enemy": "MirrorSpider", "attack": "pinwheel", "y": 516, "speed": 194, "sway": 104, "firstVolley": 130, "repeat": 156, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": 370, "riseTicks": 104, "health": 54},
     {"id": "double-exposure-solo-1", "tick": 7618, "enemy": "MirrorSpider", "attack": "pinwheel", "y": 516, "speed": 194, "sway": 104, "firstVolley": 130, "repeat": 156, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": 370, "riseTicks": 104, "health": 54},
+    {"id": "hollow-sun", "tick": 7730, "enemy": "HollowSun", "attack": "diamond-bloom", "y": 445, "speed": 160, "sway": 35, "firstVolley": 100, "repeat": 210, "lifetime": 720, "health": 660, "holdX": 1040, "phaseTitle": "Hollow Sun • broken corona", "fixedPhase": true, "midBoss": true},
     {"id": "double-exposure-solo-2", "tick": 7774, "enemy": "MirrorSpider", "attack": "pinwheel", "y": 188, "speed": 194, "sway": 104, "firstVolley": 130, "repeat": 156, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": -370, "riseTicks": 104, "health": 54},
     {"id": "double-exposure-solo-3", "tick": 7930, "enemy": "MirrorSpider", "attack": "pinwheel", "y": 516, "speed": 194, "sway": 104, "firstVolley": 130, "repeat": 156, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": 370, "riseTicks": 104, "health": 54},
     {"id": "double-exposure-solo-4", "tick": 8086, "enemy": "GlassMoth", "attack": "echo", "y": 350, "speed": 194, "sway": 0, "firstVolley": 104, "repeat": 156, "lifetime": 710, "prism": true, "prismColor": "Sunburst", "prismLocked": true},
@@ -226,6 +228,6 @@
     {"id": "last-dance-solo-15", "tick": 14378, "enemy": "ShardObelisk", "attack": "gap-ring", "y": 610, "speed": 125, "sway": 0, "firstVolley": 130, "repeat": 156, "lifetime": 710, "rooted": true},
     {"id": "last-dance-solo-16", "tick": 14534, "enemy": "MirrorSpider", "attack": "pinwheel", "y": 188, "speed": 194, "sway": 104, "firstVolley": 130, "repeat": 156, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": -370, "riseTicks": 104, "health": 54},
     {"id": "last-dance-solo-17", "tick": 14690, "enemy": "MirrorSpider", "attack": "pinwheel", "y": 516, "speed": 194, "sway": 104, "firstVolley": 130, "repeat": 156, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": 370, "riseTicks": 104, "health": 54},
-    {"id": "hollow-sun", "tick": 14872, "enemy": "HollowSun", "attack": "diamond-bloom", "y": 350, "speed": 160, "sway": 22, "firstVolley": 100, "repeat": 210, "lifetime": 99999, "boss": true, "health": 2240, "holdX": 980, "phaseTitle": "Hollow Sun • broken corona"}
+    {"id": "finale-10", "tick": 14872, "enemy": "PrismPyramid", "attack": "feature", "y": 360, "startX": 1550, "speed": 270, "firstVolley": 152, "repeat": 170, "lifetime": 99999, "boss": true, "holdX": 1030, "health": 2330, "phaseTitle": "Full spectrum"}
   ]
 }

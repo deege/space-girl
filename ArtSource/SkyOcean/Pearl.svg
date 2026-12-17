@@ -1,6 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
-  <circle cx="18" cy="18" r="16" fill="#ff518f" stroke="#371a48" stroke-width="3"/>
-  <circle cx="18" cy="18" r="11" fill="#a4eaff"/>
-  <circle cx="16" cy="16" r="8" fill="#fff6e5"/>
-  <circle cx="12" cy="12" r="4" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="-18 -18 36 36" stroke-linecap="round" stroke-linejoin="round">
+<title>Pearl</title>
+<defs>
+<radialGradient id="glass" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffffed"/><stop offset="0.25" stop-color="#43ffe6"/><stop offset="0.5" stop-color="#15b8ca"/><stop offset="0.75" stop-color="#224290"/><stop offset="1" stop-color="#160e29"/></radialGradient>
+</defs>
+<circle cx="0" cy="0" r="15.6" fill="#ff245b" stroke="#190c2c" stroke-width="4.6"/>
+<circle cx="0" cy="0" r="10" fill="url(#glass)"/>
+<circle cx="-2" cy="-1" r="7.8" fill="#fffff3"/>
+<circle cx="-9" cy="-8" r="2.1" fill="#ffea45"/>
 </svg>

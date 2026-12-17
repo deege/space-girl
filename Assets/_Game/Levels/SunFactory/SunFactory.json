@@ -1,0 +1,8 @@
+{
+  "campaignSlot": 9,
+  "seed": 1971,
+  "waves": [
+    {"id": "support-9", "tick": 0, "enemy": "KilnImp", "attack": "feature", "y": 360, "speed": 235, "sway": 62, "firstVolley": 126, "repeat": 160, "lifetime": 99999, "holdX": 989, "phaseTitle": "Second wind", "midBoss": true, "health": 628},
+    {"id": "finale-9", "tick": 900, "enemy": "LadySol", "attack": "feature", "y": 360, "startX": 1550, "speed": 270, "firstVolley": 152, "repeat": 170, "lifetime": 99999, "boss": true, "holdX": 1030, "health": 2245, "phaseTitle": "Solar maximum"}
+  ]
+}

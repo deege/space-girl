@@ -1,20 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="260" height="96" viewBox="-2 -10 260 96" stroke="#191435" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
   <g id="tail">
-    <path d="M36 32C69 -13 106 78 145 34S211 66 249 30C219 85 184 16 148 55S71 15 42 53Z" fill="#5040bd"/>
+    <path d="M36 32C69 -13 106 78 145 34S211 66 249 30C219 85 184 16 148 55S71 15 42 53Z" fill="url(#ElectricEel-blue)"/>
     <path d="M41 32C69 -4 106 84 145 40S211 71 245 35" fill="none" stroke="#64faea" stroke-width="5"/>
-    <path d="M41 37L65 24 62 36 92 42 87 50 121 53 77 57 81 47 50 44 54 35Z" fill="#fff461" stroke-width="2"/>
-    <path d="M128 49L166 29 161 40 199 39 194 46 234 45 188 54 192 46 150 49 154 40Z" fill="#fff461" stroke-width="2"/>
+    <path d="M41 37L65 24 62 36 92 42 87 50 121 53 77 57 81 47 50 44 54 35Z" fill="url(#ElectricEel-honey)" stroke-width="2"/>
+    <path d="M128 49L166 29 161 40 199 39 194 46 234 45 188 54 192 46 150 49 154 40Z" fill="url(#ElectricEel-honey)" stroke-width="2"/>
   </g>
-  <path d="M21 32L34 8 39 21 55 7 51 34Z" fill="#fbed50"/>
-  <path d="M6 38Q9 22 32 22Q52 19 57 41Q56 60 30 59Q15 58 10 48L23 46 7 45Z" fill="#6353dc"/>
+  <path d="M21 32L34 8 39 21 55 7 51 34Z" fill="url(#ElectricEel-honey)"/>
+  <path d="M6 38Q9 22 32 22Q52 19 57 41Q56 60 30 59Q15 58 10 48L23 46 7 45Z" fill="url(#ElectricEel-blue)"/>
   <path d="M12 45L45 40Q38 58 16 51Z" fill="#211733" stroke-width="3"/>
   <path d="M15 46L23 51 25 44 33 49 38 43Z" fill="#fffbd4" stroke="none"/>
-  <path d="M18 27L39 31Q30 47 18 27Z" fill="#fff455" stroke-width="3"/>
+  <path d="M18 27L39 31Q30 47 18 27Z" fill="url(#ElectricEel-honey)" stroke-width="3"/>
   <path d="M27 30v3" stroke-width="3"/>
-  <path fill="#8cfff3" d="M46 39L66 31 60 41 70 44 50 50Z" stroke-width="3"/>
+  <path fill="url(#ElectricEel-teal)" d="M46 39L66 31 60 41 70 44 50 50Z" stroke-width="3"/>
   <g id="arcs" fill="none">
     <path stroke="#1831ba" stroke-width="8" d="M53 10L75 3 71 16 99 8 92 23 121 17 132 39L155 12 160 22 183 7 177 20 210 13 206 28 240 19 246 33M125 55L145 73 151 58 175 68 170 55 202 71 198 59 222 60M32 58L48 73 54 60 74 72 82 55"/>
     <path stroke="#39efff" stroke-width="6" d="M53 10L75 3 71 16 99 8 92 23 121 17 132 39L155 12 160 22 183 7 177 20 210 13 206 28 240 19 246 33M125 55L145 73 151 58 175 68 170 55 202 71 198 59 222 60M32 58L48 73 54 60 74 72 82 55"/>
     <path stroke="#ffffd6" stroke-width="2.6" d="M53 10L75 3 71 16 99 8 92 23 121 17 132 39L155 12 160 22 183 7 177 20 210 13 206 28 240 19 246 33M125 55L145 73 151 58 175 68 170 55 202 71 198 59 222 60M32 58L48 73 54 60 74 72 82 55"/>
   </g>
+<g stroke="none" id="ElectricEel-detail">
+<path d="M17 38L34 31L40 38L51 36" fill="none" stroke="#ffffed" stroke-width="2.1"/>
+</g>
+<defs id="ElectricEel-inks">
+<radialGradient id="ElectricEel-blue" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#befffd"/><stop offset="0.33" stop-color="#6b82ef"/><stop offset="0.67" stop-color="#573ab6"/><stop offset="1" stop-color="#281949"/></radialGradient>
+<radialGradient id="ElectricEel-honey" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.33" stop-color="#ffce36"/><stop offset="0.67" stop-color="#fc7620"/><stop offset="1" stop-color="#972440"/></radialGradient>
+<radialGradient id="ElectricEel-teal" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffffed"/><stop offset="0.33" stop-color="#54fbea"/><stop offset="0.67" stop-color="#0aa7bc"/><stop offset="1" stop-color="#293379"/></radialGradient>
+</defs>
 </svg>

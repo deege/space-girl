@@ -1,7 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="80" height="60" viewBox="0 0 80 60">
-  <g stroke="#302033" stroke-width="2.8" stroke-linejoin="round">
-    <path d="M26 31L58 4l-9 21 28-9-17 18 16 12-30-7 12 18-32-21Z" fill="#ff8bdc"/><path d="M15 33l20-14 23 8-15 13-20 1Z" fill="#ab83ff"/><path d="M41 22l9 5-14 8Z" fill="#8afaff"/>
-    <path d="M8 32l14-9 12 5-3 10-13 3Z" fill="#fff2af"/>
-  </g>
-  <path d="M11 32l12-4-4 7-6 1Z" fill="#47293d"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="60" viewBox="0 0 80 60" stroke-linecap="round" stroke-linejoin="round">
+<title>SplinterWasp</title>
+<defs>
+<linearGradient id="electrum" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.2" stop-color="#ffca49"/><stop offset="0.4" stop-color="#b74616"/><stop offset="0.6" stop-color="#ffe590"/><stop offset="0.8" stop-color="#e58b18"/><stop offset="1" stop-color="#812434"/></linearGradient>
+<linearGradient id="bismuth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffe750"/><stop offset="0.5" stop-color="#fc8948"/><stop offset="0.75" stop-color="#e34885"/><stop offset="1" stop-color="#6322aa"/></linearGradient>
+</defs>
+<g transform="translate(32 30)">
+<g transform="rotate(90)">
+<path d="M3 11L27 -26L9 -16L17 -45L0 -33Z" fill="url(#bismuth)" stroke="#160e29" stroke-width="2.8"/>
+<path d="M7 0L20 -19L11 -10Z" fill="#ffefc5"/>
+<path d="M6 -20L12 -37L4 -29Z" fill="#43ffe6"/>
+<g transform="scale(-1 1)">
+<path d="M3 11L27 -26L9 -16L17 -45L0 -33Z" fill="url(#bismuth)" stroke="#160e29" stroke-width="2.8"/>
+<path d="M7 0L20 -19L11 -10Z" fill="#ffefc5"/>
+<path d="M6 -20L12 -37L4 -29Z" fill="#43ffe6"/>
+</g>
+<path d="M0 28L-13 10L-8 -15L0 -34L8 -15L13 10Z" fill="url(#electrum)" stroke="#160e29" stroke-width="2.5"/>
+<g transform="translate(0 0)">
+<path d="M-9 1L0 -3L9 1L7 -4L0 -8L-7 -4Z" fill="#160e29"/>
+</g>
+<g transform="translate(0 -8)">
+<path d="M-9 1L0 -3L9 1L7 -4L0 -8L-7 -4Z" fill="#160e29"/>
+</g>
+<g transform="translate(0 -16)">
+<path d="M-9 1L0 -3L9 1L7 -4L0 -8L-7 -4Z" fill="#160e29"/>
+</g>
+<g transform="translate(0 11)">
+<g transform="rotate(-90)">
+<path d="M-12 -1L6 -5L1 3L-6 4Z" fill="#160e29"/>
+<path d="M-7 0L0 -1" fill="none" stroke="#43ffe6" stroke-width="2"/>
+</g>
+</g>
+</g>
+</g>
 </svg>

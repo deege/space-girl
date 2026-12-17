@@ -1,10 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="104" height="60" viewBox="0 0 104 60" stroke="#221539" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-  <path id="tail" d="M69 29Q81 17 99 13L91 30 98 46Q83 45 69 34Z" fill="#ff4e87"/>
-  <path d="M33 20L53 5 60 19M40 41L53 55 65 40" fill="#48edff"/>
-  <path d="M5 31Q31 4 65 22L80 27 77 37Q34 55 12 38Z" fill="#4555ce"/>
-  <path d="M11 32Q33 25 77 31L76 36Q36 51 16 38Z" fill="#ff447e" stroke="none"/>
-  <path d="M17 30Q42 22 75 30" stroke="#43ffed" stroke-width="7" fill="none"/>
-  <path d="M17 33Q24 44 40 42L34 33Z" fill="#fff4c3" stroke="none"/>
-  <path id="fin" d="M31 31L46 36 39 41Z" fill="#86fbff" stroke-width="3"/>
-  <circle cx="20" cy="28" r="7" fill="#fffcd7" stroke-width="3"/><circle cx="18" cy="28" r="3.5" stroke="none" fill="#221539"/>
+  <path id="tail" d="M69 29Q81 17 99 13L91 30 98 46Q83 45 69 34Z" fill="url(#NeonTetra-sunset)"/>
+  <path d="M33 20L53 5 60 19M40 41L53 55 65 40" fill="url(#NeonTetra-blue)"/>
+  <path d="M5 31Q31 4 65 22L80 27 77 37Q34 55 12 38Z" fill="url(#NeonTetra-blue)"/>
+  <path d="M11 32Q33 25 77 31L76 36Q36 51 16 38Z" fill="url(#NeonTetra-sunset)" stroke="none"/>
+  <path d="M17 30Q42 22 75 30" stroke="#5574CA" stroke-width="7" fill="none"/>
+  <path d="M17 33Q24 44 40 42L34 33Z" fill="#FFF4C3" stroke="none"/>
+  <path id="fin" d="M31 31L46 36 39 41Z" fill="url(#NeonTetra-blue)" stroke-width="3"/>
+  <circle cx="20" cy="28" r="7" fill="#FFFCD7" stroke-width="3"/><circle cx="18" cy="28" r="3.5" stroke="none" fill="#221539"/>
+<g stroke="none" id="NeonTetra-detail">
+<path d="M29 29Q48 22 71 30" fill="none" stroke="#43ffe6" stroke-width="2.4"/>
+<circle cx="43" cy="34" r="1.5" fill="#ffffed"/>
+<circle cx="49" cy="34" r="1.5" fill="#ffffed"/>
+<circle cx="55" cy="34" r="1.5" fill="#ffffed"/>
+<circle cx="61" cy="34" r="1.5" fill="#ffffed"/>
+</g>
+<defs id="NeonTetra-inks">
+<radialGradient id="NeonTetra-sunset" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fff098"/><stop offset="0.33" stop-color="#ff8351"/><stop offset="0.67" stop-color="#fb374f"/><stop offset="1" stop-color="#a51547"/></radialGradient>
+<radialGradient id="NeonTetra-blue" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#befffd"/><stop offset="0.33" stop-color="#6b82ef"/><stop offset="0.67" stop-color="#573ab6"/><stop offset="1" stop-color="#281949"/></radialGradient>
+</defs>
 </svg>

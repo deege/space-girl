@@ -8,8 +8,9 @@ namespace SpaceGirl
     internal sealed class GardenStageData
     {
         [NonSerialized] internal IStageCameraPath cameraPath;
-        public int seed;
+        public int seed, campaignSlot;
         public Wave[] waves;
+        public RaceObstacle[] course;
         public GardenPatrol[] patrols;
         public GardenIslandData[] islands;
         public int[] bubbleVentTicks;
@@ -35,7 +36,7 @@ namespace SpaceGirl
         public int vinylX, vinylY;
         // A mounted enemy follows the named island instead of its own flight path.
         public string islandId;
-        public bool boss, rooted, soloist;
+        public bool boss, midBoss, rooted, soloist;
         public bool fixedPhase;
         public int tick, y, speed, sway, firstVolley, repeat, lifetime;
         public bool prism;
@@ -74,8 +75,10 @@ namespace SpaceGirl
                     tick = tick + index * spacing, y = lanes[index], speed = speed, sway = sway,
                     startX = startX, risePixels = risePixels, riseTicks = riseTicks,
                     // Fire the weave on approach, before the dive crosses the pilot's firing lane.
-                    health = enemy == Tape ? 24 : 12, firstVolley = enemy == Vinyl ? 48 : 95,
-                    repeat = enemy == Tape || enemy == Vinyl ? 0 : attack == "pollen" ? 115 : 155,
+                    health = enemy == Tape || attack is "bass-ring" or "playback" ? 24 : 12,
+                    firstVolley = attack is "lane-change" or "playback" ? 150 : enemy == Vinyl ? 48 : 95,
+                    repeat = enemy is Tape or Vinyl || attack is "lane-change" or "arc-link" or "bass-ring" or "playback"
+                        ? 0 : attack == "pollen" ? 115 : 155,
                     lifetime = int.MaxValue
                 };
         }
@@ -86,6 +89,8 @@ namespace SpaceGirl
     {
         public string id;
         public int tick, y, speed, width, height, bob, startX;
+        // Signed ticks per revolution. Zero keeps the usual rectangular platform.
+        public int spin;
         public bool anchoredToRoute;
         public bool vinyl, vinylBelow;
     }

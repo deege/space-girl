@@ -86,7 +86,10 @@ namespace SpaceGirl
         void Layout(int width, int height);
 
         /// <summary>Draws the latest simulation state and retires actor visuals that have left the playfield.</summary>
-        void Render(IGardenWorldView run, float bank);
+        void Render(IGardenWorldView run, float bank, float? musicSeconds = null);
+
+        /// <summary>Finish any remaining boss effects over the last rendered playfield before showing results.</summary>
+        IEnumerator FinishBoss(int tick);
 
         /// <summary>Replaces the pilot with a final burst while the encounter stays frozen.</summary>
         IEnumerator ExplodePilot(IGardenWorldView run);
@@ -244,7 +247,7 @@ namespace SpaceGirl
             completePanorama = false;
             ScrollPanorama(0);
             camera.transform.position = cameraStart;
-            SetBackdrop(theme.landscape, Color.white);
+            SetBackdrop(theme.landscape);
             scenery.transform.localPosition = At(642, 360);
             ScrollTiles(farTiles, 560, 0);
             ScrollTiles(middleTiles, 600, 0);
@@ -306,14 +309,14 @@ namespace SpaceGirl
                     routeLandmarks.Add(mark);
                 }
             var backdrop = shortArt ? shortArt.night : panoramaPanels.Count > 0 && theme.sky ? theme.sky : theme.landscape;
-            SetBackdrop(backdrop, theme.cameraPath ? new Color32(147, 153, 180, 255) : Color.white);
+            SetBackdrop(backdrop);
         }
 
-        /// <summary>Resets the sky tint when moving between gameplay and the menu.</summary>
-        private void SetBackdrop(Sprite backdrop, Color tint)
+        /// <summary>Preserves the authored stage colors when moving between gameplay and the menu.</summary>
+        private void SetBackdrop(Sprite backdrop)
         {
             scenery.sprite = backdrop ? backdrop : square;
-            scenery.color = backdrop ? tint : new Color32(16, 20, 34, 255);
+            scenery.color = backdrop ? Color.white : new Color32(16, 20, 34, 255);
             Size(scenery, 1304, 720);
         }
 
@@ -325,6 +328,7 @@ namespace SpaceGirl
             foreach (var tile in farTiles) tile.enabled = true;
             theme = next;
             BindEnemyPoses();
+            BindBossParts();
             SetLayer(farTiles, theme.farHills, 220);
             SetLayer(middleTiles, theme.midCanopy, 220);
             SetLayer(groundTiles, theme.groundEdge, 100);
@@ -337,7 +341,7 @@ namespace SpaceGirl
             foreach (var tile in tiles)
             {
                 tile.sprite = strip ? strip : square;
-                tile.color = strip ? Color.white : new Color32(45, 56, 70, 180);
+                tile.color = strip ? Color.white : Color.clear;
                 Size(tile, TileWidth, height);
             }
         }
@@ -373,7 +377,7 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void Render(IGardenWorldView run, float bank)
+        public void Render(IGardenWorldView run, float bank, float? musicSeconds = null)
         {
             // The camera carries the playfield forward through world space.
             var travel = run.CameraTravel;
@@ -393,7 +397,7 @@ namespace SpaceGirl
             var section = run.Section;
             scenery.transform.localPosition = At(640 - 11 * Mathf.Sin(run.SkyPhase), 360);
             var centerOffset = travel ?? Point.Zero;
-            ScrollBands(travel.HasValue ? centerOffset.X * Ppu : run.GroundScroll, centerOffset.Y);
+            ScrollBands(travel.HasValue ? centerOffset.X * Ppu : run.GroundScroll, centerOffset.Y, musicSeconds);
             ScrollLayer(farTiles, 560, .18f, centerOffset, travel.HasValue ? null : run.FarScroll);
             ScrollLayer(middleTiles, 600, .48f, centerOffset, travel.HasValue ? null : run.MiddleScroll);
             ScrollPanorama(completePanorama ? PanoramaTravel(run.MiddleScroll, panoramaPanels.Count) : run.MiddleScroll);
@@ -425,6 +429,7 @@ namespace SpaceGirl
                 player.color = pilotInk;
             }
             BeginEffects();
+            if (theme.raceParts) DrawCourse(run);
             foreach (int start in run.BubbleVentTicks)
             {
                 if (start >= run.Tick) break;
@@ -437,6 +442,11 @@ namespace SpaceGirl
             {
                 int remaining = flower.TicksUntilVolley;
                 float tell = Mathf.Clamp01(1 - (float)remaining / flower.WarningTicks);
+                if (flower.Act != null && bossParts[0])
+                {
+                    DrawBoss(flower);
+                    continue;
+                }
                 if (flower.Enemy == "JetSquid")
                 {
                     DrawJetSquid(flower);
@@ -447,7 +457,7 @@ namespace SpaceGirl
                     DrawMachine(flower);
                     continue;
                 }
-                if (flower.Tail.Count > 0)
+                if (flower.Tail.Count > 0 && flower.Enemy != "KiteViper")
                 {
                     DrawWorm(flower);
                     continue;
@@ -476,11 +486,20 @@ namespace SpaceGirl
                     bool broken = flower.InSecondPhase && theme.bossPhaseTwo;
                     mark.sprite = broken ? theme.bossPhaseTwo : sprite ? sprite : square;
                     if (flower.InSecondPhase && tell > 0) DrawBossCharge(flower, tell);
+                    int diameter = flower.Solar ? Mathf.RoundToInt(flower.Radius * 2.25f) : 190;
+                    float scale = !flower.Solar && flower.InSecondPhase ? 1.12f : 1;
+                    Size(mark, diameter, diameter, scale);
                     if (flower.Solar) DrawSolarBloom(mark, flower, run.Tick, tell);
-                    else Size(mark, 190, 190, flower.InSecondPhase ? 1.12f : 1);
                     mark.color = flower.InSecondPhase && !broken ? new Color32(255, 210, 168, 255) : Color.white;
+                    DrawLook(flower, true, flower.Position, Mathf.RoundToInt(diameter * scale),
+                        mark.transform.localEulerAngles.z, mark.color, 11);
                 }
-                else DrawEnemy(mark, flower, sprite, tell);
+                else
+                {
+                    DrawEnemy(mark, flower, sprite, tell);
+                    if (theme.raceParts) DrawRacer(mark, flower);
+                    DrawCityPatrol(flower, tell);
+                }
                 if (!string.IsNullOrEmpty(flower.PrismTarget))
                 {
                     var icon = flower.PrismTarget == nameof(PrismKind.Groundwave) ? art.groundwave : art.starLance;
@@ -490,6 +509,12 @@ namespace SpaceGirl
             }
             foreach (var island in run.Islands)
             {
+                if (island.Arm != Point.Zero)
+                {
+                    float angle = -Mathf.Atan2(island.Arm.Y, island.Arm.X) * Mathf.Rad2Deg;
+                    Layer(theme.turnstile, island.Position, island.Width, island.Height, angle, Color.white, 12);
+                    continue;
+                }
                 var mark = Actor(island, "Solid floating island", theme.island, island.Width,
                     island.Height, 12, new Color32(230, 222, 184, 255));
                 var islandCenter = (Vector2)At(island.Position.X, island.Position.Y);
@@ -536,6 +561,11 @@ namespace SpaceGirl
                     seed ? 14 : bomb ? 16 : wave ? 48 : lance ? 68 : kittenShot ? 13 : 23,
                     seed ? 14 : bomb ? 12 : wave ? 10 : lance ? 7 : 5, seed ? 32 : 25, Color.white);
                 mark.transform.localPosition = At(shot.Position.X, shot.Position.Y);
+                if (shot.Playback != null)
+                {
+                    DrawTapePath(shot.Playback, (int)shot.TravelTicks);
+                    Layer(theme.tapeCue, shot.Position, 32, 32, 0, Color.white, 31);
+                }
                 if (shot.Pattern != SeedPattern.Straight)
                 {
                     bool flare = shot.Pattern == SeedPattern.Comet;
@@ -544,6 +574,13 @@ namespace SpaceGirl
                     mark.transform.localRotation = Quaternion.Euler(0, 0, angle);
                 }
                 if (!seed) DrawFriendly(mark, shot, run.Tick, run.Power);
+                else if (shot.Pattern is SeedPattern.Sandbag or SeedPattern.Hoop)
+                {
+                    bool bag = shot.Pattern == SeedPattern.Sandbag;
+                    mark.sprite = raceParts[bag ? 10 : 11];
+                    mark.transform.localRotation = Quaternion.identity;
+                    Size(mark, 28, bag ? 32 : 28);
+                }
             }
             prize.gameObject.SetActive(run.Prism.HasValue);
             if (run.Prism is Point p)
@@ -605,7 +642,7 @@ namespace SpaceGirl
         }
 
         /// <summary>Follows camera reversals and varies the visible depth of the framing art on climbs.</summary>
-        private void ScrollBands(float distance, float elevation)
+        private void ScrollBands(float distance, float elevation, float? musicSeconds)
         {
             foreach (var band in sceneryBands)
             {
@@ -613,7 +650,19 @@ namespace SpaceGirl
                 float y = band.y + Mathf.Clamp(elevation * 2, -20, 20) * band.depth;
                 band.left.transform.localPosition = At(x, y);
                 band.right.transform.localPosition = At(x + band.width, y);
+                if (theme.skylinePulse > 0 && band.left.sprite == theme.skyline)
+                    band.left.color = band.right.color = SkylineTint(musicSeconds);
             }
+        }
+
+        /// <summary>Gently lifts the skyline on each beat, following the audio cursor across pauses and loops.</summary>
+        private Color SkylineTint(float? musicSeconds)
+        {
+            if (reduceFlashes || !musicSeconds.HasValue || theme.lightingBpm <= 0) return Color.white;
+            float beat = theme.SkylineBeat(musicSeconds.Value);
+            float wave = .5f + .5f * Mathf.Cos(2 * Mathf.PI * beat);
+            float light = 1 - theme.skylinePulse * (1 - wave * wave);
+            return new Color(light, light, light, 1);
         }
 
         /// <summary>Creates the reusable sprite strip for one scrolling scenery layer.</summary>
@@ -721,15 +770,13 @@ namespace SpaceGirl
         /// <summary>Spins the outer rays independently and marks the next safe lane before the wave launches.</summary>
         private void DrawSolarBloom(SpriteRenderer face, IFlowerView bloom, int tick, float charge)
         {
-            int diameter = Mathf.RoundToInt(bloom.Radius * 2.25f);
-            Size(face, diameter, diameter);
             face.transform.localRotation = Quaternion.Euler(0, 0, (bloom.InSecondPhase ? 8 : 4) * Mathf.Sin(tick * .05f));
             if (theme.solarCorona)
             {
                 var rays = Actor("solar-rays", "Solar corona", theme.solarCorona, 512, 512, 9, Color.white);
                 rays.transform.localPosition = face.transform.localPosition;
                 rays.transform.localRotation = Quaternion.Euler(0, 0, tick * (bloom.InSecondPhase ? -.6f : .35f));
-                int span = bloom.InSecondPhase ? 540 : 510;
+                int span = bloom.Radius < 120 ? 256 : bloom.InSecondPhase ? 540 : 510;
                 Size(rays, span, span, 1 + .045f * charge);
             }
             if (theme.solarGate && bloom.SolarGap is int gap && bloom.TicksUntilVolley <= bloom.WarningTicks + 12)
@@ -774,6 +821,7 @@ namespace SpaceGirl
         public void Dispose()
         {
             flightRig?.Dispose();
+            ClearBossParts();
             ClearEnemyPoses();
             foreach (var frame in kittenFrames) Object.Destroy(frame);
             foreach (var sprite in prints) Object.Destroy(sprite);

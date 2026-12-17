@@ -1,3 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="80" height="60" viewBox="0 0 80 60">
-<g stroke="#2e2037" stroke-width="3" stroke-linejoin="round"><path d="M6 30l32-12L70 3l-7 22-13 5 13 5 7 22-32-17z" fill="#e78aff"/><path d="M6 30l29-10 13 10-13 10Z" fill="#fff0ff"/></g><path d="M15 30l16-4-4 7Z" fill="#692b65"/><path d="M46 23l18-13-7 11zm0 14l18 13-7-11z" fill="#86faff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="60" viewBox="0 0 80 60" stroke-linecap="round" stroke-linejoin="round">
+<title>GlassMoth</title>
+<defs>
+<linearGradient id="electrum" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.2" stop-color="#ffca49"/><stop offset="0.4" stop-color="#b74616"/><stop offset="0.6" stop-color="#ffe590"/><stop offset="0.8" stop-color="#e58b18"/><stop offset="1" stop-color="#812434"/></linearGradient>
+<radialGradient id="glass" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffffed"/><stop offset="0.25" stop-color="#43ffe6"/><stop offset="0.5" stop-color="#15b8ca"/><stop offset="0.75" stop-color="#224290"/><stop offset="1" stop-color="#160e29"/></radialGradient>
+<linearGradient id="bismuth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffe750"/><stop offset="0.5" stop-color="#fc8948"/><stop offset="0.75" stop-color="#e34885"/><stop offset="1" stop-color="#6322aa"/></linearGradient>
+</defs>
+<g transform="translate(33 30)">
+<g transform="rotate(90)">
+<path d="M0 -8L21 -42L28 -19L21 -4L9 7L20 19L11 21L0 11Z" fill="url(#bismuth)" stroke="#160e29" stroke-width="2.6"/>
+<path d="M7 -5L20 -34L21 -17Z" fill="#43ffe6"/>
+<path d="M22 -29L25 -19L17 -7Z" fill="#ffefc5"/>
+<path d="M3 -6L19 -17L20 -5" fill="none" stroke="#160e29" stroke-width="1.6"/>
+<g transform="translate(13 0)">
+<g transform="scale(0.61 0.61)">
+<path d="M0 -10L7 -2L0 10L-7 -2Z" fill="url(#glass)" stroke="#160e29" stroke-width="1"/>
+<path d="M0 -10V0L-7 -2" fill="#ffffed"/>
+<path d="M7 -2L0 10L0 0" fill="#160e29"/>
+</g>
+</g>
+<path d="M0 8L10 25L0 18Z" fill="url(#electrum)" stroke="#160e29" stroke-width="2"/>
+<g transform="scale(-1 1)">
+<path d="M0 -8L21 -42L28 -19L21 -4L9 7L20 19L11 21L0 11Z" fill="url(#bismuth)" stroke="#160e29" stroke-width="2.6"/>
+<path d="M7 -5L20 -34L21 -17Z" fill="#43ffe6"/>
+<path d="M22 -29L25 -19L17 -7Z" fill="#ffefc5"/>
+<path d="M3 -6L19 -17L20 -5" fill="none" stroke="#160e29" stroke-width="1.6"/>
+<g transform="translate(13 0)">
+<g transform="scale(0.61 0.61)">
+<path d="M0 -10L7 -2L0 10L-7 -2Z" fill="url(#glass)" stroke="#160e29" stroke-width="1"/>
+<path d="M0 -10V0L-7 -2" fill="#ffffed"/>
+<path d="M7 -2L0 10L0 0" fill="#160e29"/>
+</g>
+</g>
+<path d="M0 8L10 25L0 18Z" fill="url(#electrum)" stroke="#160e29" stroke-width="2"/>
+</g>
+<path d="M0 30L-9 7L0 -13L9 7Z" fill="url(#electrum)" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(0 10)">
+<g transform="scale(1 1)">
+<path d="M0 -10L7 -2L0 10L-7 -2Z" fill="url(#glass)" stroke="#160e29" stroke-width="1"/>
+<path d="M0 -10V0L-7 -2" fill="#ffffed"/>
+<path d="M7 -2L0 10L0 0" fill="#160e29"/>
+</g>
+</g>
+</g>
+</g>
 </svg>

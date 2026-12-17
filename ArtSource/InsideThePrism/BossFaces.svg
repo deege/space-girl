@@ -1,0 +1,3663 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2560" viewBox="0 0 1280 2048" stroke-linecap="round" stroke-linejoin="round">
+<title>InsideThePrism · Boss expressions</title>
+<defs>
+<linearGradient id="electrum" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.2" stop-color="#ffca49"/><stop offset="0.4" stop-color="#b74616"/><stop offset="0.6" stop-color="#ffe590"/><stop offset="0.8" stop-color="#e58b18"/><stop offset="1" stop-color="#812434"/></linearGradient>
+<radialGradient id="ice" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffffed"/><stop offset="0.33" stop-color="#32ffd2"/><stop offset="0.67" stop-color="#06839f"/><stop offset="1" stop-color="#08114b"/></radialGradient>
+</defs>
+<g id="corona-tease">
+<g transform="translate(128 128)">
+<g transform="rotate(-26)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#231751" stroke="#160e29" stroke-width="3"/>
+<g transform="scale(1 1)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#43ffe6" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(0 0)">
+<ellipse cx="0" cy="0" rx="10" ry="14" fill="#160e29"/>
+<g transform="translate(-6 -6)">
+<g transform="scale(0.96 0.96)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g transform="translate(384 128)">
+<g transform="rotate(-26)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#231751" stroke="#160e29" stroke-width="3"/>
+<g transform="scale(1 0.78)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#43ffe6" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(0 0)">
+<ellipse cx="0" cy="0" rx="10" ry="14" fill="#160e29"/>
+<g transform="translate(-6 -6)">
+<g transform="scale(0.96 0.96)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g transform="translate(640 128)">
+<g transform="rotate(-26)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#231751" stroke="#160e29" stroke-width="3"/>
+<g transform="scale(1 0.56)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#43ffe6" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(0 0)">
+<ellipse cx="0" cy="0" rx="10" ry="14" fill="#160e29"/>
+<g transform="translate(-6 -6)">
+<g transform="scale(0.96 0.96)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g transform="translate(896 128)">
+<g transform="rotate(-26)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#231751" stroke="#160e29" stroke-width="3"/>
+<g transform="scale(1 0.35)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#43ffe6" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(0 0)">
+<ellipse cx="0" cy="0" rx="10" ry="14" fill="#160e29"/>
+<g transform="translate(-6 -6)">
+<g transform="scale(0.96 0.96)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g transform="translate(1152 128)">
+<g transform="rotate(-26)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#231751" stroke="#160e29" stroke-width="3"/>
+<g transform="scale(1 0.13)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#43ffe6" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(0 0)">
+<ellipse cx="0" cy="0" rx="10" ry="14" fill="#160e29"/>
+<g transform="translate(-6 -6)">
+<g transform="scale(0.96 0.96)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="corona-glare">
+<g transform="translate(128 384)">
+<g transform="rotate(-26)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#231751" stroke="#160e29" stroke-width="3"/>
+<g transform="scale(1 1)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#43ffe6" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(0 0)">
+<ellipse cx="0" cy="0" rx="10" ry="14" fill="#160e29"/>
+<g transform="translate(-6 -6)">
+<g transform="scale(0.96 0.96)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g transform="translate(384 384)">
+<g transform="rotate(-26)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#231751" stroke="#160e29" stroke-width="3"/>
+<g transform="scale(1 0.89)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#43ffe6" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(-4.25 0)">
+<ellipse cx="0" cy="0" rx="10" ry="14" fill="#160e29"/>
+<g transform="translate(-6 -6)">
+<g transform="scale(0.96 0.96)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g transform="translate(640 384)">
+<g transform="rotate(-26)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#231751" stroke="#160e29" stroke-width="3"/>
+<g transform="scale(1 0.78)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#43ffe6" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(-8.5 0)">
+<ellipse cx="0" cy="0" rx="10" ry="14" fill="#160e29"/>
+<g transform="translate(-6 -6)">
+<g transform="scale(0.96 0.96)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g transform="translate(896 384)">
+<g transform="rotate(-26)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#231751" stroke="#160e29" stroke-width="3"/>
+<g transform="scale(1 0.67)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#43ffe6" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(-12.75 0)">
+<ellipse cx="0" cy="0" rx="10" ry="14" fill="#160e29"/>
+<g transform="translate(-6 -6)">
+<g transform="scale(0.96 0.96)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g transform="translate(1152 384)">
+<g transform="rotate(-26)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#231751" stroke="#160e29" stroke-width="3"/>
+<g transform="scale(1 0.56)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#43ffe6" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(-17 0)">
+<ellipse cx="0" cy="0" rx="10" ry="14" fill="#160e29"/>
+<g transform="translate(-6 -6)">
+<g transform="scale(0.96 0.96)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="corona-triumph">
+<g transform="translate(128 640)">
+<g transform="rotate(-26)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#231751" stroke="#160e29" stroke-width="3"/>
+<g transform="scale(1 1)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#43ffe6" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(0 0)">
+<ellipse cx="0" cy="0" rx="10" ry="14" fill="#160e29"/>
+<g transform="translate(-6 -6)">
+<g transform="scale(0.96 0.96)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g transform="translate(384 640)">
+<g transform="rotate(-26)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#231751" stroke="#160e29" stroke-width="3"/>
+<g transform="scale(1 1.09)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#43ffe6" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(2.25 0)">
+<ellipse cx="0" cy="0" rx="11.5" ry="14" fill="#160e29"/>
+<g transform="translate(-6 -6)">
+<g transform="scale(0.96 0.96)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g transform="translate(640 640)">
+<g transform="rotate(-26)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#231751" stroke="#160e29" stroke-width="3"/>
+<g transform="scale(1 1.19)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#43ffe6" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(4.5 0)">
+<ellipse cx="0" cy="0" rx="13" ry="14" fill="#160e29"/>
+<g transform="translate(-6 -6)">
+<g transform="scale(0.96 0.96)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g transform="translate(896 640)">
+<g transform="rotate(-26)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#231751" stroke="#160e29" stroke-width="3"/>
+<g transform="scale(1 1.28)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#43ffe6" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(6.75 0)">
+<ellipse cx="0" cy="0" rx="14.5" ry="14" fill="#160e29"/>
+<g transform="translate(-6 -6)">
+<g transform="scale(0.96 0.96)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g transform="translate(1152 640)">
+<g transform="rotate(-26)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#231751" stroke="#160e29" stroke-width="3"/>
+<g transform="scale(1 1.37)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#43ffe6" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(9 0)">
+<ellipse cx="0" cy="0" rx="16" ry="14" fill="#160e29"/>
+<g transform="translate(-6 -6)">
+<g transform="scale(0.96 0.96)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="corona-alarm">
+<g transform="translate(128 896)">
+<g transform="rotate(-26)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#231751" stroke="#160e29" stroke-width="3"/>
+<g transform="scale(1 1)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#43ffe6" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(0 0)">
+<ellipse cx="0" cy="0" rx="10" ry="14" fill="#160e29"/>
+<g transform="translate(-6 -6)">
+<g transform="scale(0.96 0.96)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g transform="translate(384 896)">
+<g transform="rotate(-26)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#231751" stroke="#160e29" stroke-width="3"/>
+<g transform="scale(1 1.13)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#43ffe6" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(0 0)">
+<ellipse cx="0" cy="0" rx="9" ry="14" fill="#160e29"/>
+<g transform="translate(-6 -6)">
+<g transform="scale(0.96 0.96)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g transform="translate(640 896)">
+<g transform="rotate(-26)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#231751" stroke="#160e29" stroke-width="3"/>
+<g transform="scale(1 1.25)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#ffaf35" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(0 0)">
+<ellipse cx="0" cy="0" rx="8" ry="14" fill="#160e29"/>
+<g transform="translate(-6 -6)">
+<g transform="scale(0.96 0.96)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g transform="translate(896 896)">
+<g transform="rotate(-26)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#231751" stroke="#160e29" stroke-width="3"/>
+<g transform="scale(1 1.38)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#ffaf35" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(0 0)">
+<ellipse cx="0" cy="0" rx="7" ry="14" fill="#160e29"/>
+<g transform="translate(-6 -6)">
+<g transform="scale(0.96 0.96)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g transform="translate(1152 896)">
+<g transform="rotate(-26)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#231751" stroke="#160e29" stroke-width="3"/>
+<g transform="scale(1 1.51)">
+<path d="M-65 0Q0 -28 65 0Q0 33 -65 0Z" fill="#ffaf35" stroke="#160e29" stroke-width="3"/>
+<g transform="translate(0 0)">
+<ellipse cx="0" cy="0" rx="6" ry="14" fill="#160e29"/>
+<g transform="translate(-6 -6)">
+<g transform="scale(0.96 0.96)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="prism-tease">
+<g transform="translate(128 1152)">
+<g transform="translate(-24 12)">
+<path d="M-65 -1Q0 -70 65 2Q0 68 -65 -1Z" fill="url(#electrum)" stroke="#160e29" stroke-width="3"/>
+<path d="M-58 0Q-4 -54 58 0Q0 55 -58 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="25" fill="url(#ice)" stroke="#160e29" stroke-width="2"/>
+<g transform="rotate(0)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(12.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(25.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(38.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(51.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(64.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(77.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(102.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(115.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(128.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(141.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(154.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(167.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(192.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(205.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(218.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(231.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(244.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(257.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(282.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(295.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(308.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(321.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(334.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(347.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<circle cx="0" cy="0" r="13" fill="#160e29" stroke="#ffefc5" stroke-width="1.8"/>
+<circle cx="0" cy="0" r="8" fill="#231751" stroke="#43ffe6" stroke-width="1"/>
+<g transform="translate(-6 -7)">
+<g transform="scale(1.16 1.16)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+<circle cx="8" cy="6" r="2.5" fill="#ffffed"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M-58 0Q-4 -52 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -52 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<g transform="scale(1 -1)">
+<path d="M-58 0Q-4 -52 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -52 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<path d="M-45 15Q-6 59 40 16Q6 66 -45 15Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1"/>
+</g>
+</g>
+<g transform="translate(384 1152)">
+<g transform="translate(-24 12)">
+<path d="M-65 -1Q0 -70 65 2Q0 68 -65 -1Z" fill="url(#electrum)" stroke="#160e29" stroke-width="3"/>
+<path d="M-58 0Q-4 -54 58 0Q0 55 -58 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="25" fill="url(#ice)" stroke="#160e29" stroke-width="2"/>
+<g transform="rotate(0)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(12.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(25.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(38.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(51.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(64.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(77.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(102.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(115.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(128.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(141.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(154.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(167.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(192.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(205.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(218.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(231.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(244.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(257.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(282.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(295.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(308.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(321.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(334.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(347.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<circle cx="0" cy="0" r="13" fill="#160e29" stroke="#ffefc5" stroke-width="1.8"/>
+<circle cx="0" cy="0" r="8" fill="#231751" stroke="#43ffe6" stroke-width="1"/>
+<g transform="translate(-6 -7)">
+<g transform="scale(1.16 1.16)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+<circle cx="8" cy="6" r="2.5" fill="#ffffed"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M-58 0Q-4 -39.52 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -39.52 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<g transform="scale(1 -1)">
+<path d="M-58 0Q-4 -39.52 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -39.52 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<path d="M-45 15Q-6 59 40 16Q6 66 -45 15Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1"/>
+</g>
+</g>
+<g transform="translate(640 1152)">
+<g transform="translate(-24 12)">
+<path d="M-65 -1Q0 -70 65 2Q0 68 -65 -1Z" fill="url(#electrum)" stroke="#160e29" stroke-width="3"/>
+<path d="M-58 0Q-4 -54 58 0Q0 55 -58 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="25" fill="url(#ice)" stroke="#160e29" stroke-width="2"/>
+<g transform="rotate(0)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(12.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(25.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(38.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(51.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(64.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(77.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(102.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(115.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(128.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(141.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(154.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(167.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(192.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(205.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(218.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(231.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(244.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(257.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(282.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(295.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(308.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(321.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(334.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(347.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<circle cx="0" cy="0" r="13" fill="#160e29" stroke="#ffefc5" stroke-width="1.8"/>
+<circle cx="0" cy="0" r="8" fill="#231751" stroke="#43ffe6" stroke-width="1"/>
+<g transform="translate(-6 -7)">
+<g transform="scale(1.16 1.16)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+<circle cx="8" cy="6" r="2.5" fill="#ffffed"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M-58 0Q-4 -27.04 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -27.04 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<g transform="scale(1 -1)">
+<path d="M-58 0Q-4 -27.04 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -27.04 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<path d="M-45 15Q-6 59 40 16Q6 66 -45 15Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1"/>
+</g>
+</g>
+<g transform="translate(896 1152)">
+<g transform="translate(-24 12)">
+<path d="M-65 -1Q0 -70 65 2Q0 68 -65 -1Z" fill="url(#electrum)" stroke="#160e29" stroke-width="3"/>
+<path d="M-58 0Q-4 -54 58 0Q0 55 -58 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="25" fill="url(#ice)" stroke="#160e29" stroke-width="2"/>
+<g transform="rotate(0)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(12.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(25.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(38.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(51.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(64.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(77.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(102.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(115.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(128.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(141.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(154.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(167.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(192.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(205.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(218.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(231.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(244.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(257.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(282.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(295.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(308.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(321.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(334.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(347.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<circle cx="0" cy="0" r="13" fill="#160e29" stroke="#ffefc5" stroke-width="1.8"/>
+<circle cx="0" cy="0" r="8" fill="#231751" stroke="#43ffe6" stroke-width="1"/>
+<g transform="translate(-6 -7)">
+<g transform="scale(1.16 1.16)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+<circle cx="8" cy="6" r="2.5" fill="#ffffed"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M-58 0Q-4 -14.56 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -14.56 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<g transform="scale(1 -1)">
+<path d="M-58 0Q-4 -14.56 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -14.56 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<path d="M-45 15Q-6 59 40 16Q6 66 -45 15Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1"/>
+</g>
+</g>
+<g transform="translate(1152 1152)">
+<g transform="translate(-24 12)">
+<path d="M-65 -1Q0 -70 65 2Q0 68 -65 -1Z" fill="url(#electrum)" stroke="#160e29" stroke-width="3"/>
+<path d="M-58 0Q-4 -54 58 0Q0 55 -58 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="25" fill="url(#ice)" stroke="#160e29" stroke-width="2"/>
+<g transform="rotate(0)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(12.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(25.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(38.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(51.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(64.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(77.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(102.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(115.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(128.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(141.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(154.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(167.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(192.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(205.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(218.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(231.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(244.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(257.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(282.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(295.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(308.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(321.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(334.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(347.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<circle cx="0" cy="0" r="13" fill="#160e29" stroke="#ffefc5" stroke-width="1.8"/>
+<circle cx="0" cy="0" r="8" fill="#231751" stroke="#43ffe6" stroke-width="1"/>
+<g transform="translate(-6 -7)">
+<g transform="scale(1.16 1.16)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+<circle cx="8" cy="6" r="2.5" fill="#ffffed"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M-58 0Q-4 -2.08 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -2.08 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<g transform="scale(1 -1)">
+<path d="M-58 0Q-4 -2.08 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -2.08 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<path d="M-45 15Q-6 59 40 16Q6 66 -45 15Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1"/>
+</g>
+</g>
+</g>
+<g id="prism-glare">
+<g transform="translate(128 1408)">
+<g transform="translate(-24 12)">
+<path d="M-65 -1Q0 -70 65 2Q0 68 -65 -1Z" fill="url(#electrum)" stroke="#160e29" stroke-width="3"/>
+<path d="M-58 0Q-4 -54 58 0Q0 55 -58 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="25" fill="url(#ice)" stroke="#160e29" stroke-width="2"/>
+<g transform="rotate(0)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(12.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(25.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(38.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(51.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(64.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(77.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(102.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(115.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(128.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(141.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(154.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(167.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(192.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(205.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(218.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(231.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(244.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(257.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(282.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(295.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(308.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(321.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(334.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(347.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<circle cx="0" cy="0" r="13" fill="#160e29" stroke="#ffefc5" stroke-width="1.8"/>
+<circle cx="0" cy="0" r="8" fill="#231751" stroke="#43ffe6" stroke-width="1"/>
+<g transform="translate(-6 -7)">
+<g transform="scale(1.16 1.16)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+<circle cx="8" cy="6" r="2.5" fill="#ffffed"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M-58 0Q-4 -52 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -52 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<g transform="scale(1 -1)">
+<path d="M-58 0Q-4 -52 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -52 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<path d="M-45 15Q-6 59 40 16Q6 66 -45 15Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1"/>
+</g>
+</g>
+<g transform="translate(384 1408)">
+<g transform="translate(-24 12)">
+<path d="M-65 -1Q0 -70 65 2Q0 68 -65 -1Z" fill="url(#electrum)" stroke="#160e29" stroke-width="3"/>
+<path d="M-58 0Q-4 -54 58 0Q0 55 -58 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(-3.5 0)">
+<circle cx="0" cy="0" r="25" fill="url(#ice)" stroke="#160e29" stroke-width="2"/>
+<g transform="rotate(0)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(12.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(25.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(38.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(51.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(64.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(77.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(102.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(115.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(128.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(141.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(154.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(167.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(192.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(205.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(218.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(231.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(244.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(257.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(282.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(295.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(308.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(321.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(334.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(347.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<circle cx="0" cy="0" r="13" fill="#160e29" stroke="#ffefc5" stroke-width="1.8"/>
+<circle cx="0" cy="0" r="8" fill="#231751" stroke="#43ffe6" stroke-width="1"/>
+<g transform="translate(-6 -7)">
+<g transform="scale(1.16 1.16)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+<circle cx="8" cy="6" r="2.5" fill="#ffffed"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M-58 0Q-4 -44.72 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -44.72 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<g transform="scale(1 -1)">
+<path d="M-58 0Q-4 -44.72 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -44.72 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<path d="M-45 15Q-6 59 40 16Q6 66 -45 15Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1"/>
+</g>
+</g>
+<g transform="translate(640 1408)">
+<g transform="translate(-24 12)">
+<path d="M-65 -1Q0 -70 65 2Q0 68 -65 -1Z" fill="url(#electrum)" stroke="#160e29" stroke-width="3"/>
+<path d="M-58 0Q-4 -54 58 0Q0 55 -58 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(-7 0)">
+<circle cx="0" cy="0" r="25" fill="url(#ice)" stroke="#160e29" stroke-width="2"/>
+<g transform="rotate(0)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(12.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(25.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(38.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(51.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(64.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(77.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(102.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(115.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(128.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(141.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(154.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(167.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(192.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(205.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(218.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(231.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(244.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(257.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(282.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(295.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(308.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(321.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(334.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(347.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<circle cx="0" cy="0" r="13" fill="#160e29" stroke="#ffefc5" stroke-width="1.8"/>
+<circle cx="0" cy="0" r="8" fill="#231751" stroke="#43ffe6" stroke-width="1"/>
+<g transform="translate(-6 -7)">
+<g transform="scale(1.16 1.16)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+<circle cx="8" cy="6" r="2.5" fill="#ffffed"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M-58 0Q-4 -37.44 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -37.44 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<g transform="scale(1 -1)">
+<path d="M-58 0Q-4 -37.44 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -37.44 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<path d="M-45 15Q-6 59 40 16Q6 66 -45 15Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1"/>
+</g>
+</g>
+<g transform="translate(896 1408)">
+<g transform="translate(-24 12)">
+<path d="M-65 -1Q0 -70 65 2Q0 68 -65 -1Z" fill="url(#electrum)" stroke="#160e29" stroke-width="3"/>
+<path d="M-58 0Q-4 -54 58 0Q0 55 -58 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(-10.5 0)">
+<circle cx="0" cy="0" r="25" fill="url(#ice)" stroke="#160e29" stroke-width="2"/>
+<g transform="rotate(0)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(12.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(25.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(38.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(51.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(64.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(77.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(102.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(115.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(128.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(141.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(154.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(167.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(192.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(205.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(218.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(231.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(244.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(257.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(282.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(295.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(308.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(321.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(334.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(347.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<circle cx="0" cy="0" r="13" fill="#160e29" stroke="#ffefc5" stroke-width="1.8"/>
+<circle cx="0" cy="0" r="8" fill="#231751" stroke="#43ffe6" stroke-width="1"/>
+<g transform="translate(-6 -7)">
+<g transform="scale(1.16 1.16)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+<circle cx="8" cy="6" r="2.5" fill="#ffffed"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M-58 0Q-4 -30.16 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -30.16 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<g transform="scale(1 -1)">
+<path d="M-58 0Q-4 -30.16 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -30.16 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<path d="M-45 15Q-6 59 40 16Q6 66 -45 15Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1"/>
+</g>
+</g>
+<g transform="translate(1152 1408)">
+<g transform="translate(-24 12)">
+<path d="M-65 -1Q0 -70 65 2Q0 68 -65 -1Z" fill="url(#electrum)" stroke="#160e29" stroke-width="3"/>
+<path d="M-58 0Q-4 -54 58 0Q0 55 -58 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(-14 0)">
+<circle cx="0" cy="0" r="25" fill="url(#ice)" stroke="#160e29" stroke-width="2"/>
+<g transform="rotate(0)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(12.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(25.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(38.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(51.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(64.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(77.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(102.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(115.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(128.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(141.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(154.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(167.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(192.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(205.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(218.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(231.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(244.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(257.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(282.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(295.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(308.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(321.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(334.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(347.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<circle cx="0" cy="0" r="13" fill="#160e29" stroke="#ffefc5" stroke-width="1.8"/>
+<circle cx="0" cy="0" r="8" fill="#231751" stroke="#43ffe6" stroke-width="1"/>
+<g transform="translate(-6 -7)">
+<g transform="scale(1.16 1.16)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+<circle cx="8" cy="6" r="2.5" fill="#ffffed"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M-58 0Q-4 -22.88 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -22.88 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<g transform="scale(1 -1)">
+<path d="M-58 0Q-4 -22.88 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -22.88 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<path d="M-45 15Q-6 59 40 16Q6 66 -45 15Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1"/>
+</g>
+</g>
+</g>
+<g id="prism-triumph">
+<g transform="translate(128 1664)">
+<g transform="translate(-24 12)">
+<path d="M-65 -1Q0 -70 65 2Q0 68 -65 -1Z" fill="url(#electrum)" stroke="#160e29" stroke-width="3"/>
+<path d="M-58 0Q-4 -54 58 0Q0 55 -58 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="25" fill="url(#ice)" stroke="#160e29" stroke-width="2"/>
+<g transform="rotate(0)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(12.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(25.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(38.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(51.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(64.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(77.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(102.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(115.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(128.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(141.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(154.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(167.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(192.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(205.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(218.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(231.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(244.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(257.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(282.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(295.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(308.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(321.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(334.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(347.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<circle cx="0" cy="0" r="13" fill="#160e29" stroke="#ffefc5" stroke-width="1.8"/>
+<circle cx="0" cy="0" r="8" fill="#231751" stroke="#43ffe6" stroke-width="1"/>
+<g transform="translate(-6 -7)">
+<g transform="scale(1.16 1.16)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+<circle cx="8" cy="6" r="2.5" fill="#ffffed"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M-58 0Q-4 -52 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -52 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<g transform="scale(1 -1)">
+<path d="M-58 0Q-4 -52 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -52 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<path d="M-45 15Q-6 59 40 16Q6 66 -45 15Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1"/>
+</g>
+</g>
+<g transform="translate(384 1664)">
+<g transform="translate(-24 12)">
+<path d="M-65 -1Q0 -70 65 2Q0 68 -65 -1Z" fill="url(#electrum)" stroke="#160e29" stroke-width="3"/>
+<path d="M-58 0Q-4 -54 58 0Q0 55 -58 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(2.25 0)">
+<circle cx="0" cy="0" r="25" fill="url(#ice)" stroke="#160e29" stroke-width="2"/>
+<g transform="rotate(0)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(12.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(25.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(38.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(51.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(64.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(77.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(102.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(115.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(128.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(141.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(154.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(167.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(192.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(205.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(218.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(231.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(244.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(257.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(282.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(295.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(308.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(321.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(334.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(347.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<circle cx="0" cy="0" r="14" fill="#160e29" stroke="#ffefc5" stroke-width="1.8"/>
+<circle cx="0" cy="0" r="9" fill="#231751" stroke="#43ffe6" stroke-width="1"/>
+<g transform="translate(-6 -7)">
+<g transform="scale(1.16 1.16)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+<circle cx="8" cy="6" r="2.5" fill="#ffffed"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M-58 0Q-4 -47.84 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -47.84 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<g transform="scale(1 -1)">
+<path d="M-58 0Q-4 -47.84 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -47.84 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<path d="M-45 15Q-6 59 40 16Q6 66 -45 15Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1"/>
+</g>
+</g>
+<g transform="translate(640 1664)">
+<g transform="translate(-24 12)">
+<path d="M-65 -1Q0 -70 65 2Q0 68 -65 -1Z" fill="url(#electrum)" stroke="#160e29" stroke-width="3"/>
+<path d="M-58 0Q-4 -54 58 0Q0 55 -58 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(4.5 0)">
+<circle cx="0" cy="0" r="25" fill="url(#ice)" stroke="#160e29" stroke-width="2"/>
+<g transform="rotate(0)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(12.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(25.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(38.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(51.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(64.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(77.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(102.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(115.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(128.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(141.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(154.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(167.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(192.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(205.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(218.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(231.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(244.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(257.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(282.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(295.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(308.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(321.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(334.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(347.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<circle cx="0" cy="0" r="15" fill="#160e29" stroke="#ffefc5" stroke-width="1.8"/>
+<circle cx="0" cy="0" r="10" fill="#231751" stroke="#43ffe6" stroke-width="1"/>
+<g transform="translate(-6 -7)">
+<g transform="scale(1.16 1.16)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+<circle cx="8" cy="6" r="2.5" fill="#ffffed"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M-58 0Q-4 -43.68 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -43.68 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<g transform="scale(1 -1)">
+<path d="M-58 0Q-4 -43.68 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -43.68 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<path d="M-45 15Q-6 59 40 16Q6 66 -45 15Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1"/>
+</g>
+</g>
+<g transform="translate(896 1664)">
+<g transform="translate(-24 12)">
+<path d="M-65 -1Q0 -70 65 2Q0 68 -65 -1Z" fill="url(#electrum)" stroke="#160e29" stroke-width="3"/>
+<path d="M-58 0Q-4 -54 58 0Q0 55 -58 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(6.75 0)">
+<circle cx="0" cy="0" r="25" fill="url(#ice)" stroke="#160e29" stroke-width="2"/>
+<g transform="rotate(0)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(12.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(25.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(38.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(51.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(64.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(77.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(102.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(115.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(128.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(141.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(154.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(167.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(192.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(205.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(218.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(231.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(244.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(257.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(282.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(295.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(308.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(321.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(334.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(347.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<circle cx="0" cy="0" r="16" fill="#160e29" stroke="#ffefc5" stroke-width="1.8"/>
+<circle cx="0" cy="0" r="11" fill="#231751" stroke="#43ffe6" stroke-width="1"/>
+<g transform="translate(-6 -7)">
+<g transform="scale(1.16 1.16)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+<circle cx="8" cy="6" r="2.5" fill="#ffffed"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M-58 0Q-4 -39.52 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -39.52 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<g transform="scale(1 -1)">
+<path d="M-58 0Q-4 -39.52 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -39.52 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<path d="M-45 15Q-6 59 40 16Q6 66 -45 15Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1"/>
+</g>
+</g>
+<g transform="translate(1152 1664)">
+<g transform="translate(-24 12)">
+<path d="M-65 -1Q0 -70 65 2Q0 68 -65 -1Z" fill="url(#electrum)" stroke="#160e29" stroke-width="3"/>
+<path d="M-58 0Q-4 -54 58 0Q0 55 -58 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(9 0)">
+<circle cx="0" cy="0" r="25" fill="url(#ice)" stroke="#160e29" stroke-width="2"/>
+<g transform="rotate(0)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(12.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(25.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(38.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(51.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(64.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(77.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(102.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(115.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(128.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(141.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(154.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(167.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(192.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(205.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(218.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(231.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(244.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(257.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(282.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(295.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(308.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(321.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(334.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(347.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<circle cx="0" cy="0" r="17" fill="#160e29" stroke="#ffefc5" stroke-width="1.8"/>
+<circle cx="0" cy="0" r="12" fill="#231751" stroke="#43ffe6" stroke-width="1"/>
+<g transform="translate(-6 -7)">
+<g transform="scale(1.16 1.16)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+<circle cx="8" cy="6" r="2.5" fill="#ffffed"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M-58 0Q-4 -35.36 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -35.36 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<g transform="scale(1 -1)">
+<path d="M-58 0Q-4 -35.36 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -35.36 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<path d="M-45 15Q-6 59 40 16Q6 66 -45 15Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1"/>
+</g>
+</g>
+</g>
+<g id="prism-alarm">
+<g transform="translate(128 1920)">
+<g transform="translate(-24 12)">
+<path d="M-65 -1Q0 -70 65 2Q0 68 -65 -1Z" fill="url(#electrum)" stroke="#160e29" stroke-width="3"/>
+<path d="M-58 0Q-4 -54 58 0Q0 55 -58 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(0 0)">
+<circle cx="0" cy="0" r="25" fill="url(#ice)" stroke="#160e29" stroke-width="2"/>
+<g transform="rotate(0)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(12.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(25.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(38.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(51.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(64.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(77.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(102.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(115.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(128.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(141.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(154.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(167.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(192.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(205.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(218.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(231.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(244.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(257.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(282.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(295.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(308.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(321.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(334.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(347.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<circle cx="0" cy="0" r="13" fill="#160e29" stroke="#ffefc5" stroke-width="1.8"/>
+<circle cx="0" cy="0" r="8" fill="#231751" stroke="#43ffe6" stroke-width="1"/>
+<g transform="translate(-6 -7)">
+<g transform="scale(1.16 1.16)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+<circle cx="8" cy="6" r="2.5" fill="#ffffed"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M-58 0Q-4 -52 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -52 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<g transform="scale(1 -1)">
+<path d="M-58 0Q-4 -52 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -52 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<path d="M-45 15Q-6 59 40 16Q6 66 -45 15Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1"/>
+</g>
+</g>
+<g transform="translate(384 1920)">
+<g transform="translate(-24 12)">
+<path d="M-65 -1Q0 -70 65 2Q0 68 -65 -1Z" fill="url(#electrum)" stroke="#160e29" stroke-width="3"/>
+<path d="M-58 0Q-4 -54 58 0Q0 55 -58 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(-1 0)">
+<circle cx="0" cy="0" r="25" fill="url(#ice)" stroke="#160e29" stroke-width="2"/>
+<g transform="rotate(0)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(12.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(25.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(38.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(51.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(64.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(77.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(102.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(115.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(128.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(141.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(154.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(167.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(192.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(205.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(218.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(231.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(244.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(257.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(282.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(295.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(308.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(321.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(334.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(347.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<circle cx="0" cy="0" r="11.5" fill="#160e29" stroke="#ffefc5" stroke-width="1.8"/>
+<circle cx="0" cy="0" r="7" fill="#231751" stroke="#43ffe6" stroke-width="1"/>
+<g transform="translate(-6 -7)">
+<g transform="scale(1.16 1.16)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+<circle cx="8" cy="6" r="2.5" fill="#ffffed"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M-58 0Q-4 -53.3 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -53.3 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<g transform="scale(1 -1)">
+<path d="M-58 0Q-4 -53.3 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -53.3 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<path d="M-45 15Q-6 59 40 16Q6 66 -45 15Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1"/>
+</g>
+</g>
+<g transform="translate(640 1920)">
+<g transform="translate(-24 12)">
+<path d="M-65 -1Q0 -70 65 2Q0 68 -65 -1Z" fill="url(#electrum)" stroke="#160e29" stroke-width="3"/>
+<path d="M-58 0Q-4 -54 58 0Q0 55 -58 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(-2 0)">
+<circle cx="0" cy="0" r="25" fill="url(#ice)" stroke="#160e29" stroke-width="2"/>
+<g transform="rotate(0)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(12.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(25.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(38.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(51.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(64.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(77.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(102.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(115.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(128.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(141.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(154.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(167.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(192.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(205.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(218.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(231.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(244.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(257.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(282.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(295.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(308.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(321.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(334.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(347.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<circle cx="0" cy="0" r="10" fill="#160e29" stroke="#ffefc5" stroke-width="1.8"/>
+<circle cx="0" cy="0" r="6" fill="#231751" stroke="#43ffe6" stroke-width="1"/>
+<g transform="translate(-6 -7)">
+<g transform="scale(1.16 1.16)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+<circle cx="8" cy="6" r="2.5" fill="#ffffed"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M-58 0Q-4 -54.6 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -54.6 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<g transform="scale(1 -1)">
+<path d="M-58 0Q-4 -54.6 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -54.6 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<path d="M-45 15Q-6 59 40 16Q6 66 -45 15Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1"/>
+</g>
+</g>
+<g transform="translate(896 1920)">
+<g transform="translate(-24 12)">
+<path d="M-65 -1Q0 -70 65 2Q0 68 -65 -1Z" fill="url(#electrum)" stroke="#160e29" stroke-width="3"/>
+<path d="M-58 0Q-4 -54 58 0Q0 55 -58 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(-3 0)">
+<circle cx="0" cy="0" r="25" fill="url(#ice)" stroke="#160e29" stroke-width="2"/>
+<g transform="rotate(0)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(12.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(25.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(38.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(51.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(64.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(77.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(102.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(115.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(128.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(141.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(154.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(167.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(192.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(205.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(218.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(231.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(244.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(257.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(282.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(295.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(308.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(321.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(334.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(347.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<circle cx="0" cy="0" r="8.5" fill="#160e29" stroke="#ffefc5" stroke-width="1.8"/>
+<circle cx="0" cy="0" r="5" fill="#231751" stroke="#43ffe6" stroke-width="1"/>
+<g transform="translate(-6 -7)">
+<g transform="scale(1.16 1.16)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+<circle cx="8" cy="6" r="2.5" fill="#ffffed"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M-58 0Q-4 -55.9 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -55.9 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<g transform="scale(1 -1)">
+<path d="M-58 0Q-4 -55.9 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -55.9 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<path d="M-45 15Q-6 59 40 16Q6 66 -45 15Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1"/>
+</g>
+</g>
+<g transform="translate(1152 1920)">
+<g transform="translate(-24 12)">
+<path d="M-65 -1Q0 -70 65 2Q0 68 -65 -1Z" fill="url(#electrum)" stroke="#160e29" stroke-width="3"/>
+<path d="M-58 0Q-4 -54 58 0Q0 55 -58 0Z" fill="#ffefc5" stroke="#160e29" stroke-width="2"/>
+<g transform="translate(-4 0)">
+<circle cx="0" cy="0" r="25" fill="url(#ice)" stroke="#160e29" stroke-width="2"/>
+<g transform="rotate(0)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(12.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(25.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(38.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(51.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(64.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(77.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(102.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(115.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(128.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(141.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(154.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(167.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(192.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(205.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(218.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(231.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(244.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(257.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(282.86)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(295.71)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(308.57)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(321.43)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(334.29)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V8" fill="none" stroke="#10263b" stroke-width="1.5"/>
+</g>
+</g>
+<g transform="rotate(347.14)">
+<g transform="translate(0 -20)">
+<path d="M0 -4V4" fill="none" stroke="#ffefc5" stroke-width="1.5"/>
+</g>
+</g>
+<circle cx="0" cy="0" r="7" fill="#160e29" stroke="#ffefc5" stroke-width="1.8"/>
+<circle cx="0" cy="0" r="4" fill="#231751" stroke="#43ffe6" stroke-width="1"/>
+<g transform="translate(-6 -7)">
+<g transform="scale(1.16 1.16)">
+<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
+</g>
+</g>
+<circle cx="8" cy="6" r="2.5" fill="#ffffed"/>
+</g>
+<g transform="scale(1 1)">
+<path d="M-58 0Q-4 -57.2 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -57.2 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<g transform="scale(1 -1)">
+<path d="M-58 0Q-4 -57.2 58 0Q0 -68 -58 0Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1.5"/>
+<path d="M-58 0Q-4 -57.2 58 0" fill="none" stroke="#160e29" stroke-width="3"/>
+</g>
+<path d="M-45 15Q-6 59 40 16Q6 66 -45 15Z" fill="url(#electrum)" stroke="#160e29" stroke-width="1"/>
+</g>
+</g>
+</g>
+</svg>

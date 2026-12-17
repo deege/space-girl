@@ -3,18 +3,18 @@
   <desc>Slow sky layer extracted from the original Garden composition.</desc>
   <defs>
     <linearGradient id="sky-ink" x2=".22" y2="1" gradientUnits="objectBoundingBox">
-      <stop stop-color="#101321"/><stop offset=".48" stop-color="#191b30"/><stop offset=".79" stop-color="#2c2843"/><stop offset="1" stop-color="#55506a"/>
+      <stop stop-color="#041F26"/><stop offset=".48" stop-color="#06282D"/><stop offset=".79" stop-color="#0C403E"/><stop offset="1" stop-color="#1D6D60"/>
     </linearGradient>
-    <radialGradient id="lunar-haze"><stop stop-color="#645b7b" stop-opacity=".40"/><stop offset=".56" stop-color="#554f70" stop-opacity=".13"/><stop offset="1" stop-color="#444461" stop-opacity="0"/></radialGradient>
-    <linearGradient id="moon-ink" x2=".76" y2=".9"><stop stop-color="#bbb2bf"/><stop offset=".44" stop-color="#92899f"/><stop offset="1" stop-color="#605c7e"/></linearGradient>
+    <radialGradient id="lunar-haze"><stop stop-color="#23796A" stop-opacity=".40"/><stop offset=".56" stop-color="#1E6E61" stop-opacity=".13"/><stop offset="1" stop-color="#186257" stop-opacity="0"/></radialGradient>
+    <linearGradient id="moon-ink" x2=".76" y2=".9"><stop stop-color="#BBFAC9"/><stop offset=".44" stop-color="#73CBA8"/><stop offset="1" stop-color="#23796A"/></linearGradient>
     <clipPath id="moon-edge"><circle r="96"/></clipPath>
     <pattern id="moon-screen" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
-      <circle cx="1.2" cy="1.2" r=".72" fill="#37394f"/>
+      <circle cx="1.2" cy="1.2" r=".72" fill="#12564E"/>
     </pattern>
   </defs>
   <rect width="1280" height="720" fill="url(#sky-ink)"/>
   <ellipse cx="903" cy="192" rx="404" ry="316" fill="url(#lunar-haze)"/>
-  <g id="distant-stars" fill="#a39ab6">
+  <g id="distant-stars" fill="#94E0B7">
     <circle cx="414.4" cy="290.2" r="0.5" opacity="0.38"/>
     <circle cx="198.1" cy="354.1" r="0.6" opacity="0.38"/>
     <circle cx="255.3" cy="25.6" r="0.6" opacity="0.50"/>
@@ -206,24 +206,24 @@
     <circle cx="738.1" cy="139.4" r="0.9" opacity="0.66"/>
     <circle cx="138.0" cy="339.2" r="0.9" opacity="0.60"/>
   </g>
-  <g id="air-currents" fill="none" stroke="#605972" stroke-width="1" opacity=".34">
+  <g id="air-currents" fill="none" stroke="#227667" stroke-width="1" opacity=".34">
     <path d="M-30 302C114 204 202 260 323 178S501 55 641 45M-28 310c153-99 236-40 356-122S522 56 626 55"/>
     <path d="M494 367c126-58 207-43 300-12 139 47 284 29 509-88M506 372c110-52 188-41 285-10 127 41 289 37 512-87"/>
   </g>
   <g id="banded-moon" transform="translate(893 178) rotate(-16)">
-    <circle r="118" fill="none" stroke="#5a536f" stroke-width=".9"/>
-    <circle r="110" fill="none" stroke="#777087" stroke-width="1.1"/>
-    <circle r="101" fill="none" stroke="#888096" stroke-width=".8"/>
+    <circle r="118" fill="none" stroke="#1F7163" stroke-width=".9"/>
+    <circle r="110" fill="none" stroke="#44AC92" stroke-width="1.1"/>
+    <circle r="101" fill="none" stroke="#61BFA0" stroke-width=".8"/>
     <circle r="96" fill="url(#moon-ink)"/>
     <g clip-path="url(#moon-edge)">
-      <path d="M-111-46C-53-58-19-45 9-35S66-11 113-19v8C62-5 29-24 3-30s-72-18-114-4Z" fill="#79728c"/>
-      <path d="M-110-23c60-7 86 8 123 23s67 21 104 16v9C71 27 42 18 9 4s-66-30-119-22Z" fill="#d3c4c7" opacity=".64"/>
-      <path d="M-110-5c46-6 76 11 109 21 8 2 18 1 17-3-1-5-21-11-26-12 13 1 29 6 36 12 11 10-4 15-18 12 22 12 48 17 99 21v17C58 63 15 45-16 30S-85 3-111 6Z" fill="#6e6986"/>
-      <path d="M-110 20c38-3 64 9 90 22 28 14 71 31 117 36l-5 7C49 82 10 67-21 52S-81 25-110 25Z" fill="#a99db0"/>
-      <path d="M-110 38c35 0 63 13 91 26 26 12 55 23 81 28l-10 13C15 93-39 60-68 53l-41-10Z" fill="#625f7c"/>
-      <g fill="none" stroke="#e1ced0" opacity=".56" stroke-width="1.25"><path d="M-91-62c43-4 76 9 115 24s63 15 82 13M-102-56c46-7 77 6 124 23s65 17 83 16M-97 9c33 1 61 14 93 29s66 24 91 26M-91 31c45 3 77 28 116 42"/></g>
+      <path d="M-111-46C-53-58-19-45 9-35S66-11 113-19v8C62-5 29-24 3-30s-72-18-114-4Z" fill="#48AF94"/>
+      <path d="M-110-23c60-7 86 8 123 23s67 21 104 16v9C71 27 42 18 9 4s-66-30-119-22Z" fill="#C3FFCD" opacity=".64"/>
+      <path d="M-110-5c46-6 76 11 109 21 8 2 18 1 17-3-1-5-21-11-26-12 13 1 29 6 36 12 11 10-4 15-18 12 22 12 48 17 99 21v17C58 63 15 45-16 30S-85 3-111 6Z" fill="#298473"/>
+      <path d="M-110 20c38-3 64 9 90 22 28 14 71 31 117 36l-5 7C49 82 10 67-21 52S-81 25-110 25Z" fill="#98E3B9"/>
+      <path d="M-110 38c35 0 63 13 91 26 26 12 55 23 81 28l-10 13C15 93-39 60-68 53l-41-10Z" fill="#247B6B"/>
+      <g fill="none" stroke="#C3FFCD" opacity=".56" stroke-width="1.25"><path d="M-91-62c43-4 76 9 115 24s63 15 82 13M-102-56c46-7 77 6 124 23s65 17 83 16M-97 9c33 1 61 14 93 29s66 24 91 26M-91 31c45 3 77 28 116 42"/></g>
     </g>
     <path d="M-83-46C-99 10-50 78 23 77q31-1 53-21A96 96 0 0 1-83-46Z" fill="url(#moon-screen)" opacity=".55"/>
-    <path d="M-96 0a96 96 0 0 1 131-89" fill="none" stroke="#d1c3c8" stroke-width="1.6"/>
+    <path d="M-96 0a96 96 0 0 1 131-89" fill="none" stroke="#C3FFCD" stroke-width="1.6"/>
   </g>
 </svg>

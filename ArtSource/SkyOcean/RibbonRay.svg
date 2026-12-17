@@ -1,3 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="84" height="64" viewBox="0 0 84 64">
-<path d="M5 33Q20 22 25 7q14 1 25 15l26 -10 -12 18 16 18 -33 -8q-14 13 -26 17 -2 -15 -16 -24Z" fill="#ff629d" stroke="#392e50" stroke-width="4" stroke-linejoin="round"/><path d="M10 32q19 -6 33 -4l23 3 -25 4q-17 3 -31 -3Z" fill="#ffde87"/><path d="M22 19l13 8m-13 17l14 -10" stroke="#974b79" stroke-width="4"/><circle cx="18" cy="31" r="4" fill="#fffce0"/>
+<path d="M5 33Q20 22 25 7q14 1 25 15l26 -10 -12 18 16 18 -33 -8q-14 13 -26 17 -2 -15 -16 -24Z" fill="url(#RibbonRay-sunset)" stroke="#392E50" stroke-width="4" stroke-linejoin="round"/><path d="M10 32q19 -6 33 -4l23 3 -25 4q-17 3 -31 -3Z" fill="url(#RibbonRay-sunset)"/><path d="M22 19l13 8m-13 17l14 -10" stroke="#E65B53" stroke-width="4"/><circle cx="18" cy="31" r="4" fill="#FFFCE0"/>
+<g stroke="none" id="RibbonRay-detail">
+<path d="M10 32L49 20L67 31L49 44Z" fill="#160e29"/>
+<path d="M17 32L50 25L60 31L50 39Z" fill="#ffaf35"/>
+<g transform="translate(34 32)">
+<g transform="rotate(90)">
+<g transform="translate(0 0)">
+<g transform="scale(1 1)">
+<path d="M0 -10L7 -2L0 10L-7 -2Z" fill="#43ffe6" stroke="#160e29" stroke-width="1"/>
+<path d="M0 -10V0L-7 -2" fill="#ffffed"/>
+<path d="M7 -2L0 10L0 0" fill="#160e29"/>
+</g>
+</g>
+</g>
+</g>
+<circle cx="16" cy="32" r="4" fill="#ffefc5" stroke="#160e29" stroke-width="1.5"/>
+<circle cx="14.88" cy="30.64" r="1.08" fill="#ffffed"/>
+</g>
+<defs id="RibbonRay-inks">
+<radialGradient id="RibbonRay-sunset" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fff098"/><stop offset="0.33" stop-color="#ff8351"/><stop offset="0.67" stop-color="#fb374f"/><stop offset="1" stop-color="#a51547"/></radialGradient>
+</defs>
 </svg>

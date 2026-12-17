@@ -1,6 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
-<defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#1e152b"/><stop offset=".62" stop-color="#43344e"/><stop offset="1" stop-color="#73455e"/></linearGradient><pattern id="stars" width="181" height="121" patternUnits="userSpaceOnUse"><circle cx="31" cy="48" r="1" fill="#94798c"/><circle cx="138" cy="81" r="1.2" fill="#81667f"/></pattern></defs>
-<rect width="1280" height="720" fill="url(#sky)"/><rect width="1280" height="490" fill="url(#stars)"/>
-<g fill="none" stroke="#71506d" stroke-width="2"><ellipse cx="950" cy="260" rx="183" ry="170"/><ellipse cx="950" cy="260" rx="168" ry="159" stroke-dasharray="2 12"/></g>
-<path d="M795 580V315L883 255v-48l68-126 68 126v49l86 61v263Z" fill="#392d49"/><path d="M935 245V202l16-48 16 48v43Z" fill="#916379"/><path d="M808 327l98-58m94 0l90 59m-190-42v94m110-94v94" stroke="#66506c" fill="none" stroke-width="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="720" viewBox="0 0 1280 720">
+<title>Electric City · After midnight</title>
+<defs>
+  <linearGradient id="night" x2="0%" y2="100%">
+    <stop stop-color="#100824"/><stop offset=".28" stop-color="#391271"/>
+    <stop offset=".55" stop-color="#6739B0"/><stop offset=".74" stop-color="#BB97CE"/><stop offset="1" stop-color="#270E4F"/>
+  </linearGradient>
+  <radialGradient id="haze">
+    <stop stop-color="#D2BBB6"/><stop offset="1" stop-color="#6335AB" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="distant" x2="0%" y2="100%">
+    <stop stop-color="#381270"/><stop offset=".65" stop-color="#502591"/><stop offset="1" stop-color="#2C0F59"/>
+  </linearGradient>
+  <g id="mast">
+    <path d="M-27 220V74H-17V44H-7L0 0L7 44H17V74H27V220Z" fill="#40187A"/>
+    <path d="M0 0V34M-16 49H16M-18 58H18M-27 80H27" fill="none" stroke="#D2BAB7" stroke-width="2"/>
+  </g>
+  <g id="dust" fill="#FFFF89">
+    <circle cx="51" cy="67" r="1.6"/><circle cx="68" cy="147" r="1"/><circle cx="127" cy="117" r="1.4"/>
+    <circle cx="173" cy="45" r="1"/><circle cx="211" cy="196" r="1.2"/><circle cx="243" cy="81" r="1.8"/>
+    <circle cx="294" cy="25" r="1"/><circle cx="319" cy="130" r="1.5"/><circle cx="382" cy="49" r="1"/>
+  </g>
+</defs>
+<path fill="url(#night)" d="M0 0H1280V720H0Z"/>
+<ellipse cx="984" cy="327" rx="470" ry="258" fill="url(#haze)" opacity=".82"/>
+<ellipse cx="150" cy="336" rx="415" ry="212" fill="url(#haze)" opacity=".6"/>
+<g opacity=".72">
+  <use xlink:href="#dust"/><use xlink:href="#dust" x="412" y="30"/><use xlink:href="#dust" x="881" y="-6"/>
+</g>
+<g fill="#B38CD6" opacity=".27">
+  <path d="M0 172H232L85 179H0ZM0 185H137L310 190H0ZM0 197H94L130 202H0Z"/>
+  <path d="M1280 148H1110L1003 154H1280ZM1280 161H1148L1193 164H1280ZM1280 215H1010L850 221H1280Z"/>
+</g>
+<use xlink:href="#mast" x="225" y="195"/><use xlink:href="#mast" x="718" y="243"/>
+<use xlink:href="#mast" x="1103" y="177"/>
+<path fill="url(#distant)" d="M0 297H45V253H72V316H108V290H148V331H179V279H214V313H242V262H282V305H319V350H348V321H401V263H429V248H447V294H473V360H511V331H539V308H555V283H581V359H625V310H671V331H700V298H752V339H789V272H817V243H842V311H874V292H905V255H944V317H989V290H1022V258H1052V307H1082V281H1128V333H1176V295H1195V222H1234V270H1262V299H1280V720H0Z"/>
+<path d="M50 264H66M50 272H66M246 271H277M246 280H277M246 289H277M406 271H420M406 280H420M559 292H578M559 302H578M822 254H837M822 263H837M913 267H938M913 277H938M913 287H938M1202 236H1228M1202 246H1228M1202 256H1228" stroke="#AB7FDE" stroke-width="3"/>
 </svg>

@@ -1,16 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="288" height="168" viewBox="0 0 144 84" stroke="#291330" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="168" viewBox="-5 -3 154 90" stroke="#291330" stroke-linecap="round" stroke-linejoin="round">
 <title>Sun Skate · swept sunbird with twin ribbon feathers</title>
-<path d="M80 42 Q109 17 140 20 L111 35 L128 38 L88 50 L134 61 Q101 66 67 53Z" fill="#ff2274" stroke-width="4"/>
+<path d="M80 42 Q109 17 140 20 L111 35 L128 38 L88 50 L134 61 Q101 66 67 53Z" fill="url(#SunSkate-rose)" stroke-width="4"/>
 <path d="M88 38 L130 22 L100 37Z M92 52 L117 59 L93 58Z" fill="#fff2a3" stroke="none"/>
-<path d="M66 50 Q77 67 106 80 L81 78 L66 69 L72 79 Q52 74 44 52Z" fill="#ed3560" stroke-width="4"/>
-<path d="M48 54 L68 53 L88 73 L68 64 L65 70Z" fill="#ff8e20" stroke="none"/>
-<path d="M25 41 Q37 17 66 30 Q82 13 120 3 L100 19 L111 19 L84 42 L99 43 Q81 65 51 62 L30 53 L5 54Z" fill="#ff9722" stroke-width="4.5"/>
-<path d="M57 34 Q77 18 109 9 L83 26 L99 23 L77 42 Q73 28 57 34Z" fill="#fff076" stroke="none"/>
-<path d="M66 44 L87 34 L76 46 L90 45 Q77 57 53 59Z" fill="#fb3652" stroke="none"/>
+<path d="M66 50 Q77 67 106 80 L81 78 L66 69 L72 79 Q52 74 44 52Z" fill="url(#SunSkate-sunset)" stroke-width="4"/>
+<path d="M48 54 L68 53 L88 73 L68 64 L65 70Z" fill="url(#SunSkate-honey)" stroke="none"/>
+<path d="M25 41 Q37 17 66 30 Q82 13 120 3 L100 19 L111 19 L84 42 L99 43 Q81 65 51 62 L30 53 L5 54Z" fill="url(#SunSkate-honey)" stroke-width="4.5"/>
+<path d="M57 34 Q77 18 109 9 L83 26 L99 23 L77 42 Q73 28 57 34Z" fill="url(#SunSkate-honey)" stroke="none"/>
+<path d="M66 44 L87 34 L76 46 L90 45 Q77 57 53 59Z" fill="url(#SunSkate-sunset)" stroke="none"/>
 <path d="M29 40 L18 26 Q45 25 59 38 L76 32 L60 49 Q53 59 31 52Z" fill="#331032" stroke-width="3"/>
 <path d="M30 33 L57 41 Q35 53 30 33" fill="#f9ffcf" stroke="none"/>
 <path d="M37 36 L45 38 Q40 46 37 36" fill="#1b1041" stroke="none"/>
-<path d="M30 44 L3 55 L34 53 L46 49Z" fill="#ffe663" stroke-width="3"/>
+<path d="M30 44 L3 55 L34 53 L46 49Z" fill="url(#SunSkate-honey)" stroke-width="3"/>
 <path d="M40 54 Q51 65 67 52 L58 52 L63 46Z" fill="#fff1ac" stroke="none"/>
-<path d="M60 44 L67 40 L64 47Z" fill="#39fbeb" stroke="none"/>
+<path d="M60 44 L67 40 L64 47Z" fill="url(#SunSkate-teal)" stroke="none"/>
+<g stroke="none" id="SunSkate-detail">
+<path d="M22 29L39 31L51 38L34 34Z" fill="#ffefc5"/>
+<path d="M14 52L29 48" fill="none" stroke="#f24923" stroke-width="1.8"/>
+</g>
+<defs id="SunSkate-inks">
+<radialGradient id="SunSkate-rose" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffc695"/><stop offset="0.33" stop-color="#ff6596"/><stop offset="0.67" stop-color="#e62a69"/><stop offset="1" stop-color="#801144"/></radialGradient>
+<radialGradient id="SunSkate-sunset" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fff098"/><stop offset="0.33" stop-color="#ff8351"/><stop offset="0.67" stop-color="#fb374f"/><stop offset="1" stop-color="#a51547"/></radialGradient>
+<radialGradient id="SunSkate-honey" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.33" stop-color="#ffce36"/><stop offset="0.67" stop-color="#fc7620"/><stop offset="1" stop-color="#972440"/></radialGradient>
+<radialGradient id="SunSkate-teal" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffffed"/><stop offset="0.33" stop-color="#54fbea"/><stop offset="0.67" stop-color="#0aa7bc"/><stop offset="1" stop-color="#293379"/></radialGradient>
+</defs>
 </svg>

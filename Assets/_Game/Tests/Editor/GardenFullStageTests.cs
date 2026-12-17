@@ -74,7 +74,7 @@ namespace SpaceGirl.Tests
             foreach (var ledge in stage.islands.Where(i => i.vinyl && !i.vinylBelow))
                 Assert.That(stage.waves.Any(w => w.islandId == ledge.id && w.tick == ledge.tick && w.Fires), Is.True, ledge.id);
             Assert.That(stage.rescues.Length, Is.EqualTo(2));
-            Assert.That(stage.waves.Last().enemy, Is.EqualTo("SolarBloom"));
+            Assert.That(stage.waves.Last().enemy, Is.EqualTo("SolarEmpress"));
             Assert.That(stage.waves.Last().tick, Is.InRange(13200, 14400));
             Assert.That(stage.waves.Last().health, Is.GreaterThan(1000));
             Assert.That(stage.patrols.Where(p => p.attack == "pollen").Sum(p => p.lanes.Length), Is.EqualTo(38));
@@ -360,17 +360,17 @@ namespace SpaceGirl.Tests
         [Test]
         public void SolarWavesLeaveTheMarkedGapOpen()
         {
-            var wave = FullStage().waves.Last();
+            var wave = FullStage().waves.Single(w => w.midBoss);
             wave.tick = 0;
             var run = new GardenEncounter(new GardenStageData { waves = new[] { wave } });
             var idle = new Route(t => default);
             run.Step(idle);
             var boss = run.Flowers.Single();
-            Assert.That(boss.Radius, Is.GreaterThanOrEqualTo(180));
+            Assert.That(boss.Radius, Is.EqualTo(96));
             Assert.That(boss.SolarGap, Is.EqualTo(274));
             while (run.Tick < wave.firstVolley) run.Step(idle);
-            Assert.That(run.Shots.Count, Is.GreaterThanOrEqualTo(25));
-            Assert.That(run.Shots.All(s => Math.Abs(s.Position.Y - 274) > 69), Is.True);
+            Assert.That(run.Shots.Count, Is.GreaterThanOrEqualTo(16));
+            Assert.That(run.Shots.All(s => Math.Abs(s.Position.Y - 274) > 153), Is.True);
             Assert.That(boss.SolarGap, Is.Null);
             while (run.Tick < wave.firstVolley + wave.repeat) run.Step(idle);
             Assert.That(run.Shots.Count(s => s.Velocity.Y != 0), Is.EqualTo(36));
@@ -565,7 +565,7 @@ namespace SpaceGirl.Tests
             Assert.That(run.Kittens, Is.Zero);
         }
 
-        /// <summary>Replays a starter-loadout clear through all five sections and one boss phase change.</summary>
+        /// <summary>Replays a starter-loadout clear through all five sections and two boss phase changes.</summary>
         [TestCase(Heroine.GlamRock)]
         [TestCase(Heroine.DiscoQueen)]
         [TestCase(Heroine.SpaceRacer)]
@@ -579,18 +579,18 @@ namespace SpaceGirl.Tests
             var hits = new List<int>();
             int bossPhase = 0;
             // Full-stick legs in ticks. Positive vertical durations fly down, negative ones fly up.
-            var (advance, dodge, legs) = heroine switch
+            var (advance, legs) = heroine switch
             {
-                Heroine.DiscoQueen => (66, 14, new[]
+                Heroine.DiscoQueen => (66, new[]
                 {
                     (120, -24), (1094, 16), (1184, -16), (1819, -10), (1909, 10), (2673, 10),
                     (2763, -10), (3308, 10), (3341, 34), (3398, -10), (3925, -10), (4015, 10),
-                    (4168, 22), (4258, -22), (4735, -10), (4825, 10), (6900, -16), (6990, 16),
+                    (4168, 22), (4258, -22), (4735, -10), (4825, 10), (6900, -16), (7480, 16),
                     (7537, 16), (7627, -16), (8695, -10), (8785, 10), (8804, 10), (8894, -10),
                     (10381, -28), (11072, -10), (11162, 10), (11375, -10), (11465, 10), (12938, -10),
                     (13028, 10), (13800, 4)
                 }),
-                Heroine.SpaceRacer => (41, 10, new[]
+                Heroine.SpaceRacer => (41, new[]
                 {
                     (120, -12), (1203, -10), (1293, 10), (1485, 34), (1839, 16), (1929, -16),
                     (2137, 10), (2227, -10), (2291, -10), (2411, 10), (3672, -16), (3762, 16),
@@ -603,7 +603,7 @@ namespace SpaceGirl.Tests
                     (11172, 10), (11385, -10), (11475, 10), (11887, -10), (11977, 10), (12111, -10),
                     (12201, 10), (12912, -16), (13002, 16), (13030, 14), (13800, -12)
                 }),
-                _ => (51, 12, new[]
+                _ => (51, new[]
                 {
                     (120, -24), (1209, -10), (1299, 10), (1511, 50), (2057, -16), (2133, -10),
                     (2147, 16), (2223, 10), (2291, 16), (2381, -16), (3653, -10), (3667, -10),
@@ -623,8 +623,11 @@ namespace SpaceGirl.Tests
             var dodges = stage.patrols.Where(p => p.enemy == GardenPatrol.Tape)
                 .Select(p => p.tick + sidestep).ToArray();
             var backbeats = stage.waves.Where(w => w.id.StartsWith("backbeat-")).Select(w => w.tick + 105).ToArray();
+            var headliner = stage.waves.Single(wave => wave.boss);
+            var finale = new BossPilot(run, headliner.enemy);
             var route = new Route(t =>
             {
+                if (t >= headliner.tick) return finale.ReadTick(t);
                 if (t < 25) return default;
                 var move = t < 25 + advance ? Vector2.UnitX : Vector2.Zero;
                 foreach (int start in dodges)
@@ -639,10 +642,6 @@ namespace SpaceGirl.Tests
                 }
                 foreach (var (start, duration) in legs)
                     if (t >= start && t < start + Math.Abs(duration)) move = Math.Sign(duration) * Vector2.UnitY;
-                // Return to center between the upper and lower openings.
-                int beat = t - 14065;
-                if (beat >= 0 && beat % 72 < dodge)
-                    move = beat / 72 % 4 < 2 ? Vector2.UnitY : -Vector2.UnitY;
                 return new FlightCommand(move, fire: true, bomb: true);
             });
             while (run.Tick < 19000 && run.Hearts > 0 && !run.Cleared)
@@ -661,7 +660,7 @@ namespace SpaceGirl.Tests
             Assert.That(run.Charges, Is.Zero);
             Assert.That(run.Tick, Is.InRange(13800, 18000));
             Assert.That(sections.Count, Is.EqualTo(5));
-            Assert.That(bossPhase, Is.EqualTo(1));
+            Assert.That(bossPhase, Is.EqualTo(2));
             TestContext.WriteLine($"Starter clear at tick {run.Tick}; damage ticks {string.Join(",", hits)}.");
         }
     }

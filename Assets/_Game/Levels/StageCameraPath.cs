@@ -9,6 +9,9 @@ namespace SpaceGirl
     {
         /// <summary>Samples the route, holding the destination after its last waypoint.</summary>
         Point PositionAt(int tick);
+
+        /// <summary>Returns the offset from screen center to one of two parallel rails, or zero in open space.</summary>
+        Point RailAt(int tick);
     }
 
     /// <summary>A stage-owned 2D camera route and the decorative landmarks placed along it.</summary>
@@ -31,6 +34,28 @@ namespace SpaceGirl
             [Range(0, 2), Tooltip("Scenery draw order from back (0) to front (2).")] public int layer;
             [Tooltip("Center of the scenery in the same world coordinates as the waypoints.")] public Vector2 position;
             [Tooltip("Width and height in world units (100 playfield pixels per unit).")] public Vector2 size;
+        }
+
+        [Min(0), Tooltip("Distance in pixels from the center of a diagonal flight path to each running light strip. Zero disables rails.")]
+        public int railOffset;
+
+        /// <inheritdoc/>
+        public Point RailAt(int tick)
+        {
+            if (railOffset == 0) return Point.Zero;
+            for (int i = 1; i < waypoints.Length; i++)
+            {
+                var a = waypoints[i - 1];
+                var b = waypoints[i];
+                int elapsed = tick - a.tick;
+                if (!b.linear || a.position.y == b.position.y || elapsed < -GardenTuning.Hz || tick >= b.tick) continue;
+                var delta = b.position - a.position;
+                var normal = Point.Normalize(new Point(delta.y, delta.x));
+                // Begin beyond the furthest corner and sweep inward during the one-second lead-in.
+                float t = Math.Clamp(-elapsed / (float)GardenTuning.Hz, 0, 1);
+                return normal * (railOffset + (760 - railOffset) * t * t * (3 - 2 * t));
+            }
+            return Point.Zero;
         }
 
         [Tooltip("Camera centers in travel order. Drag the points in Scene view.")] public Waypoint[] waypoints = Array.Empty<Waypoint>();

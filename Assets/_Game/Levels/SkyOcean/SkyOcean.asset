@@ -15,13 +15,16 @@ MonoBehaviour:
   stageId: sky-ocean
   title: The Sky Is an Ocean
   practiceCover: {fileID: 21300000, guid: 69040518132c4b2db9fd0b47ec09c990, type: 3}
-  bossTitle: Tidekeeper Ray
+  midBossTitle: Tidekeeper Ray
+  bossTitle: Madame Inkwell
   timeline: {fileID: 4900000, guid: 07a9a50e665d4ee9b743d935f23e9db5, type: 3}
   musicPlaylist:
   - {fileID: 8300000, guid: 4966e432e5e94fb7a7248a3487b5dbe6, type: 3}
   practicePower: 2
   practicePrism: 3
   scenery:
+    bossParts: {fileID: 2800000, guid: f4cdf39cd1f04675b60af10d5b9db4b7, type: 3}
+    bossFaces: {fileID: 2800000, guid: 16802cc434ef4d46acf08846ef3a6027, type: 3}
     cameraPath: {fileID: 11400000, guid: 839d37a6be644a30bdee55358f2b062f, type: 2}
     landscape: {fileID: 21300000, guid: eb2891bd0db742f4bb51cc66bc6b9425, type: 3}
     farHills: {fileID: 21300000, guid: 704e3df19d594e42bbdf150553b4ee31, type: 3}

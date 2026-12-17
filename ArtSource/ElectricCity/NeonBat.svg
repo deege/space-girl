@@ -1,10 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
-<g stroke="#160e2e" stroke-linejoin="round" stroke-linecap="round" stroke-width="5">
-<path fill="#932a8c" d="M48 49Q19 39 6 12L4 60Q18 50 24 70Q33 62 41 83Z"/><path d="M10 33L36 58L16 49" stroke="#35fcd1" fill="none"/><path d="M28 45L30 7L48 31" fill="#ff4988"/>
-<g transform="translate(96 0) scale(-1 1)"><path fill="#932a8c" d="M48 49Q19 39 6 12L4 60Q18 50 24 70Q33 62 41 83Z"/><path d="M10 33L36 58L16 49" stroke="#35fcd1" fill="none"/><path d="M28 45L30 7L48 31" fill="#ff4988"/></g>
-<path fill="#ff4988" d="M22 44Q48 8 74 44L66 67L48 84L30 67Z"/>
-<path d="M19 42Q28 36 48 42Q66 36 77 42L71 56Q60 67 48 49Q33 68 25 55Z" fill="#160e2e" stroke="#faff7b" stroke-width="3"/>
+<g stroke="#0D1026" stroke-linejoin="round" stroke-linecap="round" stroke-width="5">
+<path fill="url(#NeonBat-gold)" d="M48 49Q19 39 6 12L4 60Q18 50 24 70Q33 62 41 83Z"/><path d="M10 33L36 58L16 49" stroke="#FFF7D5" fill="none"/><path d="M28 45L30 7L48 31" fill="url(#NeonBat-gold)"/>
+<g transform="translate(96 0) scale(-1 1)"><path fill="url(#NeonBat-gold)" d="M48 49Q19 39 6 12L4 60Q18 50 24 70Q33 62 41 83Z"/><path d="M10 33L36 58L16 49" stroke="#FFF7D5" fill="none"/><path d="M28 45L30 7L48 31" fill="url(#NeonBat-gold)"/></g>
+<path fill="url(#NeonBat-gold)" d="M22 44Q48 8 74 44L66 67L48 84L30 67Z"/>
+<path d="M19 42Q28 36 48 42Q66 36 77 42L71 56Q60 67 48 49Q33 68 25 55Z" fill="#0D1026" stroke="#FFFFDD" stroke-width="3"/>
 <path d="M41 65Q48 72 55 65" fill="none" stroke-width="3"/>
 </g>
-<path fill="#35fcd1" d="M33 39q0 8 8 8q-8 0 -8 8q0 -8 -8 -8q8 0 8 -8Z"/><path fill="#faff7b" d="M62 39q0 8 8 8q-8 0 -8 8q0 -8 -8 -8q8 0 8 -8Z"/><path fill="#faff7b" d="M48 16q0 10 10 10q-10 0 -10 10q0 -10 -10 -10q10 0 10 -10Z"/>
+<path fill="#FFF7D5" d="M33 39q0 8 8 8q-8 0 -8 8q0 -8 -8 -8q8 0 8 -8Z"/><path fill="#FFFFDD" d="M62 39q0 8 8 8q-8 0 -8 8q0 -8 -8 -8q8 0 8 -8Z"/><path fill="#FFFFDD" d="M48 16q0 10 10 10q-10 0 -10 10q0 -10 -10 -10q10 0 10 -10Z"/>
+<g stroke="none" id="NeonBat-detail">
+<g transform="translate(47 23)">
+<g transform="scale(0.87 0.87)">
+<path d="M0 -10L7 -2L0 10L-7 -2Z" fill="#43ffe6" stroke="#160e29" stroke-width="1"/>
+<path d="M0 -10V0L-7 -2" fill="#ffffed"/>
+<path d="M7 -2L0 10L0 0" fill="#160e29"/>
+</g>
+</g>
+<g transform="scale(-1 1)">
+</g>
+<path d="M8 31L19 40L15 27M86 31L75 40L80 27" fill="none" stroke="#ffefc5" stroke-width="2.1"/>
+</g>
+<defs id="NeonBat-inks">
+<linearGradient id="NeonBat-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
+</defs>
 </svg>

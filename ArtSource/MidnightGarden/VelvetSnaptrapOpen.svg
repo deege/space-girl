@@ -1,3 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="-52 -52 104 104" stroke-linecap="round" stroke-linejoin="round">
-<path d="M-4 45Q-4 24 -41 21 Q-34 48 0 46 Q41 47 40 19 Q12 20 -4 45Z" fill="#18b9a6" stroke="#271134" stroke-width="3"/><path d="M-30 29Q-4 48 0 14 M27 29Q0 51 0 20" fill="none" stroke="#271134" stroke-width="4"/><path d="M-38 5 C-61 -12 -23 -16 -31 -37 Q-17 -35 -14 -24 Q-11 -44 9 -48 L12 -27 Q30 -40 37 -35 Q24 -15 45 1 Q19 38 -38 5" fill="#fc5547" stroke="#271134" stroke-width="3"/><path d="M-30 -1Q-22 -22 -14 -15 L-4 -11 L5 -36 Q3 -20 10 -11L28 -26L24 -10Z" fill="#ffba32"/><ellipse cx="-3" cy="3" rx="36" ry="23" fill="#fa3483" stroke="#271134" stroke-width="3"/><path d="M-33 -1 L30 -4 Q20 31 -30 14Z" fill="#271134"/><path d="M-28 -1L-23 9L-16 0L-8 6L0 -1L9 7L18 -2 M-21 14L-15 9L-10 17L-2 11L5 15" fill="#fff2ad"/><g transform="translate(-6 -13) rotate(0) scale(0.89)"><path d="M-35 -7L-4 -2 L30 -9Q27 16 -3 4 Q-28 16 -35 -7" fill="#271134"/><path d="M-31 -5L-22 2L-13 -3M5 -3L15 2L24 -7" fill="#fff2ad"/></g>
+<path d="M-4 45Q-4 24 -41 21 Q-34 48 0 46 Q41 47 40 19 Q12 20 -4 45Z" fill="url(#VelvetSnaptrapOpen-honey)" stroke="#271134" stroke-width="3"/><path d="M-30 29Q-4 48 0 14 M27 29Q0 51 0 20" fill="none" stroke="#271134" stroke-width="4"/><path d="M-38 5 C-61 -12 -23 -16 -31 -37 Q-17 -35 -14 -24 Q-11 -44 9 -48 L12 -27 Q30 -40 37 -35 Q24 -15 45 1 Q19 38 -38 5" fill="url(#VelvetSnaptrapOpen-sunset)" stroke="#271134" stroke-width="3"/><path d="M-30 -1Q-22 -22 -14 -15 L-4 -11 L5 -36 Q3 -20 10 -11L28 -26L24 -10Z" fill="url(#VelvetSnaptrapOpen-honey)"/><ellipse cx="-3" cy="3" rx="36" ry="23" fill="url(#VelvetSnaptrapOpen-sunset)" stroke="#271134" stroke-width="3"/><path d="M-33 -1 L30 -4 Q20 31 -30 14Z" fill="#271134"/><path d="M-28 -1L-23 9L-16 0L-8 6L0 -1L9 7L18 -2 M-21 14L-15 9L-10 17L-2 11L5 15" fill="#FFF9CF"/><g transform="translate(-6 -13) rotate(0) scale(0.89)"><path d="M-35 -7L-4 -2 L30 -9Q27 16 -3 4 Q-28 16 -35 -7" fill="#271134"/><path d="M-31 -5L-22 2L-13 -3M5 -3L15 2L24 -7" fill="#FFF9CF"/></g>
+<g stroke="none" id="VelvetSnaptrapOpen-detail">
+<path d="M12 -13L19 -23L16 -14Z" fill="#ffefc5"/>
+<circle cx="23" cy="12" r="2" fill="#ffaf35"/>
+<circle cx="28" cy="8" r="1.4" fill="#ffffed"/>
+<g transform="scale(-1 1)">
+<path d="M12 -13L19 -23L16 -14Z" fill="#ffefc5"/>
+<circle cx="23" cy="12" r="2" fill="#ffaf35"/>
+<circle cx="28" cy="8" r="1.4" fill="#ffffed"/>
+</g>
+</g>
+<defs id="VelvetSnaptrapOpen-inks">
+<radialGradient id="VelvetSnaptrapOpen-honey" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.33" stop-color="#ffce36"/><stop offset="0.67" stop-color="#fc7620"/><stop offset="1" stop-color="#972440"/></radialGradient>
+<radialGradient id="VelvetSnaptrapOpen-sunset" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fff098"/><stop offset="0.33" stop-color="#ff8351"/><stop offset="0.67" stop-color="#fb374f"/><stop offset="1" stop-color="#a51547"/></radialGradient>
+</defs>
 </svg>

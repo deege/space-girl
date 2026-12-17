@@ -12,6 +12,7 @@ namespace SpaceGirl
         [Tooltip("Stable stage ID for authoring and replay receipts.")] public string stageId;
         [Tooltip("Stage name used by the HUD and results.")] public string title;
         [Tooltip("Square sleeve illustration for this level in Practice.")] public Sprite practiceCover;
+        [Tooltip("Name displayed during the mid-stage encounter.")] public string midBossTitle;
         [Tooltip("Name displayed above the boss health bar.")] public string bossTitle;
         [Tooltip("Seeded section, wave, terrain and rescue tracks.")] public TextAsset timeline;
         [Tooltip("Music clips in playback order. The list repeats after the last clip. Leave empty for silence.")]
@@ -31,17 +32,18 @@ namespace SpaceGirl
         internal StageEntry PracticeEntry => StageEntry.Practice(practicePower, practicePrism);
 
         /// <summary>Isolate the authored boss and its arena, with no approach waves, pickups or terrain.</summary>
-        internal GardenStageData BossArena()
+        internal GardenStageData BossArena(bool midBoss = false)
         {
             var data = Load();
-            var boss = Array.Find(data.waves, wave => wave.boss || wave.enemy == "SolarBloom");
+            var boss = Array.Find(data.waves, wave => midBoss ? wave.midBoss : wave.boss);
             var section = data.sections == null ? null : Array.FindLast(data.sections, s => s.tick <= boss.tick);
             if (section != null) section.tick = 0;
             var arena = data.cameraPath == null ? null : new ArenaCamera(data.cameraPath.PositionAt(boss.tick));
             boss.tick = 0;
+            boss.lifetime = int.MaxValue;
             return new GardenStageData
             {
-                seed = data.seed, cameraPath = arena, waves = new[] { boss },
+                seed = data.seed, campaignSlot = data.campaignSlot, cameraPath = arena, waves = new[] { boss },
                 sections = section == null ? Array.Empty<GardenSection>() : new[] { section }
             };
         }
@@ -55,6 +57,9 @@ namespace SpaceGirl
 
             /// <inheritdoc/>
             public System.Numerics.Vector2 PositionAt(int tick) => center;
+
+            /// <inheritdoc/>
+            public System.Numerics.Vector2 RailAt(int tick) => System.Numerics.Vector2.Zero;
         }
 
         /// <summary>Loads this stage's authored tracks into a fresh, scene-independent definition.</summary>
@@ -88,8 +93,16 @@ namespace SpaceGirl
         [Tooltip("Solid obstacle and non-colliding section landmark.")] public Sprite island, distantPlanter;
         [Tooltip("Airborne enemy, attacking and resting turret, and boss sprites.")] public Sprite flyer, turret, turretRest, boss;
         [Tooltip("Light enemy that flies in staggered patrols and fires along its lane.")] public Sprite patrol;
+        [Tooltip("Body, crown, attack, detail and supporting actor cells for the boss encounters.")]
+        public Texture2D bossParts;
+        [Tooltip("Five cels per expression. Four rows for the mid-boss, then four for the finale unless it has its own sheet.")]
+        public Texture2D bossFaces;
+        [Tooltip("Baron Bellows’ facial animation. Five poses per expression, ordered by increasing intensity.")]
+        public Texture2D baronFaces;
         [Tooltip("Stage animation sheet with twelve poses per enemy row.")]
         public Texture2D enemyPoses;
+        [Tooltip("Race obstacles, air currents, attack cues and scenic balloons in square cells.")]
+        public Texture2D raceParts;
         [Tooltip("Named rows from top to bottom. Leave empty for the Garden and Canyon sheets.")]
         public EnemyPoseRow[] enemyRows;
         [Tooltip("Paired lightning shots from the Electric Eel.")] public Sprite electricSpark;
@@ -100,8 +113,14 @@ namespace SpaceGirl
         public Texture2D canyonParts;
         [Tooltip("Spotlight, marquee, bulbs, reflection and mirror ball from DiscoRig.svg.")]
         public Texture2D discoRig;
-        [Tooltip("Seamless wall along the straight descent, painted along the sprite's X axis.")]
+        [Tooltip("Seamless scenery along straight climbs and descents, painted along the sprite's X axis.")]
         public Sprite dropShaft;
+        [Tooltip("Optional 1024-pixel strip of running lights along each edge of a diagonal turn.")]
+        public Sprite runningLights;
+        [Tooltip("Solid rotating barrier with its pivot at the center of the sprite.")]
+        public Sprite turnstile;
+        [Tooltip("Brackets that close around the first recorded Mix Tape position.")]
+        public Sprite tapeCue;
         [Tooltip("One or more sets of passage panels, each ordered by rising, level and descending rim.")]
         public Texture2D pressWall;
         [Tooltip("Core, blade or warning arrow, nozzle, live beam and charge. Ocean adds a vent, bubble and squid.")]
@@ -116,9 +135,25 @@ namespace SpaceGirl
         [Tooltip("Rotating record and stage lights behind the flight plane.")] public Sprite disc, ribbons;
         [Min(0), Tooltip("Light pulses per minute. Set this to your track tempo, or zero to disable the lights. Gameplay timing stays fixed.")]
         public float lightingBpm;
+        [Range(0, .25f), Tooltip("Fraction to dim the skyline between music beats. Zero keeps it steady.")]
+        public float skylinePulse;
+        [Tooltip("Optional playback times in seconds for every 32nd beat, starting on a full beat. Clear when changing songs to use Lighting Bpm.")]
+        public float[] skylineBeatTimes = Array.Empty<float>();
         [Tooltip("Optional boss sprite displayed at half health.")] public Sprite bossPhaseTwo;
         [Tooltip("Rotating rays behind Solar Bloom.")] public Sprite solarCorona;
         [Tooltip("Marks the opening in the next solar wave.")] public Sprite solarGate;
         [Tooltip("Optional ordered scenery panels indexed by section ID.")] public GardenPanorama[] panoramas;
+
+        /// <summary>Follows gradual tempo changes between measured beats, extending the nearest tempo at either end.</summary>
+        internal float SkylineBeat(float seconds)
+        {
+            if (skylineBeatTimes is not { Length: >= 2 }) return seconds * lightingBpm / 60f;
+            int next = Array.BinarySearch(skylineBeatTimes, seconds);
+            if (next < 0) next = ~next;
+            next = Mathf.Clamp(next, 1, skylineBeatTimes.Length - 1);
+            float start = skylineBeatTimes[next - 1];
+            float length = skylineBeatTimes[next] - start;
+            return length > 0 ? 32 * (next - 1 + (seconds - start) / length) : seconds * lightingBpm / 60f;
+        }
     }
 }

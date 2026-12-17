@@ -1,3 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="92" height="102" viewBox="0 0 92 102">
-<path d="M8 93l7-24h60l10 24Z" fill="#5a3e54" stroke="#3c2b41" stroke-width="4"/><path d="M35 75V23h13v52" fill="#bbc38c"/><g fill="#b75b77" stroke="#4e3047" stroke-width="4"><ellipse cx="42" cy="58" rx="29" ry="8"/><ellipse cx="42" cy="43" rx="24" ry="8"/><ellipse cx="42" cy="29" rx="18" ry="7"/></g><circle cx="42" cy="15" r="8" fill="#e6f69b"/>
+<path d="M8 93l7-24h60l10 24Z" fill="url(#CoilTurret-sunset)" stroke="#120E1E" stroke-width="4"/><path d="M35 75V23h13v52" fill="#FFF7C6"/><g fill="url(#CoilTurret-gold)" stroke="#160F23" stroke-width="4"><ellipse cx="42" cy="58" rx="29" ry="8"/><ellipse cx="42" cy="43" rx="24" ry="8"/><ellipse cx="42" cy="29" rx="18" ry="7"/></g><circle cx="42" cy="15" r="8" fill="#FFFED4" stroke="#160F23" stroke-width="3"/>
+<g stroke="none" id="CoilTurret-detail">
+<path d="M31 35h26" fill="none" stroke="#ffefc5" stroke-width="2.5"/>
+<path d="M31 49h26" fill="none" stroke="#ffefc5" stroke-width="2.5"/>
+<path d="M31 63h26" fill="none" stroke="#ffefc5" stroke-width="2.5"/>
+<rect x="29" y="85" width="5" height="7" rx="0" fill="#160e29"/>
+<rect x="39" y="85" width="5" height="7" rx="0" fill="#160e29"/>
+<rect x="49" y="85" width="5" height="7" rx="0" fill="#160e29"/>
+<rect x="59" y="85" width="5" height="7" rx="0" fill="#160e29"/>
+</g>
+<defs id="CoilTurret-inks">
+<radialGradient id="CoilTurret-sunset" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fff098"/><stop offset="0.33" stop-color="#ff8351"/><stop offset="0.67" stop-color="#fb374f"/><stop offset="1" stop-color="#a51547"/></radialGradient>
+<linearGradient id="CoilTurret-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
+</defs>
 </svg>

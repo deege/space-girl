@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="32" viewBox="0 0 1024 32">
+<title>Running lights · forward chase</title>
+<defs>
+  <radialGradient id="bloom">
+    <stop stop-color="#dcff52" stop-opacity=".62"/><stop offset="1" stop-color="#b4fb54" stop-opacity="0"/>
+  </radialGradient>
+  <g id="chase" stroke-linejoin="round">
+    <ellipse cx="181" cy="16" rx="74" ry="16" fill="url(#bloom)"/>
+    <path d="M12 16H39M60 16H87" stroke="#a8e77b" stroke-width="4" opacity=".52"/>
+    <path d="M112 11H135L141 16L135 21H112L118 16Z" fill="#91c867"/>
+    <path d="M150 10H176L184 16L176 22H150L158 16Z" fill="#ccfb57"/>
+    <path d="M193 8H220L231 16L220 24H193L203 16Z" fill="#f4ffa1" stroke="#b5f148" stroke-width="2"/>
+  </g>
+</defs>
+<use xlink:href="#chase"/><use xlink:href="#chase" x="256"/>
+<use xlink:href="#chase" x="512"/><use xlink:href="#chase" x="768"/>
+</svg>

@@ -97,6 +97,7 @@ namespace SpaceGirl.Editor
                 string[] required = AssetDatabase.GetDependencies(selected, true)
                     .Where(asset => asset.StartsWith(ownedRoot, StringComparison.Ordinal) && Path.GetExtension(asset) != ".cs").ToArray();
                 string[] forbidden = stages.Where(item => item && item != stage).Select(StageRoot).ToArray();
+                host.FindProperty("bossPreviews").arraySize = 0;
                 catalog.arraySize = 1;
                 catalog.GetArrayElementAtIndex(0).objectReferenceValue = stage;
                 host.FindProperty("shortArt").objectReferenceValue = null;

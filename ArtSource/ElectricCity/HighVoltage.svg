@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1460" viewBox="0 0 1024 1460">
+<title>Electric City · Rooftop power lines</title>
+<defs>
+  <linearGradient id="shadow" x2="0%" y2="100%">
+    <stop stop-color="#0B071E"/><stop offset=".57" stop-color="#0C0B23" stop-opacity=".85"/>
+    <stop offset="1" stop-color="#140D35" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="tube" x2="0%" y2="100%">
+    <stop stop-color="#2E1C71" stop-opacity="0"/><stop offset=".5" stop-color="#311C74" stop-opacity=".4"/>
+    <stop offset="1" stop-color="#41278E" stop-opacity="0"/>
+  </linearGradient>
+  <g id="circuit" opacity=".82">
+    <path d="M0 0H1024V526H0Z" fill="url(#shadow)"/>
+    <path d="M0 236H1024M0 337H1024" stroke="#0B081F" stroke-width="28"/>
+    <path d="M0 236L64 337L128 236L192 337L256 236L320 337L384 236L448 337L512 236L576 337L640 236L704 337L768 236L832 337L896 236L960 337L1024 236" stroke="#1C1241" fill="none" stroke-width="10"/>
+    <path d="M0 244H1024M0 329H1024" stroke="#281A5B" stroke-width="4"/>
+    <path d="M0 394H1024M0 424H1024" stroke="#0C0820" stroke-width="13"/>
+    <path d="M0 368H1024V420H0Z" fill="url(#tube)"/>
+    <path d="M0 394H1024" stroke="#2F1C69" stroke-width="4"/>
+    <path d="M0 424H1024" stroke="#432B89" stroke-width="3" stroke-dasharray="96 32" stroke-dashoffset="12"/>
+    <path d="M0 354Q256 435 512 354Q768 435 1024 354" stroke="#210E3E" stroke-width="4" fill="none"/>
+  </g>
+  <g id="relay" opacity=".86">
+    <path d="M-23 224H23V365L12 397V438H-12V397L-23 365Z" fill="#0C0820" stroke="#291859" stroke-width="4"/>
+    <path d="M-32 252H32M-32 273H32M-32 294H32M-32 315H32" stroke="#2E1A62" stroke-width="12"/>
+    <path d="M-9 235V331M9 235V331" stroke="#160C30" stroke-width="5"/>
+    <path d="M-18 354H18M-12 365H12M-8 376H8" stroke="#563DA2" stroke-width="5"/>
+    <path d="M-6 403V430M6 403V430" stroke="#432A87" stroke-width="4"/>
+  </g>
+</defs>
+<use xlink:href="#circuit"/>
+<use xlink:href="#relay" x="192"/><use xlink:href="#relay" x="704"/>
+<g transform="translate(0 1460) scale(1 -1)">
+  <use xlink:href="#circuit"/>
+  <use xlink:href="#relay" x="320"/><use xlink:href="#relay" x="832"/>
+</g>
+</svg>

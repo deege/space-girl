@@ -2,27 +2,27 @@
   <title>SkyOcean / FoamCurls</title>
   <defs>
     <g id="shell">
-      <path d="M-27-7Q-45-19-32-27Q-33-39-21-38Q-15-53-4-44Q8-55 17-42Q31-47 31-32Q47-29 35-14L9 0H-8Z" fill="#ec629e" stroke="#261b4e" stroke-width="5"/>
-      <path d="M-27-19Q-32-24-28-29M-19-29Q-23-36-16-38M-9-30L-10-40M3-32L6-43M15-29L22-37M26-23L31-27" stroke="#ffbd9b" stroke-width="5" fill="none"/>
-      <path d="M-28-14Q0-24 28-14Q2 14-28-14Z" fill="#5a316d" stroke="#28174e" stroke-width="4"/>
-      <circle cy="-18" r="11" fill="#ac9cf7" stroke="#372357" stroke-width="3"/>
-      <circle cx="-2" cy="-21" r="8" fill="#fff4cf"/><circle cx="-4" cy="-24" r="3" fill="white"/>
-      <path d="M-29-12Q0 3 29-12" fill="none" stroke="#ffb588" stroke-width="4"/>
+      <path d="M-27-7Q-45-19-32-27Q-33-39-21-38Q-15-53-4-44Q8-55 17-42Q31-47 31-32Q47-29 35-14L9 0H-8Z" fill="#76B1CC" stroke="#12436A" stroke-width="5"/>
+      <path d="M-27-19Q-32-24-28-29M-19-29Q-23-36-16-38M-9-30L-10-40M3-32L6-43M15-29L22-37M26-23L31-27" stroke="#A0D8D3" stroke-width="5" fill="none"/>
+      <path d="M-28-14Q0-24 28-14Q2 14-28-14Z" fill="#2E76A1" stroke="#124168" stroke-width="4"/>
+      <circle cy="-18" r="11" fill="#84C7DB" stroke="#1D6592" stroke-width="3"/>
+      <circle cx="-2" cy="-21" r="8" fill="#A3E2DA"/><circle cx="-4" cy="-24" r="3" fill="white"/>
+      <path d="M-29-12Q0 3 29-12" fill="none" stroke="#9AD4D0" stroke-width="4"/>
     </g>
     <g id="star">
-      <path d="M0-28Q6-8 9-8L27-9Q23-3 13 4L17 23Q9 19 0 12Q-9 19-18 22L-13 4Q-24-4-27-10L-7-8Z" fill="#ff8854" stroke="#321f53" stroke-width="4"/>
-      <path d="M0-17V-7M-14-4L-7-1M14-4L7-1M-10 13L-5 7M10 13L5 7" stroke="#ffde89" stroke-width="4"/>
+      <path d="M0-28Q6-8 9-8L27-9Q23-3 13 4L17 23Q9 19 0 12Q-9 19-18 22L-13 4Q-24-4-27-10L-7-8Z" fill="#82BDC5" stroke="#1A628F" stroke-width="4"/>
+      <path d="M0-17V-7M-14-4L-7-1M14-4L7-1M-10 13L-5 7M10 13L5 7" stroke="#A3DFD2" stroke-width="4"/>
     </g>
     <g id="polyp">
-      <path d="M-1 1Q-45-9-38-32Q-30-39-16-21Q-31-49-13-47Q-7-46-6-31Q0-66 12-51Q17-42 9-23Q27-49 34-32Q36-9-1 1Z" fill="#1d8e9b" stroke="#1c1944" stroke-width="5"/>
-      <path d="M-26-21L-18-15M-13-37L-9-26M5-45L4-29M23-28L16-18" stroke="#6ae9ca" stroke-width="6"/>
+      <path d="M-1 1Q-45-9-38-32Q-30-39-16-21Q-31-49-13-47Q-7-46-6-31Q0-66 12-51Q17-42 9-23Q27-49 34-32Q36-9-1 1Z" fill="#419EBE" stroke="#103B5E" stroke-width="5"/>
+      <path d="M-26-21L-18-15M-13-37L-9-26M5-45L4-29M23-28L16-18" stroke="#87D9D8" stroke-width="6"/>
     </g>
     <g id="stones">
-      <path d="M-94 29Q-94-7-71-3Q-49-37-30-9Q-5-43 19-14Q37-38 59-10Q85-18 93 26Z" fill="#29214e" stroke="#161838" stroke-width="5"/>
-      <path d="M-62-4Q-49-20-37-8M-19-10Q-6-29 8-14M29-13Q40-28 52-9" stroke="#565392" fill="none" stroke-width="4"/>
+      <path d="M-94 29Q-94-7-71-3Q-49-37-30-9Q-5-43 19-14Q37-38 59-10Q85-18 93 26Z" fill="#17608D" stroke="#0E3554" stroke-width="5"/>
+      <path d="M-62-4Q-49-20-37-8M-19-10Q-6-29 8-14M29-13Q40-28 52-9" stroke="#3C8AB3" fill="none" stroke-width="4"/>
     </g>
   </defs>
-  <path d="M0 98Q100 126 201 97T400 98T600 98T800 98T1000 98T1200 98T1400 98Q1500 70 1600 98V164H0Z" fill="#161838" stroke="#8661a7" stroke-width="6"/>
+  <path d="M0 98Q100 126 201 97T400 98T600 98T800 98T1000 98T1200 98T1400 98Q1500 70 1600 98V164H0Z" fill="#0E3554" stroke="#519EC3" stroke-width="6"/>
   <use xlink:href="#stones" transform="translate(0 118) rotate(0) scale(1)"/>
   <use xlink:href="#stones" transform="translate(160 123) rotate(0) scale(1)"/>
   <use xlink:href="#stones" transform="translate(320 110) rotate(0) scale(1)"/>

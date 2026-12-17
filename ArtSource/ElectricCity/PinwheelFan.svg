@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="72" viewBox="0 0 80 72" stroke="#100e24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<title>Pinwheel Fan</title>
+<g id="rotor">
+ <path transform="rotate(0 40 36)" d="M40 36Q16 34 18 17Q23 4 42 5L37 14L49 14Z" fill="url(#PinwheelFan-gold)"/>
+ <path transform="rotate(90 40 36)" d="M40 36Q16 34 18 17Q23 4 42 5L37 14L49 14Z" fill="url(#PinwheelFan-sunset)"/>
+ <path transform="rotate(180 40 36)" d="M40 36Q16 34 18 17Q23 4 42 5L37 14L49 14Z" fill="url(#PinwheelFan-gold)"/>
+ <path transform="rotate(270 40 36)" d="M40 36Q16 34 18 17Q23 4 42 5L37 14L49 14Z" fill="url(#PinwheelFan-sunset)"/>
+</g>
+<circle cx="40" cy="36" r="16" fill="url(#PinwheelFan-gold)"/>
+<circle cx="40" cy="36" r="10" fill="#153849" stroke-width="3"/>
+<circle cx="37" cy="34" r="5" fill="url(#PinwheelFan-iron)" stroke="none"/>
+<circle cx="35" cy="31" r="2" fill="#fff" stroke="none"/>
+<g stroke="none" id="PinwheelFan-detail">
+<g transform="translate(40 36)">
+<g transform="rotate(0)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.4" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(45)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.4" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(90)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.4" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(135)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.4" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(180)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.4" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(225)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.4" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(270)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.4" fill="#ffefc5"/>
+</g>
+</g>
+<g transform="rotate(315)">
+<g transform="translate(0 -13)">
+<circle cx="0" cy="0" r="1.4" fill="#ffefc5"/>
+</g>
+</g>
+</g>
+</g>
+<defs id="PinwheelFan-inks">
+<linearGradient id="PinwheelFan-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
+<radialGradient id="PinwheelFan-sunset" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fff098"/><stop offset="0.33" stop-color="#ff8351"/><stop offset="0.67" stop-color="#fb374f"/><stop offset="1" stop-color="#a51547"/></radialGradient>
+<linearGradient id="PinwheelFan-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffed"/><stop offset="0.25" stop-color="#4ae3ee"/><stop offset="0.5" stop-color="#087994"/><stop offset="0.75" stop-color="#7deffa"/><stop offset="1" stop-color="#17558a"/></linearGradient>
+</defs>
+</svg>

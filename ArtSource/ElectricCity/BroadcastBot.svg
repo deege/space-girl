@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="72" viewBox="0 0 80 72" stroke="#100E24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<title>Broadcast Bot</title>
+<g id="aerial">
+ <path d="M25 9L39 24L57 10" fill="none"/>
+ <circle cx="25" cy="9" r="4" fill="url(#BroadcastBot-gold)" stroke-width="2"/><circle cx="57" cy="10" r="4" fill="url(#BroadcastBot-gold)" stroke-width="2"/>
+</g>
+<path d="M23 54L17 66H26L34 56M54 54L60 66H51L43 56" fill="url(#BroadcastBot-gold)"/>
+<rect x="8" y="20" width="64" height="40" rx="9" fill="url(#BroadcastBot-gold)"/>
+<rect x="14" y="25" width="40" height="29" rx="8" fill="#1D2744" stroke="#FFEB7D" stroke-width="3"/>
+<path d="M19 31L31 36L26 42H21ZM48 31L36 36L41 42H46Z" fill="url(#BroadcastBot-iron)" stroke="none"/>
+<path d="M28 47L36 46" stroke="#fff" stroke-width="3"/>
+<circle cx="63" cy="32" r="5" fill="#FFF3B6" stroke-width="3"/>
+<path d="M60 44H66M60 51H66" stroke-width="3"/>
+<g stroke="none" id="BroadcastBot-detail">
+<path d="M13 28H28M16 33H22" fill="none" stroke="#ffefc5" stroke-width="1.8"/>
+<circle cx="59" cy="47" r="1.2" fill="#43ffe6"/>
+<circle cx="63" cy="47" r="1.2" fill="#43ffe6"/>
+<circle cx="67" cy="47" r="1.2" fill="#43ffe6"/>
+</g>
+<defs id="BroadcastBot-inks">
+<linearGradient id="BroadcastBot-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
+<linearGradient id="BroadcastBot-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffed"/><stop offset="0.25" stop-color="#4ae3ee"/><stop offset="0.5" stop-color="#087994"/><stop offset="0.75" stop-color="#7deffa"/><stop offset="1" stop-color="#17558a"/></linearGradient>
+</defs>
+</svg>

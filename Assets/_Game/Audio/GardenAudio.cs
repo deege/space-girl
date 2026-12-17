@@ -16,6 +16,9 @@ namespace SpaceGirl
     /// <summary>Music transitions and one-shot cues requested by the scene host.</summary>
     internal interface IGardenAudio : IAudioSettings
     {
+        /// <summary>Playback position within the current track, or null when no music is playing.</summary>
+        float? MusicSeconds { get; }
+
         /// <summary>Starts the first assigned track and repeats the playlist in order.</summary>
         void StartPlaylist(float gain, params AudioClip[] tracks);
 
@@ -53,6 +56,10 @@ namespace SpaceGirl
         private float musicMix = .24f;
         public AudioLevels Levels { get; private set; }
         public string SettingsMessage { get; private set; }
+
+        /// <inheritdoc/>
+        public float? MusicSeconds => music.isPlaying && music.clip
+            ? music.timeSamples / (float)music.clip.frequency : null;
 
         /// <summary>Creates independent sources for music and overlapping one-shot effects.</summary>
         internal GardenAudio(GameObject host, SoundLibrary sounds, IAudioSettingsStore store)
@@ -198,7 +205,7 @@ namespace SpaceGirl
             Cue.Power => hit.PrismLevel > 1 ? "LevelUp" : hit.PrismLevel == 1 ? "Pickup" : "Power",
             Cue.Record when album => "Album",
             Cue.Burst when hit.Boss => "Finale",
-            Cue.Section or Cue.Volley or Cue.BossEnter => null,
+            Cue.Section or Cue.Volley or Cue.MidBossEnter or Cue.BossEnter => null,
             _ => hit.Cue.ToString()
         };
 

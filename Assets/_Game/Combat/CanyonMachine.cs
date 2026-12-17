@@ -45,10 +45,16 @@ namespace SpaceGirl
         internal bool Touches(Vector2 relative, float radius)
         {
             if (!Live || Span == 0) return false;
-            float projection = Vector2.Dot(relative, Reach) / Reach.LengthSquared();
-            var closest = Reach * Math.Clamp(projection, Rotor ? -1f : 0f, 1f);
-            float combined = radius + (Rotor ? BladeRadius : BeamRadius);
-            return Vector2.DistanceSquared(relative, closest) <= combined * combined;
+            return HitsSegment(relative, Reach, radius + (Rotor ? BladeRadius : BeamRadius), Rotor);
+        }
+
+        /// <summary>Tests a beam from the origin or a double-ended blade with round tips.</summary>
+        internal static bool HitsSegment(Vector2 relative, Vector2 reach, float radius, bool bothEnds)
+        {
+            if (reach == Vector2.Zero) return relative.LengthSquared() <= radius * radius;
+            float projection = Vector2.Dot(relative, reach) / reach.LengthSquared();
+            var closest = reach * Math.Clamp(projection, bothEnds ? -1f : 0f, 1f);
+            return Vector2.DistanceSquared(relative, closest) <= radius * radius;
         }
     }
 }

@@ -1,3 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="80" height="60" viewBox="0 0 80 60">
-<g stroke="#352136" stroke-width="3" stroke-linejoin="round"><path d="M5 30l21-15 28 3 19-12 -7 23 9 23 -22-12 -26 5Z" fill="#ff5080"/><path d="M12 28l22-7 20 8 -17 8 -24-3Z" fill="#ffcf91"/></g><path d="M20 28h17l-5 5H18z" fill="#ddff58"/><path d="M48 22l11 4m-12 9l10-3" stroke="#612743" stroke-width="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="60" viewBox="0 0 80 60" stroke="#100E21" stroke-width="4" stroke-linejoin="round">
+<title>Switch Drone</title>
+<path fill="url(#SwitchDrone-gold)" d="M9 20H71L76 24V39L69 43H11L4 39V24Z"/>
+<path d="M5 30H75M5 37H75" stroke="#582242" stroke-width="3"/>
+<path d="M23 16V6H30V16M50 16V6H57V16" fill="#FFF3B8"/>
+<rect x="14" y="12" width="52" height="42" rx="9" fill="url(#SwitchDrone-gold)"/>
+<path d="M17 21L23 15H56L63 21Z" fill="#FFF5BD" stroke="none"/>
+<rect x="20" y="21" width="40" height="26" rx="6" fill="#201434"/>
+<g id="breaker">
+  <path d="M38 15H51L42 29H52L30 50L36 35H27Z" fill="url(#SwitchDrone-gold)" stroke="#100E21" stroke-width="3"/>
+  <path d="M42 19H46L36 31H41L34 38L37 33H33Z" fill="#fff" stroke="none"/>
+</g>
+<g stroke="none" id="SwitchDrone-detail">
+<g transform="translate(12 34)">
+<circle cx="0" cy="0" r="5.4" fill="#160e29"/>
+<circle cx="0" cy="0" r="4" fill="#43ffe6" stroke="#160e29" stroke-width="1.5"/>
+<circle cx="-1.12" cy="-1.36" r="1.08" fill="#ffffed"/>
+</g>
+<g transform="translate(68 34)">
+<circle cx="0" cy="0" r="5.4" fill="#160e29"/>
+<circle cx="0" cy="0" r="4" fill="#43ffe6" stroke="#160e29" stroke-width="1.5"/>
+<circle cx="-1.12" cy="-1.36" r="1.08" fill="#ffffed"/>
+</g>
+<rect x="25" y="51" width="6" height="2" rx="0" fill="#43ffe6"/>
+<rect x="35" y="51" width="6" height="2" rx="0" fill="#43ffe6"/>
+<rect x="45" y="51" width="6" height="2" rx="0" fill="#43ffe6"/>
+</g>
+<defs id="SwitchDrone-inks">
+<linearGradient id="SwitchDrone-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
+</defs>
 </svg>

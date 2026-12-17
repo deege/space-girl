@@ -1,6 +1,6 @@
 # Space Girl application design
 
-Play in the Boot scene opens the record collection. Confirming a heroine starts Midnight Garden. Its boss clear opens level stats, where Next Level starts Chrome Canyon. The Warden clear leads to The Sky Is an Ocean, and the Tidekeeper clear leads to The Electric City. The Grid Conductor clear saves the entrance to Inside the Prism, where defeating the Hollow Sun completes the campaign. The development routes Short Garden and Prism Test use the same combat simulation and end at their own results.
+Play in the Boot scene opens the record collection. Confirming a heroine starts Midnight Garden. Its boss clear opens level stats, where Next Level starts Chrome Canyon. The Warden clear leads to The Sky Is an Ocean, and the Madame Inkwell clear leads to The Electric City. The Grid Conductor clear saves the entrance to Inside the Prism, where defeating the Hollow Sun completes the campaign. The development routes Short Garden and Prism Test use the same combat simulation and end at their own results.
 
 ## Who owns what
 
@@ -26,6 +26,12 @@ The Boot scene references the five stage assets in play order. Garden, Canyon, O
 A clear or a fatal hit freezes the stage result. Between levels, stats open with Next Level selected. Victory opens with View Stats selected. On defeat, the pilot explodes and a timed DEFEATED message leads directly to stats. End-of-run stats focus Main Menu.
 
 Next Level keeps the chosen heroine and copies the exit score, hearts, Power, Prism kind and stock, and surviving kittens into a new encounter. Time, actors, shots and per-stage counters start fresh. Each stage entrance also carries prior flight ticks, defeats, hits and rescues for cumulative results. Retry starts from that same snapshot, so discarded attempts do not add to the totals. Main Menu → Play restores the starter kit. The checked-in five-stage pilot exercises the complete route through the ordinary flight-input interface.
+
+### Boss encounters
+
+Boot keeps the five future arenas in `bossPreviews`. The unranked Boss Revue combines those with the campaign stages by `campaignSlot`. Demo packaging clears the preview references. Campaign progression, checkpoints, Practice and Boss Rush continue to use the five complete stages.
+
+A `midBoss` wave uses a bounded appearance on the scrolling route, awards 1,500 base points on defeat and leaves the stage playlist running. A `boss` wave owns the finale and loops its assigned boss music. `BossArena` isolates either wave and removes its retreat timer. `BossAct` computes live attack parts in playfield pixels each tick. The same points and widths drive hit tests and the field’s pooled sprite layers.
 
 ## Saved campaign entrance
 

@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5307fb1fadee4fc4a9e9512fd84ec2dc, type: 3}
+  m_Name: BalloonRace
+  m_EditorClassIdentifier:
+  stageId: balloon-race
+  title: The Great Balloon Race
+  midBossTitle: Gale Guppy
+  bossTitle: Baron Bellows
+  timeline: {fileID: 4900000, guid: 8147803075c94b83ace6ddd33d92afe3, type: 3}
+  practiceCover: {fileID: 21300000, guid: 778942941f0f4955bf48adf8155891ff, type: 3}
+  musicPlaylist:
+  - {fileID: 8300000, guid: fdb06fe030a3569da915bc77b05e265c, type: 3}
+  practicePower: 2
+  practicePrism: 1
+  scenery:
+    cameraPath: {fileID: 11400000, guid: 2083cadf2118438995a9b301917c0b7a, type: 2}
+    bossParts: {fileID: 2800000, guid: f33607d982254f03a425c848a46d65ed, type: 3}
+    bossFaces: {fileID: 2800000, guid: 736e2011d10d414e9ba40dda5b8f2b9a, type: 3}
+    baronFaces: {fileID: 2800000, guid: 6e4b326788984378adff161bc647f70e, type: 3}
+    landscape: {fileID: 21300000, guid: 4545d9f2735c45b48d11b91ff1f5caac, type: 3}
+    dropShaft: {fileID: 21300000, guid: 0de8f84d62f5499dae1623145e0729dd, type: 3}
+    runningLights: {fileID: 21300000, guid: f66e8d04909d4800ac4e532b47e92395, type: 3}
+    raceParts: {fileID: 2800000, guid: 00983d8deeb743b1bdf57be064316d64, type: 3}
+    enemyPoses: {fileID: 2800000, guid: a1e4bb6ec4084e1c924b8f94c00ed4ee, type: 3}
+    enemyRows:
+    - enemy: BalloonBandit
+      period: 72
+      size: {x: 88, y: 105}
+    - enemy: Barnstormer
+      period: 16
+      size: {x: 111, y: 73}
+    - enemy: Skydiver
+      period: 44
+      size: {x: 74, y: 119}
+    - enemy: KiteViper
+      period: 40
+      size: {x: 87, y: 76}
+    - enemy: PropellerPunk
+      period: 24
+      size: {x: 91, y: 86}
+    - enemy: CloudNine
+      period: 58
+      size: {x: 127, y: 91}
+    - enemy: RedBaroness
+      period: 16
+      size: {x: 132, y: 87}
+    - enemy: WeatherBalloon
+      period: 50
+      size: {x: 102, y: 102}
+    - enemy: FlyingAce
+      period: 16
+      size: {x: 121, y: 82}
+    - enemy: Windbag
+      period: 48
+      size: {x: 141, y: 97}
+    - enemy: Bombardier
+      period: 45
+      size: {x: 113, y: 111}
+    - enemy: Pinwheel
+      period: 55
+      size: {x: 91, y: 91}
+    - enemy: FlyingCircus
+      period: 48
+      size: {x: 82, y: 94}
+    - enemy: Zeppelin
+      period: 24
+      size: {x: 216, y: 116}
+    - enemy: Patrol
+      period: 16
+      size: {x: 88, y: 58}

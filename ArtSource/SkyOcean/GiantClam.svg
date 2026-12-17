@@ -1,17 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="112" height="104" viewBox="0 -9 112 113" stroke="#241939" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
   <path d="M13 68L85 29Q91 43 99 66L76 80 24 76Z" fill="#41255d" id="mouth"/>
-  <path d="M7 68Q23 45 91 56L104 69Q98 93 77 93L62 99 45 94Q16 96 7 68Z" fill="#8763e0"/>
+  <path d="M7 68Q23 45 91 56L104 69Q98 93 77 93L62 99 45 94Q16 96 7 68Z" fill="url(#GiantClam-blue)"/>
   <path d="M9 68L26 73 33 68 52 75 63 69 76 75 102 67" fill="none" stroke="#ff99d2" stroke-width="7"/>
   <path d="M25 79L35 88M44 81L49 90M68 81L66 92M87 80L80 87" stroke="#54ebef"/>
   <g id="pearl">
-    <circle cx="48" cy="52" r="18" fill="#78e4fa"/>
+    <circle cx="48" cy="52" r="18" fill="url(#GiantClam-teal)"/>
     <circle cx="45" cy="49" r="13" fill="#fff3e9" stroke="none"/>
     <path d="M43 35L46 44 55 47 46 50 43 59 40 50 31 47 40 44Z" stroke="none" fill="#ffffff"/>
   </g>
   <g id="lid">
-    <path d="M7 68Q1 50 18 46Q23 30 39 35Q55 22 71 36Q89 33 94 49L103 66 78 72 62 66 50 72 34 65 23 70Z" fill="#a475fb"/>
+    <path d="M7 68Q1 50 18 46Q23 30 39 35Q55 22 71 36Q89 33 94 49L103 66 78 72 62 66 50 72 34 65 23 70Z" fill="url(#GiantClam-blue)"/>
     <path d="M18 47L24 59M39 36L42 56M71 37L63 57M89 46L80 60" stroke="#603eb0" fill="none" stroke-width="6"/>
     <path d="M10 63L23 66 34 61 50 68 62 62 78 67 98 62" fill="none" stroke="#83ffeb" stroke-width="5"/>
     <path d="M50 37L57 34" stroke="#fff4b6"/>
-  </g>
+  <g stroke="none" id="GiantClam-detail">
+<circle cx="29" cy="78" r="2.5" fill="#ffefc5"/>
+<circle cx="46" cy="80.52" r="2.5" fill="#ffefc5"/>
+<circle cx="63" cy="80.73" r="2.5" fill="#ffefc5"/>
+<circle cx="80" cy="78.42" r="2.5" fill="#ffefc5"/>
+</g>
+</g>
+<defs id="GiantClam-inks">
+<radialGradient id="GiantClam-blue" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#befffd"/><stop offset="0.33" stop-color="#6b82ef"/><stop offset="0.67" stop-color="#573ab6"/><stop offset="1" stop-color="#281949"/></radialGradient>
+<radialGradient id="GiantClam-teal" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffffed"/><stop offset="0.33" stop-color="#54fbea"/><stop offset="0.67" stop-color="#0aa7bc"/><stop offset="1" stop-color="#293379"/></radialGradient>
+</defs>
 </svg>

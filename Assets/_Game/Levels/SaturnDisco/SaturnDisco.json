@@ -1,0 +1,8 @@
+{
+  "campaignSlot": 8,
+  "seed": 1971,
+  "waves": [
+    {"id": "support-8", "tick": 0, "enemy": "RocketSkate", "attack": "feature", "y": 360, "speed": 235, "sway": 62, "firstVolley": 126, "repeat": 160, "lifetime": 99999, "holdX": 989, "phaseTitle": "Second wind", "midBoss": true, "health": 596},
+    {"id": "finale-8", "tick": 900, "enemy": "SaturnAscendant", "attack": "feature", "y": 360, "startX": 1550, "speed": 270, "firstVolley": 152, "repeat": 170, "lifetime": 99999, "boss": true, "holdX": 1030, "health": 2160, "phaseTitle": "Meteor shower"}
+  ]
+}
