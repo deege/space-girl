@@ -397,7 +397,8 @@ namespace SpaceGirl
             var section = run.Section;
             scenery.transform.localPosition = At(640 - 11 * Mathf.Sin(run.SkyPhase), 360);
             var centerOffset = travel ?? Point.Zero;
-            ScrollBands(travel.HasValue ? centerOffset.X * Ppu : run.GroundScroll, centerOffset.Y, musicSeconds);
+            BeginEffects();
+            ScrollBands(travel.HasValue ? centerOffset.X * Ppu : run.GroundScroll, centerOffset.Y, musicSeconds, run.Tick);
             ScrollLayer(farTiles, 560, .18f, centerOffset, travel.HasValue ? null : run.FarScroll);
             ScrollLayer(middleTiles, 600, .48f, centerOffset, travel.HasValue ? null : run.MiddleScroll);
             ScrollPanorama(completePanorama ? PanoramaTravel(run.MiddleScroll, panoramaPanels.Count) : run.MiddleScroll);
@@ -428,7 +429,6 @@ namespace SpaceGirl
                 flightCape.Render(run.Tick);
                 player.color = pilotInk;
             }
-            BeginEffects();
             if (theme.raceParts) DrawCourse(run);
             foreach (int start in run.BubbleVentTicks)
             {
@@ -523,6 +523,11 @@ namespace SpaceGirl
                     Layer(theme.turnstile, island.Position, island.Width, island.Height, angle, Color.white, 12);
                     continue;
                 }
+                if (theme.ringRoad)
+                {
+                    DrawRingRoad(island);
+                    continue;
+                }
                 var mark = Actor(island, "Solid floating island", theme.island, island.Width,
                     island.Height, 12, new Color32(230, 222, 184, 255));
                 var islandCenter = (Vector2)At(island.Position.X, island.Position.Y);
@@ -555,6 +560,11 @@ namespace SpaceGirl
             }
             foreach (var shot in run.Shots)
             {
+                if (shot.Pattern is SeedPattern.Moon or SeedPattern.Stardust)
+                {
+                    DrawSaturnShot(shot);
+                    continue;
+                }
                 if (shot.Pattern is SeedPattern.FilmFrame or SeedPattern.FilmSpark or SeedPattern.Fang or SeedPattern.Stereo)
                 {
                     DrawDriveInShot(shot);
@@ -662,7 +672,7 @@ namespace SpaceGirl
         }
 
         /// <summary>Follows camera reversals and varies the visible depth of the framing art on climbs.</summary>
-        private void ScrollBands(float distance, float elevation, float? musicSeconds)
+        private void ScrollBands(float distance, float elevation, float? musicSeconds, int tick)
         {
             foreach (var band in sceneryBands)
             {
@@ -672,6 +682,15 @@ namespace SpaceGirl
                 band.right.transform.localPosition = At(x + band.width, y);
                 if (theme.skylinePulse > 0 && band.left.sprite == theme.skyline)
                     band.left.color = band.right.color = SkylineTint(musicSeconds);
+                if (theme.mirrorTurn && band.left.sprite == theme.skyline)
+                {
+                    // Cable sockets in MirrorBall.svg, relative to the top left of the repeating strip.
+                    float left = x - band.width * .5f;
+                    float top = y - band.left.sprite.rect.height * .5f;
+                    DrawSpotlights(left, top, band.width, tick);
+                    DrawMirrorBall(left + 290, top + 149, band.width, 170, tick);
+                    DrawMirrorBall(left + 1270, top + 120, band.width, 134, tick + 31);
+                }
             }
         }
 

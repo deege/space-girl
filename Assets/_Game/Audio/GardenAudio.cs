@@ -215,7 +215,7 @@ namespace SpaceGirl
             string stem = Stem(hit, artist, album);
             if (stem == null || !arcade.TryGetValue(stem, out var entry) || entry.Gain == 0) return;
             if (hit.Cue == Cue.Fire || hit.Cue == Cue.Impact || hit.Cue == Cue.Terrain ||
-                hit.Cue == Cue.Land || hit.Cue == Cue.Burst && !hit.Boss)
+                hit.Cue == Cue.Land || hit.Cue == Cue.Burst && !hit.Boss && !hit.MidBoss)
             {
                 // Bound rapid impacts independently so they never steal a warning or repitch a reward.
                 int index = voice++ % repeated.Length;

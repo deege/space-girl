@@ -8,6 +8,7 @@ namespace SpaceGirl
     internal sealed class GardenStageData
     {
         [NonSerialized] internal IStageCameraPath cameraPath;
+        [NonSerialized] internal Dictionary<string, int> enemyRadii;
         public int seed, campaignSlot;
         public Wave[] waves;
         public RaceObstacle[] course;
@@ -39,12 +40,14 @@ namespace SpaceGirl
         public string islandId;
         public bool boss, midBoss, rooted, soloist;
         public bool fixedPhase;
-        public int tick, y, speed, sway, firstVolley, repeat, lifetime;
+        public int tick, y, speed, sway, swayTicks, firstVolley, repeat, lifetime;
         public bool prism;
         public string prismColor;
         public string prismTarget;
         public bool prismLocked;
         public int health, holdX;
+        // A timed boss exposes its full health pool gradually, even to simultaneous hits.
+        public int minFightTicks;
         public int startX, risePixels, riseTicks;
     }
 
@@ -57,7 +60,7 @@ namespace SpaceGirl
         internal const string Skate = "SunSkate", Bell = "BellBloom";
         public string id, enemy;
         public bool rooted, singleVolley;
-        public int tick, spacing, speed, sway;
+        public int tick, spacing, speed, sway, swayTicks;
         // A signed offset brings the formation in from above or below its destination lanes.
         public int startX, risePixels, riseTicks;
         public string attack;
@@ -73,7 +76,7 @@ namespace SpaceGirl
                     id = $"{id}-{index + 1}", enemy = string.IsNullOrEmpty(enemy) ? Enemy : enemy,
                     rooted = rooted,
                     attack = string.IsNullOrEmpty(attack) ? "lane-shot" : attack,
-                    tick = tick + index * spacing, y = lanes[index], speed = speed, sway = sway,
+                    tick = tick + index * spacing, y = lanes[index], speed = speed, sway = sway, swayTicks = swayTicks,
                     startX = startX, risePixels = risePixels, riseTicks = riseTicks,
                     // Fire the weave on approach, before the dive crosses the pilot's firing lane.
                     health = enemy == Tape || attack is "bass-ring" or "playback" ? 24 : 12,

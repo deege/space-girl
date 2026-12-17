@@ -27,6 +27,19 @@ namespace SpaceGirl
             new Color32(223, 111, 255, 255)
         };
 
+        /// <summary>Keep the bright core on the collision center and the fading dust behind it.</summary>
+        private void DrawSaturnShot(IShotView shot)
+        {
+            bool moon = shot.Pattern == SeedPattern.Moon;
+            float angle = moon ? -shot.TravelTicks * 2 :
+                -Mathf.Atan2(-shot.Velocity.Y, -shot.Velocity.X) * Mathf.Rad2Deg;
+            int span = moon ? 34 : 40;
+            var sprite = bossParts[moon ? 2 : 3];
+            if (!reduceFlashes)
+                Layer(sprite, shot.Position - shot.Velocity * .064f, 25, 25, angle, new Color(1, .7f, 1, .35f), 31);
+            Layer(sprite, shot.Position, span, span, angle, Color.white, 32);
+        }
+
         /// <summary>Slice the active stage’s boss parts and optional face sheet once on entry.</summary>
         private void BindBossParts()
         {
@@ -163,9 +176,32 @@ namespace SpaceGirl
         }
 
         private const int Detonation = 24, FinaleDuration = 144;
-        private int finaleStart = -1, worldLayers;
+        private int finaleStart = -1, midBossBlastEnd, worldLayers;
         private Point finaleCenter;
         private Fx finaleChip;
+
+        /// <summary>Break the hull in three quick hits, then throw a shockwave across the live playfield.</summary>
+        private void ShatterMidBoss(Point center, int tick)
+        {
+            StartShake(tick, 18, 5);
+            Burst(Fx.Ink, center, tick, 17, 305, -40);
+            for (int i = 0; i < 3; i++)
+            {
+                var point = center + BlastDirection(35 + i * 120) * 91;
+                int beat = tick + i * 3;
+                Burst(Fx.Pop, point, beat, 18, 218, 70);
+                Scatter(Fx.Gold, point, beat, 6, 147);
+            }
+
+            int blast = tick + 9;
+            if (!reduceFlashes) Burst(Fx.Flash, center, blast, 7, 285);
+            Burst(Fx.Nova, center, blast, 29, 472, 110);
+            Burst(Fx.Aftershock, center, blast + 1, 34, 620, -60);
+            Scatter(Fx.PrismChip, center, blast, 24, 335);
+            midBossBlastEnd = tick + GardenTuning.Hz;
+            int ring = blast + 5;
+            Burst(Fx.Spectrum, center, ring, midBossBlastEnd - ring, 765, 85);
+        }
 
         /// <summary>Walk small detonations around the hull before the core breaks and throws off fireworks.</summary>
         private void StartFinale(GardenEvent hit, int tick)
@@ -296,11 +332,12 @@ namespace SpaceGirl
         {
             // Leave the final scenery and actors in place. Only the pooled effects continue to animate.
             float elapsed = 0;
-            while (finaleStart >= 0)
+            int frame = tick;
+            while (finaleStart >= 0 || frame < midBossBlastEnd)
             {
                 yield return null;
                 elapsed += Time.unscaledDeltaTime;
-                int frame = tick + (int)(elapsed * GardenTuning.Hz);
+                frame = tick + (int)(elapsed * GardenTuning.Hz);
                 usedLayers = worldLayers;
                 UpdateShake(frame);
                 FinishEffects(frame);
@@ -378,8 +415,16 @@ namespace SpaceGirl
             }
             else if (actor.Enemy == "SaturnAscendant")
             {
-                Cell(0, 620, wave * 6);
-                Cell(1, 640, 14 * Mathf.Sin(age * .025f), 12);
+                float sway = Mathf.Sin(age * (2 * Mathf.PI / (10 * GardenTuning.Hz)));
+                Cell(0, 620, sway * 3);
+                Cell(1, 880, sway * 6, 12);
+                if (actor.TicksUntilVolley is > 0 and <= 42)
+                {
+                    var origin = center + BossAct.SaturnMuzzle;
+                    int span = 16 + 42 - actor.TicksUntilVolley;
+                    bool moon = actor.Bank < 0;
+                    Layer(bossParts[moon ? 2 : 3], origin, span, span, moon ? -age : 0, Color.white, 16);
+                }
             }
             else if (actor.Enemy == "LadySol" || actor.Enemy == "PrismPyramid")
             {

@@ -9,6 +9,7 @@ namespace SpaceGirl
     {
         private readonly Dictionary<string, (Sprite[] frames, int period, Vector2Int size)> enemyLoops = new();
         private Texture2D enemySheet;
+        private readonly Sprite[] ringRoad = new Sprite[4];
         private readonly Sprite[] gardenParts = new Sprite[10];
 
         /// <summary>Pairs the rows in enemy_poses.py with the stage sprites and their cycle lengths in ticks.</summary>
@@ -29,6 +30,8 @@ namespace SpaceGirl
             }
             if (!enemySheet) return;
             if (theme.raceParts) SliceStrip(theme.raceParts, raceParts);
+            if (theme.ringRoad) SliceStrip(theme.ringRoad, ringRoad);
+            if (theme.mirrorTurn) SliceStrip(theme.mirrorTurn, mirrorTurn);
             if (theme.driveInParts) SliceStrip(theme.driveInParts, driveInParts);
             if (theme.pinParts) SliceStrip(theme.pinParts, pinParts);
             if (theme.generators)
@@ -130,6 +133,10 @@ namespace SpaceGirl
             foreach (var loop in enemyLoops.Values)
                 foreach (var frame in loop.frames) Object.Destroy(frame);
             enemyLoops.Clear();
+            foreach (var part in mirrorTurn) Object.Destroy(part);
+            System.Array.Clear(mirrorTurn, 0, mirrorTurn.Length);
+            foreach (var part in ringRoad) Object.Destroy(part);
+            System.Array.Clear(ringRoad, 0, ringRoad.Length);
             foreach (var part in driveInParts) Object.Destroy(part);
             System.Array.Clear(driveInParts, 0, driveInParts.Length);
             foreach (var part in pinParts) Object.Destroy(part);
@@ -212,7 +219,9 @@ namespace SpaceGirl
                 if (flower.Rooted && flower.Enemy == "SnapCrab") (width, height) = (124, 98);
             }
             mark.sprite = sprite ? sprite : square;
-            Size(mark, width, height, flower.Rooted ? 1 : 1 + tell * .12f);
+            // Keep Saturn's silhouettes stable through windup and recoil. Tilt and hit tint still apply.
+            bool fixedSize = theme.ringRoad;
+            Size(mark, width, height, flower.Rooted || fixedSize ? 1 : 1 + tell * .12f);
             Color normal = sprite ? Color.white : flower.Rooted ? new Color32(250, 135, 98, 255) : new Color32(255, 197, 55, 255);
             if (bud)
             {
@@ -244,7 +253,8 @@ namespace SpaceGirl
             mark.transform.localRotation = Quaternion.Euler(0, 0, tilt - 17 * kick);
             if (kick <= 0) return;
             mark.transform.localPosition += Vector3.right * ((flower.Rooted ? 3 : 8) * kick / Ppu);
-            mark.transform.localScale = Vector3.Scale(mark.transform.localScale, new Vector3(1 - .22f * kick, 1 + .16f * kick, 1));
+            if (!fixedSize)
+                mark.transform.localScale = Vector3.Scale(mark.transform.localScale, new Vector3(1 - .22f * kick, 1 + .16f * kick, 1));
         }
 
         /// <summary>Holds red briefly, then fades back to the original ink. Reduced flashes keeps the pose alone.</summary>
@@ -314,6 +324,7 @@ namespace SpaceGirl
         private void ResetEffects()
         {
             finaleStart = -1;
+            midBossBlastEnd = 0;
             portraitOwner = null;
             baronFaceStart = -1;
             baronFace = Expression.Wink;
@@ -638,6 +649,11 @@ namespace SpaceGirl
             if (hit.Boss)
             {
                 StartFinale(hit, tick);
+                return;
+            }
+            if (hit.MidBoss)
+            {
+                ShatterMidBoss(hit.Position, tick);
                 return;
             }
             var (debris, chip) = hit.Enemy switch

@@ -239,6 +239,8 @@ namespace SpaceGirl
             {
                 WarningTicks = Difficulty == PracticeDifficulty.Easy ? 42 : Difficulty == PracticeDifficulty.Hard ? 24 : 30
             };
+            if (stage.enemyRadii != null && stage.enemyRadii.TryGetValue(wave.enemy, out int radius))
+                flower.CoreRadius = radius;
             if (wave.attack == "feature") flower.Act = new BossAct(wave, stage.campaignSlot, Density);
             if (wave.attack == "arc-link")
             {
@@ -436,12 +438,14 @@ namespace SpaceGirl
         private void MoveFlowers()
         {
             bool driveIn = stage.campaignSlot == 7;
+            var rink = stage.campaignSlot == 8 ? stage.passage : null;
             if (driveIn) HauntedDriveIn.Advance(flowers, Tick, Torso);
             foreach (var flower in flowers)
             {
-                if (!driveIn) flower.Fly();
+                if (!driveIn) flower.Fly(rink);
                 if (Course.Count > 0 && !flower.Boss) FlyRacer(flower);
                 if (Pinball && !flower.Boss) MovePinEnemy(flower);
+                ClearTerrain(flower);
                 if (flower.Act is BossAct act)
                 {
                     if (!driveIn) act.Advance(flower);
@@ -449,12 +453,8 @@ namespace SpaceGirl
                     if (act.Touches(Torso, TorsoRadius)) Hurt(flower.Wave.id);
                 }
                 flower.Recording?.Record(Torso, flower.TicksUntilVolley);
-                if (Passage != null && string.IsNullOrEmpty(flower.Wave.islandId))
-                {
-                    var gap = Passage.Opening(flower.Position.X, Tick, flower.Radius + 13);
-                    flower.Position.Y = Math.Clamp(flower.Position.Y, gap.X, gap.Y);
-                }
                 if (flower.Touches(Torso, flower.Radius + TorsoRadius) ||
+                    (flower.Enemy == "DoubleTrouble" && Overlaps(Torso, flower.Position + PinPose.Link(flower.Age), 18 + TorsoRadius)) ||
                     flower.Machine?.Touches(Torso - flower.Position, TorsoRadius) == true)
                     Hurt(flower.Wave.id);
                 if (flower.Machine is CanyonMachine machine)
@@ -492,6 +492,7 @@ namespace SpaceGirl
                 if (aim.LengthSquared() < 1) aim = -Vector2.UnitX;
                 float angle = (float)Math.Atan2(aim.Y, aim.X);
                 if (flower.Act != null && driveIn) DriveInBossVolley(flower);
+                else if (flower.Enemy == "SaturnAscendant") SaturnVolley(flower);
                 else if (flower.Act != null)
                 {
                     // The first shot in alternating volleys closes the pilot's previous firing lane.
@@ -613,7 +614,11 @@ namespace SpaceGirl
                 else Seed(flower, angle, 245);
                 CueAt(Cue.Volley, flower.Position, flower.Wave.id);
             }
-            foreach (var wave in launches) ((IGardenSpawns)this).Spawn(wave, 0);
+            foreach (var wave in launches)
+            {
+                ((IGardenSpawns)this).Spawn(wave, 0);
+                ClearTerrain(flowers[^1]);
+            }
             launches.Clear();
             // Both endpoints have moved before testing the cable, even on the ignition tick.
             foreach (var plug in flowers)
@@ -747,6 +752,37 @@ namespace SpaceGirl
                     shots.Add(new Shot(ShotKind.Seed, origin, new Vector2(-265, bank * 7), 1, sun.Wave.id));
                 }
             }
+        }
+
+        /// <summary>Alternate ballistic moons with a dust fan whose central gap stays on the pilot’s launch lane.</summary>
+        private void SaturnVolley(Flower saturn)
+        {
+            var origin = saturn.Position + BossAct.SaturnMuzzle;
+            int phase = saturn.Act.Phase;
+            if (saturn.Bank < 0)
+            {
+                // Stagger the apices while keeping every arc below the ceiling.
+                int count = 3 + Density + phase;
+                for (int i = 0; i < count; i++)
+                {
+                    float rise = 292 + 190f * i / (count - 1);
+                    shots.Add(new Shot(ShotKind.Seed, origin, new Vector2(-316, -rise), 1, saturn.Wave.id)
+                        { Pattern = SeedPattern.Moon });
+                }
+            }
+            else
+            {
+                var target = Torso - origin;
+                float aim = MathF.Atan2(target.Y, target.X);
+                int pairs = 3 + Density + phase;
+                for (int i = 0; i < pairs; i++)
+                {
+                    float offset = .13f + i * .116f;
+                    Seed(saturn, aim + offset, 270 + 8 * i, SeedPattern.Stardust, origin);
+                    Seed(saturn, aim - offset, 270 + 8 * i, SeedPattern.Stardust, origin);
+                }
+            }
+            saturn.VolleyCount++;
         }
 
         /// <summary>Leaves the initial aim line open between two accelerating flares.</summary>
@@ -973,7 +1009,7 @@ namespace SpaceGirl
         {
             if (shot.Kind == ShotKind.Seed)
             {
-                float radius = TorsoRadius + (shot.Pattern == SeedPattern.FilmFrame ? 14 : 6);
+                float radius = TorsoRadius + (shot.Pattern is SeedPattern.FilmFrame or SeedPattern.Moon ? 14 : 6);
                 var contact = shot.Position;
                 if (shot.Pattern == SeedPattern.Stereo)
                 {
@@ -1038,6 +1074,13 @@ namespace SpaceGirl
         private void Damage(Flower flower, int damage, Vector2? contact = null, PrismKind? prism = null)
         {
             int phase = BossAct.PhaseAt(flower.Health, flower.MaxHealth);
+            int duration = flower.Wave.minFightTicks;
+            if (flower.Boss && flower.Age < duration)
+            {
+                // Limit cumulative damage across all weapons. Missed shots leave room for later bursts.
+                int floor = flower.MaxHealth - flower.MaxHealth * flower.Age / duration;
+                damage = Math.Min(damage, flower.Health - floor);
+            }
             flower.Health -= damage;
             if (flower.Health > 0)
             {
@@ -1072,7 +1115,8 @@ namespace SpaceGirl
                 lastPrismCycleTick = -1;
             }
             events.Add(new GardenEvent(Cue.Burst, flower.Position, flower.Wave.id, match,
-                enemy: flower.Enemy, boss: flower.Boss && !flower.Wave.midBoss, tail: flower.Tail));
+                enemy: flower.Enemy, boss: flower.Boss && !flower.Wave.midBoss, tail: flower.Tail,
+                midBoss: flower.Wave.midBoss));
         }
 
         /// <summary>Drifts the current Prism and awards its visible face on contact with the torso.</summary>

@@ -19,7 +19,7 @@ namespace SpaceGirl
         {
             foreach (var actor in cast)
             {
-                var previous = actor.Position;
+                var previous = actor.Position - actor.Detour;
                 actor.Fly();
                 actor.Act?.Advance(actor);
                 if (actor.Enemy == "ScreamCrawler") Stalk(actor, previous, torso);

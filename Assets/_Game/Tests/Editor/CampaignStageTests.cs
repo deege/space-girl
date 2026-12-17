@@ -351,7 +351,7 @@ namespace SpaceGirl.Tests
             var entry = StageEntry.Starter;
             var pilot = Pilot();
             var stages = Campaign();
-            Assert.That(stages.Select(stage => stage.stageId), Is.EqualTo(new[] { "midnight-garden", "chrome-canyon", "balloon-race", "sky-ocean", "electric-city", "pinball-paradise", "haunted-drive-in", "inside-the-prism" }));
+            Assert.That(stages.Select(stage => stage.stageId), Is.EqualTo(new[] { "midnight-garden", "chrome-canyon", "balloon-race", "sky-ocean", "electric-city", "pinball-paradise", "haunted-drive-in", "saturn-disco", "inside-the-prism" }));
             double previousShooterRate = 0;
             foreach (var stage in stages)
             {
@@ -703,6 +703,44 @@ namespace SpaceGirl.Tests
                     Assert.That(moving.Hearts, Is.EqualTo(3), $"{wave.id} {heroine}");
                 }
             }
+        }
+
+        /// <summary>A patrol must get around a solid obstacle without losing health or crossing its face.</summary>
+        [TestCase("island")]
+        [TestCase("turnstile")]
+        [TestCase("bumper")]
+        [TestCase("mill")]
+        public void SolidObstaclesDeflectEnemiesWithoutDamage(string obstacle)
+        {
+            var wave = new Wave { id = "flyer", y = 360, startX = 1160, speed = 240,
+                health = 31, attack = "contact", lifetime = 500 };
+            var stage = new GardenStageData { waves = new[] { wave } };
+            if (obstacle == "bumper")
+                stage.table = new[] { new PinFixture { kind = "bumper", y = 360, speed = 420 } };
+            else if (obstacle == "mill")
+                stage.course = new[] { new RaceObstacle { kind = "mill", y = 360, speed = 420, span = 1 } };
+            else
+                stage.islands = new[] { new GardenIslandData { y = 360, startX = 840, width = 160,
+                    height = 80, speed = 48, spin = obstacle == "turnstile" ? 180 : 0 } };
+            var run = new GardenEncounter(stage);
+            var pilot = new StationaryPilot();
+            bool deviated = false;
+            for (int frame = 0; frame < 190; frame++)
+            {
+                run.Step(pilot);
+                var actor = (Flower)run.Flowers.Single();
+                deviated |= actor.Detour != System.Numerics.Vector2.Zero;
+                Assert.That(actor.Health, Is.EqualTo(31));
+                foreach (GardenIsland island in run.Islands)
+                    Assert.That(island.Touches(actor.Position, actor.Radius), Is.False);
+                foreach (var pin in run.Fixtures)
+                    Assert.That(pin.Touches(actor.Position, actor.Radius), Is.False);
+                foreach (var fixture in run.Course)
+                    if (fixture.Visible(frame, out var pivot))
+                        Assert.That(fixture.Touches(actor.Position - pivot, frame, actor.Radius), Is.False);
+            }
+            Assert.That(deviated, Is.True);
+            Assert.That(run.Result.Level.EnemiesDefeated, Is.Zero);
         }
 
         /// <summary>Leaves the laser emitter alive throughout the warning and active beam.</summary>
@@ -1057,7 +1095,7 @@ namespace SpaceGirl.Tests
             foreach (var wave in data.waves) wave.prism = false;
             data.rescues = System.Array.Empty<GardenRescueData>();
             var run = new GardenEncounter(data);
-            var controls = StarterRoute(stage, data, false);
+            var controls = StarterRoute(stage, false);
             var headliner = data.waves.Single(wave => wave.boss);
             var finale = new BossPilot(run, headliner.enemy, false);
             while (run.Tick < 20000 && run.Hearts > 0 && !run.Cleared) run.Step(run.Tick >= headliner.tick ? finale : controls);
@@ -1306,7 +1344,7 @@ namespace SpaceGirl.Tests
             foreach (var wave in data.waves) wave.prism = false;
             data.rescues = System.Array.Empty<GardenRescueData>();
             var run = new GardenEncounter(data);
-            var pilot = StarterRoute(stage, data, true);
+            var pilot = StarterRoute(stage, true);
             var headliner = data.waves.Single(wave => wave.boss);
             var finale = new BossPilot(run, headliner.enemy);
             while (!run.Cleared && run.Tick < 20000 && run.Hearts > 0) run.Step(run.Tick >= headliner.tick ? finale : pilot);
@@ -1324,7 +1362,7 @@ namespace SpaceGirl.Tests
             var data = stage.Load();
             foreach (var wave in data.waves) wave.prism = false;
             var run = new GardenEncounter(data, StageEntry.Starter, difficulty);
-            var pilot = StarterRoute(stage, data, true);
+            var pilot = StarterRoute(stage, true);
             var headliner = data.waves.Single(wave => wave.boss);
             var finale = new BossPilot(run, headliner.enemy);
             bool fractured = false;
@@ -1337,28 +1375,12 @@ namespace SpaceGirl.Tests
             Assert.That((run.Power, run.Charges, run.Kittens), Is.EqualTo((1, 0, 0)));
         }
 
-        /// <summary>Hold starter fire through the pickup lesson, then follow the recorded dodges without Prism inputs.</summary>
-        private static IFlightInput StarterRoute(CampaignStage stage, GardenStageData data, bool bomb)
+        /// <summary>Use dedicated dodges for surviving enemies that a fully equipped campaign pilot would destroy.</summary>
+        private static IFlightInput StarterRoute(CampaignStage stage, bool bomb)
         {
-            var replay = Pilot();
-            int firstSolo = data.waves.First(w => w.soloist).tick;
-            var sidesteps = data.waves.Where(w => w.id.StartsWith("backbeat-"))
-                .SelectMany(w => new[] { w.tick + 145, w.tick + 248 }).ToHashSet();
-            var commands = replay.stages.Single(track => track.stageId == stage.stageId).commands;
-            commands[0].tick = 20;
-            foreach (var command in commands)
+            var replay = JsonUtility.FromJson<FlightReplay>(File.ReadAllText("Tools/Playtests/StarterMovement.json"));
+            foreach (var command in replay.stages.Single(track => track.stageId == stage.stageId).commands)
             {
-                // Keep the echo dodges but skip the pickup detours. Stay between the Ocean's pearl lanes.
-                if (sidesteps.Contains(command.tick))
-                {
-                    if (stage.stageId == "sky-ocean") command.y *= .35f;
-                }
-                else if (command.tick < firstSolo)
-                {
-                    command.y = 0;
-                    // Keep City's horizontal entry into the first pair of rails.
-                    if (stage.stageId != "electric-city") command.x = 0;
-                }
                 command.fire = true;
                 command.bomb = bomb;
                 command.release = false;

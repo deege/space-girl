@@ -1,0 +1,145 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84829296a1104db4874b8c467745761f, type: 3}
+  m_Name: SaturnDiscoRoute
+  m_EditorClassIdentifier:
+  railOffset: 0
+  waypoints:
+  - label: Start
+    tick: 0
+    position: {x: 0, y: 0}
+    linear: 1
+  - label: Slingshot
+    tick: 1710
+    position: {x: 49, y: 0}
+    linear: 1
+  - label: Lunar climb
+    tick: 2070
+    position: {x: 60, y: 11}
+    linear: 1
+  - label: Lunar dive
+    tick: 2470
+    position: {x: 72, y: -1}
+    linear: 1
+  - label: Binary Boogie
+    tick: 3330
+    position: {x: 96, y: -1}
+    linear: 1
+  - label: Ring brake
+    tick: 3900
+    position: {x: 113, y: -1}
+    linear: 1
+  - label: Rewind
+    tick: 4260
+    position: {x: 101, y: -1}
+    linear: 1
+  - label: Meteor Derby
+    tick: 4980
+    position: {x: 123, y: -1}
+    linear: 1
+  - label: Derby bend
+    tick: 5640
+    position: {x: 144, y: -1}
+    linear: 1
+  - label: Rocket ramp
+    tick: 6000
+    position: {x: 155, y: 10}
+    linear: 1
+  - label: Rocket Skate
+    tick: 6600
+    position: {x: 173, y: 10}
+    linear: 1
+  - label: Cassini approach
+    tick: 7590
+    position: {x: 185, y: 10}
+    linear: 1
+  - label: Split 1
+    tick: 8100
+    position: {x: 202, y: 0}
+    linear: 1
+  - label: Drop 1
+    tick: 8520
+    position: {x: 216, y: 0}
+    linear: 1
+  - label: Bank 1
+    tick: 8730
+    position: {x: 223, y: -7}
+    linear: 1
+  - label: Rise 1
+    tick: 8970
+    position: {x: 231, y: 1}
+    linear: 1
+  - label: Return 1
+    tick: 9180
+    position: {x: 238, y: -6}
+    linear: 1
+  - label: Split 2
+    tick: 9450
+    position: {x: 247, y: 0}
+    linear: 1
+  - label: Drop 2
+    tick: 9870
+    position: {x: 261, y: 0}
+    linear: 1
+  - label: Bank 2
+    tick: 10080
+    position: {x: 268, y: 7}
+    linear: 1
+  - label: Rise 2
+    tick: 10320
+    position: {x: 276, y: -1}
+    linear: 1
+  - label: Return 2
+    tick: 10530
+    position: {x: 283, y: 6}
+    linear: 1
+  - label: Split 3
+    tick: 10800
+    position: {x: 292, y: 0}
+    linear: 1
+  - label: Drop 3
+    tick: 11220
+    position: {x: 306, y: 0}
+    linear: 1
+  - label: Bank 3
+    tick: 11430
+    position: {x: 313, y: -7}
+    linear: 1
+  - label: Rise 3
+    tick: 11670
+    position: {x: 321, y: 1}
+    linear: 1
+  - label: Return 3
+    tick: 11880
+    position: {x: 328, y: -6}
+    linear: 1
+  - label: Exit
+    tick: 12150
+    position: {x: 337, y: 0}
+    linear: 1
+  - label: Eclipse
+    tick: 12720
+    position: {x: 356, y: 0}
+    linear: 1
+  - label: Final climb
+    tick: 13140
+    position: {x: 369, y: 13}
+    linear: 1
+  - label: Final drop
+    tick: 13620
+    position: {x: 383, y: -1}
+    linear: 1
+  - label: Saturn Ascendant
+    tick: 14400
+    position: {x: 409, y: -1}
+    linear: 1
+  landmarks: []

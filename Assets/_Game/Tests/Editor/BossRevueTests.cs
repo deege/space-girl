@@ -60,13 +60,19 @@ namespace SpaceGirl.Tests
                         Assert.That(actor.Act.Cadence, Is.LessThan(cadence));
                         cadence = actor.Act.Cadence;
                     }
-                    int phases = 0;
+                    int phases = 0, explosions = 0;
                     bool sawHazard = false;
                     while (run.Hearts > 0 && !run.Cleared && run.Tick < 4500)
                     {
                         run.Step(pilot);
                         foreach (var evt in run.Events)
+                        {
                             if (evt.Cue == Cue.BossPhase) phases++;
+                            if (evt.Cue != Cue.Burst) continue;
+                            explosions++;
+                            Assert.That(evt.MidBoss, Is.EqualTo(mid), wave.enemy);
+                            Assert.That(evt.Boss, Is.EqualTo(!mid), wave.enemy);
+                        }
                         if (actor.Act == null || sawHazard) continue;
                         foreach (var part in actor.Act.Parts)
                         {
@@ -76,6 +82,7 @@ namespace SpaceGirl.Tests
                     }
                     Assert.That(run.Cleared, Is.True, $"{wave.enemy} stopped at {run.Tick} with {run.BossHealth} HP");
                     Assert.That(run.Result.Level.EnemiesDefeated, Is.EqualTo(1), wave.enemy);
+                    Assert.That(explosions, Is.EqualTo(1), wave.enemy);
                     if (!mid) Assert.That(sawHazard && phases == 2, Is.True, wave.enemy);
                 }
             }

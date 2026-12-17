@@ -17,8 +17,90 @@ MonoBehaviour:
   midBossTitle: Rocket Skate
   bossTitle: Saturn Ascendant
   timeline: {fileID: 4900000, guid: c26b54c778924e1d8236191f5de7085a, type: 3}
+  practiceCover: {fileID: 21300000, guid: 0b526f7756fd44418b48692dac2dbc81, type: 3}
+  musicPlaylist:
+  - {fileID: 8300000, guid: fdb06fe030a3569da915bc77b05e265c, type: 3}
   practicePower: 2
+  practicePrism: 1
   scenery:
+    cameraPath: {fileID: 11400000, guid: dd9c2cca7fc24bd9b5b8985fd10d996f, type: 2}
     bossParts: {fileID: 2800000, guid: c65e47a9931a41e3bd0ba936a095650b, type: 3}
     bossFaces: {fileID: 2800000, guid: ff0e772a1b6a477c80fa59d635c66fa2, type: 3}
     landscape: {fileID: 21300000, guid: 29be0bcb80984f9f84d7969fffa80269, type: 3}
+    skyDetails: {fileID: 21300000, guid: e6b2b401a7bc4494a0beff14222879b1, type: 3}
+    skyline: {fileID: 21300000, guid: 13681578352748d094019ac9dc6cd472, type: 3}
+    mirrorTurn: {fileID: 2800000, guid: 179264d4a0b64ce3a16d33b0c5ffd7c6, type: 3}
+    lightingBpm: 112
+    skylinePulse: 0.16
+    foreground: {fileID: 21300000, guid: 0e328aa15d2e4f94aa78a43153367d72, type: 3}
+    turnstile: {fileID: 21300000, guid: a612195e12094952a18accd77dc140d2, type: 3}
+    pressWall: {fileID: 2800000, guid: 0bca00657f7c40d58f32cf595bfbac92, type: 3}
+    ringRoad: {fileID: 2800000, guid: 0e80e7df43f04c2fb4f056e4181b09fc, type: 3}
+    enemyPoses: {fileID: 2800000, guid: aff000351c094510a6782dd3dd369882, type: 3}
+    enemyRows:
+    - enemy: StarStrut
+      period: 48
+      size: {x: 80, y: 80}
+    - enemy: MoonMod
+      period: 48
+      size: {x: 102, y: 102}
+    - enemy: AstroRoller
+      period: 42
+      size: {x: 92, y: 92}
+    - enemy: Fireball
+      period: 30
+      size: {x: 84, y: 84}
+    - enemy: SolarKite
+      period: 54
+      size: {x: 88, y: 88}
+    - enemy: MirrorDancer
+      period: 42
+      size: {x: 106, y: 106}
+    - enemy: OrbitAce
+      period: 48
+      size: {x: 96, y: 96}
+    - enemy: NovaJet
+      period: 42
+      size: {x: 82, y: 82}
+    - enemy: RayGun
+      period: 42
+      size: {x: 78, y: 78}
+    - enemy: Pulsar
+      period: 30
+      size: {x: 104, y: 104}
+    - enemy: TwinSuns
+      period: 54
+      size: {x: 112, y: 112}
+    - enemy: BlackHole
+      period: 54
+      size: {x: 126, y: 126}
+    - enemy: MoonBoot
+      period: 48
+      size: {x: 108, y: 108}
+    - enemy: Ziggy
+      period: 36
+      size: {x: 94, y: 94}
+    - enemy: Meteorite
+      period: 42
+      size: {x: 80, y: 80}
+    - enemy: Quasar
+      period: 48
+      size: {x: 120, y: 120}
+    - enemy: Sunspot
+      period: 54
+      size: {x: 90, y: 90}
+    - enemy: DeckMaster
+      period: 42
+      size: {x: 132, y: 132}
+    - enemy: GalaxyGirl
+      period: 48
+      size: {x: 116, y: 116}
+    - enemy: Eclipse
+      period: 36
+      size: {x: 100, y: 100}
+    - enemy: VinylVortex
+      period: 42
+      size: {x: 114, y: 114}
+    - enemy: IceGiant
+      period: 30
+      size: {x: 144, y: 144}

@@ -14,6 +14,75 @@ namespace SpaceGirl
             new Color32(39, 241, 255, 255), new Color32(255, 91, 196, 255), new Color32(255, 182, 65, 255)
         };
 
+        private const int MirrorFrames = 24;
+        private readonly Sprite[] mirrorTurn = new Sprite[MirrorFrames + 3];
+
+        /// <summary>Pivot each lamp and its cone together. Stagger the sweep along the repeating truss.</summary>
+        private void DrawSpotlights(float left, float top, float repeat, int tick)
+        {
+            const int lamps = 6;
+            const int length = 650;
+            const int margin = 500;
+            float phase = tick * (2 * Mathf.PI / (7.2f * GardenTuning.Hz));
+            for (int i = 0; i < lamps; i++)
+            {
+                int color = i % 2;
+                float tilt = 32 * Mathf.Sin(phase + i * (2 * Mathf.PI / 3));
+                float radians = tilt * Mathf.Deg2Rad;
+                var direction = new Point(Mathf.Sin(radians), Mathf.Cos(radians));
+                var tint = Lamps[color];
+                tint.a = reduceFlashes ? .11f : .22f;
+                float socket = left + (i + .5f) * repeat / lamps;
+                for (float x = Mathf.Repeat(socket + margin, repeat) - margin; x < PlayfieldWidth + margin; x += repeat)
+                {
+                    var pivot = new Point(x, top + 32);
+                    Layer(mirrorTurn[MirrorFrames], pivot + direction * (length * .5f), length, 250,
+                        tilt - 90, tint, -15);
+                    Layer(mirrorTurn[MirrorFrames + 1 + color], pivot, 56, 56, tilt, new Color(1, 1, 1, .78f), -14);
+                }
+            }
+        }
+
+        /// <summary>Each loop advances two of 32 facet columns. Include offscreen sockets until their rays fade.</summary>
+        private void DrawMirrorBall(float x, float y, float repeat, int span, int tick)
+        {
+            const int reach = 620;
+            const int ticksPerPose = 3;
+            float turn = tick * (360f / (16 * MirrorFrames * ticksPerPose));
+            var globe = mirrorTurn[tick / ticksPerPose % MirrorFrames];
+            for (float cx = Mathf.Repeat(x + reach, repeat) - reach; cx < PlayfieldWidth + reach; cx += repeat)
+            {
+                var center = new Point(cx, y);
+                for (int i = 0; i < 10; i++)
+                {
+                    float angle = turn + i * 36 + (i % 2) * 12;
+                    float radians = angle * Mathf.Deg2Rad;
+                    var direction = new Point(Mathf.Cos(radians), Mathf.Sin(radians));
+                    int length = i % 2 == 0 ? reach : 460;
+                    var end = center + direction * length;
+                    if (Mathf.Max(cx, end.X) < -60 || Mathf.Min(cx, end.X) > PlayfieldWidth + 60) continue;
+                    var tint = Lamps[i % Lamps.Length];
+                    tint.a = reduceFlashes ? .12f : .24f;
+                    Layer(mirrorTurn[MirrorFrames], (center + end) * .5f, length, i % 2 == 0 ? 110 : 46,
+                        -angle, tint, -13);
+                }
+                Layer(globe, center, span, span, 0, new Color(1, 1, 1, .78f), -12);
+            }
+        }
+
+        /// <summary>Tile the divider across its solid span so the chevrons keep their shape.</summary>
+        private void DrawRingRoad(IIslandView island)
+        {
+            int cell = island.Prop switch { "meteor" => 0, "satellite" => 1, "tower" => 2, _ => 3 };
+            int tiles = island.Prop == "divider" ? 4 : 1;
+            int width = island.Width / tiles;
+            for (int i = 0; i < tiles; i++)
+            {
+                float offset = (i + .5f) * width - island.Width * .5f;
+                Layer(ringRoad[cell], island.Position + new Point(offset, 0), width, island.Height, 0, Color.white, 12);
+            }
+        }
+
         /// <summary>Shows the cab destination, plug circuit, speaker buildup and recorded flight before they threaten.</summary>
         private void DrawCityPatrol(IFlowerView enemy, float tell)
         {

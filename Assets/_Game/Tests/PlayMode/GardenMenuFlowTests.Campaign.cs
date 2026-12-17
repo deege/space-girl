@@ -212,6 +212,75 @@ namespace SpaceGirl.Tests
             Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo("Main Menu"));
         }
 
+        /// <summary>Resume Saturn from Boot and render the approach, all three forks and both bosses.</summary>
+        [UnityTest, Timeout(120000)]
+        public IEnumerator SaturnFromStardustToAscendant()
+        {
+            string path = Application.isEditor ? "Tools/Playtests/Campaign.json" :
+                Path.Combine(Application.streamingAssetsPath, "Campaign.json");
+            var replay = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(path));
+            var stages = Resources.FindObjectsOfTypeAll<CampaignStage>();
+            var entry = StageEntry.Starter;
+            foreach (var track in replay.stages.TakeWhile(track => track.stageId != "saturn-disco"))
+            {
+                var lead = new GardenEncounter(stages.Single(s => s.stageId == track.stageId).Load(), entry);
+                var controls = replay.Open(track.stageId);
+                while (lead.Tick < 20000 && lead.Hearts > 0 && !lead.Cleared) lead.Step(controls);
+                Assert.That(lead.Cleared, Is.True, track.stageId);
+                entry = lead.Result.Exit;
+            }
+            slot.Current = entry.Checkpoint("saturn-disco");
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            float previous = Time.captureDeltaTime;
+            try
+            {
+                Time.captureFramerate = GardenTuning.Hz;
+                yield return PadChoose("Continue");
+                Assert.That(Label("stage-name").text, Is.EqualTo("LEVEL 8 · SATURN’S ROLLER DISCO"));
+                var game = Game.GetComponent<GardenGame>();
+                var menu = Object.FindAnyObjectByType<GardenMenu>();
+                var world = (GardenEncounter)game.FlightWorld;
+                var pilot = replay.Open("saturn-disco");
+                Assert.That(world.Tick, Is.LessThan(22));
+                // Render during steady input so the pad handoff cannot extend a short dodge.
+                foreach (int frame in new[] { 382, 1130, 2490, 4230, 6630, 6820, 8110, 8310, 8570, 9520, 10800, 13120, 14660, 14785 })
+                {
+                    while (world.Tick < frame && world.Hearts > 0 && !world.Cleared)
+                    {
+                        world.Step(pilot);
+                        foreach (var evt in world.Events)
+                            if (evt.Cue is Cue.Section or Cue.MidBossEnter or Cue.BossEnter)
+                                menu.Feedback(evt, world);
+                    }
+                    // Hold the same controls while the camera renders between replay batches.
+                    var cmd = pilot.ReadTick(world.Tick);
+                    var pad = new GamepadState { leftStick = new Vector2(cmd.Movement.X, -cmd.Movement.Y) };
+                    if (cmd.Fire) pad = pad.WithButton(GamepadButton.South);
+                    if (cmd.Bomb) pad = pad.WithButton(GamepadButton.West);
+                    InputSystem.QueueStateEvent(gamepad, pad);
+                    yield return null;
+                    yield return null;
+                    Assert.That(world.Tick, Is.GreaterThanOrEqualTo(frame));
+                    if (frame == 382)
+                    {
+                        var marks = Game.GetComponentsInChildren<SpriteRenderer>().Where(mark => mark.enabled && mark.sprite);
+                        Assert.That(marks.Any(mark => mark.sprite.texture.name == "Stardust"), Is.True);
+                        var beams = marks.Where(mark => mark.sprite.texture.name == "MirrorTurn" &&
+                            mark.color.a is > 0 and < .5f).Select(mark => mark.sortingOrder);
+                        Assert.That(beams.Distinct(), Is.EquivalentTo(new[] { -13, -15 }));
+                    }
+                    if (frame is 8110 or 9520 or 10800)
+                        Assert.That(world.Islands.Any(island => island.Prop == "divider"), Is.True);
+                    var file = Path.Combine(Application.temporaryCachePath, $"Saturn-{frame}.png");
+                    Assert.That(CaptureOffscreen(file), Is.EqualTo((1280, 800)));
+                    TestContext.WriteLine(file);
+                }
+                Assert.That(world.BossHealth, Is.Positive);
+            }
+            finally { Time.captureDeltaTime = previous; }
+        }
+
         /// <summary>Resume the race from Boot and check the five sections, both bosses and the imported racers.</summary>
         [UnityTest, Timeout(120000)]
         public IEnumerator BalloonRaceFromStartingLineToBaron()
@@ -409,7 +478,7 @@ namespace SpaceGirl.Tests
             string path = Application.isEditor ? "Tools/Playtests/Campaign.json" :
                 Path.Combine(Application.streamingAssetsPath, "Campaign.json");
             var tracks = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(path)).stages;
-            string[] names = { "Midnight Garden", "Chrome Canyon", "The Great Balloon Race", "The Sky Is an Ocean", "The Electric City", "Pinball Paradise", "The Haunted Drive-In", "Inside the Prism" };
+            string[] names = { "Midnight Garden", "Chrome Canyon", "The Great Balloon Race", "The Sky Is an Ocean", "The Electric City", "Pinball Paradise", "The Haunted Drive-In", "Saturn’s Roller Disco", "Inside the Prism" };
             var reached = new List<string>();
             string[] previousHud = null;
             for (int index = 0; index < tracks.Length; index++)
@@ -584,8 +653,13 @@ namespace SpaceGirl.Tests
                 }
                 if (!sawPatrol && tick >= 320)
                 {
-                    var patrol = game.transform.Find(track.stageId == "haunted-drive-in"
-                        ? "Midnight Garden/BooCrew" : "Midnight Garden/Patrol");
+                    string enemy = track.stageId switch
+                    {
+                        "haunted-drive-in" => "BooCrew",
+                        "saturn-disco" => "MoonMod",
+                        _ => "Patrol"
+                    };
+                    var patrol = game.transform.Find("Midnight Garden/" + enemy);
                     if (patrol && Camera.main.WorldToViewportPoint(patrol.position).x is > .05f and < .85f)
                     {
                         Assert.That(patrol.GetComponent<SpriteRenderer>().sprite, Is.Not.Null);

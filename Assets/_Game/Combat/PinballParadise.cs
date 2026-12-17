@@ -44,6 +44,21 @@ namespace SpaceGirl
             return Pivot + Arm * Math.Clamp(projection, kind == "spinner" ? -1 : 0, 1);
         }
 
+        /// <summary>Use the same solid rubber and standing targets for skaters and the pilot.</summary>
+        internal bool Touches(Vector2 point, float radius)
+        {
+            if (kind is "magnet" or "return") return false;
+            if (kind == "bank")
+            {
+                for (int i = 0; i < 3; i++)
+                    if ((Dropped & (1 << i)) == 0 && Vector2.DistanceSquared(point, Target(i)) <=
+                        (25 + radius) * (25 + radius)) return true;
+                return false;
+            }
+            float reach = radius + (kind == "bumper" ? 41 : kind == "plunger" ? 37 : 12);
+            return Vector2.DistanceSquared(point, Nearest(point)) <= reach * reach;
+        }
+
         /// <summary>Each numbered paddle drops independently.</summary>
         internal Vector2 Target(int n) => Pivot + new Vector2(0, (n - 1) * 53);
     }
@@ -149,13 +164,7 @@ namespace SpaceGirl
                 }
                 if (pin.kind == "flipper" && pin.Age % 114 == 82 && pivot.X < 1320)
                     CueAt(Cue.Flipper, pivot, pin.kind);
-                if (pin.kind == "bank")
-                {
-                    for (int i = 0; i < 3; i++)
-                        if ((pin.Dropped & (1 << i)) == 0 && Overlaps(Torso, pin.Target(i), 25 + TorsoRadius))
-                            Hurt(pin.kind);
-                }
-                else if (pin.kind == "magnet")
+                if (pin.kind == "magnet")
                 {
                     var pull = pivot - Torso;
                     if (pin.Charging && pull.LengthSquared() < 205 * 205) Torso += pull * .012f;
@@ -171,12 +180,12 @@ namespace SpaceGirl
                 }
                 else if (pin.kind == "bumper")
                 {
-                    if (!Overlaps(Torso, pivot, 41 + TorsoRadius)) continue;
+                    if (!pin.Touches(Torso, TorsoRadius)) continue;
                     Torso = pivot + Direction(Torso - pivot) * (58 + TorsoRadius);
                     pin.Glow = 15;
                     Chime(pivot, Cue.PinLow);
                 }
-                else if (Overlaps(Torso, pin.Nearest(Torso), TorsoRadius + (pin.kind == "plunger" ? 37 : 12)))
+                else if (pin.Touches(Torso, TorsoRadius))
                     Hurt(pin.kind);
             }
             fixtures.RemoveAll(p => p.Pivot.X < -210);
@@ -301,8 +310,6 @@ namespace SpaceGirl
                 f.Position.Y = f.Wave.y + f.Wave.sway * MathF.Sin(f.Age * .032f);
             if (f.Enemy == "Tilt")
                 f.Position.Y += 135 * MathF.Sin(f.Age * .039f);
-            if (f.Enemy == "DoubleTrouble" && Overlaps(Torso, f.Position + PinPose.Link(f.Age), 18 + TorsoRadius))
-                Hurt(f.Wave.id);
             if (f.Enemy == "PopStar" && f.TicksSinceVolley < 30)
             {
                 var away = Torso - f.Position;

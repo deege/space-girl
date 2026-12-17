@@ -9,7 +9,7 @@ In Unity, exit Play Mode and choose **Space Girl → Sound Library**. The Inspec
 
 ## Music
 
-Expand a stage in the same Inspector to [edit its playlist and boss loop](FirstPlayable.md#replace-a-stage-soundtrack). The stage's **Play** button previews the first assigned track. **Playlist Level** also controls Practice and Score Attack samples. **Boss Level** applies only to an assigned boss loop. All eight finales currently continue the stage playlist. Stages that share a track can be edited independently.
+Expand a stage in the same Inspector to [edit its playlist and boss loop](FirstPlayable.md#replace-a-stage-soundtrack). The stage's **Play** button previews the first assigned track. **Playlist Level** also controls Practice and Score Attack samples. **Boss Level** applies only to an assigned boss loop. All nine finales currently continue the stage playlist. Stages that share a track can be edited independently.
 
 | Where it plays | Original track |
 | --- | --- |
@@ -20,6 +20,7 @@ Expand a stage in the same Inspector to [edit its playlist and boss loop](FirstP
 | [The Electric City](../Assets/_Game/Levels/ElectricCity/ElectricCity.asset) | [The Electric City.mp3](../Assets/_Game/Levels/ElectricCity/The%20Electric%20City.mp3) |
 | [Pinball Paradise](../Assets/_Game/Levels/PinballParadise/PinballParadise.asset) | [Pinball Paradise.mp3](../Assets/_Game/Levels/PinballParadise/Pinball%20Paradise.mp3) |
 | [The Haunted Drive-In](../Assets/_Game/Levels/HauntedDriveIn/HauntedDriveIn.asset) | [Double Feature.wav](../Assets/_Game/Levels/HauntedDriveIn/Double%20Feature.wav) |
+| [Saturn’s Roller Disco](../Assets/_Game/Levels/SaturnDisco/SaturnDisco.asset) | [GardenGroove.wav](../Assets/_Game/Audio/GardenGroove.wav) |
 | [Inside the Prism](../Assets/_Game/Levels/InsideThePrism/InsideThePrism.asset) | [GardenGroove.wav](../Assets/_Game/Audio/GardenGroove.wav) |
 
 ## Sound effects
@@ -61,6 +62,7 @@ Pinball Paradise adds seven separately synthesized sounds in [Arcade](../Assets/
 | Perfect Album | [Album.wav](../Assets/_Game/Audio/Resources/Arcade/Album.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Album.wav" aria-label="Perfect Album"></audio> |
 | Enemy hit | [Impact.wav](../Assets/_Game/Audio/Resources/Arcade/Impact.wav) | 0.25 | 0.95–1.05 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Impact.wav" aria-label="Enemy hit"></audio> |
 | Enemy explosion | [Burst.wav](../Assets/_Game/Audio/Resources/Arcade/Burst.wav) | 0.43 | 0.95–1.05 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Burst.wav" aria-label="Enemy explosion"></audio> |
+| Mid-boss explosion | [Burst.wav](../Assets/_Game/Audio/Resources/Arcade/Burst.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Burst.wav" aria-label="Mid-boss explosion"></audio> |
 | Bomb impact | [Land.wav](../Assets/_Game/Audio/Resources/Arcade/Land.wav) | 0.43 | 0.95–1.05 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Land.wav" aria-label="Bomb impact"></audio> |
 | Terrain impact | [Terrain.wav](../Assets/_Game/Audio/Resources/Arcade/Terrain.wav) | 0.25 | 0.95–1.05 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Terrain.wav" aria-label="Terrain impact"></audio> |
 | Pilot hit | [Hurt.wav](../Assets/_Game/Audio/Resources/Arcade/Hurt.wav) | 0.65 | 1.0 | <audio controls preload="none" src="../Assets/_Game/Audio/Resources/Arcade/Hurt.wav" aria-label="Pilot hit"></audio> |

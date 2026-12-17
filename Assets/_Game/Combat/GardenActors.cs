@@ -52,8 +52,9 @@ namespace SpaceGirl
         Vector2 IGardenActorView.Position => Position;
         internal Vector2 Position;
         public int Age { get; private set; }
-        private readonly Vector2[] tail;
-        public IReadOnlyList<Vector2> Tail => tail;
+        internal Vector2 Detour;
+        internal readonly Vector2[] Links, LinkDetours;
+        public IReadOnlyList<Vector2> Tail => Links;
         internal int Health, NextVolley, VolleyCount, StoredBalls;
         internal GrazePass Graze;
         internal int? LastVolleyAge;
@@ -72,7 +73,8 @@ namespace SpaceGirl
         public int TicksUntilVolley => NextVolley - Age;
         public int TicksSinceVolley => LastVolleyAge.HasValue ? Age - LastVolleyAge.Value : int.MaxValue;
         public bool Solar => Wave.attack == "solar-fan";
-        public int Radius => Act?.Radius ?? (Wave.midBoss && Solar ? 96 : Solar ? (InSecondPhase ? 202 : 182) : Boss ? 86 :
+        internal int? CoreRadius;
+        public int Radius => Act?.Radius ?? CoreRadius ?? (Wave.midBoss && Solar ? 96 : Solar ? (InSecondPhase ? 202 : 182) : Boss ? 86 :
             Enemy == "PinWizard" ? 41 : Enemy == "Zeppelin" ? 47 : Enemy == "WeatherBalloon" ? 23 + Math.Min(Age / 5, 31) :
             Enemy == "GardenEel" ? 17 : Enemy == "SeaCucumber" ? 21 : Rooted ? 34 : 22);
         public int WarningTicks { get; internal set; } = 30;
@@ -82,6 +84,7 @@ namespace SpaceGirl
         public int? SolarGap => Solar && VolleyCount % 2 == 0
             ? 360 + (VolleyCount % 4 == 0 ? -1 : 1) * (InSecondPhase ? 114 : 86) : (int?)null;
         internal int MaxHealth { get; }
+        private int StartX => Wave.startX > 0 ? Wave.startX : 1330;
 
         /// <summary>Places a flower on its entry lane and initializes health and the first volley from its wave.</summary>
         internal Flower(Wave wave, float phase, int firstVolley, GardenIsland perch)
@@ -90,15 +93,16 @@ namespace SpaceGirl
             if (wave.enemy is "BooCrew" or "PhantomCruiser") SolidIn = HauntedDriveIn.Warning + 1;
             if (wave.attack == "playback") Recording = new TapeLoop();
             if (wave.attack is "rotor" or "gate") Machine = new CanyonMachine(wave);
-            tail = wave.enemy is "RibbonWorm" or "ChainWorm" or "KiteViper" ? new Vector2[9] : Array.Empty<Vector2>();
+            Links = wave.enemy is "RibbonWorm" or "ChainWorm" or "KiteViper" ? new Vector2[9] : Array.Empty<Vector2>();
+            LinkDetours = Links.Length == 0 ? Array.Empty<Vector2>() : new Vector2[Links.Length];
             Phase = phase;
             Perch = perch;
-            Position = perch?.PlantPosition ?? new Vector2(wave.startX > 0 ? wave.startX : 1330,
+            Position = perch?.PlantPosition ?? new Vector2(StartX,
                 wave.y + (wave.riseTicks > 0 ? wave.risePixels : 0));
             MaxHealth = wave.health > 0 ? wave.health : Rooted ? 60 : 24;
             Health = MaxHealth;
             NextVolley = wave.Fires ? firstVolley : int.MaxValue;
-            if (tail.Length > 0) Wriggle();
+            if (Links.Length > 0) Wriggle();
         }
 
         /// <summary>Samples the head's path at fixed distances so every link follows the same bends.</summary>
@@ -106,10 +110,10 @@ namespace SpaceGirl
         {
             float travel = Age * (Wave.speed / (float)GardenTuning.Hz);
             Position.Y = Wave.y + Wave.sway * (float)Math.Sin(travel / 66);
-            for (int i = 0; i < tail.Length; i++)
+            for (int i = 0; i < Links.Length; i++)
             {
                 float behind = (i + 1) * 27;
-                tail[i] = new Vector2(Position.X + behind, Wave.y + Wave.sway * (float)Math.Sin((travel - behind) / 66));
+                Links[i] = new Vector2(Position.X + behind, Wave.y + Wave.sway * (float)Math.Sin((travel - behind) / 66));
             }
         }
 
@@ -133,7 +137,7 @@ namespace SpaceGirl
                 float reach = radius - 9;
                 return Vector2.DistanceSquared(Position + new Vector2(behind, 0), point) <= reach * reach;
             }
-            foreach (var link in tail)
+            foreach (var link in Links)
                 if (Vector2.DistanceSquared(link, point) <= radius * radius) return true;
             return false;
         }
@@ -141,12 +145,35 @@ namespace SpaceGirl
         /// <summary>Retains a long enemy until its last segment leaves the playfield.</summary>
         internal bool Departed => Enemy == "RedBaroness" ? Position.X > 1350 : Machine?.Rotor == true ? Position.X < -Math.Abs(Machine.Span) - 20 :
             Enemy == "ElectricEel" ? Position.X < -165 :
-            (tail.Length == 0 ? Position.X : tail[^1].X) < -60;
+            (Links.Length == 0 ? Position.X : Links[^1].X) < -60;
+
+        /// <summary>Skate around a moving lane center. Reserve the whole arc before turning at a wall.</summary>
+        private void Skate(CanyonPassage rink)
+        {
+            float turn = Age * (2 * MathF.PI / Wave.swayTicks) + Phase;
+            float stride = Wave.swayTicks * .35f;
+            Position.X = StartX - Age * (Wave.speed / (float)GardenTuning.Hz) + stride * MathF.Cos(turn);
+
+            // Use the same clearance on flats and diagonals so the center stays continuous across joints.
+            var gap = rink.Opening(Position.X, Wave.tick + Age - 1);
+            float clearance = (Radius + 13) * MathF.Sqrt(2);
+            float top = Math.Max(0, gap.X) + clearance;
+            float bottom = Math.Min(720, gap.Y) - clearance;
+            float swing = Math.Min(Math.Abs(Wave.sway) * 1.5f, (bottom - top) * .5f);
+            float center = Math.Clamp(Wave.y, top + swing, bottom - swing);
+            Position.Y = center + Math.Sign(Wave.sway) * swing * MathF.Sin(turn);
+        }
 
         /// <summary>Advances the flower along its approach and sinusoidal flight path by one tick.</summary>
-        internal void Fly()
+        internal void Fly(CanyonPassage rink = null)
         {
+            Position -= Detour;
             Age++;
+            if (rink != null && Wave.speed == rink.speed && Wave.swayTicks > 0)
+            {
+                Skate(rink);
+                return;
+            }
             Machine?.Advance(Wave.tick + Age, Age);
             if (Enemy == "JetSquid" && Age > ReefPose.SquidStop)
             {
@@ -161,7 +188,7 @@ namespace SpaceGirl
                 return;
             }
             Position.X -= Wave.speed / (float)GardenTuning.Hz;
-            if (tail.Length > 0)
+            if (Links.Length > 0)
             {
                 Wriggle();
                 return;
@@ -172,9 +199,11 @@ namespace SpaceGirl
             // A supporting act that survives its window retreats before the next section.
             if (Wave.midBoss && Age > Wave.lifetime - 60)
                 Position.X += (Age - Wave.lifetime + 60) * 8;
+            // Authored skating arcs set a full cycle in ticks. Other flights keep their original cadence.
+            float travel = Wave.swayTicks > 0 ? Age * (2 * MathF.PI / Wave.swayTicks) : Age / 45f;
             // Records enter near the edge, cut across the lane and bank back to the same edge.
             Position.Y = Wave.y + Wave.sway * (float)(Enemy == GardenPatrol.Vinyl
-                ? Math.Cos(Age / 42f) : Math.Sin(Age / 45f + Phase));
+                ? Math.Cos(Age / 42f) : Math.Sin(travel + Phase));
             if (Attack == "lane-change")
             {
                 float t = LastVolleyAge.HasValue ? 1 : Math.Clamp(1 - TicksUntilVolley / 24f, 0, 1);
@@ -318,7 +347,7 @@ namespace SpaceGirl
     }
 
     internal enum ShotKind { Bolt, Bomb, Seed, Groundwave, Lance, KittenBolt }
-    internal enum SeedPattern { Straight, Comet, Wave, Ricochet, Pinwheel, Arc, Spark, Sandbag, Hoop, FilmFrame, FilmSpark, Fang, Stereo }
+    internal enum SeedPattern { Straight, Comet, Wave, Ricochet, Pinwheel, Arc, Spark, Sandbag, Hoop, FilmFrame, FilmSpark, Fang, Stereo, Moon, Stardust }
     internal enum PrismKind { Power, Sunburst, Groundwave, StarLance, SpectrumBreak }
 
     internal sealed class Shot : IShotView
@@ -381,7 +410,7 @@ namespace SpaceGirl
         internal void Bend(float ticks)
         {
             TravelTicks += ticks;
-            if (Pattern is SeedPattern.Arc or SeedPattern.Sandbag) Velocity.Y += 360f * ticks / GardenTuning.Hz;
+            if (Pattern is SeedPattern.Arc or SeedPattern.Sandbag or SeedPattern.Moon) Velocity.Y += 360f * ticks / GardenTuning.Hz;
             else if (Pattern == SeedPattern.Comet && TravelTicks <= 54)
                 Velocity *= 1 + .016f * ticks;
             else if (Pattern is SeedPattern.Wave or SeedPattern.Spark)
@@ -422,12 +451,13 @@ namespace SpaceGirl
         internal readonly string Source;
         internal readonly int ScoreAwarded, PrismLevel;
         internal readonly string Enemy;
-        internal readonly bool Boss;
+        internal readonly bool Boss, MidBoss;
         internal readonly IReadOnlyList<Vector2> Tail;
 
         /// <summary>Records a confirmed cue and its playfield location for presentation and replay.</summary>
         internal GardenEvent(Cue cue, Vector2 position, string source, int scoreAwarded = 0,
-            string enemy = null, bool boss = false, IReadOnlyList<Vector2> tail = null, int prismLevel = 0)
+            string enemy = null, bool boss = false, IReadOnlyList<Vector2> tail = null, int prismLevel = 0,
+            bool midBoss = false)
         {
             Cue = cue;
             Position = position;
@@ -436,6 +466,7 @@ namespace SpaceGirl
             PrismLevel = prismLevel;
             Enemy = enemy;
             Boss = boss;
+            MidBoss = midBoss;
             Tail = tail;
         }
     }

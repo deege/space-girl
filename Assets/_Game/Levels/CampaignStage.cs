@@ -67,6 +67,13 @@ namespace SpaceGirl
         {
             var data = JsonUtility.FromJson<GardenStageData>(timeline.text);
             data.cameraPath = scenery?.cameraPath;
+            // Saturn's square poses leave the outer half for skates, jets and orbiting lights.
+            if (stageId == "saturn-disco")
+            {
+                data.enemyRadii = new();
+                foreach (var row in scenery.enemyRows)
+                    data.enemyRadii.Add(row.enemy, row.size.x / 4);
+            }
             return data;
         }
     }
@@ -107,6 +114,10 @@ namespace SpaceGirl
         public Texture2D pinParts;
         [Tooltip("Drive-in signs, obstacles, lighting cues and projectiles in square cells.")]
         public Texture2D driveInParts;
+        [Tooltip("Saturn’s meteor, satellite, speaker tower and ring divider in square cells.")]
+        public Texture2D ringRoad;
+        [Tooltip("Rotating disco ball facets followed by a light beam and two spotlight heads.")]
+        public Texture2D mirrorTurn;
         [Tooltip("Flywheel behind the lower wire ramps in Pinball Paradise.")]
         public Sprite pinFlywheel;
         [Tooltip("Named rows from top to bottom. Leave empty for the Garden and Canyon sheets.")]

@@ -33,6 +33,7 @@ namespace SpaceGirl
         private readonly Action perform;
         private readonly List<BossPart> parts = new(48);
         private readonly int period;
+        internal static readonly Vector2 SaturnMuzzle = new(-160, 44);
         internal bool Support { get; }
         private Vector2 center;
         private int age, side;
