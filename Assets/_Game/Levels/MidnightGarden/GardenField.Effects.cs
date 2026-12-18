@@ -381,6 +381,16 @@ namespace SpaceGirl
             if (shot.BossShot) DrawBossTrail(shot, (int)shot.TravelTicks);
         }
 
+        /// <summary>Preserve ground launches, recorded paths and special shapes that show how an attack moves.</summary>
+        private bool UsesFlightMark(IShotView shot)
+        {
+            if (shot.Playback != null || shot.GroundSource != null) return false;
+            if (theme.refraction) return true;
+            if (shot.Pattern == SeedPattern.Straight) return true;
+            return !theme.gardenParts && shot.Pattern is SeedPattern.Comet or SeedPattern.Wave or
+                SeedPattern.Ricochet or SeedPattern.Pinwheel;
+        }
+
         /// <summary>Keep the impact core centered through turns and telegraph the final beat before a split.</summary>
         private void DrawPrismShot(IShotView shot, Sprite sprite, int tick)
         {

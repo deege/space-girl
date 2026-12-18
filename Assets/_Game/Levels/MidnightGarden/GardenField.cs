@@ -618,7 +618,7 @@ namespace SpaceGirl
                     Layer(Fx.Twinkle, shot.Position, 12, 12, -spin, .85f, 32);
                     continue;
                 }
-                if (theme.prismShots && shot.Kind == ShotKind.Seed && shot.Emitter != null &&
+                if (theme.prismShots && shot.Kind == ShotKind.Seed && shot.Emitter != null && UsesFlightMark(shot) &&
                     prismShots.TryGetValue(shot.Emitter, out var icon))
                 {
                     DrawPrismShot(shot, icon, run.Tick);
