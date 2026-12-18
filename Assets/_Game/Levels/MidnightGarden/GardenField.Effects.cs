@@ -43,12 +43,6 @@ namespace SpaceGirl
                 machineParts = new Sprite[theme.generators.width / theme.generators.height];
                 SliceStrip(theme.generators, machineParts);
             }
-            if (theme.prismShots)
-            {
-                var cells = new Sprite[theme.enemyRows.Length];
-                SliceStrip(theme.prismShots, cells);
-                for (int i = 0; i < cells.Length; i++) prismShots.Add(theme.enemyRows[i].enemy, cells[i]);
-            }
             if (theme.enemyRows is { Length: > 0 })
             {
                 for (int i = 0; i < theme.enemyRows.Length; i++)
@@ -130,6 +124,12 @@ namespace SpaceGirl
                 frames[i].name = spriteName ?? key;
             }
             enemyLoops.Add(key, (frames, period, size));
+            // The Canyon registers its rows directly. Optional pose variants share the base enemy's weapon.
+            if (!theme.prismShots) return;
+            int width = theme.prismShots.height;
+            if ((row + 1) * width > theme.prismShots.width) return;
+            var shot = new Rect(row * width, 0, width, width);
+            prismShots.Add(key, Sprite.Create(theme.prismShots, shot, Vector2.one * .5f, Ppu, 0, SpriteMeshType.FullRect));
         }
 
         /// <summary>Releases runtime sprites when changing stages or closing the field.</summary>

@@ -25,6 +25,7 @@ MonoBehaviour:
   scenery:
     bossParts: {fileID: 2800000, guid: 136473263d644eb58bec34f4f000c369, type: 3}
     bossFaces: {fileID: 2800000, guid: d50469b0fe564d5cb4eba7772b126d03, type: 3}
+    prismShots: {fileID: 2800000, guid: 81e4cac5e9ac47c597e65c6224756798, type: 3}
     enemyPoses: {fileID: 2800000, guid: a121ce65ecf34764931cabf465e0c3f9, type: 3}
     canyonParts: {fileID: 2800000, guid: 3923e27decbd4075a930ba357b85da1b, type: 3}
     generators: {fileID: 2800000, guid: 8b821ed0c559433eb4c05337adbc7a98, type: 3}
