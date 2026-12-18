@@ -84,6 +84,15 @@ MonoBehaviour:
     - enemy: SeaCucumber
       period: 51
       size: {x: 78, y: 52}
+    - enemy: Patrol
+      period: 28
+      size: {x: 0, y: 0}
+    - enemy: RibbonRay
+      period: 32
+      size: {x: 0, y: 0}
+    - enemy: VelvetJelly
+      period: 42
+      size: {x: 0, y: 0}
     pressWall: {fileID: 2800000, guid: e1257344c54145199a79cb45306f2b69, type: 3}
     dropShaft: {fileID: 21300000, guid: 0ce31836d7b84542a8c6082683b9a1b4, type: 3}
     electricSpark: {fileID: 21300000, guid: 712bde6e9f1846b6a1290b4330ce6552, type: 3}

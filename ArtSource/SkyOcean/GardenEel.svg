@@ -1,29 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="84" height="112" viewBox="0 0 84 112" stroke="#241b3f" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
-  <ellipse cx="43" cy="96" rx="34" ry="10" fill="#432451"/>
-  <g id="neck" fill="none">
-    <path d="M44 96C21 64 73 56 42 33" stroke-width="22"/>
-    <path d="M44 96C21 64 73 56 42 33" stroke-width="14" stroke="#ffbf4e"/>
-    <path d="M44 96C21 64 73 56 42 33" stroke-width="14" stroke="#fff8ce" stroke-dasharray="6 13" stroke-linecap="butt"/>
-    <path d="M43 84l-4 1m7-19l5 1m4-17l-4 1" stroke="#974960"/>
-  </g>
-  <g id="head">
-    <path d="M23 40Q17 28 30 20Q48 10 58 28L56 44Q35 54 23 40Z" fill="url(#GardenEel-honey)"/>
-    <path d="M24 35Q35 31 49 41Q37 53 24 39Z" fill="#fff4bc" stroke="none"/>
-    <circle cx="34" cy="25" r="10" fill="#fffbe0"/>
-    <circle cx="31" cy="26" r="4.5" fill="#251635" stroke="none"/>
-    <path d="M45 19l4 4m2 7l1 2M23 38q8 3 12-2" fill="none" stroke-width="3"/>
-  </g>
-  <path d="M9 96Q26 85 37 94L41 97Q51 86 73 93L77 101 55 105 27 106 6 102Z" fill="#ef9c82"/>
-  <path d="M18 98l7-2m25 3l9-3" stroke="#ffe8a5"/>
-<g stroke="none" id="GardenEel-detail">
-<circle cx="32" cy="99" r="1.9" fill="#ffefc5"/>
-<circle cx="38" cy="99" r="1.9" fill="#ffefc5"/>
-<circle cx="44" cy="99" r="1.9" fill="#ffefc5"/>
-<circle cx="50" cy="99" r="1.9" fill="#ffefc5"/>
-<circle cx="56" cy="99" r="1.9" fill="#ffefc5"/>
-</g>
-<defs id="GardenEel-inks">
-<radialGradient id="GardenEel-honey" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.33" stop-color="#ffce36"/><stop offset="0.67" stop-color="#fc7620"/><stop offset="1" stop-color="#972440"/></radialGradient>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="84" height="112" viewBox="-50 -50 100 100" stroke-linejoin="round" stroke-linecap="round">
+<title>GardenEel</title>
+<defs>
+<linearGradient id="GardenEel-amber" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#fffca0"/><stop offset="0.5" stop-color="#ffb626"/><stop offset="1.0" stop-color="#ed3254"/></linearGradient>
+<linearGradient id="GardenEel-ruby" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ff9166"/><stop offset="0.5" stop-color="#ff245c"/><stop offset="1.0" stop-color="#7a116a"/></linearGradient>
+<linearGradient id="GardenEel-rose" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffd3ce"/><stop offset="0.5" stop-color="#ff4899"/><stop offset="1.0" stop-color="#9220d9"/></linearGradient>
+<linearGradient id="GardenEel-ice" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffffed"/><stop offset="0.5" stop-color="#26f6ff"/><stop offset="1.0" stop-color="#394ac2"/></linearGradient>
+<linearGradient id="GardenEel-surf" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#d9ffbe"/><stop offset="0.5" stop-color="#26ffb0"/><stop offset="1.0" stop-color="#1661b9"/></linearGradient>
+<linearGradient id="GardenEel-plum" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ff85f1"/><stop offset="0.5" stop-color="#984aff"/><stop offset="1.0" stop-color="#351674"/></linearGradient>
+<linearGradient id="GardenEel-acid" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#f9ff72"/><stop offset="0.5" stop-color="#a6ff1d"/><stop offset="1.0" stop-color="#0c9e89"/></linearGradient>
+<linearGradient id="GardenEel-steel" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#defcff"/><stop offset="0.5" stop-color="#6984dc"/><stop offset="1.0" stop-color="#232052"/></linearGradient>
+<linearGradient id="GardenEel-night" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#65529d"/><stop offset="0.5" stop-color="#321759"/><stop offset="1.0" stop-color="#15092f"/></linearGradient>
+<linearGradient id="GardenEel-cream" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#ffe3a3"/><stop offset="1.0" stop-color="#fa6d4b"/></linearGradient>
 </defs>
-<g transform="translate(42.0 56.0) scale(1.05000 1.40000)" id="GardenEel-inlay" stroke="none" stroke-width="0"><g transform="translate(-2 -1) rotate(-23) scale(1.1)"><path d="M0 0Q6 -17 27 -14L22 -9L25 -7L17 -4L20 0L3 5Z" fill="#ff366d" stroke="#180c32" stroke-width="1.6"/><path d="M3 0Q12 -10 23 -12L14 -6L19 -6L7 0Z" fill="#42ffdf"/><path d="M4 2L15 -2" fill="none" stroke="#fff9d8" stroke-width="1.3"/></g><g transform="translate(-17 20)"><circle cx="0" cy="0" r="2.5" fill="#42ffdf" stroke="#180c32" stroke-width="0.75"/><circle cx="5" cy="3" r="2.25" fill="#42ffdf" stroke="#180c32" stroke-width="0.75"/><circle cx="10" cy="0" r="2.0" fill="#42ffdf" stroke="#180c32" stroke-width="0.75"/><circle cx="15" cy="3" r="1.75" fill="#42ffdf" stroke="#180c32" stroke-width="0.75"/><circle cx="20" cy="0" r="1.5" fill="#42ffdf" stroke="#180c32" stroke-width="0.75"/></g><g transform="translate(-5 2) scale(0.87)"><circle cx="0" cy="0" r="5" fill="#ffd74b" stroke="#180c32" stroke-width="1.5"/><circle cx="-1" cy="-1" r="3" fill="#fff9d8"/><circle cx="2" cy="2" r="1" fill="#2acfff"/></g></g>
+<defs>
+<g id="GardenEel-part-0"><rect x="-11" y="-6" width="22" height="46" rx="8" fill="url(#GardenEel-surf)" stroke="#160b31" stroke-width="2.5"/><g transform="translate(0 10)"><path d="M0 -8L7 0L0 8L-7 0Z" fill="url(#GardenEel-rose)" stroke="#160b31" stroke-width="1.8"/><path d="M-5 0L0 -6V0Z" fill="#fffbe1" stroke="none" stroke-width="0"/><path d="M0 6V0H5Z" fill="#160b31" stroke="none" stroke-width="0"/></g><g transform="translate(0 24)"><path d="M0 -8L7 0L0 8L-7 0Z" fill="url(#GardenEel-amber)" stroke="#160b31" stroke-width="1.8"/><path d="M-5 0L0 -6V0Z" fill="#fffbe1" stroke="none" stroke-width="0"/><path d="M0 6V0H5Z" fill="#160b31" stroke="none" stroke-width="0"/></g></g>
+<g id="GardenEel-part-1"><ellipse cx="0" cy="0" rx="21" ry="17" fill="url(#GardenEel-acid)" stroke="#160b31" stroke-width="2.4"/><g transform="translate(-7 -4) scale(0.909 0.909)"><ellipse cx="0" cy="0" rx="11" ry="11" fill="#160b31" stroke="#160b31" stroke-width="2.4"/><ellipse cx="0" cy="0" rx="9" ry="9" fill="url(#GardenEel-rose)" stroke="#fffbe1" stroke-width="1"/><ellipse cx="0" cy="0" rx="5" ry="5" fill="#160b31" stroke="none" stroke-width="0"/><ellipse cx="-3" cy="-4" rx="2.7" ry="2.7" fill="#fffbe1" stroke="none" stroke-width="0"/><ellipse cx="3" cy="3" rx="1.5" ry="1.5" fill="#2ee7ff" stroke="none" stroke-width="0"/><path d="M-6 4Q-3 8 2 7" fill="none" stroke="#fffbe1" stroke-width="1.1"/></g><g transform="translate(-7 7) scale(0.71 0.71)"><path d="M-14 -3Q0 1 14 -4Q5 13 -6 7Z" fill="#160b31" stroke="#160b31" stroke-width="1.6"/><path d="M-11 -1L-5 0L-6 4ZM-4 0H2L0 4ZM4 -1L11 -2L6 4Z" fill="#fffbe1" stroke="none" stroke-width="0"/><path d="M-4 6Q1 2 5 5Q1 8 -4 6" fill="#ff3589" stroke="none" stroke-width="0"/></g></g>
+<g id="GardenEel-part-2"><ellipse cx="0" cy="33" rx="37" ry="10" fill="url(#GardenEel-amber)" stroke="#160b31" stroke-width="2.4"/><g transform="translate(20 30)"><path d="M0 -8L7 0L0 8L-7 0Z" fill="url(#GardenEel-rose)" stroke="#160b31" stroke-width="1.8"/><path d="M-5 0L0 -6V0Z" fill="#fffbe1" stroke="none" stroke-width="0"/><path d="M0 6V0H5Z" fill="#160b31" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) scale(-1 1)"><g transform="translate(20 30)"><path d="M0 -8L7 0L0 8L-7 0Z" fill="url(#GardenEel-rose)" stroke="#160b31" stroke-width="1.8"/><path d="M-5 0L0 -6V0Z" fill="#fffbe1" stroke="none" stroke-width="0"/><path d="M0 6V0H5Z" fill="#160b31" stroke="none" stroke-width="0"/></g></g></g>
+</defs>
+<g id="GardenEel-f0" transform="scale(1)"><use xlink:href="#GardenEel-part-0" transform="translate(0 13) scale(1 0.55)"/><use xlink:href="#GardenEel-part-1" transform="translate(-4 2)"/><use xlink:href="#GardenEel-part-2"/></g>
+<defs id="poses">
+<g id="GardenEel-f1" transform="scale(1)"><use xlink:href="#GardenEel-part-0" transform="translate(0 11.124) rotate(-5) scale(1 0.61)"/><use xlink:href="#GardenEel-part-1" transform="translate(-6 0.124) rotate(6)"/><use xlink:href="#GardenEel-part-2"/></g>
+<g id="GardenEel-f2" transform="scale(1)"><use xlink:href="#GardenEel-part-0" transform="translate(0 6) rotate(-8.66) scale(1 0.775)"/><use xlink:href="#GardenEel-part-1" transform="translate(-7.464 -5) rotate(10.392)"/><use xlink:href="#GardenEel-part-2"/></g>
+<g id="GardenEel-f3" transform="scale(1)"><use xlink:href="#GardenEel-part-0" transform="translate(0 -1) rotate(-10) scale(1 1)"/><use xlink:href="#GardenEel-part-1" transform="translate(-8 -12) rotate(12)"/><use xlink:href="#GardenEel-part-2"/></g>
+<g id="GardenEel-f4" transform="scale(1)"><use xlink:href="#GardenEel-part-0" transform="translate(0 -8) rotate(-8.66) scale(1 1.225)"/><use xlink:href="#GardenEel-part-1" transform="translate(-7.464 -19) rotate(10.392)"/><use xlink:href="#GardenEel-part-2"/></g>
+<g id="GardenEel-f5" transform="scale(1)"><use xlink:href="#GardenEel-part-0" transform="translate(0 -13.124) rotate(-5) scale(1 1.39)"/><use xlink:href="#GardenEel-part-1" transform="translate(-6 -24.124) rotate(6)"/><use xlink:href="#GardenEel-part-2"/></g>
+<g id="GardenEel-f6" transform="scale(1)"><use xlink:href="#GardenEel-part-0" transform="translate(0 -15) rotate(-0) scale(1 1.45)"/><use xlink:href="#GardenEel-part-1" transform="translate(-4 -26) rotate(0)"/><use xlink:href="#GardenEel-part-2"/></g>
+<g id="GardenEel-f7" transform="scale(1)"><use xlink:href="#GardenEel-part-0" transform="translate(0 -13.124) rotate(5) scale(1 1.39)"/><use xlink:href="#GardenEel-part-1" transform="translate(-2 -24.124) rotate(-6)"/><use xlink:href="#GardenEel-part-2"/></g>
+<g id="GardenEel-f8" transform="scale(1)"><use xlink:href="#GardenEel-part-0" transform="translate(0 -8) rotate(8.66) scale(1 1.225)"/><use xlink:href="#GardenEel-part-1" transform="translate(-0.536 -19) rotate(-10.392)"/><use xlink:href="#GardenEel-part-2"/></g>
+<g id="GardenEel-f9" transform="scale(1)"><use xlink:href="#GardenEel-part-0" transform="translate(0 -1) rotate(10) scale(1 1)"/><use xlink:href="#GardenEel-part-1" transform="translate(0 -12) rotate(-12)"/><use xlink:href="#GardenEel-part-2"/></g>
+<g id="GardenEel-f10" transform="scale(1)"><use xlink:href="#GardenEel-part-0" transform="translate(0 6) rotate(8.66) scale(1 0.775)"/><use xlink:href="#GardenEel-part-1" transform="translate(-0.536 -5) rotate(-10.392)"/><use xlink:href="#GardenEel-part-2"/></g>
+<g id="GardenEel-f11" transform="scale(1)"><use xlink:href="#GardenEel-part-0" transform="translate(0 11.124) rotate(5) scale(1 0.61)"/><use xlink:href="#GardenEel-part-1" transform="translate(-2 0.124) rotate(-6)"/><use xlink:href="#GardenEel-part-2"/></g>
+</defs>
 </svg>
