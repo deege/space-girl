@@ -279,7 +279,7 @@
     {"id": "ScreamCrawler-6110", "tick": 6110, "enemy": "ScreamCrawler", "y": 216, "speed": 165, "attack": "contact", "lifetime": 680, "firstVolley": 100, "health": 25},
     {"id": "PopcornPoltergeist-6130", "tick": 6130, "enemy": "PopcornPoltergeist", "y": 636, "speed": 156, "attack": "pop", "lifetime": 680, "firstVolley": 84, "rooted": true, "health": 46, "repeat": 177, "prismTarget": "Groundwave"},
     {"id": "Usher-6320", "tick": 6320, "enemy": "Usher", "y": 452, "speed": 121, "attack": "aim", "lifetime": 680, "firstVolley": 124, "repeat": 201, "health": 64, "prismTarget": "StarLance", "sway": 44},
-    {"id": "support-7", "tick": 6600, "enemy": "SpectralProjector", "attack": "feature", "y": 360, "speed": 235, "sway": 62, "firstVolley": 126, "repeat": 160, "lifetime": 1140, "holdX": 989, "phaseTitle": "Second wind", "midBoss": true, "health": 564},
+    {"id": "support-7", "tick": 6600, "enemy": "SpectralProjector", "attack": "feature", "y": 360, "speed": 235, "sway": 62, "firstVolley": 126, "repeat": 160, "lifetime": 1140, "holdX": 989, "phaseTitle": "Second wind", "midBoss": true, "health": 780, "minFightTicks": 780},
     {"id": "PopcornPoltergeist-6780", "tick": 6780, "enemy": "PopcornPoltergeist", "y": 636, "speed": 156, "attack": "pop", "lifetime": 680, "firstVolley": 84, "rooted": true, "health": 46, "repeat": 177, "prismTarget": "Groundwave"},
     {"id": "PopcornPoltergeist-7140", "tick": 7140, "enemy": "PopcornPoltergeist", "y": 636, "speed": 156, "attack": "pop", "lifetime": 680, "firstVolley": 84, "rooted": true, "health": 46, "repeat": 177, "prismTarget": "Groundwave"},
     {"id": "PhantomCruiser-7900", "tick": 7900, "enemy": "PhantomCruiser", "y": 120, "speed": 165, "attack": "contact", "lifetime": 680, "firstVolley": 100, "health": 25},
@@ -321,6 +321,6 @@
     {"id": "PhantomCruiser-13760", "tick": 13760, "enemy": "PhantomCruiser", "y": 408, "speed": 165, "attack": "contact", "lifetime": 680, "firstVolley": 100, "health": 25},
     {"id": "ScreamCrawler-13790", "tick": 13790, "enemy": "ScreamCrawler", "y": 600, "speed": 165, "attack": "contact", "lifetime": 680, "firstVolley": 100, "health": 25},
     {"id": "PhantomCruiser-13820", "tick": 13820, "enemy": "PhantomCruiser", "y": 216, "speed": 165, "attack": "contact", "lifetime": 680, "firstVolley": 100, "health": 25},
-    {"id": "finale-7", "tick": 14400, "enemy": "ReelMonster", "attack": "feature", "y": 360, "startX": 1550, "speed": 270, "firstVolley": 152, "repeat": 170, "lifetime": 99999, "boss": true, "holdX": 1030, "health": 2075, "phaseTitle": "Final reel"}
+    {"id": "finale-7", "tick": 14400, "enemy": "ReelMonster", "attack": "feature", "y": 360, "startX": 1550, "speed": 270, "firstVolley": 152, "repeat": 170, "lifetime": 99999, "boss": true, "holdX": 1030, "health": 2075, "minFightTicks": 1500, "phaseTitle": "Final reel"}
   ]
 }

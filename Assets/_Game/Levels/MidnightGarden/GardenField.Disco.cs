@@ -313,6 +313,9 @@ namespace SpaceGirl
                     if (blend <= 0) return 0;
                 }
                 float travel = Vector2.Dot(new Vector2(cameraCenter.X, cameraCenter.Y) - start.position, direction) * Ppu;
+                float speed = (end.position - start.position).magnitude * Ppu * GardenTuning.Hz / (end.tick - start.tick);
+                // The nearest lamps travel 25% faster than the shaft.
+                travel *= Mathf.Min(1, GardenTuning.ScenerySpeed / (1.25f * speed));
                 float offset = Mathf.Repeat(travel + 512, 1024) - 512;
                 for (int tile = -1; tile <= 1; tile++)
                     Layer(theme.dropShaft, origin + along * (1024 * tile - offset), 1025, 1460, angle,

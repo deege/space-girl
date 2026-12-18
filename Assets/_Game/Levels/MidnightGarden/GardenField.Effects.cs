@@ -351,6 +351,27 @@ namespace SpaceGirl
             layer.color = tint;
         }
 
+        /// <summary>Pool the extra rays and keep the hot center pointed along the instantaneous tangent.</summary>
+        private void DrawWing(IShotView shot)
+        {
+            float angle = -Mathf.Atan2(shot.Velocity.Y, shot.Velocity.X) * Mathf.Rad2Deg;
+            if (shot.Emitter == "FlyingSaucer" && theme.driveInParts)
+            {
+                Layer(driveInParts[10], shot.Position, 35, 13, angle, Color.white, 32);
+                return;
+            }
+            int size = 2 * shot.SeedRadius + 4;
+            var shape = shot.Emitter switch
+            {
+                "ScrapClaw" or "JackBoot" or "EightBall" or "BooCrew" or "BlackHole" or "GlassMoth" => SeedPattern.Pinwheel,
+                "BalloonBandit" or "Sailfish" or "Clownfish" or "Pulsar" or "Ziggy" => SeedPattern.Wave,
+                _ => shot.BossShot || shot.SeedRadius >= 7 ? SeedPattern.Comet : SeedPattern.Ricochet
+            };
+            Layer(art.Seed(shape), shot.Position, shape == SeedPattern.Comet ? size * 5 / 3 : size + 5,
+                size, angle, Color.white, 32);
+            if (shot.BossShot) DrawBossTrail(shot, (int)shot.TravelTicks);
+        }
+
         /// <summary>Aligns the tapered tail with travel while the leading cel stays centered on the shot.</summary>
         private void DrawFriendly(SpriteRenderer mark, IShotView shot, int tick, int power)
         {
@@ -656,7 +677,7 @@ namespace SpaceGirl
             }
             if (hit.MidBoss)
             {
-                ShatterMidBoss(hit.Position, tick);
+                ShatterMidBoss(hit, tick);
                 return;
             }
             var (debris, chip) = hit.Enemy switch

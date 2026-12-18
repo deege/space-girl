@@ -170,7 +170,7 @@ namespace SpaceGirl
             {
                 float angle = (i + .5f) * 2 * MathF.PI / count;
                 var velocity = new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * 203;
-                shots.Add(new Shot(ShotKind.Seed, frame.Position, velocity, 1, frame.Source)
+                shots.Add(new Shot(frame, velocity)
                     { Pattern = SeedPattern.FilmSpark });
             }
             CueAt(Cue.Impact, frame.Position, frame.Source);
@@ -184,13 +184,13 @@ namespace SpaceGirl
             {
                 // The middle kernel rises highest. The outer pair falls early, leaving gaps on the way down.
                 for (int i = -2; i <= 2; i++)
-                    shots.Add(new Shot(ShotKind.Seed, actor.Position, new Vector2(-230 + i * 75, -510 + Math.Abs(i) * 62),
-                        1, actor.Wave.id) { Pattern = SeedPattern.Arc, GroundSource = actor.Enemy });
+                    shots.Add(new Shot(actor, actor.Position, new Vector2(-230 + i * 75, -510 + Math.Abs(i) * 62))
+                        { Pattern = SeedPattern.Arc, GroundSource = actor.Enemy });
             }
             else if (actor.Enemy == "DoubleVision")
                 Seed(actor, angle, 365, SeedPattern.Stereo);
             else if (actor.Enemy == "FlyingSaucer")
-                shots.Add(new Shot(ShotKind.Seed, actor.Position, new Vector2(-350, 0), 1, actor.Wave.id)
+                shots.Add(new Shot(actor, actor.Position, new Vector2(-350, 0))
                     { GroundSource = actor.Enemy });
             else Seed(actor, angle, 225);
         }

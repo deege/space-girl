@@ -120,6 +120,62 @@ namespace SpaceGirl.Tests
             Assert.That(run.Hearts, Is.EqualTo(1));
         }
 
+        /// <summary>Force four lanes onto the same rim and check the formation recovers inside the tunnel.</summary>
+        [Test]
+        public void CompressedFlightsSeparateAlongTheRim()
+        {
+            var passage = new CanyonPassage
+            {
+                ceiling = Enumerable.Repeat(240, 16).ToArray(), floor = Enumerable.Repeat(480, 16).ToArray()
+            };
+            var group = new GardenPatrol { enemy = "ScrapClaw", attack = "contact", speed = 200,
+                lanes = new[] { 40, 100, 160, 200 } };
+            var run = new GardenEncounter(new GardenStageData { passage = passage, patrols = new[] { group } });
+            var idle = new StationaryPilot();
+            while (run.Tick < 180)
+            {
+                run.Step(idle);
+                if (run.Tick < 40) continue;
+                foreach (var actor in run.Flowers)
+                {
+                    Assert.That(actor.Position.Y, Is.InRange(240f + actor.Radius, 480f - actor.Radius));
+                    foreach (var other in run.Flowers)
+                    {
+                        if (other == actor) break;
+                        Assert.That(System.Numerics.Vector2.Distance(actor.Position, other.Position),
+                            Is.AtLeast(actor.Radius + other.Radius));
+                    }
+                }
+            }
+            Assert.That(run.Flowers.Count, Is.EqualTo(4));
+        }
+
+        /// <summary>Compare the same single shot after the opening lesson with and without other fire in view.</summary>
+        [Test]
+        public void WingPairsRespectVisiblePressureAndShooterSize()
+        {
+            int normal = CountWings(10, PracticeDifficulty.Normal, 1);
+            Assert.That(normal, Is.GreaterThan(CountWings(1, PracticeDifficulty.Normal, 1)));
+            Assert.That(normal, Is.GreaterThan(CountWings(10, PracticeDifficulty.Easy, 1)));
+            Assert.That(normal, Is.LessThan(CountWings(10, PracticeDifficulty.Hard, 1)));
+            Assert.That(CountWings(10, PracticeDifficulty.Normal, 20), Is.LessThan(20 * normal));
+        }
+
+        /// <summary>Fire identical volleys together and count the optional projectiles after launch.</summary>
+        private static int CountWings(int slot, PracticeDifficulty level, int count)
+        {
+            var waves = Enumerable.Range(0, count).Select(i => new Wave
+            {
+                tick = 3600, id = $"flight-{i}", enemy = "GlassMoth", attack = "aimed",
+                y = 350, startX = 970, firstVolley = 10, lifetime = 200
+            }).ToArray();
+            var run = new GardenEncounter(new GardenStageData { campaignSlot = slot, waves = waves },
+                StageEntry.Starter, level);
+            var idle = new StationaryPilot();
+            while (run.Tick < 3620) run.Step(idle);
+            Assert.That(run.Shots.All(s => s.Emitter == "GlassMoth" && s.SeedRadius == 4), Is.True);
+            return run.Shots.Count(s => s.Pattern == SeedPattern.Wing);
+        }
         /// <summary>Checks that a descending ceiling intercepts fire from both directions.</summary>
         [Test]
         public void PressWallsBlockBoltsAndEnemySeeds()
@@ -363,11 +419,21 @@ namespace SpaceGirl.Tests
                 Assert.That(run.Score, Is.EqualTo(entry.Score));
                 Assert.That(run.Hearts, Is.EqualTo(entry.Hearts));
                 Assert.That(run.Result.ScoreEarned, Is.Zero);
+                var radii = new Dictionary<string, int>();
                 int emptyTicks = 0, longestGap = 0, visibleTicks = 0;
                 int kills = 0, sections = 0, hits = 0, bossKills = 0, phases = 0, fired = 0, bombed = 0;
                 while (run.Tick < 20000 && !run.Cleared && run.Hearts > 0)
                 {
+                    float previousScroll = run.GroundScroll;
                     run.Step(controls);
+                    CheckFlightSpeed(run, previousScroll, stage.title);
+                    foreach (var shot in run.Shots)
+                    {
+                        if (shot.Kind != ShotKind.Seed || shot.BossShot || shot.Emitter == null) continue;
+                        if (radii.TryGetValue(shot.Emitter, out int radius) && radius != shot.SeedRadius)
+                            Assert.Fail($"{shot.Emitter} changed projectile radius in {stage.title}");
+                        radii[shot.Emitter] = shot.SeedRadius;
+                    }
                     if (run.Tick <= boss.tick)
                     {
                         bool visible = run.Flowers.Any(f => f.Position.X >= 0 && f.Position.X <= 1280);
@@ -390,6 +456,7 @@ namespace SpaceGirl.Tests
                         if (evt.Cue == Cue.Bomb) bombed++;
                     }
                 }
+                Assert.That(radii.Values.Distinct().Count(), Is.GreaterThanOrEqualTo(3), stage.title);
                 var stats = run.Result;
                 var arrivals = data.waves.Concat(data.patrols.SelectMany(patrol => patrol.Members()))
                     .Where(wave => wave.tick < boss.tick).ToArray();
@@ -453,7 +520,7 @@ namespace SpaceGirl.Tests
             foreach (var wave in data.waves) wave.prism = false;
             data.rescues = System.Array.Empty<GardenRescueData>();
             var run = new GardenEncounter(data);
-            var controls = new LanePilot(bomb: true, dodge: run, approach: Pilot().Open(stage.stageId));
+            var controls = StarterRoute(stage, true);
             var headliner = data.waves.Single(wave => wave.boss);
             var finale = new BossPilot(run, headliner.enemy);
             while (!run.Cleared && run.Hearts > 0 && run.Tick < 20000) run.Step(run.Tick >= headliner.tick ? finale : controls);
@@ -893,6 +960,38 @@ namespace SpaceGirl.Tests
             var shot = run.Shots.Single(s => s.Kind == ShotKind.Bolt);
             Assert.That(shot.Velocity.X, Is.Positive);
             Assert.That(shot.Velocity.Y, Is.Zero);
+        }
+
+        /// <summary>Measure actual movement after turns, terrain avoidance and formation spacing on the campaign route.</summary>
+        private static void CheckFlightSpeed(GardenEncounter run, float previousScroll, string stage)
+        {
+            float scroll = System.Math.Abs(run.GroundScroll - previousScroll) * GardenTuning.Hz;
+            if (scroll > GardenTuning.ScenerySpeed + .1f)
+                Assert.Fail($"{stage} scenery reached {scroll} px/s at tick {run.Tick}");
+            foreach (Flower actor in run.Flowers)
+            {
+                if (!actor.Mobile || actor.WindingUp || actor.Age == 0) continue;
+                float speed = (actor.Position - actor.PreviousPosition).Length() * GardenTuning.Hz;
+                if (speed <= scroll || speed < GardenTuning.MinimumFlightSpeed - .1f)
+                    Assert.Fail($"{stage} {actor.Wave.id} moved at {speed} px/s at tick {run.Tick}");
+            }
+        }
+
+        /// <summary>Keep the opening school and cucumber bed moving visibly past the closest reef layer.</summary>
+        [Test]
+        public void OceanOpeningOutswimsTheForeground()
+        {
+            var run = new GardenEncounter(Stage("SkyOcean").Load());
+            var idle = new StationaryPilot();
+            while (run.Tick < 180) run.Step(idle);
+            var swimmers = run.Flowers.Where(f => f.Enemy is "Clownfish" or "SunAngelfish" or "SeaCucumber")
+                .ToDictionary(f => f, f => f.Position.X);
+            Assert.That(swimmers.Keys.Select(f => f.Enemy).Distinct().Count(), Is.EqualTo(3));
+            float start = run.GroundScroll;
+            for (int tick = 0; tick < GardenTuning.Hz; tick++) run.Step(idle);
+            float foreground = run.GroundScroll - start;
+            foreach (var (fish, x) in swimmers)
+                Assert.That(x - fish.Position.X - foreground, Is.GreaterThan(100), fish.Enemy);
         }
 
         /// <summary>Checks the moving school leaders shoot and their followers leave room between volleys.</summary>
@@ -1403,31 +1502,13 @@ namespace SpaceGirl.Tests
         private sealed class LanePilot : IFlightInput
         {
             private readonly bool bomb;
-            private readonly GardenEncounter dodge;
-            private readonly IFlightInput approach;
 
-            /// <summary>Configures the normal weapon buttons and an optional approach route and reactive boss dodge.</summary>
-            internal LanePilot(bool bomb, GardenEncounter dodge = null, IFlightInput approach = null)
-            {
-                this.bomb = bomb;
-                this.dodge = dodge;
-                this.approach = approach;
-            }
+            /// <summary>Hold the starting lane with forward fire and optional bombs.</summary>
+            internal LanePilot(bool bomb) => this.bomb = bomb;
 
             /// <inheritdoc/>
-            public FlightCommand ReadTick(int tick)
-            {
-                float y = 0;
-                if (dodge?.Flowers.FirstOrDefault(flower => flower.Boss) is IFlowerView warden)
-                {
-                    float goal = warden.RailLaneY is float lane ? lane + (lane <= 360 ? 35 : -35) : 358;
-                    float distance = goal - dodge.Torso.Y;
-                    if (System.Math.Abs(distance) > 4) y = System.Math.Sign(distance);
-                }
-                else if (approach != null) return approach.ReadTick(tick);
-                return new FlightCommand(new System.Numerics.Vector2(0, y), fire: tick >= 20,
-                    bomb: bomb && tick >= 20);
-            }
+            public FlightCommand ReadTick(int tick) =>
+                new FlightCommand(System.Numerics.Vector2.Zero, fire: tick >= 20, bomb: bomb && tick >= 20);
         }
 
         private sealed class EquippedPilot : IGardenReadout

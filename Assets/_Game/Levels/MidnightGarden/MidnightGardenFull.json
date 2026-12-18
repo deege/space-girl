@@ -167,7 +167,7 @@
     { "id": "canopy-high-watch", "tick": 6150, "enemy": "ThornCrown", "attack": "thorn-fan", "fixedPhase": true, "islandId": "canopy-high", "health": 48, "firstVolley": 110, "repeat": 0, "lifetime": 700 },
     { "id": "step-guard", "tick": 6650, "enemy": "ThornCrown", "attack": "thorn-fan", "islandId": "canopy-step", "firstVolley": 98, "repeat": 0, "lifetime": 680 },
     { "id": "canopy-roots", "tick": 6900, "enemy": "VelvetSnaptrap", "attack": "gap-ring", "y": 625, "speed": 120, "firstVolley": 240, "repeat": 240, "lifetime": 800 },
-    {"id": "solar-bloom", "tick": 6920, "enemy": "SolarBloom", "attack": "solar-fan", "y": 270, "speed": 180, "sway": 30, "firstVolley": 141, "repeat": 133, "lifetime": 720, "health": 294, "holdX": 1040, "phaseTitle": "Solar Bloom · Eclipse", "fixedPhase": true, "midBoss": true},
+    {"id": "solar-bloom", "tick": 6920, "enemy": "SolarBloom", "attack": "solar-fan", "y": 270, "speed": 180, "sway": 30, "firstVolley": 141, "repeat": 133, "lifetime": 720, "health": 420, "minFightTicks": 420, "holdX": 1040, "phaseTitle": "Solar Bloom · Eclipse", "fixedPhase": true, "midBoss": true},
     { "id": "canopy-echo", "tick": 7760, "enemy": "EchoBud", "attack": "echo", "rooted": true, "y": 623, "speed": 150, "firstVolley": 335, "repeat": 0, "lifetime": 680 },
     { "id": "canopy-cross", "tick": 7780, "enemy": "PetalPunk", "attack": "fork", "y": 440, "speed": 160, "sway": 45, "firstVolley": 200, "repeat": 220, "lifetime": 610 },
     { "id": "canopy-flare", "tick": 8420, "enemy": "FlarePod", "attack": "flare-arc", "rooted": true, "fixedPhase": true, "y": 623, "speed": 136, "firstVolley": 94, "repeat": 206, "lifetime": 650 },
@@ -191,6 +191,6 @@
     {"id": "backbeat-12480", "tick": 12480, "enemy": "TapeWasp", "attack": "echo", "fixedPhase": true, "startX": 1100, "y": 145, "speed": 270, "sway": 24, "health": 24, "firstVolley": 60, "lifetime": 330},
     { "id": "clearing-cross", "tick": 12745, "enemy": "PetalPunk", "attack": "lane-shot", "fixedPhase": true, "y": 533, "speed": 181, "sway": 0, "firstVolley": 98, "repeat": 0, "lifetime": 620 },
     { "id": "clearing-power", "tick": 12860, "enemy": "PetalPunk", "attack": "aimed", "y": 246, "speed": 150, "firstVolley": 100, "repeat": 144, "lifetime": 650, "prism": true },
-    {"id": "finale-1", "tick": 13800, "enemy": "SolarEmpress", "attack": "feature", "y": 360, "startX": 1550, "speed": 270, "firstVolley": 152, "repeat": 170, "lifetime": 99999, "boss": true, "holdX": 1030, "health": 1565, "phaseTitle": "High pollen"}
+    {"id": "finale-1", "tick": 13800, "enemy": "SolarEmpress", "attack": "feature", "y": 360, "startX": 1550, "speed": 270, "firstVolley": 152, "repeat": 170, "lifetime": 99999, "boss": true, "holdX": 1030, "health": 1565, "minFightTicks": 960, "phaseTitle": "High pollen"}
   ]
 }

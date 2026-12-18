@@ -181,7 +181,7 @@
     {"id": "backbeat-6240", "tick": 6240, "enemy": "Patrol", "attack": "echo", "fixedPhase": true, "startX": 1100, "y": 145, "speed": 270, "sway": 24, "health": 12, "firstVolley": 60, "lifetime": 330},
     {"id": "brass-elevator-solo-4", "tick": 6360, "enemy": "BoilerTrain", "attack": "fork", "y": 350, "speed": 170, "sway": 0, "firstVolley": 150, "repeat": 180, "lifetime": 710, "prism": true, "prismColor": "Power", "prismLocked": true},
     {"id": "gate-6540", "tick": 6540, "enemy": "Generator", "attack": "gate", "span": 342, "fixedPhase": true, "y": 84, "speed": 200, "health": 60, "lifetime": 520, "prism": true, "prismColor": "StarLance"},
-    {"id": "switchyard-warden", "tick": 6630, "enemy": "SwitchyardWarden", "attack": "rail-salvo", "y": 355, "speed": 155, "sway": 32, "firstVolley": 160, "repeat": 150, "lifetime": 720, "phaseTitle": "Warden railguns armed", "holdX": 1040, "health": 404, "fixedPhase": true, "midBoss": true},
+    {"id": "switchyard-warden", "tick": 6630, "enemy": "SwitchyardWarden", "attack": "rail-salvo", "y": 355, "speed": 155, "sway": 32, "firstVolley": 160, "repeat": 150, "lifetime": 720, "phaseTitle": "Warden railguns armed", "holdX": 1040, "health": 450, "minFightTicks": 450, "fixedPhase": true, "midBoss": true},
     {"id": "brass-elevator-solo-5", "tick": 6630, "enemy": "BassCab", "attack": "comet", "y": 516, "speed": 170, "sway": 65, "firstVolley": 150, "repeat": 180, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": 370, "riseTicks": 120, "health": 36},
     {"id": "brass-elevator-solo-6", "tick": 6900, "enemy": "RailBattery", "attack": "battery-fan", "y": 610, "speed": 125, "sway": 0, "firstVolley": 278, "repeat": 265, "lifetime": 710, "rooted": true},
     {"id": "speaker-stack-guard", "tick": 7160, "enemy": "ArcCoil", "attack": "echo", "fixedPhase": true, "islandId": "speaker-stack", "health": 48, "firstVolley": 117, "repeat": 191, "lifetime": 610, "prism": true, "prismColor": "SpectrumBreak"},
@@ -223,6 +223,6 @@
     {"id": "last-gantry-guard", "tick": 12710, "enemy": "ArcCoil", "attack": "echo", "fixedPhase": true, "islandId": "last-gantry", "health": 48, "firstVolley": 117, "repeat": 191, "lifetime": 610},
     {"id": "rotor-12900", "tick": 12900, "enemy": "Generator", "attack": "rotor", "span": 178, "fixedPhase": true, "y": 490, "speed": 200, "health": 60, "lifetime": 520, "prism": true, "prismColor": "StarLance"},
     {"id": "gold-rush-express-solo-7", "tick": 12930, "enemy": "RailBattery", "attack": "battery-fan", "y": 610, "speed": 125, "sway": 0, "firstVolley": 150, "repeat": 180, "lifetime": 710, "rooted": true},
-    {"id": "finale-2", "tick": 13440, "enemy": "IronMaestro", "attack": "feature", "y": 360, "startX": 1550, "speed": 270, "firstVolley": 152, "repeat": 170, "lifetime": 99999, "boss": true, "holdX": 1030, "health": 1650, "phaseTitle": "Double shift"}
+    {"id": "finale-2", "tick": 13440, "enemy": "IronMaestro", "attack": "feature", "y": 360, "startX": 1550, "speed": 270, "firstVolley": 152, "repeat": 170, "lifetime": 99999, "boss": true, "holdX": 1030, "health": 1650, "minFightTicks": 1050, "phaseTitle": "Double shift"}
   ]
 }

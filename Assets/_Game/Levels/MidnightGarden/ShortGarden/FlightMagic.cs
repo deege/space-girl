@@ -97,7 +97,7 @@ namespace SpaceGirl
         }
 
         /// <summary>Advances only with simulation ticks, interpolating over skipped renders.</summary>
-        internal void Render(int tick, Point torso, float bank, int hurt, float alpha)
+        internal void Render(int tick, Point torso, float bank, int hurt, float alpha, int sinceFire)
         {
             if (lastTick == tick && opacity == alpha) return;
             opacity = alpha;
@@ -109,9 +109,22 @@ namespace SpaceGirl
             vertices.Clear();
             colors.Clear();
             triangles.Clear();
+            var rotation = Quaternion.Euler(0, 0, bank);
+            var aura = album.Heroine == Heroine.GlamRock ? Ink(255, 24, 44) : glow;
+            Star(rotation * new Vector2(0, 12), 61, aura, .65f, 1);
+            Star(rotation * new Vector2(-34, -12), 48, aura, .53f, 1);
+            if (sinceFire >= 0 && sinceFire < 7)
+            {
+                // Keep the flare on the live muzzle while the body banks behind it.
+                var hand = new Vector2(GardenEncounter.HandOffset.X, -GardenEncounter.HandOffset.Y);
+                float strength = 1 - sinceFire / 7f;
+                Star(hand, 19 + 23 * strength, aura, strength, 1);
+                Star(hand, 18 * strength, Color.white, .9f * strength, 1);
+            }
             for (int side = 0; side < 2; side++)
             {
-                Vector2 tip = Quaternion.Euler(0, 0, bank) * Boot(side, phase);
+                Vector2 tip = rotation * Boot(side, phase);
+                Star(tip, 24, aura, .37f, 1);
                 Trace(side, tip, steps, shift);
                 ShapeRibbon(side, tick);
                 Strand(tick, 0, 7, glow, .24f);
@@ -123,6 +136,8 @@ namespace SpaceGirl
             }
             previous = torso;
             lastTick = tick;
+            // Drop the previous flare's triangles before uploading a shorter vertex list.
+            if (vertices.Count < mesh.vertexCount) mesh.Clear();
             mesh.SetVertices(vertices);
             mesh.SetColors(colors);
             mesh.SetTriangles(triangles, 0, false);

@@ -474,6 +474,21 @@ namespace SpaceGirl.Tests
             Assert.That(run.Hearts, Is.EqualTo(3));
         }
 
+        /// <summary>A slow flight must gain ground over a full second without pulling a mounted gun along with it.</summary>
+        [Test]
+        public void SlowFlyerPassesSceneryWhileGunKeepsItsPace()
+        {
+            var flyer = new Wave { id = "flyer", enemy = "TapeWasp", startX = 960, y = 180, speed = 30, lifetime = 120 };
+            var gun = new Wave { id = "gun", enemy = "FlarePod", startX = 960, y = 640, speed = 30, rooted = true, lifetime = 120 };
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { flyer, gun } });
+            var idle = new Route(t => default);
+            while (run.Tick < GardenTuning.Hz) run.Step(idle);
+            float travel = flyer.startX - run.Flowers.Single(f => f.Enemy == flyer.enemy).Position.X;
+            Assert.That(travel, Is.EqualTo(GardenTuning.MinimumFlightSpeed).Within(.01f));
+            Assert.That(travel, Is.GreaterThan(run.GroundScroll));
+            Assert.That(run.Flowers.Single(f => f.Enemy == gun.enemy).Position.X, Is.EqualTo(gun.startX - gun.speed));
+        }
+
         /// <summary>Checks continuous scroll distance and bounded speed changes across authored section markers.</summary>
         [Test]
         public void ParallaxRunsForManyScreensWithoutJumpingAtSectionChanges()
@@ -495,7 +510,7 @@ namespace SpaceGirl.Tests
                 skyPhase = run.SkyPhase;
                 previous = run.MiddleScroll;
             }
-            Assert.That(run.GroundScroll, Is.GreaterThan(1280 * 30));
+            Assert.That(run.GroundScroll, Is.EqualTo(280 * GardenTuning.ScenerySpeed).Within(5));
             Assert.That(run.FarScroll, Is.LessThan(run.MiddleScroll));
             Assert.That(run.MiddleScroll, Is.LessThan(run.GroundScroll));
         }
@@ -605,6 +620,7 @@ namespace SpaceGirl.Tests
             var hits = new List<int>();
             int bossPhase = 0;
             // Full-stick legs in ticks. Positive vertical durations fly down, negative ones fly up.
+            // Extra sidesteps take priority when a wing crosses a longer leg.
             var (advance, legs) = heroine switch
             {
                 Heroine.DiscoQueen => (66, new[]
@@ -613,12 +629,15 @@ namespace SpaceGirl.Tests
                     (2763, -10), (3308, 10), (3341, 34), (3398, -10), (3925, -10), (4015, 10),
                     (4168, 22), (4258, -22), (4735, -10), (4825, 10), (6900, -16), (7480, 16),
                     (7537, 16), (7627, -16), (8695, -10), (8785, 10), (8804, 10), (8894, -10),
-                    (10381, -28), (11048, -10), (11162, 10), (11375, -10), (11465, 10), (12938, -10),
-                    (13028, 10), (13800, 4)
+                    (10341, -28), (11048, -10), (11162, 10), (11375, -10), (11465, 10), (12938, -10),
+                    (13028, 10), (13800, 4),
+                    (3263, -35), (3385, 35), (4599, -12), (4794, 12), (5610, 6), (5862, -6),
+                    (6779, 35), (7031, -35), (7383, 6), (7418, -6), (12341, -12), (12423, 12),
+                    (13797, -3)
                 }),
                 Heroine.SpaceRacer => (41, new[]
                 {
-                    (120, -12), (1203, -10), (1293, 10), (1485, 34), (1839, 16), (1929, -16),
+                    (120, -12), (1203, -10), (1293, 10), (1485, 34), (1845, 16), (1929, -16),
                     (2137, 10), (2227, -10), (2291, -10), (2411, 10), (3672, -16), (3762, 16),
                     (4352, -34), (4604, 16), (4694, -16), (4798, -10), (4888, 10), (5311, 10),
                     (5401, -10), (5963, 22), (6030, 10), (6053, -22), (6190, -10), (6650, 10),
@@ -626,8 +645,11 @@ namespace SpaceGirl.Tests
                     (8051, 10), (8242, -16), (8362, 16), (8703, -10), (8714, 16), (8793, 10),
                     (8804, -16), (8885, 14), (9284, -10), (9374, 10), (9414, 10), (9504, -10),
                     (9637, -14), (10117, -10), (10207, 10), (10741, 10), (10831, -10), (11057, -10),
-                    (11172, 10), (11385, -12), (11475, 10), (11887, -10), (11977, 10), (12111, -10),
-                    (12201, 10), (12912, -16), (13002, 16), (13030, 14), (13800, -12)
+                    (11212, 10), (11385, -12), (11475, 10), (11887, -10), (11977, 10), (12111, -10),
+                    (12201, 10), (12912, -16), (13002, 16), (13030, 14), (13800, -12),
+                    (3663, -6), (3858, 6), (4628, 35), (4880, -35), (5995, 18), (6077, -18),
+                    (7388, 12), (7423, -12), (8869, -35), (8904, 35), (10002, -25), (10037, 25),
+                    (12982, 12), (13017, -12)
                 }),
                 _ => (51, new[]
                 {
@@ -639,8 +661,9 @@ namespace SpaceGirl.Tests
                     (7975, -10), (8065, 10), (8261, 10), (8351, -10), (8711, 22), (8777, -16),
                     (8801, -22), (8867, 16), (9262, 10), (9352, -10), (9413, -10), (9439, 10),
                     (9503, 10), (9559, -10), (10112, -10), (10202, 10), (11036, 10), (11078, 10),
-                    (11126, -10), (11168, -10), (11382, -10), (11472, 10), (11885, -10), (11975, 10),
-                    (12109, -10), (12199, 10), (12944, -10), (13034, 10), (13800, 4)
+                    (11126, -10), (11073, -10), (11382, -10), (11472, 10), (11885, -10), (11975, 10),
+                    (12109, -10), (12199, 10), (12944, -10), (13034, 10), (13800, 4),
+                    (7383, 18), (7465, -18), (8257, 6), (8379, -6), (13190, 6), (13225, -6)
                 })
             };
             // Sidestep each aimed pair, returning once the echo has passed. Longer route changes take priority.

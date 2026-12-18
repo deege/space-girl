@@ -5,13 +5,37 @@ namespace SpaceGirl
 {
     internal sealed partial class GardenEncounter
     {
+        /// <summary>Keep a turn or a wall deflection from cancelling the flight's forward progress.</summary>
+        private void KeepPace(Flower actor)
+        {
+            const float stride = GardenTuning.MinimumFlightSpeed / GardenTuning.Hz;
+            var step = actor.Position - actor.PreviousPosition;
+            if (step.LengthSquared() >= stride * stride) return;
+
+            // Preserve the authored rise or dive. Correcting both axes can cause a wobble on the next tick.
+            float advance = MathF.Sqrt(stride * stride - step.Y * step.Y);
+            var next = new Vector2(actor.PreviousPosition.X - advance, actor.Position.Y);
+            if (Blocked(next, actor.Radius, actor))
+            {
+                float vertical = MathF.Sqrt(stride * stride - step.X * step.X);
+                next = new Vector2(actor.Position.X, actor.PreviousPosition.Y + (step.Y < 0 ? -vertical : vertical));
+                if (Blocked(next, actor.Radius, actor)) next.Y = actor.PreviousPosition.Y + (step.Y < 0 ? vertical : -vertical);
+                if (Blocked(next, actor.Radius, actor)) next = new Vector2(actor.PreviousPosition.X + advance, actor.Position.Y);
+                if (Blocked(next, actor.Radius, actor)) return;
+            }
+            actor.Detour += next - actor.Position;
+            actor.Position = next;
+        }
+
         /// <summary>Resolve solid terrain before contact and firing. Mounted guards keep their own perch.</summary>
         private void ClearTerrain(Flower actor)
         {
+            // Retreating acts can travel far beyond the camera into a future, narrower tunnel.
+            if (actor.Wave.midBoss && actor.Age > actor.Wave.lifetime - 60 && actor.Position.X > 1400) return;
             if (Passage != null && actor.Perch == null)
             {
                 var gap = Passage.Opening(actor.Position.X, Tick, actor.Radius + 13);
-                actor.Position.Y = Math.Clamp(actor.Position.Y, gap.X, gap.Y);
+                if (gap.X <= gap.Y) actor.Position.Y = Math.Clamp(actor.Position.Y, gap.X, gap.Y);
             }
             if (islands.Count == 0 && Course.Count == 0 && fixtures.Count == 0 && actor.Detour == Vector2.Zero &&
                 actor.Links.Length == 0 && Passage == null)
@@ -30,24 +54,45 @@ namespace SpaceGirl
                 point = SpaceConveyorFlight(actor, point);
             if (Blocked(point, radius, actor))
                 point = Outside(point, radius, actor, detour.Y);
+            if (Passage != null && actor != null && !actor.Boss && !actor.Rooted && actor.Machine == null)
+                point = SpaceTunnelFlight(actor, point);
             detour = point - path;
             return point;
         }
 
-        /// <summary>Yield to earlier arrivals at a bend, easing around them before the terrain check.</summary>
-        private Vector2 SpaceConveyorFlight(Flower actor, Vector2 point)
+        /// <summary>Yield to earlier flights after wall deflection. Slide along a rim if it blocks the direct escape.</summary>
+        private Vector2 SpaceTunnelFlight(Flower actor, Vector2 point)
+        {
+            if (FreeLane(actor, point)) return point;
+            // Stagger a blocked row along the wall. Search farther than one step to avoid dead ends.
+            for (int distance = 2; distance <= 300; distance += distance < 6 ? 2 : 6)
+                for (int spoke = 0; spoke < 8; spoke++)
+                {
+                    float angle = spoke * (MathF.PI / 4);
+                    var direction = new Vector2(MathF.Cos(angle), MathF.Sin(angle));
+                    var lane = point + direction * distance;
+                    if (!FreeLane(actor, lane) || Blocked(lane, actor.Radius, actor)) continue;
+                    var step = point + direction * Math.Min(12, distance);
+                    if (!Blocked(step, actor.Radius, actor)) return step;
+                }
+            return point;
+        }
+
+        /// <summary>Reserve earlier actors' solid cores, independent of which wall forced the detour.</summary>
+        private bool FreeLane(Flower actor, Vector2 point)
         {
             foreach (var other in flowers)
             {
                 if (other == actor) break;
-                var offset = point - other.Position;
-                float space = (actor.Radius + other.Radius) * 1.55f;
-                if (offset.LengthSquared() >= space * space) continue;
-                float distance = offset.Length();
-                var direction = distance < 1 ? Vector2.UnitX : offset / distance;
-                point += direction * Math.Min(space - distance, 5);
+                float space = (actor.Radius + other.Radius) * 1.35f;
+                if (Vector2.DistanceSquared(point, other.Position) < space * space) return false;
             }
-            // Round the swept disc before the rotating blade can pin a ship against its hub.
+            return true;
+        }
+
+        /// <summary>Steer conveyor flights around the swept disc before a blade can pin them against its hub.</summary>
+        private Vector2 SpaceConveyorFlight(Flower actor, Vector2 point)
+        {
             foreach (var wheel in islands)
             {
                 if (wheel.Prop != "wheel") continue;
@@ -56,9 +101,6 @@ namespace SpaceGirl
                 if (offset.LengthSquared() < space * space)
                     point = wheel.Position + (offset == Vector2.Zero ? Vector2.UnitX : Vector2.Normalize(offset)) * space;
             }
-            var gap = Passage.Opening(point.X, Tick);
-            float clearance = (actor.Radius + 5) * MathF.Sqrt(2);
-            point.Y = Math.Clamp(point.Y, gap.X + clearance, gap.Y - clearance);
             return point;
         }
 

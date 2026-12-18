@@ -27,6 +27,54 @@ namespace SpaceGirl
             new Color32(223, 111, 255, 255)
         };
 
+        /// <summary>Repeat the act's signature mark in its windup, shot tails and breakup.</summary>
+        private static Fx BossInk(string enemy) => enemy switch
+        {
+            "SolarBloom" or "SolarEmpress" => Fx.Petal,
+            "SwitchyardWarden" or "IronMaestro" => Fx.Groove,
+            "GaleGuppy" or "BaronBellows" => Fx.Ribbon,
+            "Tidekeeper" or "MadameInkwell" => Fx.Lava,
+            "GridConductor" or "Thunderhead" => Fx.Arc,
+            "KingBumper" or "LuckySevens" => Fx.Vinyl,
+            "SpectralProjector" or "ReelMonster" => Fx.Glass,
+            "RocketSkate" or "SaturnAscendant" => Fx.Mirror,
+            "KilnImp" or "LadySol" => Fx.Nova,
+            _ => Fx.PrismChip
+        };
+
+        /// <summary>Contract a rotating crown into the hull, then send a hollow ripple out with the volley.</summary>
+        private void DrawBossRelease(IFlowerView boss, float charge)
+        {
+            float strength = reduceFlashes ? .4f : .85f;
+            if (charge > 0)
+            {
+                int count = boss.Radius < 120 ? 6 : 10;
+                float radius = boss.Radius * (1.65f - .56f * charge);
+                int size = Mathf.RoundToInt(26 + 30 * charge);
+                var ink = BossInk(boss.Enemy);
+                for (int i = 0; i < count; i++)
+                {
+                    float angle = 360f * i / count + boss.Bank * charge * 68;
+                    Layer(ink, boss.Position + BlastDirection(angle) * radius, size, size,
+                        angle, charge * strength, 13);
+                }
+            }
+            if (boss.TicksSinceVolley >= 18) return;
+            float age = boss.TicksSinceVolley / 18f;
+            int span = Mathf.RoundToInt(boss.Radius * (2 + 1.8f * age));
+            Layer(Fx.Aftershock, boss.Position, span, span, age * 50, strength * (1 - age), 13);
+        }
+
+        /// <summary>Place the translucent motif behind the hot core, below all live hit markers.</summary>
+        private void DrawBossTrail(IShotView shot, int tick)
+        {
+            int span = shot.SeedRadius * 4;
+            var tail = shot.Position - shot.Velocity * .068f;
+            float angle = -Mathf.Atan2(shot.Velocity.Y, shot.Velocity.X) * Mathf.Rad2Deg;
+            Layer(BossInk(shot.Emitter), tail, span, span, angle + (reduceFlashes ? 0 : tick * 2),
+                reduceFlashes ? .38f : .72f, 30);
+        }
+
         /// <summary>Keep the bright core on the collision center and the fading dust behind it.</summary>
         private void DrawSaturnShot(IShotView shot)
         {
@@ -182,27 +230,28 @@ namespace SpaceGirl
         private Point finaleCenter;
         private Fx finaleChip;
 
-        /// <summary>Break the hull in three quick hits, then throw a shockwave across the live playfield.</summary>
-        private void ShatterMidBoss(Point center, int tick)
+        /// <summary>Break the hull in five quick hits, then throw a shockwave across the live playfield.</summary>
+        private void ShatterMidBoss(GardenEvent hit, int tick)
         {
+            var center = hit.Position;
             StartShake(tick, 18, 5);
-            Burst(Fx.Ink, center, tick, 17, 305, -40);
-            for (int i = 0; i < 3; i++)
+            Burst(Fx.Ink, center, tick, 17, 355, -40);
+            for (int i = 0; i < 5; i++)
             {
-                var point = center + BlastDirection(35 + i * 120) * 91;
+                var point = center + BlastDirection(35 + i * 144) * 132;
                 int beat = tick + i * 3;
-                Burst(Fx.Pop, point, beat, 18, 218, 70);
-                Scatter(Fx.Gold, point, beat, 6, 147);
+                Burst(Fx.Pop, point, beat, 18, 252, 70);
+                Scatter(BossInk(hit.Enemy), point, beat, 6, 195);
             }
 
             int blast = tick + 9;
             if (!reduceFlashes) Burst(Fx.Flash, center, blast, 7, 285);
-            Burst(Fx.Nova, center, blast, 29, 472, 110);
-            Burst(Fx.Aftershock, center, blast + 1, 34, 620, -60);
+            Burst(Fx.Nova, center, blast, 29, 556, 110);
+            Burst(Fx.Aftershock, center, blast + 1, 34, 752, -60);
             Scatter(Fx.PrismChip, center, blast, 24, 335);
             midBossBlastEnd = tick + GardenTuning.Hz;
             int ring = blast + 5;
-            Burst(Fx.Spectrum, center, ring, midBossBlastEnd - ring, 765, 85);
+            Burst(Fx.Spectrum, center, ring, midBossBlastEnd - ring, 930, 85);
         }
 
         /// <summary>Walk small detonations around the hull before the core breaks and throws off fireworks.</summary>
@@ -210,19 +259,7 @@ namespace SpaceGirl
         {
             finaleStart = tick;
             finaleCenter = hit.Position;
-            finaleChip = hit.Enemy switch
-            {
-                "SolarEmpress" => Fx.Petal,
-                "IronMaestro" => Fx.Groove,
-                "BaronBellows" => Fx.Ribbon,
-                "MadameInkwell" => Fx.Lava,
-                "Thunderhead" => Fx.Arc,
-                "LuckySevens" => Fx.Vinyl,
-                "ReelMonster" => Fx.Glass,
-                "SaturnAscendant" => Fx.Mirror,
-                "LadySol" => Fx.Nova,
-                _ => Fx.PrismChip
-            };
+            finaleChip = BossInk(hit.Enemy);
             StartShake(tick, Detonation, 4);
             for (int i = 0; i < 7; i++)
             {
@@ -234,19 +271,20 @@ namespace SpaceGirl
             }
 
             int blast = tick + Detonation;
-            Burst(Fx.Aftershock, hit.Position, blast, 41, 1090, 48);
-            Burst(Fx.Spectrum, hit.Position, blast + 4, 66, 1530, -78);
+            Burst(Fx.Aftershock, hit.Position, blast, 41, 1350, 48);
+            Burst(Fx.Spectrum, hit.Position, blast + 4, 66, 1980, -78);
             Burst(Fx.Sun, hit.Position, blast + 13, 73, 1180, 64);
             Scatter(Fx.Gold, hit.Position, blast, 26, 478);
             Scatter(finaleChip, hit.Position, blast + 8, 26, 375);
             for (int i = 0; i < 9; i++)
             {
                 // Fan secondary bursts back into the field from the boss's right-hand stage position.
-                var point = hit.Position + BlastDirection(75 + i * 26) * (285 + i % 3 * 117);
+                var point = hit.Position + BlastDirection(102 + i * 19) * (410 + i % 3 * 201);
                 point.Y = Mathf.Clamp(point.Y, 68, 652);
                 int beat = blast + 26 + i * 6;
-                Burst(Fx.Nova, point, beat, 23, 213, 95);
-                Burst(Fx.Pop, point, beat + 2, 29, 296, -68);
+                Burst(Fx.Nova, point, beat, 23, 278, 95);
+                Burst(Fx.Pop, point, beat + 2, 29, 352, -68);
+                Scatter(finaleChip, point, beat, 7, 184);
                 Burst(i % 2 == 0 ? Fx.Glass : Fx.Crackle, point, beat + 6, 36, 384, 47);
             }
         }
@@ -288,7 +326,7 @@ namespace SpaceGirl
             {
                 float t = elapsed / 47f;
                 float fade = strength * (1 - t * t);
-                int span = Mathf.RoundToInt(260 + 702 * Mathf.Sin(t * Mathf.PI * .78f));
+                int span = Mathf.RoundToInt(300 + 884 * Mathf.Sin(t * Mathf.PI * .78f));
                 Layer(Fx.Nova, center, span, span, 130 * t, fade, 14);
                 Layer(Fx.Ink, center, span, span, -64 * t, fade, 15);
                 Layer(Fx.Ink, center, span * 2 / 3, span * 2 / 3, 24 + 95 * t, fade, 16);

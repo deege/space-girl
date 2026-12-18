@@ -41,7 +41,7 @@ namespace SpaceGirl
         {
             if (theme.pinFlywheel && run.CameraTravel is Point cameraCenter)
             {
-                float offset = Mathf.Repeat(cameraCenter.X * Ppu * .56f + 224, 944) - 224;
+                float offset = Mathf.Repeat(run.GroundScroll * .56f + 224, 944) - 224;
                 float y = 651 + Mathf.Clamp(cameraCenter.Y * 2, -20, 20) * .56f;
                 var tint = new Color(1, .81f, .67f, .32f);
                 for (float x = 286 - offset; x < 1470; x += 944)

@@ -346,6 +346,6 @@
     {"id": "VinylVortex-13703", "tick": 13703, "enemy": "VinylVortex", "y": 216, "attack": "pinwheel", "speed": 180, "sway": 42, "swayTicks": 136, "firstVolley": 64, "health": 26, "lifetime": 560},
     {"id": "flash-13800", "tick": 13800, "enemy": "Eclipse", "y": 130, "attack": "echo", "speed": 224, "sway": 49, "swayTicks": 173, "startX": 1260, "firstVolley": 46, "lifetime": 480, "health": 30},
     {"id": "Eclipse-13890", "tick": 13890, "enemy": "Eclipse", "y": 72, "attack": "aimed", "speed": 190, "sway": -49, "swayTicks": 173, "firstVolley": 64, "health": 26, "lifetime": 560, "repeat": 107},
-    {"id": "finale-8", "tick": 14400, "enemy": "SaturnAscendant", "attack": "feature", "y": 360, "startX": 1550, "speed": 270, "firstVolley": 152, "repeat": 170, "lifetime": 99999, "boss": true, "holdX": 1030, "health": 2160, "phaseTitle": "Meteor shower"}
+    {"id": "finale-8", "tick": 14400, "enemy": "SaturnAscendant", "attack": "feature", "y": 360, "startX": 1550, "speed": 270, "firstVolley": 152, "repeat": 170, "lifetime": 99999, "boss": true, "holdX": 1030, "health": 2160, "minFightTicks": 1590, "phaseTitle": "Meteor shower"}
   ]
 }

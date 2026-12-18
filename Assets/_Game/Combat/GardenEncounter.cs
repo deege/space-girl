@@ -8,6 +8,7 @@ namespace SpaceGirl
     internal static class GardenTuning
     {
         internal const int Hz = 60;
+        internal const float ScenerySpeed = 100, MinimumFlightSpeed = 120;
         internal const float VentLiftPerSecond = 268.75f;
         internal const int AlbumSize = 5, GrazeWidth = 16;
         internal const int RailChargeTicks = 48, RailLiveTicks = 12, RailHalfHeight = 11;
@@ -60,7 +61,7 @@ namespace SpaceGirl
         private int lastPrismCycleTick = -1;
         private int pulseStarted = -1, pulseLimit;
         private Vector2 pulseOrigin;
-        private float middleRate, groundStep = 2.5f;
+        private float middleRate, groundStep = GardenTuning.ScenerySpeed / GardenTuning.Hz;
 
         /// <summary>Starts a fresh encounter using the stage seed, spawn schedule, and initial scroll rate.</summary>
         internal GardenEncounter(GardenStageData stage) : this(stage, StageEntry.Starter) { }
@@ -175,11 +176,12 @@ namespace SpaceGirl
             if (Hearts == 0 || Cleared) return;
             var command = input.ReadTick(Tick);
             var previousSection = timeline.Section;
+            var previousCamera = CameraTravel;
             CameraTravel = stage.cameraPath?.PositionAt(Tick);
             timeline.Advance(Tick, this);
             if (timeline.Section != previousSection && timeline.Section != null)
                 CueAt(Cue.Section, Torso, timeline.Section.Title);
-            AdvanceScenery();
+            AdvanceScenery(previousCamera);
             Torso = Vector2.Clamp(Torso + command.Movement * (FlightSpeed / GardenTuning.Hz),
                 new Vector2(64, 33), new Vector2(1237, 686));
             foreach (int start in BubbleVentTicks)
@@ -212,7 +214,7 @@ namespace SpaceGirl
         }
 
         /// <summary>Accumulates visual travel and changes layer speeds gradually across stage markers.</summary>
-        private void AdvanceScenery()
+        private void AdvanceScenery(Vector2? previousCamera)
         {
             float targetRate = Math.Max(.35f, timeline.Section?.LandmarkRate ?? .4f);
             middleRate += Math.Clamp(targetRate - middleRate, -.002f, .002f);
@@ -220,7 +222,15 @@ namespace SpaceGirl
             MiddleScroll += 2.5f * middleRate;
             SkyPhase += (timeline.Section?.SkyRate ?? .02f) / 7f;
 
-            float targetGroundStep = Boss != null ? .35f : 2.5f;
+            // Integrate signed travel so reversals stay continuous. Solid terrain uses the real camera.
+            const float limit = GardenTuning.ScenerySpeed / GardenTuning.Hz;
+            if (previousCamera.HasValue && CameraTravel.HasValue)
+            {
+                float step = (CameraTravel.Value.X - previousCamera.Value.X) * 100;
+                GroundScroll += Math.Clamp(step, -limit, limit);
+                return;
+            }
+            float targetGroundStep = Boss != null ? .35f : limit;
             groundStep += Math.Clamp(targetGroundStep - groundStep, -.04f, .04f);
             GroundScroll += groundStep;
         }
@@ -235,7 +245,7 @@ namespace SpaceGirl
             if (!string.IsNullOrEmpty(wave.islandId))
                 perch = islands.Find(island => island.Data.id == wave.islandId)
                     ?? throw new InvalidOperationException($"Missing island {wave.islandId} for {wave.id}.");
-            var flower = new Flower(wave, phase, VolleyInterval(wave.firstVolley), perch)
+            var flower = new Flower(wave, phase, VolleyInterval(wave.firstVolley), perch, Density)
             {
                 WarningTicks = Difficulty == PracticeDifficulty.Easy ? 42 : Difficulty == PracticeDifficulty.Hard ? 24 : 30
             };
@@ -446,6 +456,7 @@ namespace SpaceGirl
                 if (Course.Count > 0 && !flower.Boss) FlyRacer(flower);
                 if (Pinball && !flower.Boss) MovePinEnemy(flower);
                 ClearTerrain(flower);
+                if (flower.Mobile && !flower.WindingUp) KeepPace(flower);
                 if (flower.Act is BossAct act)
                 {
                     if (!driveIn) act.Advance(flower);
@@ -501,6 +512,7 @@ namespace SpaceGirl
                 {
                     var grate = flower.Position + BossAct.KilnGrate;
                     RicochetVolley(flower, grate);
+                    WingPairs(flower, grate, Vector2.Normalize(aim), 3 + Density);
                     if (flower.Bank < 0)
                     {
                         var target = Torso - grate;
@@ -513,6 +525,7 @@ namespace SpaceGirl
                 {
                     // The first shot in alternating volleys closes the pilot's previous firing lane.
                     if (flower.Bank < 0) Seed(flower, angle, 248 + 6 * stage.campaignSlot);
+                    BossWreath(flower, Vector2.Normalize(aim));
                     int pairs = 2 + Density + flower.Act.Phase;
                     for (int i = 1; i <= pairs; i++)
                     {
@@ -534,7 +547,7 @@ namespace SpaceGirl
                 }
                 else if (flower.Enemy == "Zeppelin") LaunchRacers(flower, 1);
                 else if (flower.Enemy == "Bombardier")
-                    shots.Add(new Shot(ShotKind.Seed, flower.Position, new Vector2(-88, 52), 1, flower.Wave.id)
+                    shots.Add(new Shot(flower, flower.Position, new Vector2(-88, 52))
                         { Pattern = SeedPattern.Sandbag });
                 else if (flower.Enemy == "FlyingCircus") Seed(flower, angle, 268, SeedPattern.Hoop);
                 else if (flower.Enemy == "CloudNine") CueAt(Cue.Warning, flower.Position, flower.Wave.id);
@@ -546,13 +559,13 @@ namespace SpaceGirl
                     {
                         if (lane == 0) continue;
                         var origin = flower.Position + new Vector2(-35, lane * 46 + (flower.InSecondPhase ? flower.Bank * 23 : 0));
-                        shots.Add(new Shot(ShotKind.Seed, origin, new Vector2(-265, 0), 1, flower.Wave.id));
+                        shots.Add(new Shot(flower, origin, new Vector2(-265, 0)));
                     }
                     flower.VolleyCount++;
                 }
                 else if (flower.Attack == "bass-ring") BassRing(flower);
                 else if (flower.Recording is { Count: > 0 } tape)
-                    shots.Add(new Shot(ShotKind.Seed, tape[0], Vector2.Zero, 1, flower.Wave.id) { Playback = tape });
+                    shots.Add(new Shot(flower, tape[0], Vector2.Zero) { Playback = tape });
                 else if (flower.Wave.attack == "tide-wall") TideVolley(flower);
                 else if (flower.Wave.attack == "pearl-fan")
                 {
@@ -599,7 +612,7 @@ namespace SpaceGirl
                 {
                     // Separate in flight without filling the gaps between shark lanes.
                     for (int speed = 215; speed <= 355; speed += 70)
-                        shots.Add(new Shot(ShotKind.Seed, flower.Position, new Vector2(-speed, 0), 1, flower.Wave.id));
+                        shots.Add(new Shot(flower, flower.Position, new Vector2(-speed, 0)));
                 }
                 else if (flower.Wave.attack is "lane-shot" or "lane-change" or "arc-link")
                     shots.Add(new Shot(flower, flower.Position, new Vector2(-285, 0)));
@@ -614,8 +627,8 @@ namespace SpaceGirl
                 {
                     var mouth = flower.Position - new Vector2(12, 36);
                     for (int lane = -1; lane <= 1; lane++)
-                        shots.Add(new Shot(ShotKind.Seed, mouth, new Vector2(-264 + lane * 92, -520), 1,
-                            flower.Wave.id) { Pattern = SeedPattern.Arc, GroundSource = flower.Enemy });
+                        shots.Add(new Shot(flower, mouth, new Vector2(-264 + lane * 92, -520))
+                            { Pattern = SeedPattern.Arc, GroundSource = flower.Enemy });
                 }
                 else if (flower.Wave.attack == "thorn-fan")
                 {
@@ -629,6 +642,7 @@ namespace SpaceGirl
                     Seed(flower, angle + .31f, 205);
                 }
                 else Seed(flower, angle, 245);
+                if (!flower.Boss) AddWings(flower, aim);
                 CueAt(Cue.Volley, flower.Position, flower.Wave.id);
             }
             foreach (var wave in launches)
@@ -755,6 +769,59 @@ namespace SpaceGirl
 
         private int Density => Difficulty == PracticeDifficulty.Easy ? -1 : Difficulty == PracticeDifficulty.Hard ? 1 : 0;
 
+        /// <summary>Frame a light volley with curved wings. Leave space for the original shot and a lane either side.</summary>
+        private void AddWings(Flower flower, Vector2 aim)
+        {
+            int slot = stage.campaignSlot;
+            int elapsed = Tick / GardenTuning.Hz - 20;
+            if (slot < 1 || elapsed < 0 || flower.Rooted || !InPlayfield(flower.Position) || aim.X > -300 ||
+                flower.Attack is not ("lane-shot" or "aim" or "aimed" or "echo" or "rivet" or "fork" or
+                    "pin-pass" or "positive" or "negative" or "ray" or "ripple" or "ricochet")) return;
+
+            // Budget only the optional pairs. Never cut an authored pattern in half or fill a telegraphed gap.
+            int room = (12 + 5 * slot) * (4 + Density) / 4;
+            if (Passage != null) room = room * 2 / 3;
+            foreach (var shot in shots)
+                if (VisibleHostile(shot) && --room < 2) return;
+            int pairs = Math.Min(room / 2, 1 + slot / 3 + Density);
+            // Introduce the extra rows one pair at a time as the opening formations pass.
+            pairs = Math.Min(pairs, 1 + elapsed / 8);
+            WingPairs(flower, flower.Position, Vector2.Normalize(aim), pairs);
+        }
+
+        /// <summary>Fan outward then level off at different speeds, tracing two hooked rows around the launch bearing.</summary>
+        private void WingPairs(Flower flower, Vector2 origin, Vector2 heading, int pairs)
+        {
+            var normal = new Vector2(-heading.Y, heading.X);
+            for (int i = 0; i < pairs; i++)
+            {
+                var drift = heading * (242 - 21 * i);
+                var swing = normal * (158 + 62 * i);
+                for (int side = -1; side <= 1; side += 2)
+                    shots.Add(new Shot(flower, origin, drift + swing * side)
+                        { Pattern = SeedPattern.Wing, WaveDrift = drift, WaveSwing = swing * side });
+            }
+        }
+
+        /// <summary>Roll two hollow rosettes down the shoulders of the aimed fan without sealing its central lane.</summary>
+        private void BossWreath(Flower boss, Vector2 heading)
+        {
+            int petals = (boss.Wave.midBoss ? 4 : 6) + Density + boss.Act.Phase;
+            var across = new Vector2(-heading.Y, heading.X);
+            for (int side = -1; side <= 1; side += 2)
+            {
+                var drift = heading * 195 + across * (side * 44);
+                var origin = boss.Position + across * (side * (boss.Wave.midBoss ? 66 : 112));
+                for (int i = 0; i < petals; i++)
+                {
+                    float angle = 2 * MathF.PI * i / petals + boss.VolleyCount * .42f;
+                    var spoke = heading * MathF.Cos(angle) + across * (side * MathF.Sin(angle));
+                    shots.Add(new Shot(boss, origin, drift + spoke * 74)
+                        { Pattern = SeedPattern.Wing, WaveDrift = drift, WaveSwing = spoke * 74 });
+                }
+            }
+        }
+
         /// <summary>Sends two hollow diamonds past the core. The broken corona doubles their facets and narrows the lane between them.</summary>
         private void DiamondVolley(Flower sun)
         {
@@ -775,7 +842,7 @@ namespace SpaceGirl
                     var offset = new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle));
                     offset /= Math.Abs(offset.X) + Math.Abs(offset.Y);
                     var origin = center + new Vector2(46 * offset.X, 39 * offset.Y);
-                    shots.Add(new Shot(ShotKind.Seed, origin, new Vector2(-265, bank * 7), 1, sun.Wave.id));
+                    shots.Add(new Shot(sun, origin, new Vector2(-265, bank * 7)));
                 }
             }
         }
@@ -851,7 +918,7 @@ namespace SpaceGirl
             {
                 float angle = Math.Sign(disc.Velocity.Y) * .18f + i * .48f / rays;
                 var velocity = new Vector2(-MathF.Cos(angle), MathF.Sin(angle)) * 268;
-                shots.Add(new Shot(ShotKind.Seed, disc.Position, velocity, 1, disc.Source)
+                shots.Add(new Shot(disc, velocity)
                     { Pattern = SeedPattern.Crescent });
             }
             CueAt(Cue.Volley, disc.Position, disc.Source);
@@ -873,10 +940,10 @@ namespace SpaceGirl
             var drift = new Vector2(-128, 0);
             foreach (var point in HeartLobe)
             {
-                shots.Add(new Shot(ShotKind.Seed, heart.Position, drift + point, 1, heart.Source)
+                shots.Add(new Shot(heart, drift + point)
                     { Pattern = SeedPattern.Heart, WaveDrift = drift });
                 if (point.X > 0)
-                    shots.Add(new Shot(ShotKind.Seed, heart.Position, drift + new Vector2(-point.X, point.Y), 1, heart.Source)
+                    shots.Add(new Shot(heart, drift + new Vector2(-point.X, point.Y))
                         { Pattern = SeedPattern.Heart, WaveDrift = drift });
             }
             CueAt(Cue.Volley, heart.Position, heart.Source);
@@ -895,7 +962,7 @@ namespace SpaceGirl
                 for (int i = 0; i < count; i++)
                 {
                     float rise = 292 + 190f * i / (count - 1);
-                    shots.Add(new Shot(ShotKind.Seed, origin, new Vector2(-316, -rise), 1, saturn.Wave.id)
+                    shots.Add(new Shot(saturn, origin, new Vector2(-316, -rise))
                         { Pattern = SeedPattern.Moon });
                 }
             }
@@ -947,7 +1014,7 @@ namespace SpaceGirl
             {
                 double angle = ray * Math.PI / 3 + flower.Age * .012;
                 var radial = new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle));
-                shots.Add(new Shot(ShotKind.Seed, flower.Position, radial * 100 - new Vector2(248, 0), 1, flower.Wave.id)
+                shots.Add(new Shot(flower, flower.Position, radial * 100 - new Vector2(248, 0))
                     { Pattern = SeedPattern.Pinwheel });
             }
         }
@@ -961,8 +1028,7 @@ namespace SpaceGirl
                 var origin = conductor.Position + new Vector2(-55, bank * 49);
                 int width = (conductor.InSecondPhase ? (bank == conductor.Bank ? 3 : 1) : 2) + Density;
                 for (int ray = -width; ray <= width; ray++)
-                    shots.Add(new Shot(ShotKind.Seed, origin, new Vector2(-250, bank * (32 + ray * 36)),
-                        1, conductor.Wave.id));
+                    shots.Add(new Shot(conductor, origin, new Vector2(-250, bank * (32 + ray * 36))));
             }
             if (conductor.InSecondPhase) conductor.VolleyCount++;
         }
@@ -972,7 +1038,7 @@ namespace SpaceGirl
         {
             if (flower.Position.X < 0) return;
             for (int lane = -2; lane <= 2; lane++)
-                shots.Add(new Shot(ShotKind.Seed, flower.Position, new Vector2(-236, lane * 45), 1, flower.Wave.id));
+                shots.Add(new Shot(flower, flower.Position, new Vector2(-236, lane * 45)));
         }
 
         /// <summary>Launches three flares that accelerate into the spaces inside the first fan.</summary>
@@ -981,7 +1047,7 @@ namespace SpaceGirl
             if (flower.Position.X < 0) return;
             int bend = flower.Position.Y < 360 ? 13 : -13;
             for (int lane = -1; lane <= 1; lane++)
-                shots.Add(new Shot(ShotKind.Seed, flower.Position, new Vector2(-144, lane * 27 + bend), 1, flower.Wave.id)
+                shots.Add(new Shot(flower, flower.Position, new Vector2(-144, lane * 27 + bend))
                     { Pattern = SeedPattern.Comet });
         }
 
@@ -996,8 +1062,8 @@ namespace SpaceGirl
                 {
                     if (Math.Abs(y - gap) <= halfGap) continue;
                     float curl = 32 * (float)Math.Cos((y - gap) * Math.PI / 110);
-                    shots.Add(new Shot(ShotKind.Seed, new Vector2(x + curl, y),
-                        new Vector2(-228, 0), 1, bloom.Wave.id));
+                    shots.Add(new Shot(bloom, new Vector2(x + curl, y),
+                        new Vector2(-228, 0)));
                 }
             }
             else
@@ -1011,7 +1077,7 @@ namespace SpaceGirl
                         double angle = petal * Math.PI * 2 / petals + side * bloom.VolleyCount * .29;
                         float radius = bloom.InSecondPhase ? 65 + 18 * (float)Math.Cos(5 * angle) : 60;
                         var drift = new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle)) * radius;
-                        shots.Add(new Shot(ShotKind.Seed, origin, drift - new Vector2(228, 0), 1, bloom.Wave.id)
+                        shots.Add(new Shot(bloom, origin, drift - new Vector2(228, 0))
                         {
                             // Stop the petals spreading before they close the center lane at the left edge.
                             SpreadTicks = 86
@@ -1032,8 +1098,8 @@ namespace SpaceGirl
             for (int y = 24; y < 720; y += 32)
             {
                 if (Math.Abs(y - gapY) <= halfGap) continue;
-                shots.Add(new Shot(ShotKind.Seed, new Vector2(ray.Position.X - 40, y),
-                    new Vector2(-255, current), 1, ray.Wave.id));
+                shots.Add(new Shot(ray, new Vector2(ray.Position.X - 40, y),
+                    new Vector2(-255, current)));
             }
         }
 
@@ -1099,8 +1165,7 @@ namespace SpaceGirl
         private bool HitIsland(Shot shot)
         {
             if (shot.Kind == ShotKind.Groundwave) return false;
-            float radius = shot.Kind == ShotKind.Bomb ? 8 : shot.Kind == ShotKind.Seed ? 6 : 5;
-            if (shot.Emitter != null) radius = shot.SeedRadius;
+            float radius = shot.Kind == ShotKind.Bomb ? 8 : shot.Kind == ShotKind.Seed ? shot.SeedRadius : 5;
             if (Passage != null)
             {
                 var gap = Passage.Opening(shot.Position.X, Tick, radius);
@@ -1208,12 +1273,12 @@ namespace SpaceGirl
         private void Damage(Flower flower, int damage, Vector2? contact = null, PrismKind? prism = null)
         {
             int phase = BossAct.PhaseAt(flower.Health, flower.MaxHealth);
-            int duration = flower.Wave.minFightTicks;
+            int duration = flower.MinFightTicks;
             if (flower.Boss && flower.Age < duration)
             {
                 // Limit cumulative damage across all weapons. Missed shots leave room for later bursts.
                 int floor = flower.MaxHealth - flower.MaxHealth * flower.Age / duration;
-                damage = Math.Min(damage, flower.Health - floor);
+                if (flower.Health >= floor) damage = Math.Min(damage, flower.Health - floor);
             }
             flower.Health -= damage;
             if (flower.Health > 0)

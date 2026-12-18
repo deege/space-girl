@@ -105,6 +105,8 @@ namespace SpaceGirl
         private float shakeStrength;
         private bool reduceFlashes, screenShake;
         private const float Ppu = 100;
+        // Scale both landmark placement and parallax so landmarks keep their original arrival cues.
+        private const float LandmarkDepth = .45f;
         private const int TileWidth = 640, PanoramaHeight = 540, PlayfieldWidth = 1280;
         private readonly Camera camera;
         private readonly Transform world, pilot, routeScenery;
@@ -298,8 +300,8 @@ namespace SpaceGirl
                 AddBand(theme.skyDetails, -4, .09f, -19);
                 AddBand(theme.skyline, 728, .32f, -14);
                 AddBand(theme.foreground, 738, .82f, -2);
-                AddBand(theme.overhead, -24, 1.18f, 1);
-                AddBand(theme.nearEdge, 752, 1.55f, 2);
+                AddBand(theme.overhead, -24, .91f, 1);
+                AddBand(theme.nearEdge, 752, 1, 2);
             }
             if (theme.cameraPath)
                 foreach (var item in theme.cameraPath.landmarks)
@@ -308,8 +310,7 @@ namespace SpaceGirl
                     var mark = Mark(routeScenery, item.sprite.name, item.sprite, Mathf.RoundToInt(item.size.x * Ppu),
                         Mathf.RoundToInt(item.size.y * Ppu), -10 + item.layer, Color.white);
                     mark.color = new Color32(160, 164, 184, 255);
-                    // World-space props stand still while the camera and its combat plane travel past them.
-                    mark.transform.localPosition = item.position + PivotOffset(mark.sprite, item.size);
+                    mark.transform.localPosition = item.position * LandmarkDepth + PivotOffset(mark.sprite, item.size);
                     routeLandmarks.Add(mark);
                 }
             var backdrop = shortArt ? shortArt.night : panoramaPanels.Count > 0 && theme.sky ? theme.sky : theme.landscape;
@@ -401,7 +402,7 @@ namespace SpaceGirl
             {
                 var offset = new Vector3(center.X, center.Y);
                 camera.transform.position = cameraStart + offset;
-                routeScenery.localPosition = -offset;
+                routeScenery.localPosition = -offset * LandmarkDepth;
             }
             else camera.transform.position = cameraStart + Vector3.right * (run.Tick * 4.4f / GardenTuning.Hz);
             UpdateShake(run.Tick);
@@ -419,13 +420,13 @@ namespace SpaceGirl
                 moonMaterial.SetFloat(GardenSeconds, seconds);
                 flowerMaterial.SetFloat(GardenSeconds, seconds);
             }
-            var centerOffset = travel ?? Point.Zero;
+            var centerOffset = new Point(run.GroundScroll / Ppu, travel?.Y ?? 0);
             BeginEffects();
-            ScrollBands(travel.HasValue ? centerOffset.X * Ppu : run.GroundScroll, centerOffset.Y, musicSeconds, run.Tick);
+            ScrollBands(run.GroundScroll, centerOffset.Y, musicSeconds, run.Tick);
             ScrollLayer(farTiles, 560, .18f, centerOffset, travel.HasValue ? null : run.FarScroll);
             ScrollLayer(middleTiles, 600, .48f, centerOffset, travel.HasValue ? null : run.MiddleScroll);
             ScrollPanorama(completePanorama ? PanoramaTravel(run.MiddleScroll, panoramaPanels.Count) : run.MiddleScroll);
-            ScrollLayer(groundTiles, 675, 1, centerOffset, travel.HasValue ? null : run.GroundScroll);
+            ScrollLayer(groundTiles, 675, 1, centerOffset, run.GroundScroll);
             bool showLandmark = !travel.HasValue && section != null && !panoramaSections.Contains(section.Id);
             landmark.gameObject.SetActive(showLandmark);
             if (showLandmark)
@@ -466,6 +467,7 @@ namespace SpaceGirl
             {
                 int remaining = flower.TicksUntilVolley;
                 float tell = Mathf.Clamp01(1 - (float)remaining / flower.WarningTicks);
+                if (flower.Boss) DrawBossRelease(flower, tell);
                 if (flower.Act != null && bossParts[0])
                 {
                     if (theme.solarLight) DrawSolarRings(skyX, flower.Age, flower.Act.Support ? .22f : .67f);
@@ -510,7 +512,7 @@ namespace SpaceGirl
                 {
                     bool broken = flower.InSecondPhase && theme.bossPhaseTwo;
                     mark.sprite = broken ? theme.bossPhaseTwo : sprite ? sprite : square;
-                    if (flower.InSecondPhase && tell > 0) DrawBossCharge(flower, tell);
+                    if (tell > 0) DrawBossCharge(flower, tell);
                     int diameter = flower.Solar ? Mathf.RoundToInt(flower.Radius * 2.25f) : 190;
                     float scale = !flower.Solar && flower.InSecondPhase ? 1.12f : 1;
                     Size(mark, diameter, diameter, scale);
@@ -594,6 +596,11 @@ namespace SpaceGirl
                     DrawSolarShot(shot);
                     continue;
                 }
+                if (shot.Pattern == SeedPattern.Wing)
+                {
+                    DrawWing(shot);
+                    continue;
+                }
                 if (shot.Pattern is SeedPattern.Moon or SeedPattern.Stardust)
                 {
                     DrawSaturnShot(shot);
@@ -617,13 +624,14 @@ namespace SpaceGirl
                     continue;
                 }
                 bool seed = shot.Kind == ShotKind.Seed, bomb = shot.Kind == ShotKind.Bomb;
+                int diameter = seed ? shot.SeedRadius * 2 + 4 : 0;
                 bool wave = shot.Kind == ShotKind.Groundwave, lance = shot.Kind == ShotKind.Lance;
                 bool kittenShot = shot.Kind == ShotKind.KittenBolt;
                 var mark = Actor(shot, seed ? "Seed" : bomb ? "Ground Bomb" : wave ? "Groundwave" :
                     lance ? "Star Lance" : kittenShot ? "Kitten bolt" : "Bolt",
                     seed ? art.Seed(shot.Pattern, theme.electricSpark) : bomb ? art.bomb : art.bolt,
-                    seed ? 14 : bomb ? 16 : wave ? 48 : lance ? 68 : kittenShot ? 13 : 23,
-                    seed ? 14 : bomb ? 12 : wave ? 10 : lance ? 7 : 5, seed ? 32 : 25, Color.white);
+                    seed ? diameter : bomb ? 16 : wave ? 48 : lance ? 68 : kittenShot ? 13 : 23,
+                    seed ? diameter : bomb ? 12 : wave ? 10 : lance ? 7 : 5, seed ? 32 : 25, Color.white);
                 mark.transform.localPosition = At(shot.Position.X, shot.Position.Y);
                 if (shot.Playback != null)
                 {
@@ -633,11 +641,12 @@ namespace SpaceGirl
                 if (shot.Pattern != SeedPattern.Straight)
                 {
                     bool flare = shot.Pattern == SeedPattern.Comet;
-                    Size(mark, flare ? 26 : 21, flare ? 16 : 19);
+                    Size(mark, flare ? diameter * 5 / 3 : diameter + 5, diameter);
                     float angle = -Mathf.Atan2(shot.Velocity.Y, shot.Velocity.X) * Mathf.Rad2Deg;
                     mark.transform.localRotation = Quaternion.Euler(0, 0, angle);
                 }
-                if (!seed) DrawFriendly(mark, shot, run.Tick, run.Power);
+                if (shot.BossShot) DrawBossTrail(shot, run.Tick);
+                else if (!seed) DrawFriendly(mark, shot, run.Tick, run.Power);
                 else if (shot.Pattern is SeedPattern.Sandbag or SeedPattern.Hoop)
                 {
                     bool bag = shot.Pattern == SeedPattern.Sandbag;

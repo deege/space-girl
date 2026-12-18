@@ -10,7 +10,7 @@ namespace SpaceGirl
         internal const int VentRadius = 60, VentTop = 140;
         internal const int SquidStop = 315, SquidLaunch = SquidStop + GardenTuning.Hz;
 
-        /// <summary>Follows the same 150 px/s current as the cucumber beds.</summary>
+        /// <summary>Drifts bubble vents left at 150 pixels per second.</summary>
         internal static float VentX(int age) => 1330 - age * 2.5f;
 
         /// <summary>Open over half a second, hold through the shot, then settle back into the reef.</summary>
@@ -51,6 +51,7 @@ namespace SpaceGirl
         }
         Vector2 IGardenActorView.Position => Position;
         internal Vector2 Position;
+        internal Vector2 PreviousPosition { get; private set; }
         public int Age { get; private set; }
         internal Vector2 Detour;
         internal readonly Vector2[] Links, LinkDetours;
@@ -63,6 +64,14 @@ namespace SpaceGirl
         internal float EchoAngle;
         internal readonly float Phase;
         public bool Rooted => Perch != null || Wave.rooted || Wave.enemy == "VelvetSnaptrap";
+        // Ground targets that crawl or jump still need to pass the foreground.
+        internal bool Mobile => Wave.speed > 0 && Wave.holdX == 0 && !Boss && Machine == null && Perch == null &&
+            (!Rooted || Enemy is "SeaCucumber" or "GraveyardGreaser");
+        internal bool WindingUp =>
+            Enemy == "JetSquid" && Age > ReefPose.SquidStop && Age <= ReefPose.SquidLaunch ||
+            Enemy == "ScreamCrawler" && Age >= HauntedDriveIn.Listen && Age < HauntedDriveIn.Lunge ||
+            Enemy == "PhantomCruiser" && Age < HauntedDriveIn.Charge ||
+            Enemy == "SlingShot" && TicksUntilVolley is > 0 and < 32;
         public BossAct Act { get; internal set; }
         public bool Boss => Wave.boss || Wave.midBoss || Wave.enemy == "SolarBloom";
         public bool Soloist => Wave.soloist;
@@ -85,10 +94,11 @@ namespace SpaceGirl
         public int? SolarGap => Solar && VolleyCount % 2 == 0
             ? 360 + (VolleyCount % 4 == 0 ? -1 : 1) * (InSecondPhase ? 114 : 86) : (int?)null;
         internal int MaxHealth { get; }
+        internal int MinFightTicks { get; }
         private int StartX => Wave.startX > 0 ? Wave.startX : 1330;
 
         /// <summary>Places a flower on its entry lane and initializes health and the first volley from its wave.</summary>
-        internal Flower(Wave wave, float phase, int firstVolley, GardenIsland perch)
+        internal Flower(Wave wave, float phase, int firstVolley, GardenIsland perch, int difficulty = 0)
         {
             Wave = wave;
             if (wave.enemy is "BooCrew" or "PhantomCruiser") SolidIn = HauntedDriveIn.Warning + 1;
@@ -101,6 +111,11 @@ namespace SpaceGirl
             Position = perch?.PlantPosition ?? new Vector2(StartX,
                 wave.y + (wave.riseTicks > 0 ? wave.risePixels : 0));
             MaxHealth = wave.health > 0 ? wave.health : Rooted ? 60 : 24;
+            if (Boss)
+            {
+                MaxHealth += MaxHealth * difficulty / 10;
+                MinFightTicks = wave.minFightTicks + wave.minFightTicks * difficulty / 10;
+            }
             Health = MaxHealth;
             NextVolley = wave.Fires ? firstVolley : int.MaxValue;
             if (Links.Length > 0) Wriggle();
@@ -171,6 +186,7 @@ namespace SpaceGirl
         /// <summary>Advances the flower along its approach and sinusoidal flight path by one tick.</summary>
         internal void Fly(CanyonPassage rink = null, bool conveyor = false)
         {
+            PreviousPosition = Position;
             Position -= Detour;
             Age++;
             if (rink != null && Wave.speed == rink.speed && Wave.swayTicks > 0)
@@ -191,7 +207,8 @@ namespace SpaceGirl
                 if (Enemy == "GardenEel") Position.Y += ReefPose.HeadOffset(this);
                 return;
             }
-            Position.X -= Wave.speed / (float)GardenTuning.Hz;
+            float speed = Mobile && !WindingUp ? Math.Max(Wave.speed, GardenTuning.MinimumFlightSpeed) : Wave.speed;
+            Position.X -= speed / GardenTuning.Hz;
             if (Links.Length > 0)
             {
                 Wriggle();
@@ -371,7 +388,7 @@ namespace SpaceGirl
     }
 
     internal enum ShotKind { Bolt, Bomb, Seed, Groundwave, Lance, KittenBolt }
-    internal enum SeedPattern { Straight, Comet, Wave, Ricochet, Pinwheel, Arc, Spark, Sandbag, Hoop, FilmFrame, FilmSpark, Fang, Stereo, Moon, Stardust, Kiss, Heart, Sunbow, Eclipse, Crescent, SunRain }
+    internal enum SeedPattern { Straight, Comet, Wave, Ricochet, Pinwheel, Arc, Spark, Sandbag, Hoop, FilmFrame, FilmSpark, Fang, Stereo, Moon, Stardust, Kiss, Heart, Sunbow, Eclipse, Crescent, SunRain, Wing }
     internal enum PrismKind { Power, Sunburst, Groundwave, StarLance, SpectrumBreak }
 
     internal sealed class Shot : IShotView
@@ -379,6 +396,8 @@ namespace SpaceGirl
         public ShotKind Kind { get; }
         public SeedPattern Pattern { get; internal set; }
         public string Emitter { get; }
+        private readonly int emitterRadius = 6;
+        public bool BossShot { get; }
         public int SeedRadius => Pattern switch
         {
             SeedPattern.FilmFrame or SeedPattern.Moon => 14,
@@ -387,17 +406,33 @@ namespace SpaceGirl
             SeedPattern.Eclipse => 17,
             SeedPattern.Crescent => 6,
             SeedPattern.SunRain => 10,
-            _ => Emitter switch
-            {
-                "SunSpark" or "SunFreckle" => 4,
-                "LightSail" or "CoronaWisp" or "DawnArrow" => 5,
-                "AuroraFan" or "DiamondRing" or "FluxLoop" or "LadySol" => 7,
-                "MirrorCrown" or "FlareHawk" or "PlasmaDrop" or "SolarLance" => 8,
-                "SunChariot" or "SunLion" or "KilnImp" => 9,
-                "ZenithHammer" or "UmbraMask" => 10,
-                _ => 6
-            }
+            SeedPattern.FilmSpark or SeedPattern.Fang or SeedPattern.Stardust => 6,
+            _ => emitterRadius
         };
+
+        /// <summary>Choose a stable core size once at launch, independent of speed and firing pattern.</summary>
+        private static int RadiusFor(Flower emitter) => emitter.Enemy switch
+        {
+            "TapeWasp" or "ScrapClaw" or "Skydiver" or "NeonTetra" or
+            "TicketMeter" or "ShortCircuit" or "BooCrew" or "Meteorite" or "GlassMoth" => 4,
+            "EchoBud" or "JackBoot" or "FlyingAce" or "Clownfish" or "Sailfish" or
+            "NeonBat" or "TaxiCab" or "SlingShot" or "FlyingSaucer" or "TwinSuns" or "Ziggy" => 5,
+            "VinylFly" or "ForgePod" or "Barnstormer" or "RibbonRay" or "StarPuffer" or
+            "ElectricEel" or "DiscoStar" or "PowerPlug" or "DoubleTrouble" or "PopcornPoltergeist" or
+            "Pulsar" or "Quasar" or "MirrorSpider" => 7,
+            "ThornCrown" or "BoilerTrain" or "BassCab" or "RedBaroness" or "ReefShark" or
+            "Hammerhead" or "MirrorBall" or "Jackpot" or "Usher" or "VinylVortex" or "IceGiant" => 8,
+            "VelvetSnaptrap" or "RailBattery" or "Bombardier" or "FlyingCircus" or "GiantClam" or
+            "BoomBox" or "EightBall" or "BlackHole" or "ShardObelisk" => 9,
+            "SunSpark" or "SunFreckle" => 4,
+            "LightSail" or "CoronaWisp" or "DawnArrow" => 5,
+            "AuroraFan" or "DiamondRing" or "FluxLoop" or "LadySol" => 7,
+            "MirrorCrown" or "FlareHawk" or "PlasmaDrop" or "SolarLance" => 8,
+            "SunChariot" or "SunLion" or "KilnImp" => 9,
+            "ZenithHammer" or "UmbraMask" => 10,
+            _ => emitter.Wave.midBoss ? 9 : emitter.Boss ? 10 : 6
+        };
+
         public string GroundSource { get; internal set; }
         public float TravelTicks { get; private set; }
         public float BurstIn { get; internal set; }
@@ -463,6 +498,8 @@ namespace SpaceGirl
                 Velocity *= 1 + .016f * ticks;
             else if (Pattern is SeedPattern.Wave or SeedPattern.Spark)
                 Velocity = WaveDrift + WaveSwing * (float)Math.Cos(TravelTicks / 21);
+            else if (Pattern == SeedPattern.Wing)
+                Velocity = WaveDrift + WaveSwing * MathF.Cos(Math.Min(TravelTicks, 72) * (MathF.PI / 144));
             else if (Pattern == SeedPattern.Heart && TravelTicks > 90)
                 Velocity = WaveDrift;
             else if (Pattern == SeedPattern.Ricochet && Bounces == 0 &&
@@ -481,7 +518,21 @@ namespace SpaceGirl
 
         /// <summary>Keep the firing type for seed size and art, and the individual wave ID for scoring.</summary>
         internal Shot(Flower emitter, Vector2 position, Vector2 velocity)
-            : this(ShotKind.Seed, position, velocity, 1, emitter.Wave.id) => Emitter = emitter.Enemy;
+            : this(ShotKind.Seed, position, velocity, 1, emitter.Wave.id)
+        {
+            Emitter = emitter.Enemy;
+            BossShot = emitter.Boss;
+            emitterRadius = RadiusFor(emitter);
+        }
+
+        /// <summary>Carry the source through a split even after the firing actor has left the field.</summary>
+        internal Shot(Shot parent, Vector2 velocity)
+            : this(ShotKind.Seed, parent.Position, velocity, 1, parent.Source)
+        {
+            Emitter = parent.Emitter;
+            BossShot = parent.BossShot;
+            emitterRadius = parent.emitterRadius;
+        }
 
         /// <summary>Creates a projectile with its origin, damage, and optional player weapon discharge ID.</summary>
         internal Shot(ShotKind kind, Vector2 position, Vector2 velocity, int damage, string source, int dischargeId = 0)

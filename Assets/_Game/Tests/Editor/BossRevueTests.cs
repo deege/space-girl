@@ -27,6 +27,39 @@ namespace SpaceGirl.Tests
             Assert.That(GardenEncounter.RecoveryTicks(10, PracticeDifficulty.Hard), Is.EqualTo(100));
         }
 
+        /// <summary>Check sustained Power 3 fire against every act without letting a timer outlast a retreat.</summary>
+        [Test]
+        public void FullPowerFightsScaleWithDifficulty()
+        {
+            foreach (string name in Stages)
+            {
+                var stage = AssetDatabase.LoadAssetAtPath<CampaignStage>($"Assets/_Game/Levels/{name}/{name}.asset");
+                int retreat = stage.Load().waves.Single(w => w.midBoss).lifetime - GardenTuning.Hz;
+                foreach (bool mid in new[] { true, false })
+                {
+                    var arena = stage.BossArena(mid);
+                    var wave = arena.waves.Single();
+                    int previousTime = 0, previousHealth = 0;
+                    foreach (PracticeDifficulty difficulty in Enum.GetValues(typeof(PracticeDifficulty)))
+                    {
+                        var run = new GardenEncounter(arena, StageEntry.Practice(3, PrismKind.Power), difficulty);
+                        var pilot = new BossPilot(run, wave.enemy);
+                        run.Step(pilot);
+                        var actor = (Flower)run.Flowers.Single();
+                        Assert.That(actor.MaxHealth, Is.GreaterThan(previousHealth), wave.enemy);
+                        Assert.That(actor.MinFightTicks, Is.GreaterThan(previousTime), wave.enemy);
+                        Assert.That(actor.MinFightTicks, Is.AtLeast((mid ? 6 : 14) * GardenTuning.Hz), wave.enemy);
+                        if (mid) Assert.That(actor.MinFightTicks, Is.LessThan(retreat), wave.enemy);
+                        previousTime = actor.MinFightTicks;
+                        previousHealth = actor.MaxHealth;
+                        while (run.Hearts > 0 && run.BossHealth > 0 && run.Tick < 3600) run.Step(pilot);
+                        Assert.That(run.Result.Level.EnemiesDefeated, Is.EqualTo(1), wave.enemy);
+                        Assert.That(run.Tick, Is.AtLeast(actor.MinFightTicks), wave.enemy);
+                    }
+                }
+            }
+        }
+
         /// <summary>Check the difficulty curve and both score-independent encounters in every slot.</summary>
         [TestCase(PracticeDifficulty.Easy)]
         [TestCase(PracticeDifficulty.Normal)]
@@ -125,6 +158,8 @@ namespace SpaceGirl.Tests
             // Follow the moving edge of Lady Sol’s plasma beam on its open side.
             foreach (var actor in run.Flowers)
             {
+                if (actor.RailLaneY is float lane)
+                    goal.Y = lane + (lane < y ? 38 : -38);
                 if (actor.Enemy != "LadySol") continue;
                 foreach (var part in actor.Act.Parts)
                 {

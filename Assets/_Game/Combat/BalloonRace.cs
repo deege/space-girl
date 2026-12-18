@@ -99,7 +99,8 @@ namespace SpaceGirl
             }
             else if (f.Enemy == "Skydiver")
             {
-                f.Position.Y = age < 60 ? -52 + age * 6 : 308 + (age - 60) * 1.25f;
+                f.Position.Y = age < 60 ? -52 + age * 6 :
+                    308 + (age - 60) * (GardenTuning.MinimumFlightSpeed / GardenTuning.Hz);
                 if (age >= 60) f.Position.X = wave.startX - age * wave.speed / 60f + 66 * MathF.Sin((age - 60) * .06f);
             }
             else if (f.Enemy == "PropellerPunk" && age > 104) f.Position.X -= 7;

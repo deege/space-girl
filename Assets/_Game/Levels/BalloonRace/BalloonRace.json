@@ -185,7 +185,7 @@
     {"id": "Barnstormer-5674", "tick": 5674, "enemy": "Barnstormer", "y": 412, "speed": 289, "sway": 0, "attack": "lane-shot", "health": 14, "firstVolley": 90, "repeat": 0, "lifetime": 720, "startX": 1360, "fixedPhase": true, "risePixels": 52, "riseTicks": 115},
     {"id": "Skydiver-5720", "tick": 5720, "enemy": "Skydiver", "y": 0, "speed": 145, "sway": 0, "attack": "fork", "health": 18, "firstVolley": 102, "repeat": 0, "lifetime": 350, "startX": 901, "fixedPhase": true},
     {"id": "BalloonBandit-5830", "tick": 5830, "enemy": "BalloonBandit", "y": 305, "speed": 168, "sway": 65, "attack": "fork", "health": 22, "firstVolley": 160, "repeat": 170, "lifetime": 720, "startX": 1360, "fixedPhase": true, "prism": true, "prismColor": "StarLance", "prismLocked": false},
-    {"id": "support-3", "tick": 6450, "enemy": "GaleGuppy", "attack": "feature", "y": 360, "speed": 235, "sway": 62, "firstVolley": 126, "repeat": 160, "lifetime": 840, "holdX": 989, "phaseTitle": "Second wind", "midBoss": true, "health": 436},
+    {"id": "support-3", "tick": 6450, "enemy": "GaleGuppy", "attack": "feature", "y": 360, "speed": 235, "sway": 62, "firstVolley": 126, "repeat": 160, "lifetime": 840, "holdX": 989, "phaseTitle": "Second wind", "midBoss": true, "health": 480, "minFightTicks": 480},
     {"id": "BalloonBandit-7310", "tick": 7310, "enemy": "BalloonBandit", "y": 355, "speed": 168, "sway": 65, "attack": "fork", "health": 22, "firstVolley": 160, "repeat": 170, "lifetime": 720, "startX": 1360, "fixedPhase": true, "prism": true, "prismColor": "Power", "prismLocked": false},
     {"id": "FlyingCircus-7470", "tick": 7470, "enemy": "FlyingCircus", "y": 555, "speed": 198, "sway": 0, "attack": "hoop", "health": 28, "firstVolley": 94, "repeat": 108, "lifetime": 720, "startX": 1360, "fixedPhase": true},
     {"id": "CloudNine-7490", "tick": 7490, "enemy": "CloudNine", "y": 119, "speed": 185, "sway": 10, "attack": "strike", "health": 46, "firstVolley": 111, "repeat": 143, "lifetime": 720, "startX": 1360, "fixedPhase": true},
@@ -249,6 +249,6 @@
     {"id": "Pinwheel-12430", "tick": 12430, "enemy": "Pinwheel", "y": 228, "speed": 198, "sway": 0, "attack": "contact", "health": 21, "firstVolley": 105, "repeat": 0, "lifetime": 720, "startX": 1360, "fixedPhase": true},
     {"id": "Barnstormer-12530", "tick": 12530, "enemy": "Barnstormer", "y": 60, "speed": 267, "sway": 105, "attack": "aim", "health": 27, "firstVolley": 138, "repeat": 0, "lifetime": 720, "startX": 1360, "fixedPhase": true},
     {"id": "PropellerPunk-12660", "tick": 12660, "enemy": "PropellerPunk", "y": 232, "speed": 144, "sway": 0, "attack": "contact", "health": 30, "firstVolley": 105, "repeat": 0, "lifetime": 720, "startX": 1360, "fixedPhase": true},
-    {"id": "finale-3", "tick": 13200, "enemy": "BaronBellows", "attack": "feature", "y": 360, "startX": 1550, "speed": 270, "firstVolley": 152, "repeat": 170, "lifetime": 99999, "boss": true, "holdX": 1030, "health": 1735, "phaseTitle": "Headwind"}
+    {"id": "finale-3", "tick": 13200, "enemy": "BaronBellows", "attack": "feature", "y": 360, "startX": 1550, "speed": 270, "firstVolley": 152, "repeat": 170, "lifetime": 99999, "boss": true, "holdX": 1030, "health": 1735, "minFightTicks": 1140, "phaseTitle": "Headwind"}
   ]
 }

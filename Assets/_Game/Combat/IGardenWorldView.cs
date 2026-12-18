@@ -94,6 +94,7 @@ namespace SpaceGirl
         SeedPattern Pattern { get; }
         TapeLoop Playback { get; }
         string Emitter { get; }
+        bool BossShot { get; }
         int SeedRadius { get; }
         string GroundSource { get; }
         float TravelTicks { get; }

@@ -180,7 +180,7 @@
     {"id": "neon-fire-escape-solo-4", "tick": 5544, "enemy": "SwitchDrone", "attack": "echo", "y": 350, "speed": 186, "sway": 0, "firstVolley": 104, "repeat": 168, "lifetime": 710, "prism": true, "prismColor": "Power", "prismLocked": true},
     {"id": "neon-fire-escape-solo-5", "tick": 5740, "enemy": "CoilTurret", "attack": "thorn-fan", "y": 610, "speed": 125, "sway": 0, "firstVolley": 192, "repeat": 0, "lifetime": 710, "rooted": true},
     {"id": "neon-fire-escape-solo-9", "tick": 6524, "enemy": "NeonBat", "attack": "ricochet", "y": 188, "speed": 186, "sway": 91, "firstVolley": 140, "repeat": 168, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": -370, "riseTicks": 112, "health": 48},
-    {"id": "grid-conductor", "tick": 6800, "enemy": "GridConductor", "attack": "split-coil", "y": 350, "speed": 142, "sway": 21, "firstVolley": 110, "repeat": 210, "lifetime": 720, "health": 500, "holdX": 1040, "phaseTitle": "Grid Conductor • both coils live", "fixedPhase": true, "midBoss": true},
+    {"id": "grid-conductor", "tick": 6800, "enemy": "GridConductor", "attack": "split-coil", "y": 350, "speed": 142, "sway": 21, "firstVolley": 110, "repeat": 210, "lifetime": 720, "health": 540, "minFightTicks": 540, "holdX": 1040, "phaseTitle": "Grid Conductor • both coils live", "fixedPhase": true, "midBoss": true},
     {"id": "neon-fire-escape-solo-11", "tick": 6916, "enemy": "NeonBat", "attack": "ricochet", "y": 188, "speed": 186, "sway": 91, "firstVolley": 140, "repeat": 168, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": -370, "riseTicks": 112, "health": 48},
     {"id": "radio-freefall-solo-1", "tick": 7196, "enemy": "CoilTurret", "attack": "thorn-fan", "y": 610, "speed": 125, "sway": 0, "firstVolley": 105, "repeat": 168, "lifetime": 710, "rooted": true},
     {"id": "radio-freefall-solo-2", "tick": 7392, "enemy": "NeonBat", "attack": "ricochet", "y": 188, "speed": 186, "sway": 91, "firstVolley": 140, "repeat": 168, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": -370, "riseTicks": 112, "health": 48},
@@ -210,6 +210,6 @@
     {"id": "midnight-line-solo-11", "tick": 13636, "enemy": "NeonBat", "attack": "ricochet", "y": 516, "speed": 186, "sway": 91, "firstVolley": 140, "repeat": 168, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": 370, "riseTicks": 112, "health": 48},
     {"id": "midnight-line-solo-12", "tick": 13832, "enemy": "NeonBat", "attack": "ricochet", "y": 188, "speed": 186, "sway": 91, "firstVolley": 140, "repeat": 168, "lifetime": 710, "soloist": true, "startX": 1140, "risePixels": -370, "riseTicks": 112, "health": 48},
     {"id": "midnight-line-solo-14", "tick": 14224, "enemy": "CoilTurret", "attack": "gap-ring", "y": 610, "speed": 125, "sway": 0, "firstVolley": 140, "repeat": 168, "lifetime": 710, "rooted": true},
-    {"id": "finale-5", "tick": 14336, "enemy": "Thunderhead", "attack": "feature", "y": 360, "startX": 1550, "speed": 270, "firstVolley": 152, "repeat": 170, "lifetime": 99999, "boss": true, "holdX": 1030, "health": 1905, "phaseTitle": "Grid overload"}
+    {"id": "finale-5", "tick": 14336, "enemy": "Thunderhead", "attack": "feature", "y": 360, "startX": 1550, "speed": 270, "firstVolley": 152, "repeat": 170, "lifetime": 99999, "boss": true, "holdX": 1030, "health": 1905, "minFightTicks": 1320, "phaseTitle": "Grid overload"}
   ]
 }

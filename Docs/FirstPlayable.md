@@ -51,6 +51,12 @@ Open `Assets/_Game/Development/WeaponTest.unity` and press Play. Use the Game vi
 
 ### Combat effects
 
+Across the campaign, mobile enemies travel at least 120 pixels per second on screen, including during dives and turns. The nearest decorative layer scrolls at up to 100 pixels per second. Mounted enemies, attack windups, mid-bosses and bosses keep their scripted motion. Solid terrain follows the stage camera.
+
+Glam Rock glows red, Disco Queen purple and Space Racer blue. A matching flash fades from the muzzle over seven ticks after each shot. The **Reduced flashes** setting dims both effects.
+
+Each regular shooter keeps one projectile core radius, from 4 to 10 pixels. After the first 20 seconds, eligible volleys can send curved pairs around the original shot. One more pair becomes available every eight seconds. The target number of visible hostile shots rises with stage and difficulty and drops by a third in tunnels. Only these extra pairs count against the remaining space. Flyers also spread along tunnel walls when the ceiling or floor pushes them together.
+
 Boot and Weapon Test share the same projectile and hit rendering. The three record sleeves correspond to lightning bolts, spinning mirror diamonds and chrome darts with rainbow exhaust. Kittens fire small four-pointed gold stars. Round seeds, diamonds, comets and ripples remain dangerous even when an explosion overlaps them. Debris, muzzle flashes and fading trails are harmless.
 
 A surviving regular enemy recoils and flashes red for 0.15 seconds. A hit sends two sparks out from the impact, pitches the heroine back around her chest star and flashes both body and firing arm red for 0.25 seconds before the protection blink. The playfield shakes briefly on a hit and more strongly on defeat. Reduced Flashes keeps the reactions, suppresses the red pulses and dims the bursts. Screen Shake is independent.
@@ -100,7 +106,7 @@ Both rates count scheduled arrivals before the boss. Shooters exclude contact-on
 
 The four later stages use editable camera paths. Canyon descends once. The last three stages also climb and double back. Watch for bright platform rims sweeping into the playfield. The record, light beams, and dance floor are decorative. Mid-bosses retreat on a stage-specific timer if they survive. Enemies slide around solid obstacles without taking damage. Guards ride their own platforms.
 
-Before Solar Bloom, 204 shooters and 100 contact-only enemies enter Midnight Garden. On the recorded Garden route, enemies are visible 99% of the time. The longest empty stretch lasts 1.2 seconds.
+Before Solar Bloom, 204 shooters and 100 contact-only enemies enter Midnight Garden. On the recorded Garden route, enemies are visible 98% of the time. The longest empty stretch lasts 1.2 seconds.
 
 Echo Buds and a Thorn Crown guard the three records above the islands. Clear the guard early or let its volley pass before approaching. For the two records below the islands, watch for Petal Punks firing along the lower rim. A second attacker aims across the exit. The cream kitten has an escort behind it, while the mint kitten follows a Petal Punk.
 
@@ -178,7 +184,7 @@ Watch the reef for three signals in open water.
 - Orange Jet Squid stop for one second under rising arrows, then dart straight up. Move sideways before they launch.
 - Purple Volt Urchins mark a lane with yellow dashes for one second. Their blue-white arc is live for the next second. Fly above its tip, wait for it to fade or bomb the urchin.
 
-Look for 117 green Sea Cucumbers in 26 beds of four to six along the coral floor. They hurt on contact and never fire. A single well-placed Ground Bomb can destroy one. Groundwave can sweep the whole bed.
+Look for 117 green Sea Cucumbers in 26 beds of four to six along the coral floor. They bob as they pass the coral at 244 pixels per second. They hurt on contact and never fire. A single well-placed Ground Bomb can destroy one. Groundwave can sweep the whole bed.
 
 After editing the animated enemy drawings, run `python3 ArtSource/SkyOcean/ocean_poses.py` on macOS to rebuild `EnemyPoses.png`. Keep the row order in `SkyOcean.asset` aligned with the exporter. Each row specifies the enemy ID, cycle length in ticks and display size in pixels. The shelf guards use frames 0–6 to open in sync with their volley and reverse those frames to close.
 
@@ -231,7 +237,7 @@ The 48-second *Double Feature* loop runs at 120 BPM. Combat counts 30 ticks per 
 
 Follow the staggered Meteorites through **Stardust Shuffle**. Moon Boots flash two chevrons before changing lanes. Dodge the second shot from Twin Suns on the same line as the first. Black Holes swallow sparks and bounce shots off the rims. Quasars fire pairs of accelerating comets. Vinyl Vortex spins six shots outward. Stay clear of the lit edges of the satellites, meteors and speaker towers. Both ends of a pulsar can hit you.
 
-Rocket Skate enters at 1:50. Its armor limits cumulative damage over the first 15 seconds. Missed shots leave room to catch up with a later burst. The skate starts retreating after 17.5 seconds.
+Rocket Skate enters at 1:50. Its armor limits cumulative damage over the first 15 seconds on Normal. Missed shots leave room to catch up with a later burst. The skate starts retreating after 17.5 seconds.
 
 Follow the illuminated rims through **Cassini Division**. Three long dividers split the track. The wide opening goes below, above and below again. The tight opening is on the opposite side each time. Start moving toward the next diagonal before the divider leaves the screen. The planet rings and the purple rink behind you are scenery.
 
@@ -247,9 +253,9 @@ Watch the yellow dashes along the pressing line. They show the next stroke for o
 
 Kiln Imp arrives at 1:54. His grate launches a flare along the dashed arc. Watch for cracked cinders that bounce once and an aimed shot on alternate volleys. Four burners light up in a new order on each pass, first on the floor and then on the ceiling. Each dashed line marks the full reach of a jet. Slip between the burners or move to the opposite edge. After the fight, follow the gold conveyor rims through the 45° turns. Patrols weave across the moving belt and split around furnace wheels. Both ends of each wheel are hot.
 
-Lady Sol arrives at 4:00. Even at full power, plan for at least 28 seconds of fighting. Slip through the widening spaces in her turning fire rings. When she puckers her lips, watch for a glowing heart. It aims at your lane when she blows the kiss. If it misses, it bursts after 2.25 seconds into a hollow heart of 18 smaller kisses. Slip through the leading gap and plan your exit before the far side reaches you. The two streams of blue darts weave across each other as they fly. Watch for the gold rings closing around two dark suns. Each disc breaks into a fan of crescents, leaving a gap between the fans. Starbursts along the floor or ceiling mark the next diagonal meteor shower. Her paired flares race along the dashed arcs. The white wave runs inside each hot band. Stay between them, then move to the far side of the plasma sweep before it reaches the center. The stage uses *Garden Groove* as a temporary loop. Editable art lives in `ArtSource/SunFactory/`.
+Lady Sol arrives at 4:00. On Normal, plan for at least 28 seconds of fighting even at full power. Slip through the widening spaces in her turning fire rings. When she puckers her lips, watch for a glowing heart. It aims at your lane when she blows the kiss. If it misses, it bursts after 2.25 seconds into a hollow heart of 18 smaller kisses. Slip through the leading gap and plan your exit before the far side reaches you. The two streams of blue darts weave across each other as they fly. Watch for the gold rings closing around two dark suns. Each disc breaks into a fan of crescents, leaving a gap between the fans. Starbursts along the floor or ceiling mark the next diagonal meteor shower. Her paired flares race along the dashed arcs. The white wave runs inside each hot band. Stay between them, then move to the far side of the plasma sweep before it reaches the center. The stage uses *Garden Groove* as a temporary loop. Editable art lives in `ArtSource/SunFactory/`.
 
-### Normal pressure check
+### Normal pressure check before the projectile changes
 
 The seed 1971 campaign replay reached the Factory at Power 3 with three kittens. Starting every ten seconds from 0:00 through 3:40, allow two seconds to reach each combination of X = 130, 220 or 380 and Y = 72, 216, 360, 504 or 648. Hold Fire and Bomb without steering for ten seconds. Exclude entries that took damage on approach, missed the target or still had protection. Measure time to the first hit or forced lane change.
 
@@ -277,6 +283,8 @@ The Cut Door, Mirror Gallery and Blind Iris bring back the five Prism colors bef
 | B | 08 | Saturn’s Roller Disco | Rocket Skate | Saturn Ascendant | Orbiting moons, lunar lobs and stardust fans |
 | B | 09 | The Sun Factory | Kiln Imp | Lady Sol | Flare arcs, furnace jets, molten ricochets, fire rings, kisses and plasma sweeps |
 | B | 10 | Inside the Prism | Corona | The Hollow Sun | A sweeping rainbow fan |
+
+Each boss wave sets health and `minFightTicks`. On Normal, minimum fight times range from 7 to 15 seconds for mid-bosses and 16 to 29.5 seconds for finales. Easy reduces both health and minimum time by 10%. Hard increases both by 10%. The limit applies to cumulative damage, so a burst can make up for earlier misses.
 
 Finales change at two-thirds and one-third health. Each later slot shortens the main gesture cycle by eight ticks. Easy adds 34 ticks to that cycle and Hard removes 34. A volley fires an extra aimed shot on alternating beats. The three difficulty settings also change the spacing, warning time and number of bullets. Protection after a hit tapers from 177 to 150 ticks on Easy, 118 to 100 on Normal and 109 to 100 on Hard. The combat clock runs at 60 ticks per second.
 

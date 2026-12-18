@@ -86,13 +86,13 @@ namespace SpaceGirl
             float age = shot.TravelTicks;
             if (shot.GroundSource == "GiantClam")
             {
-                Size(mark, 22, 22);
+                Size(mark, 28, 28);
                 return;
             }
             bool ring = shot.GroundSource is "VelvetSnaptrap" or "RailBattery";
             if (ring) angle += age * 7;
             mark.transform.localRotation = Quaternion.Euler(0, 0, angle);
-            int size = ring ? 22 : shot.Pattern == SeedPattern.Comet ? 33 : 29;
+            int size = 3 * shot.SeedRadius + (ring ? 0 : 9);
             Size(mark, size, size);
             if (ring || age < 2) return;
             float length = Mathf.Min(age, 7) * shot.Velocity.Length() / GardenTuning.Hz;

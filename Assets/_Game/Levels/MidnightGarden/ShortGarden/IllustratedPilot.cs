@@ -68,7 +68,7 @@ namespace SpaceGirl
             arm.sprite = Album.Arm(tick - fired);
             body.color = arm.color = tint;
             magic.Render(tick, run.Torso, bank + body.transform.parent.localEulerAngles.z,
-                row == Hit ? sinceHit : -1, tint.a * (reduceFlashes ? .5f : 1));
+                row == Hit ? sinceHit : -1, tint.a * (reduceFlashes ? .5f : 1), tick - fired);
         }
 
         /// <summary>Releases the trail mesh owned by the field.</summary>
