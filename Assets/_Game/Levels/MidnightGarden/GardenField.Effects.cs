@@ -386,7 +386,8 @@ namespace SpaceGirl
         /// <summary>Preserve ground launches, recorded paths and special shapes that show how an attack moves.</summary>
         private bool UsesFlightMark(IShotView shot)
         {
-            if (shot.Playback != null || shot.GroundSource != null) return false;
+            if (shot.Playback != null) return false;
+            if (shot.GroundSource != null) return shot.GroundSource == "CoilTurret";
             if (theme.refraction) return true;
             if (shot.Pattern == SeedPattern.Straight) return true;
             return !theme.gardenParts && shot.Pattern is SeedPattern.Comet or SeedPattern.Wave or
