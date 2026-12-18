@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="-200 -200 400 400">
+  <title>Practice LP with chrome highlights</title>
+  <defs>
+    <linearGradient id="gloss" gradientUnits="userSpaceOnUse" x1="-35" y1="-52" x2="35" y2="52">
+      <stop stop-color="#0A0E26"/>
+      <stop offset=".18" stop-color="#202454"/>
+      <stop offset=".39" stop-color="#7684CF"/>
+      <stop offset=".5" stop-color="white"/>
+      <stop offset=".56" stop-color="#CBEEFF"/>
+      <stop offset=".66" stop-color="#576191"/>
+      <stop offset=".8" stop-color="#222C54"/>
+      <stop offset="1" stop-color="#080923"/>
+    </linearGradient>
+    <g id="band" fill="none" stroke="#ACB7FF" stroke-width=".8">
+      <circle r="183"/><circle r="179"/><circle r="175"/><circle r="171"/><circle r="167"/>
+      <circle r="158"/><circle r="154"/><circle r="150"/><circle r="146"/><circle r="142"/>
+      <circle r="133"/><circle r="129"/><circle r="125"/><circle r="121"/><circle r="117"/>
+      <circle r="108"/><circle r="104"/><circle r="100"/><circle r="96"/><circle r="92"/>
+    </g>
+  </defs>
+  <circle r="197" fill="#06091B" stroke="white" stroke-width="4"/>
+  <circle r="190" fill="url(#gloss)" stroke="#555C8A" stroke-width="2"/>
+  <use href="#band" opacity=".83"/>
+  <g fill="none" stroke="#040618" stroke-width="2.4">
+    <circle r="163"/><circle r="138"/><circle r="113"/><circle r="88"/>
+  </g>
+  <circle r="78" fill="#FF1688" stroke="#030615" stroke-width="7"/>
+  <circle r="62" fill="#FFD333" stroke="#051130" stroke-width="4"/>
+  <circle r="40" fill="#FF701B" stroke="white" stroke-width="3"/>
+  <circle r="10" fill="#06091B"/>
+  <path fill="white" d="M158 -117 160 -96 177 -93 160 -91 157 -71 155 -91 138 -94 155 -96Z"/>
+</svg>

@@ -4,6 +4,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.TestTools;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace SpaceGirl.Tests
 {
@@ -69,6 +71,134 @@ namespace SpaceGirl.Tests
             }
         }
 
+        /// <summary>Checks album swaps, live stat rows and both navigation axes on the reused results card.</summary>
+        [UnityTest]
+        public IEnumerator AlbumResultsFollowHeroine()
+        {
+            var menu = canvas.GetComponentInChildren<GardenMenu>();
+            var accuracy = new WeaponAccuracy { fireHits = 466, fireFired = 1607, bombHits = 77, bombsFired = 478 };
+            var stats = new FlightStats(241 * GardenTuning.Hz, 229, 0, 1, accuracy, 29, 1);
+            foreach (var heroine in new[] { Heroine.GlamRock, Heroine.DiscoQueen, Heroine.SpaceRacer })
+            {
+                var stage = new GardenEncounter(new GardenStageData { kittenCap = 3 }, StageEntry.Starter, heroine: heroine);
+                stage.SetPreviewLoadout(3, PrismKind.Sunburst, 2, 1);
+                var result = new StageResult(stage, StageEntry.Starter, stats);
+                menu.Results(result, true, true, "Chrome Canyon", "The Great Balloon Race",
+                    () => { }, null, null, () => { }, "Checkpoint saved", null, PracticeDifficulty.Normal);
+                yield return null;
+                var portrait = canvas.transform.Find("Frame/Menu overlay/Album results/Result portrait");
+                Assert.That(portrait.GetComponent<Image>().sprite.name, Is.EqualTo(heroine.ToString()));
+                Assert.That(Label("levelStats").cachedTextGenerator.lineCount, Is.EqualTo(8));
+                Assert.That(Label("campaignStats").text, Does.Contain("466/1607"));
+                Assert.That(Label("Loadout 4").text, Does.Contain("29"));
+                SaveFrame("Results-" + heroine);
+                yield return Tap(true, Key.None, GamepadButton.DpadRight);
+                var focus = EventSystem.current.currentSelectedGameObject;
+                Assert.That(focus.GetComponentInChildren<Text>().text, Is.EqualTo("Retry Level"));
+                yield return Tap(true, Key.None, GamepadButton.DpadUp);
+                Assert.That(EventSystem.current.currentSelectedGameObject, Is.EqualTo(FirstChoice.gameObject));
+            }
+        }
+
+        /// <summary>Checks that a Practice clear reuses the card without leaving the campaign column visible.</summary>
+        [UnityTest]
+        public IEnumerator AlbumResultsPracticeClear()
+        {
+            var menu = canvas.GetComponentInChildren<GardenMenu>();
+            var stage = new GardenEncounter(new GardenStageData());
+            menu.Results(stage.Result, true, true, "Chrome Canyon", "The Great Balloon Race",
+                () => { }, null, null, () => { }, null, null, PracticeDifficulty.Normal);
+            yield return null;
+            Assert.That(Label("campaignStats").isActiveAndEnabled, Is.True);
+            menu.Results(stage.Result, true, false, "Chrome Canyon", null, null,
+                () => { }, () => { }, null, null, () => { }, PracticeDifficulty.Normal);
+            yield return ViewEndStats("Victory");
+            Assert.That(Label("campaignStats").isActiveAndEnabled, Is.False);
+            Assert.That(Label("kicker").text, Is.EqualTo("PRACTICE CLEAR · NORMAL"));
+            SaveFrame("Practice-layout");
+        }
+
+        /// <summary>Checks longer catalog entries in place of the English labels without replacing the illustration.</summary>
+        [UnityTest]
+        public IEnumerator AlbumResultsFitTranslatedLabels()
+        {
+            var menu = canvas.GetComponentInChildren<GardenMenu>();
+            var english = Resources.Load<TextAsset>("Localization/en").text;
+            const string translated = "results.next\tNächstes Level\nresults.retry\tErneut versuchen\n" +
+                "results.bombAccuracy\tTrefferquote der Bodenbomben\nresults.records\tPlatten {0}/{1}\n" +
+                "results.clear\tLEVEL GESCHAFFT\nresults.stats\tStatistik\nresults.score\tPunkte\nresults.time\tFlugzeit\n" +
+                "results.defeats\tBesiegte Gegner\nresults.hits\tErhaltene Treffer\nresults.rescues\tRettungen\n" +
+                "results.fireAccuracy\tSchussgenauigkeit\nresults.level\tDieses Level\nresults.total\tKampagne gesamt\n" +
+                "results.quit\tSpiel beenden\nmenu.main\tHauptmenü\nresults.destination\tWeiter zu {0}";
+            menu.SetText(new GameText("de", locale => locale == "en" ? english : translated));
+            var stage = new GardenEncounter(new GardenStageData());
+            menu.Layout(1280, 720);
+            menu.Results(stage.Result, true, true, "Der große Ballonwettbewerb", "Chrome Canyon",
+                () => { }, null, null, () => { }, null, null, PracticeDifficulty.Normal);
+            yield return null;
+            SaveFrame("Long-labels", 720);
+            Assert.That(Label("title").font, Is.EqualTo(Resources.Load<Font>("Type/OleoScript-Bold")));
+            Assert.That(Label("Stat 1").font, Is.EqualTo(Resources.Load<Font>("Type/Barlow-ExtraBold")));
+            Assert.That(Label("Stat 7").text, Is.EqualTo("Trefferquote der Bodenbomben"));
+            Assert.That(Label("Stat 7").cachedTextGenerator.lineCount, Is.EqualTo(2));
+            Assert.That(Label("Stat 1").cachedTextGenerator.fontSizeUsedForBestFit, Is.GreaterThanOrEqualTo(21));
+            Assert.That(Label("Loadout 5").text, Is.EqualTo("Platten 0/5"));
+            Assert.That(Label("title").cachedTextGenerator.lineCount, Is.EqualTo(1));
+            foreach (var button in canvas.GetComponentsInChildren<Button>())
+                AssertReadable(button.GetComponentInChildren<Text>());
+            for (int i = 1; i <= 7; i++) AssertReadable(Label("Stat " + i));
+        }
+
+        /// <summary>Check the rendered size and final character, including the second line of a long translation.</summary>
+        private static void AssertReadable(Text label)
+        {
+            var rendered = label.cachedTextGenerator;
+            Assert.That(rendered.fontSizeUsedForBestFit, Is.GreaterThanOrEqualTo(18), label.text);
+            Assert.That(rendered.lineCount, Is.InRange(1, 2), label.text);
+            Assert.That(rendered.characterCountVisible, Is.GreaterThanOrEqualTo(label.text.Length), label.text);
+        }
+
+        /// <summary>Exercise regional faces and combining marks with partial test catalogs in the real scorecard.</summary>
+        [UnityTest]
+        public IEnumerator AlbumResultsUseLocaleFonts()
+        {
+            var menu = canvas.GetComponentInChildren<GardenMenu>();
+            var english = Resources.Load<TextAsset>("Localization/en").text;
+            var stage = new GardenEncounter(new GardenStageData());
+            foreach (var (tag, heading, score, next) in new[]
+            {
+                ("ja", "真夜中の庭園", "スコア", "次のステージ"),
+                ("ko", "한밤의 정원", "점수", "다음 레벨"),
+                ("zh-Hans", "午夜花园", "得分", "下一关"),
+                ("zh-Hant", "午夜花園", "分數", "下一關"),
+                ("th", "สวนยามเที่ยงคืน", "คะแนน", "ด่านถัดไป"),
+                ("el", "Κήπος τα μεσάνυχτα", "Βαθμολογία", "Επόμενο επίπεδο"),
+                ("ru", "Полуночный сад", "Очки", "Далее"),
+                ("uk", "Опівнічний сад", "Очки", "Наступний рівень"),
+                ("bg", "Среднощна градина", "Точки", "Напред"),
+                ("vi", "Khu vườn nửa đêm", "Điểm", "Cấp tiếp theo")
+            })
+            {
+                string rows = $"results.score\t{score}\nresults.next\t{next}";
+                menu.SetText(new GameText(tag, locale => locale == "en" ? english : rows));
+                menu.Results(stage.Result, true, true, heading, "Chrome Canyon", () => { }, null, null,
+                    () => { }, null, null, PracticeDifficulty.Normal);
+                yield return null;
+                SaveFrame("Type-" + tag);
+                Assert.That(Label("Stat 1").text, Is.EqualTo(score));
+                Assert.That(Label("title").font, Is.EqualTo(Label("Stat 1").font), tag);
+                Assert.That(Label("title").font.name, Does.StartWith(tag switch
+                {
+                    "ja" => "NotoSansJP", "ko" => "NotoSansKR", "zh-Hans" => "NotoSansSC", "zh-Hant" => "NotoSansTC",
+                    "th" => "Kanit", "vi" => "Barlow", _ => "NotoSans"
+                }), tag);
+                Assert.That(Label("title").cachedTextGenerator.lineCount, Is.EqualTo(1), tag);
+                foreach (char ch in heading + score + next + "123%")
+                    Assert.That(Label("Stat 1").font.HasCharacter(ch), Is.True, tag + " " + ch);
+                AssertReadable(FirstChoice.GetComponentInChildren<Text>());
+            }
+        }
+
         /// <summary>Checks the longest results heading and checkpoint footer inside the shorter playfield frame.</summary>
         [UnityTest]
         public IEnumerator AlbumResultsFitWidescreen()
@@ -90,12 +220,13 @@ namespace SpaceGirl.Tests
             var heading = Label("title");
             var hint = Label("hint");
             Assert.That(heading.cachedTextGenerator.lineCount, Is.EqualTo(1));
-            Assert.That(hint.text, Does.Contain("Pile Driver"));
+            Assert.That(Label("Loadout 3").text, Does.Contain("Pile Driver"));
+            Assert.That(hint.text, Does.Contain("The Electric City").And.Contain("Checkpoint saved"));
             var frame = heading.rectTransform.parent.parent.parent as RectTransform;
             var corners = new Vector3[4];
             hint.rectTransform.GetWorldCorners(corners);
             Assert.That(frame.InverseTransformPoint(corners[0]).y, Is.GreaterThanOrEqualTo(frame.rect.yMin));
-            SaveFrame("Album-results");
+            SaveFrame("Album-results", 720);
             yield return null;
         }
 
@@ -135,7 +266,7 @@ namespace SpaceGirl.Tests
             yield return Tap(true, Key.None, GamepadButton.South);
             Assert.That(Label("hint").text, Does.Contain("Bass Drop"));
             Assert.That(Label("hint").GetComponentInParent<UnityEngine.UI.Image>().color,
-                Is.EqualTo((Color)RecordCarousel.Navy), "The Practice menu must hide the old attract scene.");
+                Is.EqualTo((Color)RecordCarousel.Ocean), "The Practice menu must hide the old attract scene.");
             SaveFrame("Album-difficulty");
             yield return PadChoose("Easy");
             Assert.That(pose.sprite.name, Does.StartWith("DiscoQueen-"));
@@ -272,6 +403,30 @@ namespace SpaceGirl.Tests
             }
         }
 
+        /// <summary>Keep translated album headings clear of the ribbons and the sleeve at 16:9.</summary>
+        [UnityTest]
+        public IEnumerator RecordCarouselFitsTranslatedHeading()
+        {
+            var menu = canvas.GetComponentInChildren<GardenMenu>();
+            var english = Resources.Load<TextAsset>("Localization/en").text;
+            const string german = "menu.campaign\tKAMPAGNE\nrecord.title\tWähle deine Heldin aus\n" +
+                "record.difficulty\tSchwierigkeitsgrad   {0}\nrecord.play\tAls {0} spielen";
+            menu.SetText(new GameText("de", tag => tag == "en" ? english : german));
+            yield return PadChoose("Play");
+            menu.Layout(1280, 720);
+            yield return null;
+            SaveFrame("Collection-wide", 720);
+            var collection = (RectTransform)canvas.transform.Find("Frame/Record collection");
+            Assert.That(collection.rect.width * collection.localScale.x, Is.EqualTo(1280).Within(.1f));
+            var heading = Label("Record title");
+            Assert.That(heading.text, Is.EqualTo("Wähle deine Heldin aus"));
+            Assert.That(heading.fontSize, Is.GreaterThanOrEqualTo(40));
+            Assert.That(heading.cachedTextGenerator.lineCount, Is.EqualTo(1));
+            Assert.That(heading.preferredWidth, Is.LessThanOrEqualTo(heading.rectTransform.rect.width));
+            AssertReadable(Label("Campaign difficulty"));
+            AssertReadable(Label("Confirm heroine"));
+        }
+
         /// <summary>Checks cancel, wraparound, input isolation, independent firing and retry through Boot.</summary>
         [UnityTest]
         public IEnumerator RecordCarouselSelectsAndRestores()
@@ -279,6 +434,14 @@ namespace SpaceGirl.Tests
             yield return PadChoose("Play");
             yield return Tap(false, Key.LeftArrow, GamepadButton.DpadLeft);
             Assert.That(Label("Confirm heroine").text, Does.EndWith("Space Racer"));
+            Assert.That(Label("Record title").text, Is.EqualTo("Choose your heroine"));
+            yield return new WaitForSecondsRealtime(.3f);
+            var record = canvas.transform.Find("Frame/Record collection");
+            var sleeve = record.Find("Space Racer/Sleeve").GetComponent<RawImage>();
+            Assert.That(sleeve.uvRect.x, Is.EqualTo(2f / 3));
+            Assert.That(sleeve.texture.width, Is.EqualTo(3 * sleeve.texture.height));
+            Assert.That(record.Find("Space Racer").GetComponent<Image>().color, Is.EqualTo((Color)RecordCarousel.Gold));
+            SaveFrame("SpaceRacer-collection");
             yield return Tap(false, Key.Escape, GamepadButton.East);
             Assert.That(FirstChoice.GetComponentInChildren<UnityEngine.UI.Text>().text, Is.EqualTo("Play"));
             yield return PadChoose("Play");

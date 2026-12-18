@@ -56,7 +56,9 @@ menu.controls	[Move] Move     [Fire] Fire     [Ground Bomb] Ground Bomb     [Pri
 
 practice.select	STAGE SELECT
 practice.locked	Play a level in Campaign to unlock it here.
-practice.choose	[submit] Pick an album to replay its level.
+practice.title	Select a Level
+practice.move	Move
+practice.choose	Select
 practice.difficulty	PRACTICE  /  DIFFICULTY
 practice.empty	No Prism charge
 practice.kit	Starting kit   •   {0} hearts   •   Power {1}   •   {2}   •   No kittens\nDifficulty changes how often enemies fire.
@@ -68,6 +70,7 @@ practice.ended	PRACTICE ENDED · {0}
 practice.loadFailed	Previously saved Practice levels could not be loaded.
 practice.saveFailed	A Practice unlock could not be saved for the next launch.
 
+record.title	Choose your heroine
 record.back	Back
 record.play	Play as {0}
 record.GlamRock	Glam Rock
@@ -86,14 +89,26 @@ results.retry	Retry Level
 results.quit	Quit Game
 results.level	This level
 results.total	Campaign total
-results.stats	<b>Stats</b>\nScore\nFlight time\nEnemies defeated\nHits taken\nRescues\nFire accuracy\nGround Bomb accuracy
-results.kit	Power  {0} / 3    •    Hearts  {1} / 3    •    Kittens  {2}    •    Charges  {3}
+results.stats	Stats
+results.score	Score
+results.time	Flight time
+results.defeats	Enemies defeated
+results.hits	Hits taken
+results.rescues	Rescues
+results.fireAccuracy	Fire accuracy
+results.bombAccuracy	Ground Bomb accuracy
+results.power	Power {0}/3
+results.hearts	Hearts {0}/3
+results.kittens	Kittens {0}
+results.charge	{0} ×{1}
+results.grazes	Grazes {0}
+results.records	Records {0}/{1}
 results.legacy	Earlier levels in this save recorded score only.
 results.noAccuracy	Earlier levels in this save did not record weapon accuracy.
 results.destination	Next   {0}
 results.complete	CAMPAIGN CLEAR
 results.clear	LEVEL CLEAR
-results.ended	FLIGHT ENDED
+results.ended	RUN ENDED
 save.incompatible	This checkpoint is incompatible. Play starts a new campaign.
 save.unreadable	Checkpoint unreadable. Play starts a new campaign.
 save.saved	Checkpoint saved • Continue resumes here after quitting.
@@ -110,7 +125,6 @@ results.oneCredit	1CC • ONE-CREDIT CLEAR
 hud.graze	GRAZE +{0}
 notice.record	VINYL {0}/5  +{1}
 notice.album	PERFECT ALBUM  +10,000
-results.vinyl	Grazes  {0}    •    Records  {1} / 5
 hud.hearts	HEARTS
 hud.power	POWER
 hud.kittens	KITTENS
@@ -208,6 +222,7 @@ source.section.clearing	Solar Bloom Clearing
 source.phase.solar-bloom	Solar Bloom · Eclipse
 
 source.stage.chrome-canyon	Chrome Canyon
+source.stage.balloon-race	The Great Balloon Race
 source.boss.chrome-canyon	Switchyard Warden
 source.section.cut	The Chrome Cut
 source.section.viaduct	Copper Viaduct
@@ -223,6 +238,10 @@ source.section.tide	The Tide Line
 source.phase.tidekeeper	Tidekeeper • rising tide
 
 source.stage.electric-city	The Electric City
+source.stage.pinball-paradise	Pinball Paradise
+source.stage.haunted-drive-in	The Haunted Drive-In
+source.stage.saturn-disco	Saturn’s Roller Disco
+source.stage.sun-factory	The Sun Factory
 source.boss.electric-city	Grid Conductor
 source.section.tram	Last Tram Home
 source.section.arcade	Blackout Arcade

@@ -8,17 +8,18 @@ namespace SpaceGirl
     internal sealed class PracticeRecord : MonoBehaviour, ISelectHandler, IDeselectHandler, IPointerEnterHandler
     {
         private const float SlideSeconds = .22f;
-        private RectTransform vinyl;
+        private RectTransform vinyl, jacket;
         private float travel, progress, target;
         private Action<bool> preview;
 
-        /// <summary>Starts the disc just inside the sleeve's top edge.</summary>
-        internal void Initialize(RectTransform disc, float reveal, Action<bool> preview)
+        /// <summary>Practice reveals the disc sideways. The Score Attack strip slides it up.</summary>
+        internal void Initialize(RectTransform disc, float reveal, Action<bool> preview, RectTransform jacket = null)
         {
             this.preview = preview;
             vinyl = disc;
+            this.jacket = jacket;
             travel = reveal + 1;
-            vinyl.anchoredPosition = Vector2.down * travel;
+            Pose(0);
         }
 
         /// <inheritdoc/>
@@ -49,8 +50,21 @@ namespace SpaceGirl
         {
             if (progress == target) return;
             progress = Mathf.MoveTowards(progress, target, Time.unscaledDeltaTime / SlideSeconds);
-            vinyl.anchoredPosition = Vector2.down * Mathf.SmoothStep(travel, 0, progress);
+            Pose(Mathf.SmoothStep(0, 1, progress));
             if (progress == 1) preview(true);
+        }
+
+        /// <summary>Move the sleeve and record within the stationary pointer and navigation target.</summary>
+        private void Pose(float amount)
+        {
+            if (!jacket)
+            {
+                vinyl.anchoredPosition = Vector2.down * (travel * (1 - amount));
+                return;
+            }
+            vinyl.anchoredPosition = Vector2.right * (travel * amount);
+            jacket.anchoredPosition = Vector2.left * (30 * amount);
+            jacket.localRotation = Quaternion.Euler(0, 0, -5 * amount);
         }
     }
 }

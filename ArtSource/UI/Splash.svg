@@ -2,49 +2,49 @@
   <title>Ultraviolet Chrome · Opening record</title>
   <defs>
     <radialGradient id="sky" r="72%">
-      <stop stop-color="#11477c"/>
-      <stop offset="1" stop-color="#041738"/>
+      <stop stop-color="#0B4776"/>
+      <stop offset="1" stop-color="#02274B"/>
     </radialGradient>
     <path id="trail" d="M-100 515 C260 395 2 52 500 -52 M780 852 C1278 748 1020 405 1380 285" fill="none" stroke-width="20"/>
     <path id="spark" d="M0 -16 Q1 -2 15 0 Q1 2 0 16 Q-1 2 -15 0 Q-1 -2 0 -16"/>
-    <g id="shine"><path fill="#FAF0CA" d="M0-27Q1-6 4-5L12-12L6-3L21 0L6 2L12 12L3 5L0 28Q-1 5-4 5L-12 12L-6 3L-21 0L-6-2L-12-12L-3-5Z"/></g>
+    <g id="shine"><path fill="#FFFFFF" d="M0-27Q1-6 4-5L12-12L6-3L21 0L6 2L12 12L3 5L0 28Q-1 5-4 5L-12 12L-6 3L-21 0L-6-2L-12-12L-3-5Z"/></g>
   </defs>
   <rect width="1280" height="800" fill="url(#sky)"/>
   <g id="ribbons">
-    <use xlink:href="#trail" x="-36" stroke="#f95738"/>
-    <use xlink:href="#trail" x="-12" stroke="#ee964b"/>
-    <use xlink:href="#trail" x="12" stroke="#f4d35e"/>
-    <use xlink:href="#trail" x="36" stroke="#faf0ca"/>
+    <use xlink:href="#trail" x="-36" stroke="#FF2474"/>
+    <use xlink:href="#trail" x="-12" stroke="#FF701B"/>
+    <use xlink:href="#trail" x="12" stroke="#FFD333"/>
+    <use xlink:href="#trail" x="36" stroke="#FFFFFF"/>
   </g>
   <g id="planet" transform="translate(139 145) rotate(-20) scale(.86)">
-    <ellipse rx="182" ry="28" fill="none" stroke="#f4d35e" stroke-width="10"/>
-    <circle r="100" fill="#712452" stroke="#faf0ca" stroke-width="3"/>
-    <path fill="#d03669" d="M-76 -62A98 98 0 0 1 76 -62Q0 -38 -76 -62M-94 -27Q0 -1 94 -27L98 -4Q0 22 -98 -4ZM-90 40Q0 65 90 40L77 61Q0 84 -77 61Z"/>
-    <path fill="#ff9560" d="M-62 -76A98 98 0 0 1 62 -76Q0 -61 -62 -76M-87 -45Q0 -20 87 -45L92 -34Q0 -9 -92 -34ZM-76 62Q0 87 76 62L66 72Q0 96 -66 72Z"/>
-    <path d="M-182 0A182 28 0 0 0 182 0" stroke="#faf0ca" stroke-width="12" fill="none"/>
+    <ellipse rx="182" ry="28" fill="none" stroke="#FFD333" stroke-width="10"/>
+    <circle r="100" fill="#B21D60" stroke="#FFFFFF" stroke-width="3"/>
+    <path fill="#FF5D32" d="M-76 -62A98 98 0 0 1 76 -62Q0 -38 -76 -62M-94 -27Q0 -1 94 -27L98 -4Q0 22 -98 -4ZM-90 40Q0 65 90 40L77 61Q0 84 -77 61Z"/>
+    <path fill="#FFFFFF" d="M-62 -76A98 98 0 0 1 62 -76Q0 -61 -62 -76M-87 -45Q0 -20 87 -45L92 -34Q0 -9 -92 -34ZM-76 62Q0 87 76 62L66 72Q0 96 -66 72Z"/>
+    <path d="M-182 0A182 28 0 0 0 182 0" stroke="#FFFFFF" stroke-width="12" fill="none"/>
   </g>
   <g id="encore" transform="translate(1230 675) rotate(-19) scale(.77)">
-    <circle r="243" fill="#0d3b66" stroke="#faf0ca" stroke-width="4"/>
-    <circle r="116" fill="none" stroke="#2d5a7e" stroke-width="2"/>
-    <circle r="125" fill="none" stroke="#20507a" stroke-width="2"/>
-    <circle r="134" fill="none" stroke="#20507a" stroke-width="2"/>
-    <circle r="143" fill="none" stroke="#20507a" stroke-width="2"/>
-    <circle r="152" fill="none" stroke="#2d5a7e" stroke-width="2"/>
-    <circle r="161" fill="none" stroke="#20507a" stroke-width="2"/>
-    <circle r="170" fill="none" stroke="#20507a" stroke-width="2"/>
-    <circle r="179" fill="none" stroke="#20507a" stroke-width="2"/>
-    <circle r="188" fill="none" stroke="#2d5a7e" stroke-width="2"/>
-    <circle r="197" fill="none" stroke="#20507a" stroke-width="2"/>
-    <circle r="206" fill="none" stroke="#20507a" stroke-width="2"/>
-    <circle r="215" fill="none" stroke="#20507a" stroke-width="2"/>
-    <circle r="224" fill="none" stroke="#2d5a7e" stroke-width="2"/>
-    <circle r="105" fill="#f95738" stroke="#0d3b66" stroke-width="6"/>
-    <circle r="92" fill="none" stroke="#ee964b" stroke-width="3"/>
-    <path d="M0.0 -87.0L25.3 -34.8L82.7 -26.9L40.9 13.3L51.1 70.4L0.0 43.0L-51.1 70.4L-40.9 13.3L-82.7 -26.9L-25.3 -34.8Z" fill="#f4d35e"/>
-    <circle r="19" fill="#0d3b66" stroke="#f95738" stroke-width="7"/>
-    <circle r="6" fill="#faf0ca"/>
+    <circle r="243" fill="#071639" stroke="#FFFFFF" stroke-width="4"/>
+    <circle r="116" fill="none" stroke="#E66C3C" stroke-width="2"/>
+    <circle r="125" fill="none" stroke="#98445A" stroke-width="2"/>
+    <circle r="134" fill="none" stroke="#98445A" stroke-width="2"/>
+    <circle r="143" fill="none" stroke="#98445A" stroke-width="2"/>
+    <circle r="152" fill="none" stroke="#E66C3C" stroke-width="2"/>
+    <circle r="161" fill="none" stroke="#98445A" stroke-width="2"/>
+    <circle r="170" fill="none" stroke="#98445A" stroke-width="2"/>
+    <circle r="179" fill="none" stroke="#98445A" stroke-width="2"/>
+    <circle r="188" fill="none" stroke="#E66C3C" stroke-width="2"/>
+    <circle r="197" fill="none" stroke="#98445A" stroke-width="2"/>
+    <circle r="206" fill="none" stroke="#98445A" stroke-width="2"/>
+    <circle r="215" fill="none" stroke="#98445A" stroke-width="2"/>
+    <circle r="224" fill="none" stroke="#E66C3C" stroke-width="2"/>
+    <circle r="105" fill="#FF2474" stroke="#071639" stroke-width="6"/>
+    <circle r="92" fill="none" stroke="#FF701B" stroke-width="3"/>
+    <path d="M0.0 -87.0L25.3 -34.8L82.7 -26.9L40.9 13.3L51.1 70.4L0.0 43.0L-51.1 70.4L-40.9 13.3L-82.7 -26.9L-25.3 -34.8Z" fill="#FFD333"/>
+    <circle r="19" fill="#071639" stroke="#FF2474" stroke-width="7"/>
+    <circle r="6" fill="#FFFFFF"/>
   </g>
-  <g fill="#f4d35e">
+  <g fill="#FFD333">
     <use xlink:href="#spark" transform="translate(320 134) scale(.72)"/>
     <use xlink:href="#spark" transform="translate(555 78) scale(.45)"/>
     <use xlink:href="#spark" transform="translate(1088 190) scale(1.4)"/>
@@ -55,7 +55,7 @@
     <use xlink:href="#spark" transform="translate(929 640) scale(.55)"/>
     <use xlink:href="#spark" transform="translate(1098 480) scale(.62)"/>
   </g>
-  <g fill="#faf0ca">
+  <g fill="#FFFFFF">
     <use xlink:href="#shine" transform="translate(206 275) scale(.78)"/>
     <use xlink:href="#shine" transform="translate(787 123) scale(.8)"/>
     <use xlink:href="#shine" transform="translate(1184 89) scale(.48)"/>

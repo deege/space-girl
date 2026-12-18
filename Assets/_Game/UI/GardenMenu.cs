@@ -80,6 +80,8 @@ namespace SpaceGirl
         [SerializeField] private Text statLabels, levelStats, campaignStats;
         private readonly List<GardenMenuButton> buttons = new();
         private GameText text;
+        private Font displayFont;
+        private Shadow pinkInk, orangeInk;
         private string bossName, midBossName, finaleName;
         private int lastReserve = -1, lastGroove = -1;
         private int lastHealth = -1, lastPower = -1, lastScore = -1, lastKittens = -1, lastCharges = -1;
@@ -95,12 +97,14 @@ namespace SpaceGirl
         /// <summary>Styles the shared HUD and gives menus an opaque backdrop over the attract scene.</summary>
         private void Awake()
         {
-            overlay.color = RecordCarousel.Navy;
-            kicker.color = statLabels.color = RecordCarousel.Sand;
-            title.color = RecordCarousel.Gold;
-            hint.color = levelStats.color = campaignStats.color = RecordCarousel.Cream;
+            overlay.color = RecordCarousel.Ocean;
+            kicker.color = RecordCarousel.Gold;
+            title.color = statLabels.color = RecordCarousel.White;
+            pinkInk = Ink(title, RecordCarousel.Pink, 9);
+            orangeInk = Ink(title, RecordCarousel.Orange, 5);
+            hint.color = levelStats.color = campaignStats.color = RecordCarousel.White;
             foreach (var band in hud.GetComponentsInChildren<Image>(true)) band.color = RecordCarousel.Navy;
-            boss.color = RecordCarousel.Cream;
+            boss.color = RecordCarousel.White;
             BuildHud();
             titleSize = title.fontSize;
             buttonWidth = firstChoice.GetComponent<LayoutElement>().preferredWidth;
@@ -113,11 +117,28 @@ namespace SpaceGirl
             hearts.text = text["hud.hearts"];
             power.text = text["hud.power"];
             kittens.text = text["hud.kittens"];
-            statLabels.text = text["results.stats"];
-            if (!text.HasTranslations) return;
-            var font = Resources.Load<Font>("Localization/Fonts/" + text.Locale);
+            string locale = text.HasTranslations ? text.Locale : "en";
+            var custom = Resources.Load<Font>("Localization/Fonts/" + locale);
+            string face = locale switch
+            {
+                "ja" => "NotoSansJP-Bold",
+                "ko" => "NotoSansKR-Bold",
+                "zh-Hans" => "NotoSansSC-Bold",
+                "zh-Hant" => "NotoSansTC-Bold",
+                "el" or "bg" or "ru" or "uk" => "NotoSans-Bold",
+                "th" => "Kanit-Bold",
+                _ => "Barlow-ExtraBold"
+            };
+            var font = custom ? custom : Resources.Load<Font>("Type/" + face);
+            displayFont = !custom && face == "Barlow-ExtraBold" ? Resources.Load<Font>("Type/OleoScript-Bold") : null;
             if (font)
-                foreach (var label in GetComponentsInChildren<Text>(true)) label.font = font;
+                foreach (var label in GetComponentsInChildren<Text>(true))
+                {
+                    label.font = font;
+                    // The bundled faces already carry their weight.
+                    if (!custom) label.fontStyle &= ~FontStyle.Bold;
+                }
+            if (!text.HasTranslations) return;
             // The other menu choices are cloned from this one after the catalog is applied.
             FitCaption(firstChoice.GetComponentInChildren<Text>(true));
         }
@@ -140,6 +161,8 @@ namespace SpaceGirl
             ScaleHud(hudPercent);
             if (records) records.Fit(frame.sizeDelta.y);
             FitPoster();
+            FitScorecard();
+            FitPractice();
             FitTouch();
         }
 
@@ -224,15 +247,15 @@ namespace SpaceGirl
             Action<CampaignStage, PracticeDifficulty> start,
             Action<Action<Heroine>, Action> choose, Action back, string message)
         {
-            string help = stages.Count == 0 ? text["practice.locked"] : text["practice.choose"];
             Levels(0);
 
             /// <summary>Restores focus to the chosen sleeve when leaving the heroine collection.</summary>
             void Levels(int focus)
             {
-                Show(text["practice.select"], text["menu.practice"], message == null ? help : message + "\n" + help,
+                string help = stages.Count == 0 ? text["practice.locked"] : "";
+                Show(text.Upper(text["menu.practice"]), text["practice.title"], message == null ? help : message + "\n" + help,
                     back, new[] { (text["menu.back"], back) }, settings: true);
-                if (stages.Count > 0) ShowAlbums(stages, vinyl, preview, focus, Records, back);
+                if (stages.Count > 0) ShowAlbums(stages, vinyl, preview, focus, Records, back, grid: true);
             }
 
             /// <summary>Keeps the stage fixed while changing heroine or difficulty.</summary>
@@ -262,6 +285,7 @@ namespace SpaceGirl
             Show(stageLabel.text, text["menu.paused"], text["menu.controls"], resume,
                 new (string, Action)[] { (text["menu.resume"], resume), (text[challenge ? "challenge.restart" : "menu.retry"], retry), (text["menu.main"], mainMenu),
                     (text["menu.settings"], () => Settings(() => Pause(resume, retry, mainMenu, challenge))) });
+            ShowIntermission();
             settingsButton = buttons[3].gameObject;
         }
 
@@ -299,27 +323,33 @@ namespace SpaceGirl
             levelStats.text = FormatStats(text["results.level"], result.ScoreEarned, result.Level);
             campaignStats.gameObject.SetActive(campaign);
             if (campaign) campaignStats.text = FormatStats(text["results.total"], kit.Score, kit.History);
-            string details = text.Format("results.kit", kit.Power, kit.Hearts, kit.Kittens, kit.Charges);
-            if (kit.ChargeKind.HasValue) details += "  ·  " + text.FromSource(HeroineArsenal.Name(kit.Heroine, kit.ChargeKind.Value));
-            details += "\n" + text.Format("results.vinyl", result.Level.Grazes, result.Level.RecordsCollected);
-            if (result.Level.RecordsCollected == GardenTuning.AlbumSize) details += "   " + text["notice.album"];
-            if (campaign && !kit.History.HasValue) details += "\n" + text["results.legacy"];
-            else if (campaign && kit.History?.Accuracy == null) details += "\n" + text["results.noAccuracy"];
-            if (next != null) details += "\n" + text.Format("results.destination", text.FromSource(destination));
-            if (saveMessage != null) details += "\n" + saveMessage;
+            var notes = new List<string>();
+            if (next != null) notes.Add(text.Format("results.destination", text.FromSource(destination)));
+            if (saveMessage != null) notes.Add(saveMessage);
+            if (result.Level.RecordsCollected == GardenTuning.AlbumSize) notes.Add(text["notice.album"]);
+            if (campaign && !kit.History.HasValue) notes.Add(text["results.legacy"]);
+            else if (campaign && kit.History?.Accuracy == null) notes.Add(text["results.noAccuracy"]);
+            string details = notes.Count == 0 ? text["menu.select"] : string.Join("    •    ", notes);
             string outcome = cleared ? (campaign && next == null ? text["results.complete"] : text["results.clear"]) : text["results.ended"];
             if (practice != null)
                 outcome = text.Format(cleared ? "practice.clear" : "practice.ended", text.Upper(text["practice." + difficulty]));
-            Action viewStats = () => Show(outcome, text.FromSource(stageTitle), details, mainMenu, options, showStats: true);
-            if (!cleared || next != null) viewStats();
+
+            /// <summary>Present the frozen totals immediately or after the finale confirmation.</summary>
+            void ViewStats()
+            {
+                Show(outcome, text.FromSource(stageTitle), details, mainMenu, options, showStats: true);
+                ShowScorecard(result, cleared, options.Count);
+            }
+
+            if (!cleared || next != null) ViewStats();
             else Show(stageLabel.text, text["results.victory"], text["menu.select"],
-                viewStats, new[] { (text["results.viewStats"], viewStats) });
+                ViewStats, new (string, Action)[] { (text["results.viewStats"], ViewStats) });
         }
 
         /// <summary>Formats one comparison column. Older checkpoints have only a cumulative score.</summary>
         private static string FormatStats(string heading, int points, FlightStats? counts)
         {
-            string firstRows = $"<b>{heading}</b>\n{points:N0}";
+            string firstRows = $"{heading}\n<color=#FFD333>{points:N0}</color>";
             if (counts is not FlightStats stats) return firstRows + "\n—\n—\n—\n—\n—\n—";
             long seconds = stats.Ticks / GardenTuning.Hz;
             string shots = stats.Accuracy is WeaponAccuracy accuracy
@@ -335,6 +365,8 @@ namespace SpaceGirl
         private void Show(string eyebrow, string heading, string help, Action cancel,
             IReadOnlyList<(string text, Action action)> options, bool showStats = false, bool settings = false, int focus = 0, bool main = false)
         {
+            HideScorecard();
+            HidePractice();
             if (albumRow)
             {
                 albumRow.SetActive(false);
@@ -349,12 +381,14 @@ namespace SpaceGirl
             hud.SetActive(false);
             ShowTouch(false);
             kicker.text = eyebrow;
-            title.fontSize = settings ? settingsTitleSize : titleSize;
+            title.font = HeadingFont(heading);
+            // Shorter shadows leave the inner strokes of dense glyphs open.
+            pinkInk.effectDistance = Vector2.down * (title.font == displayFont ? 9 : 4);
+            orangeInk.effectDistance = Vector2.down * (title.font == displayFont ? 5 : 2);
+            title.fontStyle = FontStyle.Normal;
             title.text = heading;
             // Leave space for the record border and keep lengthy stage names to one line at 16:9.
-            const float headingWidth = 790;
-            if ((showStats || text.HasTranslations) && title.preferredWidth > headingWidth)
-                title.fontSize = Mathf.FloorToInt(title.fontSize * headingWidth / title.preferredWidth);
+            if (!showStats) FitLine(title, settings ? settingsTitleSize : titleSize, 790);
 
             if (buttons.Count == 0) buttons.Add(firstChoice);
             if (!main) ShowPoster(false);
@@ -382,6 +416,7 @@ namespace SpaceGirl
         public void SetStage(string stageName, string bossTitle, string midBossTitle = null)
         {
             stageLabel.text = text.Upper(stageName);
+            FitLine(stageLabel, 24, 308);
             bossName = finaleName = text.Upper(text.FromSource(bossTitle));
             midBossName = text.Upper(text.FromSource(midBossTitle ?? bossTitle));
         }
@@ -390,7 +425,7 @@ namespace SpaceGirl
         public void ChooseRecord(ShortGardenArt art, FlightCels[] albums, Action<FlightCels> start, Action back, Action<PracticeDifficulty> level = null)
         {
             overlay.gameObject.SetActive(false);
-            if (!records) records = RecordCarousel.Create(frame, art, title.font, text);
+            if (!records) records = RecordCarousel.Create(frame, art, hint.font, HeadingFont(text["record.title"]), text);
             records.SetPrompts(prompts);
             records.Fit(frame.sizeDelta.y);
             records.Open(albums, start, back, level);
@@ -405,6 +440,7 @@ namespace SpaceGirl
             lastCharges = -1;
             grazeUntil = 0;
             grazeAward.text = "";
+            topRight.enabled = true;
             navigation.SetSelectedGameObject(null);
             overlay.gameObject.SetActive(false);
             hud.SetActive(true);
@@ -435,10 +471,10 @@ namespace SpaceGirl
                 var label = new GameObject("Instruction", typeof(Text)).GetComponent<Text>();
                 label.rectTransform.SetParent(rect, false);
                 label.rectTransform.sizeDelta = new Vector2(772, 60);
-                label.font = title.font;
+                label.font = hint.font;
                 label.fontSize = 21;
                 label.alignment = TextAnchor.MiddleLeft;
-                label.color = RecordCarousel.Cream;
+                label.color = RecordCarousel.White;
                 label.raycastTarget = false;
                 lessonPrompts = label.gameObject.AddComponent<ControlPrompts>();
                 lessonPrompts.Initialize(label, controls, prompts);
@@ -460,6 +496,7 @@ namespace SpaceGirl
             {
                 grazeUntil = 0;
                 grazeAward.text = "";
+                topRight.enabled = true;
             }
             if (lastReserve != state.Reserve)
             {
@@ -483,7 +520,7 @@ namespace SpaceGirl
             {
                 lastGroove = state.Groove;
                 string caption = lastGroove == 0 ? text["hud.score"] : text.Format("hud.groove", state.Multiplier);
-                score.text = $"<size=15><color=#F4D35E>{caption}</color></size>  {state.Score:000000}";
+                score.text = $"<size=17><color=#FFD333>{caption}</color></size>  {state.Score:000000}";
                 grooveFill.rectTransform.sizeDelta = new Vector2(198f * lastGroove / GrooveScoring.Maximum, 3);
             }
             lastHealth = state.Hearts;
@@ -516,6 +553,7 @@ namespace SpaceGirl
                 case Cue.PrismCycle: Notify(text.Format("notice.cycle", effect)); break;
                 case Cue.PrismRelease: Notify(text.Format("notice.release", effect)); break;
                 case Cue.Graze when state is IGardenRun flight:
+                    topRight.enabled = false;
                     grazeUntil = flight.World.Tick + 54;
                     grazeAward.text = text.Format("hud.graze", evt.ScoreAwarded);
                     break;

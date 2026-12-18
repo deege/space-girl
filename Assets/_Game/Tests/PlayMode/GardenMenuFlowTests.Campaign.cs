@@ -680,7 +680,8 @@ namespace SpaceGirl.Tests
                     }
                     if (!foundry.HasValue && tick >= 3510) { foundry = center; SaveFrame("foundry"); }
                     var warden = game.transform.Find("Midnight Garden/SwitchyardWarden");
-                    if (!arena.HasValue && tick >= 13440) arena = center;
+                    // FlightTick is the next input tick. The camera shows the last completed sample.
+                    if (!arena.HasValue && tick - 1 >= 13440) arena = center;
                     if (arena.HasValue) Assert.That(center, Is.EqualTo(arena.Value), "Camera drifted during the finale.");
                     if (warden && rail.enabled && rail.color != Color.white)
                     {
@@ -745,28 +746,28 @@ namespace SpaceGirl.Tests
         }
 
         /// <summary>Saves a rendered test-player frame for visual review of the campaign flow.</summary>
-        private static (int width, int height) SaveFrame(string name)
+        private static (int width, int height) SaveFrame(string name, int height = 800)
         {
-            if (Application.isEditor) return default;
-            string directory = System.Environment.GetEnvironmentVariable("SPACE_GIRL_PLAYTEST_CAPTURES") ??
-                Path.Combine(Application.temporaryCachePath, "CampaignGamepad");
+            string directory = System.Environment.GetEnvironmentVariable("SPACE_GIRL_PLAYTEST_CAPTURES");
+            if (Application.isEditor && (!Application.isBatchMode || string.IsNullOrEmpty(directory))) return default;
+            directory ??= Path.Combine(Application.temporaryCachePath, "CampaignGamepad");
             Directory.CreateDirectory(directory);
             string path = Path.Combine(directory, name + ".png");
             var pixels = (Screen.width, Screen.height);
-            if (Application.isBatchMode) pixels = CaptureOffscreen(path);
+            if (Application.isBatchMode) pixels = CaptureOffscreen(path, height);
             else ScreenCapture.CaptureScreenshot(path);
             TestContext.WriteLine($"Captured {path}");
             return pixels;
         }
 
         /// <summary>Renders Boot and its overlay into a texture when the player has no display surface.</summary>
-        private static (int width, int height) CaptureOffscreen(string path)
+        private static (int width, int height) CaptureOffscreen(string path, int height = 800)
         {
             var host = Object.FindAnyObjectByType<GardenGame>();
             var camera = host.GetComponent<Camera>();
             var overlay = Object.FindAnyObjectByType<GardenMenu>().GetComponentInParent<Canvas>();
             var previous = RenderTexture.active;
-            var target = RenderTexture.GetTemporary(1280, 800, 24);
+            var target = RenderTexture.GetTemporary(1280, height, 24);
             var image = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
             var original = camera.targetTexture;
             var viewport = camera.rect;

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+  <title>Practice record collection</title>
+  <defs>
+    <path id="star" d="M0-22 3-3 22 0 3 3 0 22-3 3-22 0-3-3Z" fill="white"/>
+    <g id="wave">
+      <path fill="#FFD333" d="M0 119C137 33 310 141 453-9H597C406 161 151 37 0 119Z"/>
+      <path fill="#FF701B" d="M8 119C180 45 411 165 606-9H742C521 183 195 51 8 119Z"/>
+      <path fill="#FF2474" d="M20 121C217 61 506 190 750-9H922C607 208 203 72 20 121Z"/>
+    </g>
+  </defs>
+  <use href="#wave" x="588" y="-3"/>
+  <path fill="#FFD333" d="M190 37C260 0 365 35 426-2H522C445 44 274 3 190 37Z"/>
+  <path fill="#FF701B" d="M203 37C298 7 444 49 528-2H604C485 59 313 14 203 37Z"/>
+  <path fill="#FF2474" d="M219 38C342 19 480 64 612-2H689C515 74 323 23 219 38Z"/>
+  <use href="#star" transform="translate(598 43) scale(.65)"/>
+  <use href="#star" transform="translate(659 64)"/>
+  <use href="#star" transform="translate(762 39) scale(.4)"/>
+  <use href="#star" transform="translate(1176 110) scale(.6)"/>
+  <use href="#star" transform="translate(1222 88)"/>
+  <use href="#wave" transform="translate(222 800) rotate(180) scale(.38 .61)"/>
+  <use href="#wave" transform="translate(1058 800) scale(.38 -.61)"/>
+  <path d="M25 706H1255" stroke="white" stroke-width="4"/>
+</svg>

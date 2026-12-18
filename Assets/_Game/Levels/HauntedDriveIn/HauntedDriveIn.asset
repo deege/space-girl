@@ -17,7 +17,7 @@ MonoBehaviour:
   midBossTitle: Spectral Projector
   bossTitle: Reel Monster
   timeline: {fileID: 4900000, guid: ea2cfa67bd494ba1b0b6fecd4c190ca9, type: 3}
-  practiceCover: {fileID: 21300000, guid: 5ced25f7a8e44f1bbd66fdaa71d387f6, type: 3}
+  practiceCover: {fileID: 21300000, guid: 94067984f0965ed556819a6122484b2e, type: 3}
   musicPlaylist:
   - {fileID: 8300000, guid: 6de3e83b6b2c485ca50fc310f995d8bb, type: 3}
   musicLevel: 78

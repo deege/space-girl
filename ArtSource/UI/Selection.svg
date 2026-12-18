@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="816" height="147" viewBox="0 0 272 49">
 <title>Selected record</title>
-<path fill="#F4D35E" d="M25 0H247L230 49H25A24.5 24.5 0 1 1 25 0Z"/>
-<path fill="#EE964B" d="M250 0H260L243 49H233Z"/>
-<path fill="#F95738" d="M263 0H272L255 49H246Z"/>
-<circle fill="#0D3B66" cx="25" cy="24.5" r="19.5"/>
-<path fill="none" stroke="#FAF0CA" stroke-width="1.8" d="M10 24Q11 13 22 10M40 25Q39 36 28 39M14 24Q15 16 22 14M36 25Q35 33 28 35"/>
-<circle fill="#F95738" cx="25" cy="24.5" r="8"/>
-<circle fill="#FAF0CA" cx="25" cy="24.5" r="3"/>
+<path fill="#FFD333" d="M25 0H247L230 49H25A24.5 24.5 0 1 1 25 0Z"/>
+<path fill="#FF701B" d="M250 0H260L243 49H233Z"/>
+<path fill="#FF2474" d="M263 0H272L255 49H246Z"/>
+<circle fill="#071639" cx="25" cy="24.5" r="19.5"/>
+<path fill="none" stroke="#FFFFFF" stroke-width="1.8" d="M10 24Q11 13 22 10M40 25Q39 36 28 39M14 24Q15 16 22 14M36 25Q35 33 28 35"/>
+<circle fill="#FF2474" cx="25" cy="24.5" r="8"/>
+<circle fill="#FFFFFF" cx="25" cy="24.5" r="3"/>
 </svg>

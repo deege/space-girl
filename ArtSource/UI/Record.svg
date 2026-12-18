@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -200 400 400" width="400" height="400">
+  <title>Sunset LP</title>
+  <defs>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#192945"/><stop offset=".26" stop-color="#7f9bc5"/>
+      <stop offset=".42" stop-color="#434777"/><stop offset=".48" stop-color="#d1eaff"/>
+      <stop offset=".52" stop-color="#fff"/><stop offset=".59" stop-color="#9893bb"/>
+      <stop offset=".75" stop-color="#403963"/><stop offset="1" stop-color="#787095"/>
+    </linearGradient>
+    <g id="glint" fill="white">
+      <path d="M-42 -185 Q0 -194 44 -185 L18 -78 Q0 -82 -18 -78Z" opacity=".11"/>
+      <path d="M-19 -189 Q0 -191 18 -189 L8 -80 H-8Z" opacity=".43"/>
+      <path d="M-7 -189 H2 L1 -80 H-3Z" opacity=".86"/>
+      <path d="M24 -188 L31 -187 L13 -79 L10 -79Z" opacity=".59"/>
+    </g>
+  </defs>
+  <circle r="197" fill="#020713" stroke="#08152a" stroke-width="6"/>
+  <g fill="none">
+    <circle r="196.00" stroke="#fff" stroke-width="3.6" />
+    <circle r="80.00" stroke="url(#sheen)" stroke-width="1.5" />
+    <circle r="83.74" stroke="url(#sheen)" stroke-width="1.06" />
+    <circle r="87.48" stroke="url(#sheen)" stroke-width="1.06" />
+    <circle r="91.22" stroke="url(#sheen)" stroke-width="1.06" />
+    <circle r="94.96" stroke="url(#sheen)" stroke-width="1.06" />
+    <circle r="98.70" stroke="url(#sheen)" stroke-width="1.5" />
+    <circle r="102.44" stroke="url(#sheen)" stroke-width="1.06" />
+    <circle r="109.92" stroke="url(#sheen)" stroke-width="1.06" />
+    <circle r="113.66" stroke="url(#sheen)" stroke-width="1.06" />
+    <circle r="117.40" stroke="url(#sheen)" stroke-width="1.06" />
+    <circle r="121.14" stroke="url(#sheen)" stroke-width="1.5" />
+    <circle r="124.88" stroke="url(#sheen)" stroke-width="1.06" />
+    <circle r="128.62" stroke="url(#sheen)" stroke-width="1.06" />
+    <circle r="132.36" stroke="url(#sheen)" stroke-width="1.06" />
+    <circle r="136.10" stroke="url(#sheen)" stroke-width="1.06" />
+    <circle r="143.58" stroke="url(#sheen)" stroke-width="1.5" />
+    <circle r="147.32" stroke="url(#sheen)" stroke-width="1.06" />
+    <circle r="151.06" stroke="url(#sheen)" stroke-width="1.06" />
+    <circle r="154.80" stroke="url(#sheen)" stroke-width="1.06" />
+    <circle r="158.54" stroke="url(#sheen)" stroke-width="1.06" />
+    <circle r="162.28" stroke="url(#sheen)" stroke-width="1.5" />
+    <circle r="166.02" stroke="url(#sheen)" stroke-width="1.06" />
+    <circle r="169.76" stroke="url(#sheen)" stroke-width="1.06" />
+    <circle r="177.24" stroke="url(#sheen)" stroke-width="1.06" />
+    <circle r="180.98" stroke="url(#sheen)" stroke-width="1.06" />
+    <circle r="184.72" stroke="url(#sheen)" stroke-width="1.5" />
+    <circle r="188.46" stroke="url(#sheen)" stroke-width="1.06" />
+    <circle r="73.00" stroke="#516581" stroke-width="1.6" />
+  </g>
+  <use href="#glint" transform="rotate(45)"/>
+  <use href="#glint" transform="rotate(225)"/>
+  <circle r="65" fill="#ff6312"/>
+  <circle r="59" fill="none" stroke="#fff" stroke-width="2.5"/>
+  <path fill="#ffd333" d="M-50 -8 H50 V8 H-50Z"/>
+  <path fill="#ff165b" d="M-48 9 H48 L44 20 H-44Z"/>
+  <path fill="#fff" d="M0 -49 L3 -36 15 -33 3 -30 0 -18 -3 -30 -15 -33 -3 -36Z"/>
+  <circle r="9" fill="#03091c" stroke="white" stroke-width="2"/>
+</svg>

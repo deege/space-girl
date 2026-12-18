@@ -8,10 +8,12 @@ namespace SpaceGirl
     /// <summary>One focus target for the three sleeves. The existing UI input map drives navigation.</summary>
     internal sealed class RecordCarousel : MonoBehaviour, IMoveHandler, ISubmitHandler, ICancelHandler, IPointerClickHandler
     {
-        internal static readonly Color32 Navy = new(13, 59, 102, 255);
-        internal static readonly Color32 Cream = new(250, 240, 202, 255);
-        internal static readonly Color32 Gold = new(244, 211, 94, 255);
-        internal static readonly Color32 Sand = new(238, 150, 75, 255);
+        internal static readonly Color32 Navy = new(7, 22, 57, 255);
+        internal static readonly Color32 White = new(255, 255, 255, 255);
+        internal static readonly Color32 Gold = new(255, 211, 51, 255);
+        internal static readonly Color32 Orange = new(255, 112, 27, 255);
+        internal static readonly Color32 Ocean = new(3, 47, 89, 255);
+        internal static readonly Color32 Pink = new(255, 36, 116, 255);
         private static readonly string[] Names = { "Glam Rock", "Disco Queen", "Space Racer" };
         private GameText text;
 
@@ -19,7 +21,7 @@ namespace SpaceGirl
         private readonly Vector2[] from = new Vector2[3];
         private readonly float[] fromSize = new float[3];
         private RawImage vinyl, play, playGlyph, backGlyph;
-        private Text abilities, caption, back, difficulty;
+        private Text campaign, abilities, caption, back, difficulty;
         private RawImage vertical;
         private Action<PracticeDifficulty> chooseDifficulty;
         private int level;
@@ -32,14 +34,15 @@ namespace SpaceGirl
         private float moved;
 
         /// <summary>Builds the record display once under the existing menu canvas.</summary>
-        internal static RecordCarousel Create(RectTransform parent, ShortGardenArt art, Font font, GameText text)
+        internal static RecordCarousel Create(RectTransform parent, ShortGardenArt art, Font font, Font headingFont, GameText text)
         {
-            var root = Element<RawImage>(parent, "Record collection", 1280, 800);
-            root.texture = art.recordShop;
+            var root = Element<Image>(parent, "Record collection", 1280, 800);
+            root.color = Ocean;
+            Element<RawImage>(root.transform, "Record shop", 1280, 800).texture = art.recordShop;
             var view = root.gameObject.AddComponent<RecordCarousel>();
             view.font = font;
             view.text = text;
-            view.Build(art);
+            view.Build(art, headingFont);
             return view;
         }
 
@@ -60,24 +63,40 @@ namespace SpaceGirl
         {
             var label = Element<Text>(transform, name, width, 56, x, y);
             label.font = font;
-            label.fontStyle = FontStyle.Bold;
             label.fontSize = size;
             label.resizeTextForBestFit = text.HasTranslations;
             label.resizeTextMaxSize = size;
             label.resizeTextMinSize = 16;
-            label.color = Cream;
+            label.color = White;
             label.alignment = TextAnchor.MiddleCenter;
             return label;
         }
 
         /// <summary>Layers the disc behind the three covers and the animated preview next to Play.</summary>
-        private void Build(ShortGardenArt art)
+        private void Build(ShortGardenArt art, Font headingFont)
         {
-            vinyl = Element<RawImage>(transform, "Vinyl", 440, 440, 62, 43);
+            campaign = Label("Campaign", 148, 30, -521, 376);
+            campaign.text = text["menu.campaign"];
+            campaign.alignment = TextAnchor.MiddleLeft;
+            campaign.fontStyle = FontStyle.Italic;
+            campaign.resizeTextForBestFit = false;
+            GardenMenu.FitLine(campaign, 30, 148);
+            campaign.color = Gold;
+            var heading = Label("Record title", 550, 67, -331, 324);
+            heading.rectTransform.sizeDelta = new Vector2(550, 98);
+            heading.alignment = TextAnchor.MiddleLeft;
+            heading.font = headingFont;
+            heading.text = text["record.title"];
+            heading.resizeTextForBestFit = false;
+            GardenMenu.FitLine(heading, 67, 550);
+            GardenMenu.Ink(heading, Pink, 9);
+            GardenMenu.Ink(heading, Orange, 5);
+
+            vinyl = Element<RawImage>(transform, "Vinyl", 440, 440, 70, 32);
             vinyl.texture = art.vinyl;
             for (int index = 0; index < sleeves.Length; index++)
             {
-                var frame = Element<Image>(transform, Names[index], 460, 460);
+                var frame = Element<Image>(transform, Names[index], 458, 458);
                 frame.color = Gold;
                 var cover = Element<RawImage>(frame.transform, "Sleeve", 444, 444);
                 cover.texture = art.sleeves;
@@ -85,28 +104,28 @@ namespace SpaceGirl
                 cover.raycastTarget = true;
                 sleeves[index] = cover;
             }
-            difficulty = Label("Campaign difficulty", 320, 27, -414, 236);
+            difficulty = Label("Campaign difficulty", 308, 24, 0, -271);
             difficulty.raycastTarget = true;
             difficulty.color = Gold;
-            vertical = Element<RawImage>(transform, "Difficulty control", 48, 48, -578, 236);
+            vertical = Element<RawImage>(transform, "Difficulty control", 34, 34, -176, -271);
             vertical.color = Gold;
             vertical.raycastTarget = true;
-            abilities = Label("Abilities", 1100, 29, 0, -230);
-            play = Element<RawImage>(transform, "Play record", 540, 78, 0, -312);
+            abilities = Label("Abilities", 1100, 27, 0, -224);
+            play = Element<RawImage>(transform, "Play record", 435, 49, -8, -349);
             play.texture = art.playButton;
             play.raycastTarget = true;
-            playGlyph = Element<RawImage>(transform, "Play control", 48, 48, -211, -312);
+            playGlyph = Element<RawImage>(transform, "Play control", 40, 40, -199, -349);
             playGlyph.color = Navy;
-            caption = Label("Confirm heroine", 412, 33, 22, -312);
+            caption = Label("Confirm heroine", 341, 27, 0, -349);
             caption.color = Navy;
-            back = Label("Back to menu", 174, 24, -398, -312);
+            back = Label("Back to menu", 136, 25, -307, -349);
             back.text = text["record.back"];
             back.raycastTarget = true;
-            backGlyph = Element<RawImage>(transform, "Back control", 42, 42, -478, -312);
-            backGlyph.color = Cream;
-            cape = Element<Image>(transform, "Cape preview", 216, 126, 405, -312);
-            arm = Element<Image>(transform, "Fire preview", 216, 126, 405, -312);
-            body = Element<Image>(transform, "Flight preview", 216, 126, 405, -312);
+            backGlyph = Element<RawImage>(transform, "Back control", 42, 42, -384, -349);
+            backGlyph.color = White;
+            cape = Element<Image>(transform, "Cape preview", 180, 105, 365, -344);
+            arm = Element<Image>(transform, "Fire preview", 180, 105, 365, -344);
+            body = Element<Image>(transform, "Flight preview", 180, 105, 365, -344);
         }
 
         /// <summary>Shows the current menu controls without changing the record selection or pointer targets.</summary>
@@ -120,13 +139,19 @@ namespace SpaceGirl
             backGlyph.enabled = backGlyph.texture;
         }
 
-        /// <summary>Scales the entire composition uniformly on shorter displays.</summary>
-        internal void Fit(float height) => transform.localScale = Vector3.one * Mathf.Min(1, height / 800);
+        /// <summary>Scale the sleeves uniformly, extending only the solid background across the side margins.</summary>
+        internal void Fit(float height)
+        {
+            float scale = Mathf.Min(1, height / 800);
+            transform.localScale = Vector3.one * scale;
+            ((RectTransform)transform).sizeDelta = new Vector2(1280 / scale, 800);
+        }
 
         /// <summary>Reopens the collection at the last selection without replaying an old transition.</summary>
         internal void Open(FlightCels[] choices, Action<FlightCels> start, Action exit, Action<PracticeDifficulty> choose)
         {
             chooseDifficulty = choose;
+            campaign.gameObject.SetActive(choose != null);
             difficulty.gameObject.SetActive(choose != null);
             vertical.gameObject.SetActive(choose != null);
             SetDifficulty(1);
@@ -179,11 +204,11 @@ namespace SpaceGirl
             {
                 int side = (i - selected + 4) % 3 - 1;
                 var frame = (RectTransform)sleeves[i].transform.parent;
-                var position = new Vector2(side == 0 ? 0 : side < 0 ? -442 : 457, side == 0 ? 43 : 23);
+                var position = new Vector2(side == 0 ? 0 : side < 0 ? -442 : 457, side == 0 ? 32 : 22);
                 frame.anchoredPosition = Vector2.Lerp(from[i], position, t);
                 frame.localScale = Vector3.one * Mathf.Lerp(fromSize[i], side == 0 ? 1 : .76f, t);
             }
-            vinyl.rectTransform.anchoredPosition = new Vector2(70 * t, 43);
+            vinyl.rectTransform.anchoredPosition = new Vector2(70 * t, 32);
             vinyl.rectTransform.localRotation = Quaternion.Euler(0, 0, -age * 45);
             int tick = (int)(age * GardenTuning.Hz);
             cape.sprite = albums[selected].Cape(tick);

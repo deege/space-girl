@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="708" height="156" viewBox="0 0 236 52">
+  <title>Selected album track</title>
+  <path fill="#FFD333" d="M26 0H217L200 52H26A26 26 0 1 1 26 0Z"/>
+  <path fill="#FF701B" d="M219 0H226L209 52H202Z"/>
+  <path fill="#FF2474" d="M228 0H236L219 52H211Z"/>
+  <circle cx="26" cy="26" r="21.5" fill="#071639"/>
+  <path d="M10 23Q12 12 25 10M27 42Q40 40 42 29" fill="none" stroke="#FF701B" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

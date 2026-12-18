@@ -5,13 +5,13 @@ namespace SpaceGirl
 {
     internal sealed partial class GardenMenu
     {
-        [SerializeField, Tooltip("Sunset Vinyl tabs, counter icons and Prism symbols from the 12 × 3 tile sheet.")]
+        [SerializeField, Tooltip("Ultraviolet Chrome ribbons, counter icons and Prism symbols from the 12 × 3 tile sheet.")]
         private Texture2D sunsetVinyl;
         private Image grooveFill;
         private Text grazeAward, vinylCount;
         private int grazeUntil, lastRecords = -1;
         private RawImage[] heartSlots, powerSlots, kittenSlots;
-        private RawImage prismSymbol, leftRibbon, rightRibbon, kittenTab;
+        private RawImage prismSymbol, leftRibbon, rightRibbon, topLeft, topRight;
         internal TouchFlight Touch { get; } = new();
         private RectTransform touchLayer;
 
@@ -31,18 +31,18 @@ namespace SpaceGirl
                 touchLayer.anchorMin = Vector2.zero;
                 touchLayer.anchorMax = Vector2.one;
                 FlightTouchButton.Create(touchLayer, "Move", Vector2.zero, new Vector2(148, 186), 188,
-                    RecordCarousel.Cream, hint.font, null, null, axis => Touch.Move = axis);
+                    RecordCarousel.White, hint.font, null, null, axis => Touch.Move = axis);
                 FlightTouchButton.Create(touchLayer, "Fire", Vector2.right, new Vector2(-110, 154), 144,
                     RecordCarousel.Gold, hint.font, text.Upper(text["touch.fire"]),
                     down => { Touch.Firing = down; Touch.FireTap |= down; });
                 FlightTouchButton.Create(touchLayer, "Ground Bomb", Vector2.right, new Vector2(-260, 130), 112,
-                    RecordCarousel.Sand, hint.font, text.Upper(text["touch.bomb"]),
+                    RecordCarousel.Pink, hint.font, text.Upper(text["touch.bomb"]),
                     down => { Touch.Bombing = down; Touch.BombTap |= down; });
                 FlightTouchButton.Create(touchLayer, "Prism Release", Vector2.right, new Vector2(-196, 288), 112,
-                    new Color32(109, 228, 223, 255), hint.font, text.Upper(text["touch.prism"]),
+                    RecordCarousel.Orange, hint.font, text.Upper(text["touch.prism"]),
                     down => Touch.ReleaseTap |= down);
                 FlightTouchButton.Create(touchLayer, "Pause", Vector2.one, new Vector2(-76, -104), 76,
-                    RecordCarousel.Cream, hint.font, null, down => Touch.PauseTap |= down);
+                    RecordCarousel.White, hint.font, null, down => Touch.PauseTap |= down);
             }
             FitTouch();
             touchLayer.gameObject.SetActive(true);
@@ -64,11 +64,12 @@ namespace SpaceGirl
             var top = (RectTransform)stageLabel.transform.parent;
             var bottom = (RectTransform)power.transform.parent;
             top.sizeDelta = bottom.sizeDelta = Vector2.zero;
-            Tile(top, "Stage tab", 0, 0, 0, 205, 410, 12).transform.SetAsFirstSibling();
-            Tile(top, "Vinyl", 3, 2, 0, 32);
-            Caption(stageLabel, 0, 211, 316, RecordCarousel.Navy, 20);
-            stageLabel.resizeTextMinSize = 12;
-            Caption(score, .5f, 0, 214, RecordCarousel.Cream, 27);
+            Tile(top, "Vinyl", 3, 2, 0, 31);
+            Caption(stageLabel, 0, 210, 316, RecordCarousel.White, 24);
+            stageLabel.resizeTextForBestFit = false;
+            stageLabel.horizontalOverflow = HorizontalWrapMode.Overflow;
+            Ink(stageLabel, RecordCarousel.Pink, 2);
+            Caption(score, .5f, 0, 268, RecordCarousel.White, 31);
             score.supportRichText = true;
             grooveFill = new GameObject("Groove", typeof(RectTransform)).AddComponent<Image>();
             grooveFill.transform.SetParent(score.transform, false);
@@ -76,59 +77,74 @@ namespace SpaceGirl
             grooveFill.color = RecordCarousel.Gold;
             grooveFill.rectTransform.sizeDelta = new Vector2(0, 3);
             grooveFill.rectTransform.anchoredPosition = new Vector2(0, -17);
-            var shadow = score.gameObject.AddComponent<Shadow>();
-            shadow.effectColor = new Color32(249, 87, 56, 255);
-            shadow.effectDistance = new Vector2(0, -2);
-            Tile(top, "Glint", 4, 2, .5f, -120);
-            Tile(top, "Glint", 4, 2, .5f, 120);
-            grazeAward = BonusLabel(top, "Graze", -343, 111);
-            Tile(top, "Records", 3, 2, 1, -271, 32);
-            vinylCount = BonusLabel(top, "Album progress", -232, 44);
-            Caption(hearts, 1, -161, 86, RecordCarousel.Cream);
-            heartSlots = Slots(hearts, 0, 31);
+            Ink(score, RecordCarousel.Orange, 2);
+            topLeft = Tile(top, "Ribbon", 9, 1, .5f, -200, 120, 3);
+            topRight = Tile(top, "Ribbon", 9, 1, .5f, 200, 120, 3);
+            topRight.transform.localScale = new Vector3(-1, 1, 1);
+            grazeAward = BonusLabel(top, "Graze", -343, 111, 17);
+            Tile(top, "Records", 3, 2, 1, -271, 38);
+            vinylCount = BonusLabel(top, "Album progress", -232, 44, 22);
+            Caption(hearts, 1, -168, 86, RecordCarousel.White);
+            heartSlots = Slots(hearts, 0, 35);
 
-            Caption(power, 0, 65, 82, RecordCarousel.Gold);
+            Tile(bottom, "Bolt", 0, 0, 0, 25);
+            Caption(power, 0, 93, 94, RecordCarousel.White, 23);
+            Ink(power, RecordCarousel.Pink, 2);
             powerSlots = Slots(power, 1, 36);
-            Caption(prism, .5f, 0, 320, RecordCarousel.Cream, 20);
-            prism.supportRichText = true;
+            Caption(prism, .5f, 0, 266, RecordCarousel.White, 23);
+            Ink(prism, RecordCarousel.Pink, 2);
             prismSymbol = Tile(prism.transform, "Charge", 5, 1, 0, 0);
             leftRibbon = Tile(bottom, "Ribbon", 9, 1, .5f, -231, 120, 3);
             rightRibbon = Tile(bottom, "Ribbon", 9, 1, .5f, 231, 120, 3);
             rightRibbon.transform.localScale = new Vector3(-1, 1, 1);
             // Unity stamps the lower-right corner of development players.
             int margin = Debug.isDebugBuild && !Application.isEditor ? 120 : 0;
-            int width = 244 + margin;
-            kittenTab = Tile(bottom, "Kitten tab", 0, 0, 1, -width / 2, width, 12);
-            kittenTab.uvRect = new Rect(1 - width / 410f, 2f / 3, width / 410f, 1f / 3);
-            kittenTab.transform.localScale = new Vector3(-1, -1, 1);
-            kittens.transform.SetAsLastSibling();
-            Caption(kittens, 1, -165 - margin, 90, RecordCarousel.Navy);
-            kittenSlots = Slots(kittens, 2, 31);
+            Caption(kittens, 1, -184 - margin, 106, RecordCarousel.White, 22);
+            Ink(kittens, RecordCarousel.Pink, 2);
+            kittenSlots = Slots(kittens, 2, 38);
             Caption(notice, 0, 0, 0, RecordCarousel.Gold);
             notice.rectTransform.anchorMax = new Vector2(1, .5f);
-            notice.rectTransform.offsetMin = new Vector2(545, -13);
+            notice.rectTransform.offsetMin = new Vector2(551, -13);
             notice.rectTransform.offsetMax = new Vector2(-250 - margin, 13);
             boss.fontStyle = FontStyle.BoldAndItalic;
         }
 
         /// <summary>Fits record progress and temporary graze points between the score and health at maximum scale.</summary>
-        private Text BonusLabel(Transform parent, string label, int x, int width)
+        private Text BonusLabel(Transform parent, string label, int x, int width, int size)
         {
             var counter = new GameObject(label, typeof(RectTransform)).AddComponent<Text>();
             counter.rectTransform.SetParent(parent, false);
             counter.font = score.font;
             counter.raycastTarget = false;
-            Caption(counter, 1, x, width, RecordCarousel.Gold, 17);
+            Caption(counter, 1, x, width, RecordCarousel.Gold, size);
             return counter;
         }
 
-        /// <summary>Shortens the ribbons symmetrically before they reach the kitten tab.</summary>
+        /// <summary>Offsets a second ink color under the live lettering without duplicating text objects.</summary>
+        internal static Shadow Ink(Text label, Color color, int depth)
+        {
+            var shadow = label.gameObject.AddComponent<Shadow>();
+            shadow.effectColor = color;
+            shadow.effectDistance = new Vector2(0, -depth);
+            return shadow;
+        }
+
+        /// <summary>Keep each ribbon in the remaining space between counters at every HUD scale.</summary>
         private void FitRibbons(float bandWidth)
         {
-            float width = Mathf.Clamp(bandWidth / 2 - kittenTab.rectTransform.rect.width - 180, 0, 120);
-            leftRibbon.rectTransform.sizeDelta = rightRibbon.rectTransform.sizeDelta = new Vector2(width, 40);
-            rightRibbon.rectTransform.anchoredPosition = new Vector2(170 + width / 2, 0);
-            leftRibbon.rectTransform.anchoredPosition = -rightRibbon.rectTransform.anchoredPosition;
+            float half = bandWidth / 2;
+            StretchRibbon(topLeft, half - 372, -136);
+            StretchRibbon(topRight, half - 298, 136);
+            StretchRibbon(leftRibbon, half - 267, -170);
+            StretchRibbon(rightRibbon, half + kittens.rectTransform.anchoredPosition.x - 60, 170);
+        }
+
+        /// <summary>Retains the score-side end of the stripe when a counter needs more space.</summary>
+        private static void StretchRibbon(RawImage ribbon, float available, int innerEdge)
+        {
+            float width = Mathf.Clamp(available - Mathf.Abs(innerEdge), 0, 220);
+            ribbon.rectTransform.sizeDelta = new Vector2(width, Mathf.Min(40, width * .55f));
+            ribbon.rectTransform.anchoredPosition = new Vector2(innerEdge + Mathf.Sign(innerEdge) * width / 2, 0);
         }
 
         /// <summary>Uses fixed offsets from the nearest band anchor so HUD scaling preserves the end caps.</summary>
@@ -188,18 +204,23 @@ namespace SpaceGirl
         {
             var kind = state.ChargeKind;
             prismSymbol.enabled = kind.HasValue;
-            string label = $"<color=#F4D35E>{text["hud.prism"]}</color>";
             if (!kind.HasValue)
             {
-                prism.text = label + "   —";
+                prism.text = text["hud.prism"] + "   —";
                 return;
             }
-            prism.text = label + "        " + text.Format("hud.charges",
+            prism.text = text.Format("hud.charges",
                 text.FromSource(HeroineArsenal.Name(state.Heroine, kind.Value)), state.Charges);
-            var uv = prismSymbol.uvRect;
-            uv.x = (5 + (int)kind.Value - (int)PrismKind.Sunburst) / 12f;
-            prismSymbol.uvRect = uv;
-            prismSymbol.rectTransform.anchoredPosition = new Vector2((320 - prism.preferredWidth) / 2 + 86, 0);
+            SetPrismIcon(prismSymbol, kind.Value);
+            prismSymbol.rectTransform.anchoredPosition = new Vector2(Mathf.Max(-20, (266 - prism.preferredWidth) / 2 - 24), 0);
+        }
+
+        /// <summary>Use the same atlas cell for a charge during flight and on the results screen.</summary>
+        private static void SetPrismIcon(RawImage icon, PrismKind kind)
+        {
+            var uv = icon.uvRect;
+            uv.x = (5 + (int)kind - (int)PrismKind.Sunburst) / 12f;
+            icon.uvRect = uv;
         }
 
         /// <summary>Trades the decorative stripes for a notice without covering the playfield or counters.</summary>
@@ -211,7 +232,7 @@ namespace SpaceGirl
             leftRibbon.enabled = rightRibbon.enabled = !active;
             var rect = prism.rectTransform;
             rect.anchorMin = rect.anchorMax = new Vector2(active ? 0 : .5f, .5f);
-            rect.anchoredPosition = new Vector2(active ? 385 : 0, 0);
+            rect.anchoredPosition = new Vector2(active ? 415 : 0, 0);
         }
     }
 }

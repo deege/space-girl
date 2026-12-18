@@ -6,7 +6,7 @@ For a language check, launch the player with `-sg-language zh-Hant` or another [
 
 ## Play
 
-The concert poster and working title are separate. To replace or hide the title, assign or clear **Wordmark** on the Garden Menu component of `Assets/_Game/UI/GardenCanvas.prefab`. The editable lettering and focus marker are in `ArtSource/UI/`.
+The concert poster and title are separate. To replace or hide the title, assign or clear **Wordmark** on the Garden Menu component of `Assets/_Game/UI/GardenCanvas.prefab`. The editable lettering and focus marker are in `ArtSource/UI/UltravioletChrome.svg` and `ArtSource/UI/Selection.svg`.
 
 Choose **Play** with Enter or the controller's south button (Xbox A). By default, move with WASD, arrows, D-pad or the left stick. Hold Z, Space or the south button for forward fire. Hold X or the west button for Ground Bomb. Press C or the north button to spend a stored Prism charge. Esc or Start opens Pause. Retry Level restarts the current stage with the score and equipment you had on entry. Main Menu → Play starts with three hearts, zero score and Power 1.
 
@@ -328,7 +328,7 @@ In Canyon and Ocean, match the small cyan or violet badge above an enemy with th
 
 In the Unity Editor and development builds, all levels are available in Practice immediately. This shortcut leaves saved unlocks and Score Attack eligibility unchanged. Release builds use the campaign unlock rules below.
 
-Open **Main Menu → Practice** and move left or right to browse level albums. When the record slides out, you’ll hear up to six seconds of the first assigned track. Moving away or leaving the album row fades the preview out. Select a cover, pick your heroine’s record, then choose **Easy**, **Normal**, or **Hard**. A level unlocks on its first campaign visit, including arrival through Continue. Unlocks persist after quitting or finishing the campaign. A fresh profile opens its first level by choosing Play. Older checkpoints recover the preceding stages. For campaigns completed before unlock tracking, revisit each level once if the checkpoint has already been cleared.
+Open **Main Menu → Practice** to browse up to two rows of five sleeves. Move left or right through campaign order and up or down between rows. Down from the last available sleeve in a column reaches Back. When the record slides out, you’ll hear up to six seconds of the first assigned track. Moving away or leaving the grid fades the preview out. Select a cover, pick your heroine’s record, then choose **Easy**, **Normal**, or **Hard**. A level unlocks on its first campaign visit, including arrival through Continue. Unlocks persist after quitting or finishing the campaign. A fresh profile opens its first level by choosing Play. Older checkpoints recover the preceding stages. For campaigns completed before unlock tracking, revisit each level once if the checkpoint has already been cleared.
 
 Every attempt starts with zero score, three hearts, and no kittens. Midnight Garden starts at Power 1. The other levels start at Power 2 with one charge. Canyon grants cyan, Ocean and Inside the Prism grant violet, and Balloon Race, City, Pinball, the Drive-In, Saturn and the Factory grant amber. The difficulty menu previews the effect for your chosen record. Normal uses campaign attack timings. Easy makes the intervals between enemy volleys 25% longer, and Hard makes them 20% shorter. Retry restores the same kit and difficulty. Results show the current attempt and offer **Practice Levels** to choose another.
 
@@ -386,7 +386,11 @@ The chest star marks the center of the 13 px circular hitbox. In level flight th
 
 Paths in the table are relative to `Assets/_Game/` unless they begin with `ArtSource/`.
 
-In Prefab Mode, hide **Menu overlay** and show **Flight HUD** to inspect the base bands. To preview Sunset Vinyl, start **Play** from Boot and select a record. `UI/GardenMenu.Hud.cs` lays out the tabs, counters and ribbons at runtime using the tile sheet exported from [SunsetVinyl.svg](../ArtSource/UI/SunsetVinyl.svg). Pickup and stage notices temporarily replace the ribbons.
+In Prefab Mode, hide **Menu overlay** and show **Flight HUD** to inspect the base bands. Start **Play** from Boot and select a record to preview the counters and ribbons. `UI/GardenMenu.Hud.cs` uses the tile sheet exported from [SunsetVinyl.svg](../ArtSource/UI/SunsetVinyl.svg). Notices temporarily replace the bottom ribbons. Graze points replace the upper right ribbon.
+
+The menu uses [gold vinyl](../ArtSource/UI/GoldRecord.svg) behind the cast. The results portraits use [black vinyl](../ArtSource/UI/Record.svg). Keep each disc square when composing the text-free backgrounds. The results card combines the selected heroine’s portrait with [Scorecard.svg](../ArtSource/UI/Scorecard.svg). `UI/GardenMenu.Results.cs` positions live stats, loadout and actions over those layers. Left and right move between actions. Up and down still work.
+
+The heroine carousel uses three equal square panels in `Levels/MidnightGarden/ShortGarden/Sleeves.png`, ordered Glam Rock, Disco Queen and Space Racer. Its backdrop and disc share the [Practice](../ArtSource/UI/Practice.svg) and [Practice vinyl](../ArtSource/UI/PracticeVinyl.svg) designs. Keep the heading, difficulty, abilities and [Play button](../ArtSource/UI/PlayButton.svg) caption in the localization catalog.
 
 ## Verify
 

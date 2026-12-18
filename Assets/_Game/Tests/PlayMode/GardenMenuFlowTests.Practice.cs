@@ -25,7 +25,9 @@ namespace SpaceGirl.Tests
             Assert.That(from, Is.GreaterThanOrEqualTo(0), "Expected visible controller focus.");
             var direction = target < from ? GamepadButton.DpadUp : GamepadButton.DpadDown;
             int distance = Math.Abs(target - from);
-            if (buttons[from].navigation.selectOnDown == buttons[target]) distance = 1;
+            if (buttons[from].GetComponent<PracticeRecord>() && buttons[target].GetComponent<PracticeRecord>())
+                direction = target < from ? GamepadButton.DpadLeft : GamepadButton.DpadRight;
+            else if (buttons[from].navigation.selectOnDown == buttons[target]) distance = 1;
             else if (buttons[from].transform.position.y == buttons[target].transform.position.y)
                 direction = target < from ? GamepadButton.DpadLeft : GamepadButton.DpadRight;
             for (int taps = distance; taps > 0; taps--)
@@ -68,7 +70,7 @@ namespace SpaceGirl.Tests
                 Assert.That(canvas.GetComponentsInChildren<Button>().Select(b => b.GetComponentInChildren<Text>().text),
                     Is.EqualTo(new[] { "Midnight Garden", "Back" }));
             Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentsInChildren<Image>()
-                .Any(image => image.sprite && image.sprite.name == "MidnightGardenSleeve"), Is.True);
+                .Any(image => image.sprite && image.sprite.name == "MidnightGardenPosterSleeve"), Is.True);
             yield return PadChoose("Midnight Garden");
             yield return Tap(true, Key.Enter, GamepadButton.South);
             yield return PadChoose("Easy");
@@ -103,7 +105,7 @@ namespace SpaceGirl.Tests
             }
         }
 
-        /// <summary>Checks the full sleeve row, exclusive vinyl reveal and focus after canceling a heroine choice.</summary>
+        /// <summary>Checks both rows, exclusive vinyl reveal and focus after canceling a heroine choice.</summary>
         [UnityTest]
         public IEnumerator PracticeAlbumsFollowFocus()
         {
@@ -113,32 +115,88 @@ namespace SpaceGirl.Tests
             yield return SceneManager.UnloadSceneAsync(boot);
             yield return LoadBoot();
             yield return PadChoose("Practice");
+            yield return new WaitForSecondsRealtime(.25f);
+            SaveFrame("Practice-grid");
+            var albums = canvas.GetComponentsInChildren<PracticeRecord>();
+            Assert.That(albums, Has.Length.EqualTo(10));
+            for (int i = 0; i < albums.Length; i++)
+            {
+                var album = albums[i];
+                Assert.That(album.transform.position.x, Is.EqualTo(albums[i % 5].transform.position.x));
+                Assert.That(album.transform.position.y, Is.EqualTo(albums[i / 5 * 5].transform.position.y));
+                Assert.That(((RectTransform)album.transform.Find("Sleeve")).rect.width, Is.GreaterThanOrEqualTo(190));
+                AssertReadable(album.GetComponentInChildren<Text>());
+            }
+            Assert.That(albums[5].transform.position.y, Is.LessThan(albums[0].transform.position.y));
             var covers = canvas.GetComponentsInChildren<Image>()
-                .Where(image => image.sprite && image.sprite.name.EndsWith("Sleeve")).Select(image => image.sprite);
+                .Where(image => image.sprite && image.sprite.name.EndsWith("PosterSleeve")).Select(image => image.sprite);
             Assert.That(covers.Distinct().Count(), Is.EqualTo(10));
             yield return new WaitForSecondsRealtime(.25f);
-            var gardenDisc = (RectTransform)EventSystem.current.currentSelectedGameObject.transform.Find("Vinyl");
-            Assert.That(gardenDisc.anchoredPosition.y, Is.Zero);
+            var gardenDisc = (RectTransform)albums[0].transform.Find("Vinyl");
+            var gardenSleeve = (RectTransform)albums[0].transform.Find("Sleeve");
+            Assert.That(gardenDisc.GetComponent<RawImage>().texture, Is.Not.Null);
+            Assert.That(gardenDisc.anchoredPosition.x - gardenSleeve.anchoredPosition.x, Is.GreaterThanOrEqualTo(70));
             yield return Tap(false, Key.RightArrow, default);
             yield return new WaitForSecondsRealtime(.25f);
             var canyon = EventSystem.current.currentSelectedGameObject;
             Assert.That(canyon.GetComponentInChildren<Text>().text, Is.EqualTo("Chrome Canyon"));
             Assert.That(canyon.GetComponentsInChildren<Image>()
-                .Any(image => image.sprite && image.sprite.name == "ChromeCanyonSleeve"), Is.True);
+                .Any(image => image.sprite && image.sprite.name == "ChromeCanyonPosterSleeve"), Is.True);
             var canyonDisc = (RectTransform)canyon.transform.Find("Vinyl");
-            Assert.That(canyonDisc.anchoredPosition.y, Is.Zero);
-            var sleeve = (RectTransform)gardenDisc.parent.Find("Sleeve");
-            Assert.That(gardenDisc.position.y, Is.LessThan(sleeve.TransformPoint(sleeve.rect.max).y));
+            Assert.That(canyonDisc.anchoredPosition.x, Is.Positive);
+            Assert.That(gardenDisc.anchoredPosition.x, Is.Zero);
             SaveFrame("practice-albums");
             yield return Tap(false, Key.Enter, default);
             yield return Tap(false, Key.Escape, default);
+            albums = canvas.GetComponentsInChildren<PracticeRecord>();
             Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo("Chrome Canyon"));
             yield return Tap(true, Key.None, GamepadButton.DpadLeft);
             Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo("Midnight Garden"));
             yield return Tap(true, Key.None, GamepadButton.DpadDown);
+            Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo("Pinball Paradise"));
+            yield return Tap(true, Key.None, GamepadButton.DpadRight);
             yield return new WaitForSecondsRealtime(.25f);
+            SaveFrame("Practice-second");
+            yield return Tap(true, Key.None, GamepadButton.DpadDown);
+            yield return new WaitForSecondsRealtime(.25f);
+            Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo("Back"));
             foreach (var disc in canvas.GetComponentsInChildren<RawImage>().Where(image => image.name == "Vinyl"))
-                Assert.That(disc.rectTransform.anchoredPosition.y, Is.LessThan(0));
+                Assert.That(disc.rectTransform.anchoredPosition.x, Is.Zero);
+            yield return Tap(true, Key.None, GamepadButton.DpadUp);
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(albums[9].gameObject));
+            yield return new WaitForSecondsRealtime(.25f);
+            SaveFrame("Practice-prism");
+            yield return Tap(true, Key.None, GamepadButton.DpadUp);
+            Assert.That(EventSystem.current.currentSelectedGameObject, Is.SameAs(albums[4].gameObject));
+        }
+
+        /// <summary>Check incomplete unlocks and wide-screen translated labels without changing campaign data.</summary>
+        [UnityTest]
+        public IEnumerator PracticeAlbumsFitUnlocksAndTranslations()
+        {
+            var menu = canvas.GetComponentInChildren<GardenMenu>();
+            var stages = Resources.FindObjectsOfTypeAll<CampaignStage>();
+            var art = Resources.FindObjectsOfTypeAll<ShortGardenArt>().First();
+            string[] ids = { "midnight-garden", "chrome-canyon", "balloon-race", "sky-ocean", "electric-city",
+                "pinball-paradise", "haunted-drive-in", "saturn-disco", "sun-factory", "inside-the-prism" };
+            var english = Resources.Load<TextAsset>("Localization/en").text;
+            const string german = "menu.practice\tÜBUNG\npractice.title\tLevel auswählen\npractice.move\tBewegen\n" +
+                "practice.choose\tAuswählen\nmenu.back\tZurück\nsource.stage.balloon-race\tDer große Ballonwettbewerb\n" +
+                "source.stage.midnight-garden\tMitternachtsgarten\nsource.stage.sky-ocean\tDer Himmel ist ein Ozean";
+            menu.SetText(new GameText("de", tag => tag == "en" ? english : german));
+            menu.Layout(1280, 720);
+            foreach (int count in new[] { 0, 1, 3, 7, 10 })
+            {
+                var reached = ids.Take(count).Select(id => stages.First(stage => stage.stageId == id)).ToArray();
+                menu.Practice(reached, art.vinyl, _ => { }, null, null, () => { }, null);
+                yield return new WaitForSecondsRealtime(.25f);
+                SaveFrame("Practice-wide-" + count, 720);
+                var albums = canvas.GetComponentsInChildren<PracticeRecord>();
+                Assert.That(albums, Has.Length.EqualTo(count));
+                if (count == 0) Assert.That(Label("hint").text, Does.Contain("Campaign"));
+                if (count >= 3) Assert.That(albums[2].GetComponentInChildren<Text>().text, Is.EqualTo("Der große Ballonwettbewerb"));
+                foreach (var album in albums) AssertReadable(album.GetComponentInChildren<Text>());
+            }
         }
 
         /// <summary>Samples each focused stage once and restores the menu mix on timeout and confirmation.</summary>

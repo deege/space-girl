@@ -17,7 +17,7 @@ MonoBehaviour:
   midBossTitle: Gale Guppy
   bossTitle: Baron Bellows
   timeline: {fileID: 4900000, guid: 8147803075c94b83ace6ddd33d92afe3, type: 3}
-  practiceCover: {fileID: 21300000, guid: 778942941f0f4955bf48adf8155891ff, type: 3}
+  practiceCover: {fileID: 21300000, guid: 80033c29bc62d6ff47bc21ed0b97201f, type: 3}
   musicPlaylist:
   - {fileID: 8300000, guid: fdb06fe030a3569da915bc77b05e265c, type: 3}
   practicePower: 2

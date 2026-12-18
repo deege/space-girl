@@ -42,7 +42,7 @@ namespace SpaceGirl
                     bar.rectTransform.SetParent(rect, false);
                     bar.rectTransform.sizeDelta = new Vector2(8, 28);
                     bar.rectTransform.anchoredPosition = new Vector2(x, 0);
-                    bar.color = RecordCarousel.Cream;
+                    bar.color = RecordCarousel.White;
                     bar.raycastTarget = false;
                 }
                 return;
@@ -51,9 +51,9 @@ namespace SpaceGirl
             label.rectTransform.SetParent(rect, false);
             label.rectTransform.sizeDelta = new Vector2(diameter * .86f, diameter * .6f);
             label.font = font;
-            label.fontStyle = FontStyle.BoldAndItalic;
+            label.fontStyle = FontStyle.Italic;
             label.alignment = TextAnchor.MiddleCenter;
-            label.color = RecordCarousel.Cream;
+            label.color = RecordCarousel.White;
             label.resizeTextForBestFit = true;
             label.resizeTextMinSize = 12;
             label.resizeTextMaxSize = label.fontSize = 26;

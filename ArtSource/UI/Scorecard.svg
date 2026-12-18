@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="800" viewBox="0 0 960 800">
+  <title>Album results • title ribbon, seven stat rows, loadout and action strip</title>
+  <g id="marquee">
+    <path fill="#FF2474" d="M280 60Q500 46 581 0H626Q528 60 280 60"/>
+    <path fill="#FF701B" d="M280 62Q528 61 630 0H668Q515 77 280 62"/>
+    <path fill="#FFD333" d="M260 62Q516 84 674 0H722Q562 93 260 62M20 12Q118 21 403 7L361 58Q174 54 12 73Q31 40 20 12"/>
+    <path fill="#FFFFFF" d="M698 75L702 94L720 98L702 102L698 121L694 102L676 98L694 94Z"/>
+  </g>
+  <g id="tracks" stroke="#FFFFFF" stroke-dasharray="1 5" stroke-linecap="round" stroke-width="1.6">
+    <path d="M25 251H694M25 295H694M25 339H694M25 383H694M25 427H694M25 471H694"/>
+  </g>
+  <g id="icons" transform="translate(48 229)" stroke-linejoin="round">
+    <path fill="#FFD333" d="M-11-13H11Q11 2 2 4V10H9V14H-9V10H-2V4Q-11 2-11-13"/>
+    <path fill="none" stroke="#FFD333" stroke-width="3" d="M-10-9H-17Q-16 1-6 1M10-9H17Q16 1 6 1"/>
+    <g fill="none" stroke="#FF812C" stroke-width="4">
+      <circle cy="45" r="12"/><path d="M-5 28H5M0 28V33M0 37V46L5 49M9 36L14 31"/>
+    </g>
+    <path fill="#FFD333" d="M0 70L4 79L12 75L10 84L18 88L9 92L12 102L3 97L0 106L-4 97L-13 102L-10 92L-18 88L-9 84L-12 75L-4 79Z"/>
+    <g stroke="#FF2474" fill="none" stroke-width="3.6">
+      <circle cy="132" r="12"/><path d="M0 114V125M0 139V150M-18 132H-7M7 132H18"/>
+    </g>
+    <g fill="#FFFFFF">
+      <ellipse cx="-13" cy="172" rx="3.5" ry="5"/><ellipse cx="-5" cy="166" rx="3.5" ry="5"/>
+      <ellipse cx="5" cy="166" rx="3.5" ry="5"/><ellipse cx="13" cy="172" rx="3.5" ry="5"/>
+      <path d="M-11 186Q-12 181-5 176Q0 170 5 176Q12 181 11 186Q10 190 0 187Q-10 190-11 186"/>
+    </g>
+    <g transform="translate(0 220) rotate(42)" fill="#FFD333">
+      <path d="M0-19Q10-12 8 2L13 12L5 9H-5L-13 12L-8 2Q-10-12 0-19M-4 11H4L0 20Z"/>
+      <circle cy="-5" r="3.5" fill="#042646"/>
+    </g>
+    <circle cy="266" r="12" fill="#FF812C"/>
+    <path stroke="#FF812C" stroke-width="4" fill="none" d="M5 257Q6 247 14 252"/>
+    <path fill="#FF2474" d="M15 242L17 249L23 251L17 253L15 260L13 253L7 251L13 249Z"/>
+  </g>
+  <g id="liner">
+    <path fill="#071639" d="M0 550H888L931 604L879 800H0Z"/>
+    <path fill="none" stroke="#FF2474" stroke-width="9" d="M891 550L935 604L883 800"/>
+    <path fill="none" stroke="#FF701B" stroke-width="9" d="M904 550L948 604L896 800"/>
+    <rect x="20" y="555" width="853" height="65" rx="32" fill="#020B25" stroke="#FFFFFF" stroke-width="3"/>
+    <path stroke="#FFD333" stroke-width="2.5" d="M158 569V606M303 569V606M434 569V606M606 569V606M731 569V606"/>
+    <path d="M22 714H862" stroke="#FFFFFF" stroke-dasharray="1 5" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -95,11 +95,10 @@ namespace SpaceGirl
         /// <summary>New slider instances come from a separate prefab outside the localized canvas.</summary>
         private void ApplySliderFont(GardenPercentSlider slider)
         {
-            if (!text.HasTranslations) return;
             foreach (var label in slider.GetComponentsInChildren<Text>(true))
             {
-                label.font = title.font;
-                FitCaption(label);
+                label.font = hint.font;
+                if (text.HasTranslations) FitCaption(label);
             }
         }
 

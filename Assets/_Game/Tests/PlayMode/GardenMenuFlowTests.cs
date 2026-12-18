@@ -477,7 +477,7 @@ namespace SpaceGirl.Tests
                 Assert.That(Glyphs(), Does.Contain("xbox_button_a"));
                 Assert.That(focus.GetComponentInChildren<Text>().text, Is.EqualTo("Practice"));
                 yield return TapXbox(pad, buttons: 1);
-                Assert.That(Label("title").text, Is.EqualTo("Practice"));
+                Assert.That(Label("title").text, Is.EqualTo("Select a Level"));
                 yield return TapXbox(pad, buttons: 2);
                 Assert.That(Label("title").text, Is.EqualTo("Space Girl"));
                 yield return TapXbox(pad, hat: 5);
@@ -745,8 +745,14 @@ namespace SpaceGirl.Tests
             menu.SetStage("Practice · Normal · The Sky Is an Ocean", "Tidekeeper Ray");
             menu.Flight();
             menu.Read(run);
+            yield return null;
+            var ribbons = canvas.GetComponentsInChildren<RawImage>().Where(image => image.name == "Ribbon").ToArray();
+            Assert.That(ribbons.Count(image => image.enabled), Is.EqualTo(4));
+            SaveFrame("HUD-115", 720);
             menu.Notify("SPECTRUM BREAK  +10000");
             yield return null;
+            Assert.That(ribbons.Count(image => image.enabled), Is.EqualTo(2));
+            Assert.That(ribbons.Where(image => image.enabled).All(image => image.transform.parent == Label("score").transform.parent), Is.True);
             SaveFrame("Sunset-Notice");
             yield return null;
             Assert.That(FilledSlots(Label("kittens")), Is.EqualTo(3));
@@ -770,6 +776,7 @@ namespace SpaceGirl.Tests
             menu.Flight();
             menu.Read(run);
             Assert.That(Label("notice").text, Is.Empty);
+            Assert.That(ribbons.All(image => image.enabled), Is.True);
             SaveFrame("Sunset-Ribbons");
             yield return null;
         }

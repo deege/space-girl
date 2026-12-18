@@ -13,9 +13,21 @@ namespace SpaceGirl
         private ColorBlock ordinaryColors;
         private Vector2 ordinaryOffset, ordinarySize;
         private int ordinaryFontSize;
+        private bool ordinaryBestFit;
         private RawImage glyph;
         private ControlBinding binding;
         private string actionLabel;
+
+        /// <summary>Use a second line for longer translations before the lettering becomes too small.</summary>
+        internal void FitAction(int width)
+        {
+            caption.fontSize = 24;
+            int singleLine = Mathf.FloorToInt(24 * (width - 98) / caption.preferredWidth);
+            caption.resizeTextMaxSize = singleLine < 19 ? 21 : Mathf.Min(24, singleLine);
+            caption.resizeTextMinSize = 18;
+            caption.rectTransform.sizeDelta = new Vector2(-94, 0);
+            caption.lineSpacing = .9f;
+        }
 
         /// <summary>Switches the pooled button between the concert poster and ordinary submenu styling.</summary>
         internal void SetRecord(Sprite record)
@@ -28,11 +40,19 @@ namespace SpaceGirl
                 ordinaryOffset = rect.anchoredPosition;
                 ordinarySize = rect.sizeDelta;
                 ordinaryFontSize = caption.fontSize;
+                ordinaryBestFit = caption.resizeTextForBestFit;
             }
             image.sprite = record;
-            rect.anchoredPosition = record ? new Vector2(13, 0) : ordinaryOffset;
-            rect.sizeDelta = record ? new Vector2(-78, 0) : ordinarySize;
+            caption.lineSpacing = 1;
+            caption.horizontalOverflow = HorizontalWrapMode.Wrap;
+            image.type = record ? Image.Type.Sliced : Image.Type.Simple;
+            rect.anchoredPosition = record ? new Vector2(5, 0) : ordinaryOffset;
+            rect.sizeDelta = record ? new Vector2(-94, -17) : ordinarySize;
             caption.fontSize = record ? 25 : ordinaryFontSize;
+            caption.verticalOverflow = record || ordinaryBestFit ? VerticalWrapMode.Truncate : VerticalWrapMode.Overflow;
+            caption.resizeTextForBestFit = record || ordinaryBestFit;
+            caption.resizeTextMaxSize = caption.fontSize;
+            caption.resizeTextMinSize = 14;
             var palette = ordinaryColors;
             if (record)
             {
@@ -93,7 +113,7 @@ namespace SpaceGirl
             base.DoStateTransition(state, instant);
             if (!caption) return;
             bool idle = state == SelectionState.Normal || state == SelectionState.Disabled;
-            caption.color = idle ? RecordCarousel.Cream : RecordCarousel.Navy;
+            caption.color = idle ? RecordCarousel.White : RecordCarousel.Navy;
             if (glyph) glyph.color = caption.color;
         }
     }

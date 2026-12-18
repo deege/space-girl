@@ -17,7 +17,7 @@ MonoBehaviour:
   midBossTitle: King Bumper
   bossTitle: Lucky Sevens
   timeline: {fileID: 4900000, guid: 4877dd2a29914065a5278f33976852de, type: 3}
-  practiceCover: {fileID: 21300000, guid: b127adf0deff4512b3de6eeaa16cd4ab, type: 3}
+  practiceCover: {fileID: 21300000, guid: 5d60b21946501f8354662d8aa377034e, type: 3}
   musicPlaylist:
   - {fileID: 8300000, guid: cd9305f4dee34feb867349f7f08476a0, type: 3}
   musicLevel: 78

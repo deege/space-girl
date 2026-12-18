@@ -23,7 +23,7 @@ namespace SpaceGirl.Tests
                 Assert.That(text.Locale, Is.EqualTo(tag));
                 Assert.That(text["menu.play"], Is.EqualTo("Play"));
                 Assert.That(text.Upper(text.FromSource("Midnight Garden")), Is.EqualTo("MIDNIGHT GARDEN"));
-                Assert.That(text["results.stats"].Split('\n'), Has.Length.EqualTo(8));
+                Assert.That(text.ResultLabels, Has.Length.EqualTo(8));
             }
         }
 

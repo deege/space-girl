@@ -22,6 +22,11 @@ namespace SpaceGirl
         internal bool HasTranslations { get; }
         internal string this[string key] => strings[key];
 
+        /// <summary>Keeps the localized rows in the same order as the values and scorecard symbols.</summary>
+        internal string[] ResultLabels => new[] { this["results.stats"], this["results.score"],
+            this["results.time"], this["results.defeats"], this["results.hits"], this["results.rescues"],
+            this["results.fireAccuracy"], this["results.bombAccuracy"] };
+
         /// <summary>Maps platform tags to the supported scripts and regions, with explicit script taking priority.</summary>
         internal static string Resolve(string tag)
         {

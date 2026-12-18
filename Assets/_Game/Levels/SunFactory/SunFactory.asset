@@ -17,7 +17,7 @@ MonoBehaviour:
   midBossTitle: Kiln Imp
   bossTitle: Lady Sol
   timeline: {fileID: 4900000, guid: e0283af3afcc4836b04420582f99b1ac, type: 3}
-  practiceCover: {fileID: 21300000, guid: 45534f94e6fc46808a68378ddf5547e6, type: 3}
+  practiceCover: {fileID: 21300000, guid: 4b10c82d9bc4f8ca886df756f6b8ee71, type: 3}
   musicPlaylist:
   - {fileID: 8300000, guid: fdb06fe030a3569da915bc77b05e265c, type: 3}
   practicePower: 2

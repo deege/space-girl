@@ -63,6 +63,8 @@ In Unity, open **Space Girl → Level Editor → Chrome Canyon**. Pick **Copper 
 
 ## Local Unity dependencies
 
+Run `python3 Tools/install-ui-fonts.py` before opening Unity. It downloads pinned releases of [Oleo Script](https://fonts.google.com/specimen/Oleo+Script), [Barlow](https://fonts.google.com/specimen/Barlow), [Kanit](https://fonts.google.com/specimen/Kanit), [Noto Sans](https://github.com/notofonts/noto-fonts) and [Noto Sans CJK](https://github.com/notofonts/noto-cjk/tree/main/Sans) with their SIL Open Font licenses to the ignored `Assets/Plugins/Typography/` folder. See [Localization](Docs/Localization.md) for locale selection and overrides.
+
 Install the CC0 Kenney Input Prompts 1.5A before opening Unity. Run `python3 Tools/install-control-glyphs.py` from this checkout to use `../synty-assets-library/Assets/kenney_input-prompts`, or pass the extracted pack directory as the first argument. The script copies PNGs and the license into the ignored `Assets/Plugins/KenneyInputPrompts/` folder. Rerunning it preserves Unity metadata.
 
 Menu help follows the last active device. Controller artwork follows the layout Unity receives, so Steam Input can present Xbox glyphs. Pause shows the current primary bindings. On touchscreens, drag the left stick, hold Fire or Bomb, tap Prism and use the upper-right pause button. Tap the screen to return from external controls. Keep bracketed action names in `Resources/Localization` intact when translating.

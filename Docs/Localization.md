@@ -25,9 +25,10 @@ Boot reads the runtime UI culture once. Launch with `-sg-language pt-BR` to over
 ## Add a translation
 
 1. Copy the [English catalog](../Assets/_Game/UI/Resources/Localization/en.txt) beside it as `<locale>.txt`, for example `es-419.txt`. Let Unity generate a new `.meta` file and commit it with the translation. Each file uses UTF-8 with one key and one value per line, separated by a tab.
-2. Translate the value only. Preserve `\n` line breaks, rich-text tags and numbered arguments. Reorder arguments as needed. For example, `hud.level` receives the level number in `{0}` and the stage title in `{1}`. Keep results rows aligned. Missing, blank or invalid placeholder entries retain the English value.
+2. Translate the value only. Preserve `\n` line breaks, rich-text tags and numbered arguments. Reorder arguments as needed. For example, `hud.level` receives the level number in `{0}` and the stage title in `{1}`. Each stat row and loadout item has its own `results.*` entry. Keep each on one line. In `results.charge`, `{0}` is the localized ability name and `{1}` is the count. Missing, blank or invalid placeholder entries retain the English value.
 3. Keep English `source.*` values in sync with the exact names and messages supplied by stage assets, timelines, abilities, controls and settings. Translate those rows in each target table. Leave gameplay IDs and input paths unchanged. Device-specific button names come from Unity Input System. Lettering embedded in the wordmark and album artwork needs separate art review.
-4. For a locale requiring a different typeface, supply a licensed Unity `Font` under `Assets/_Game/UI/Resources/Localization/Fonts/<locale>` with a supported font extension. The menu, HUD, sliders and record picker use it when the translation loads. Otherwise they retain the prefab font.
+4. Install the [UI fonts](../README.md#local-unity-dependencies). Latin labels use Barlow ExtraBold. A heading uses Oleo Script Bold when it covers the entire string. Greek and Cyrillic use Noto Sans Bold, Thai uses Kanit Bold, and Japanese, Korean, Simplified Chinese and Traditional Chinese use their regional Noto Sans faces. Without a translated catalog the game keeps the English styling. A font at `Resources/Localization/Fonts/<locale>` overrides both roles for a translated catalog.
+5. Keep menu, pause and result illustrations free of text. To localize the title artwork, supply a separate Sprite under `Assets/_Game/UI/Resources/Localization/Wordmarks/<locale>`. The menu falls back to the prefab wordmark.
 
 ## Verify
 
