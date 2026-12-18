@@ -525,6 +525,7 @@ namespace SpaceGirl
                     }
                     flower.VolleyCount++;
                 }
+                else if (flower.Enemy == "PrismPyramid") HollowSunVolley(flower, angle);
                 else if (flower.Enemy == "LadySol") LadySolVolley(flower);
                 else if (flower.Act != null)
                 {
@@ -832,12 +833,11 @@ namespace SpaceGirl
         /// <summary>Sends two hollow diamonds past the core. The broken corona doubles their facets and narrows the lane between them.</summary>
         private void DiamondVolley(Flower sun)
         {
-            if (sun.InSecondPhase)
-            {
-                if (sun.Bank < 0) PinwheelVolley(sun);
-                else RicochetVolley(sun);
-                sun.VolleyCount++;
-            }
+            if (sun.VolleyCount % 3 == 1)
+                PrismOrbits(sun, 160, 246);
+            else if (sun.InSecondPhase)
+                PinwheelVolley(sun);
+            sun.VolleyCount++;
             int facets = (sun.InSecondPhase ? 8 : 4) + 2 * Density;
             float separation = (sun.Wave.midBoss ? 224 : sun.InSecondPhase ? 81 : 112) - 7 * Density;
             for (int bank = -1; bank <= 1; bank += 2)

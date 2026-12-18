@@ -150,6 +150,49 @@ namespace SpaceGirl
             else WingPairs(actor, actor.Position, aim, 2);
         }
 
+        /// <summary>Two spinning clusters climb and descend the borders of a central escape lane.</summary>
+        private void PrismOrbits(Flower sun, int gap, int speed)
+        {
+            for (int side = -1; side <= 1; side += 2)
+            {
+                var origin = sun.Position + new Vector2(-38, gap * side);
+                var drift = new Vector2(-speed, -side * 9);
+                for (int i = 0; i < 6 + Density; i++)
+                {
+                    float a = i * 2 * MathF.PI / (6 + Density);
+                    var swing = new Vector2(MathF.Cos(a), MathF.Sin(a)) * 202;
+                    shots.Add(new Shot(sun, origin, drift + swing)
+                        { Pattern = SeedPattern.Orbit, WaveDrift = drift, WaveSwing = swing });
+                }
+            }
+        }
+
+        /// <summary>Reprise the garden blooms, the pinball banks and Corona's twin orbits under the moving fan.</summary>
+        private void HollowSunVolley(Flower sun, float angle)
+        {
+            int refrain = sun.VolleyCount % 3;
+            if (refrain == 0)
+            {
+                BossWreath(sun, new Vector2(MathF.Cos(angle), MathF.Sin(angle)));
+                Seed(sun, angle, 308, SeedPattern.Comet);
+            }
+            else if (refrain == 1)
+            {
+                for (int side = -1; side <= 1; side += 2)
+                    for (int i = 0; i < 3 + sun.Act.Phase + Density; i++)
+                        shots.Add(new Shot(sun, sun.Position, new Vector2(-230 - 12 * i, side * (266 + 6 * i)))
+                            { Pattern = SeedPattern.BankBall });
+            }
+            else PrismOrbits(sun, 182, 221);
+            for (int i = 0; i < 2 + sun.Act.Phase + Density; i++)
+            {
+                float spread = .17f + .095f * i;
+                Seed(sun, angle + spread, 242 + i * 11);
+                Seed(sun, angle - spread, 242 + i * 11);
+            }
+            sun.VolleyCount++;
+        }
+
         /// <summary>Replace a spent carrier with a broken ring, a paired cut or the next burst in a chain.</summary>
         private bool OpenPrismShot(Shot shot)
         {

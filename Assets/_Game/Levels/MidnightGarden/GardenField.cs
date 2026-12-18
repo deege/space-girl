@@ -518,6 +518,12 @@ namespace SpaceGirl
                     int diameter = flower.Solar ? Mathf.RoundToInt(flower.Radius * 2.25f) : 190;
                     float scale = !flower.Solar && flower.InSecondPhase ? 1.12f : 1;
                     Size(mark, diameter, diameter, scale);
+                    if (flower.Enemy == "HollowSun")
+                    {
+                        int span = diameter + 80 + Mathf.RoundToInt(11 * Mathf.Sin(run.Tick * .08f));
+                        Layer(bossParts[4], flower.Position, span, span, run.Tick * .76f, Color.white, 8);
+                        Layer(bossParts[1], flower.Position, 235, 235, -run.Tick, Color.white, 9);
+                    }
                     if (flower.Solar) DrawSolarBloom(mark, flower, run.Tick, tell);
                     mark.color = flower.InSecondPhase && !broken ? new Color32(255, 210, 168, 255) : Color.white;
                     DrawLook(flower, true, flower.Position, Mathf.RoundToInt(diameter * scale),
@@ -593,6 +599,17 @@ namespace SpaceGirl
             }
             foreach (var shot in run.Shots)
             {
+                if (theme.refraction && shot.Kind == ShotKind.Seed && shot.Emitter is "HollowSun" or "PrismPyramid")
+                {
+                    int hue = (int)(shot.TravelTicks / 7) % Spectrum.Length;
+                    float spin = shot.Pattern == SeedPattern.BankBall ? run.Tick * 5 : run.Tick * 2;
+                    int span = shot.SeedRadius * 2 + 8;
+                    Layer(Fx.DiscoTail, shot.Position - shot.Velocity * .045f, 30, 9,
+                        -Mathf.Atan2(shot.Velocity.Y, shot.Velocity.X) * Mathf.Rad2Deg, .51f, 29);
+                    Layer(bossParts[2], shot.Position, span, span, spin, Spectrum[hue], 31);
+                    Layer(Fx.Twinkle, shot.Position, 12, 12, -spin, .85f, 32);
+                    continue;
+                }
                 if (theme.prismShots && shot.Kind == ShotKind.Seed && shot.Emitter != null &&
                     prismShots.TryGetValue(shot.Emitter, out var icon))
                 {

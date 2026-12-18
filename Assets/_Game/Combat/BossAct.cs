@@ -365,11 +365,15 @@ namespace SpaceGirl
         private void Spectrum()
         {
             if (beat > .88f) return;
-            float tilt = side * (.035f + Phase * .035f) * MathF.Sin(6.28f * Ramp(.26f, .62f));
+            float sweep = Ramp(.26f, .62f);
+            float tilt = side * (.035f + Phase * .035f) * MathF.Sin(6.28f * sweep);
+            float spread = .144f + .034f * MathF.Sin(sweep * MathF.PI * 2) * MathF.Sin(sweep * MathF.PI * 2);
+            bool reverse = age / period % 2 == 1;
             var eye = center + new Vector2(-48, 24);
             for (int i = 0; i < 7; i++)
             {
-                float angle = (i < 3 ? i - 3 : i - 2) * .144f + tilt;
+                float angle = (i < 3 ? i - 3 : i - 2) * spread + tilt;
+                if (reverse) angle = -angle;
                 bool live = beat > .26f;
                 Line(eye, eye + new Vector2(-1080, 1080 * angle), live ? 15 : 4,
                     live ? BossPart.Spectrum + i : BossPart.Warning, live);

@@ -477,6 +477,11 @@ namespace SpaceGirl
             }
             else if (actor.Enemy == "LadySol" || actor.Enemy == "PrismPyramid")
             {
+                if (actor.Enemy == "PrismPyramid")
+                {
+                    Cell(3, 681 * pulse, -turn * .58f, 7);
+                    Cell(4, 501 / pulse, turn * 1.27f, 8);
+                }
                 Cell(1, 675, turn, 8);
                 Cell(0, 626 * pulse, 2 * wave);
                 if (actor.Enemy == "LadySol")
@@ -604,6 +609,18 @@ namespace SpaceGirl
             Layer(square, middle, length + 5, width + 4, angle, new Color32(21, 9, 43, 255), 8);
             Layer(square, middle, length + 5, width, angle, ray, 9);
             Layer(square, middle, length + 3, width / 3, angle, Color.white, 10);
+            if (part.Ink >= BossPart.Spectrum)
+            {
+                float fade = reduceFlashes ? .42f : .87f;
+                var ripple = illustrated.Album?.Wave(actor.Age + part.Ink * 4);
+                if (ripple)
+                    for (int i = 0; i < 9; i++)
+                        Layer(ripple, a + reach * ((i + .5f) / 9), length / 9 + 1, 28, angle,
+                            new Color(ray.r, ray.g, ray.b, fade), 11);
+                var impact = a + reach * (a.X / -reach.X);
+                Layer(Fx.Flash, impact, 82, 82, actor.Age * 4, fade, 13);
+                Layer(Fx.Twinkle, a, 76, 76, -actor.Age, fade, 13);
+            }
             if (part.Ink == BossPart.Bolt && actor.Enemy == "Thunderhead")
                 for (int i = 0; i < 12; i++)
                 {
