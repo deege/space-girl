@@ -131,6 +131,8 @@ namespace SpaceGirl
         public Sprite pinFlywheel;
         [Tooltip("Named rows from top to bottom. Garden lists its flyers only. Canyon uses fixed rows.")]
         public EnemyPoseRow[] enemyRows;
+        [Tooltip("Split the backdrop into drifting spectral reflections in the Prism vault.")]
+        public bool refraction;
         [Tooltip("Paired lightning shots from the Electric Eel.")] public Sprite electricSpark;
         [Tooltip("Slow fan fired from an open Giant Clam.")] public Sprite pearl;
         [Tooltip("Ribbon Worm, Flare Pod, four ground seeds and the launch petals from GardenParts.svg.")]

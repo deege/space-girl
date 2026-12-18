@@ -1,10 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220">
-<path d="M0 220l8-42 33 -44 39 86z" fill="#190C1E"/><path d="M41 134l19 86h20z" fill="#3E1329"/><path d="M8 178L41 134" fill="none" stroke="#631A38" stroke-width="2"/>
-<path d="M80 220l8-42 49 -66 23 108z" fill="#190C1E"/><path d="M137 112l11 108h12z" fill="#3E1329"/><path d="M88 178L137 112" fill="none" stroke="#631A38" stroke-width="2"/>
-<path d="M160 220l8-42 22 -32 50 74z" fill="#190C1E"/><path d="M190 146l25 74h25z" fill="#3E1329"/><path d="M168 178L190 146" fill="none" stroke="#631A38" stroke-width="2"/>
-<path d="M240 220l8-42 48 -79 24 121z" fill="#190C1E"/><path d="M296 99l12 121h12z" fill="#3E1329"/><path d="M248 178L296 99" fill="none" stroke="#631A38" stroke-width="2"/>
-<path d="M320 220l8-42 34 -48 38 90z" fill="#190C1E"/><path d="M362 130l19 90h19z" fill="#3E1329"/><path d="M328 178L362 130" fill="none" stroke="#631A38" stroke-width="2"/>
-<path d="M400 220l8-42 39 -18 33 60z" fill="#190C1E"/><path d="M447 160l16 60h17z" fill="#3E1329"/><path d="M408 178L447 160" fill="none" stroke="#631A38" stroke-width="2"/>
-<path d="M480 220l8-42 35 -60 37 102z" fill="#190C1E"/><path d="M523 118l18 102h19z" fill="#3E1329"/><path d="M488 178L523 118" fill="none" stroke="#631A38" stroke-width="2"/>
-<path d="M560 220l8-42 52 -36 20 78z" fill="#190C1E"/><path d="M620 142l10 78h10z" fill="#3E1329"/><path d="M568 178L620 142" fill="none" stroke="#631A38" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="220" stroke-linejoin="round">
+<title>Inside the Prism · CutGlass</title>
+<defs><linearGradient id="shard"><stop offset="0" stop-color="#140c35"/><stop offset="0.5" stop-color="#2d1d5b"/><stop offset="1" stop-color="#18103e"/></linearGradient><g id="spike" stroke="#0a061c" stroke-width="3"><path d="M0 0L-55 -113L0 -195L55 -113Z" fill="url(#shard)"/><path d="M0 -195L-22 -105L0 0L31 -116Z" fill="#42194f"/><path d="M0 -195L-22 -105L-55 -113Z" fill="#14476c"/><path d="M0 -195L31 -116L55 -113Z" fill="#7a215f"/><path fill="#110b2d" d="M-9 -108L0 -143L12 -109L0 -70Z"/></g></defs>
+<use xlink:href="#spike" transform="translate(0 232) rotate(0.0) scale(0.72 0.64)"/>
+<use xlink:href="#spike" transform="translate(64 232) rotate(10.6) scale(0.72 0.58)"/>
+<use xlink:href="#spike" transform="translate(128 232) rotate(17.1) scale(0.72 0.28)"/>
+<use xlink:href="#spike" transform="translate(192 232) rotate(17.1) scale(0.72 0.28)"/>
+<use xlink:href="#spike" transform="translate(256 232) rotate(10.6) scale(0.72 0.58)"/>
+<use xlink:href="#spike" transform="translate(320 232) rotate(0.0) scale(0.72 0.64)"/>
+<use xlink:href="#spike" transform="translate(384 232) rotate(-10.6) scale(0.72 0.46)"/>
+<use xlink:href="#spike" transform="translate(448 232) rotate(-17.1) scale(0.72 0.36)"/>
+<use xlink:href="#spike" transform="translate(512 232) rotate(-17.1) scale(0.72 0.36)"/>
+<use xlink:href="#spike" transform="translate(576 232) rotate(-10.6) scale(0.72 0.46)"/>
+<use xlink:href="#spike" transform="translate(640 232) rotate(-0.0) scale(0.72 0.64)"/>
+
 </svg>

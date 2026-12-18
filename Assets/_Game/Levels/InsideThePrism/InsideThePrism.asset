@@ -45,4 +45,5 @@ MonoBehaviour:
     soloist: {fileID: 21300000, guid: 0fb94a85ef834b4088fd9c95353250f5, type: 3}
     disc: {fileID: 21300000, guid: 0fa2ecfa3ee2454e92f66d751a1e4be3, type: 3}
     ribbons: {fileID: 21300000, guid: 7064e605ac62431cbc74adf64433e853, type: 3}
+    refraction: 1
     lightingBpm: 138.46

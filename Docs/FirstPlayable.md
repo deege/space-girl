@@ -355,7 +355,7 @@ The campaign palettes use the following reference colors. Keep the pilot, HUD, p
 | The Haunted Drive-In | Twilight Matinee | `#120e32` | `#473064` | `#ffbf43` | `#ff416b` and `#4dffda` | `#cafff9` |
 | Saturn’s Roller Disco | Stardust | `#090837` | `#361674` | `#ffb829` | `#ff507f` and `#62fff0` | `#fff9ca` |
 | The Sun Factory | Liquid Gold | `#141622` | `#512954` | `#ff9225` | `#ff4148` and `#66ffe4` | `#fff3b5` |
-| Inside the Prism | Ruby Glass | `#230c1d` | `#86163b` | `#cb4164` | `#64fff1` and `#fadd5b` | `#fffaff` |
+| Inside the Prism | Blacklight Vault | `#06040f` | `#432a80` | `#e63583` | `#64fff1` and `#fadd5b` | `#fffaff` |
 
 The stage folders under `ArtSource/` contain editable SVGs. Export the runtime PNGs to the matching `Assets/_Game/Levels/<stage>/Art/` folder. The Garden uses five continuous SVG panoramas, a separate night sky and scrolling ribbon layers. The section masters and combat icons live under `ArtSource/MidnightGarden/`. Export each panorama with `swift ArtSource/MidnightGarden/export_svg.swift --panorama source.svg Section.png` to produce numbered 640 × 540 panels.
 

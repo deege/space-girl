@@ -310,6 +310,7 @@ namespace SpaceGirl
                     var mark = Mark(routeScenery, item.sprite.name, item.sprite, Mathf.RoundToInt(item.size.x * Ppu),
                         Mathf.RoundToInt(item.size.y * Ppu), -10 + item.layer, Color.white);
                     mark.color = new Color32(160, 164, 184, 255);
+                    if (theme.refraction) mark.color = new Color(1, 1, 1, .24f);
                     mark.transform.localPosition = item.position * LandmarkDepth + PivotOffset(mark.sprite, item.size);
                     routeLandmarks.Add(mark);
                 }
@@ -410,7 +411,6 @@ namespace SpaceGirl
             hitbox.color = reduceFlashes && run.Protected ? new Color32(95, 211, 194, 255) :
                 art.torsoMark ? Color.white : Color.clear;
             visible.Clear();
-            if (theme.lightingBpm > 0 && theme.disc && theme.ribbons) DrawDiscoLights(run);
             var section = run.Section;
             float skyX = 640 - 11 * Mathf.Sin(run.SkyPhase);
             scenery.transform.localPosition = At(skyX, 360);
@@ -422,6 +422,7 @@ namespace SpaceGirl
             }
             var centerOffset = new Point(run.GroundScroll / Ppu, travel?.Y ?? 0);
             BeginEffects();
+            if (theme.lightingBpm > 0 && theme.disc && theme.ribbons) DrawDiscoLights(run);
             ScrollBands(run.GroundScroll, centerOffset.Y, musicSeconds, run.Tick);
             ScrollLayer(farTiles, 560, .18f, centerOffset, travel.HasValue ? null : run.FarScroll);
             ScrollLayer(middleTiles, 600, .48f, centerOffset, travel.HasValue ? null : run.MiddleScroll);
@@ -844,6 +845,11 @@ namespace SpaceGirl
         {
             float beat = LightingBeat(run);
             float pulse = reduceFlashes ? 0 : Mathf.Cos(beat * 2 * Mathf.PI);
+            if (theme.refraction)
+            {
+                DrawRefractions(beat, pulse);
+                return;
+            }
             var lights = Actor(theme.ribbons, "Dance floor", theme.ribbons, 1360, 720, -3, Color.white);
             lights.transform.localPosition = At(640 + 35 * Mathf.Sin(beat * .4f), 360);
             lights.color = new Color(1, 1, 1, .42f + .05f * pulse);
@@ -853,6 +859,18 @@ namespace SpaceGirl
                 At(555 + 115 * Mathf.Cos(center.X * .12f), 158 + center.Y * 3);
             disc.transform.localRotation = Quaternion.Euler(0, 0, -beat * 5);
             disc.color = new Color(1, 1, 1, .28f + .03f * pulse);
+        }
+
+        /// <summary>Counter-rotate the iris and its rim behind the combat plane, keeping the center dark.</summary>
+        private void DrawRefractions(float beat, float pulse)
+        {
+            float phase = beat * .09f;
+            var origin = new Point(640 + 230 * Mathf.Sin(phase), 185 + 28 * Mathf.Cos(phase * 2));
+            Layer(theme.disc, origin, 360, 360, beat * 3, new Color(.57f, .5f, 1, .25f), -17);
+            Layer(theme.disc, origin, 442, 442, -beat * 2, new Color(1, .35f, .65f, .13f), -18);
+            float drift = Mathf.Sin(phase * 3);
+            Layer(theme.ribbons, new Point(640, 360 + drift * 24), 1450, 800, drift * 3,
+                new Color(1, 1, 1, .42f + pulse * .035f), -12);
         }
 
         /// <summary>Preview the active bank, current direction or returning attack before the volley.</summary>

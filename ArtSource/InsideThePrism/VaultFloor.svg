@@ -1,3 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="100" viewBox="0 0 640 100">
-<defs><pattern id="cut" width="160" height="90" patternUnits="userSpaceOnUse"><path d="M0 8h160v82H0z" fill="#170C1D"/><path d="M0 9l64 58L90 9l44 26 26-26" stroke="#44142C" fill="none" stroke-width="3"/><path d="M0 9h160" stroke="#8B2248" stroke-width="4"/></pattern></defs><rect width="640" height="100" fill="url(#cut)"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="100" stroke-linejoin="round">
+<title>Inside the Prism · VaultFloor</title>
+<defs><linearGradient id="shard"><stop offset="0" stop-color="#140c35"/><stop offset="0.5" stop-color="#2d1d5b"/><stop offset="1" stop-color="#18103e"/></linearGradient><g id="spike" stroke="#0a061c" stroke-width="3"><path d="M0 0L-55 -113L0 -195L55 -113Z" fill="url(#shard)"/><path d="M0 -195L-22 -105L0 0L31 -116Z" fill="#42194f"/><path d="M0 -195L-22 -105L-55 -113Z" fill="#14476c"/><path d="M0 -195L31 -116L55 -113Z" fill="#7a215f"/><path fill="#110b2d" d="M-9 -108L0 -143L12 -109L0 -70Z"/></g></defs>
+<use xlink:href="#spike" transform="translate(0 112) rotate(0.0) scale(0.45 0.43)"/>
+<use xlink:href="#spike" transform="translate(40 112) rotate(6.9) scale(0.45 0.44)"/>
+<use xlink:href="#spike" transform="translate(80 112) rotate(12.7) scale(0.45 0.34)"/>
+<use xlink:href="#spike" transform="translate(120 112) rotate(16.6) scale(0.45 0.21)"/>
+<use xlink:href="#spike" transform="translate(160 112) rotate(18.0) scale(0.45 0.15)"/>
+<use xlink:href="#spike" transform="translate(200 112) rotate(16.6) scale(0.45 0.21)"/>
+<use xlink:href="#spike" transform="translate(240 112) rotate(12.7) scale(0.45 0.34)"/>
+<use xlink:href="#spike" transform="translate(280 112) rotate(6.9) scale(0.45 0.44)"/>
+<use xlink:href="#spike" transform="translate(320 112) rotate(0.0) scale(0.45 0.43)"/>
+<use xlink:href="#spike" transform="translate(360 112) rotate(-6.9) scale(0.45 0.36)"/>
+<use xlink:href="#spike" transform="translate(400 112) rotate(-12.7) scale(0.45 0.28)"/>
+<use xlink:href="#spike" transform="translate(440 112) rotate(-16.6) scale(0.45 0.24)"/>
+<use xlink:href="#spike" transform="translate(480 112) rotate(-18.0) scale(0.45 0.24)"/>
+<use xlink:href="#spike" transform="translate(520 112) rotate(-16.6) scale(0.45 0.24)"/>
+<use xlink:href="#spike" transform="translate(560 112) rotate(-12.7) scale(0.45 0.28)"/>
+<use xlink:href="#spike" transform="translate(600 112) rotate(-6.9) scale(0.45 0.36)"/>
+<use xlink:href="#spike" transform="translate(640 112) rotate(-0.0) scale(0.45 0.43)"/>
+
 </svg>
