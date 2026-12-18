@@ -1,6 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="200" viewBox="0 0 500 100" stroke="#21142e" stroke-width="4" stroke-linejoin="round">
 <title>Chrome Canyon · generator, rotor arm, beam projector, live column and warning path</title>
 <defs>
+<linearGradient id="amber" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#fffca0"/><stop offset="0.5" stop-color="#ffb626"/><stop offset="1.0" stop-color="#ed3254"/></linearGradient>
+<linearGradient id="ruby" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ff9166"/><stop offset="0.5" stop-color="#ff245c"/><stop offset="1.0" stop-color="#7a116a"/></linearGradient>
+<linearGradient id="rose" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffd3ce"/><stop offset="0.5" stop-color="#ff4899"/><stop offset="1.0" stop-color="#9220d9"/></linearGradient>
+<linearGradient id="ice" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffffed"/><stop offset="0.5" stop-color="#26f6ff"/><stop offset="1.0" stop-color="#394ac2"/></linearGradient>
+<linearGradient id="surf" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#d9ffbe"/><stop offset="0.5" stop-color="#26ffb0"/><stop offset="1.0" stop-color="#1661b9"/></linearGradient>
+<linearGradient id="plum" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ff85f1"/><stop offset="0.5" stop-color="#984aff"/><stop offset="1.0" stop-color="#351674"/></linearGradient>
+<linearGradient id="acid" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#f9ff72"/><stop offset="0.5" stop-color="#a6ff1d"/><stop offset="1.0" stop-color="#0c9e89"/></linearGradient>
+<linearGradient id="steel" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#defcff"/><stop offset="0.5" stop-color="#6984dc"/><stop offset="1.0" stop-color="#232052"/></linearGradient>
+<linearGradient id="night" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#65529d"/><stop offset="0.5" stop-color="#321759"/><stop offset="1.0" stop-color="#15092f"/></linearGradient>
+<linearGradient id="cream" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#ffe3a3"/><stop offset="1.0" stop-color="#fa6d4b"/></linearGradient>
+</defs>
+
+<defs>
  <linearGradient id="case" x2="0%" y2="100%"><stop stop-color="#fff1bf"/><stop offset=".29" stop-color="#e77831"/><stop offset=".45" stop-color="#873443"/><stop offset=".65" stop-color="#ffb761"/><stop offset="1" stop-color="#ad3744"/></linearGradient>
  <linearGradient id="power" x2="0%" y2="100%"><stop stop-color="#abff86"/><stop offset=".56" stop-color="#0df79e"/><stop offset="1" stop-color="#069968"/></linearGradient>
  <linearGradient id="beam">
@@ -8,25 +21,14 @@
  </linearGradient>
  <g id="pin"><circle cy="-39" r="6" fill="#253454" stroke-width="2"/><circle cy="-39" r="3" stroke="none" fill="#95f6ff"/></g>
 </defs>
-<g transform="translate(50 50)">
- <path fill="url(#case)" d="M-20-46H20L46-20V20L20 46H-20L-46 20V-20Z"/>
- <circle r="37" fill="#19364c"/><circle r="31" fill="url(#power)" stroke="#97ffb5" stroke-width="2"/>
- <use href="#pin"/><use href="#pin" transform="rotate(90)"/><use href="#pin" transform="rotate(180)"/><use href="#pin" transform="rotate(270)"/>
- <path d="M3-25L-17 4H-3L-8 25L18-6H4L10-25Z" fill="#fffdd4" stroke-width="5"/>
+<g id="Generators-0" transform="translate(50 50)" stroke="none" stroke-width="0">
+<g transform="translate(0 0) scale(3.308 3.308)"><g transform="translate(0 0)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#steel)" stroke="#160b31" stroke-width="1.4"/></g><g transform="translate(0 0) rotate(45)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#steel)" stroke="#160b31" stroke-width="1.4"/></g><g transform="translate(0 0) rotate(90)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#steel)" stroke="#160b31" stroke-width="1.4"/></g><g transform="translate(0 0) rotate(135)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#steel)" stroke="#160b31" stroke-width="1.4"/></g><g transform="translate(0 0) rotate(180)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#steel)" stroke="#160b31" stroke-width="1.4"/></g><g transform="translate(0 0) rotate(225)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#steel)" stroke="#160b31" stroke-width="1.4"/></g><g transform="translate(0 0) rotate(270)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#steel)" stroke="#160b31" stroke-width="1.4"/></g><g transform="translate(0 0) rotate(315)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#steel)" stroke="#160b31" stroke-width="1.4"/></g><ellipse cx="0" cy="0" rx="10" ry="10" fill="url(#steel)" stroke="#160b31" stroke-width="1.6"/><ellipse cx="0" cy="0" rx="7" ry="7" fill="url(#night)" stroke="#160b31" stroke-width="1.5"/><g transform="translate(0 0)"><ellipse cx="0" cy="-5" rx="1.1" ry="1.1" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(60)"><ellipse cx="0" cy="-5" rx="1.1" ry="1.1" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(120)"><ellipse cx="0" cy="-5" rx="1.1" ry="1.1" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(180)"><ellipse cx="0" cy="-5" rx="1.1" ry="1.1" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(240)"><ellipse cx="0" cy="-5" rx="1.1" ry="1.1" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(300)"><ellipse cx="0" cy="-5" rx="1.1" ry="1.1" fill="#fffbe1" stroke="none" stroke-width="0"/></g><ellipse cx="0" cy="0" rx="3" ry="3" fill="url(#ice)" stroke="#160b31" stroke-width="1"/></g><ellipse cx="0" cy="0" rx="30" ry="30" fill="url(#acid)" stroke="#160b31" stroke-width="2.4"/><path d="M6 -26L-21 5H-2L-8 25L20 -7H2Z" fill="url(#cream)" stroke="#160b31" stroke-width="2.6"/><g transform="translate(0 0)"><ellipse cx="0" cy="-37" rx="3.3" ry="3.3" fill="#2ee7ff" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(90)"><ellipse cx="0" cy="-37" rx="3.3" ry="3.3" fill="#2ee7ff" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(180)"><ellipse cx="0" cy="-37" rx="3.3" ry="3.3" fill="#2ee7ff" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(270)"><ellipse cx="0" cy="-37" rx="3.3" ry="3.3" fill="#2ee7ff" stroke="none" stroke-width="0"/></g>
 </g>
-<g transform="translate(100)">
- <path d="M2 19H53L64 5H93L98 28V72L91 95H64L50 81H2Z" fill="#f73621" stroke-width="4"/>
- <path d="M2 38L26 18L52 28L67 15H88L92 37V63L88 85H67L52 72L26 82L2 62Z" fill="url(#case)"/>
- <path d="M2 30H72L83 46V54L72 70H2Z" fill="#293043"/>
- <path d="M21 35H27L34 50L27 65H21L28 50ZM39 35H45L52 50L45 65H39L46 50ZM57 35H63L70 50L63 65H57L64 50Z" fill="#ffb933" stroke="none"/>
- <path d="M94 22V78M64 12H88M64 88H88" stroke="#fff6ae" stroke-width="5"/>
- <path d="M11 21H55M11 79H55" stroke="#ff7030" stroke-width="8"/>
+<g id="Generators-1" transform="translate(150 50)" stroke="none" stroke-width="0">
+<rect x="-47" y="-22" width="89" height="44" rx="7" fill="url(#steel)" stroke="#160b31" stroke-width="2.5"/><rect x="-44" y="-15" width="84" height="30" rx="4" fill="url(#night)" stroke="#160b31" stroke-width="2.5"/><g transform="translate(-12 0) scale(1.33 1.33)"><g transform="translate(0 0)"><path d="M4 -10L-3 0L4 10H-4L-11 0L-4 -10Z" fill="url(#ice)" stroke="#160b31" stroke-width="2"/></g><g transform="translate(13 0)"><path d="M4 -10L-3 0L4 10H-4L-11 0L-4 -10Z" fill="url(#amber)" stroke="#160b31" stroke-width="2"/></g><g transform="translate(26 0)"><path d="M4 -10L-3 0L4 10H-4L-11 0L-4 -10Z" fill="url(#ruby)" stroke="#160b31" stroke-width="2"/></g></g><rect x="27" y="-31" width="17" height="62" rx="3" fill="url(#amber)" stroke="#160b31" stroke-width="2.5"/><path d="M32 -18V19" fill="none" stroke="#fffbe1" stroke-width="3"/>
 </g>
-<g transform="translate(200)">
- <path d="M8 12H92L96 67L73 91H27L4 67Z" fill="url(#case)" stroke-width="6"/>
- <path d="M15 34H85V65L67 84H33L15 65Z" fill="#2b263e"/>
- <path d="M21 45H79L65 72H35Z" fill="#ff5630"/>
- <path d="M34 61H66M6 55L15 75M94 55L85 75" stroke="#ffe183" stroke-width="7"/>
+<g id="Generators-2" transform="translate(250 50)" stroke="none" stroke-width="0">
+<path d="M-43 -34H43L39 14L15 36H-15L-39 14Z" fill="url(#steel)" stroke="#160b31" stroke-width="2.6"/><rect x="-33" y="-26" width="66" height="24" rx="6" fill="url(#plum)" stroke="#160b31" stroke-width="2.5"/><ellipse cx="30" cy="-11" rx="6" ry="6" fill="url(#amber)" stroke="#160b31" stroke-width="2.4"/><g transform="translate(0 0) scale(-1 1)"><ellipse cx="30" cy="-11" rx="6" ry="6" fill="url(#amber)" stroke="#160b31" stroke-width="2.4"/></g><g transform="translate(0 4) scale(2 2)"><ellipse cx="0" cy="0" rx="11" ry="11" fill="#160b31" stroke="#160b31" stroke-width="2.4"/><ellipse cx="0" cy="0" rx="9" ry="9" fill="url(#ruby)" stroke="#fffbe1" stroke-width="1"/><ellipse cx="0" cy="0" rx="5" ry="5" fill="#160b31" stroke="none" stroke-width="0"/><ellipse cx="-3" cy="-4" rx="2.7" ry="2.7" fill="#fffbe1" stroke="none" stroke-width="0"/><ellipse cx="3" cy="3" rx="1.5" ry="1.5" fill="#2ee7ff" stroke="none" stroke-width="0"/><path d="M-6 4Q-3 8 2 7" fill="none" stroke="#fffbe1" stroke-width="1.1"/></g>
 </g>
 <path d="M300 0H400V100H300Z" stroke="none" fill="url(#beam)"/>
 <g transform="translate(400)" stroke="none">
