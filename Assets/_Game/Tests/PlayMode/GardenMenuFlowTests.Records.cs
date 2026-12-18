@@ -15,6 +15,8 @@ namespace SpaceGirl.Tests
         {
             var pilot = Game.transform.Find("Midnight Garden/Space Girl");
             var pose = pilot.Find("Drawn heroine").GetComponent<SpriteRenderer>();
+            var arm = pilot.Find("Firing gesture").GetComponent<SpriteRenderer>();
+            var cape = pilot.Find("Mirror cape").GetComponent<SpriteRenderer>();
             var trail = pilot.Find("Flight magic").GetComponent<MeshRenderer>();
             var mesh = trail.GetComponent<MeshFilter>().sharedMesh;
             foreach (var heroine in new[] { Heroine.GlamRock, Heroine.DiscoQueen, Heroine.SpaceRacer })
@@ -27,6 +29,13 @@ namespace SpaceGirl.Tests
                 AssertFreshHud();
                 Assert.That(pose.sprite.texture.name, Is.EqualTo(heroine.ToString()));
                 Assert.That(pose.sprite.pivot, Is.EqualTo(new Vector2(236, 112)));
+                Assert.That(arm.sortingOrder, Is.LessThan(pose.sortingOrder));
+                Assert.That(cape.enabled, Is.EqualTo(heroine == Heroine.DiscoQueen));
+                if (cape.enabled)
+                {
+                    Assert.That(cape.sortingOrder, Is.LessThan(arm.sortingOrder));
+                    Assert.That(cape.sprite.pivot, Is.EqualTo(pose.sprite.pivot));
+                }
                 Assert.That(trail.enabled, Is.True);
                 Assert.That(trail.sortingOrder, Is.LessThan(pose.sortingOrder));
                 Assert.That(mesh.bounds.min.x, Is.LessThan(-1));

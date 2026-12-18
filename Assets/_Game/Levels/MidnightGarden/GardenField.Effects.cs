@@ -381,11 +381,14 @@ namespace SpaceGirl
             {
                 case ShotKind.Lance:
                     mark.sprite = Print(Fx.Lance);
+                    if (illustrated.Album != null)
+                        Layer(illustrated.Album.Beam, shot.Position - new Point(52, 0), 94, 15, 0, Color.white, 18);
                     width = 116;
                     height = 40;
                     break;
                 case ShotKind.Groundwave:
                     mark.sprite = groundwaveFrames[(int)shot.TravelTicks % groundwaveFrames.Length];
+                    if (illustrated.Album != null) DrawCrests(shot, tick);
                     width = 98;
                     height = 63;
                     break;
@@ -393,24 +396,77 @@ namespace SpaceGirl
                     mark.sprite = Print(Fx.Kitten);
                     width = height = 17;
                     break;
+                case ShotKind.Bomb:
+                    DrawBomb(mark, shot, tick, angle);
+                    return;
                 default:
-                    bool bomb = shot.Kind == ShotKind.Bomb;
                     bool disco = Artist == Heroine.DiscoQueen;
+                    bool racer = Artist == Heroine.SpaceRacer;
+                    width = disco ? 25 : racer ? 32 : 44;
+                    height = disco ? 25 : 16;
                     if (illustrated.Album != null)
-                        mark.sprite = bomb ? illustrated.Album.Bomb : illustrated.Album.ForwardShot(shot.Velocity.Y);
-                    width = bomb ? 27 : disco ? 18 : 25 + power;
-                    height = bomb ? 27 : disco ? 15 : 11;
-                    int length = bomb ? 17 : 8 + power * 7;
-                    var tail = Artist == Heroine.SpaceRacer ? Fx.RacerTail : disco ? Fx.DiscoTail : Fx.GlamTail;
-                    var behind = shot.Position - Point.Normalize(shot.Velocity) * ((length + width) * .5f - 4);
-                    Layer(tail, behind, length, bomb ? 15 : 6 + power, angle, disco ? .38f : .72f, 18);
-                    if (disco) angle += tick * (bomb ? 9 : 5);
-                    if (power == 3 && !bomb && Artist == Heroine.GlamRock)
-                        Layer(Fx.Strum, behind, 28, 16, angle, .8f, 18);
+                    {
+                        mark.sprite = illustrated.Album.ForwardShot(shot.Velocity.Y);
+                        int length = racer ? 12 + 3 * power : 20 + 6 * power;
+                        var behind = shot.Position - Point.Normalize(shot.Velocity) * ((length + width) * .5f - 5);
+                        Layer(illustrated.Album.Trail, behind, length, disco ? 11 : 7, angle,
+                            new Color(1, 1, 1, racer ? .81f : .72f), 18);
+                    }
+                    if (disco) angle += tick * 5.73f;
                     break;
             }
             Size(mark, width, height);
             mark.transform.localRotation = Quaternion.Euler(0, 0, angle);
+        }
+
+        /// <summary>Keep the disc level over both skips and turn the other two cores along their fall.</summary>
+        private void DrawBomb(SpriteRenderer mark, IShotView shot, int tick, float angle)
+        {
+            var album = illustrated.Album;
+            if (album != null) mark.sprite = album.Bomb;
+            var tip = shot.Position;
+            if (Artist == Heroine.DiscoQueen)
+            {
+                Size(mark, 55, 26);
+                angle = 10 * Mathf.Sin(.1f * tick);
+                var rim = tip + new Point(20 * Mathf.Cos(.2f * tick), 6 * Mathf.Sin(.2f * tick));
+                Layer(Fx.Flash, rim, 19, 19, tick * 4, reduceFlashes ? .45f : 1, 26);
+                for (int i = 1; i <= 6; i++)
+                {
+                    float t = i * .018f;
+                    var pos = tip - shot.Velocity * t + new Point(0, 325 * t * t);
+                    if (pos.Y > GardenEncounter.Ground) break;
+                    Layer(i % 2 == 0 ? Fx.Gold : Fx.Twinkle, pos, 16 - i, 16 - i, tick * 5, .9f - i * .1f, 18);
+                }
+            }
+            else
+            {
+                bool flame = Artist == Heroine.GlamRock;
+                int size = flame ? 38 : 32;
+                Size(mark, size, size);
+                var direction = Point.Normalize(shot.Velocity);
+                int tail = flame ? 57 : 86;
+                if (album != null)
+                {
+                    var outer = flame ? new Color32(249, 28, 80, 210) : new Color32(29, 77, 255, 210);
+                    var inner = flame ? new Color32(255, 135, 32, 255) : new Color32(43, 245, 255, 255);
+                    Layer(album.Taper, tip - direction * (tail * .5f), tail, 34, angle, outer, 17);
+                    Layer(album.Taper, tip - direction * (tail * .32f), tail * 2 / 3, 24, angle, inner, 18);
+                }
+                if (flame) angle += tick * 7;
+            }
+            mark.transform.localRotation = Quaternion.Euler(0, 0, angle);
+        }
+
+        /// <summary>Successive gold flame tips rise behind the active edge of a ground wave.</summary>
+        private void DrawCrests(IShotView wave, int tick)
+        {
+            for (int i = 0; i < 6 && i * 1.5f <= wave.TravelTicks; i++)
+            {
+                int h = Mathf.RoundToInt((7 - i) * (11 + Mathf.Sin(tick * .37f - i)));
+                var p = wave.Position - new Point(i * 15, h * .5f - 8);
+                Layer(illustrated.Album.Ground, p, 35, h, 0, new Color(1, 1, 1, 1 - i * .1f), 18);
+            }
         }
 
         /// <summary>Connects each actual strike to the moving hand, sharing one emitter across a whole volley.</summary>
@@ -451,7 +507,7 @@ namespace SpaceGirl
             float angle = -Mathf.Atan2(path.Y, path.X) * Mathf.Rad2Deg;
             int span = Mathf.RoundToInt(path.Length());
             var center = (hand + hit) * .5f;
-            if (span > 1)
+            if (span > 1 && (glam || disco))
             {
                 var tint = disco ? new Color(.1f, 1, .92f, .74f * fade) : new Color(.5f, .85f, 1, fade);
                 Layer(square, center, span, disco ? 3 : 5, angle, tint, 17);
@@ -469,8 +525,8 @@ namespace SpaceGirl
                 }
                 else
                 {
-                    Layer(glam ? Fx.GlamTail : Fx.RacerTail, center, span, 25, angle, fade, 18);
-                    Layer(glam ? Fx.Wave : Fx.Driver, hand + path * age, 82, 48, angle, fade, 19);
+                    Layer(Fx.GlamTail, center, span, 25, angle, fade, 18);
+                    Layer(Fx.Wave, hand + path * age, 82, 48, angle, fade, 19);
                 }
             }
             if (glam)
@@ -487,70 +543,116 @@ namespace SpaceGirl
                 if (kick > 0) Layer(Fx.Drop, impact, height, width, 90, kick * fade, 24);
                 int diameter = Mathf.RoundToInt(48 + age * 92);
                 Layer(Fx.Bass, hit, diameter, diameter, age * 90, fade * .76f, 18);
-            }
-            else Layer(Fx.Driver, impact, height, width, -90, fade, 24);
-        }
-
-        /// <summary>Centers each shield or beam on its current simulation point or segment.</summary>
-        private void DrawPower(PowerTrace power, int tick)
-        {
-            bool disco = Artist == Heroine.DiscoQueen;
-            Fx ink = power.Kind switch
-            {
-                PrismKind.Sunburst => disco ? Fx.Mirror : Fx.Slip,
-                PrismKind.StarLance => disco ? Fx.Arc : Fx.Laser,
-                _ => power.Star ? Fx.Gold : Fx.Warp
-            };
-            var mark = Actor(power, "Prism effect", Print(ink), 1, 1, 24, Color.white);
-            var center = (power.Start + power.End) * .5f;
-            mark.transform.localPosition = At(center.X, center.Y);
-            var line = power.End - power.Start;
-            int span = Mathf.Max(1, Mathf.RoundToInt(line.Length()));
-            if (ink == Fx.Gold || ink == Fx.Mirror)
-            {
-                int size = power.Star ? 29 + 6 * (power.Level - 1) : 41;
-                Size(mark, size, size);
-                mark.transform.localRotation = Quaternion.Euler(0, 0, tick * (power.Star ? 2 : -3));
-            }
-            else if (ink == Fx.Slip) Size(mark, 26, 110);
-            else if (ink == Fx.Warp)
-            {
-                Size(mark, 163, 94);
-                mark.color = new Color(1, 1, 1, reduceFlashes ? .38f : .76f);
-                mark.sortingOrder = 16;
-                mark.transform.localRotation = Quaternion.Euler(0, 0, tick * 2);
-                for (int i = 1; i < power.Level; i++)
-                    Layer(Fx.Warp, center, 163 + 56 * i, 94 + 34 * i, tick * 2 + 60 * i,
-                        reduceFlashes ? .22f : .52f, 16);
+                for (int i = 0; i < 3; i++)
+                {
+                    float t = Mathf.Repeat(age + i / 3f, 1);
+                    var ring = Point.Lerp(power.Start, power.End, t);
+                    Layer(illustrated.Album.Ground, ring, 65, 24, 0, new Color(1, 1, 1, fade), 25);
+                }
             }
             else
             {
-                Size(mark, span, disco ? 44 + (power.Level - 1) * 12 : 16);
-                mark.transform.localRotation = Quaternion.Euler(0, 0, -Mathf.Atan2(line.Y, line.X) * Mathf.Rad2Deg);
-                if (ink == Fx.Laser)
+                Layer(Fx.Driver, impact, height, width, -90, fade, 24);
+                var column = new Point(hit.X, hit.Y * .5f);
+                var tint = new Color(1, 1, 1, fade);
+                Layer(illustrated.Album.Beam, column, Mathf.RoundToInt(hit.Y), 13, -90, tint, 18);
+                for (int i = 0; i < 4; i++)
                 {
-                    if (Artist == Heroine.GlamRock) RainbowBeam(center, span, tick);
-                    Layer(Fx.Zap, power.Start, 44, 44, tick * 4, reduceFlashes ? .4f : 1, 26);
-                    if (power.End.X < PlayfieldWidth)
-                        Layer(Fx.Crackle, power.End, 50, 50, -tick * 6, reduceFlashes ? .35f : .88f, 26);
+                    float y = hit.Y * Mathf.Repeat(age + i * .25f, 1);
+                    Layer(illustrated.Album.Ground, new Point(hit.X, y), 17, 23, 0, tint, 25);
                 }
             }
         }
 
-        /// <summary>Fans six bands around the white lance core, spanning its 64-pixel damage lane.</summary>
-        private void RainbowBeam(Point center, int span, int tick)
+        /// <summary>Centers each shield, collectible or beam on the simulation's live geometry.</summary>
+        private void DrawPower(PowerTrace power, int tick)
         {
-            for (int band = 0; band < 6; band++)
+            var album = illustrated.Album;
+            var center = (power.Start + power.End) * .5f;
+            var sprite = power.Kind == PrismKind.Sunburst ? album.Shield :
+                power.Kind == PrismKind.StarLance ? album?.Beam ?? Print(Fx.Laser) :
+                Print(power.Star ? Fx.Gold : Fx.Warp);
+            var mark = Actor(power, "Prism effect", sprite, 1, 1, 24, Color.white);
+            mark.transform.localPosition = At(center.X, center.Y);
+            if (power.Star)
             {
-                var tint = Color.HSVToRGB(.14f * band, .8f, 1);
-                tint.a = reduceFlashes ? .48f : .84f;
-                Layer(square, center + new Point(0, (band - 2.5f) * 11), span, 11, 0, tint, 21);
+                int size = 29 + 6 * (power.Level - 1);
+                Size(mark, size, size);
+                mark.transform.localRotation = Quaternion.Euler(0, 0, tick * 2);
             }
-            for (int x = tick * 12 % 136; x < span; x += 136)
+            else if (power.Kind == PrismKind.Sunburst)
             {
-                float y = 24 * Mathf.Sin(x * .018f + tick * .09f);
-                Layer(Fx.Twinkle, center + new Point(x - span * .5f, y), 28, 28, tick * 3, reduceFlashes ? .3f : .9f, 25);
+                bool mirror = Artist == Heroine.DiscoQueen;
+                if (mirror) mark.transform.localRotation = Quaternion.Euler(0, 0, -tick * 3);
+                Size(mark, mirror ? 46 : 30, mirror ? 46 : 116);
+                Layer(Fx.Flash, center, 19, 19, tick * 4, reduceFlashes ? .4f : .82f, 25);
             }
+            else if (power.Kind == PrismKind.SpectrumBreak) DrawClock(mark, center, power, tick);
+            else DrawBeam(mark, power, tick);
+        }
+
+        /// <summary>Expand concentric ripples behind the hour marks for the remaining slow-motion time.</summary>
+        private void DrawClock(SpriteRenderer mark, Point center, PowerTrace power, int tick)
+        {
+            float age = (150 - power.Expires + tick) / 150f;
+            float fade = Mathf.Clamp01((1 - age) * 5) * (reduceFlashes ? .35f : .75f);
+            Size(mark, 216, 216);
+            mark.color = new Color(.3f, .8f, 1, fade);
+            mark.sortingOrder = 16;
+            for (int i = 0; i < 12; i++)
+            {
+                float a = i * Mathf.PI / 6;
+                var p = center + new Point(Mathf.Cos(a), Mathf.Sin(a)) * 104;
+                Layer(illustrated.Album.Ground, p, 10, 16, 90 - i * 30, new Color(.4f, 1, 1, fade), 17);
+            }
+            float phase = age * Mathf.PI * 2;
+            var hand = center - new Point(Mathf.Sin(phase), Mathf.Cos(phase)) * 48;
+            Layer(square, hand, 96, 3, 90 + 360 * age, new Color(.25f, 1, 1, fade), 17);
+            int count = 2 + power.Level;
+            for (int i = 0; i < count; i++)
+            {
+                float t = Mathf.Repeat(age + i / (float)count, 1);
+                int size = Mathf.RoundToInt(210 + t * 960);
+                Layer(illustrated.Album.Ripple, center, size, size, 0,
+                    new Color(.49f, .55f, 1, fade * .56f * (1 - t)), 15);
+            }
+        }
+
+        /// <summary>Tile the moving white wave along each live beam, including diagonal chain links.</summary>
+        private void DrawBeam(SpriteRenderer mark, PowerTrace power, int tick)
+        {
+            var line = power.End - power.Start;
+            float angle = -Mathf.Atan2(line.Y, line.X) * Mathf.Rad2Deg;
+            int span = Mathf.Max(1, Mathf.RoundToInt(line.Length()));
+            bool wide = Artist == Heroine.GlamRock;
+            bool chain = Artist == Heroine.DiscoQueen;
+            float fade = reduceFlashes ? .53f : 1;
+            if (chain) fade *= Mathf.Clamp01((power.Expires - tick) / 6f);
+            var tint = new Color(1, 1, 1, fade);
+            if (!chain && !wide && power.Lane != 0)
+                tint = power.Lane == 1 ? new Color(.38f, .58f, 1, fade) : new Color(1, .28f, .64f, fade);
+            mark.color = tint;
+            Size(mark, span, wide ? 64 : chain ? 12 : 16);
+            mark.transform.localRotation = Quaternion.Euler(0, 0, angle);
+            var wave = illustrated.Album?.Wave(tick);
+            if (!wave) return;
+            int count = Mathf.Max(1, Mathf.RoundToInt(span / 108f));
+            int width = Mathf.CeilToInt(span / (float)count);
+            for (int i = 0; i < count; i++)
+            {
+                var p = power.Start + line * ((i + .5f) / count);
+                Layer(wave, p, width, wide ? 37 : 13, angle, new Color(1, 1, 1, fade), 25);
+            }
+            for (int i = 0; i < 6; i++)
+            {
+                float t = Mathf.Repeat(tick / 30f + i / 6f, 1);
+                int size = wide ? 28 : 14;
+                Layer(Fx.Flash, power.Start + line * t, size, size, tick * 4, fade, 26);
+            }
+            if (!chain) Layer(Fx.Zap, power.Start, 47, 47, tick * 4, fade, 26);
+            int impact = wide ? 91 : 48;
+            Layer(chain ? Fx.Glass : Fx.Crackle, power.End, impact, impact, -tick * 6, fade, 26);
+            Layer(Fx.Flash, power.End, impact, impact, tick * 3, fade, 27);
         }
 
         /// <summary>Uses the same lock, endpoints and active ticks as the rail collision check.</summary>
@@ -795,7 +897,8 @@ namespace SpaceGirl
                 if (!(pair.Key is IShotView shot) || shot.Kind != ShotKind.Seed) continue;
                 var pos = shot.Position;
                 if (pos.X < 0 || pos.X > 1280 || pos.Y < 0 || pos.Y > 720) continue;
-                Burst(Fx.Dust, pos, tick, 10, 33);
+                Burst(Artist == Heroine.GlamRock ? Fx.Gold : Artist == Heroine.DiscoQueen ? Fx.Twinkle : Fx.Glass,
+                    pos, tick, 14, 33);
                 if (--remaining == 0) break;
             }
         }

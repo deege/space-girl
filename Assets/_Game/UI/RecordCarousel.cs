@@ -23,7 +23,7 @@ namespace SpaceGirl
         private RawImage vertical;
         private Action<PracticeDifficulty> chooseDifficulty;
         private int level;
-        private Image body, arm;
+        private Image body, arm, cape;
         private Font font;
         private FlightCels[] albums;
         private Action<FlightCels> confirm;
@@ -104,6 +104,7 @@ namespace SpaceGirl
             back.raycastTarget = true;
             backGlyph = Element<RawImage>(transform, "Back control", 42, 42, -478, -312);
             backGlyph.color = Cream;
+            cape = Element<Image>(transform, "Cape preview", 216, 126, 405, -312);
             arm = Element<Image>(transform, "Fire preview", 216, 126, 405, -312);
             body = Element<Image>(transform, "Flight preview", 216, 126, 405, -312);
         }
@@ -155,9 +156,7 @@ namespace SpaceGirl
             selected = index;
             moved = Time.unscaledTime;
             var heroine = albums[index].Heroine;
-            // The far arm reaches over the mirror cape and behind the other two costumes.
-            if (heroine == Heroine.DiscoQueen) arm.transform.SetAsLastSibling();
-            else body.transform.SetAsLastSibling();
+            cape.enabled = heroine == Heroine.DiscoQueen;
             abilities.text = text["abilities." + heroine];
             caption.text = text.Format("record.play", text["record." + heroine]);
             for (int i = 0; i < sleeves.Length; i++)
@@ -187,6 +186,7 @@ namespace SpaceGirl
             vinyl.rectTransform.anchoredPosition = new Vector2(70 * t, 43);
             vinyl.rectTransform.localRotation = Quaternion.Euler(0, 0, -age * 45);
             int tick = (int)(age * GardenTuning.Hz);
+            cape.sprite = albums[selected].Cape(tick);
             body.sprite = albums[selected].Body(0, tick);
             arm.sprite = albums[selected].Arm(tick % 50);
         }

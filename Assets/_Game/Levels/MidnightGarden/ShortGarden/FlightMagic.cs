@@ -55,7 +55,7 @@ namespace SpaceGirl
             }
             (glow, ribbon, accent, speed) = album.Heroine switch
             {
-                Heroine.DiscoQueen => (Ink(126, 10, 255), Ink(190, 84, 255), Ink(245, 168, 255), 1.73f),
+                Heroine.DiscoQueen => (Ink(255, 185, 35), Ink(255, 213, 64), Ink(69, 255, 227), 1.73f),
                 Heroine.SpaceRacer => (Ink(7, 58, 255), Ink(25, 138, 255), Ink(80, 222, 255), 2.35f),
                 _ => (Ink(255, 0, 107), Ink(255, 81, 156), Ink(255, 190, 79), 1.75f)
             };
@@ -83,13 +83,13 @@ namespace SpaceGirl
             else if (album.Heroine == Heroine.SpaceRacer)
             {
                 hip = far ? new Vector2(428, 239) : new Vector2(426, 245);
-                tip = far ? new Vector2(190, 330) : new Vector2(254, 379);
+                tip = far ? new Vector2(175, 347) : new Vector2(239, 396);
                 angle = far ? 4 * Mathf.Sin(phase + .6f) : -4 * Mathf.Sin(phase - .4f);
             }
             else
             {
                 hip = far ? new Vector2(389, 268) : new Vector2(379, 263);
-                tip = far ? new Vector2(137, 369) : new Vector2(284, 374);
+                tip = far ? new Vector2(126, 376) : new Vector2(273, 381);
                 angle = far ? -5 * Mathf.Sin(phase - .64f) : 5 * Mathf.Sin(phase);
             }
             Vector2 p = hip + (Vector2)(Quaternion.Euler(0, 0, angle) * (tip - hip));
@@ -111,27 +111,36 @@ namespace SpaceGirl
             triangles.Clear();
             var rotation = Quaternion.Euler(0, 0, bank);
             var aura = album.Heroine == Heroine.GlamRock ? Ink(255, 24, 44) : glow;
-            Star(rotation * new Vector2(0, 12), 61, aura, .65f, 1);
-            Star(rotation * new Vector2(-34, -12), 48, aura, .53f, 1);
+            Star(rotation * new Vector2(0, 12), 53, aura, .29f, 1);
+            Star(rotation * new Vector2(-34, -12), 43, aura, .22f, 1);
             if (sinceFire >= 0 && sinceFire < 7)
             {
                 // Keep the flare on the live muzzle while the body banks behind it.
                 var hand = new Vector2(GardenEncounter.HandOffset.X, -GardenEncounter.HandOffset.Y);
                 float strength = 1 - sinceFire / 7f;
-                Star(hand, 19 + 23 * strength, aura, strength, 1);
+                Star(hand, 16 + 17 * strength, aura, strength * .65f, 1);
                 Star(hand, 18 * strength, Color.white, .9f * strength, 1);
             }
             for (int side = 0; side < 2; side++)
             {
                 Vector2 tip = rotation * Boot(side, phase);
-                Star(tip, 24, aura, .37f, 1);
+                Star(tip, 19, aura, .27f, 1);
                 Trace(side, tip, steps, shift);
                 ShapeRibbon(side, tick);
-                Strand(tick, 0, 7, glow, .24f);
-                Strand(tick, 0, 2.6f, side == 0 ? ribbon : accent, .92f);
-                Strand(tick, 0, .85f, Color.white, .96f);
-                Strand(tick, -1, 1.1f, ribbon, .95f);
-                Strand(tick, 1, 1, accent, .95f);
+                if (album.Heroine == Heroine.SpaceRacer)
+                {
+                    var thrust = rotation * new Vector2(-.94f, -.34f);
+                    Jet(tip, thrust, 43 + 5 * Mathf.Sin(tick * .4f + side), 7, glow);
+                    Jet(tip, thrust, 30 + 3 * Mathf.Sin(tick * .51f + side), 4, accent);
+                    Jet(tip, thrust, 19, 2, Color.white);
+                }
+                else
+                {
+                    Strand(tick, 0, 4, glow, .24f);
+                    Strand(tick, 0, 1, Color.white, .96f);
+                    Strand(tick, -1, 1.4f, ribbon, .95f);
+                    Strand(tick, 1, 1.4f, accent, .95f);
+                }
                 Sparkles(side, tick);
             }
             previous = torso;
@@ -143,6 +152,17 @@ namespace SpaceGirl
             mesh.SetTriangles(triangles, 0, false);
             mesh.RecalculateBounds();
             renderer.enabled = true;
+        }
+
+        /// <summary>Fans a tapered flame from the moving nozzle, banking with the pilot.</summary>
+        private void Jet(Vector2 tip, Vector2 direction, float length, float width, Color ink)
+        {
+            var across = new Vector2(-direction.y, direction.x) * width;
+            int start = vertices.Count;
+            Vertex(tip - direction * 3 + across, ink, .95f);
+            Vertex(tip - direction * 3 - across, ink, .95f);
+            Vertex(tip + direction * length, ink, .44f);
+            Triangle(start, start + 1, start + 2);
         }
 
         /// <summary>Keeps past boot positions in the scrolling playfield as the pilot moves and banks.</summary>
@@ -196,7 +216,7 @@ namespace SpaceGirl
             {
                 var p = path[age];
                 if (lane != 0)
-                    p += normals[age] * (lane * Mathf.Min(age * .5f, 7) * Mathf.Sin(age * .16f - tick * .052f));
+                    p += normals[age] * (lane * (2.2f + .6f * Mathf.Sin(age * .16f - tick * .052f)));
                 float fade = 1 - age / (float)Life;
                 float radius = Mathf.Max(.9f, width * fade);
                 int start = vertices.Count;
@@ -215,7 +235,7 @@ namespace SpaceGirl
         /// <summary>Emits a bounded set of repeatable sparks without sampling Unity's shared random state.</summary>
         private void Sparkles(int side, int tick)
         {
-            for (int i = 0; i < 38; i++)
+            for (int i = 0; i < 16; i++)
             {
                 int seed = i + side * 41;
                 int age = (tick + seed * 17) % Life;
@@ -241,7 +261,7 @@ namespace SpaceGirl
             Vertex(center, halo ? ink : Color.white, alpha);
             for (int j = 0; j < rays.Length; j++)
             {
-                Vertex(center + rays[j] * (j % 2 == 0 ? radius : radius * inset), ink, halo ? 0 : alpha);
+                Vertex(center + rays[j] * (j % 2 == 0 ? radius : radius * inset), halo ? Color.black : ink, halo ? 0 : alpha);
                 Triangle(start, start + j + 1, start + (j + 1) % rays.Length + 1);
             }
         }

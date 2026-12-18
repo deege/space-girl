@@ -674,11 +674,17 @@ namespace SpaceGirl
             if (run.PulseRadius > 0)
             {
                 pulse.transform.localPosition = At(run.PulseOrigin.X, run.PulseOrigin.Y);
-                // The painted rim sits 91 pixels from the center of a 192 pixel cell.
-                int diameter = Mathf.RoundToInt(run.PulseRadius * 192 / 91);
+                pulse.sprite = illustrated.Album?.Shield ?? Print(Fx.Sun);
+                int diameter = Mathf.RoundToInt(run.PulseRadius * (illustrated.Album == null ? 192f / 91 : 64f / 29));
                 Size(pulse, diameter, diameter);
                 pulse.color = new Color32(255, 255, 255, (byte)(reduceFlashes ? 85 : 210));
-                pulse.transform.localRotation = Quaternion.Euler(0, 0, run.PulseRadius * .15f);
+                for (int i = 0; i < 28; i++)
+                {
+                    float angle = run.Tick * .017f + i * Mathf.PI / 14;
+                    var rim = run.PulseOrigin + new Point(Mathf.Cos(angle), Mathf.Sin(angle)) * run.PulseRadius;
+                    int size = i % 2 == 0 ? 30 : 16;
+                    Layer(Fx.Gold, rim, size, size, run.Tick * 3, reduceFlashes ? .42f : .92f, 17);
+                }
             }
             DrawPowers(run);
             expired.Clear();

@@ -57,6 +57,13 @@ def body(layers, pilot, frame):
     kick, sway = sin(t), cos(t)
     tilt = 1.7 * sway - (12 * kick if hit else 0)
 
+    def glint(layer, x, y, radius):
+        """Turn and pulse a small reflection in the local space of its moving accessory."""
+        scale = radius * (.72 + .36 * cos(2 * t + x * .1))
+        ET.SubElement(layers[layer], "path", fill="#fffef1",
+                      transform=f"translate({x} {y}) rotate({18 * sway:.2f}) scale({scale:.2f})",
+                      d="M0 -1L.2 -.2L1 0L.2 .2L0 1L-.2 .2L-1 0L-.2 -.2Z")
+
     def wind(x, y):
         if pilot == "GlamRock":
             q, k = max(0, (460 - x) / 275), (460 - x) * .020
@@ -66,7 +73,7 @@ def body(layers, pilot, frame):
             q = min(1, max(0, (469 - x) / 115) + max(0, (76 - y) / 72) * .68)
             k = (469 - x) * .017 + (90 - y) * .011
             x += q * (7 * cos(t - k) + 4 * cos(t - k * .7))
-            y += q * (13 * sin(t - k) + 4 * sin(2 * t + x * .06))
+            y += q * (8 * sin(t - k) + 4 * sin(2 * t + x * .06))
         else:
             q, k = max(0, (472 - x) / 105), (472 - x) * .035
             x += q * 6 * sin(t - k + .85)
@@ -79,9 +86,13 @@ def body(layers, pilot, frame):
 
     if pilot == "GlamRock":
         ripple(layers["electric-mane"], wind)
+        glint("sunburst-suit", 466, 221, 13)
+        glint("electric-mane", 497, 142, 13)
+        glint("electric-mane", 418, 76, 14)
+        glint("near-leg", 359, 336, 10)
         rotate(layers["electric-mane"], tilt, 486, 146)
         rotate(layers["portrait"], tilt, 486, 146)
-        rotate(layers["back-arm"], 5 * sway, 434, 192)
+        rotate(layers["back-arm"], -10 + 5 * sway, 434, 192)
         rotate(layers["near-leg"], 5 * kick, 379, 263)
         rotate(layers["far-leg"], -5 * sin(t - .64), 389, 268)
     elif pilot == "DiscoQueen":
@@ -90,10 +101,13 @@ def body(layers, pilot, frame):
         rotate(layers["afro"], tilt, 473, 143)
         rotate(layers["portrait"], tilt, 473, 143)
         rotate(layers["hoop"], 9 * sin(t - .6) + tilt, 473, 116)
-        rotate(layers["sweeping-arm"], 6 * kick, 432, 175)
+        rotate(layers["sweeping-arm"], -14 + 6 * kick, 441, 189)
         rotate(layers["near-leg"], -5 * sway, 419, 262)
         rotate(layers["far-leg"], 5 * sin(t - .9), 415, 266)
-        tiles = (p for p in layers["mirror-cape"] if p.get("fill") in ("#fffee1", "#90fffb"))
+        glint("afro", 400, 77, 16)
+        glint("hoop", 447, 134, 10)
+        glint("near-leg", 426, 233, 11)
+        tiles = (p for p in layers["mirror-cape"] if p.get("fill") in ("#fffee1", "url(#aqua)") and not p.get("stroke"))
         for index, tile in enumerate(tiles):
             if cos(index * .65 - t) > .63:
                 tile.set("fill", "#fffbc1")
@@ -101,7 +115,12 @@ def body(layers, pilot, frame):
         ripple(layers["windblown-locks"], wind)
         for name in ("windblown-locks", "portrait", "helmet"):
             rotate(layers[name], tilt * 1.3, 485, 153)
-        rotate(layers["streamlined-arm"], 6 * kick, 455, 188)
+        rotate(layers["dial"], t * 90 / tau, 483, 130)
+        glint("helmet", 532 + 16 * sway, 96 - 7 * sway, 13)
+        glint("helmet", 470, 117, 10)
+        glint("near-leg", 259, 375, 10)
+        glint("far-leg", 195, 326, 10)
+        rotate(layers["streamlined-arm"], -5 + 4 * kick, 455, 188)
         rotate(layers["near-leg"], -4 * sin(t - .4), 426, 245)
         rotate(layers["far-leg"], 4 * sin(t + .6), 428, 239)
 
@@ -129,18 +148,24 @@ def fire(cell, layers, pilot, frame):
 
 
 def sheet(pilot, destination):
-    """Keep the shared chest pivot, original texture dimensions and six-column layout."""
+    """Keep the shared chest pivot and six-column layout."""
     source = ET.parse(SOURCE / (pilot + ".svg")).getroot()
-    atlas = ET.Element("svg", width="2304", height="1568", viewBox="0 0 4608 3136",
+    # Disco's pleats sit behind the far shoulder. Sample six cape poses independently of recoil.
+    cape = pilot == "DiscoQueen"
+    rows = 8 if cape else 7
+    atlas = ET.Element("svg", width="2304", height=str(rows * 224), viewBox=f"0 0 4608 {rows * 448}",
                        attrib={"stroke-linecap": "round", "stroke-linejoin": "round"})
     atlas.append(source.find("{*}defs"))
-    for index in range(42):
+    for index in range(rows * 6):
         pose = deepcopy(source)
         layers = {part.get("id"): part for part in pose.iter() if part.get("id")}
         cell = ET.SubElement(atlas, "g", transform=f"translate({index % 6 * 768} {index // 6 * 448})")
-        if index < 36:
+        if index >= 42:
+            body(layers, pilot, (index - 42) * 5)
+            cell.append(layers["mirror-cape"])
+        elif index < 36:
             body(layers, pilot, index)
-            cell.extend(part for part in pose.findall("{*}g") if part.get("id") != "fire-arm")
+            cell.extend(part for part in pose.findall("{*}g") if part.get("id") not in ("fire-arm", "mirror-cape"))
         else:
             fire(cell, layers, pilot, index - 36)
         for part in cell.iter():

@@ -7,7 +7,7 @@ namespace SpaceGirl
     internal sealed class IllustratedPilot
     {
         private const int Cruise = 0, Climb = 1, Dive = 2, Accelerate = 3, Brake = 4, Hit = 5;
-        private readonly SpriteRenderer body, arm;
+        private readonly SpriteRenderer body, arm, cape;
         private readonly FlightMagic magic;
         private Point previous;
         private int lastTick, row, fired;
@@ -18,6 +18,7 @@ namespace SpaceGirl
         internal IllustratedPilot(Transform pilot, Material material)
         {
             body = Layer(pilot, "Drawn heroine", material, 19);
+            cape = Layer(pilot, "Mirror cape", material, 17);
             arm = Layer(pilot, "Firing gesture", material, 18);
             magic = new FlightMagic(pilot);
         }
@@ -38,7 +39,7 @@ namespace SpaceGirl
             Album = album;
             body.enabled = arm.enabled = album != null;
             row = Cruise;
-            arm.sortingOrder = album?.Heroine == Heroine.DiscoQueen ? 20 : 18;
+            cape.enabled = album?.Heroine == Heroine.DiscoQueen;
             magic.Reset(album);
             pitch = 0;
             lastTick = -1;
@@ -63,10 +64,11 @@ namespace SpaceGirl
                 lastTick = tick;
             }
             float bank = pitch - 4.3f * Mathf.Cos(tick * Mathf.PI / 90) - 1.7f * Mathf.Sin(tick * Mathf.PI / 180);
-            body.transform.localRotation = arm.transform.localRotation = Quaternion.Euler(0, 0, bank);
+            cape.transform.localRotation = body.transform.localRotation = arm.transform.localRotation = Quaternion.Euler(0, 0, bank);
             body.sprite = Album.Body(row, tick, sinceHit);
             arm.sprite = Album.Arm(tick - fired);
-            body.color = arm.color = tint;
+            cape.sprite = Album.Cape(tick);
+            cape.color = body.color = arm.color = tint;
             magic.Render(tick, run.Torso, bank + body.transform.parent.localEulerAngles.z,
                 row == Hit ? sinceHit : -1, tint.a * (reduceFlashes ? .5f : 1), tick - fired);
         }
