@@ -38,6 +38,7 @@ MonoBehaviour:
     island: {fileID: 21300000, guid: 7f6942d8b0d140c7b21f997d862f0ab9, type: 3}
     distantPlanter: {fileID: 21300000, guid: 694ec74954e14d69a7156a67dc02161c, type: 3}
     patrol: {fileID: 21300000, guid: 9829707e6ee140efafba0701d26a416c, type: 3}
+    prismShots: {fileID: 2800000, guid: 5d0f00293af843c9895954abad051318, type: 3}
     enemyPoses: {fileID: 2800000, guid: bc098eeeac3f499f93643f0e02a24d63, type: 3}
     generators: {fileID: 2800000, guid: 68ff7e6992c14a0aae26faf05b827162, type: 3}
     enemyRows:
