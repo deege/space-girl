@@ -123,5 +123,18 @@ def bake(rows=ROWS, source=SOURCE, art=ART):
         run(["swift", SOURCE / "export_svg.swift", svg, art / "EnemyPoses.png"], check=True)
 
 
+from pose_sheet import export
+
+
+from pose_sheet import export
+
+
+from pose_sheet import export
+
+
 if __name__ == "__main__":
-    bake()
+    export(Path(__file__).parent, [
+        "LanternMidge", "SunSkate", "BellBloom", "TapeWasp",
+        "VinylFly", "PetalPunk", "VelvetSnaptrapRest", "VelvetSnaptrapOpen",
+        "EchoBud", "ThornCrown",
+    ])

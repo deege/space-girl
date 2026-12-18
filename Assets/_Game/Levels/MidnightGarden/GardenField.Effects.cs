@@ -95,6 +95,8 @@ namespace SpaceGirl
                 gardenParts[9].name = "ShootingBloom";
                 EnemyLoop("VelvetSnaptrapRest", 6, 60);
                 EnemyLoop("VelvetSnaptrapOpen", 7, 60);
+                EnemyLoop("EchoBud", 8, 42);
+                EnemyLoop("ThornCrown", 9, 48);
             }
         }
 
@@ -208,7 +210,7 @@ namespace SpaceGirl
                 "ThornCrown" => (122, 118),
                 _ => flower.Rooted ? (93, 104) : flower.Soloist ? (76, 72) : (60, 57)
             };
-            string key = theme.gardenParts && flower.Rooted
+            string key = theme.gardenParts && flower.Enemy == "VelvetSnaptrap"
                 ? (sprite == theme.turretRest ? "VelvetSnaptrapRest" : "VelvetSnaptrapOpen")
                 : flower.Enemy;
             if (enemyLoops.TryGetValue(key, out var loop))
