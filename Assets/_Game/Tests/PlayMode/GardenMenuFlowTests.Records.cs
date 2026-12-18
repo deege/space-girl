@@ -71,7 +71,7 @@ namespace SpaceGirl.Tests
             }
         }
 
-        /// <summary>Checks album swaps, live stat rows and both navigation axes on the reused results card.</summary>
+        /// <summary>Checks clear and defeat portraits, live stats and navigation on the reused results card.</summary>
         [UnityTest]
         public IEnumerator AlbumResultsFollowHeroine()
         {
@@ -97,6 +97,12 @@ namespace SpaceGirl.Tests
                 Assert.That(focus.GetComponentInChildren<Text>().text, Is.EqualTo("Retry Level"));
                 yield return Tap(true, Key.None, GamepadButton.DpadUp);
                 Assert.That(EventSystem.current.currentSelectedGameObject, Is.EqualTo(FirstChoice.gameObject));
+
+                menu.Results(result, false, true, "Chrome Canyon", null,
+                    null, () => { }, () => { }, null, null, null, PracticeDifficulty.Normal);
+                yield return null;
+                string expected = heroine == Heroine.GlamRock ? "RunEnded" : "RunEnded" + heroine;
+                Assert.That(portrait.GetComponent<Image>().sprite.name, Is.EqualTo(expected));
             }
         }
 

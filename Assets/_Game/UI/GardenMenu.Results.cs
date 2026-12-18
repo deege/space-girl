@@ -11,6 +11,8 @@ namespace SpaceGirl
         private Sprite glamRock, runEnded;
         [SerializeField, Tooltip("Clear illustrations for the other two albums.")]
         private Sprite discoQueen, spaceRacer;
+        [SerializeField, Tooltip("Run Ended illustrations for Disco Queen and Space Racer.")]
+        private Sprite runEndedDiscoQueen, runEndedSpaceRacer;
         private RectTransform resultArt;
         private Image portrait;
         private RawImage chargeIcon;
@@ -55,8 +57,12 @@ namespace SpaceGirl
             resultArt.gameObject.SetActive(true);
             if (border) border.gameObject.SetActive(false);
             var kit = result.Exit;
-            portrait.sprite = kit.Heroine == Heroine.DiscoQueen ? discoQueen :
-                kit.Heroine == Heroine.SpaceRacer ? spaceRacer : cleared ? glamRock : runEnded;
+            portrait.sprite = kit.Heroine switch
+            {
+                Heroine.DiscoQueen => cleared ? discoQueen : runEndedDiscoQueen,
+                Heroine.SpaceRacer => cleared ? spaceRacer : runEndedSpaceRacer,
+                _ => cleared ? glamRock : runEnded
+            };
             loadout[0].text = text.Format("results.power", kit.Power);
             loadout[1].text = text.Format("results.hearts", kit.Hearts);
             loadout[2].text = text.Format("results.kittens", kit.Kittens);

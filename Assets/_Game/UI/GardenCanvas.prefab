@@ -1267,6 +1267,8 @@ MonoBehaviour:
   runEnded: {fileID: 21300000, guid: 03eb593bb02e447863a2272f398d35bc, type: 3}
   discoQueen: {fileID: 21300000, guid: e81845dba7b9222e82e955955b65556f, type: 3}
   spaceRacer: {fileID: 21300000, guid: 0db030c1c4144eac2cfd3218a015d594, type: 3}
+  runEndedDiscoQueen: {fileID: 21300000, guid: 96b4db5732584c0ca773b429c53b24d7, type: 3}
+  runEndedSpaceRacer: {fileID: 21300000, guid: 49567edf6d414bdba671bc2acfa40ff3, type: 3}
   intermission: {fileID: 21300000, guid: 9d0da8edebf1bffb3f5c25d13c002903, type: 3}
   encore: {fileID: 21300000, guid: cd5e54ead89e453ca053d27f10e896c1, type: 3}
   practiceArt: {fileID: 21300000, guid: 251ca013e53f4408e21aa0cc549f56fb, type: 3}
