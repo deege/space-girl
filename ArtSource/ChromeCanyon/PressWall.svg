@@ -43,7 +43,7 @@
   </g>
   <g id="level" transform="translate(100 0)">
     <use xlink:href="#piston"/>
-    <use xlink:href="#rim"/>
+    <use xlink:href="#rim" transform="scale(1 1.4)"/>
   </g>
   <g id="descent" transform="translate(200 0)">
     <path fill="#42233b" d="M0 0L100 100v700H0z"/>

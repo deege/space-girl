@@ -55,12 +55,12 @@
       <path d="M0-28Q6-8 9-8L27-9Q23-3 13 4L17 23Q9 19 0 12Q-9 19-18 22L-13 4Q-24-4-27-10L-7-8Z" fill="#A5D3C9" stroke="#236892" stroke-width="4"/>
       <path d="M0-17V-7M-14-4L-7-1M14-4L7-1M-10 13L-5 7M10 13L5 7" stroke="#FFF3A9" stroke-width="4"/>
     </g>
-    <linearGradient id="depth" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="depth" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1200">
       <stop stop-color="#8CC1CA"/><stop offset=".1" stop-color="#4788A6"/><stop offset=".26" stop-color="#296E96"/><stop offset=".5" stop-color="#15152E"/><stop offset="1" stop-color="#13142B"/>
     </linearGradient>
     <g id="rim">
       <rect width="100" height="1200" fill="url(#depth)"/>
-      <path d="M0 82Q28 67 51 90T100 82V151Q61 143 40 172L0 151ZM0 216Q28 176 74 208L100 216V328L52 303 35 265 0 270Z" fill="#31769A"/>
+      <path d="M0 82Q28 67 51 90T100 82V151Q61 143 40 172L0 151ZM0 216Q28 176 74 208L100 216V270L52 303 35 265 0 270Z" fill="#31769A"/>
       <path d="M0 104Q18 100 23 114Q53 77 76 109L100 104V134L83 122 50 152 14 123 0 134ZM0 201L28 171 49 190 78 168 100 201Q51 179 40 219Z" fill="#6CA9BB"/>
       <path d="M0 249Q24 227 39 258Q75 220 100 249V274Q39 266 25 291L0 274ZM0 387L47 339 70 381 100 387V454L58 412 0 454Z" fill="#20678F"/>
       <path d="M0 0H100V65Q74 90 42 65T0 65Z" fill="#72B0C0"/>
@@ -70,10 +70,12 @@
       <path d="M0 14Q25 9 48 16T100 14" fill="none" stroke="#FFF0A9" stroke-width="3"/>
     </g>
     <g id="pebbles" stroke="#256A92" stroke-width="4">
-      <path d="M0 84Q8 74 25 76Q40 56 58 75Q79 61 100 84V100Q70 86 60 109Q46 106 36 94L0 100Z" fill="#4485A4"/>
+      <path d="M0 84Q8 74 25 76Q40 56 58 75Q79 61 100 84V100Q70 86 60 109Q46 106 36 94L0 100Z" fill="#4485A4" stroke="none"/>
+      <path d="M0 84Q8 74 25 76Q40 56 58 75Q79 61 100 84M100 100Q70 86 60 109Q46 106 36 94L0 100" fill="none"/>
       <path d="M11 82L21 81M35 74L45 72M69 78L80 77" stroke="#9FD1D3" fill="none"/>
     </g>
   </defs>
+  <!-- Every rock bed uses the same vertical scale so its strata meet at each turn. -->
   <g transform="matrix(1 -1 0 1.4 0 100)">
     <use xlink:href="#rim"/>
     <use xlink:href="#antler" transform="translate(52 85) matrix(1 0.48 0 .84 0 0) rotate(-5) scale(0.65)"/>
@@ -83,13 +85,13 @@
     <use xlink:href="#sponges" transform="translate(55 347) matrix(1 0.48 0 .84 0 0) rotate(0) scale(1.1)"/>
     <use xlink:href="#pebbles"/>
   </g>
-  <g transform="matrix(1 0 0 1 100 0)">
+  <g transform="matrix(1 0 0 1.4 100 0)">
     <use xlink:href="#rim"/>
-    <use xlink:href="#antler" transform="translate(52 85) rotate(-5) scale(0.65)"/>
-    <use xlink:href="#star" transform="translate(18 49) rotate(19) scale(0.38)"/>
-    <use xlink:href="#kelp" transform="translate(50 202) rotate(-2) scale(0.8)"/>
-    <use xlink:href="#shell" transform="translate(60 198) rotate(10) scale(0.68)"/>
-    <use xlink:href="#sponges" transform="translate(55 347) rotate(0) scale(1.1)"/>
+    <use xlink:href="#antler" transform="translate(52 85) scale(1 .84) rotate(-5) scale(0.65)"/>
+    <use xlink:href="#star" transform="translate(18 49) scale(1 .84) rotate(19) scale(0.38)"/>
+    <use xlink:href="#kelp" transform="translate(50 202) scale(1 .84) rotate(-2) scale(0.8)"/>
+    <use xlink:href="#shell" transform="translate(60 198) scale(1 .84) rotate(10) scale(0.68)"/>
+    <use xlink:href="#sponges" transform="translate(55 347) scale(1 .84) rotate(0) scale(1.1)"/>
     <use xlink:href="#pebbles"/>
   </g>
   <g transform="matrix(1 1 0 1.4 200 0)">
@@ -110,13 +112,13 @@
     <use xlink:href="#antler" transform="translate(42 310) matrix(1 0.48 0 .84 0 0) rotate(-7) scale(0.6)"/>
     <use xlink:href="#pebbles"/>
   </g>
-  <g transform="matrix(1 0 0 1 400 0)">
+  <g transform="matrix(1 0 0 1.4 400 0)">
     <use xlink:href="#rim"/>
-    <use xlink:href="#kelp" transform="translate(46 87) rotate(0) scale(0.63)"/>
-    <use xlink:href="#shell" transform="translate(50 80) rotate(5) scale(0.75)"/>
-    <use xlink:href="#sponges" transform="translate(37 174) rotate(0) scale(0.93)"/>
-    <use xlink:href="#star" transform="translate(75 134) rotate(-9) scale(0.58)"/>
-    <use xlink:href="#antler" transform="translate(42 310) rotate(-7) scale(0.6)"/>
+    <use xlink:href="#kelp" transform="translate(46 87) scale(1 .84) rotate(0) scale(0.63)"/>
+    <use xlink:href="#shell" transform="translate(50 80) scale(1 .84) rotate(5) scale(0.75)"/>
+    <use xlink:href="#sponges" transform="translate(37 174) scale(1 .84) rotate(0) scale(0.93)"/>
+    <use xlink:href="#star" transform="translate(75 134) scale(1 .84) rotate(-9) scale(0.58)"/>
+    <use xlink:href="#antler" transform="translate(42 310) scale(1 .84) rotate(-7) scale(0.6)"/>
     <use xlink:href="#pebbles"/>
   </g>
   <g transform="matrix(1 1 0 1.4 500 0)">
@@ -132,23 +134,23 @@
     <use xlink:href="#rim"/>
     <use xlink:href="#sponges" transform="translate(35 85) matrix(1 0.48 0 .84 0 0) rotate(-2) scale(0.86)"/>
     <use xlink:href="#star" transform="translate(76 58) matrix(1 0.48 0 .84 0 0) rotate(22) scale(0.6)"/>
-    <use xlink:href="#antler" transform="translate(54 196) matrix(1 0.48 0 .84 0 0) rotate(12) scale(0.73)"/>
+    <use xlink:href="#antler" transform="translate(48 196) matrix(1 0.48 0 .84 0 0) rotate(12) scale(0.63)"/>
     <use xlink:href="#shell" transform="translate(44 293) matrix(1 0.48 0 .84 0 0) rotate(0) scale(0.9)"/>
     <use xlink:href="#pebbles"/>
   </g>
-  <g transform="matrix(1 0 0 1 700 0)">
+  <g transform="matrix(1 0 0 1.4 700 0)">
     <use xlink:href="#rim"/>
-    <use xlink:href="#sponges" transform="translate(35 85) rotate(-2) scale(0.86)"/>
-    <use xlink:href="#star" transform="translate(76 58) rotate(22) scale(0.6)"/>
-    <use xlink:href="#antler" transform="translate(54 196) rotate(12) scale(0.73)"/>
-    <use xlink:href="#shell" transform="translate(44 293) rotate(0) scale(0.9)"/>
+    <use xlink:href="#sponges" transform="translate(35 85) scale(1 .84) rotate(-2) scale(0.86)"/>
+    <use xlink:href="#star" transform="translate(76 58) scale(1 .84) rotate(22) scale(0.6)"/>
+    <use xlink:href="#antler" transform="translate(48 196) scale(1 .84) rotate(12) scale(0.63)"/>
+    <use xlink:href="#shell" transform="translate(44 293) scale(1 .84) rotate(0) scale(0.9)"/>
     <use xlink:href="#pebbles"/>
   </g>
   <g transform="matrix(1 1 0 1.4 800 0)">
     <use xlink:href="#rim"/>
     <use xlink:href="#sponges" transform="translate(35 85) matrix(1 -0.48 0 .84 0 0) rotate(-2) scale(0.86)"/>
     <use xlink:href="#star" transform="translate(76 58) matrix(1 -0.48 0 .84 0 0) rotate(22) scale(0.6)"/>
-    <use xlink:href="#antler" transform="translate(54 196) matrix(1 -0.48 0 .84 0 0) rotate(12) scale(0.73)"/>
+    <use xlink:href="#antler" transform="translate(48 196) matrix(1 -0.48 0 .84 0 0) rotate(12) scale(0.63)"/>
     <use xlink:href="#shell" transform="translate(44 293) matrix(1 -0.48 0 .84 0 0) rotate(0) scale(0.9)"/>
     <use xlink:href="#pebbles"/>
   </g>
@@ -158,16 +160,16 @@
     <use xlink:href="#kelp" transform="translate(27 88) matrix(1 0.48 0 .84 0 0) rotate(-1) scale(0.52)"/>
     <use xlink:href="#shell" transform="translate(49 153) matrix(1 0.48 0 .84 0 0) rotate(-13) scale(0.85)"/>
     <use xlink:href="#star" transform="translate(28 211) matrix(1 0.48 0 .84 0 0) rotate(-8) scale(0.46)"/>
-    <use xlink:href="#kelp" transform="translate(56 336) matrix(1 0.48 0 .84 0 0) rotate(5) scale(0.89)"/>
+    <use xlink:href="#kelp" transform="translate(48 336) matrix(1 0.48 0 .84 0 0) rotate(5) scale(0.8)"/>
     <use xlink:href="#pebbles"/>
   </g>
-  <g transform="matrix(1 0 0 1 1000 0)">
+  <g transform="matrix(1 0 0 1.4 1000 0)">
     <use xlink:href="#rim"/>
-    <use xlink:href="#antler" transform="translate(62 86) rotate(9) scale(0.52)"/>
-    <use xlink:href="#kelp" transform="translate(27 88) rotate(-1) scale(0.52)"/>
-    <use xlink:href="#shell" transform="translate(49 153) rotate(-13) scale(0.85)"/>
-    <use xlink:href="#star" transform="translate(28 211) rotate(-8) scale(0.46)"/>
-    <use xlink:href="#kelp" transform="translate(56 336) rotate(5) scale(0.89)"/>
+    <use xlink:href="#antler" transform="translate(62 86) scale(1 .84) rotate(9) scale(0.52)"/>
+    <use xlink:href="#kelp" transform="translate(27 88) scale(1 .84) rotate(-1) scale(0.52)"/>
+    <use xlink:href="#shell" transform="translate(49 153) scale(1 .84) rotate(-13) scale(0.85)"/>
+    <use xlink:href="#star" transform="translate(28 211) scale(1 .84) rotate(-8) scale(0.46)"/>
+    <use xlink:href="#kelp" transform="translate(48 336) scale(1 .84) rotate(5) scale(0.8)"/>
     <use xlink:href="#pebbles"/>
   </g>
   <g transform="matrix(1 1 0 1.4 1100 0)">
@@ -176,33 +178,33 @@
     <use xlink:href="#kelp" transform="translate(27 88) matrix(1 -0.48 0 .84 0 0) rotate(-1) scale(0.52)"/>
     <use xlink:href="#shell" transform="translate(49 153) matrix(1 -0.48 0 .84 0 0) rotate(-13) scale(0.85)"/>
     <use xlink:href="#star" transform="translate(28 211) matrix(1 -0.48 0 .84 0 0) rotate(-8) scale(0.46)"/>
-    <use xlink:href="#kelp" transform="translate(56 336) matrix(1 -0.48 0 .84 0 0) rotate(5) scale(0.89)"/>
+    <use xlink:href="#kelp" transform="translate(48 336) matrix(1 -0.48 0 .84 0 0) rotate(5) scale(0.8)"/>
     <use xlink:href="#pebbles"/>
   </g>
   <g transform="matrix(1 -1 0 1.4 1200 100)">
     <use xlink:href="#rim"/>
-    <use xlink:href="#kelp" transform="translate(68 85) matrix(1 0.48 0 .84 0 0) rotate(7) scale(0.57)"/>
+    <use xlink:href="#kelp" transform="translate(62 85) matrix(1 0.48 0 .84 0 0) rotate(7) scale(0.57)"/>
     <use xlink:href="#star" transform="translate(30 55) matrix(1 0.48 0 .84 0 0) rotate(-13) scale(0.72)"/>
-    <use xlink:href="#sponges" transform="translate(65 180) matrix(1 0.48 0 .84 0 0) rotate(3) scale(0.86)"/>
-    <use xlink:href="#antler" transform="translate(35 168) matrix(1 0.48 0 .84 0 0) rotate(-7) scale(0.54)"/>
+    <use xlink:href="#sponges" transform="translate(64 180) matrix(1 0.48 0 .84 0 0) rotate(3) scale(0.86)"/>
+    <use xlink:href="#antler" transform="translate(40 168) matrix(1 0.48 0 .84 0 0) rotate(-7) scale(0.54)"/>
     <use xlink:href="#star" transform="translate(60 288) matrix(1 0.48 0 .84 0 0) rotate(22) scale(0.67)"/>
     <use xlink:href="#pebbles"/>
   </g>
-  <g transform="matrix(1 0 0 1 1300 0)">
+  <g transform="matrix(1 0 0 1.4 1300 0)">
     <use xlink:href="#rim"/>
-    <use xlink:href="#kelp" transform="translate(68 85) rotate(7) scale(0.57)"/>
-    <use xlink:href="#star" transform="translate(30 55) rotate(-13) scale(0.72)"/>
-    <use xlink:href="#sponges" transform="translate(65 180) rotate(3) scale(0.86)"/>
-    <use xlink:href="#antler" transform="translate(35 168) rotate(-7) scale(0.54)"/>
-    <use xlink:href="#star" transform="translate(60 288) rotate(22) scale(0.67)"/>
+    <use xlink:href="#kelp" transform="translate(62 85) scale(1 .84) rotate(7) scale(0.57)"/>
+    <use xlink:href="#star" transform="translate(30 55) scale(1 .84) rotate(-13) scale(0.72)"/>
+    <use xlink:href="#sponges" transform="translate(64 180) scale(1 .84) rotate(3) scale(0.86)"/>
+    <use xlink:href="#antler" transform="translate(40 168) scale(1 .84) rotate(-7) scale(0.54)"/>
+    <use xlink:href="#star" transform="translate(60 288) scale(1 .84) rotate(22) scale(0.67)"/>
     <use xlink:href="#pebbles"/>
   </g>
   <g transform="matrix(1 1 0 1.4 1400 0)">
     <use xlink:href="#rim"/>
-    <use xlink:href="#kelp" transform="translate(68 85) matrix(1 -0.48 0 .84 0 0) rotate(7) scale(0.57)"/>
+    <use xlink:href="#kelp" transform="translate(62 85) matrix(1 -0.48 0 .84 0 0) rotate(7) scale(0.57)"/>
     <use xlink:href="#star" transform="translate(30 55) matrix(1 -0.48 0 .84 0 0) rotate(-13) scale(0.72)"/>
-    <use xlink:href="#sponges" transform="translate(65 180) matrix(1 -0.48 0 .84 0 0) rotate(3) scale(0.86)"/>
-    <use xlink:href="#antler" transform="translate(35 168) matrix(1 -0.48 0 .84 0 0) rotate(-7) scale(0.54)"/>
+    <use xlink:href="#sponges" transform="translate(64 180) matrix(1 -0.48 0 .84 0 0) rotate(3) scale(0.86)"/>
+    <use xlink:href="#antler" transform="translate(40 168) matrix(1 -0.48 0 .84 0 0) rotate(-7) scale(0.54)"/>
     <use xlink:href="#star" transform="translate(60 288) matrix(1 -0.48 0 .84 0 0) rotate(22) scale(0.67)"/>
     <use xlink:href="#pebbles"/>
   </g>

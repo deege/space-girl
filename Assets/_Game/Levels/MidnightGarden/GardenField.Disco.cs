@@ -260,8 +260,8 @@ namespace SpaceGirl
             Layer(panel, new Point(x, y), CanyonPassage.Panel + 1, height, ceiling ? 180 : 0, Color.white, 17);
             if (!rimLamp) return;
 
-            // PressWall.svg stretches the 52 px inset by 1.4 on both angled panels.
-            float inset = (ceiling ? -52 : 52) * (slope == 0 ? 1 : 1.4f);
+            // The lamp channel runs at the same vertical depth through every PressWall turn.
+            float inset = (ceiling ? -52 : 52) * 1.4f;
             for (int bulb = 0; bulb < 4; bulb++)
             {
                 float offset = (bulb - 1.5f) * CanyonPassage.Panel / 4;
@@ -316,9 +316,11 @@ namespace SpaceGirl
                 float speed = (end.position - start.position).magnitude * Ppu * GardenTuning.Hz / (end.tick - start.tick);
                 // The nearest lamps travel 25% faster than the shaft.
                 travel *= Mathf.Min(1, GardenTuning.ScenerySpeed / (1.25f * speed));
-                float offset = Mathf.Repeat(travel + 512, 1024) - 512;
+                // Match the repeat distance exactly so translucent tiles never double up during a turn.
+                const int tileWidth = 1024;
+                float offset = Mathf.Repeat(travel + tileWidth / 2, tileWidth) - tileWidth / 2;
                 for (int tile = -1; tile <= 1; tile++)
-                    Layer(theme.dropShaft, origin + along * (1024 * tile - offset), 1025, 1460, angle,
+                    Layer(theme.dropShaft, origin + along * (tileWidth * tile - offset), tileWidth, 1460, angle,
                         new Color(1, 1, 1, blend), 3);
 
                 if (!discoParts[2]) return blend;
