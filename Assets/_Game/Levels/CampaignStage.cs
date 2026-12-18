@@ -67,7 +67,7 @@ namespace SpaceGirl
         {
             var data = JsonUtility.FromJson<GardenStageData>(timeline.text);
             data.cameraPath = scenery?.cameraPath;
-            if (stageId is "saturn-disco" or "sun-factory" or "midnight-garden")
+            if (stageId is "inside-the-prism" or "saturn-disco" or "sun-factory" or "midnight-garden")
             {
                 data.enemyRadii = new();
                 foreach (var row in scenery.enemyRows)
@@ -133,6 +133,8 @@ namespace SpaceGirl
         public EnemyPoseRow[] enemyRows;
         [Tooltip("Split the backdrop into drifting spectral reflections in the Prism vault.")]
         public bool refraction;
+        [Tooltip("One signature projectile per Prism act in the same order as the flight rows.")]
+        public Texture2D prismShots;
         [Tooltip("Paired lightning shots from the Electric Eel.")] public Sprite electricSpark;
         [Tooltip("Slow fan fired from an open Giant Clam.")] public Sprite pearl;
         [Tooltip("Ribbon Worm, Flare Pod, four ground seeds and the launch petals from GardenParts.svg.")]

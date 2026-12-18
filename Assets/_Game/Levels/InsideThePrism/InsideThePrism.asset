@@ -47,3 +47,96 @@ MonoBehaviour:
     ribbons: {fileID: 21300000, guid: 7064e605ac62431cbc74adf64433e853, type: 3}
     refraction: 1
     lightingBpm: 138.46
+    enemyPoses: {fileID: 2800000, guid: 9befe63a35a241ee9d1e5a521c4e6653, type: 3}
+    prismShots: {fileID: 2800000, guid: 4e8bb57a8db343dcb41d2593c7c36d2c, type: 3}
+    enemyRows:
+    - enemy: Tripwing
+      period: 36
+      size: {x: 58, y: 58}
+    - enemy: TiltDevil
+      period: 42
+      size: {x: 80, y: 80}
+    - enemy: VelvetMaw
+      period: 48
+      size: {x: 106, y: 106}
+    - enemy: LavaLamp
+      period: 54
+      size: {x: 120, y: 120}
+    - enemy: MirrorCat
+      period: 60
+      size: {x: 142, y: 142}
+    - enemy: FuzzKing
+      period: 66
+      size: {x: 182, y: 182}
+    - enemy: AmpWasp
+      period: 36
+      size: {x: 60, y: 60}
+    - enemy: ShroomPop
+      period: 42
+      size: {x: 70, y: 70}
+    - enemy: LipSync
+      period: 48
+      size: {x: 96, y: 96}
+    - enemy: DiscoRay
+      period: 54
+      size: {x: 120, y: 120}
+    - enemy: TimeCoil
+      period: 60
+      size: {x: 144, y: 144}
+    - enemy: SolarLeo
+      period: 66
+      size: {x: 184, y: 184}
+    - enemy: PickPunk
+      period: 36
+      size: {x: 62, y: 62}
+    - enemy: FizzFin
+      period: 42
+      size: {x: 74, y: 74}
+    - enemy: HotDice
+      period: 48
+      size: {x: 98, y: 98}
+    - enemy: PalmHex
+      period: 54
+      size: {x: 114, y: 114}
+    - enemy: BeatCrab
+      period: 60
+      size: {x: 140, y: 140}
+    - enemy: VoidOwl
+      period: 66
+      size: {x: 186, y: 186}
+    - enemy: ZipBat
+      period: 36
+      size: {x: 56, y: 56}
+    - enemy: RinkRat
+      period: 42
+      size: {x: 76, y: 76}
+    - enemy: MixTape
+      period: 48
+      size: {x: 96, y: 96}
+    - enemy: PoolGhoul
+      period: 54
+      size: {x: 114, y: 114}
+    - enemy: LuxStag
+      period: 60
+      size: {x: 146, y: 146}
+    - enemy: RiffRail
+      period: 66
+      size: {x: 184, y: 184}
+    - enemy: PopRock
+      period: 36
+      size: {x: 64, y: 64}
+    - enemy: OrbitKid
+      period: 42
+      size: {x: 88, y: 88}
+    - enemy: KilnToad
+      period: 48
+      size: {x: 104, y: 104}
+    - enemy: KeyGeist
+      period: 54
+      size: {x: 122, y: 122}
+    - enemy: WildJack
+      period: 60
+      size: {x: 138, y: 138}
+    - enemy: PrismPlume
+      period: 66
+      size: {x: 158, y: 158}

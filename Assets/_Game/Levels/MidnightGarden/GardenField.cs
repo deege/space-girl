@@ -592,6 +592,12 @@ namespace SpaceGirl
             }
             foreach (var shot in run.Shots)
             {
+                if (theme.prismShots && shot.Kind == ShotKind.Seed && shot.Emitter != null &&
+                    prismShots.TryGetValue(shot.Emitter, out var icon))
+                {
+                    DrawPrismShot(shot, icon, run.Tick);
+                    continue;
+                }
                 if (theme.factoryParts && shot.Kind == ShotKind.Seed)
                 {
                     DrawSolarShot(shot);

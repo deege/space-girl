@@ -98,7 +98,7 @@ Ground and island plants show their seed before firing, then recoil as the petal
 | The Haunted Drive-In | Boo Crew, Phantom Cruisers, Popcorn Poltergeists, Ushers, Flying Saucers, Graveyard Greasers, Scream Crawlers and Double Vision | Ghosts alternate between solid and transparent every two beats | 4:00 | 195.0 | 124.0 |
 | Saturn’s Roller Disco | 22 types including Orbit Aces, Moon Mods, Black Holes and Quasars | Staggered lane shots, echo volleys and spinning spokes | 4:00 | 220.5 | 124.5 |
 | The Sun Factory | 25 types including Sun Sparks, Mirror Crowns and DKIST | Locked rays, arcing fireballs and echoes | 4:00 | 236.3 | 125.3 |
-| Inside the Prism | Splinter Wasp | Mirror Spiders spin six shots outward, then release them in straight lines | 4:08 | 125.6 | 125.6 |
+| Inside the Prism | Tripwing | Fuzz King releases a rotating record wheel | 4:08 | 125.6 | 125.6 |
 
 During longer gaps between dodges, watch for a lone attacker arriving high or low. On Normal it usually aims at your position one second after entry. Electric City's opening attacker takes aim after half a second. Both shots follow the same line, 0.4 seconds apart. Shift lanes and let both shots pass before returning.
 
@@ -267,7 +267,7 @@ The seed 1971 campaign replay reached the Factory at Power 3 with three kittens.
 
 ## Inside the Prism
 
-The Cut Door, Mirror Gallery and Blind Iris bring back the five Prism colors before the Heart of the Prism. Corona fires paired diamonds during Double Exposure. During the finale the Hollow Sun rises as a pyramid and splits the light into seven rays. Track the moving gap while dodging the aimed shots. Editable art lives in `ArtSource/InsideThePrism/`.
+The Cut Door, Mirror Gallery and Blind Iris bring back the five Prism colors before the Heart of the Prism. Thirty illustrated acts share twelve-frame pose rows in `PrismCast.svg`. Match the row order to `PrismShots.svg` and `InsideThePrism.asset`. The first Fuzz King introduces the six-spoke record wheel. Corona fires paired diamonds during Double Exposure. During the finale the Hollow Sun rises as a pyramid and splits the light into seven rays. Track the moving gap while dodging the aimed shots. Editable art lives in `ArtSource/InsideThePrism/`.
 
 ## Boss Revue
 

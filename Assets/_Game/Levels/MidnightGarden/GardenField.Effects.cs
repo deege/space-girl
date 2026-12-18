@@ -8,6 +8,7 @@ namespace SpaceGirl
     internal sealed partial class GardenField
     {
         private readonly Dictionary<string, (Sprite[] frames, int period, Vector2Int size)> enemyLoops = new();
+        private readonly Dictionary<string, Sprite> prismShots = new();
         private Texture2D enemySheet;
         private readonly Sprite[] factoryParts = new Sprite[12];
         private readonly Sprite[] ringRoad = new Sprite[4];
@@ -41,6 +42,12 @@ namespace SpaceGirl
             {
                 machineParts = new Sprite[theme.generators.width / theme.generators.height];
                 SliceStrip(theme.generators, machineParts);
+            }
+            if (theme.prismShots)
+            {
+                var cells = new Sprite[theme.enemyRows.Length];
+                SliceStrip(theme.prismShots, cells);
+                for (int i = 0; i < cells.Length; i++) prismShots.Add(theme.enemyRows[i].enemy, cells[i]);
             }
             if (theme.enemyRows is { Length: > 0 })
             {
@@ -131,6 +138,8 @@ namespace SpaceGirl
             foreach (var loop in enemyLoops.Values)
                 foreach (var frame in loop.frames) Object.Destroy(frame);
             enemyLoops.Clear();
+            foreach (var sprite in prismShots.Values) Object.Destroy(sprite);
+            prismShots.Clear();
             foreach (var part in mirrorTurn) Object.Destroy(part);
             System.Array.Clear(mirrorTurn, 0, mirrorTurn.Length);
             foreach (var part in solarLight) Object.Destroy(part);
@@ -370,6 +379,25 @@ namespace SpaceGirl
             Layer(art.Seed(shape), shot.Position, shape == SeedPattern.Comet ? size * 5 / 3 : size + 5,
                 size, angle, Color.white, 32);
             if (shot.BossShot) DrawBossTrail(shot, (int)shot.TravelTicks);
+        }
+
+        /// <summary>Keep the impact core centered through turns and telegraph the final beat before a split.</summary>
+        private void DrawPrismShot(IShotView shot, Sprite sprite, int tick)
+        {
+            float angle = -Mathf.Atan2(shot.Velocity.Y, shot.Velocity.X) * Mathf.Rad2Deg;
+            int size = shot.SeedRadius * 2 + 9;
+            bool spinning = shot.Emitter is "Tripwing" or "PickPunk" or "HotDice" or "PopRock" or "RinkRat";
+            if (shot.Pattern is SeedPattern.Bloom or SeedPattern.Card)
+            {
+                float remaining = shot.BurstIn - shot.TravelTicks;
+                int halo = size + Mathf.CeilToInt(Mathf.Min(30, remaining));
+                Layer(Fx.Coil, shot.Position, halo, halo, tick * 3, reduceFlashes ? .35f : .7f, 30);
+            }
+            if (shot.Pattern == SeedPattern.Rewind && shot.Velocity == Point.Zero)
+                Layer(Fx.Warp, shot.Position, 45, 45, -tick * 5, .7f, 30);
+            if (shot.Pattern is SeedPattern.Wave or SeedPattern.Orbit or SeedPattern.Comet)
+                Layer(Fx.DiscoTail, shot.Position - shot.Velocity * .055f, 32, 7, angle, .48f, 29);
+            Layer(sprite, shot.Position, size, size, spinning ? tick * 5 : angle + 180, Color.white, 32);
         }
 
         /// <summary>Aligns the tapered tail with travel while the leading cel stays centered on the shot.</summary>

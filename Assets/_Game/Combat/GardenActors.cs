@@ -388,7 +388,7 @@ namespace SpaceGirl
     }
 
     internal enum ShotKind { Bolt, Bomb, Seed, Groundwave, Lance, KittenBolt }
-    internal enum SeedPattern { Straight, Comet, Wave, Ricochet, Pinwheel, Arc, Spark, Sandbag, Hoop, FilmFrame, FilmSpark, Fang, Stereo, Moon, Stardust, Kiss, Heart, Sunbow, Eclipse, Crescent, SunRain, Wing }
+    internal enum SeedPattern { Straight, Comet, Wave, Ricochet, Pinwheel, Arc, Spark, Sandbag, Hoop, FilmFrame, FilmSpark, Fang, Stereo, Moon, Stardust, Kiss, Heart, Sunbow, Eclipse, Crescent, SunRain, Wing, Bloom, Skip, Rewind, Orbit, Card }
     internal enum PrismKind { Power, Sunburst, Groundwave, StarLance, SpectrumBreak }
 
     internal sealed class Shot : IShotView
@@ -424,6 +424,13 @@ namespace SpaceGirl
             "Hammerhead" or "MirrorBall" or "Jackpot" or "Usher" or "VinylVortex" or "IceGiant" => 8,
             "VelvetSnaptrap" or "RailBattery" or "Bombardier" or "FlyingCircus" or "GiantClam" or
             "BoomBox" or "EightBall" or "BlackHole" or "ShardObelisk" => 9,
+            "Tripwing" or "ZipBat" => 4,
+            "AmpWasp" or "PickPunk" or "PopRock" => 5,
+            "LavaLamp" or "ShroomPop" or "DiscoRay" or "RinkRat" or "MixTape" or "KeyGeist" => 6,
+            "VelvetMaw" or "MirrorCat" or "TimeCoil" or "FizzFin" or "VoidOwl" or "LuxStag" or "OrbitKid" => 7,
+            "TiltDevil" or "LipSync" or "PalmHex" or "WildJack" or "PrismPlume" => 8,
+            "FuzzKing" or "HotDice" or "BeatCrab" or "RiffRail" or "KilnToad" => 9,
+            "SolarLeo" or "PoolGhoul" => 10,
             "SunSpark" or "SunFreckle" => 4,
             "LightSail" or "CoronaWisp" or "DawnArrow" => 5,
             "AuroraFan" or "DiamondRing" or "FluxLoop" or "LadySol" => 7,
@@ -490,6 +497,23 @@ namespace SpaceGirl
         {
             TravelTicks += ticks;
             if (Pattern is SeedPattern.Arc or SeedPattern.Sandbag or SeedPattern.Moon) Velocity.Y += 360f * ticks / GardenTuning.Hz;
+            else if (Pattern == SeedPattern.Skip)
+            {
+                Velocity.Y += 460 * ticks / GardenTuning.Hz;
+                if (Position.Y >= GardenEncounter.Ground && Velocity.Y > 0 && Bounces < 3)
+                {
+                    Bounces++;
+                    Velocity.Y = -Math.Min(390, Velocity.Y * .76f);
+                }
+            }
+            else if (Pattern == SeedPattern.Rewind)
+                Velocity = TravelTicks < 38 ? WaveDrift : TravelTicks < 66 ? Vector2.Zero : -WaveDrift * 1.3f;
+            else if (Pattern == SeedPattern.Orbit)
+            {
+                float angle = TravelTicks * .084f;
+                Velocity = WaveDrift + WaveSwing * MathF.Cos(angle) +
+                    new Vector2(-WaveSwing.Y, WaveSwing.X) * MathF.Sin(angle);
+            }
             else if (Pattern == SeedPattern.Sunbow)
                 Velocity.Y = WaveSwing.Y * MathF.Sin(TravelTicks / 23f);
             else if (Pattern == SeedPattern.SunRain)

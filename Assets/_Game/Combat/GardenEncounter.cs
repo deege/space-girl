@@ -536,6 +536,8 @@ namespace SpaceGirl
                     }
                     flower.VolleyCount++;
                 }
+                else if (stage.campaignSlot == 10 && !flower.Boss && flower.Attack is not ("pinwheel" or "echo"))
+                    PrismVolley(flower, angle);
                 else if (driveIn) DriveInVolley(flower, angle);
                 else if (Pinball) PinVolley(flower, angle);
                 else if (flower.Enemy == "WeatherBalloon")
@@ -1152,6 +1154,7 @@ namespace SpaceGirl
                     CueAt(Cue.Land, shot.Position, shot.Source);
                 }
                 if (Shielded(shot) || CyclePrism(shot) || HitIsland(shot) || Hit(shot) ||
+                    (shot.Pattern is SeedPattern.Bloom or SeedPattern.Card && OpenPrismShot(shot)) ||
                     (shot.Pattern == SeedPattern.Kiss && OpenKiss(shot)) ||
                     (shot.Pattern == SeedPattern.Eclipse && SplitEclipse(shot)) ||
                     (shot.Pattern == SeedPattern.FilmFrame && BurstFrame(shot, rate)) ||

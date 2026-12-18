@@ -211,6 +211,35 @@ namespace SpaceGirl.Tests
             public FlightCommand ReadTick(int tick) => new FlightCommand(System.Numerics.Vector2.UnitY * direction);
         }
 
+        /// <summary>Keep the thirty flight cycles and signature projectiles in step with the actual chart.</summary>
+        [Test]
+        public void PrismRosterHasPlayablePosesAndWeapons()
+        {
+            var stage = Stage("InsideThePrism");
+            var data = stage.Load();
+            var art = stage.scenery;
+            var actors = data.waves.Concat(data.patrols.SelectMany(p => p.Members()))
+                .Where(w => !w.midBoss && !w.boss).ToArray();
+            Assert.That(art.enemyRows.Length, Is.EqualTo(30));
+            Assert.That(data.enemyRadii.Keys, Is.EquivalentTo(actors.Select(w => w.enemy).Distinct()));
+            Assert.That(art.enemyPoses.width * 30, Is.EqualTo(art.enemyPoses.height * 12));
+            Assert.That(art.prismShots.width, Is.EqualTo(art.prismShots.height * 30));
+            foreach (var row in art.enemyRows)
+            {
+                var actor = actors.First(w => w.enemy == row.enemy && w.attack != "echo" && w.attack != "pinwheel");
+                actor.tick = 0;
+                actor.islandId = null;
+                actor.firstVolley = 12;
+                actor.startX = 800;
+                actor.risePixels = 0;
+                var run = new GardenEncounter(new GardenStageData { campaignSlot = 10, waves = new[] { actor } });
+                var pilot = new StationaryPilot();
+                for (int i = 0; i < 16; i++) run.Step(pilot);
+                Assert.That(run.Shots.Any(s => s.Emitter == row.enemy), Is.True, row.enemy);
+                Assert.That(run.Shots.Select(s => s.SeedRadius).Distinct().Count(), Is.EqualTo(1), row.enemy);
+            }
+        }
+
         /// <summary>Checks each route's climbs, dives, scenery and featured enemy against its actual first volley.</summary>
         [TestCase("ChromeCanyon", SeedPattern.Comet, 2)]
         [TestCase("SkyOcean", SeedPattern.Wave, 2)]
