@@ -133,7 +133,7 @@ namespace SpaceGirl
         public EnemyPoseRow[] enemyRows;
         [Tooltip("Split the backdrop into drifting spectral reflections in the Prism vault.")]
         public bool refraction;
-        [Tooltip("One signature projectile per Prism act in the same order as the flight rows.")]
+        [Tooltip("One signature projectile per enemy type in flight row order.")]
         public Texture2D prismShots;
         [Tooltip("Paired lightning shots from the Electric Eel.")] public Sprite electricSpark;
         [Tooltip("Slow fan fired from an open Giant Clam.")] public Sprite pearl;

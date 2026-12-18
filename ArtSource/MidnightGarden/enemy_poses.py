@@ -24,6 +24,7 @@ def midge(layers, t):
     move(wing[:2], 60, 48, f"scale({.79 + .21*cos(t-.8)} 1)")
     move(wing[2:6], 56, 45, f"scale({.68 + .32*cos(t)} 1) rotate({-15*(1-cos(t))})")
     move(wing[6:], 62, 35, f"rotate({9*sin(t)})")
+    move(layers.findall("{*}g[@id='LanternMidge-inlay']"), 66, 48, f"scale({.68 + .32*cos(t)} 1)")
     move(layers[4:7], 66, 47, f"scale(1 {.92 + .08*sin(t)})")
 
 
@@ -95,7 +96,12 @@ def bake(rows=ROWS, source=SOURCE, art=ART):
                     for node in palette.iter():
                         node.tag = node.tag.split("}")[-1]
                     sheet.append(palette)
-            pose(layers, tau * frame / FRAMES)
+            t = tau * frame / FRAMES
+            pose(layers, t)
+            # Pulse the inlay around its own centered view box after articulating the body.
+            inlay = layers.find(f"{{*}}g[@id='{name}-inlay']")
+            if inlay is not None:
+                inlay.set("transform", inlay.get("transform") + f" scale({.965 + .035*cos(2*t)}) rotate({3*sin(t)})")
             x, y, w, h = map(float, layers.get("viewBox").split())
             layers.tag = "g"
             for key in ("width", "height", "viewBox"):
