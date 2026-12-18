@@ -1,124 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="80" height="72" viewBox="0 0 80 72" stroke="#100E24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<title>Boom Box</title>
-<path d="M22 25V11H58V25" fill="none" stroke-width="7"/>
-<rect x="5" y="19" width="70" height="41" rx="5" fill="url(#BoomBox-gold)"/>
-<path d="M11 26H69" stroke-width="6"/>
-<path d="M13 26H29M35 26H38" stroke="#3CFFDA" stroke-width="3"/>
-<path d="M56 26H67" stroke="#FF982F" stroke-width="3"/>
-<rect x="35" y="38" width="10" height="13" rx="1" fill="#FFF7C0" stroke-width="3"/>
-<g id="speaker21"><circle cx="21" cy="44" r="12" fill="#201D3D"/><circle cx="21" cy="44" r="8" fill="url(#BoomBox-gold)" stroke="#FFF6BB" stroke-width="2"/><circle cx="21" cy="44" r="3" fill="#1D1530" stroke="none"/></g>
-<g id="speaker59"><circle cx="59" cy="44" r="12" fill="#201D3D"/><circle cx="59" cy="44" r="8" fill="url(#BoomBox-gold)" stroke="#FFF6BB" stroke-width="2"/><circle cx="59" cy="44" r="3" fill="#1D1530" stroke="none"/></g>
-<g stroke="none" id="BoomBox-detail">
-<g transform="translate(21 41)">
-<g transform="rotate(0)">
-<g transform="translate(0 -11)">
-<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(36)">
-<g transform="translate(0 -11)">
-<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(72)">
-<g transform="translate(0 -11)">
-<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(108)">
-<g transform="translate(0 -11)">
-<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(144)">
-<g transform="translate(0 -11)">
-<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(180)">
-<g transform="translate(0 -11)">
-<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(216)">
-<g transform="translate(0 -11)">
-<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(252)">
-<g transform="translate(0 -11)">
-<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(288)">
-<g transform="translate(0 -11)">
-<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(324)">
-<g transform="translate(0 -11)">
-<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
-</g>
-</g>
-</g>
-<g transform="translate(59 41)">
-<g transform="rotate(0)">
-<g transform="translate(0 -11)">
-<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(36)">
-<g transform="translate(0 -11)">
-<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(72)">
-<g transform="translate(0 -11)">
-<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(108)">
-<g transform="translate(0 -11)">
-<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(144)">
-<g transform="translate(0 -11)">
-<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(180)">
-<g transform="translate(0 -11)">
-<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(216)">
-<g transform="translate(0 -11)">
-<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(252)">
-<g transform="translate(0 -11)">
-<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(288)">
-<g transform="translate(0 -11)">
-<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(324)">
-<g transform="translate(0 -11)">
-<circle cx="0" cy="0" r="1.1" fill="#ffefc5"/>
-</g>
-</g>
-</g>
-<rect x="38" y="34" width="4" height="3" rx="0" fill="#43ffe6"/>
-<rect x="38" y="39" width="4" height="3" rx="0" fill="#43ffe6"/>
-<rect x="38" y="44" width="4" height="3" rx="0" fill="#43ffe6"/>
-</g>
-<defs id="BoomBox-inks">
-<linearGradient id="BoomBox-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="80" height="72" viewBox="-50 -50 100 100" stroke-linejoin="round" stroke-linecap="round">
+<title>BoomBox</title>
+<defs>
+<linearGradient id="BoomBox-amber" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#fffca0"/><stop offset="0.5" stop-color="#ffb626"/><stop offset="1.0" stop-color="#ed3254"/></linearGradient>
+<linearGradient id="BoomBox-ruby" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ff9166"/><stop offset="0.5" stop-color="#ff245c"/><stop offset="1.0" stop-color="#7a116a"/></linearGradient>
+<linearGradient id="BoomBox-rose" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffd3ce"/><stop offset="0.5" stop-color="#ff4899"/><stop offset="1.0" stop-color="#9220d9"/></linearGradient>
+<linearGradient id="BoomBox-ice" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffffed"/><stop offset="0.5" stop-color="#26f6ff"/><stop offset="1.0" stop-color="#394ac2"/></linearGradient>
+<linearGradient id="BoomBox-surf" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#d9ffbe"/><stop offset="0.5" stop-color="#26ffb0"/><stop offset="1.0" stop-color="#1661b9"/></linearGradient>
+<linearGradient id="BoomBox-plum" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ff85f1"/><stop offset="0.5" stop-color="#984aff"/><stop offset="1.0" stop-color="#351674"/></linearGradient>
+<linearGradient id="BoomBox-acid" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#f9ff72"/><stop offset="0.5" stop-color="#a6ff1d"/><stop offset="1.0" stop-color="#0c9e89"/></linearGradient>
+<linearGradient id="BoomBox-steel" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#defcff"/><stop offset="0.5" stop-color="#6984dc"/><stop offset="1.0" stop-color="#232052"/></linearGradient>
+<linearGradient id="BoomBox-night" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#65529d"/><stop offset="0.5" stop-color="#321759"/><stop offset="1.0" stop-color="#15092f"/></linearGradient>
+<linearGradient id="BoomBox-cream" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#ffe3a3"/><stop offset="1.0" stop-color="#fa6d4b"/></linearGradient>
 </defs>
-<g transform="translate(40.0 36.0) scale(1.00000 0.90000)" id="BoomBox-inlay" stroke="none" stroke-width="0"><g transform="translate(18 5) scale(1.04)"><circle cx="0" cy="0" r="11" fill="#180c32" stroke="#ff366d" stroke-width="1.5"/><circle cx="0" cy="0" r="8" fill="#ff366d"/><circle cx="0" cy="0" r="6" fill="#180c32"/><circle cx="0" cy="0" r="3" fill="#42ffdf"/><g transform="translate(-4 -5) scale(0.68)"><path d="M0 -7L1.8 -2L7 0L2 1.7L0 7L-2 2L-7 0L-2 -2Z" fill="#fff9d8"/></g></g><g transform="scale(-1 1)"><g transform="translate(18 5) scale(1.04)"><circle cx="0" cy="0" r="11" fill="#180c32" stroke="#ff366d" stroke-width="1.5"/><circle cx="0" cy="0" r="8" fill="#ff366d"/><circle cx="0" cy="0" r="6" fill="#180c32"/><circle cx="0" cy="0" r="3" fill="#42ffdf"/><g transform="translate(-4 -5) scale(0.68)"><path d="M0 -7L1.8 -2L7 0L2 1.7L0 7L-2 2L-7 0L-2 -2Z" fill="#fff9d8"/></g></g></g><g transform="translate(-15 -12) scale(1.06)"><g transform="translate(0 0.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#2acfff" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(0 -3.5)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#42ffdf" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(4 0.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#2acfff" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(4 -3.5)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#42ffdf" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(4 -7.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#b6ff49" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(8 0.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#2acfff" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(8 -3.5)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#42ffdf" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(8 -7.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#b6ff49" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(8 -10.5)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#ffd74b" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(8 -14.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#ff366d" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(12 0.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#2acfff" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(12 -3.5)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#42ffdf" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(12 -7.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#b6ff49" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(16 0.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#2acfff" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(16 -3.5)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#42ffdf" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(20 0.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#2acfff" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(20 -3.5)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#42ffdf" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(20 -7.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#b6ff49" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(20 -10.5)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#ffd74b" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(24 0.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#2acfff" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(24 -3.5)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#42ffdf" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(24 -7.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#b6ff49" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(28 0.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#2acfff" stroke="#180c32" stroke-width="0.55"/></g></g><g transform="translate(-19 21)"><g transform="translate(0 0)"><path d="M-2 3V-3H2V3Z" fill="#42ffdf" stroke="#180c32" stroke-width="1"/></g><g transform="translate(5 0)"><path d="M-2 3V-3H2V3Z" fill="#42ffdf" stroke="#180c32" stroke-width="1"/></g><g transform="translate(10 0)"><path d="M-2 3V-3H2V3Z" fill="#42ffdf" stroke="#180c32" stroke-width="1"/></g><g transform="translate(15 0)"><path d="M-2 3V-3H2V3Z" fill="#b6ff49" stroke="#180c32" stroke-width="1"/></g><g transform="translate(20 0)"><path d="M-2 3V-3H2V3Z" fill="#b6ff49" stroke="#180c32" stroke-width="1"/></g><g transform="translate(25 0)"><path d="M-2 3V-3H2V3Z" fill="#ffd74b" stroke="#180c32" stroke-width="1"/></g><g transform="translate(30 0)"><path d="M-2 3V-3H2V3Z" fill="#ffd74b" stroke="#180c32" stroke-width="1"/></g><g transform="translate(35 0)"><path d="M-2 3V-3H2V3Z" fill="#ff366d" stroke="#180c32" stroke-width="1"/></g><g transform="translate(40 0)"><path d="M-2 3V-3H2V3Z" fill="#ff366d" stroke="#180c32" stroke-width="1"/></g></g></g>
+<defs>
+<g id="BoomBox-part-0"><rect x="-24" y="-28" width="48" height="19" rx="5" fill="url(#BoomBox-steel)" stroke="#160b31" stroke-width="2.5"/><rect x="-40" y="-18" width="80" height="46" rx="6" fill="url(#BoomBox-amber)" stroke="#160b31" stroke-width="2.5"/></g>
+<g id="BoomBox-part-1"><ellipse cx="0" cy="0" rx="21" ry="21" fill="url(#BoomBox-night)" stroke="#160b31" stroke-width="2.4"/><ellipse cx="0" cy="0" rx="18" ry="18" fill="none" stroke="url(#BoomBox-surf)" stroke-width="2"/><ellipse cx="0" cy="0" rx="14" ry="14" fill="none" stroke="#ff3589" stroke-width="1"/><ellipse cx="0" cy="0" rx="10" ry="10" fill="url(#BoomBox-surf)" stroke="#160b31" stroke-width="2.4"/><ellipse cx="0" cy="0" rx="3" ry="3" fill="#160b31" stroke="none" stroke-width="0"/><g transform="translate(0 0)"><path d="M-4 -18L4 -18L1 -10Z" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(120)"><path d="M-4 -18L4 -18L1 -10Z" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(240)"><path d="M-4 -18L4 -18L1 -10Z" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(-9 -9) scale(0.78 0.78)"><path d="M0 -8L1.7 -2L8 0L2 2L0 8L-2 2L-8 0L-2 -2Z" fill="#fffbe1" stroke="none" stroke-width="0"/></g></g>
+<g id="BoomBox-part-2"><ellipse cx="0" cy="0" rx="21" ry="21" fill="url(#BoomBox-night)" stroke="#160b31" stroke-width="2.4"/><ellipse cx="0" cy="0" rx="18" ry="18" fill="none" stroke="url(#BoomBox-rose)" stroke-width="2"/><ellipse cx="0" cy="0" rx="14" ry="14" fill="none" stroke="#ff3589" stroke-width="1"/><ellipse cx="0" cy="0" rx="10" ry="10" fill="url(#BoomBox-rose)" stroke="#160b31" stroke-width="2.4"/><ellipse cx="0" cy="0" rx="3" ry="3" fill="#160b31" stroke="none" stroke-width="0"/><g transform="translate(0 0)"><path d="M-4 -18L4 -18L1 -10Z" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(120)"><path d="M-4 -18L4 -18L1 -10Z" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(240)"><path d="M-4 -18L4 -18L1 -10Z" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(-9 -9) scale(0.78 0.78)"><path d="M0 -8L1.7 -2L8 0L2 2L0 8L-2 2L-8 0L-2 -2Z" fill="#fffbe1" stroke="none" stroke-width="0"/></g></g>
+<g id="BoomBox-part-3"><rect x="-1.8" y="-10" width="3.6" height="10" rx="0.5" fill="#2ee7ff" stroke="#160b31" stroke-width="0.6"/></g>
+<g id="BoomBox-part-4"><rect x="-1.8" y="-10" width="3.6" height="10" rx="0.5" fill="#45ffdb" stroke="#160b31" stroke-width="0.6"/></g>
+<g id="BoomBox-part-5"><rect x="-1.8" y="-10" width="3.6" height="10" rx="0.5" fill="#ffed53" stroke="#160b31" stroke-width="0.6"/></g>
+<g id="BoomBox-part-6"><rect x="-1.8" y="-10" width="3.6" height="10" rx="0.5" fill="#ff3589" stroke="#160b31" stroke-width="0.6"/></g>
+<g id="BoomBox-part-7"><rect x="-1.8" y="-10" width="3.6" height="10" rx="0.5" fill="#2ee7ff" stroke="#160b31" stroke-width="0.6"/></g>
+<g id="BoomBox-part-8"><rect x="-1.8" y="-10" width="3.6" height="10" rx="0.5" fill="#45ffdb" stroke="#160b31" stroke-width="0.6"/></g>
+<g id="BoomBox-part-9"><rect x="-1.8" y="-10" width="3.6" height="10" rx="0.5" fill="#ffed53" stroke="#160b31" stroke-width="0.6"/></g>
+<g id="BoomBox-part-10"><rect x="-1.8" y="-10" width="3.6" height="10" rx="0.5" fill="#ff3589" stroke="#160b31" stroke-width="0.6"/></g>
+<g id="BoomBox-part-11"><rect x="-1.8" y="-10" width="3.6" height="10" rx="0.5" fill="#2ee7ff" stroke="#160b31" stroke-width="0.6"/></g>
+<g id="BoomBox-part-12"><rect x="-1.8" y="-10" width="3.6" height="10" rx="0.5" fill="#45ffdb" stroke="#160b31" stroke-width="0.6"/></g>
+<g id="BoomBox-part-13"><rect x="-1.8" y="-10" width="3.6" height="10" rx="0.5" fill="#ffed53" stroke="#160b31" stroke-width="0.6"/></g>
+<g id="BoomBox-part-14"><g transform="translate(0 0)"><path d="M0 -8L1.7 -2L8 0L2 2L0 8L-2 2L-8 0L-2 -2Z" fill="#fffbe1" stroke="none" stroke-width="0"/></g></g>
+</defs>
+<g id="BoomBox-f0" transform="scale(1)"><use xlink:href="#BoomBox-part-0"/><use xlink:href="#BoomBox-part-1" transform="translate(-21 7) scale(0.76 0.76)"/><use xlink:href="#BoomBox-part-2" transform="translate(21 7) scale(0.76 0.76)"/><use xlink:href="#BoomBox-part-3" transform="translate(-18.33 -10) scale(0.78 1.289)"/><use xlink:href="#BoomBox-part-4" transform="translate(-14.664 -10) scale(0.78 1.181)"/><use xlink:href="#BoomBox-part-5" transform="translate(-10.998 -10) scale(0.78 0.705)"/><use xlink:href="#BoomBox-part-6" transform="translate(-7.332 -10) scale(0.78 0.298)"/><use xlink:href="#BoomBox-part-7" transform="translate(-3.666 -10) scale(0.78 0.334)"/><use xlink:href="#BoomBox-part-8" transform="translate(0 -10) scale(0.78 0.78)"/><use xlink:href="#BoomBox-part-9" transform="translate(3.666 -10) scale(0.78 1.226)"/><use xlink:href="#BoomBox-part-10" transform="translate(7.332 -10) scale(0.78 1.262)"/><use xlink:href="#BoomBox-part-11" transform="translate(10.998 -10) scale(0.78 0.855)"/><use xlink:href="#BoomBox-part-12" transform="translate(14.664 -10) scale(0.78 0.379)"/><use xlink:href="#BoomBox-part-13" transform="translate(18.33 -10) scale(0.78 0.271)"/><use xlink:href="#BoomBox-part-14" transform="translate(-26 1) scale(1.06 1.06)"/></g>
+<defs id="poses">
+<g id="BoomBox-f1" transform="scale(1)"><use xlink:href="#BoomBox-part-0"/><use xlink:href="#BoomBox-part-1" transform="translate(-21 7) rotate(10) scale(0.86 0.86)"/><use xlink:href="#BoomBox-part-2" transform="translate(21 7) rotate(10) scale(0.86 0.86)"/><use xlink:href="#BoomBox-part-3" transform="translate(-18.33 -10) scale(0.78 1.165)"/><use xlink:href="#BoomBox-part-4" transform="translate(-14.664 -10) scale(0.78 0.68)"/><use xlink:href="#BoomBox-part-5" transform="translate(-10.998 -10) scale(0.78 0.288)"/><use xlink:href="#BoomBox-part-6" transform="translate(-7.332 -10) scale(0.78 0.348)"/><use xlink:href="#BoomBox-part-7" transform="translate(-3.666 -10) scale(0.78 0.805)"/><use xlink:href="#BoomBox-part-8" transform="translate(0 -10) scale(0.78 1.239)"/><use xlink:href="#BoomBox-part-9" transform="translate(3.666 -10) scale(0.78 1.251)"/><use xlink:href="#BoomBox-part-10" transform="translate(7.332 -10) scale(0.78 0.83)"/><use xlink:href="#BoomBox-part-11" transform="translate(10.998 -10) scale(0.78 0.363)"/><use xlink:href="#BoomBox-part-12" transform="translate(14.664 -10) scale(0.78 0.279)"/><use xlink:href="#BoomBox-part-13" transform="translate(18.33 -10) scale(0.78 0.656)"/><use xlink:href="#BoomBox-part-14" transform="translate(-26 1) rotate(7.5) scale(0.88 0.88)"/></g>
+<g id="BoomBox-f2" transform="scale(1)"><use xlink:href="#BoomBox-part-0"/><use xlink:href="#BoomBox-part-1" transform="translate(-21 7) rotate(20) scale(0.86 0.86)"/><use xlink:href="#BoomBox-part-2" transform="translate(21 7) rotate(20) scale(0.86 0.86)"/><use xlink:href="#BoomBox-part-3" transform="translate(-18.33 -10) scale(0.78 0.656)"/><use xlink:href="#BoomBox-part-4" transform="translate(-14.664 -10) scale(0.78 0.279)"/><use xlink:href="#BoomBox-part-5" transform="translate(-10.998 -10) scale(0.78 0.363)"/><use xlink:href="#BoomBox-part-6" transform="translate(-7.332 -10) scale(0.78 0.83)"/><use xlink:href="#BoomBox-part-7" transform="translate(-3.666 -10) scale(0.78 1.251)"/><use xlink:href="#BoomBox-part-8" transform="translate(0 -10) scale(0.78 1.239)"/><use xlink:href="#BoomBox-part-9" transform="translate(3.666 -10) scale(0.78 0.805)"/><use xlink:href="#BoomBox-part-10" transform="translate(7.332 -10) scale(0.78 0.348)"/><use xlink:href="#BoomBox-part-11" transform="translate(10.998 -10) scale(0.78 0.288)"/><use xlink:href="#BoomBox-part-12" transform="translate(14.664 -10) scale(0.78 0.68)"/><use xlink:href="#BoomBox-part-13" transform="translate(18.33 -10) scale(0.78 1.165)"/><use xlink:href="#BoomBox-part-14" transform="translate(-26 1) rotate(15) scale(0.52 0.52)"/></g>
+<g id="BoomBox-f3" transform="scale(1)"><use xlink:href="#BoomBox-part-0"/><use xlink:href="#BoomBox-part-1" transform="translate(-21 7) rotate(30) scale(0.76 0.76)"/><use xlink:href="#BoomBox-part-2" transform="translate(21 7) rotate(30) scale(0.76 0.76)"/><use xlink:href="#BoomBox-part-3" transform="translate(-18.33 -10) scale(0.78 0.271)"/><use xlink:href="#BoomBox-part-4" transform="translate(-14.664 -10) scale(0.78 0.379)"/><use xlink:href="#BoomBox-part-5" transform="translate(-10.998 -10) scale(0.78 0.855)"/><use xlink:href="#BoomBox-part-6" transform="translate(-7.332 -10) scale(0.78 1.262)"/><use xlink:href="#BoomBox-part-7" transform="translate(-3.666 -10) scale(0.78 1.226)"/><use xlink:href="#BoomBox-part-8" transform="translate(0 -10) scale(0.78 0.78)"/><use xlink:href="#BoomBox-part-9" transform="translate(3.666 -10) scale(0.78 0.334)"/><use xlink:href="#BoomBox-part-10" transform="translate(7.332 -10) scale(0.78 0.298)"/><use xlink:href="#BoomBox-part-11" transform="translate(10.998 -10) scale(0.78 0.705)"/><use xlink:href="#BoomBox-part-12" transform="translate(14.664 -10) scale(0.78 1.181)"/><use xlink:href="#BoomBox-part-13" transform="translate(18.33 -10) scale(0.78 1.289)"/><use xlink:href="#BoomBox-part-14" transform="translate(-26 1) rotate(22.5) scale(0.34 0.34)"/></g>
+<g id="BoomBox-f4" transform="scale(1)"><use xlink:href="#BoomBox-part-0"/><use xlink:href="#BoomBox-part-1" transform="translate(-21 7) rotate(40) scale(0.66 0.66)"/><use xlink:href="#BoomBox-part-2" transform="translate(21 7) rotate(40) scale(0.66 0.66)"/><use xlink:href="#BoomBox-part-3" transform="translate(-18.33 -10) scale(0.78 0.395)"/><use xlink:href="#BoomBox-part-4" transform="translate(-14.664 -10) scale(0.78 0.88)"/><use xlink:href="#BoomBox-part-5" transform="translate(-10.998 -10) scale(0.78 1.272)"/><use xlink:href="#BoomBox-part-6" transform="translate(-7.332 -10) scale(0.78 1.212)"/><use xlink:href="#BoomBox-part-7" transform="translate(-3.666 -10) scale(0.78 0.755)"/><use xlink:href="#BoomBox-part-8" transform="translate(0 -10) scale(0.78 0.321)"/><use xlink:href="#BoomBox-part-9" transform="translate(3.666 -10) scale(0.78 0.309)"/><use xlink:href="#BoomBox-part-10" transform="translate(7.332 -10) scale(0.78 0.73)"/><use xlink:href="#BoomBox-part-11" transform="translate(10.998 -10) scale(0.78 1.197)"/><use xlink:href="#BoomBox-part-12" transform="translate(14.664 -10) scale(0.78 1.281)"/><use xlink:href="#BoomBox-part-13" transform="translate(18.33 -10) scale(0.78 0.904)"/><use xlink:href="#BoomBox-part-14" transform="translate(-26 1) rotate(30) scale(0.52 0.52)"/></g>
+<g id="BoomBox-f5" transform="scale(1)"><use xlink:href="#BoomBox-part-0"/><use xlink:href="#BoomBox-part-1" transform="translate(-21 7) rotate(50) scale(0.66 0.66)"/><use xlink:href="#BoomBox-part-2" transform="translate(21 7) rotate(50) scale(0.66 0.66)"/><use xlink:href="#BoomBox-part-3" transform="translate(-18.33 -10) scale(0.78 0.904)"/><use xlink:href="#BoomBox-part-4" transform="translate(-14.664 -10) scale(0.78 1.281)"/><use xlink:href="#BoomBox-part-5" transform="translate(-10.998 -10) scale(0.78 1.197)"/><use xlink:href="#BoomBox-part-6" transform="translate(-7.332 -10) scale(0.78 0.73)"/><use xlink:href="#BoomBox-part-7" transform="translate(-3.666 -10) scale(0.78 0.309)"/><use xlink:href="#BoomBox-part-8" transform="translate(0 -10) scale(0.78 0.321)"/><use xlink:href="#BoomBox-part-9" transform="translate(3.666 -10) scale(0.78 0.755)"/><use xlink:href="#BoomBox-part-10" transform="translate(7.332 -10) scale(0.78 1.212)"/><use xlink:href="#BoomBox-part-11" transform="translate(10.998 -10) scale(0.78 1.272)"/><use xlink:href="#BoomBox-part-12" transform="translate(14.664 -10) scale(0.78 0.88)"/><use xlink:href="#BoomBox-part-13" transform="translate(18.33 -10) scale(0.78 0.395)"/><use xlink:href="#BoomBox-part-14" transform="translate(-26 1) rotate(37.5) scale(0.88 0.88)"/></g>
+<g id="BoomBox-f6" transform="scale(1)"><use xlink:href="#BoomBox-part-0"/><use xlink:href="#BoomBox-part-1" transform="translate(-21 7) rotate(60) scale(0.76 0.76)"/><use xlink:href="#BoomBox-part-2" transform="translate(21 7) rotate(60) scale(0.76 0.76)"/><use xlink:href="#BoomBox-part-3" transform="translate(-18.33 -10) scale(0.78 1.289)"/><use xlink:href="#BoomBox-part-4" transform="translate(-14.664 -10) scale(0.78 1.181)"/><use xlink:href="#BoomBox-part-5" transform="translate(-10.998 -10) scale(0.78 0.705)"/><use xlink:href="#BoomBox-part-6" transform="translate(-7.332 -10) scale(0.78 0.298)"/><use xlink:href="#BoomBox-part-7" transform="translate(-3.666 -10) scale(0.78 0.334)"/><use xlink:href="#BoomBox-part-8" transform="translate(0 -10) scale(0.78 0.78)"/><use xlink:href="#BoomBox-part-9" transform="translate(3.666 -10) scale(0.78 1.226)"/><use xlink:href="#BoomBox-part-10" transform="translate(7.332 -10) scale(0.78 1.262)"/><use xlink:href="#BoomBox-part-11" transform="translate(10.998 -10) scale(0.78 0.855)"/><use xlink:href="#BoomBox-part-12" transform="translate(14.664 -10) scale(0.78 0.379)"/><use xlink:href="#BoomBox-part-13" transform="translate(18.33 -10) scale(0.78 0.271)"/><use xlink:href="#BoomBox-part-14" transform="translate(-26 1) rotate(45) scale(1.06 1.06)"/></g>
+<g id="BoomBox-f7" transform="scale(1)"><use xlink:href="#BoomBox-part-0"/><use xlink:href="#BoomBox-part-1" transform="translate(-21 7) rotate(70) scale(0.86 0.86)"/><use xlink:href="#BoomBox-part-2" transform="translate(21 7) rotate(70) scale(0.86 0.86)"/><use xlink:href="#BoomBox-part-3" transform="translate(-18.33 -10) scale(0.78 1.165)"/><use xlink:href="#BoomBox-part-4" transform="translate(-14.664 -10) scale(0.78 0.68)"/><use xlink:href="#BoomBox-part-5" transform="translate(-10.998 -10) scale(0.78 0.288)"/><use xlink:href="#BoomBox-part-6" transform="translate(-7.332 -10) scale(0.78 0.348)"/><use xlink:href="#BoomBox-part-7" transform="translate(-3.666 -10) scale(0.78 0.805)"/><use xlink:href="#BoomBox-part-8" transform="translate(0 -10) scale(0.78 1.239)"/><use xlink:href="#BoomBox-part-9" transform="translate(3.666 -10) scale(0.78 1.251)"/><use xlink:href="#BoomBox-part-10" transform="translate(7.332 -10) scale(0.78 0.83)"/><use xlink:href="#BoomBox-part-11" transform="translate(10.998 -10) scale(0.78 0.363)"/><use xlink:href="#BoomBox-part-12" transform="translate(14.664 -10) scale(0.78 0.279)"/><use xlink:href="#BoomBox-part-13" transform="translate(18.33 -10) scale(0.78 0.656)"/><use xlink:href="#BoomBox-part-14" transform="translate(-26 1) rotate(52.5) scale(0.88 0.88)"/></g>
+<g id="BoomBox-f8" transform="scale(1)"><use xlink:href="#BoomBox-part-0"/><use xlink:href="#BoomBox-part-1" transform="translate(-21 7) rotate(80) scale(0.86 0.86)"/><use xlink:href="#BoomBox-part-2" transform="translate(21 7) rotate(80) scale(0.86 0.86)"/><use xlink:href="#BoomBox-part-3" transform="translate(-18.33 -10) scale(0.78 0.656)"/><use xlink:href="#BoomBox-part-4" transform="translate(-14.664 -10) scale(0.78 0.279)"/><use xlink:href="#BoomBox-part-5" transform="translate(-10.998 -10) scale(0.78 0.363)"/><use xlink:href="#BoomBox-part-6" transform="translate(-7.332 -10) scale(0.78 0.83)"/><use xlink:href="#BoomBox-part-7" transform="translate(-3.666 -10) scale(0.78 1.251)"/><use xlink:href="#BoomBox-part-8" transform="translate(0 -10) scale(0.78 1.239)"/><use xlink:href="#BoomBox-part-9" transform="translate(3.666 -10) scale(0.78 0.805)"/><use xlink:href="#BoomBox-part-10" transform="translate(7.332 -10) scale(0.78 0.348)"/><use xlink:href="#BoomBox-part-11" transform="translate(10.998 -10) scale(0.78 0.288)"/><use xlink:href="#BoomBox-part-12" transform="translate(14.664 -10) scale(0.78 0.68)"/><use xlink:href="#BoomBox-part-13" transform="translate(18.33 -10) scale(0.78 1.165)"/><use xlink:href="#BoomBox-part-14" transform="translate(-26 1) rotate(60) scale(0.52 0.52)"/></g>
+<g id="BoomBox-f9" transform="scale(1)"><use xlink:href="#BoomBox-part-0"/><use xlink:href="#BoomBox-part-1" transform="translate(-21 7) rotate(90) scale(0.76 0.76)"/><use xlink:href="#BoomBox-part-2" transform="translate(21 7) rotate(90) scale(0.76 0.76)"/><use xlink:href="#BoomBox-part-3" transform="translate(-18.33 -10) scale(0.78 0.271)"/><use xlink:href="#BoomBox-part-4" transform="translate(-14.664 -10) scale(0.78 0.379)"/><use xlink:href="#BoomBox-part-5" transform="translate(-10.998 -10) scale(0.78 0.855)"/><use xlink:href="#BoomBox-part-6" transform="translate(-7.332 -10) scale(0.78 1.262)"/><use xlink:href="#BoomBox-part-7" transform="translate(-3.666 -10) scale(0.78 1.226)"/><use xlink:href="#BoomBox-part-8" transform="translate(0 -10) scale(0.78 0.78)"/><use xlink:href="#BoomBox-part-9" transform="translate(3.666 -10) scale(0.78 0.334)"/><use xlink:href="#BoomBox-part-10" transform="translate(7.332 -10) scale(0.78 0.298)"/><use xlink:href="#BoomBox-part-11" transform="translate(10.998 -10) scale(0.78 0.705)"/><use xlink:href="#BoomBox-part-12" transform="translate(14.664 -10) scale(0.78 1.181)"/><use xlink:href="#BoomBox-part-13" transform="translate(18.33 -10) scale(0.78 1.289)"/><use xlink:href="#BoomBox-part-14" transform="translate(-26 1) rotate(67.5) scale(0.34 0.34)"/></g>
+<g id="BoomBox-f10" transform="scale(1)"><use xlink:href="#BoomBox-part-0"/><use xlink:href="#BoomBox-part-1" transform="translate(-21 7) rotate(100) scale(0.66 0.66)"/><use xlink:href="#BoomBox-part-2" transform="translate(21 7) rotate(100) scale(0.66 0.66)"/><use xlink:href="#BoomBox-part-3" transform="translate(-18.33 -10) scale(0.78 0.395)"/><use xlink:href="#BoomBox-part-4" transform="translate(-14.664 -10) scale(0.78 0.88)"/><use xlink:href="#BoomBox-part-5" transform="translate(-10.998 -10) scale(0.78 1.272)"/><use xlink:href="#BoomBox-part-6" transform="translate(-7.332 -10) scale(0.78 1.212)"/><use xlink:href="#BoomBox-part-7" transform="translate(-3.666 -10) scale(0.78 0.755)"/><use xlink:href="#BoomBox-part-8" transform="translate(0 -10) scale(0.78 0.321)"/><use xlink:href="#BoomBox-part-9" transform="translate(3.666 -10) scale(0.78 0.309)"/><use xlink:href="#BoomBox-part-10" transform="translate(7.332 -10) scale(0.78 0.73)"/><use xlink:href="#BoomBox-part-11" transform="translate(10.998 -10) scale(0.78 1.197)"/><use xlink:href="#BoomBox-part-12" transform="translate(14.664 -10) scale(0.78 1.281)"/><use xlink:href="#BoomBox-part-13" transform="translate(18.33 -10) scale(0.78 0.904)"/><use xlink:href="#BoomBox-part-14" transform="translate(-26 1) rotate(75) scale(0.52 0.52)"/></g>
+<g id="BoomBox-f11" transform="scale(1)"><use xlink:href="#BoomBox-part-0"/><use xlink:href="#BoomBox-part-1" transform="translate(-21 7) rotate(110) scale(0.66 0.66)"/><use xlink:href="#BoomBox-part-2" transform="translate(21 7) rotate(110) scale(0.66 0.66)"/><use xlink:href="#BoomBox-part-3" transform="translate(-18.33 -10) scale(0.78 0.904)"/><use xlink:href="#BoomBox-part-4" transform="translate(-14.664 -10) scale(0.78 1.281)"/><use xlink:href="#BoomBox-part-5" transform="translate(-10.998 -10) scale(0.78 1.197)"/><use xlink:href="#BoomBox-part-6" transform="translate(-7.332 -10) scale(0.78 0.73)"/><use xlink:href="#BoomBox-part-7" transform="translate(-3.666 -10) scale(0.78 0.309)"/><use xlink:href="#BoomBox-part-8" transform="translate(0 -10) scale(0.78 0.321)"/><use xlink:href="#BoomBox-part-9" transform="translate(3.666 -10) scale(0.78 0.755)"/><use xlink:href="#BoomBox-part-10" transform="translate(7.332 -10) scale(0.78 1.212)"/><use xlink:href="#BoomBox-part-11" transform="translate(10.998 -10) scale(0.78 1.272)"/><use xlink:href="#BoomBox-part-12" transform="translate(14.664 -10) scale(0.78 0.88)"/><use xlink:href="#BoomBox-part-13" transform="translate(18.33 -10) scale(0.78 0.395)"/><use xlink:href="#BoomBox-part-14" transform="translate(-26 1) rotate(82.5) scale(0.88 0.88)"/></g>
+</defs>
 </svg>

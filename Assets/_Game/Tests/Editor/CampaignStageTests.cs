@@ -1272,10 +1272,12 @@ namespace SpaceGirl.Tests
         {
             var stage = Stage("ElectricCity");
             var art = stage.scenery;
-            var patrols = stage.Load().patrols.SelectMany(p => p.Members())
+            var data = stage.Load();
+            var patrols = data.patrols.SelectMany(p => p.Members())
                 .Where(w => w.enemy != GardenPatrol.Enemy).GroupBy(w => w.enemy).ToArray();
             Assert.That(patrols.Length, Is.GreaterThanOrEqualTo(15));
-            Assert.That(art.enemyRows.Select(row => row.enemy), Is.EquivalentTo(patrols.Select(p => p.Key)));
+            var waves = data.waves.Where(w => !w.boss && !w.midBoss).Select(w => w.enemy);
+            Assert.That(art.enemyRows.Select(row => row.enemy), Is.EquivalentTo(patrols.Select(p => p.Key).Union(waves)));
             Assert.That(art.enemyPoses.height * 12, Is.EqualTo(art.enemyPoses.width * art.enemyRows.Length));
             foreach (var patrol in patrols)
                 Assert.That(patrol.Select(w => w.attack).Distinct().Count(), Is.EqualTo(1), patrol.Key);

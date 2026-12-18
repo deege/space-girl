@@ -1,54 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="80" height="72" viewBox="0 0 80 72" stroke="#100E24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-<title>Ticket Meter</title>
-<path d="M33 45H47V60L55 64V67H25V64L33 60Z" fill="url(#TicketMeter-gold)"/>
-<path d="M17 40L13 27Q13 5 40 5Q67 5 67 27L63 40L55 53H25Z" fill="url(#TicketMeter-gold)"/>
-<path d="M20 28Q21 11 40 11Q59 11 60 28Z" fill="#FFF8BC" stroke-width="3"/>
-<path d="M42 15Q53 15 56 25H42Z" stroke="none" fill="url(#TicketMeter-sunset)"/>
-<path id="needle" d="M40 27V16"/>
-<path d="M22 33H58L53 45H42L39 40L35 45H25Z" fill="#192139"/>
-<path d="M30 35L27 40M50 35L47 40" stroke="#3AFDDB" stroke-width="3"/>
-<g stroke="none" id="TicketMeter-detail">
-<g transform="translate(40 27)">
-<g transform="rotate(-73)">
-<circle cx="0" cy="-13" r="1.25" fill="#160e29"/>
-</g>
-</g>
-<g transform="translate(40 27)">
-<g transform="rotate(-49)">
-<circle cx="0" cy="-13" r="1.25" fill="#160e29"/>
-</g>
-</g>
-<g transform="translate(40 27)">
-<g transform="rotate(-25)">
-<circle cx="0" cy="-13" r="1.25" fill="#160e29"/>
-</g>
-</g>
-<g transform="translate(40 27)">
-<g transform="rotate(-1)">
-<circle cx="0" cy="-13" r="1.25" fill="#160e29"/>
-</g>
-</g>
-<g transform="translate(40 27)">
-<g transform="rotate(23)">
-<circle cx="0" cy="-13" r="1.25" fill="#160e29"/>
-</g>
-</g>
-<g transform="translate(40 27)">
-<g transform="rotate(47)">
-<circle cx="0" cy="-13" r="1.25" fill="#160e29"/>
-</g>
-</g>
-<g transform="translate(40 27)">
-<g transform="rotate(71)">
-<circle cx="0" cy="-13" r="1.25" fill="#160e29"/>
-</g>
-</g>
-<circle cx="40" cy="28" r="3" fill="#43ffe6" stroke="#160e29" stroke-width="1.5"/>
-<circle cx="39.16" cy="26.98" r="0.81" fill="#ffffed"/>
-</g>
-<defs id="TicketMeter-inks">
-<linearGradient id="TicketMeter-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
-<radialGradient id="TicketMeter-sunset" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fff098"/><stop offset="0.33" stop-color="#ff8351"/><stop offset="0.67" stop-color="#fb374f"/><stop offset="1" stop-color="#a51547"/></radialGradient>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="80" height="72" viewBox="-50 -50 100 100" stroke-linejoin="round" stroke-linecap="round">
+<title>TicketMeter</title>
+<defs>
+<linearGradient id="TicketMeter-amber" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#fffca0"/><stop offset="0.5" stop-color="#ffb626"/><stop offset="1.0" stop-color="#ed3254"/></linearGradient>
+<linearGradient id="TicketMeter-ruby" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ff9166"/><stop offset="0.5" stop-color="#ff245c"/><stop offset="1.0" stop-color="#7a116a"/></linearGradient>
+<linearGradient id="TicketMeter-rose" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffd3ce"/><stop offset="0.5" stop-color="#ff4899"/><stop offset="1.0" stop-color="#9220d9"/></linearGradient>
+<linearGradient id="TicketMeter-ice" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffffed"/><stop offset="0.5" stop-color="#26f6ff"/><stop offset="1.0" stop-color="#394ac2"/></linearGradient>
+<linearGradient id="TicketMeter-surf" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#d9ffbe"/><stop offset="0.5" stop-color="#26ffb0"/><stop offset="1.0" stop-color="#1661b9"/></linearGradient>
+<linearGradient id="TicketMeter-plum" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ff85f1"/><stop offset="0.5" stop-color="#984aff"/><stop offset="1.0" stop-color="#351674"/></linearGradient>
+<linearGradient id="TicketMeter-acid" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#f9ff72"/><stop offset="0.5" stop-color="#a6ff1d"/><stop offset="1.0" stop-color="#0c9e89"/></linearGradient>
+<linearGradient id="TicketMeter-steel" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#defcff"/><stop offset="0.5" stop-color="#6984dc"/><stop offset="1.0" stop-color="#232052"/></linearGradient>
+<linearGradient id="TicketMeter-night" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#65529d"/><stop offset="0.5" stop-color="#321759"/><stop offset="1.0" stop-color="#15092f"/></linearGradient>
+<linearGradient id="TicketMeter-cream" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#ffe3a3"/><stop offset="1.0" stop-color="#fa6d4b"/></linearGradient>
 </defs>
-<g transform="translate(40.0 36.0) scale(1.00000 0.90000)" id="TicketMeter-inlay" stroke="none" stroke-width="0"><g transform="translate(-14 18)"><g transform="translate(0 0.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#2acfff" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(0 -3.5)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#42ffdf" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(4 0.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#2acfff" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(4 -3.5)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#42ffdf" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(4 -7.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#b6ff49" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(8 0.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#2acfff" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(8 -3.5)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#42ffdf" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(8 -7.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#b6ff49" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(8 -10.5)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#ffd74b" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(8 -14.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#ff366d" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(12 0.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#2acfff" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(12 -3.5)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#42ffdf" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(12 -7.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#b6ff49" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(16 0.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#2acfff" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(16 -3.5)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#42ffdf" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(20 0.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#2acfff" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(20 -3.5)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#42ffdf" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(20 -7.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#b6ff49" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(20 -10.5)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#ffd74b" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(24 0.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#2acfff" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(24 -3.5)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#42ffdf" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(24 -7.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#b6ff49" stroke="#180c32" stroke-width="0.55"/></g><g transform="translate(28 0.0)"><path class="equalizer" d="M-2 0H2V-3H-2Z" fill="#2acfff" stroke="#180c32" stroke-width="0.55"/></g></g><circle cx="18" cy="-14" r="2.5" fill="#42ffdf" stroke="#180c32" stroke-width="1"/><g transform="scale(-1 1)"><circle cx="18" cy="-14" r="2.5" fill="#42ffdf" stroke="#180c32" stroke-width="1"/></g><g transform="translate(-9 -12) scale(0.82)"><path d="M0 -7L1.8 -2L7 0L2 1.7L0 7L-2 2L-7 0L-2 -2Z" fill="#fff9d8"/></g></g>
+<defs>
+<g id="TicketMeter-part-0"><rect x="-6" y="6" width="12" height="29" rx="3" fill="url(#TicketMeter-steel)" stroke="#160b31" stroke-width="2.5"/><rect x="-22" y="31" width="44" height="9" rx="3" fill="url(#TicketMeter-amber)" stroke="#160b31" stroke-width="2.5"/><ellipse cx="0" cy="-11" rx="27" ry="27" fill="url(#TicketMeter-rose)" stroke="#160b31" stroke-width="2.4"/><ellipse cx="0" cy="-11" rx="21" ry="21" fill="url(#TicketMeter-cream)" stroke="#160b31" stroke-width="2.4"/><g transform="translate(0 0)"><g transform="translate(0 -11)"><g transform="translate(0 0)"><ellipse cx="0" cy="-17" rx="1.7" ry="1.7" fill="#160b31" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(30)"><ellipse cx="0" cy="-17" rx="1.7" ry="1.7" fill="#160b31" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(60)"><ellipse cx="0" cy="-17" rx="1.7" ry="1.7" fill="#160b31" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(90)"><ellipse cx="0" cy="-17" rx="1.7" ry="1.7" fill="#160b31" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(120)"><ellipse cx="0" cy="-17" rx="1.7" ry="1.7" fill="#160b31" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(150)"><ellipse cx="0" cy="-17" rx="1.7" ry="1.7" fill="#160b31" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(180)"><ellipse cx="0" cy="-17" rx="1.7" ry="1.7" fill="#160b31" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(210)"><ellipse cx="0" cy="-17" rx="1.7" ry="1.7" fill="#160b31" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(240)"><ellipse cx="0" cy="-17" rx="1.7" ry="1.7" fill="#160b31" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(270)"><ellipse cx="0" cy="-17" rx="1.7" ry="1.7" fill="#160b31" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(300)"><ellipse cx="0" cy="-17" rx="1.7" ry="1.7" fill="#160b31" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(330)"><ellipse cx="0" cy="-17" rx="1.7" ry="1.7" fill="#160b31" stroke="none" stroke-width="0"/></g></g></g></g>
+<g id="TicketMeter-part-1"><path d="M-3 0L0 -19L3 0Z" fill="url(#TicketMeter-ruby)" stroke="#160b31" stroke-width="2.6"/></g>
+<g id="TicketMeter-part-2"><rect x="-23" y="-10" width="46" height="28" rx="5" fill="url(#TicketMeter-steel)" stroke="#160b31" stroke-width="2.5"/><g transform="translate(0 1) scale(0.98 0.98)"><rect x="-19" y="-10" width="38" height="20" rx="7" fill="#160b31" stroke="#160b31" stroke-width="2.5"/><g transform="translate(0 0)"><g transform="translate(8 0)"><path d="M-7 1Q1 -4 9 -6Q7 7 -4 6Z" fill="url(#TicketMeter-acid)" stroke="#160b31" stroke-width="2.2"/><ellipse cx="-1" cy="2" rx="1.85" ry="3.5" fill="#160b31" stroke="none" stroke-width="0"/><ellipse cx="0" cy="1" rx="1.3" ry="1.3" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) scale(-1 1)"><g transform="translate(8 0)"><path d="M-7 1Q1 -4 9 -6Q7 7 -4 6Z" fill="url(#TicketMeter-acid)" stroke="#160b31" stroke-width="2.2"/><ellipse cx="-1" cy="2" rx="1.85" ry="3.5" fill="#160b31" stroke="none" stroke-width="0"/><ellipse cx="0" cy="1" rx="1.3" ry="1.3" fill="#fffbe1" stroke="none" stroke-width="0"/></g></g></g></g></g>
+<g id="TicketMeter-part-3"><rect x="-12" y="0" width="24" height="10" rx="1" fill="url(#TicketMeter-amber)" stroke="#160b31" stroke-width="2.5"/><g transform="translate(-10 1) scale(0.9 0.9)"><rect x="0" y="0" width="4" height="6" rx="1" fill="#2ee7ff" stroke="#160b31" stroke-width="0.7"/><rect x="5" y="0" width="4" height="6" rx="1" fill="#45ffdb" stroke="#160b31" stroke-width="0.7"/><rect x="10" y="0" width="4" height="6" rx="1" fill="#ffed53" stroke="#160b31" stroke-width="0.7"/><rect x="15" y="0" width="4" height="6" rx="1" fill="#ff3589" stroke="#160b31" stroke-width="0.7"/><rect x="20" y="0" width="4" height="6" rx="1" fill="#2ee7ff" stroke="#160b31" stroke-width="0.7"/></g></g>
+</defs>
+<g id="TicketMeter-f0" transform="scale(1)"><use xlink:href="#TicketMeter-part-0"/><use xlink:href="#TicketMeter-part-1" transform="translate(0 -11)"/><use xlink:href="#TicketMeter-part-2"/><use xlink:href="#TicketMeter-part-3" transform="translate(0 10) rotate(1)"/></g>
+<defs id="poses">
+<g id="TicketMeter-f1" transform="scale(1)"><use xlink:href="#TicketMeter-part-0"/><use xlink:href="#TicketMeter-part-1" transform="translate(0 -11) rotate(34)"/><use xlink:href="#TicketMeter-part-2"/><use xlink:href="#TicketMeter-part-3" transform="translate(0 11) rotate(0.866)"/></g>
+<g id="TicketMeter-f2" transform="scale(1)"><use xlink:href="#TicketMeter-part-0"/><use xlink:href="#TicketMeter-part-1" transform="translate(0 -11) rotate(58.89)"/><use xlink:href="#TicketMeter-part-2"/><use xlink:href="#TicketMeter-part-3" transform="translate(0 11.732) rotate(0.5)"/></g>
+<g id="TicketMeter-f3" transform="scale(1)"><use xlink:href="#TicketMeter-part-0"/><use xlink:href="#TicketMeter-part-1" transform="translate(0 -11) rotate(68)"/><use xlink:href="#TicketMeter-part-2"/><use xlink:href="#TicketMeter-part-3" transform="translate(0 12) rotate(0)"/></g>
+<g id="TicketMeter-f4" transform="scale(1)"><use xlink:href="#TicketMeter-part-0"/><use xlink:href="#TicketMeter-part-1" transform="translate(0 -11) rotate(58.89)"/><use xlink:href="#TicketMeter-part-2"/><use xlink:href="#TicketMeter-part-3" transform="translate(0 11.732) rotate(-0.5)"/></g>
+<g id="TicketMeter-f5" transform="scale(1)"><use xlink:href="#TicketMeter-part-0"/><use xlink:href="#TicketMeter-part-1" transform="translate(0 -11) rotate(34)"/><use xlink:href="#TicketMeter-part-2"/><use xlink:href="#TicketMeter-part-3" transform="translate(0 11) rotate(-0.866)"/></g>
+<g id="TicketMeter-f6" transform="scale(1)"><use xlink:href="#TicketMeter-part-0"/><use xlink:href="#TicketMeter-part-1" transform="translate(0 -11) rotate(0)"/><use xlink:href="#TicketMeter-part-2"/><use xlink:href="#TicketMeter-part-3" transform="translate(0 10) rotate(-1)"/></g>
+<g id="TicketMeter-f7" transform="scale(1)"><use xlink:href="#TicketMeter-part-0"/><use xlink:href="#TicketMeter-part-1" transform="translate(0 -11) rotate(-34)"/><use xlink:href="#TicketMeter-part-2"/><use xlink:href="#TicketMeter-part-3" transform="translate(0 9) rotate(-0.866)"/></g>
+<g id="TicketMeter-f8" transform="scale(1)"><use xlink:href="#TicketMeter-part-0"/><use xlink:href="#TicketMeter-part-1" transform="translate(0 -11) rotate(-58.89)"/><use xlink:href="#TicketMeter-part-2"/><use xlink:href="#TicketMeter-part-3" transform="translate(0 8.268) rotate(-0.5)"/></g>
+<g id="TicketMeter-f9" transform="scale(1)"><use xlink:href="#TicketMeter-part-0"/><use xlink:href="#TicketMeter-part-1" transform="translate(0 -11) rotate(-68)"/><use xlink:href="#TicketMeter-part-2"/><use xlink:href="#TicketMeter-part-3" transform="translate(0 8) rotate(-0)"/></g>
+<g id="TicketMeter-f10" transform="scale(1)"><use xlink:href="#TicketMeter-part-0"/><use xlink:href="#TicketMeter-part-1" transform="translate(0 -11) rotate(-58.89)"/><use xlink:href="#TicketMeter-part-2"/><use xlink:href="#TicketMeter-part-3" transform="translate(0 8.268) rotate(0.5)"/></g>
+<g id="TicketMeter-f11" transform="scale(1)"><use xlink:href="#TicketMeter-part-0"/><use xlink:href="#TicketMeter-part-1" transform="translate(0 -11) rotate(-34)"/><use xlink:href="#TicketMeter-part-2"/><use xlink:href="#TicketMeter-part-3" transform="translate(0 9) rotate(0.866)"/></g>
+</defs>
 </svg>

@@ -85,6 +85,18 @@ MonoBehaviour:
     - enemy: PinwheelFan
       period: 60
       size: {x: 68, y: 61}
+    - enemy: Patrol
+      period: 18
+      size: {x: 0, y: 0}
+    - enemy: SwitchDrone
+      period: 30
+      size: {x: 0, y: 0}
+    - enemy: CoilTurret
+      period: 42
+      size: {x: 0, y: 0}
+    - enemy: NeonBat
+      period: 23
+      size: {x: 0, y: 0}
     patrol: {fileID: 21300000, guid: 6a12392bb0e2480294a50ffa99ce33b6, type: 3}
     flyer: {fileID: 21300000, guid: 2c0bc409e4864df5a3598cb4f59ca6cf, type: 3}
     turret: {fileID: 21300000, guid: 2fa049323a174c0db786ad935f39ca34, type: 3}
