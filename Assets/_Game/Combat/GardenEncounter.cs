@@ -241,7 +241,7 @@ namespace SpaceGirl
             };
             if (stage.enemyRadii != null && stage.enemyRadii.TryGetValue(wave.enemy, out int radius))
                 flower.CoreRadius = radius;
-            if (wave.attack == "feature") flower.Act = new BossAct(wave, stage.campaignSlot, Density);
+            if (wave.attack == "feature") flower.Act = new BossAct(wave, stage.campaignSlot, Density, stage.seed);
             if (wave.attack == "arc-link")
             {
                 // Only the second endpoint owns the circuit. Paired plugs enter on the same tick.
@@ -438,11 +438,11 @@ namespace SpaceGirl
         private void MoveFlowers()
         {
             bool driveIn = stage.campaignSlot == 7;
-            var rink = stage.campaignSlot == 8 ? stage.passage : null;
+            var rink = stage.campaignSlot is 8 or 9 ? stage.passage : null;
             if (driveIn) HauntedDriveIn.Advance(flowers, Tick, Torso);
             foreach (var flower in flowers)
             {
-                if (!driveIn) flower.Fly(rink);
+                if (!driveIn) flower.Fly(rink, stage.campaignSlot == 9);
                 if (Course.Count > 0 && !flower.Boss) FlyRacer(flower);
                 if (Pinball && !flower.Boss) MovePinEnemy(flower);
                 ClearTerrain(flower);
@@ -472,6 +472,10 @@ namespace SpaceGirl
                     flower.Graze = default;
                     flower.RailTarget = null;
                 }
+                if (flower.Enemy == "LadySol" && flower.VolleyCount > 0 &&
+                    flower.TicksSinceVolley % 9 == 0 && flower.TicksSinceVolley <= (6 + Density) * 9 &&
+                    BossAct.SolarVolley(flower.VolleyCount - 1) == SeedPattern.Sunbow)
+                    SunbowPair(flower);
                 if (flower.Wave.attack == "pollen" && flower.TicksSinceVolley == 22)
                     PollenComets(flower);
                 // Repeat the original bearing so one deliberate dodge clears both beats.
@@ -493,6 +497,18 @@ namespace SpaceGirl
                 float angle = (float)Math.Atan2(aim.Y, aim.X);
                 if (flower.Act != null && driveIn) DriveInBossVolley(flower);
                 else if (flower.Enemy == "SaturnAscendant") SaturnVolley(flower);
+                else if (flower.Enemy == "KilnImp")
+                {
+                    var grate = flower.Position + BossAct.KilnGrate;
+                    RicochetVolley(flower, grate);
+                    if (flower.Bank < 0)
+                    {
+                        var target = Torso - grate;
+                        Seed(flower, MathF.Atan2(target.Y, target.X), 310, origin: grate);
+                    }
+                    flower.VolleyCount++;
+                }
+                else if (flower.Enemy == "LadySol") LadySolVolley(flower);
                 else if (flower.Act != null)
                 {
                     // The first shot in alternating volleys closes the pilot's previous firing lane.
@@ -586,7 +602,8 @@ namespace SpaceGirl
                         shots.Add(new Shot(ShotKind.Seed, flower.Position, new Vector2(-speed, 0), 1, flower.Wave.id));
                 }
                 else if (flower.Wave.attack is "lane-shot" or "lane-change" or "arc-link")
-                    shots.Add(new Shot(ShotKind.Seed, flower.Position, new Vector2(-285, 0), 1, flower.Wave.id));
+                    shots.Add(new Shot(flower, flower.Position, new Vector2(-285, 0)));
+                else if (flower.Wave.attack == "rivet") Seed(flower, angle, 350);
                 else if (flower.Wave.attack == "echo")
                 {
                     flower.EchoAngle = angle;
@@ -676,6 +693,15 @@ namespace SpaceGirl
             foreach (var island in islands)
             {
                 island.Fly(CameraTravel);
+                if (island.LaunchFireball)
+                {
+                    // Cast into the field from each side. The second eruption falls behind the moving vent.
+                    var mouth = new Vector2(island.Position.X, 708);
+                    var velocity = new Vector2(mouth.X > 640 ? -282 : 195, -612);
+                    shots.Add(new Shot(ShotKind.Seed, mouth, velocity, 1, island.Data.id)
+                        { Pattern = SeedPattern.Arc, GroundSource = island.Prop });
+                    CueAt(Cue.Volley, mouth, island.Data.id);
+                }
                 bool touching = island.Touches(Torso, TorsoRadius);
                 if (touching && !island.Touching) Hurt(island.Data.id);
                 island.Touching = touching;
@@ -754,6 +780,109 @@ namespace SpaceGirl
             }
         }
 
+        /// <summary>Vary the projectile rhythm independently of the continuous flare and beam clock.</summary>
+        private void LadySolVolley(Flower sol)
+        {
+            var pattern = BossAct.SolarVolley(sol.VolleyCount);
+            if (pattern == SeedPattern.Sunbow) SunbowPair(sol);
+            else if (pattern == SeedPattern.Eclipse)
+            {
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    var start = sol.Position + new Vector2(-135, side * 94);
+                    shots.Add(new Shot(sol, start, new Vector2(-236, side * 56))
+                        { Pattern = SeedPattern.Eclipse, BurstIn = 76 });
+                }
+            }
+            else if (pattern == SeedPattern.SunRain)
+            {
+                // Alternate the hot edge. The stagger leaves diagonal corridors between the meteors.
+                int side = sol.Bank;
+                for (int i = 0; i < sol.Act.SunRainCount; i++)
+                {
+                    var start = sol.Act.SunRainOrigin(i, side);
+                    shots.Add(new Shot(sol, start, new Vector2(-192, side * (68 + i % 3 * 74)))
+                        { Pattern = SeedPattern.SunRain });
+                }
+            }
+            else if (pattern == SeedPattern.Kiss)
+            {
+                const int fuse = 135;
+                var lips = sol.Position + BossAct.SolLips;
+                var target = new Vector2(502, Math.Clamp(Torso.Y, 245, 475));
+                shots.Add(new Shot(sol, lips, (target - lips) * (GardenTuning.Hz / (float)fuse))
+                    { Pattern = SeedPattern.Kiss, BurstIn = fuse });
+                // Give the heart a full second to open before the next volley.
+                sol.NextVolley = sol.Age + fuse + GardenTuning.Hz;
+            }
+            else
+            {
+                int count = 12 + 2 * (Density + sol.Act.Phase);
+                for (int ray = 0; ray < count; ray++)
+                {
+                    float angle = (ray + .5f) * 2 * MathF.PI / count;
+                    var radial = new Vector2(MathF.Cos(angle), MathF.Sin(angle));
+                    var drift = radial * 108 - new Vector2(BossAct.CoronaSpeed, 0);
+                    var curl = new Vector2(-radial.Y, radial.X) * 80;
+                    shots.Add(new Shot(sol, sol.Position + radial * 54, drift)
+                        { Pattern = SeedPattern.Wave, WaveDrift = drift, WaveSwing = curl });
+                }
+            }
+            sol.VolleyCount++;
+        }
+
+        /// <summary>Weave mirrored dart streams from the crown. Every pair follows the same two curves.</summary>
+        private void SunbowPair(Flower sol)
+        {
+            for (int side = -1; side <= 1; side += 2)
+            {
+                var start = sol.Position + new Vector2(-166, side * 148);
+                shots.Add(new Shot(sol, start, new Vector2(-270, 0))
+                    { Pattern = SeedPattern.Sunbow, WaveSwing = new Vector2(0, -side * 386) });
+            }
+        }
+
+        /// <summary>Split each surviving disc into a crescent fan, leaving an opening between the two banks.</summary>
+        private bool SplitEclipse(Shot disc)
+        {
+            if (disc.TravelTicks < disc.BurstIn) return false;
+            int rays = 3 + Density;
+            for (int i = -rays; i <= rays; i++)
+            {
+                float angle = Math.Sign(disc.Velocity.Y) * .18f + i * .48f / rays;
+                var velocity = new Vector2(-MathF.Cos(angle), MathF.Sin(angle)) * 268;
+                shots.Add(new Shot(ShotKind.Seed, disc.Position, velocity, 1, disc.Source)
+                    { Pattern = SeedPattern.Crescent });
+            }
+            CueAt(Cue.Volley, disc.Position, disc.Source);
+            return true;
+        }
+
+        // Expansion speeds along one lobe, from the notch to the point. Mirror only the interior
+        // samples so the two halves share their tips and leave a gap at the leading edge.
+        private static readonly Vector2[] HeartLobe =
+        {
+            new(0, -64), new(31, -102), new(76, -116), new(119, -99), new(142, -62),
+            new(142, -23), new(121, 24), new(85, 62), new(43, 99), new(0, 140)
+        };
+
+        /// <summary>Only a surviving kiss can open. Each spark expands for 1.5 seconds, then drifts with the outline.</summary>
+        private bool OpenKiss(Shot heart)
+        {
+            if (heart.TravelTicks < heart.BurstIn) return false;
+            var drift = new Vector2(-128, 0);
+            foreach (var point in HeartLobe)
+            {
+                shots.Add(new Shot(ShotKind.Seed, heart.Position, drift + point, 1, heart.Source)
+                    { Pattern = SeedPattern.Heart, WaveDrift = drift });
+                if (point.X > 0)
+                    shots.Add(new Shot(ShotKind.Seed, heart.Position, drift + new Vector2(-point.X, point.Y), 1, heart.Source)
+                        { Pattern = SeedPattern.Heart, WaveDrift = drift });
+            }
+            CueAt(Cue.Volley, heart.Position, heart.Source);
+            return true;
+        }
+
         /// <summary>Alternate ballistic moons with a dust fan whose central gap stays on the pilot’s launch lane.</summary>
         private void SaturnVolley(Flower saturn)
         {
@@ -799,15 +928,15 @@ namespace SpaceGirl
             var swing = new Vector2(heading.Y, -heading.X) * 148;
             var pattern = flower.Enemy == "ElectricEel" ? SeedPattern.Spark : SeedPattern.Wave;
             for (int side = -1; side <= 1; side += 2)
-                shots.Add(new Shot(ShotKind.Seed, flower.Position, drift, 1, flower.Wave.id)
+                shots.Add(new Shot(flower, flower.Position, drift)
                     { Pattern = pattern, WaveDrift = drift, WaveSwing = swing * side });
         }
 
         /// <summary>Banks a pair off opposite rims of the playfield, once each.</summary>
-        private void RicochetVolley(Flower flower)
+        private void RicochetVolley(Flower flower, Vector2? origin = null)
         {
             for (int side = -1; side <= 1; side += 2)
-                shots.Add(new Shot(ShotKind.Seed, flower.Position, new Vector2(-234, side * 182), 1, flower.Wave.id)
+                shots.Add(new Shot(flower, origin ?? flower.Position, new Vector2(-234, side * 182))
                     { Pattern = SeedPattern.Ricochet });
         }
 
@@ -920,7 +1049,7 @@ namespace SpaceGirl
         private void Seed(Flower flower, float angle, int speed, SeedPattern pattern = SeedPattern.Straight, Vector2? origin = null)
         {
             var direction = new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle));
-            shots.Add(new Shot(ShotKind.Seed, origin ?? flower.Position, direction * speed, 1, flower.Wave.id)
+            shots.Add(new Shot(flower, origin ?? flower.Position, direction * speed)
             {
                 Pattern = pattern, GroundSource = flower.Rooted ? flower.Enemy : null,
                 LaunchIsland = direction.Y > 0 ? flower.Perch : null
@@ -957,6 +1086,8 @@ namespace SpaceGirl
                     CueAt(Cue.Land, shot.Position, shot.Source);
                 }
                 if (Shielded(shot) || CyclePrism(shot) || HitIsland(shot) || Hit(shot) ||
+                    (shot.Pattern == SeedPattern.Kiss && OpenKiss(shot)) ||
+                    (shot.Pattern == SeedPattern.Eclipse && SplitEclipse(shot)) ||
                     (shot.Pattern == SeedPattern.FilmFrame && BurstFrame(shot, rate)) ||
                     shot.Position.X < -20 || shot.Position.X > 1340 ||
                     Math.Abs(shot.Position.Y - FieldCenter.Y) > 376 + shot.StereoReach)
@@ -969,6 +1100,7 @@ namespace SpaceGirl
         {
             if (shot.Kind == ShotKind.Groundwave) return false;
             float radius = shot.Kind == ShotKind.Bomb ? 8 : shot.Kind == ShotKind.Seed ? 6 : 5;
+            if (shot.Emitter != null) radius = shot.SeedRadius;
             if (Passage != null)
             {
                 var gap = Passage.Opening(shot.Position.X, Tick, radius);
@@ -980,6 +1112,8 @@ namespace SpaceGirl
             }
             foreach (var island in islands)
             {
+                // The rising fireball can pass through its own jet, but other machinery blocks it.
+                if (shot.GroundSource == "vent" && shot.Source == island.Data.id) continue;
                 if (!island.Touches(shot.Position, radius)) continue;
                 CueAt(shot.Kind == ShotKind.Bomb ? Cue.Land : Cue.Terrain, shot.Position, island.Data.id);
                 return true;
@@ -1009,7 +1143,7 @@ namespace SpaceGirl
         {
             if (shot.Kind == ShotKind.Seed)
             {
-                float radius = TorsoRadius + (shot.Pattern is SeedPattern.FilmFrame or SeedPattern.Moon ? 14 : 6);
+                float radius = TorsoRadius + shot.SeedRadius;
                 var contact = shot.Position;
                 if (shot.Pattern == SeedPattern.Stereo)
                 {

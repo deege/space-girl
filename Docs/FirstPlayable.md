@@ -1,4 +1,4 @@
-# Nine-stage campaign playtest
+# Ten-stage campaign playtest
 
 Open `Assets/_Game/Boot/Boot.unity` in Unity 6000.7.0f1 and press Play. For the macOS development player, use **Space Girl → Build macOS Playtest**. It writes `Builds/TwoStageCampaign/Space Girl.app` and reports build size in the Console.
 
@@ -91,6 +91,7 @@ Ground and island plants show their seed before firing, then recoil as the petal
 | Pinball Paradise | Pop Star, Flip Jack, Sling Shot, Eight Ball, Jackpot, Short Circuit, Tilt, Ball Hog, Double Trouble, Hot Quarter, Chrome Comet and Pin Wizard | Pin Wizards launch two orbiting balls in opposite directions | 4:00 | 209.8 | 122.5 |
 | The Haunted Drive-In | Boo Crew, Phantom Cruisers, Popcorn Poltergeists, Ushers, Flying Saucers, Graveyard Greasers, Scream Crawlers and Double Vision | Ghosts alternate between solid and transparent every two beats | 4:00 | 195.0 | 124.0 |
 | Saturn’s Roller Disco | 22 types including Orbit Aces, Moon Mods, Black Holes and Quasars | Staggered lane shots, echo volleys and spinning spokes | 4:00 | 220.5 | 124.5 |
+| The Sun Factory | 25 types including Sun Sparks, Mirror Crowns and DKIST | Locked rays, arcing fireballs and echoes | 4:00 | 236.3 | 125.3 |
 | Inside the Prism | Splinter Wasp | Mirror Spiders spin six shots outward, then release them in straight lines | 4:08 | 125.6 | 125.6 |
 
 During longer gaps between dodges, watch for a lone attacker arriving high or low. On Normal it usually aims at your position one second after entry. Electric City's opening attacker takes aim after half a second. Both shots follow the same line, 0.4 seconds apart. Shift lanes and let both shots pass before returning.
@@ -117,7 +118,7 @@ Each defeat, safe graze and record pickup adds one step to Groove. The next awar
 
 Earn a heart at 100,000, 250,000, 450,000, 700,000 and 1,000,000 points. Each later gap grows by another 50,000. At full health, Easy banks every extra heart, Normal banks one and Hard banks none. The heart counter shows the reserve when one is available. [Sound effects](SoundEffects.md) lists the individual cues.
 
-For a ranked one-credit clear, finish all nine stages without retrying. You may spend earned hearts and quit between stages. Once you start a saved stage, loading that entrance again counts as a retry.
+For a ranked one-credit clear, finish all ten stages without retrying. You may spend earned hearts and quit between stages. Once you start a saved stage, loading that entrance again counts as a retry.
 
 ## From Garden to Chrome Canyon
 
@@ -236,6 +237,28 @@ Follow the illuminated rims through **Cassini Division**. Three long dividers sp
 
 Saturn Ascendant arrives at 4:00. Watch her lips for a moon or a star. The moons arc down across the rink. The stardust fan leaves a gap along your position at launch. The stage uses *Garden Groove* as a temporary loop. Editable art lives in `ArtSource/SaturnDisco/`.
 
+## The Sun Factory
+
+The 24 flyers range from the 68 px Sun Spark to the 160 px Solar Forge. The 196 px observatory is the largest regular enemy. Each type has its own size and a solid core half the sprite width. Each shooter keeps its projectile shape and size across attack patterns. The bright centers of stars, crescents, lances, crystals and molten drops have hit radii from 4 to 10 px.
+
+The white dome takes its shape from the [Inouye Solar Telescope](https://dkist.data.nso.edu/). Watch the aperture. When the gold ring around the aperture contracts, move clear of the dashed line before the ray fires. Bomb the dome or hit it with Groundwave. Floor vents cast fireballs in an arc. Watch where they come down.
+
+Watch the yellow dashes along the pressing line. They show the next stroke for one second. Line up with the gap between the jaws, then look past it for the next molten pour or flare vent. The cable above a magnet is safe. Its cargo can hit you and stop shots from either side.
+
+Kiln Imp arrives at 1:54. His grate launches a flare along the dashed arc. Watch for cracked cinders that bounce once and an aimed shot on alternate volleys. Four burners light up in a new order on each pass, first on the floor and then on the ceiling. Each dashed line marks the full reach of a jet. Slip between the burners or move to the opposite edge. After the fight, follow the gold conveyor rims through the 45° turns. Patrols weave across the moving belt and split around furnace wheels. Both ends of each wheel are hot.
+
+Lady Sol arrives at 4:00. Even at full power, plan for at least 28 seconds of fighting. Slip through the widening spaces in her turning fire rings. When she puckers her lips, watch for a glowing heart. It aims at your lane when she blows the kiss. If it misses, it bursts after 2.25 seconds into a hollow heart of 18 smaller kisses. Slip through the leading gap and plan your exit before the far side reaches you. The two streams of blue darts weave across each other as they fly. Watch for the gold rings closing around two dark suns. Each disc breaks into a fan of crescents, leaving a gap between the fans. Starbursts along the floor or ceiling mark the next diagonal meteor shower. Her paired flares race along the dashed arcs. The white wave runs inside each hot band. Stay between them, then move to the far side of the plasma sweep before it reaches the center. The stage uses *Garden Groove* as a temporary loop. Editable art lives in `ArtSource/SunFactory/`.
+
+### Normal pressure check
+
+The seed 1971 campaign replay reached the Factory at Power 3 with three kittens. Starting every ten seconds from 0:00 through 3:40, allow two seconds to reach each combination of X = 130, 220 or 380 and Y = 72, 216, 360, 504 or 648. Hold Fire and Bomb without steering for ten seconds. Exclude entries that took damage on approach, missed the target or still had protection. Measure time to the first hit or forced lane change.
+
+| Heroine | Valid entries | Median | Survived ten seconds |
+| --- | ---: | ---: | ---: |
+| Glam Rock | 195 | 1.53 s | 0 |
+| Disco Queen | 232 | 1.87 s | 1 |
+| Space Racer | 165 | 1.32 s | 0 |
+
 ## Inside the Prism
 
 The Cut Door, Mirror Gallery and Blind Iris bring back the five Prism colors before the Heart of the Prism. Corona fires paired diamonds during Double Exposure. During the finale the Hollow Sun rises as a pyramid and splits the light into seven rays. Track the moving gap while dodging the aimed shots. Editable art lives in `ArtSource/InsideThePrism/`.
@@ -252,7 +275,7 @@ The Cut Door, Mirror Gallery and Blind Iris bring back the five Prism colors bef
 | B | 06 | Pinball Paradise | King Bumper | Lucky Sevens | Bank shots, bumpers and flippers |
 | B | 07 | The Haunted Drive-In | Spectral Projector | Reel Monster | Projector beam, bursting frames, fang fans and reaching claw |
 | B | 08 | Saturn’s Roller Disco | Rocket Skate | Saturn Ascendant | Orbiting moons, lunar lobs and stardust fans |
-| B | 09 | The Sun Factory | Kiln Imp | Lady Sol | Single and paired flare arcs |
+| B | 09 | The Sun Factory | Kiln Imp | Lady Sol | Flare arcs, furnace jets, molten ricochets, fire rings, kisses and plasma sweeps |
 | B | 10 | Inside the Prism | Corona | The Hollow Sun | A sweeping rainbow fan |
 
 Finales change at two-thirds and one-third health. Each later slot shortens the main gesture cycle by eight ticks. Easy adds 34 ticks to that cycle and Hard removes 34. A volley fires an extra aimed shot on alternating beats. The three difficulty settings also change the spacing, warning time and number of bullets. Protection after a hit tapers from 177 to 150 ticks on Easy, 118 to 100 on Normal and 109 to 100 on Hard. The combat clock runs at 60 ticks per second.
@@ -274,8 +297,8 @@ Open **Main Menu → Arcade** to play a lesson, review local results or start a 
 - **Flight School** uses live controls for steering, fire, bombs, Prism cycling and release, grazing and vinyl. Press Pause to skip. Replay it at any time.
 - **Records** shows stage bests and the top five one-credit campaign clears for each difficulty. Choose **Next Difficulty** to switch tables. Achievements cover the Garden, Ocean, campaign finish, 1CC and Perfect Album. Old clears still count toward achievements. Ranked scores require a verified no-retry finish.
 - **Score Attack** offers the same reached stages as Practice. Pick a stage, heroine and difficulty. Check the table before starting a single attempt.
-- **Boss Revue** opens all twenty encounters as individual practices. Choose a side, stage, opponent, heroine and difficulty. Everyone starts at Power 1 with three hearts. Sun Factory uses its dedicated arena and the menu music while its route and song are pending.
-- **Boss Rush** opens after a campaign clear. Fight Solar Bloom, the Switchyard Warden, Baron Bellows, Madame Inkwell, the Grid Conductor, Lucky Sevens, the Reel Monster, Saturn Ascendant and the Hollow Sun in order. Health, Groove and score carry across all nine fights.
+- **Boss Revue** opens all twenty encounters as individual practices. Choose a side, stage, opponent, heroine and difficulty. Everyone starts at Power 1 with three hearts.
+- **Boss Rush** opens after a campaign clear. Fight Solar Bloom, the Switchyard Warden, Baron Bellows, Madame Inkwell, the Grid Conductor, Lucky Sevens, the Reel Monster, Saturn Ascendant, Lady Sol and the Hollow Sun in order. Health, Groove and score carry across all ten fights.
 
 Each challenge starts with three hearts, Power 1, no kittens and no Prism charges. Finishing or losing posts the score. **Restart Attempt** always starts over, including from the first boss in Boss Rush. Abandoning an active attempt from Pause posts nothing. The top five scores per mode and difficulty live in `Arcade.es3`, with a separate Score Attack table for each stage.
 
@@ -287,11 +310,11 @@ In the Unity Editor and development builds, all levels are available in Practice
 
 Open **Main Menu → Practice** and move left or right to browse level albums. When the record slides out, you’ll hear up to six seconds of the first assigned track. Moving away or leaving the album row fades the preview out. Select a cover, pick your heroine’s record, then choose **Easy**, **Normal**, or **Hard**. A level unlocks on its first campaign visit, including arrival through Continue. Unlocks persist after quitting or finishing the campaign. A fresh profile opens its first level by choosing Play. Older checkpoints recover the preceding stages. For campaigns completed before unlock tracking, revisit each level once if the checkpoint has already been cleared.
 
-Every attempt starts with zero score, three hearts, and no kittens. Midnight Garden starts at Power 1. The other levels start at Power 2 with one charge. Canyon grants cyan, Ocean and Inside the Prism grant violet, and Balloon Race, City, Pinball, the Drive-In and Saturn grant amber. The difficulty menu previews the effect for your chosen record. Normal uses campaign attack timings. Easy makes the intervals between enemy volleys 25% longer, and Hard makes them 20% shorter. Retry restores the same kit and difficulty. Results show the current attempt and offer **Practice Levels** to choose another.
+Every attempt starts with zero score, three hearts, and no kittens. Midnight Garden starts at Power 1. The other levels start at Power 2 with one charge. Canyon grants cyan, Ocean and Inside the Prism grant violet, and Balloon Race, City, Pinball, the Drive-In, Saturn and the Factory grant amber. The difficulty menu previews the effect for your chosen record. Normal uses campaign attack timings. Easy makes the intervals between enemy volleys 25% longer, and Hard makes them 20% shorter. Retry restores the same kit and difficulty. Results show the current attempt and offer **Practice Levels** to choose another.
 
 ## Quit at a stage boundary
 
-Clearing Midnight Garden writes the next stage entrance before the Garden results appear. Once the screen says **Checkpoint saved**, choose **Quit Game** or close the player. Relaunch and choose **Continue** to start Chrome Canyon with the same heroine and previous score, hearts, Power, Prism type, charge count and surviving kittens. Clearing Chrome Canyon saves The Great Balloon Race, beating Baron Bellows saves The Sky Is an Ocean, and clearing the Ocean saves The Electric City. Clearing the City saves Pinball Paradise. Beat Lucky Sevens to save The Haunted Drive-In, the Reel Monster to save Saturn’s Roller Disco and Saturn Ascendant to save Inside the Prism. Retry uses that same entrance. A fresh Play run keeps the previous checkpoint until it earns a new one. Clearing the final stage removes the checkpoint. Short Garden, Prism Test and the scenery tour use separate development routes.
+Clearing Midnight Garden writes the next stage entrance before the Garden results appear. Once the screen says **Checkpoint saved**, choose **Quit Game** or close the player. Relaunch and choose **Continue** to start Chrome Canyon with the same heroine and previous score, hearts, Power, Prism type, charge count and surviving kittens. Clearing Chrome Canyon saves The Great Balloon Race, beating Baron Bellows saves The Sky Is an Ocean, and clearing the Ocean saves The Electric City. Clearing the City saves Pinball Paradise. Beat Lucky Sevens to save The Haunted Drive-In, the Reel Monster to save Saturn’s Roller Disco and Saturn Ascendant to save The Sun Factory. Lady Sol saves the entrance to Inside the Prism. Retry uses that same entrance. A fresh Play run keeps the previous checkpoint until it earns a new one. Clearing the final stage removes the checkpoint. Short Garden, Prism Test and the scenery tour use separate development routes.
 
 The desktop profile keeps its current checkpoint and local Campaign clear history in `Campaign.es3`. The first live Campaign clear of Midnight Garden awards First Light on its results screen. Stage retries share the same run ID and each stage keeps its first recorded clear. Play starts a new run ID. Start a fresh Campaign to earn local records if your checkpoint predates run IDs. A development player can use `SPACE_GIRL_SAVE_DIRECTORY` for a scratch profile. Replays without an explicit scratch directory use the `Replay` subfolder.
 
@@ -323,6 +346,7 @@ The campaign palettes use the following reference colors. Keep the pilot, HUD, p
 | Pinball Paradise | Burgundy Backglass | `#260f2d` | `#5e112e` | `#f4aa37` | `#ef304c` and `#43ffe6` | `#ffefc5` |
 | The Haunted Drive-In | Twilight Matinee | `#120e32` | `#473064` | `#ffbf43` | `#ff416b` and `#4dffda` | `#cafff9` |
 | Saturn’s Roller Disco | Stardust | `#090837` | `#361674` | `#ffb829` | `#ff507f` and `#62fff0` | `#fff9ca` |
+| The Sun Factory | Liquid Gold | `#141622` | `#512954` | `#ff9225` | `#ff4148` and `#66ffe4` | `#fff3b5` |
 | Inside the Prism | Ruby Glass | `#230c1d` | `#86163b` | `#cb4164` | `#64fff1` and `#fadd5b` | `#fffaff` |
 
 The stage folders under `ArtSource/` contain editable SVGs. Export the runtime PNGs to the matching `Assets/_Game/Levels/<stage>/Art/` folder. The Garden uses five continuous SVG panoramas, a separate night sky and scrolling ribbon layers. The section masters and combat icons live under `ArtSource/MidnightGarden/`. Export each panorama with `swift ArtSource/MidnightGarden/export_svg.swift --panorama source.svg Section.png` to produce numbered 640 × 540 panels.
@@ -380,11 +404,11 @@ Each process boots the full campaign with a fresh scratch profile, selects Glam 
 
 ### Test the campaign
 
-In Test Runner, run the **SpaceGirl.EditorTests** Edit Mode assembly. Replay tests exercise tick-stamped movement and weapon commands, including hits, safe gaps, bomb kills and clean resets. Full-stage tests cover a starter-kit Solar Bloom clear, island contact and shot blocking, kitten support and loss, and continuous parallax over more than thirty screens. Prism tests exercise Power 3, charges and moving fire origins. The Input System fixture exercises keyboard and gamepad bindings with synthetic devices. Run **SpaceGirl.PlayModeTests** for the Boot → Play → Pause → Main Menu → Play route on both device types. The uGUI tests also exercise pointer clicks, Cancel and initial Continue focus. Campaign Edit Mode tests read the stage order from the Boot scene, clear all nine finales, check carryover and retry state, and spend one collected cyan charge against the two low batteries. Starter-weapon tests also clear Canyon and both Hollow Sun phases. The finale runs on Easy, Normal and Hard with no charges or kittens.
+In Test Runner, run the **SpaceGirl.EditorTests** Edit Mode assembly. Replay tests exercise tick-stamped movement and weapon commands, including hits, safe gaps, bomb kills and clean resets. Full-stage tests cover a starter-kit Solar Bloom clear, island contact and shot blocking, kitten support and loss, and continuous parallax over more than thirty screens. Prism tests exercise Power 3, charges and moving fire origins. The Input System fixture exercises keyboard and gamepad bindings with synthetic devices. Run **SpaceGirl.PlayModeTests** for the Boot → Play → Pause → Main Menu → Play route on both device types. The uGUI tests also exercise pointer clicks, Cancel and initial Continue focus. Campaign Edit Mode tests read the stage order from the Boot scene, clear all ten finales, check carryover and retry state, and spend one collected cyan charge against the two low batteries. Starter-weapon tests also clear Canyon and both Hollow Sun phases. The finale runs on Easy, Normal and Hard with no charges or kittens.
 
 For desktop review, launch the development player at 1280 × 800. Check short taps, reversals and diagonal flight on a physical controller. Hold each weapon, collect Power, pause, return to the menu and play again. Hold 0 during flight and check for one capture. At ultrawide resolution the combat area should keep the same proportions and the HUD should remain inside it. Record hardware, build size and any timing or readability issues with the playtest.
 
-To repeat the recorded nine-stage flight on macOS, run this command from the project root after building. Press Enter on **Play** and again on **Next Level**. The development player replays movement and weapons through the same input contract used for live flight. Launch the app normally for manual control.
+To repeat the recorded ten-stage flight on macOS, run this command from the project root after building. Press Enter on **Play** and again on **Next Level**. The development player replays movement and weapons through the same input contract used for live flight. Launch the app normally for manual control.
 
 ```sh
 open -n 'Builds/TwoStageCampaign/Space Girl.app' --args -screen-width 1280 -screen-height 800 -screen-fullscreen 0 -sg-replay "$PWD/Tools/Playtests/Campaign.json"

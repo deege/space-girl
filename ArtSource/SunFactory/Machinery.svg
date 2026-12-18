@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3072" height="256" stroke-linejoin="round" stroke-linecap="round">
+<title>The Sun Factory — Machinery</title>
+<defs>
+<linearGradient id="gold" x2="0" y2="1"><stop offset="0.00" stop-color="#fffbc4"/><stop offset="0.33" stop-color="#ffdf4b"/><stop offset="0.67" stop-color="#ff9225"/><stop offset="1.00" stop-color="#bc3526"/></linearGradient>
+<linearGradient id="heat" x2="0" y2="1"><stop offset="0.00" stop-color="#fffa90"/><stop offset="0.33" stop-color="#ff953c"/><stop offset="0.67" stop-color="#ff4148"/><stop offset="1.00" stop-color="#a31850"/></linearGradient>
+<linearGradient id="aqua" x2="0" y2="1"><stop offset="0.00" stop-color="#eafff5"/><stop offset="0.33" stop-color="#66ffe4"/><stop offset="0.67" stop-color="#18bfde"/><stop offset="1.00" stop-color="#4242a0"/></linearGradient>
+<linearGradient id="pink" x2="0" y2="1"><stop offset="0.00" stop-color="#fff3dc"/><stop offset="0.33" stop-color="#ff93b0"/><stop offset="0.67" stop-color="#fa376b"/><stop offset="1.00" stop-color="#b61755"/></linearGradient>
+<linearGradient id="steel" x2="0" y2="1"><stop offset="0.00" stop-color="#fff9ec"/><stop offset="0.33" stop-color="#a4c3cf"/><stop offset="0.67" stop-color="#56416d"/><stop offset="1.00" stop-color="#291637"/></linearGradient>
+<linearGradient id="violet" x2="0" y2="1"><stop offset="0.00" stop-color="#ffe1ff"/><stop offset="0.33" stop-color="#da92fc"/><stop offset="0.67" stop-color="#9a52e4"/><stop offset="1.00" stop-color="#432360"/></linearGradient>
+<linearGradient id="shade" x2="0" y2="1"><stop offset="0.00" stop-color="#512954"/><stop offset="0.50" stop-color="#221333"/><stop offset="1.00" stop-color="#120f27"/></linearGradient>
+<linearGradient id="bronze" x2="0" y2="1"><stop offset="0.00" stop-color="#f38756"/><stop offset="0.50" stop-color="#a94254"/><stop offset="1.00" stop-color="#3d1d43"/></linearGradient>
+<linearGradient id="night" x2="0" y2="1"><stop offset="0.00" stop-color="#150e2c"/><stop offset="0.50" stop-color="#6e264c"/><stop offset="1.00" stop-color="#ee5540"/></linearGradient>
+</defs>
+<g transform="translate(0 0)"><rect x="30" y="-4" width="196" height="214" rx="9" fill="url(#steel)" stroke="#210f32" stroke-width="8"/><rect x="54" y="-4" width="148" height="176" rx="8" fill="url(#shade)" stroke="#210f32" stroke-width="5"/><rect x="68" y="0" width="14" height="175" rx="0" fill="url(#bronze)" stroke="none" stroke-width="0"/><rect x="100" y="0" width="14" height="175" rx="0" fill="url(#bronze)" stroke="none" stroke-width="0"/><rect x="132" y="0" width="14" height="175" rx="0" fill="url(#bronze)" stroke="none" stroke-width="0"/><rect x="164" y="0" width="14" height="175" rx="0" fill="url(#bronze)" stroke="none" stroke-width="0"/><rect x="9" y="149" width="238" height="100" rx="13" fill="url(#gold)" stroke="#210f32" stroke-width="9"/><rect x="19" y="162" width="218" height="49" rx="0" fill="#210f32" stroke="none" stroke-width="0"/><path d="M24 207l23 -40h22l-23 40Z" fill="url(#gold)" stroke="none" stroke-width="0"/><path d="M69 207l23 -40h22l-23 40Z" fill="url(#gold)" stroke="none" stroke-width="0"/><path d="M114 207l23 -40h22l-23 40Z" fill="url(#gold)" stroke="none" stroke-width="0"/><path d="M159 207l23 -40h22l-23 40Z" fill="url(#gold)" stroke="none" stroke-width="0"/><rect x="22" y="220" width="212" height="16" rx="0" fill="#fff3b5" stroke="none" stroke-width="0"/></g>
+<g id="moltenPour" transform="translate(256 0)">
+  <path d="M16 -4H240C208 74 253 136 226 217Q209 251 191 214C172 181 167 242 132 251C96 259 106 189 75 222Q41 253 29 211C3 149 49 65 16 -4Z" fill="#e92c34" stroke="#9c1d41" stroke-width="7"/>
+  <path d="M27 0H228C191 108 245 148 209 221C218 159 181 121 170 193Q119 289 105 190T54 207C18 166 73 80 27 0Z" fill="#ff8120"/>
+  <path d="M49 0H209C170 55 210 128 197 160Q173 103 158 172T115 194Q110 94 64 159C93 66 44 95 49 0Z" fill="#ffdf45"/>
+  <path d="M68 0Q103 56 79 123Q126 40 99 0M172 0Q143 61 178 110Q157 52 201 0" fill="#fff9b0"/>
+</g>
+<g id="solarVent" transform="translate(512 0)">
+  <path d="M17 -4H239C201 61 265 113 222 176L238 167Q241 201 203 229Q225 177 185 174Q191 217 113 253Q134 215 87 187L46 229Q10 185 28 136L10 144C49 79 4 61 17 -4Z" fill="#f53722" stroke="#a31942" stroke-width="7"/>
+  <path d="M27 0H216Q184 42 225 113L196 94Q220 156 197 165L171 141Q186 195 137 230Q134 182 78 167L51 210Q22 156 62 108L34 119Q61 68 27 0Z" fill="#ff8f0e"/>
+  <path d="M50 0H206Q170 35 185 104L157 70Q156 114 173 162L144 146 134 194 80 139 54 167Q119 55 50 0Z" fill="#ffe34a"/>
+  <path d="M74 0H165L134 101 113 67 98 112Q115 48 74 0Z" fill="#fff9b0"/>
+</g>
+<g transform="translate(768 0)"><rect x="9" y="78" width="238" height="162" rx="15" fill="url(#steel)" stroke="#210f32" stroke-width="8"/><rect x="29" y="93" width="198" height="122" rx="11" fill="url(#shade)" stroke="#ffaf38" stroke-width="6"/><path d="M60 0V59Q60 149 128 149T196 59V0" fill="none" stroke="#210f32" stroke-width="52"/><path d="M60 0V59Q60 149 128 149T196 59V0" fill="none" stroke="#ff4348" stroke-width="35"/><rect x="41" y="0" width="38" height="38" rx="0" fill="url(#aqua)" stroke="none" stroke-width="0"/><rect x="177" y="0" width="38" height="38" rx="0" fill="url(#aqua)" stroke="none" stroke-width="0"/><rect x="51" y="183" width="154" height="14" rx="0" fill="url(#gold)" stroke="none" stroke-width="0"/></g>
+<g transform="translate(1024 0)"><circle cx="128" cy="128" r="117" fill="#210f32" stroke="#fff3b5" stroke-width="9"/><circle cx="128" cy="128" r="98" fill="url(#pink)" stroke="none" stroke-width="0"/><circle cx="128" cy="128" r="77" fill="url(#heat)" stroke="#fff3b5" stroke-width="9"/><circle cx="128" cy="128" r="48" fill="#fff3b5" stroke="none" stroke-width="0"/><circle cx="101" cy="106" r="25" fill="#ffffff" stroke="none" stroke-width="0"/></g>
+<g transform="translate(1280 0)"><path d="M250 32Q171 63 81 4L104 60L3 26Q40 107 10 146L74 127L30 196L111 175L78 240Q154 197 254 215Z" fill="url(#heat)" stroke="#210f32" stroke-width="7"/><path d="M244 69L87 51L151 114L42 128L157 189L247 172Z" fill="url(#gold)" stroke="none" stroke-width="0"/><path d="M240 89L121 120L242 151Z" fill="#fff3b5" stroke="none" stroke-width="0"/></g>
+<g id="kilnValve" transform="translate(1536 0)" stroke="#230d2f" stroke-width="8">
+  <path d="M30 221V75L5 24 58 60 88 38H168L198 60 251 24 226 75V221Z" fill="url(#bronze)"/>
+  <path d="M22 132L42 71H214L234 132V236H22Z" fill="url(#shade)"/>
+  <rect x="42" y="47" width="172" height="52" rx="15" fill="url(#steel)"/>
+  <rect x="54" y="53" width="148" height="31" rx="10" fill="#ff4a26"/>
+  <path d="M65 67H191" stroke="#ffec87" stroke-width="13"/>
+  <path d="M13 137L44 100H212L243 137V214H13Z" fill="url(#bronze)"/>
+  <path d="M55 135H201L184 192H72Z" fill="#28132e"/>
+  <path d="M88 149L93 177M115 149V177M141 149V177M168 149L163 177" stroke="#ff9422" stroke-width="13"/>
+  <circle cx="35" cy="159" r="10" fill="#ffce58"/><circle cx="221" cy="159" r="10" fill="#ffce58"/>
+</g>
+<g id="kilnPlume" transform="translate(1792 0)">
+  <path d="M42 254Q8 216 36 182L7 194Q48 147 17 91L55 108Q29 67 92 34L76 47 130 0Q202 43 179 58L222 33 205 111 244 87Q210 142 238 174L202 163Q247 212 213 254Z" fill="#fc3722" opacity=".7"/>
+  <path d="M57 254L48 169 62 184Q28 141 68 111L53 116 71 61 84 72Q94 37 130 5Q203 52 177 93L206 67 190 156 215 138 198 254Z" fill="#ff9215"/>
+  <path d="M71 254Q103 210 66 165L96 185 80 97 103 124Q78 70 128 18L153 86 171 75 159 163 191 138 177 254Z" fill="#ffe749"/>
+  <path d="M131 253L89 207 123 226 114 120 131 147 137 70 161 187 173 179Z" fill="#fff9c8"/>
+</g>
+<g id="clinker" transform="translate(2176 128)" stroke-linejoin="round">
+  <path d="M-102 -39L-55 -97 29 -109 94 -56 110 19 59 93 -12 110 -93 58Z" fill="url(#heat)" stroke="#290d29" stroke-width="17"/>
+  <path d="M-84 -45L-52 -86 -12 -94 -21 -57 -60 -27ZM21 -97L76 -57 85 -19 52 -43 22 -38ZM93 9L62 68 9 83 40 44 46 18ZM-70 55L-88 5 -59 -12 -35 41 -6 90Z" fill="#671636"/>
+  <path d="M-55 -53L-13 -34 9 -86 20 -32 74 -18 37 10 27 55 -18 36 -56 41 -40 0Z" fill="#ffec45"/>
+  <circle r="36" fill="#ffffec"/>
+</g>
+<g id="sunbow" transform="translate(2432 128)" stroke-linejoin="round">
+  <path d="M-118 -74L-44 -43 9 -65 119 0 9 65 -44 43 -118 74 -75 0Z" fill="url(#aqua)" stroke="#211036" stroke-width="13"/>
+  <path d="M-87 -46L-25 -18 16 -40 100 0 16 40 -25 18 -87 46 -47 0Z" fill="#76fcff"/>
+  <path d="M-34 0L20 -24 92 0 20 24Z" fill="white"/>
+</g>
+<g id="eclipse" transform="translate(2688 128)">
+  <circle r="111" fill="#ff6325" stroke="#270d32" stroke-width="13"/>
+  <circle r="101" fill="#fff7a1"/>
+  <circle cx="-10" r="89" fill="url(#shade)" stroke="#ffbd2f" stroke-width="5"/>
+  <path d="M-86 -6Q-70 -62 1 -77Q-55 -45 -60 16Z" fill="#842953"/>
+  <path d="M53 -85L79 -41 112 -48 95 -14 122 11 81 8 61 45 57 6 10 -3 53 -26Z" fill="#ffba36"/>
+  <path d="M64 -53L76 -23 110 -18 79 -7 71 23 61 -6 33 -11 59 -23Z" fill="#fffdeb"/>
+</g>
+<g id="sunRain" transform="translate(2944 128)">
+  <path d="M-119 0L-48 -31 -76 -73 -3 -48 43 -107 57 -50 115 0 57 50 43 107 -3 48 -76 73 -48 31Z" fill="url(#pink)" stroke="#320f36" stroke-width="13"/>
+  <path d="M-97 0L-9 -25 25 -64 39 -30 97 0 39 30 25 64 -9 25Z" fill="#ffbe2c"/>
+  <path d="M-48 0L9 -14 22 -45 37 -13 83 0 37 13 22 45 9 14Z" fill="#fffde4"/>
+</g>
+</svg>

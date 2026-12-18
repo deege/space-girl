@@ -67,7 +67,7 @@ namespace SpaceGirl
         {
             var data = JsonUtility.FromJson<GardenStageData>(timeline.text);
             data.cameraPath = scenery?.cameraPath;
-            if (stageId is "saturn-disco" or "midnight-garden")
+            if (stageId is "saturn-disco" or "sun-factory" or "midnight-garden")
             {
                 data.enemyRadii = new();
                 foreach (var row in scenery.enemyRows)
@@ -121,6 +121,10 @@ namespace SpaceGirl
         public Texture2D driveInParts;
         [Tooltip("Saturn’s meteor, satellite, speaker tower and ring divider in square cells.")]
         public Texture2D ringRoad;
+        [Tooltip("Solar press, molten pour, vent, magnetic load, warning lamp, flame tail, burner, jet and cinder in square cells.")]
+        public Texture2D factoryParts;
+        [Tooltip("Factory projectiles, solar beams, impact sparks and pulsing skyline lights in square cells.")]
+        public Texture2D solarLight;
         [Tooltip("Rotating disco ball facets followed by a light beam and two spotlight heads.")]
         public Texture2D mirrorTurn;
         [Tooltip("Flywheel behind the lower wire ramps in Pinball Paradise.")]

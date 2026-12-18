@@ -105,22 +105,24 @@ namespace SpaceGirl
 
             int elapsed = age - lookStart;
             int ramp = currentLook == Look.Alarm ? elapsed : Mathf.Min(elapsed, GestureTicks - elapsed);
+            var look = currentLook;
+            if (actor.Enemy == "LadySol")
+            {
+                // Reserve the pursed lips for the actual kiss, even during her final phase.
+                bool windingUp = BossAct.SolarVolley(actor.VolleyCount) == SeedPattern.Kiss;
+                bool released = actor.VolleyCount > 0 && BossAct.SolarVolley(actor.VolleyCount - 1) == SeedPattern.Kiss;
+                int release = windingUp ? -actor.TicksUntilVolley : released ? actor.TicksSinceVolley : int.MaxValue;
+                if (release >= -42 && release < 24)
+                {
+                    look = Look.Tease;
+                    ramp = Mathf.Min(42 + release, 24 - release) * 2;
+                    if (release < 0) DrawKissCharge(center, release);
+                }
+                else if (look == Look.Tease) look = Look.Triumph;
+            }
             int pose = Mathf.RoundToInt(Mathf.SmoothStep(0, PosesPerFace - 1, ramp / 30f));
-            int row = (mid ? 0 : LooksPerBoss) + (int)currentLook;
+            int row = (mid ? 0 : LooksPerBoss) + (int)look;
             FaceLayer(bossFaces[row * PosesPerFace + pose], center, span, angle, tint, order);
-            if (actor.Enemy == "LadySol" && currentLook == Look.Tease)
-                DrawKiss(center, span, angle, elapsed);
-        }
-
-        /// <summary>Release a decorative heart from Lady Sol’s lips and fade it over her cheek.</summary>
-        private void DrawKiss(Point center, int span, float angle, int elapsed)
-        {
-            if (elapsed < 32 || elapsed >= 92) return;
-            float t = (elapsed - 32) / 60f;
-            var offset = BlastDirection(angle) * (-9 - 42 * t) + BlastDirection(angle - 90) * (41 - 34 * t * t);
-            int size = Mathf.RoundToInt(span * Mathf.SmoothStep(.025f, .126f, t * 2));
-            float fade = Mathf.SmoothStep(1, 0, (t - .6f) / .4f);
-            Layer(bossParts[2], center + offset * (span / 320f), size, size, 22 * t, new Color(1, 1, 1, fade), 12);
         }
 
         /// <summary>Register the 256-unit face window with the 320-unit portrait, including its bank and pulse.</summary>
@@ -365,7 +367,16 @@ namespace SpaceGirl
                     DrawLook(actor, act.Support, point, span, angle, tint, layer + 1);
             }
 
-            if (act.Support) Cell(4, 268 * pulse, wave * 6);
+            if (act.Support)
+            {
+                Cell(4, 268 * pulse, wave * 6);
+                if (actor.Enemy == "KilnImp")
+                {
+                    float stoke = Mathf.Clamp01(1 - actor.TicksUntilVolley / 30f);
+                    var grate = center + BossAct.KilnGrate;
+                    Layer(solarLight[Glow], grate, 106, 82, 0, new Color(1, .7f, .4f, .27f + stoke * .62f), 12);
+                }
+            }
             else if (actor.Enemy == "BaronBellows")
             {
                 var (face, amount) = BaronExpression(actor);
@@ -430,7 +441,13 @@ namespace SpaceGirl
             {
                 Cell(1, 675, turn, 8);
                 Cell(0, 626 * pulse, 2 * wave);
-                if (actor.Enemy == "LadySol") Cell(3, 628, -turn, 11);
+                if (actor.Enemy == "LadySol")
+                {
+                    Cell(3, 628, -turn, 11);
+                    if (actor.TicksUntilVolley <= actor.WarningTicks &&
+                        BossAct.SolarVolley(actor.VolleyCount) == SeedPattern.SunRain)
+                        DrawSunRainWarning(actor);
+                }
                 else if (act.Phase > 0)
                 {
                     for (int facet = 0; facet < 7; facet++)
@@ -486,6 +503,23 @@ namespace SpaceGirl
             if (length == 0) return;
             var middle = a + reach / 2;
             float angle = -Mathf.Atan2(reach.Y, reach.X) * Mathf.Rad2Deg;
+            if (part.Live && part.B.X <= 0 && actor.Act.SolarImpactTicks > 0)
+                DrawSolarImpact(part.B, actor.Act.SolarImpactTicks);
+            if (part.Ink == BossPart.Furnace)
+            {
+                DrawBurner(part, length, actor.Age);
+                return;
+            }
+            if (part.Ink is BossPart.Heat or BossPart.FlareTip)
+            {
+                DrawFlare(part, length, angle, actor.Age);
+                return;
+            }
+            if (part.Ink == BossPart.Plasma)
+            {
+                DrawPlasma(part, actor.Age, length, angle);
+                return;
+            }
             if (actor.Enemy == "SpectralProjector")
             {
                 DrawProjector(part, actor.Age, length, angle);
@@ -527,8 +561,7 @@ namespace SpaceGirl
                 }
                 return;
             }
-            Color ray = part.Ink >= BossPart.Spectrum ? Spectrum[part.Ink - BossPart.Spectrum] :
-                part.Ink == BossPart.Heat ? new Color32(255, 124, 12, 255) : Color.cyan;
+            Color ray = part.Ink >= BossPart.Spectrum ? Spectrum[part.Ink - BossPart.Spectrum] : Color.cyan;
             Layer(square, middle, length + 6, width + 15, angle, new Color(ray.r, ray.g, ray.b, .21f), 8);
             Layer(square, middle, length + 5, width + 4, angle, new Color32(21, 9, 43, 255), 8);
             Layer(square, middle, length + 5, width, angle, ray, 9);

@@ -10,7 +10,7 @@ namespace SpaceGirl
         internal readonly Vector2 A, B;
         internal readonly int Width, Ink;
         internal readonly bool Live;
-        internal const int Warning = -1, Bolt = -2, Arm = -3, Rope = -4, Heat = -5, Spectrum = 10;
+        internal const int Warning = -1, Bolt = -2, Arm = -3, Rope = -4, Heat = -5, Plasma = -6, FlareTip = -7, Furnace = -8, Spectrum = 10;
 
         /// <summary>Endpoints coincide for a round prop. Negative ink values identify drawn strokes.</summary>
         internal BossPart(Vector2 a, Vector2 b, int width, int ink, bool live)
@@ -33,6 +33,28 @@ namespace SpaceGirl
         private readonly Action perform;
         private readonly List<BossPart> parts = new(48);
         private readonly int period;
+        private readonly Random furnaceRandom;
+        private readonly int[] burners;
+        // The opening teaches the corona and kiss. Later passes change what precedes each kiss.
+        private static readonly SeedPattern[] SolScore =
+        {
+            SeedPattern.Wave, SeedPattern.Kiss, SeedPattern.Sunbow, SeedPattern.Eclipse,
+            SeedPattern.SunRain, SeedPattern.Kiss, SeedPattern.Wave, SeedPattern.SunRain,
+            SeedPattern.Eclipse, SeedPattern.Kiss, SeedPattern.Sunbow, SeedPattern.SunRain
+        };
+
+        /// <summary>Share the next release with the portrait and the trailing shots of a volley.</summary>
+        internal static SeedPattern SolarVolley(int index) => SolScore[index % SolScore.Length];
+
+        internal int SunRainCount { get; }
+
+        /// <summary>Use identical entry points for the edge warning and the falling stars.</summary>
+        internal Vector2 SunRainOrigin(int index, int bank) =>
+            new(370 + index * 870f / (SunRainCount - 1), 360 - bank * 360);
+
+        internal const int CoronaSpeed = 278;
+        internal static readonly Vector2 KilnGrate = new(-34, 47);
+        internal static readonly Vector2 SolLips = new(-18, 80);
         internal static readonly Vector2 SaturnMuzzle = new(-160, 44);
         internal bool Support { get; }
         private Vector2 center;
@@ -40,14 +62,21 @@ namespace SpaceGirl
         private float beat;
         internal IReadOnlyList<BossPart> Parts => parts;
         internal int Phase { get; private set; }
+        internal int SolarImpactTicks { get; private set; }
         internal float Wind { get; private set; }
         internal int Radius { get; }
         internal int Cadence => period / 2 - 10 * Phase;
 
         /// <summary>Later slots compress the reset between gestures. Easy gives more time to cross a lane.</summary>
-        internal BossAct(Wave wave, int slot, int density)
+        internal BossAct(Wave wave, int slot, int density, int seed)
         {
             Support = wave.midBoss;
+            SunRainCount = 8 + density;
+            if (wave.enemy == "KilnImp")
+            {
+                furnaceRandom = new Random(seed);
+                burners = new int[6];
+            }
             period = 338 - 8 * slot - 34 * density + (Support ? 25 : 0);
             Radius = Support ? 89 : wave.enemy is "PrismPyramid" or "MadameInkwell" ? 163 : 198;
             perform = wave.enemy switch
@@ -257,19 +286,78 @@ namespace SpaceGirl
         /// <summary>Trace a pair of rising and falling flare arcs with a shifting cool lane.</summary>
         private void Flares()
         {
-            if (beat > .89f) return;
+            if (beat > .89f)
+            {
+                SolarImpactTicks = 0;
+                return;
+            }
+            if (age / period % 2 == 1)
+            {
+                int bank = age / period % 4 == 1 ? 1 : -1;
+                if (Support) FurnaceJets(bank);
+                else
+                {
+                    float reach = Ramp(.25f, .52f);
+                    bool firing = beat >= .25f;
+                    if (firing) SolarImpactTicks++;
+                    var target = new Vector2(0, 360 + bank * (346 - 434 * reach));
+                    Line(center, target, firing ? 38 : 6, BossPart.Plasma, firing);
+                }
+                return;
+            }
+            // Kiln Imp pours one arc from the grate. Sol traces two at once.
+            const int segments = 18;
+            float front = segments * Ramp(.28f, .20f);
+            if (front >= segments) SolarImpactTicks++;
             for (int sign = -1; sign <= (Support ? -1 : 1); sign += 2)
             {
-                Vector2 last = center + new Vector2(-92, sign * side * 87);
-                for (int i = 1; i <= 18; i++)
+                Vector2 start = center + (Support ? KilnGrate : new Vector2(-92, sign * side * 87));
+                Vector2 last = start;
+                for (int i = 1; i <= segments; i++)
                 {
-                    float t = i / 18f;
+                    float t = i / (float)segments;
                     float offset = (96 + 126 * MathF.Sin(t * 3.14f)) * sign + Phase * 47 * t;
-                    var next = center + new Vector2(-92 - 933 * t, side * offset);
-                    bool live = beat >= .28f;
-                    Line(last, next, live ? 34 : 4, live ? BossPart.Heat : BossPart.Warning, live);
+                    float y = center.Y + side * offset;
+                    if (Support) y -= (96 - KilnGrate.Y) * (1 - t);
+                    var next = new Vector2(start.X * (1 - t), y);
+                    if (front >= i) Line(last, next, 34, BossPart.Heat);
+                    else
+                    {
+                        if (front > i - 1)
+                        {
+                            var tip = Vector2.Lerp(last, next, front - (i - 1));
+                            Line(last, tip, 34, BossPart.FlareTip);
+                            last = tip;
+                        }
+                        Line(last, next, 4, BossPart.Warning, false);
+                    }
                     last = next;
                 }
+            }
+        }
+
+        /// <summary>Shuffle six spaced sockets once per pass. Keep each warning and eruption on the same coordinate.</summary>
+        private void FurnaceJets(int bank)
+        {
+            if (age % period == 0)
+            {
+                for (int i = 0; i < burners.Length; i++)
+                {
+                    burners[i] = 92 + i * 154 + furnaceRandom.Next(-18, 19);
+                    int swap = furnaceRandom.Next(i + 1);
+                    (burners[i], burners[swap]) = (burners[swap], burners[i]);
+                }
+            }
+            for (int column = 0; column < 4; column++)
+            {
+                var mouth = new Vector2(burners[column], bank > 0 ? 720 : 0);
+                float start = .25f + column * .09f;
+                float elapsed = beat - start;
+                if (elapsed < -.25f || elapsed >= .37f) continue;
+                bool live = elapsed > 0;
+                float depth = live ? Ramp(start, .15f) * (1 - Ramp(start + .26f, .11f)) : 1;
+                var tip = mouth - new Vector2(0, bank * depth * 392);
+                Line(mouth, tip, live ? 68 : 5, BossPart.Furnace, live);
             }
         }
 

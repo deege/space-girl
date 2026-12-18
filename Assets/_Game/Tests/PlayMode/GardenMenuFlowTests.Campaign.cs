@@ -233,14 +233,25 @@ namespace SpaceGirl.Tests
 
         /// <summary>Resume Saturn from Boot and render the approach, all three forks and both bosses.</summary>
         [UnityTest, Timeout(120000)]
-        public IEnumerator SaturnFromStardustToAscendant()
+        public IEnumerator SaturnFromStardustToAscendant() =>
+            FlyLateStage("saturn-disco", "LEVEL 8 · SATURN’S ROLLER DISCO", "Saturn",
+                new[] { 382, 1130, 2490, 4230, 6630, 6820, 8110, 8310, 8570, 9520, 10800, 13120, 14660, 14785 });
+
+        /// <summary>Resume at the factory and render the pressing line, conveyor and both boss fights.</summary>
+        [UnityTest, Timeout(120000)]
+        public IEnumerator SunFactoryFromDayShiftToLadySol() =>
+            FlyLateStage("sun-factory", "LEVEL 9 · THE SUN FACTORY", "Factory",
+                new[] { 380, 473, 703, 950, 1090, 1512, 1546, 1640, 2905, 3650, 4630, 5460, 7383, 8750, 9760, 10475, 11700, 12500, 14615, 14650, 14678, 14721, 14798, 14874, 14910, 14951 });
+
+        /// <summary>Carry the recorded loadout into Continue and inspect frames during stable controller inputs.</summary>
+        private IEnumerator FlyLateStage(string stageId, string title, string prefix, int[] frames)
         {
             string path = Application.isEditor ? "Tools/Playtests/Campaign.json" :
                 Path.Combine(Application.streamingAssetsPath, "Campaign.json");
             var replay = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(path));
             var stages = Resources.FindObjectsOfTypeAll<CampaignStage>();
             var entry = StageEntry.Starter;
-            foreach (var track in replay.stages.TakeWhile(track => track.stageId != "saturn-disco"))
+            foreach (var track in replay.stages.TakeWhile(track => track.stageId != stageId))
             {
                 var lead = new GardenEncounter(stages.Single(s => s.stageId == track.stageId).Load(), entry);
                 var controls = replay.Open(track.stageId);
@@ -248,7 +259,7 @@ namespace SpaceGirl.Tests
                 Assert.That(lead.Cleared, Is.True, track.stageId);
                 entry = lead.Result.Exit;
             }
-            slot.Current = entry.Checkpoint("saturn-disco");
+            slot.Current = entry.Checkpoint(stageId);
             yield return SceneManager.UnloadSceneAsync(boot);
             yield return LoadBoot();
             float previous = Time.captureDeltaTime;
@@ -256,14 +267,14 @@ namespace SpaceGirl.Tests
             {
                 Time.captureFramerate = GardenTuning.Hz;
                 yield return PadChoose("Continue");
-                Assert.That(Label("stage-name").text, Is.EqualTo("LEVEL 8 · SATURN’S ROLLER DISCO"));
+                Assert.That(Label("stage-name").text, Is.EqualTo(title));
                 var game = Game.GetComponent<GardenGame>();
                 var menu = Object.FindAnyObjectByType<GardenMenu>();
                 var world = (GardenEncounter)game.FlightWorld;
-                var pilot = replay.Open("saturn-disco");
+                var pilot = replay.Open(stageId);
                 Assert.That(world.Tick, Is.LessThan(22));
                 // Render during steady input so the pad handoff cannot extend a short dodge.
-                foreach (int frame in new[] { 382, 1130, 2490, 4230, 6630, 6820, 8110, 8310, 8570, 9520, 10800, 13120, 14660, 14785 })
+                foreach (int frame in frames)
                 {
                     while (world.Tick < frame && world.Hearts > 0 && !world.Cleared)
                     {
@@ -291,7 +302,23 @@ namespace SpaceGirl.Tests
                     }
                     if (frame is 8110 or 9520 or 10800)
                         Assert.That(world.Islands.Any(island => island.Prop == "divider"), Is.True);
-                    var file = Path.Combine(Application.temporaryCachePath, $"Saturn-{frame}.png");
+                    if (frame == 703 || frame == 8750)
+                    {
+                        var sheets = Game.GetComponentsInChildren<SpriteRenderer>()
+                            .Where(mark => mark.enabled && mark.sprite).Select(mark => mark.sprite.texture.name);
+                        Assert.That(sheets, Does.Contain("ShiftCrew"));
+                        Assert.That(sheets, Does.Contain(frame == 703 ? "Machinery" : "Conveyor"));
+                    }
+                    if (frame is 14721 or 14910)
+                    {
+                        var pattern = frame == 14721 ? SeedPattern.Kiss : SeedPattern.Heart;
+                        Assert.That(world.Shots.Count(shot => shot.Pattern == pattern), Is.EqualTo(frame == 14721 ? 1 : 18));
+                        var marks = Game.GetComponentsInChildren<SpriteRenderer>().Where(mark =>
+                            mark.enabled && mark.sprite && mark.sprite.texture.name == "SolarLight");
+                        Assert.That(marks.Any(mark => mark.sortingOrder == 32), Is.True);
+                        Assert.That(marks.Any(mark => mark.sortingOrder == -13), Is.True);
+                    }
+                    var file = Path.Combine(Application.temporaryCachePath, $"{prefix}-{frame}.png");
                     Assert.That(CaptureOffscreen(file), Is.EqualTo((1280, 800)));
                     TestContext.WriteLine(file);
                 }
@@ -497,7 +524,7 @@ namespace SpaceGirl.Tests
             string path = Application.isEditor ? "Tools/Playtests/Campaign.json" :
                 Path.Combine(Application.streamingAssetsPath, "Campaign.json");
             var tracks = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(path)).stages;
-            string[] names = { "Midnight Garden", "Chrome Canyon", "The Great Balloon Race", "The Sky Is an Ocean", "The Electric City", "Pinball Paradise", "The Haunted Drive-In", "Saturn’s Roller Disco", "Inside the Prism" };
+            string[] names = { "Midnight Garden", "Chrome Canyon", "The Great Balloon Race", "The Sky Is an Ocean", "The Electric City", "Pinball Paradise", "The Haunted Drive-In", "Saturn’s Roller Disco", "The Sun Factory", "Inside the Prism" };
             var reached = new List<string>();
             string[] previousHud = null;
             for (int index = 0; index < tracks.Length; index++)
@@ -676,6 +703,7 @@ namespace SpaceGirl.Tests
                     {
                         "haunted-drive-in" => "BooCrew",
                         "saturn-disco" => "MoonMod",
+                        "sun-factory" => "SunSpark",
                         _ => "Patrol"
                     };
                     var patrol = game.transform.Find("Midnight Garden/" + enemy);

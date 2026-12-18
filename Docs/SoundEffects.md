@@ -9,7 +9,7 @@ In Unity, exit Play Mode and choose **Space Girl → Sound Library**. The Inspec
 
 ## Music
 
-Expand a stage in the same Inspector to [edit its playlist and boss loop](FirstPlayable.md#replace-a-stage-soundtrack). The stage's **Play** button previews the first assigned track. **Playlist Level** also controls Practice and Score Attack samples. **Boss Level** applies only to an assigned boss loop. All nine finales currently continue the stage playlist. Stages that share a track can be edited independently.
+Expand a stage in the same Inspector to [edit its playlist and boss loop](FirstPlayable.md#replace-a-stage-soundtrack). The stage's **Play** button previews the first assigned track. **Playlist Level** also controls Practice and Score Attack samples. **Boss Level** applies only to an assigned boss loop. All ten finales currently continue the stage playlist. Stages that share a track can be edited independently.
 
 | Where it plays | Original track |
 | --- | --- |
@@ -21,6 +21,7 @@ Expand a stage in the same Inspector to [edit its playlist and boss loop](FirstP
 | [Pinball Paradise](../Assets/_Game/Levels/PinballParadise/PinballParadise.asset) | [Pinball Paradise.mp3](../Assets/_Game/Levels/PinballParadise/Pinball%20Paradise.mp3) |
 | [The Haunted Drive-In](../Assets/_Game/Levels/HauntedDriveIn/HauntedDriveIn.asset) | [Double Feature.wav](../Assets/_Game/Levels/HauntedDriveIn/Double%20Feature.wav) |
 | [Saturn’s Roller Disco](../Assets/_Game/Levels/SaturnDisco/SaturnDisco.asset) | [GardenGroove.wav](../Assets/_Game/Audio/GardenGroove.wav) |
+| [The Sun Factory](../Assets/_Game/Levels/SunFactory/SunFactory.asset) | [GardenGroove.wav](../Assets/_Game/Audio/GardenGroove.wav) |
 | [Inside the Prism](../Assets/_Game/Levels/InsideThePrism/InsideThePrism.asset) | [GardenGroove.wav](../Assets/_Game/Audio/GardenGroove.wav) |
 
 ## Sound effects

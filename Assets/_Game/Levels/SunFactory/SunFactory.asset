@@ -17,8 +17,96 @@ MonoBehaviour:
   midBossTitle: Kiln Imp
   bossTitle: Lady Sol
   timeline: {fileID: 4900000, guid: e0283af3afcc4836b04420582f99b1ac, type: 3}
+  practiceCover: {fileID: 21300000, guid: 45534f94e6fc46808a68378ddf5547e6, type: 3}
+  musicPlaylist:
+  - {fileID: 8300000, guid: fdb06fe030a3569da915bc77b05e265c, type: 3}
   practicePower: 2
+  practicePrism: 1
   scenery:
+    cameraPath: {fileID: 11400000, guid: b0b28962983b43e18e8818c55cad1944, type: 2}
     bossParts: {fileID: 2800000, guid: f3301bb15e604ed7a2b027db57df5294, type: 3}
     bossFaces: {fileID: 2800000, guid: b66f6460632c4c0291b919fd0e25a84b, type: 3}
     landscape: {fileID: 21300000, guid: 6ec35e828fac4a1cbc57ab5640e3ff44, type: 3}
+    skyline: {fileID: 21300000, guid: cd64b2cb8da24b06821efe10aa6d2ce5, type: 3}
+    foreground: {fileID: 21300000, guid: 31c7cfd601c44159b9336a63896d3342, type: 3}
+    turnstile: {fileID: 21300000, guid: 7cd1c47a78364906818b6f3747baaae1, type: 3}
+    pressWall: {fileID: 2800000, guid: e6a807d201324441b0f3f8d234ace14e, type: 3}
+    factoryParts: {fileID: 2800000, guid: 7e02aaeac46d4fc297d5ec71dec14e73, type: 3}
+    solarLight: {fileID: 2800000, guid: 8130eadbba8e422ebae683db5aa56540, type: 3}
+    enemyPoses: {fileID: 2800000, guid: dfdd2ef2e93246b1bf35d33b908ad02f, type: 3}
+    enemyRows:
+    - enemy: SunSpark
+      period: 36
+      size: {x: 68, y: 68}
+    - enemy: LightSail
+      period: 42
+      size: {x: 88, y: 88}
+    - enemy: HelioMoth
+      period: 48
+      size: {x: 100, y: 100}
+    - enemy: SolarLance
+      period: 54
+      size: {x: 120, y: 120}
+    - enemy: SunChariot
+      period: 60
+      size: {x: 132, y: 132}
+    - enemy: CoronaWisp
+      period: 36
+      size: {x: 80, y: 80}
+    - enemy: Heliostat
+      period: 42
+      size: {x: 92, y: 92}
+    - enemy: FlareHawk
+      period: 48
+      size: {x: 104, y: 104}
+    - enemy: MirrorCrown
+      period: 54
+      size: {x: 140, y: 140}
+    - enemy: AuroraFan
+      period: 60
+      size: {x: 128, y: 128}
+    - enemy: UmbraMask
+      period: 36
+      size: {x: 124, y: 124}
+    - enemy: DawnArrow
+      period: 42
+      size: {x: 112, y: 112}
+    - enemy: SunFreckle
+      period: 48
+      size: {x: 76, y: 76}
+    - enemy: PlasmaDrop
+      period: 54
+      size: {x: 72, y: 72}
+    - enemy: ZenithHammer
+      period: 60
+      size: {x: 148, y: 148}
+    - enemy: DiamondRing
+      period: 36
+      size: {x: 108, y: 108}
+    - enemy: SunDial
+      period: 42
+      size: {x: 136, y: 136}
+    - enemy: GoldLeaf
+      period: 48
+      size: {x: 84, y: 84}
+    - enemy: FluxLoop
+      period: 54
+      size: {x: 96, y: 96}
+    - enemy: SolarForge
+      period: 60
+      size: {x: 160, y: 160}
+    - enemy: FlareJet
+      period: 36
+      size: {x: 144, y: 144}
+    - enemy: Filament
+      period: 42
+      size: {x: 116, y: 116}
+    - enemy: SunLion
+      period: 48
+      size: {x: 152, y: 152}
+    - enemy: DayStar
+      period: 54
+      size: {x: 156, y: 156}
+    - enemy: DKIST
+      period: 60
+      size: {x: 196, y: 196}

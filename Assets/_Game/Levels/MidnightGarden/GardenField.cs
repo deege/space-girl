@@ -411,7 +411,8 @@ namespace SpaceGirl
             visible.Clear();
             if (theme.lightingBpm > 0 && theme.disc && theme.ribbons) DrawDiscoLights(run);
             var section = run.Section;
-            scenery.transform.localPosition = At(640 - 11 * Mathf.Sin(run.SkyPhase), 360);
+            float skyX = 640 - 11 * Mathf.Sin(run.SkyPhase);
+            scenery.transform.localPosition = At(skyX, 360);
             if (animateGarden)
             {
                 float seconds = run.Tick / (float)GardenTuning.Hz;
@@ -467,6 +468,7 @@ namespace SpaceGirl
                 float tell = Mathf.Clamp01(1 - (float)remaining / flower.WarningTicks);
                 if (flower.Act != null && bossParts[0])
                 {
+                    if (theme.solarLight) DrawSolarRings(skyX, flower.Age, flower.Act.Support ? .22f : .67f);
                     DrawBoss(flower);
                     continue;
                 }
@@ -545,6 +547,11 @@ namespace SpaceGirl
                     Layer(theme.turnstile, island.Position, island.Width, island.Height, angle, Color.white, 12);
                     continue;
                 }
+                if (theme.factoryParts)
+                {
+                    DrawFactoryMachine(island);
+                    continue;
+                }
                 if (theme.ringRoad)
                 {
                     DrawRingRoad(island);
@@ -582,6 +589,11 @@ namespace SpaceGirl
             }
             foreach (var shot in run.Shots)
             {
+                if (theme.factoryParts && shot.Kind == ShotKind.Seed)
+                {
+                    DrawSolarShot(shot);
+                    continue;
+                }
                 if (shot.Pattern is SeedPattern.Moon or SeedPattern.Stardust)
                 {
                     DrawSaturnShot(shot);
@@ -704,6 +716,14 @@ namespace SpaceGirl
                 band.right.transform.localPosition = At(x + band.width, y);
                 if (theme.skylinePulse > 0 && band.left.sprite == theme.skyline)
                     band.left.color = band.right.color = SkylineTint(musicSeconds);
+                if (theme.solarLight && band.left.sprite == theme.skyline)
+                {
+                    // Sun centers in the two repeating copies of Smelters.svg.
+                    float left = x - band.width * .5f;
+                    float top = y - band.left.sprite.rect.height * .5f;
+                    DrawSunGlow(left + 311, top + 233, band.width, 161, tick);
+                    DrawSunGlow(left + 1232, top + 256, band.width, 129, tick + 84);
+                }
                 if (theme.mirrorTurn && band.left.sprite == theme.skyline)
                 {
                     // Cable sockets in MirrorBall.svg, relative to the top left of the repeating strip.

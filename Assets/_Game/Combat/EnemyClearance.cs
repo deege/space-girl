@@ -26,9 +26,39 @@ namespace SpaceGirl
         private Vector2 Slide(Vector2 path, int radius, Flower actor, ref Vector2 detour)
         {
             var point = path + detour - Vector2.Clamp(detour, new Vector2(-2), new Vector2(2));
+            if (stage.campaignSlot == 9 && Passage != null && actor?.Wave.speed == Passage.speed)
+                point = SpaceConveyorFlight(actor, point);
             if (Blocked(point, radius, actor))
                 point = Outside(point, radius, actor, detour.Y);
             detour = point - path;
+            return point;
+        }
+
+        /// <summary>Yield to earlier arrivals at a bend, easing around them before the terrain check.</summary>
+        private Vector2 SpaceConveyorFlight(Flower actor, Vector2 point)
+        {
+            foreach (var other in flowers)
+            {
+                if (other == actor) break;
+                var offset = point - other.Position;
+                float space = (actor.Radius + other.Radius) * 1.55f;
+                if (offset.LengthSquared() >= space * space) continue;
+                float distance = offset.Length();
+                var direction = distance < 1 ? Vector2.UnitX : offset / distance;
+                point += direction * Math.Min(space - distance, 5);
+            }
+            // Round the swept disc before the rotating blade can pin a ship against its hub.
+            foreach (var wheel in islands)
+            {
+                if (wheel.Prop != "wheel") continue;
+                var offset = point - wheel.Position;
+                float space = wheel.Width * .5f + actor.Radius;
+                if (offset.LengthSquared() < space * space)
+                    point = wheel.Position + (offset == Vector2.Zero ? Vector2.UnitX : Vector2.Normalize(offset)) * space;
+            }
+            var gap = Passage.Opening(point.X, Tick);
+            float clearance = (actor.Radius + 5) * MathF.Sqrt(2);
+            point.Y = Math.Clamp(point.Y, gap.X + clearance, gap.Y - clearance);
             return point;
         }
 

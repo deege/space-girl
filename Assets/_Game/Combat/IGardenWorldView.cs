@@ -66,6 +66,7 @@ namespace SpaceGirl
         bool InSecondPhase { get; }
         float HealthFraction { get; }
         int Bank { get; }
+        int VolleyCount { get; }
         int WarningTicks { get; }
         string Attack { get; }
         string PrismTarget { get; }
@@ -92,6 +93,8 @@ namespace SpaceGirl
         ShotKind Kind { get; }
         SeedPattern Pattern { get; }
         TapeLoop Playback { get; }
+        string Emitter { get; }
+        int SeedRadius { get; }
         string GroundSource { get; }
         float TravelTicks { get; }
         float BurstIn { get; }

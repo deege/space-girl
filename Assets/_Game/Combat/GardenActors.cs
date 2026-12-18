@@ -55,7 +55,8 @@ namespace SpaceGirl
         internal Vector2 Detour;
         internal readonly Vector2[] Links, LinkDetours;
         public IReadOnlyList<Vector2> Tail => Links;
-        internal int Health, NextVolley, VolleyCount, StoredBalls;
+        internal int Health, NextVolley, StoredBalls;
+        public int VolleyCount { get; internal set; }
         internal GrazePass Graze;
         internal int? LastVolleyAge;
         internal int? LastHitAge;
@@ -148,10 +149,10 @@ namespace SpaceGirl
             (Links.Length == 0 ? Position.X : Links[^1].X) < -60;
 
         /// <summary>Skate around a moving lane center. Reserve the whole arc before turning at a wall.</summary>
-        private void Skate(CanyonPassage rink)
+        private void Skate(CanyonPassage rink, bool conveyor)
         {
             float turn = Age * (2 * MathF.PI / Wave.swayTicks) + Phase;
-            float stride = Wave.swayTicks * .35f;
+            float stride = Wave.swayTicks * (conveyor ? .38f : .35f);
             Position.X = StartX - Age * (Wave.speed / (float)GardenTuning.Hz) + stride * MathF.Cos(turn);
 
             // Use the same clearance on flats and diagonals so the center stays continuous across joints.
@@ -160,18 +161,21 @@ namespace SpaceGirl
             float top = Math.Max(0, gap.X) + clearance;
             float bottom = Math.Min(720, gap.Y) - clearance;
             float swing = Math.Min(Math.Abs(Wave.sway) * 1.5f, (bottom - top) * .5f);
-            float center = Math.Clamp(Wave.y, top + swing, bottom - swing);
+            // Fit the whole formation into the conveyor opening instead of stacking outlying lanes on a wall.
+            float center = conveyor
+                ? top + swing + (bottom - top - 2 * swing) * (Wave.y / 720f)
+                : Math.Clamp(Wave.y, top + swing, bottom - swing);
             Position.Y = center + Math.Sign(Wave.sway) * swing * MathF.Sin(turn);
         }
 
         /// <summary>Advances the flower along its approach and sinusoidal flight path by one tick.</summary>
-        internal void Fly(CanyonPassage rink = null)
+        internal void Fly(CanyonPassage rink = null, bool conveyor = false)
         {
             Position -= Detour;
             Age++;
             if (rink != null && Wave.speed == rink.speed && Wave.swayTicks > 0)
             {
-                Skate(rink);
+                Skate(rink, conveyor);
                 return;
             }
             Machine?.Advance(Wave.tick + Age, Age);
@@ -256,6 +260,20 @@ namespace SpaceGirl
                 CanyonMachine.HitsSegment(offset, Arm, radius + CanyonMachine.BladeRadius, true);
         }
 
+        private const int FactoryCycle = 240, ExtensionStart = 96;
+        internal bool LaunchFireball => Prop == "vent" && Age % FactoryCycle == ExtensionStart;
+
+        /// <summary>Light the upcoming stroke for one second before extension.</summary>
+        internal static bool FactoryWarning(int age) =>
+            age % FactoryCycle is >= (ExtensionStart - GardenTuning.Hz) and < ExtensionStart;
+
+        /// <summary>Extend over half a second, hold for a second and retract over half a second.</summary>
+        private static float FactoryStroke(int age)
+        {
+            int phase = age % FactoryCycle;
+            return Math.Clamp(Math.Min(phase - ExtensionStart, ExtensionStart + 120 - phase) / 30f, 0, 1);
+        }
+
         /// <summary>Projects fixed route terrain into playfield pixels, or advances an independently drifting island.</summary>
         internal void Fly(Vector2? cameraTravel)
         {
@@ -270,6 +288,12 @@ namespace SpaceGirl
             {
                 Position.X -= Data.speed / (float)GardenTuning.Hz;
                 Position.Y = Data.y + Data.bob * (float)Math.Sin(Age / 70f);
+            }
+            if (Prop is "press" or "pour" or "vent")
+            {
+                // The full rectangle withdraws beyond its origin edge. Only the exposed end is solid.
+                float depth = Height * FactoryStroke(Age);
+                Position.Y = Data.y == 0 ? depth - Height * .5f : 720 - depth + Height * .5f;
             }
             if (Data.spin != 0)
             {
@@ -347,13 +371,33 @@ namespace SpaceGirl
     }
 
     internal enum ShotKind { Bolt, Bomb, Seed, Groundwave, Lance, KittenBolt }
-    internal enum SeedPattern { Straight, Comet, Wave, Ricochet, Pinwheel, Arc, Spark, Sandbag, Hoop, FilmFrame, FilmSpark, Fang, Stereo, Moon, Stardust }
+    internal enum SeedPattern { Straight, Comet, Wave, Ricochet, Pinwheel, Arc, Spark, Sandbag, Hoop, FilmFrame, FilmSpark, Fang, Stereo, Moon, Stardust, Kiss, Heart, Sunbow, Eclipse, Crescent, SunRain }
     internal enum PrismKind { Power, Sunburst, Groundwave, StarLance, SpectrumBreak }
 
     internal sealed class Shot : IShotView
     {
         public ShotKind Kind { get; }
         public SeedPattern Pattern { get; internal set; }
+        public string Emitter { get; }
+        public int SeedRadius => Pattern switch
+        {
+            SeedPattern.FilmFrame or SeedPattern.Moon => 14,
+            SeedPattern.Kiss => 18,
+            SeedPattern.Heart => 7,
+            SeedPattern.Eclipse => 17,
+            SeedPattern.Crescent => 6,
+            SeedPattern.SunRain => 10,
+            _ => Emitter switch
+            {
+                "SunSpark" or "SunFreckle" => 4,
+                "LightSail" or "CoronaWisp" or "DawnArrow" => 5,
+                "AuroraFan" or "DiamondRing" or "FluxLoop" or "LadySol" => 7,
+                "MirrorCrown" or "FlareHawk" or "PlasmaDrop" or "SolarLance" => 8,
+                "SunChariot" or "SunLion" or "KilnImp" => 9,
+                "ZenithHammer" or "UmbraMask" => 10,
+                _ => 6
+            }
+        };
         public string GroundSource { get; internal set; }
         public float TravelTicks { get; private set; }
         public float BurstIn { get; internal set; }
@@ -411,10 +455,16 @@ namespace SpaceGirl
         {
             TravelTicks += ticks;
             if (Pattern is SeedPattern.Arc or SeedPattern.Sandbag or SeedPattern.Moon) Velocity.Y += 360f * ticks / GardenTuning.Hz;
+            else if (Pattern == SeedPattern.Sunbow)
+                Velocity.Y = WaveSwing.Y * MathF.Sin(TravelTicks / 23f);
+            else if (Pattern == SeedPattern.SunRain)
+                Velocity.Y += Math.Sign(Velocity.Y) * 340f * ticks / GardenTuning.Hz;
             else if (Pattern == SeedPattern.Comet && TravelTicks <= 54)
                 Velocity *= 1 + .016f * ticks;
             else if (Pattern is SeedPattern.Wave or SeedPattern.Spark)
                 Velocity = WaveDrift + WaveSwing * (float)Math.Cos(TravelTicks / 21);
+            else if (Pattern == SeedPattern.Heart && TravelTicks > 90)
+                Velocity = WaveDrift;
             else if (Pattern == SeedPattern.Ricochet && Bounces == 0 &&
                 ((Position.Y <= 10 && Velocity.Y < 0) || (Position.Y >= 710 && Velocity.Y > 0)))
             {
@@ -428,6 +478,10 @@ namespace SpaceGirl
                 Velocity += radial * ((float)Math.Cos(angle) - 1) + new Vector2(-radial.Y, radial.X) * (float)Math.Sin(angle);
             }
         }
+
+        /// <summary>Keep the firing type for seed size and art, and the individual wave ID for scoring.</summary>
+        internal Shot(Flower emitter, Vector2 position, Vector2 velocity)
+            : this(ShotKind.Seed, position, velocity, 1, emitter.Wave.id) => Emitter = emitter.Enemy;
 
         /// <summary>Creates a projectile with its origin, damage, and optional player weapon discharge ID.</summary>
         internal Shot(ShotKind kind, Vector2 position, Vector2 velocity, int damage, string source, int dischargeId = 0)

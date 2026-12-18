@@ -9,6 +9,7 @@ namespace SpaceGirl
     {
         private readonly Dictionary<string, (Sprite[] frames, int period, Vector2Int size)> enemyLoops = new();
         private Texture2D enemySheet;
+        private readonly Sprite[] factoryParts = new Sprite[12];
         private readonly Sprite[] ringRoad = new Sprite[4];
         private readonly Sprite[] gardenParts = new Sprite[10];
 
@@ -30,6 +31,8 @@ namespace SpaceGirl
             }
             if (!enemySheet) return;
             if (theme.raceParts) SliceStrip(theme.raceParts, raceParts);
+            if (theme.factoryParts) SliceStrip(theme.factoryParts, factoryParts);
+            if (theme.solarLight) SliceStrip(theme.solarLight, solarLight);
             if (theme.ringRoad) SliceStrip(theme.ringRoad, ringRoad);
             if (theme.mirrorTurn) SliceStrip(theme.mirrorTurn, mirrorTurn);
             if (theme.driveInParts) SliceStrip(theme.driveInParts, driveInParts);
@@ -130,6 +133,10 @@ namespace SpaceGirl
             enemyLoops.Clear();
             foreach (var part in mirrorTurn) Object.Destroy(part);
             System.Array.Clear(mirrorTurn, 0, mirrorTurn.Length);
+            foreach (var part in solarLight) Object.Destroy(part);
+            System.Array.Clear(solarLight, 0, solarLight.Length);
+            foreach (var part in factoryParts) Object.Destroy(part);
+            System.Array.Clear(factoryParts, 0, factoryParts.Length);
             foreach (var part in ringRoad) Object.Destroy(part);
             System.Array.Clear(ringRoad, 0, ringRoad.Length);
             foreach (var part in driveInParts) Object.Destroy(part);
@@ -210,7 +217,7 @@ namespace SpaceGirl
             }
             mark.sprite = sprite ? sprite : square;
             // Preserve the size of each flyer through windup and recoil. Tilt and hit tint still apply.
-            bool fixedSize = theme.ringRoad || (theme.gardenParts && !flower.Rooted);
+            bool fixedSize = theme.ringRoad || theme.factoryParts || (theme.gardenParts && !flower.Rooted);
             Size(mark, width, height, flower.Rooted || fixedSize ? 1 : 1 + tell * .12f);
             Color normal = sprite ? Color.white : flower.Rooted ? new Color32(250, 135, 98, 255) : new Color32(255, 197, 55, 255);
             if (bud)
@@ -541,15 +548,21 @@ namespace SpaceGirl
             railBand.enabled = railCore.enabled = true;
             railBand.transform.localPosition = railCore.transform.localPosition = At(center.X, center.Y);
             railBand.transform.localRotation = railCore.transform.localRotation = Quaternion.Euler(0, 0, angle);
-            railBand.sprite = live ? Print(Fx.Rail) : square;
+            bool telescope = source.Enemy == "DKIST";
+            railBand.sprite = !live ? square : telescope ? solarLight[Fusion] : Print(Fx.Rail);
             railCore.sprite = live ? square : Print(Fx.Warning);
-            Size(railBand, width, 2 * GardenTuning.RailHalfHeight);
+            Size(railBand, width, (live && telescope ? 8 : 2) * GardenTuning.RailHalfHeight);
             Size(railCore, width, live ? 6 : 10);
             railBand.color = live ? new Color(1, 1, 1, reduceFlashes ? .68f : 1) :
                 new Color(1, .22f, .05f, .15f + .24f * charge);
             railCore.color = live && !reduceFlashes ? Color.white : new Color32(255, 183, 62, 255);
-            int size = live ? 57 : Mathf.RoundToInt(82 - charge * 51);
-            Layer(Fx.Coil, muzzle, size, size, tick * 4, 1);
+            if (telescope)
+                DrawTelescopeRay(source, length, angle, charge);
+            else
+            {
+                int size = live ? 57 : Mathf.RoundToInt(82 - charge * 51);
+                Layer(Fx.Coil, muzzle, size, size, tick * 4, 1);
+            }
             if (live)
             {
                 railTrail = (center, width, angle);

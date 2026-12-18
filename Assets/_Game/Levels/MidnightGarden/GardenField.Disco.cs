@@ -200,6 +200,38 @@ namespace SpaceGirl
             }
         }
 
+        /// <summary>Draw the solid load below its decorative cable, or project the approaching stroke from its rim.</summary>
+        private void DrawFactoryMachine(IIslandView machine)
+        {
+            var at = machine.Position;
+            int height = machine.Height;
+            if (machine.Prop == "crane")
+            {
+                int cable = Mathf.RoundToInt(at.Y) - height / 2;
+                Layer(square, new Point(at.X, cable * .5f), 6, cable, 0, new Color32(96, 95, 123, 255), -1);
+                Layer(factoryParts[3], at, machine.Width, height, 0, Color.white, 12);
+                return;
+            }
+
+            bool above = at.Y < 360;
+            int cell = machine.Prop == "press" ? 0 : machine.Prop == "pour" ? 1 : 2;
+            if (cell == 0)
+                Layer(factoryParts[cell], at, machine.Width, height, above ? 0 : 180, Color.white, 12);
+            else
+                DrawFactoryFire(machine, above, cell);
+            var mouth = new Point(at.X, above ? 16 : 704);
+            bool warning = GardenIsland.FactoryWarning(machine.Age);
+            if (warning)
+            {
+                for (int distance = 32; distance < height; distance += 32)
+                    Layer(square, new Point(at.X, above ? distance : 720 - distance), 5, 15, 0, Color.yellow, 11);
+                Layer(factoryParts[cell], new Point(at.X, above ? height / 2f : 720 - height / 2f),
+                    machine.Width, height, above ? 0 : 180, new Color(1, 1, 1, .25f), 11);
+            }
+            int size = warning ? 44 : 23;
+            Layer(factoryParts[4], mouth, size, size, 0, warning ? Color.white : Color.gray, 13);
+        }
+
         /// <summary>Projects the collision profile at the last completed simulation tick, including the lead-in and exit.</summary>
         private void DrawPressWalls(IGardenWorldView run)
         {

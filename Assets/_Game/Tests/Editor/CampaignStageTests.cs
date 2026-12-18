@@ -351,7 +351,7 @@ namespace SpaceGirl.Tests
             var entry = StageEntry.Starter;
             var pilot = Pilot();
             var stages = Campaign();
-            Assert.That(stages.Select(stage => stage.stageId), Is.EqualTo(new[] { "midnight-garden", "chrome-canyon", "balloon-race", "sky-ocean", "electric-city", "pinball-paradise", "haunted-drive-in", "saturn-disco", "inside-the-prism" }));
+            Assert.That(stages.Select(stage => stage.stageId), Is.EqualTo(new[] { "midnight-garden", "chrome-canyon", "balloon-race", "sky-ocean", "electric-city", "pinball-paradise", "haunted-drive-in", "saturn-disco", "sun-factory", "inside-the-prism" }));
             double previousShooterRate = 0;
             foreach (var stage in stages)
             {

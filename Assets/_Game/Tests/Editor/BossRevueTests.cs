@@ -122,6 +122,18 @@ namespace SpaceGirl.Tests
                 break;
             }
             var goal = new Vector2(x, y + bank * 16);
+            // Follow the moving edge of Lady Sol’s plasma beam on its open side.
+            foreach (var actor in run.Flowers)
+            {
+                if (actor.Enemy != "LadySol") continue;
+                foreach (var part in actor.Act.Parts)
+                {
+                    if (part.B.X != 0 || !part.Live) continue;
+                    float beam = part.B.Y + (part.A.Y - part.B.Y) * x / part.A.X;
+                    if (at.Y < beam) goal.Y = Math.Min(goal.Y, beam - 52);
+                    else goal.Y = Math.Max(goal.Y, beam + 52);
+                }
+            }
             var motion = Vector2.Clamp((goal - at) / (430f / GardenTuning.Hz), -Vector2.One, Vector2.One);
             return new FlightCommand(motion, true, bomb);
         }
