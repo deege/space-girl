@@ -463,6 +463,11 @@ namespace SpaceGirl
                     Torso = new Vector2(Math.Clamp(Torso.X + act.Wind, 64, 1237), Torso.Y);
                     if (act.Touches(Torso, TorsoRadius)) Hurt(flower.Wave.id);
                 }
+                if (flower.Beam is PrismBeam beam)
+                {
+                    if (!beam.Advance()) flower.Beam = null;
+                    else if (beam.Touches(Torso, TorsoRadius)) Hurt(flower.Wave.id);
+                }
                 flower.Recording?.Record(Torso, flower.TicksUntilVolley);
                 if (flower.Touches(Torso, flower.Radius + TorsoRadius) ||
                     (flower.Enemy == "DoubleTrouble" && Overlaps(Torso, flower.Position + PinPose.Link(flower.Age), 18 + TorsoRadius)) ||
@@ -1132,8 +1137,11 @@ namespace SpaceGirl
                 var shot = shots[i];
                 if (shot.Kind == ShotKind.Bomb) shot.Velocity.Y += 650f / GardenTuning.Hz;
                 float rate = shot.Kind == ShotKind.Seed && Tick < slowUntil ? slowRate : 1f;
+                int banks = shot.Bounces;
                 if (shot.Pattern != SeedPattern.Straight || shot.GroundSource != null || shot.Kind == ShotKind.Groundwave)
                     shot.Bend(rate);
+                if (shot.Pattern == SeedPattern.BankBall && shot.Bounces != banks)
+                    CueAt(Cue.Impact, shot.Position, shot.Source);
                 var step = shot.Velocity * rate / GardenTuning.Hz;
                 if (shot.Playback != null)
                 {

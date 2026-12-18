@@ -47,6 +47,7 @@ namespace SpaceGirl
 
     internal interface IFlowerView : IGardenActorView
     {
+        PrismBeam Beam { get; }
         int SolidIn { get; }
         string Enemy { get; }
         CanyonMachine Machine { get; }

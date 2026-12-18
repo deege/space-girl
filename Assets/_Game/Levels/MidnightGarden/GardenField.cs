@@ -468,6 +468,7 @@ namespace SpaceGirl
             {
                 int remaining = flower.TicksUntilVolley;
                 float tell = Mathf.Clamp01(1 - (float)remaining / flower.WarningTicks);
+                if (flower.Beam != null) DrawBankShot(flower.Beam, run.Tick);
                 if (flower.Boss) DrawBossRelease(flower, tell);
                 if (flower.Act != null && bossParts[0])
                 {

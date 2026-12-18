@@ -26,6 +26,7 @@ namespace SpaceGirl
         internal readonly Wave Wave;
         public CanyonMachine Machine { get; }
         internal Flower Partner;
+        public PrismBeam Beam { get; internal set; }
         public IFlowerView LinkedPlug => Partner?.Health > 0 ? Partner : null;
         public TapeLoop Recording { get; }
         public float LaneChange => Wave.y < 340 ? 120 : -120;
@@ -388,7 +389,7 @@ namespace SpaceGirl
     }
 
     internal enum ShotKind { Bolt, Bomb, Seed, Groundwave, Lance, KittenBolt }
-    internal enum SeedPattern { Straight, Comet, Wave, Ricochet, Pinwheel, Arc, Spark, Sandbag, Hoop, FilmFrame, FilmSpark, Fang, Stereo, Moon, Stardust, Kiss, Heart, Sunbow, Eclipse, Crescent, SunRain, Wing, Bloom, Skip, Rewind, Orbit, Card }
+    internal enum SeedPattern { Straight, Comet, Wave, Ricochet, Pinwheel, Arc, Spark, Sandbag, Hoop, FilmFrame, FilmSpark, Fang, Stereo, Moon, Stardust, Kiss, Heart, Sunbow, Eclipse, Crescent, SunRain, Wing, Bloom, Skip, Rewind, Orbit, Card, BankBall }
     internal enum PrismKind { Power, Sunburst, Groundwave, StarLance, SpectrumBreak }
 
     internal sealed class Shot : IShotView
@@ -526,7 +527,8 @@ namespace SpaceGirl
                 Velocity = WaveDrift + WaveSwing * MathF.Cos(Math.Min(TravelTicks, 72) * (MathF.PI / 144));
             else if (Pattern == SeedPattern.Heart && TravelTicks > 90)
                 Velocity = WaveDrift;
-            else if (Pattern == SeedPattern.Ricochet && Bounces == 0 &&
+            else if (((Pattern == SeedPattern.Ricochet && Bounces == 0) ||
+                       (Pattern == SeedPattern.BankBall && Bounces < 4)) &&
                 ((Position.Y <= 10 && Velocity.Y < 0) || (Position.Y >= 710 && Velocity.Y > 0)))
             {
                 Velocity.Y = -Velocity.Y;

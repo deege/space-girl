@@ -646,6 +646,36 @@ namespace SpaceGirl
             }
         }
 
+        /// <summary>Mark the banks before ignition, then light the reflected path with a travelling wave.</summary>
+        private void DrawBankShot(PrismBeam beam, int tick)
+        {
+            float charge = Mathf.Clamp01(beam.Age / (float)PrismBeam.Warning);
+            float light = reduceFlashes ? .55f : 1;
+            var wave = illustrated.Album?.Wave(tick);
+            foreach (var leg in beam.Path)
+            {
+                var line = leg.B - leg.A;
+                var center = leg.A + line * .5f;
+                float angle = -Mathf.Atan2(line.Y, line.X) * Mathf.Rad2Deg;
+                int span = Mathf.Max(1, Mathf.CeilToInt(line.Length()));
+                int size = beam.Live ? 60 : 13 + Mathf.RoundToInt(13 * charge);
+                Layer(Fx.Twinkle, leg.A, size, size, tick * 4, light, 18);
+                Layer(Fx.Flash, leg.B, size, size, -tick * 5, light, 18);
+                if (!beam.Live)
+                {
+                    Layer(square, center, span, 2, angle, new Color(1, .74f, .17f, .32f + .46f * charge), 16);
+                    continue;
+                }
+                Layer(square, center, span, 25, angle, new Color(1, .05f, .67f, .27f * light), 16);
+                Layer(square, center, span, leg.Width, angle, new Color(1, .19f, .55f, .94f), 17);
+                Layer(square, center, span, 4, angle, new Color(1, 1, .83f, light), 18);
+                if (!wave) continue;
+                int count = Mathf.CeilToInt(span / 118f);
+                for (int i = 0; i < count; i++)
+                    Layer(wave, leg.A + line * ((i + .5f) / count), span / count, 18, angle, Color.white * light, 19);
+            }
+        }
+
         /// <summary>Tile the moving white wave along each live beam, including diagonal chain links.</summary>
         private void DrawBeam(SpriteRenderer mark, PowerTrace power, int tick)
         {

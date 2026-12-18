@@ -1,8 +1,61 @@
 using System;
 using System.Numerics;
+using System.Collections.Generic;
 
 namespace SpaceGirl
 {
+    /// <summary>Trace the entire reflected path once. The pilot sees the same path throughout the warning and strike.</summary>
+    internal sealed class PrismBeam
+    {
+        internal const int Warning = 54, Duration = 16;
+        private readonly List<BossPart> path = new(8);
+        internal IReadOnlyList<BossPart> Path => path;
+        internal int Age { get; private set; }
+        internal bool Live => Age >= Warning && Age < Warning + Duration;
+
+        /// <summary>Bank at the upper and lower rails. Keep an opening between the two halves of a portal.</summary>
+        internal PrismBeam(Vector2 source, string attack, int side)
+        {
+            source.Y = Math.Clamp(source.Y, 13, 707);
+            float slope = attack == "prism-skip" ? 1.56f : .88f;
+            Trace(source, slope * side, attack == "sleight");
+            if (attack is "crossfire" or "curtain-call") Trace(source, -side * .62f, false);
+            if (attack == "mirror-split" && path.Count > 1) Trace(path[0].B, -side * .41f, false);
+        }
+
+        /// <summary>Reflect at each rail until the ray reaches the left edge.</summary>
+        private void Trace(Vector2 start, float slope, bool portal)
+        {
+            while (start.X > 0)
+            {
+                float rail = slope > 0 ? 708 : 12;
+                float distance = (rail - start.Y) / slope;
+                var end = distance >= start.X ? new Vector2(0, start.Y + slope * start.X) :
+                    new Vector2(start.X - distance, rail);
+                if (portal && start.X - end.X > 230)
+                {
+                    path.Add(new BossPart(start, Vector2.Lerp(start, end, .31f), 10, BossPart.Plasma, true));
+                    start = Vector2.Lerp(start, end, .69f);
+                }
+                path.Add(new BossPart(start, end, 10, BossPart.Plasma, true));
+                start = end;
+                slope = -slope;
+            }
+        }
+
+        /// <summary>Return false when the flash finishes.</summary>
+        internal bool Advance() => ++Age < Warning + Duration;
+
+        /// <summary>Collide with the bright core only during the firing interval.</summary>
+        internal bool Touches(Vector2 point, float radius)
+        {
+            if (Live)
+                foreach (var leg in path)
+                    if (leg.Touches(point, radius)) return true;
+            return false;
+        }
+    }
+
     internal sealed partial class GardenEncounter
     {
         /// <summary>Build the signature patterns from the firing bearing captured at the end of the tell.</summary>
@@ -11,6 +64,8 @@ namespace SpaceGirl
             actor.VolleyCount++;
             var aim = new Vector2(MathF.Cos(angle), MathF.Sin(angle));
             var normal = new Vector2(-aim.Y, aim.X);
+            if (actor.Attack is "prism-skip" or "mirror-split" or "sleight" or "crossfire" or "curtain-call")
+                actor.Beam = new PrismBeam(actor.Position, actor.Attack, actor.Bank < 0 ? -1 : 1);
             if (actor.Attack == "star-braid") RippleVolley(actor, aim);
             else if (actor.Attack == "power-slide") RippleVolley(actor, -Vector2.UnitX);
             else if (actor.Attack == "split-current") WingPairs(actor, actor.Position, aim, 2);
@@ -84,7 +139,14 @@ namespace SpaceGirl
                         if (Math.Abs(ray - (ring == 0 ? -1 : 1)) > 1)
                             Seed(actor, angle + ray * .19f, 185 + 96 * ring, SeedPattern.Comet);
             }
-            else if (actor.Attack is "bank-shot" or "burnout" or "lucky-roll") RicochetVolley(actor);
+            else if (actor.Attack is "bank-shot" or "burnout" or "lucky-roll")
+            {
+                int speed = actor.Attack == "burnout" ? 354 : 213;
+                for (int side = -1; side <= 1; side += 2)
+                    shots.Add(new Shot(actor, actor.Position, new Vector2(-speed, side * 522))
+                        { Pattern = SeedPattern.BankBall });
+                if (actor.Attack == "lucky-roll") Seed(actor, angle, 297, SeedPattern.BankBall);
+            }
             else WingPairs(actor, actor.Position, aim, 2);
         }
 
@@ -107,7 +169,7 @@ namespace SpaceGirl
                 var velocity = new Vector2(MathF.Cos(a), MathF.Sin(a)) * 204;
                 if (shot.Emitter == "VelvetMaw") velocity -= Vector2.UnitX * 248;
                 shots.Add(new Shot(shot, velocity) { Pattern = shot.Emitter == "VelvetMaw" ?
-                    SeedPattern.Pinwheel : shot.Emitter == "PoolGhoul" ? SeedPattern.Ricochet : SeedPattern.Straight });
+                    SeedPattern.Pinwheel : shot.Emitter == "PoolGhoul" ? SeedPattern.BankBall : SeedPattern.Straight });
             }
             CueAt(Cue.Impact, shot.Position, shot.Source);
             return true;

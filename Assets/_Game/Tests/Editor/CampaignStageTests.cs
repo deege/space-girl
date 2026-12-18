@@ -211,6 +211,27 @@ namespace SpaceGirl.Tests
             public FlightCommand ReadTick(int tick) => new FlightCommand(System.Numerics.Vector2.UnitY * direction);
         }
 
+        /// <summary>Both visible banks warn before they hurt and a portal leaves a traversable gap.</summary>
+        [Test]
+        public void ReflectionsShareTheirWarningAndStrikeGeometry()
+        {
+            var start = new System.Numerics.Vector2(1100, 360);
+            var beam = new PrismBeam(start, "prism-skip", 1);
+            var portal = new PrismBeam(start, "sleight", -1);
+            Assert.That(beam.Path.Count, Is.GreaterThanOrEqualTo(3));
+            Assert.That(beam.Path.Last().B.X, Is.Zero);
+            for (int tick = 0; tick < PrismBeam.Warning; tick++)
+            {
+                Assert.That(beam.Touches(beam.Path[1].A, 8), Is.False);
+                beam.Advance();
+                portal.Advance();
+            }
+            foreach (var leg in beam.Path) Assert.That(beam.Touches((leg.A + leg.B) / 2, 8), Is.True);
+            Assert.That(portal.Touches((portal.Path[0].B + portal.Path[1].A) / 2, 8), Is.False);
+            for (int tick = 0; tick < PrismBeam.Duration; tick++) beam.Advance();
+            Assert.That(beam.Touches(beam.Path[1].A, 8), Is.False);
+        }
+
         /// <summary>Keep the thirty flight cycles and signature projectiles in step with the actual chart.</summary>
         [Test]
         public void PrismRosterHasPlayablePosesAndWeapons()
