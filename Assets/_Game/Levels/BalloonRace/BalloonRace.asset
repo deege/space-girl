@@ -31,6 +31,7 @@ MonoBehaviour:
     dropShaft: {fileID: 21300000, guid: 0de8f84d62f5499dae1623145e0729dd, type: 3}
     runningLights: {fileID: 21300000, guid: f66e8d04909d4800ac4e532b47e92395, type: 3}
     raceParts: {fileID: 2800000, guid: 00983d8deeb743b1bdf57be064316d64, type: 3}
+    prismShots: {fileID: 2800000, guid: dc6e7eb24ca048bd8ac778418977dc9c, type: 3}
     enemyPoses: {fileID: 2800000, guid: a1e4bb6ec4084e1c924b8f94c00ed4ee, type: 3}
     enemyRows:
     - enemy: BalloonBandit
