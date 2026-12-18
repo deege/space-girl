@@ -1,4 +1,5 @@
 menu.title	Space Girl
+menu.brand	ULTRAVIOLET CHROME
 menu.campaign	CAMPAIGN
 record.difficulty	Difficulty   {0}
 menu.records	Records
@@ -16,6 +17,12 @@ award.campaign-clear	Encore  —  Finish the campaign
 award.one-credit	1CC  —  Finish without retries
 award.perfect-album	Perfect Album  —  Clear a stage with five vinyl
 challenge.attack	Score Attack
+challenge.revue	Boss Revue
+revue.select	Select a side
+revue.a	Side A
+revue.b	Side B
+revue.range	{0}  /  {1}
+records.category	{0}  /  {1}
 challenge.rush	Boss Rush
 challenge.locked	Finish the campaign to unlock Boss Rush.
 challenge.start	Start Attempt

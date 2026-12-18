@@ -12,8 +12,8 @@ namespace SpaceGirl
         private float travel, progress, target;
         private Action<bool> preview;
 
-        /// <summary>Practice reveals the disc sideways. The Score Attack strip slides it up.</summary>
-        internal void Initialize(RectTransform disc, float reveal, Action<bool> preview, RectTransform jacket = null)
+        /// <summary>Reveal the disc sideways when its sleeve gains focus.</summary>
+        internal void Initialize(RectTransform disc, float reveal, Action<bool> preview, RectTransform jacket)
         {
             this.preview = preview;
             vinyl = disc;
@@ -57,11 +57,6 @@ namespace SpaceGirl
         /// <summary>Move the sleeve and record within the stationary pointer and navigation target.</summary>
         private void Pose(float amount)
         {
-            if (!jacket)
-            {
-                vinyl.anchoredPosition = Vector2.down * (travel * (1 - amount));
-                return;
-            }
             vinyl.anchoredPosition = Vector2.right * (travel * amount);
             jacket.anchoredPosition = Vector2.left * (30 * amount);
             jacket.localRotation = Quaternion.Euler(0, 0, -5 * amount);

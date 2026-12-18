@@ -147,6 +147,7 @@ namespace SpaceGirl.Tests
             Assert.That(gardenDisc.anchoredPosition.x, Is.Zero);
             SaveFrame("practice-albums");
             yield return Tap(false, Key.Enter, default);
+            Assert.That(Label("Record mode").text, Is.EqualTo("PRACTICE"));
             yield return Tap(false, Key.Escape, default);
             albums = canvas.GetComponentsInChildren<PracticeRecord>();
             Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo("Chrome Canyon"));
@@ -176,7 +177,6 @@ namespace SpaceGirl.Tests
         {
             var menu = canvas.GetComponentInChildren<GardenMenu>();
             var stages = Resources.FindObjectsOfTypeAll<CampaignStage>();
-            var art = Resources.FindObjectsOfTypeAll<ShortGardenArt>().First();
             string[] ids = { "midnight-garden", "chrome-canyon", "balloon-race", "sky-ocean", "electric-city",
                 "pinball-paradise", "haunted-drive-in", "saturn-disco", "sun-factory", "inside-the-prism" };
             var english = Resources.Load<TextAsset>("Localization/en").text;
@@ -188,7 +188,7 @@ namespace SpaceGirl.Tests
             foreach (int count in new[] { 0, 1, 3, 7, 10 })
             {
                 var reached = ids.Take(count).Select(id => stages.First(stage => stage.stageId == id)).ToArray();
-                menu.Practice(reached, art.vinyl, _ => { }, null, null, () => { }, null);
+                menu.Practice(reached, _ => { }, null, null, () => { }, null);
                 yield return new WaitForSecondsRealtime(.25f);
                 SaveFrame("Practice-wide-" + count, 720);
                 var albums = canvas.GetComponentsInChildren<PracticeRecord>();

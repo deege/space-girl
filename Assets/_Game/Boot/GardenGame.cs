@@ -282,7 +282,7 @@ namespace SpaceGirl
 
         /// <summary>Offers available Practice stages in campaign order.</summary>
         private void ShowPractice() => menu.Practice(Array.FindAll(campaign, CanPractice),
-            shortArt.vinyl, sound.Preview, StartPractice, ChooseAlbum, MainMenu, unlockMessage);
+            sound.Preview, StartPractice, ChooseAlbum, MainMenu, unlockMessage);
 
         /// <summary>Starts a single-stage attempt from its authored kit on the selected difficulty.</summary>
         private void StartPractice(CampaignStage stage, PracticeDifficulty selected)
@@ -321,7 +321,7 @@ namespace SpaceGirl
                 NewRun();
             }
             else if (sceneryTour) StartRoute(stageData);
-            else menu.ChooseRecord(shortArt, Albums, album =>
+            else menu.ChooseRecord(shortArt, Albums, text["menu.campaign"], album =>
             {
                 selectedAlbum = album;
                 campaignIdentity = CampaignRunIdentity.Start(replayRequested);
@@ -348,7 +348,7 @@ namespace SpaceGirl
         /// <summary>Commits a record only on confirmation. Browsing never writes campaign progress.</summary>
         private void ChooseAlbum(Action<Heroine> ready, Action back)
         {
-            menu.ChooseRecord(shortArt, Albums, album =>
+            menu.ChooseRecord(shortArt, Albums, text["menu.practice"], album =>
             {
                 selectedAlbum = album;
                 ready(album.Heroine);

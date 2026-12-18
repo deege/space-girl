@@ -316,7 +316,7 @@ Open **Main Menu → Arcade** to play a lesson, review local results or start a 
 
 - **Flight School** uses live controls for steering, fire, bombs, Prism cycling and release, grazing and vinyl. Press Pause to skip. Replay it at any time.
 - **Records** shows stage bests and the top five one-credit campaign clears for each difficulty. Choose **Next Difficulty** to switch tables. Achievements cover the Garden, Ocean, campaign finish, 1CC and Perfect Album. Old clears still count toward achievements. Ranked scores require a verified no-retry finish.
-- **Score Attack** offers the same reached stages as Practice. Pick a stage, heroine and difficulty. Check the table before starting a single attempt.
+- **Score Attack** shows campaign unlocks on the same two-row album grid as Practice. Pick a stage, heroine and difficulty. Cancel from heroine selection to return to the same sleeve. Check the table before starting a single attempt.
 - **Boss Revue** opens all twenty encounters as individual practices. Choose a side, stage, opponent, heroine and difficulty. Everyone starts at Power 1 with three hearts.
 - **Boss Rush** opens after a campaign clear. Fight Solar Bloom, the Switchyard Warden, Baron Bellows, Madame Inkwell, the Grid Conductor, Lucky Sevens, the Reel Monster, Saturn Ascendant, Lady Sol and the Hollow Sun in order. Health, Groove and score carry across all ten fights.
 

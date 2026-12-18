@@ -21,7 +21,7 @@ namespace SpaceGirl
         private readonly Vector2[] from = new Vector2[3];
         private readonly float[] fromSize = new float[3];
         private RawImage vinyl, play, playGlyph, backGlyph;
-        private Text campaign, abilities, caption, back, difficulty;
+        private Text modeLabel, abilities, caption, back, difficulty;
         private RawImage vertical;
         private Action<PracticeDifficulty> chooseDifficulty;
         private int level;
@@ -75,13 +75,11 @@ namespace SpaceGirl
         /// <summary>Layers the disc behind the three covers and the animated preview next to Play.</summary>
         private void Build(ShortGardenArt art, Font headingFont)
         {
-            campaign = Label("Campaign", 148, 30, -521, 376);
-            campaign.text = text["menu.campaign"];
-            campaign.alignment = TextAnchor.MiddleLeft;
-            campaign.fontStyle = FontStyle.Italic;
-            campaign.resizeTextForBestFit = false;
-            GardenMenu.FitLine(campaign, 30, 148);
-            campaign.color = Gold;
+            modeLabel = Label("Record mode", 148, 30, -521, 376);
+            modeLabel.alignment = TextAnchor.MiddleLeft;
+            modeLabel.fontStyle = FontStyle.Italic;
+            modeLabel.resizeTextForBestFit = false;
+            modeLabel.color = Gold;
             var heading = Label("Record title", 550, 67, -331, 324);
             heading.rectTransform.sizeDelta = new Vector2(550, 98);
             heading.alignment = TextAnchor.MiddleLeft;
@@ -148,10 +146,11 @@ namespace SpaceGirl
         }
 
         /// <summary>Reopens the collection at the last selection without replaying an old transition.</summary>
-        internal void Open(FlightCels[] choices, Action<FlightCels> start, Action exit, Action<PracticeDifficulty> choose)
+        internal void Open(FlightCels[] choices, string mode, Action<FlightCels> start, Action exit, Action<PracticeDifficulty> choose)
         {
             chooseDifficulty = choose;
-            campaign.gameObject.SetActive(choose != null);
+            modeLabel.text = text.Upper(mode);
+            GardenMenu.FitLine(modeLabel, 30, 148);
             difficulty.gameObject.SetActive(choose != null);
             vertical.gameObject.SetActive(choose != null);
             SetDifficulty(1);

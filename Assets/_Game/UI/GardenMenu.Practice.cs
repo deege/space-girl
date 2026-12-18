@@ -14,25 +14,13 @@ namespace SpaceGirl
         private RawImage moveGlyph, selectGlyph, backGlyph;
         private const int Columns = 5;
 
-        /// <summary>Keep the reached stages in campaign order in Practice and the compact Score Attack picker.</summary>
-        private void ShowAlbums(IReadOnlyList<CampaignStage> stages, Texture2D vinyl, Action<CampaignStage> preview,
-            int focus, Action<int> select, Action back, bool grid = false)
+        /// <summary>Show up to two rows of reached albums in campaign order.</summary>
+        private void ShowAlbums(IReadOnlyList<CampaignStage> stages, Action<CampaignStage> preview,
+            int focus, Action<int> select, Action back)
         {
-            const int gap = 18;
-            int width = Mathf.Min(282, Mathf.FloorToInt((card.rect.width + gap) / stages.Count) - gap);
-            int height = width + 46;
-            int peek = width / 4;
             albumRow = new GameObject("Stage albums", typeof(RectTransform));
             albumRow.transform.SetParent(card, false);
-            if (grid) BuildPractice();
-            else
-            {
-                albumRow.transform.SetSiblingIndex(firstChoice.transform.parent.GetSiblingIndex());
-                var row = albumRow.AddComponent<LayoutElement>();
-                row.preferredWidth = card.rect.width;
-                row.preferredHeight = height + peek;
-            }
-
+            BuildPractice();
             var albums = new GardenMenuButton[stages.Count];
             for (int i = 0; i < stages.Count; i++)
             {
@@ -40,15 +28,7 @@ namespace SpaceGirl
                 var button = Instantiate(firstChoice, albumRow.transform);
                 albums[i] = button;
                 Action<bool> sample = active => preview(active ? stages[index] : null);
-                if (grid) DrawTrack(button, stages[i].practiceCover, i, stages.Count, sample);
-                else
-                {
-                    var rect = (RectTransform)button.transform;
-                    rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.zero;
-                    rect.sizeDelta = new Vector2(width, height + peek);
-                    rect.anchoredPosition = new Vector2(i * (width + gap), 0);
-                    DrawAlbum(button, stages[i].practiceCover, vinyl, width, height, peek, sample);
-                }
+                DrawTrack(button, stages[i].practiceCover, i, stages.Count, sample);
                 button.Bind(text.FromSource(stages[i].title), () => { if (Time.frameCount > menuFrame) select(index); },
                     () => { if (Time.frameCount > menuFrame) back(); });
             }
@@ -58,18 +38,15 @@ namespace SpaceGirl
                     mode = Navigation.Mode.Explicit,
                     selectOnLeft = i > 0 ? albums[i - 1] : null,
                     selectOnRight = i + 1 < albums.Length ? albums[i + 1] : null,
-                    selectOnUp = grid && i >= Columns ? albums[i - Columns] : null,
-                    selectOnDown = grid && i + Columns < albums.Length ? albums[i + Columns] : firstChoice
+                    selectOnUp = i >= Columns ? albums[i - Columns] : null,
+                    selectOnDown = i + Columns < albums.Length ? albums[i + Columns] : firstChoice
                 };
-            if (grid)
-            {
-                firstChoice.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = albums[^1] };
-                // Parent the cancel glyph after cloning so only Back receives its pointer events.
-                backGlyph.rectTransform.SetParent(firstChoice.transform, false);
-                backGlyph.rectTransform.anchorMin = backGlyph.rectTransform.anchorMax = new Vector2(0, .5f);
-                backGlyph.rectTransform.anchoredPosition = Vector2.left * 34;
-                backGlyph.raycastTarget = true;
-            }
+            firstChoice.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = albums[^1] };
+            // Parent the cancel glyph after cloning so only Back receives its pointer events.
+            backGlyph.rectTransform.SetParent(firstChoice.transform, false);
+            backGlyph.rectTransform.anchorMin = backGlyph.rectTransform.anchorMax = new Vector2(0, .5f);
+            backGlyph.rectTransform.anchoredPosition = Vector2.left * 34;
+            backGlyph.raycastTarget = true;
             LayoutRebuilder.ForceRebuildLayoutImmediate(card);
             navigation.SetSelectedGameObject(albums[focus].gameObject);
         }
@@ -213,40 +190,6 @@ namespace SpaceGirl
                 label.rectTransform.localScale = new Vector3(.87f, 1, 1);
                 Place(label.rectTransform, inset, size + 36, Mathf.FloorToInt((width - inset - 31) / .87f), 51);
             }
-        }
-
-        /// <summary>Layers the sliding vinyl behind the stage illustration and its localized title.</summary>
-        private static void DrawAlbum(GardenMenuButton button, Sprite cover, Texture2D vinyl, int width, int height,
-            int peek, Action<bool> preview)
-        {
-            int size = width - 12;
-            var disc = new GameObject("Vinyl", typeof(RectTransform)).AddComponent<RawImage>();
-            disc.texture = vinyl;
-            disc.rectTransform.SetParent(button.transform, false);
-            disc.rectTransform.anchorMin = disc.rectTransform.anchorMax = disc.rectTransform.pivot = new Vector2(.5f, 1);
-            disc.rectTransform.sizeDelta = Vector2.one * size;
-            button.gameObject.AddComponent<PracticeRecord>().Initialize(disc.rectTransform, peek, preview);
-            var sleeve = new GameObject("Sleeve", typeof(RectTransform)).AddComponent<Image>();
-            sleeve.rectTransform.SetParent(button.transform, false);
-            sleeve.rectTransform.sizeDelta = new Vector2(width, height);
-            sleeve.rectTransform.anchoredPosition = new Vector2(0, -peek * .5f);
-            button.image.color = Color.clear;
-            button.image.raycastTarget = false;
-            button.targetGraphic = sleeve;
-            var palette = button.colors;
-            palette.normalColor = new Color32(30, 80, 123, 255);
-            button.colors = palette;
-
-            if (cover) Print(sleeve.transform, cover, size, size, 0, 23);
-
-            var label = button.GetComponentInChildren<Text>();
-            label.transform.SetAsLastSibling();
-            label.rectTransform.anchorMin = label.rectTransform.anchorMax = label.rectTransform.pivot = new Vector2(.5f, 0);
-            label.rectTransform.sizeDelta = new Vector2(width - 8, 52);
-            label.rectTransform.anchoredPosition = Vector2.zero;
-            label.alignment = TextAnchor.MiddleCenter;
-            label.fontSize = width < 230 ? 18 : 23;
-            FitCaption(label);
         }
     }
 }

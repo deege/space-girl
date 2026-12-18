@@ -1,67 +1,130 @@
 using System;
 using System.Linq;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace SpaceGirl
 {
     internal sealed partial class GardenMenu
     {
         /// <inheritdoc/>
-        public void AttackStages(CampaignStage[] stages, UnityEngine.Texture2D vinyl,
+        public void AttackStages(CampaignStage[] stages, CampaignStage focus,
             Action<CampaignStage> preview, Action<CampaignStage> pick, Action back)
         {
             Show(text["practice.select"], text["challenge.attack"],
-                text[stages.Length == 0 ? "practice.locked" : "challenge.kit"], back,
+                stages.Length == 0 ? text["practice.locked"] : "", back,
                 new[] { (text["menu.back"], back) }, settings: true);
-            if (stages.Length > 0) ShowAlbums(stages, vinyl, preview, 0, i => pick(stages[i]), back);
+            if (stages.Length > 0)
+                ShowAlbums(stages, preview, Math.Max(0, Array.IndexOf(stages, focus)), i => pick(stages[i]), back);
         }
 
         /// <inheritdoc/>
         public void Board(string mode, string stage, PracticeDifficulty difficulty, ArcadeScore[] scores,
             ArcadeScore result, Action start, Action back)
         {
-            string category = text["practice." + difficulty];
-            if (stage != null) category += "   ·   " + text.FromSource(stage);
+            string category = text.Upper(text["practice." + difficulty]);
+            if (stage != null) category += "   ·   " + text.Upper(text.FromSource(stage));
             string details = result == null ? text["challenge.kit"] :
                 text[result.cleared ? "results.clear" : "results.ended"] + $"    {result.points:D6}";
-            details += "\n\n" + (scores == null ? text["records.failed"] : scores.Length == 0 ? text["challenge.empty"] :
-                string.Join("\n", scores.Select((s, i) => $"{i + 1}    {text["record." + s.heroine]}    {s.points:D6}" +
-                    (s.cleared ? "    " + text["results.clear"] : ""))));
+            if (scores == null || scores.Length == 0)
+                details += "\n\n" + text[scores == null ? "records.failed" : "challenge.empty"];
             Show(category, mode, details, back, new[]
             {
                 (text[result == null ? "challenge.start" : "challenge.restart"], start),
                 (text[result == null ? "menu.back" : "menu.arcade"], back)
             });
+            if (scores != null && scores.Length > 0)
+                ShowScoreRows(scores.Select(s => (text["record." + s.heroine] +
+                    (s.cleared ? "    " + text["results.clear"] : ""), s.points.ToString("D6"))).ToArray());
+        }
+
+        private GameObject scoreRows;
+
+        /// <summary>Align live names and values in the space between the menu title and its choices.</summary>
+        private void ShowScoreRows((string name, string value)[] rows)
+        {
+            const int width = 690, height = 39;
+            scoreRows = new GameObject("Score rows", typeof(RectTransform));
+            scoreRows.transform.SetParent(card, false);
+            scoreRows.transform.SetSiblingIndex(firstChoice.transform.parent.GetSiblingIndex());
+            var layout = scoreRows.AddComponent<LayoutElement>();
+            layout.preferredWidth = width;
+            layout.preferredHeight = rows.Length * height;
+            for (int i = 0; i < rows.Length; i++)
+            {
+                int y = i * height;
+                var line = new GameObject("Divider", typeof(Image)).GetComponent<Image>();
+                line.rectTransform.SetParent(scoreRows.transform, false);
+                Place(line.rectTransform, 0, y + height, width, 1);
+                line.color = new Color(1, 1, 1, .25f);
+                line.raycastTarget = false;
+                Column((i + 1).ToString("D2"), 0, 46, RecordCarousel.Gold);
+                Column(rows[i].name, 56, 470, RecordCarousel.White);
+                Column(rows[i].value, 536, 154, RecordCarousel.Gold, TextAnchor.MiddleRight);
+
+                /// <summary>Size one localized cell without shrinking the other columns.</summary>
+                void Column(string value, int x, int span, Color color, TextAnchor alignment = TextAnchor.MiddleLeft)
+                {
+                    var cell = new GameObject("Cell", typeof(Text)).GetComponent<Text>();
+                    cell.rectTransform.SetParent(scoreRows.transform, false);
+                    Place(cell.rectTransform, x, y + height / 2, span, height);
+                    cell.font = hint.font;
+                    cell.alignment = alignment;
+                    cell.color = color;
+                    cell.raycastTarget = false;
+                    cell.text = value;
+                    FitLine(cell, 22, span);
+                }
+            }
+            foreach (var button in buttons)
+            {
+                if (!button.gameObject.activeSelf) continue;
+                button.GetComponent<LayoutElement>().preferredWidth = 302;
+                button.SetRecord(selection);
+            }
+            LayoutRebuilder.ForceRebuildLayoutImmediate(card);
+        }
+
+        /// <summary>Remove the outgoing table before the shared card measures the next page.</summary>
+        private void HideScoreRows()
+        {
+            if (!scoreRows) return;
+            scoreRows.SetActive(false);
+            Destroy(scoreRows);
+            scoreRows = null;
         }
 
         /// <summary>Separate ranked campaign totals from stage personal bests, including older clear history.</summary>
         private void Records(CampaignClearLedger ledger, CampaignStage[] stages, Action back)
         {
             /// <summary>Return to the local record categories.</summary>
-            void Index() => Show(text["menu.arcade"], text["menu.records"], text["menu.select"], back,
+            void Index() => Show(text.Upper(text["menu.arcade"]), text["menu.records"], text["menu.select"], back,
                 new (string, Action)[]
                 {
                     (text["records.ranked"], () => Table(PracticeDifficulty.Normal, false)),
                     (text["records.best"], () => Table(PracticeDifficulty.Normal, true)),
                     (text["records.awards"], Awards),
                     (text["menu.back"], back)
-                });
+                }, settings: true);
 
             /// <summary>Keep the current category while moving between the three difficulty tables.</summary>
             void Table(PracticeDifficulty level, bool personal)
             {
                 string key = level.ToString();
                 var leaders = ledger.Leaders(key);
-                string rows = personal
-                    ? string.Join("\n", stages.Select(s => text.FromSource(s.title) + "   ·   " +
-                        (ledger.Best(s.stageId, key)?.ToString("D6") ?? "—")))
-                    : leaders.Length == 0 ? text["records.empty"] :
-                        string.Join("\n", leaders.Select((c, i) => $"{i + 1}    {text["record." + c.heroine]}    {c.totalScore:D6}"));
-                Show(text["practice." + key], text[personal ? "records.best" : "records.ranked"], rows, Index,
+                string category = text.Format("records.category", text.Upper(text["menu.records"]), text.Upper(text["practice." + key]));
+                Show(category, text[personal ? "records.best" : "records.ranked"],
+                    !personal && leaders.Length == 0 ? text["records.empty"] : "", Index,
                     new (string, Action)[]
                     {
                         (text["records.next"], () => Table((PracticeDifficulty)(((int)level + 1) % 3), personal)),
                         (text["menu.back"], Index)
                     });
+                if (personal)
+                    ShowScoreRows(stages.Select(s => (text.FromSource(s.title),
+                        ledger.Best(s.stageId, key)?.ToString("D6") ?? "—")).ToArray());
+                else if (leaders.Length > 0)
+                    ShowScoreRows(leaders.Select(c => (text["record." + c.heroine], c.totalScore.ToString("D6"))).ToArray());
             }
 
             /// <summary>Keep locked goals visible alongside earned awards.</summary>
@@ -69,9 +132,9 @@ namespace SpaceGirl
             {
                 string[] ids = { CampaignClearLedger.FirstLight, CampaignClearLedger.HighTide, CampaignClearLedger.Campaign,
                     CampaignClearLedger.OneCredit, CampaignClearLedger.Album };
-                string rows = string.Join("\n", ids.Select(id =>
-                    text[ledger.unlocked.Contains(id) ? "records.earned" : "records.locked"] + "   ·   " + text["award." + id]));
-                Show(text["menu.records"], text["records.awards"], rows, Index, new (string, Action)[] { (text["menu.back"], Index) });
+                Show(text.Upper(text["menu.records"]), text["records.awards"], "", Index, new (string, Action)[] { (text["menu.back"], Index) });
+                ShowScoreRows(ids.Select(id => (text["award." + id],
+                    text[ledger.unlocked.Contains(id) ? "records.earned" : "records.locked"])).ToArray());
             }
 
             Index();

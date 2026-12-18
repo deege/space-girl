@@ -140,19 +140,23 @@ namespace SpaceGirl.Tests
             yield return LoadBoot();
             yield return PadChoose("Arcade");
             yield return PadChoose("Records");
+            SaveFrame("Records");
             yield return PadChoose("1CC High Scores");
-            Assert.That(Label("hint").text, Does.Contain("Disco Queen").And.Contain("1023000"));
+            Assert.That(Cells(), Does.Contain("Disco Queen").And.Contain("1023000"));
             SaveFrame("Leaders");
             yield return PadChoose("Next Difficulty");
-            Assert.That(Label("hint").text, Does.Not.Contain("1023000"));
+            Assert.That(Cells(), Is.Empty);
             yield return PadChoose("Back");
             yield return PadChoose("Stage Bests");
-            Assert.That(Label("hint").text, Does.Contain("065000"));
+            Assert.That(Cells(), Does.Contain("065000"));
             SaveFrame("Bests");
             yield return PadChoose("Back");
             yield return PadChoose("Achievements");
-            Assert.That(Label("hint").text, Does.Contain("Earned   ·   Perfect Album"));
+            Assert.That(Cells().TakeLast(2), Is.EqualTo(new[] { "Perfect Album  —  Clear a stage with five vinyl", "Earned" }));
             SaveFrame("Achievements");
+
+            /// <summary>Read only visible table cells in display order.</summary>
+            string[] Cells() => canvas.GetComponentsInChildren<Text>().Where(t => t.name == "Cell").Select(t => t.text).ToArray();
         }
 
         /// <summary>Vertical navigation selects a difficulty without changing albums or adding a confirmation screen.</summary>
@@ -181,8 +185,8 @@ namespace SpaceGirl.Tests
         public IEnumerator FlightSchoolIsRepeatable()
         {
             var checkpoint = slot.Current = StageEntry.Starter.Checkpoint("chrome-canyon");
-            SaveFrame("Arcade-menu");
             yield return PadChoose("Arcade");
+            SaveFrame("Arcade-menu");
             yield return PadChoose("Flight School");
             var game = Game.GetComponent<GardenGame>();
             Assert.That(game.Ranked, Is.False);

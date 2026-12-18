@@ -13,6 +13,45 @@ namespace SpaceGirl.Tests
 {
     internal sealed partial class GardenMenuFlowTests
     {
+        /// <summary>Verify the second row, mode heading, and restored selection after backing out of Score Attack.</summary>
+        [UnityTest]
+        public IEnumerator AttackAlbumsReturnToSelectedStage()
+        {
+            var unlocks = new EasySavePracticeStore(profile);
+            foreach (var stage in Resources.FindObjectsOfTypeAll<CampaignStage>())
+                unlocks.Unlock(stage.stageId);
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            yield return PadChoose("Arcade");
+            yield return PadChoose("Score Attack");
+            var albums = canvas.GetComponentsInChildren<PracticeRecord>();
+            Assert.That(albums.Length, Is.EqualTo(10));
+            yield return Tap(true, Key.None, GamepadButton.DpadDown);
+            yield return new WaitForSecondsRealtime(.25f);
+            SaveFrame("Attack-albums");
+            Assert.That(UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject, Is.EqualTo(albums[5].gameObject));
+            yield return Tap(true, Key.None, GamepadButton.South);
+            Assert.That(Label("Record mode").text, Is.EqualTo("SCORE ATTACK"));
+            SaveFrame("Attack-heroine");
+            yield return Tap(true, Key.None, GamepadButton.East);
+            Assert.That(UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject,
+                Is.EqualTo(canvas.GetComponentsInChildren<PracticeRecord>()[5].gameObject));
+        }
+
+        /// <summary>Check that a rehearsal keeps its mode separate from the campaign.</summary>
+        [UnityTest]
+        public IEnumerator BossRevueShowsModeOnAlbum()
+        {
+            yield return PadChoose("Arcade");
+            yield return PadChoose("Boss Revue");
+            SaveFrame("Revue");
+            yield return PadChoose("Side A  /  01–05");
+            yield return PadChoose("Midnight Garden");
+            yield return PadChoose("Solar Bloom");
+            Assert.That(Label("Record mode").text, Is.EqualTo("BOSS REVUE"));
+            SaveFrame("Revue-heroine");
+        }
+
         /// <summary>Exercise both locks before an arrival, then verify a defeat and a fresh single-stage restart.</summary>
         [UnityTest, Timeout(120000)]
         public IEnumerator ScoreAttackUsesReachedStages()
@@ -31,6 +70,7 @@ namespace SpaceGirl.Tests
             yield return Choose("Arcade");
             yield return Choose("Score Attack");
             yield return Choose("Midnight Garden");
+            Assert.That(Label("Record mode").text, Is.EqualTo("SCORE ATTACK"));
             yield return Tap(false, Key.Enter, GamepadButton.South);
             yield return Choose("Start Attempt");
             var game = Game.GetComponent<GardenGame>();
@@ -107,6 +147,8 @@ namespace SpaceGirl.Tests
             yield return PadChoose("Arcade");
             SaveFrame("Arcade-unlocked");
             yield return PadChoose("Boss Rush");
+            Assert.That(Label("Record mode").text, Is.EqualTo("BOSS RUSH"));
+            SaveFrame("Rush-heroine");
             yield return Tap(true, Key.None, GamepadButton.DpadDown);
             yield return Tap(true, Key.None, GamepadButton.South);
             yield return PadChoose("Start Attempt");

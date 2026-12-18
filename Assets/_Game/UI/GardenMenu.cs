@@ -14,7 +14,7 @@ namespace SpaceGirl
         void SetSettings(IControlBindings bindings, IAudioSettings audio, IDisplaySettings display);
 
         /// <summary>Present the stage albums unlocked for Score Attack.</summary>
-        void AttackStages(CampaignStage[] stages, Texture2D vinyl, Action<CampaignStage> preview, Action<CampaignStage> pick, Action back);
+        void AttackStages(CampaignStage[] stages, CampaignStage focus, Action<CampaignStage> preview, Action<CampaignStage> pick, Action back);
 
         /// <summary>Show the selected challenge table and offer a new single attempt.</summary>
         void Board(string mode, string stage, PracticeDifficulty difficulty, ArcadeScore[] scores, ArcadeScore result, Action start, Action back);
@@ -26,12 +26,12 @@ namespace SpaceGirl
         void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action quit, string demoStage, Action arcade);
 
         /// <summary>Offers an album for each reached stage before heroine and difficulty selection.</summary>
-        void Practice(IReadOnlyList<CampaignStage> stages, Texture2D vinyl, Action<CampaignStage> preview,
+        void Practice(IReadOnlyList<CampaignStage> stages, Action<CampaignStage> preview,
             Action<CampaignStage, PracticeDifficulty> start,
             Action<Action<Heroine>, Action> choose, Action back, string message);
 
         /// <summary>Previews the albums and returns only the confirmed selection.</summary>
-        void ChooseRecord(ShortGardenArt art, FlightCels[] albums, Action<FlightCels> start, Action back, Action<PracticeDifficulty> level = null);
+        void ChooseRecord(ShortGardenArt art, FlightCels[] albums, string mode, Action<FlightCels> start, Action back, Action<PracticeDifficulty> level = null);
 
         /// <summary>Offers resume, retry, and return to title while gameplay is paused.</summary>
         void Pause(Action resume, Action retry, Action mainMenu, bool challenge);
@@ -185,18 +185,20 @@ namespace SpaceGirl
             if (rush != null) choices.Add((text["challenge.rush"], rush));
             if (ledger != null) choices.Add((text["menu.records"], () => Records(ledger, stages,
                 () => Arcade(tutorial, back, ledger, stages, attack, rush, pairs))));
-            choices.Add(("Boss Revue", pairs));
+            choices.Add((text["challenge.revue"], pairs));
             choices.Add((text["menu.back"], back));
-            Show(text["menu.campaign"], text["menu.arcade"], text[ledger == null ? "records.failed" : rush == null ? "challenge.locked" : "menu.select"], back, choices);
+            Show(text["menu.brand"], text["menu.arcade"], text[ledger == null ? "records.failed" : rush == null ? "challenge.locked" : "menu.select"], back, choices, settings: true);
         }
 
         /// <inheritdoc/>
         public void BossPairs(CampaignStage[] stages, Action back, Action<CampaignStage, bool> choose)
         {
-            Show("Boss Revue", "Select a side", text["menu.select"], back, new (string, Action)[]
+            Show(text.Upper(text["challenge.revue"]), text["revue.select"], text["menu.select"], back, new (string, Action)[]
             {
-                ("Side A  /  01–05", () => Side(0)), ("Side B  /  06–10", () => Side(5)), (text["menu.back"], back)
-            });
+                (text.Format("revue.range", text["revue.a"], "01–05"), () => Side(0)),
+                (text.Format("revue.range", text["revue.b"], "06–10"), () => Side(5)),
+                (text["menu.back"], back)
+            }, settings: true);
 
             /// <summary>Keep the six standard button slots available for gamepad navigation.</summary>
             void Side(int start)
@@ -208,10 +210,10 @@ namespace SpaceGirl
                     choices.Add((text.FromSource(stage.title), () => Pair(stage)));
                 }
                 choices.Add((text["menu.back"], Return));
-                Show("Boss Revue", start == 0 ? "Side A" : "Side B", text["menu.select"], Return, choices, settings: true);
+                Show(text.Upper(text["challenge.revue"]), start == 0 ? text["revue.a"] : text["revue.b"], text["menu.select"], Return, choices, settings: true);
 
                 /// <summary>Choose a supporting act or headliner by name.</summary>
-                void Pair(CampaignStage stage) => Show(text.FromSource(stage.title), "Boss Revue", text["menu.select"],
+                void Pair(CampaignStage stage) => Show(text.FromSource(stage.title), text["challenge.revue"], text["menu.select"],
                     () => Side(start), new (string, Action)[]
                     {
                         (text.FromSource(stage.midBossTitle), () => choose(stage, true)),
@@ -243,7 +245,7 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void Practice(IReadOnlyList<CampaignStage> stages, Texture2D vinyl, Action<CampaignStage> preview,
+        public void Practice(IReadOnlyList<CampaignStage> stages, Action<CampaignStage> preview,
             Action<CampaignStage, PracticeDifficulty> start,
             Action<Action<Heroine>, Action> choose, Action back, string message)
         {
@@ -255,7 +257,7 @@ namespace SpaceGirl
                 string help = stages.Count == 0 ? text["practice.locked"] : "";
                 Show(text.Upper(text["menu.practice"]), text["practice.title"], message == null ? help : message + "\n" + help,
                     back, new[] { (text["menu.back"], back) }, settings: true);
-                if (stages.Count > 0) ShowAlbums(stages, vinyl, preview, focus, Records, back, grid: true);
+                if (stages.Count > 0) ShowAlbums(stages, preview, focus, Records, back);
             }
 
             /// <summary>Keeps the stage fixed while changing heroine or difficulty.</summary>
@@ -366,6 +368,7 @@ namespace SpaceGirl
             IReadOnlyList<(string text, Action action)> options, bool showStats = false, bool settings = false, int focus = 0, bool main = false)
         {
             HideScorecard();
+            HideScoreRows();
             HidePractice();
             if (albumRow)
             {
@@ -422,13 +425,13 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void ChooseRecord(ShortGardenArt art, FlightCels[] albums, Action<FlightCels> start, Action back, Action<PracticeDifficulty> level = null)
+        public void ChooseRecord(ShortGardenArt art, FlightCels[] albums, string mode, Action<FlightCels> start, Action back, Action<PracticeDifficulty> level = null)
         {
             overlay.gameObject.SetActive(false);
             if (!records) records = RecordCarousel.Create(frame, art, hint.font, HeadingFont(text["record.title"]), text);
             records.SetPrompts(prompts);
             records.Fit(frame.sizeDelta.y);
-            records.Open(albums, start, back, level);
+            records.Open(albums, mode, start, back, level);
             navigation.SetSelectedGameObject(records.gameObject);
         }
 
@@ -461,13 +464,19 @@ namespace SpaceGirl
             {
                 lessonBand = new GameObject("Flight lesson", typeof(Image));
                 var background = lessonBand.GetComponent<Image>();
-                background.color = new Color32(9, 27, 55, 235);
+                background.color = RecordCarousel.Navy;
                 background.raycastTarget = false;
                 var rect = background.rectTransform;
                 rect.SetParent(hud.transform, false);
                 rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, 1);
                 rect.anchoredPosition = new Vector2(0, -62);
                 rect.sizeDelta = new Vector2(820, 64);
+                var accent = new GameObject("Lesson stripe", typeof(Image)).GetComponent<Image>();
+                accent.rectTransform.SetParent(rect, false);
+                accent.rectTransform.sizeDelta = new Vector2(6, 64);
+                accent.rectTransform.anchoredPosition = Vector2.left * 407;
+                accent.color = RecordCarousel.Gold;
+                accent.raycastTarget = false;
                 var label = new GameObject("Instruction", typeof(Text)).GetComponent<Text>();
                 label.rectTransform.SetParent(rect, false);
                 label.rectTransform.sizeDelta = new Vector2(772, 60);

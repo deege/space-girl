@@ -21,7 +21,7 @@ namespace SpaceGirl
             foreach (var stage in bossPreviews) pairs[stage.Load().campaignSlot - 1] = stage;
             menu.BossPairs(pairs, Arcade, (stage, support) =>
             {
-                menu.ChooseRecord(shortArt, Albums, album =>
+                menu.ChooseRecord(shortArt, Albums, text["challenge.revue"], album =>
                 {
                     selectedAlbum = album;
                     runKind = RunKind.BossPractice;
@@ -40,8 +40,11 @@ namespace SpaceGirl
         private string ChallengeTitle => text[Rush ? "challenge.rush" : "challenge.attack"];
 
         /// <summary>Offer only stages reached in Campaign, including the current stage-boundary save.</summary>
-        private void ShowScoreAttack() => menu.AttackStages(Array.FindAll(campaign, s => reached.Contains(s.stageId)),
-            shortArt.vinyl, sound.Preview, ChooseAttack, Arcade);
+        private void ShowScoreAttack() => AttackAlbums(null);
+
+        /// <summary>Return from the heroine carousel to the same unlocked sleeve.</summary>
+        private void AttackAlbums(CampaignStage focus) => menu.AttackStages(
+            Array.FindAll(campaign, s => reached.Contains(s.stageId)), focus, sound.Preview, ChooseAttack, Arcade);
 
         /// <summary>Keep the chosen stage fixed through kit selection and fresh attempts.</summary>
         private void ChooseAttack(CampaignStage stage)
@@ -61,11 +64,11 @@ namespace SpaceGirl
         }
 
         /// <summary>Reuse campaign album and difficulty controls before showing the selected board.</summary>
-        private void ChooseChallenge() => menu.ChooseRecord(shortArt, Albums, album =>
+        private void ChooseChallenge() => menu.ChooseRecord(shortArt, Albums, ChallengeTitle, album =>
         {
             selectedAlbum = album;
             ShowBoard(null);
-        }, Rush ? Arcade : ShowScoreAttack, level => difficulty = level);
+        }, Rush ? Arcade : () => AttackAlbums(campaign[stageIndex]), level => difficulty = level);
 
         /// <summary>Restart always discards the whole attempt, including prior boss wins.</summary>
         private void StartChallenge()
