@@ -1,141 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="240" height="200" viewBox="0 -6 120 106" stroke="#1E1431" stroke-width="4" stroke-linejoin="round">
-<title>Bass Cabinet · violet boombox with expanding cones</title>
-<g id="handle">
- <path fill="none" stroke-width="11" d="M34 33V13H87V33"/>
- <path fill="none" stroke="#5BEEEC" d="M34 28V13H87V28"/>
- <path d="M25 29L11 8"/><circle cx="11" cy="8" r="4" fill="url(#BassCab-gold)" stroke-width="3"/>
-</g>
-<g id="shell">
- <path fill="url(#BassCab-iron)" d="M13 26H106L114 36V83L105 91H14L6 82V34Z"/>
- <path fill="url(#BassCab-iron)" d="M8 34L15 25H105L112 34Z"/>
- <path d="M12 81H108" stroke="#FFA66C" stroke-width="5"/>
- <path d="M19 31H37M82 31H100" stroke="#FFF9CF" stroke-width="5"/>
- <path fill="#241337" d="M46 42H74V74H46Z"/>
- <path d="M51 68V54M60 68V48M69 68V58" stroke="#38FBE8" stroke-width="5"/>
- <path d="M46 83H74" stroke-width="5" stroke-dasharray="5 3"/>
-</g>
-<g id="leftBass"><circle cx="29" cy="60" r="19" fill="url(#BassCab-gold)"/><circle cx="29" cy="60" r="14" fill="#392762"/><circle cx="29" cy="60" r="8" fill="url(#BassCab-gold)" stroke-width="2"/><path d="M25 59L29 56" stroke="white" stroke-width="3"/></g>
-<g id="rightBass"><circle cx="91" cy="60" r="19" fill="url(#BassCab-gold)"/><circle cx="91" cy="60" r="14" fill="#392762"/><circle cx="91" cy="60" r="8" fill="url(#BassCab-gold)" stroke-width="2"/><path d="M87 59L91 56" stroke="white" stroke-width="3"/></g>
-<g id="levels"><path d="M52 47V54M60 45V48M68 47V56" stroke="#FFC547" stroke-width="5"/></g>
-<g stroke="none" id="BassCab-detail">
-<g transform="translate(29 60)">
-<g transform="rotate(0)">
-<g transform="translate(0 -15)">
-<circle cx="0" cy="0" r="1.25" fill="#43ffe6"/>
-</g>
-</g>
-<g transform="rotate(36)">
-<g transform="translate(0 -15)">
-<circle cx="0" cy="0" r="1.25" fill="#43ffe6"/>
-</g>
-</g>
-<g transform="rotate(72)">
-<g transform="translate(0 -15)">
-<circle cx="0" cy="0" r="1.25" fill="#43ffe6"/>
-</g>
-</g>
-<g transform="rotate(108)">
-<g transform="translate(0 -15)">
-<circle cx="0" cy="0" r="1.25" fill="#43ffe6"/>
-</g>
-</g>
-<g transform="rotate(144)">
-<g transform="translate(0 -15)">
-<circle cx="0" cy="0" r="1.25" fill="#43ffe6"/>
-</g>
-</g>
-<g transform="rotate(180)">
-<g transform="translate(0 -15)">
-<circle cx="0" cy="0" r="1.25" fill="#43ffe6"/>
-</g>
-</g>
-<g transform="rotate(216)">
-<g transform="translate(0 -15)">
-<circle cx="0" cy="0" r="1.25" fill="#43ffe6"/>
-</g>
-</g>
-<g transform="rotate(252)">
-<g transform="translate(0 -15)">
-<circle cx="0" cy="0" r="1.25" fill="#43ffe6"/>
-</g>
-</g>
-<g transform="rotate(288)">
-<g transform="translate(0 -15)">
-<circle cx="0" cy="0" r="1.25" fill="#43ffe6"/>
-</g>
-</g>
-<g transform="rotate(324)">
-<g transform="translate(0 -15)">
-<circle cx="0" cy="0" r="1.25" fill="#43ffe6"/>
-</g>
-</g>
-<g transform="translate(-3 -3)">
-<g transform="scale(0.51 0.51)">
-<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
-</g>
-</g>
-</g>
-<g transform="translate(91 60)">
-<g transform="rotate(0)">
-<g transform="translate(0 -15)">
-<circle cx="0" cy="0" r="1.25" fill="#43ffe6"/>
-</g>
-</g>
-<g transform="rotate(36)">
-<g transform="translate(0 -15)">
-<circle cx="0" cy="0" r="1.25" fill="#43ffe6"/>
-</g>
-</g>
-<g transform="rotate(72)">
-<g transform="translate(0 -15)">
-<circle cx="0" cy="0" r="1.25" fill="#43ffe6"/>
-</g>
-</g>
-<g transform="rotate(108)">
-<g transform="translate(0 -15)">
-<circle cx="0" cy="0" r="1.25" fill="#43ffe6"/>
-</g>
-</g>
-<g transform="rotate(144)">
-<g transform="translate(0 -15)">
-<circle cx="0" cy="0" r="1.25" fill="#43ffe6"/>
-</g>
-</g>
-<g transform="rotate(180)">
-<g transform="translate(0 -15)">
-<circle cx="0" cy="0" r="1.25" fill="#43ffe6"/>
-</g>
-</g>
-<g transform="rotate(216)">
-<g transform="translate(0 -15)">
-<circle cx="0" cy="0" r="1.25" fill="#43ffe6"/>
-</g>
-</g>
-<g transform="rotate(252)">
-<g transform="translate(0 -15)">
-<circle cx="0" cy="0" r="1.25" fill="#43ffe6"/>
-</g>
-</g>
-<g transform="rotate(288)">
-<g transform="translate(0 -15)">
-<circle cx="0" cy="0" r="1.25" fill="#43ffe6"/>
-</g>
-</g>
-<g transform="rotate(324)">
-<g transform="translate(0 -15)">
-<circle cx="0" cy="0" r="1.25" fill="#43ffe6"/>
-</g>
-</g>
-<g transform="translate(-3 -3)">
-<g transform="scale(0.51 0.51)">
-<path d="M0 -13Q1 -1 10 0Q1 1 0 13Q-1 1 -10 0Q-1 -1 0 -13" fill="#ffffed"/>
-</g>
-</g>
-</g>
-</g>
-<defs id="BassCab-inks">
-<linearGradient id="BassCab-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
-<linearGradient id="BassCab-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffed"/><stop offset="0.25" stop-color="#4ae3ee"/><stop offset="0.5" stop-color="#087994"/><stop offset="0.75" stop-color="#7deffa"/><stop offset="1" stop-color="#17558a"/></linearGradient>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="200" viewBox="-50 -50 100 100" stroke-linejoin="round" stroke-linecap="round">
+<title>BassCab</title>
+<defs>
+<linearGradient id="BassCab-amber" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#fffca0"/><stop offset="0.5" stop-color="#ffb626"/><stop offset="1.0" stop-color="#ed3254"/></linearGradient>
+<linearGradient id="BassCab-ruby" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ff9166"/><stop offset="0.5" stop-color="#ff245c"/><stop offset="1.0" stop-color="#7a116a"/></linearGradient>
+<linearGradient id="BassCab-rose" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffd3ce"/><stop offset="0.5" stop-color="#ff4899"/><stop offset="1.0" stop-color="#9220d9"/></linearGradient>
+<linearGradient id="BassCab-ice" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffffed"/><stop offset="0.5" stop-color="#26f6ff"/><stop offset="1.0" stop-color="#394ac2"/></linearGradient>
+<linearGradient id="BassCab-surf" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#d9ffbe"/><stop offset="0.5" stop-color="#26ffb0"/><stop offset="1.0" stop-color="#1661b9"/></linearGradient>
+<linearGradient id="BassCab-plum" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ff85f1"/><stop offset="0.5" stop-color="#984aff"/><stop offset="1.0" stop-color="#351674"/></linearGradient>
+<linearGradient id="BassCab-acid" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#f9ff72"/><stop offset="0.5" stop-color="#a6ff1d"/><stop offset="1.0" stop-color="#0c9e89"/></linearGradient>
+<linearGradient id="BassCab-steel" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#defcff"/><stop offset="0.5" stop-color="#6984dc"/><stop offset="1.0" stop-color="#232052"/></linearGradient>
+<linearGradient id="BassCab-night" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#65529d"/><stop offset="0.5" stop-color="#321759"/><stop offset="1.0" stop-color="#15092f"/></linearGradient>
+<linearGradient id="BassCab-cream" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#ffe3a3"/><stop offset="1.0" stop-color="#fa6d4b"/></linearGradient>
 </defs>
-<g transform="translate(60.0 47.0) scale(1.50000 1.32500)" id="BassCab-inlay" stroke="none" stroke-width="0"><g transform="translate(19 3)"><g transform="rotate(0.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(45.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(90.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(135.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(180.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(225.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(270.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(315.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><circle cx="0" cy="0" r="9" fill="#ff366d" stroke="#180c32" stroke-width="2"/><circle cx="0" cy="0" r="6" fill="#180c32"/><g transform="rotate(0.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><g transform="rotate(45.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><g transform="rotate(90.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><g transform="rotate(135.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><g transform="rotate(180.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><g transform="rotate(225.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><g transform="rotate(270.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><g transform="rotate(315.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><circle cx="0" cy="0" r="2.5" fill="#fff9d8"/></g><g transform="scale(-1 1)"><g transform="translate(19 3)"><g transform="rotate(0.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(45.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(90.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(135.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(180.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(225.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(270.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(315.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><circle cx="0" cy="0" r="9" fill="#ff366d" stroke="#180c32" stroke-width="2"/><circle cx="0" cy="0" r="6" fill="#180c32"/><g transform="rotate(0.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><g transform="rotate(45.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><g transform="rotate(90.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><g transform="rotate(135.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><g transform="rotate(180.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><g transform="rotate(225.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><g transform="rotate(270.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><g transform="rotate(315.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><circle cx="0" cy="0" r="2.5" fill="#fff9d8"/></g></g><g transform="translate(-23 -20)"><g transform="translate(0 0)"><path d="M-2 3V-3H2V3Z" fill="#42ffdf" stroke="#180c32" stroke-width="1"/></g><g transform="translate(5 0)"><path d="M-2 3V-3H2V3Z" fill="#42ffdf" stroke="#180c32" stroke-width="1"/></g><g transform="translate(10 0)"><path d="M-2 3V-3H2V3Z" fill="#42ffdf" stroke="#180c32" stroke-width="1"/></g><g transform="translate(15 0)"><path d="M-2 3V-3H2V3Z" fill="#b6ff49" stroke="#180c32" stroke-width="1"/></g><g transform="translate(20 0)"><path d="M-2 3V-3H2V3Z" fill="#b6ff49" stroke="#180c32" stroke-width="1"/></g><g transform="translate(25 0)"><path d="M-2 3V-3H2V3Z" fill="#ffd74b" stroke="#180c32" stroke-width="1"/></g><g transform="translate(30 0)"><path d="M-2 3V-3H2V3Z" fill="#ffd74b" stroke="#180c32" stroke-width="1"/></g><g transform="translate(35 0)"><path d="M-2 3V-3H2V3Z" fill="#ffd74b" stroke="#180c32" stroke-width="1"/></g><g transform="translate(40 0)"><path d="M-2 3V-3H2V3Z" fill="#ff366d" stroke="#180c32" stroke-width="1"/></g><g transform="translate(45 0)"><path d="M-2 3V-3H2V3Z" fill="#ff366d" stroke="#180c32" stroke-width="1"/></g></g><g transform="translate(-10 22) scale(0.95)"><g transform="translate(0 0)"><path d="M4 -7L-1 0L4 7H-2L-7 0L-2 -7Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.6"/></g><g transform="translate(9 0)"><path d="M4 -7L-1 0L4 7H-2L-7 0L-2 -7Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.6"/></g><g transform="translate(18 0)"><path d="M4 -7L-1 0L4 7H-2L-7 0L-2 -7Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.6"/></g></g></g>
+<defs>
+<g id="BassCab-part-0"><rect x="-15" y="-6" width="28" height="12" rx="2" fill="url(#BassCab-steel)" stroke="#160b31" stroke-width="2.5"/><rect x="-15" y="-7" width="7" height="14" rx="2" fill="url(#BassCab-ruby)" stroke="#160b31" stroke-width="2.5"/><path d="M-6 -2H10" fill="none" stroke="#fffbe1" stroke-width="1.9"/></g>
+<g id="BassCab-part-1"><rect x="-15" y="-6" width="28" height="12" rx="2" fill="url(#BassCab-steel)" stroke="#160b31" stroke-width="2.5"/><rect x="-15" y="-7" width="7" height="14" rx="2" fill="url(#BassCab-ruby)" stroke="#160b31" stroke-width="2.5"/><path d="M-6 -2H10" fill="none" stroke="#fffbe1" stroke-width="1.9"/></g>
+<g id="BassCab-part-2"><rect x="-37" y="-21" width="74" height="42" rx="7" fill="url(#BassCab-steel)" stroke="#160b31" stroke-width="2.5"/><rect x="-32" y="-15" width="64" height="28" rx="4" fill="url(#BassCab-night)" stroke="#160b31" stroke-width="2.5"/></g>
+<g id="BassCab-part-3"><ellipse cx="0" cy="0" rx="21" ry="21" fill="url(#BassCab-night)" stroke="#160b31" stroke-width="2.4"/><ellipse cx="0" cy="0" rx="18" ry="18" fill="none" stroke="url(#BassCab-ice)" stroke-width="2"/><ellipse cx="0" cy="0" rx="14" ry="14" fill="none" stroke="#ff3589" stroke-width="1"/><ellipse cx="0" cy="0" rx="10" ry="10" fill="url(#BassCab-ice)" stroke="#160b31" stroke-width="2.4"/><ellipse cx="0" cy="0" rx="3" ry="3" fill="#160b31" stroke="none" stroke-width="0"/><g transform="translate(0 0)"><path d="M-4 -18L4 -18L1 -10Z" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(120)"><path d="M-4 -18L4 -18L1 -10Z" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(240)"><path d="M-4 -18L4 -18L1 -10Z" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(-9 -9) scale(0.78 0.78)"><path d="M0 -8L1.7 -2L8 0L2 2L0 8L-2 2L-8 0L-2 -2Z" fill="#fffbe1" stroke="none" stroke-width="0"/></g></g>
+<g id="BassCab-part-4"><ellipse cx="0" cy="0" rx="21" ry="21" fill="url(#BassCab-night)" stroke="#160b31" stroke-width="2.4"/><ellipse cx="0" cy="0" rx="18" ry="18" fill="none" stroke="url(#BassCab-ruby)" stroke-width="2"/><ellipse cx="0" cy="0" rx="14" ry="14" fill="none" stroke="#ff3589" stroke-width="1"/><ellipse cx="0" cy="0" rx="10" ry="10" fill="url(#BassCab-ruby)" stroke="#160b31" stroke-width="2.4"/><ellipse cx="0" cy="0" rx="3" ry="3" fill="#160b31" stroke="none" stroke-width="0"/><g transform="translate(0 0)"><path d="M-4 -18L4 -18L1 -10Z" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(120)"><path d="M-4 -18L4 -18L1 -10Z" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(240)"><path d="M-4 -18L4 -18L1 -10Z" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(-9 -9) scale(0.78 0.78)"><path d="M0 -8L1.7 -2L8 0L2 2L0 8L-2 2L-8 0L-2 -2Z" fill="#fffbe1" stroke="none" stroke-width="0"/></g></g>
+<g id="BassCab-part-5"><g transform="translate(-23 -18)"><rect x="0" y="0" width="4" height="6" rx="1" fill="#2ee7ff" stroke="#160b31" stroke-width="0.7"/><rect x="5" y="0" width="4" height="6" rx="1" fill="#45ffdb" stroke="#160b31" stroke-width="0.7"/><rect x="10" y="0" width="4" height="6" rx="1" fill="#ffed53" stroke="#160b31" stroke-width="0.7"/><rect x="15" y="0" width="4" height="6" rx="1" fill="#ff3589" stroke="#160b31" stroke-width="0.7"/><rect x="20" y="0" width="4" height="6" rx="1" fill="#2ee7ff" stroke="#160b31" stroke-width="0.7"/><rect x="25" y="0" width="4" height="6" rx="1" fill="#45ffdb" stroke="#160b31" stroke-width="0.7"/><rect x="30" y="0" width="4" height="6" rx="1" fill="#ffed53" stroke="#160b31" stroke-width="0.7"/><rect x="35" y="0" width="4" height="6" rx="1" fill="#ff3589" stroke="#160b31" stroke-width="0.7"/><rect x="40" y="0" width="4" height="6" rx="1" fill="#2ee7ff" stroke="#160b31" stroke-width="0.7"/><rect x="45" y="0" width="4" height="6" rx="1" fill="#45ffdb" stroke="#160b31" stroke-width="0.7"/></g></g>
+<g id="BassCab-part-6"><g transform="translate(0 0)"><path d="M-14 -3Q0 1 14 -4Q5 13 -6 7Z" fill="#160b31" stroke="#160b31" stroke-width="1.6"/><path d="M-11 -1L-5 0L-6 4ZM-4 0H2L0 4ZM4 -1L11 -2L6 4Z" fill="#fffbe1" stroke="none" stroke-width="0"/><path d="M-4 6Q1 2 5 5Q1 8 -4 6" fill="#ff3589" stroke="none" stroke-width="0"/></g></g>
+<g id="BassCab-part-7"><g transform="translate(0 0)"><path d="M0 -8L1.7 -2L8 0L2 2L0 8L-2 2L-8 0L-2 -2Z" fill="#fffbe1" stroke="none" stroke-width="0"/></g></g>
+</defs>
+<g id="BassCab-f0" transform="scale(1)"><use xlink:href="#BassCab-part-0" transform="translate(-22 -14) rotate(20) scale(-1 1)"/><use xlink:href="#BassCab-part-1" transform="translate(22 -14) rotate(-20) scale(1 1)"/><use xlink:href="#BassCab-part-2"/><use xlink:href="#BassCab-part-3" transform="translate(-17 1) scale(0.73 0.73)"/><use xlink:href="#BassCab-part-4" transform="translate(17 1) scale(0.73 0.73)"/><use xlink:href="#BassCab-part-5"/><use xlink:href="#BassCab-part-6" transform="translate(0 21) rotate(1)"/><use xlink:href="#BassCab-part-7" transform="translate(-22 -8) scale(1.06 1.06)"/></g>
+<defs id="poses">
+<g id="BassCab-f1" transform="scale(1)"><use xlink:href="#BassCab-part-0" transform="translate(-22 -14) rotate(11.5) scale(-1 1)"/><use xlink:href="#BassCab-part-1" transform="translate(22 -14) rotate(-11.5) scale(1 1)"/><use xlink:href="#BassCab-part-2"/><use xlink:href="#BassCab-part-3" transform="translate(-17 1) rotate(-10) scale(0.825 0.825)"/><use xlink:href="#BassCab-part-4" transform="translate(17 1) rotate(10) scale(0.825 0.825)"/><use xlink:href="#BassCab-part-5"/><use xlink:href="#BassCab-part-6" transform="translate(0 22) rotate(0.866)"/><use xlink:href="#BassCab-part-7" transform="translate(-22 -8) rotate(7.5) scale(0.88 0.88)"/></g>
+<g id="BassCab-f2" transform="scale(1)"><use xlink:href="#BassCab-part-0" transform="translate(-22 -14) rotate(5.278) scale(-1 1)"/><use xlink:href="#BassCab-part-1" transform="translate(22 -14) rotate(-5.278) scale(1 1)"/><use xlink:href="#BassCab-part-2"/><use xlink:href="#BassCab-part-3" transform="translate(-17 1) rotate(-20) scale(0.825 0.825)"/><use xlink:href="#BassCab-part-4" transform="translate(17 1) rotate(20) scale(0.825 0.825)"/><use xlink:href="#BassCab-part-5"/><use xlink:href="#BassCab-part-6" transform="translate(0 22.732) rotate(0.5)"/><use xlink:href="#BassCab-part-7" transform="translate(-22 -8) rotate(15) scale(0.52 0.52)"/></g>
+<g id="BassCab-f3" transform="scale(1)"><use xlink:href="#BassCab-part-0" transform="translate(-22 -14) rotate(3) scale(-1 1)"/><use xlink:href="#BassCab-part-1" transform="translate(22 -14) rotate(-3) scale(1 1)"/><use xlink:href="#BassCab-part-2"/><use xlink:href="#BassCab-part-3" transform="translate(-17 1) rotate(-30) scale(0.73 0.73)"/><use xlink:href="#BassCab-part-4" transform="translate(17 1) rotate(30) scale(0.73 0.73)"/><use xlink:href="#BassCab-part-5"/><use xlink:href="#BassCab-part-6" transform="translate(0 23) rotate(0)"/><use xlink:href="#BassCab-part-7" transform="translate(-22 -8) rotate(22.5) scale(0.34 0.34)"/></g>
+<g id="BassCab-f4" transform="scale(1)"><use xlink:href="#BassCab-part-0" transform="translate(-22 -14) rotate(5.278) scale(-1 1)"/><use xlink:href="#BassCab-part-1" transform="translate(22 -14) rotate(-5.278) scale(1 1)"/><use xlink:href="#BassCab-part-2"/><use xlink:href="#BassCab-part-3" transform="translate(-17 1) rotate(-40) scale(0.635 0.635)"/><use xlink:href="#BassCab-part-4" transform="translate(17 1) rotate(40) scale(0.635 0.635)"/><use xlink:href="#BassCab-part-5"/><use xlink:href="#BassCab-part-6" transform="translate(0 22.732) rotate(-0.5)"/><use xlink:href="#BassCab-part-7" transform="translate(-22 -8) rotate(30) scale(0.52 0.52)"/></g>
+<g id="BassCab-f5" transform="scale(1)"><use xlink:href="#BassCab-part-0" transform="translate(-22 -14) rotate(11.5) scale(-1 1)"/><use xlink:href="#BassCab-part-1" transform="translate(22 -14) rotate(-11.5) scale(1 1)"/><use xlink:href="#BassCab-part-2"/><use xlink:href="#BassCab-part-3" transform="translate(-17 1) rotate(-50) scale(0.635 0.635)"/><use xlink:href="#BassCab-part-4" transform="translate(17 1) rotate(50) scale(0.635 0.635)"/><use xlink:href="#BassCab-part-5"/><use xlink:href="#BassCab-part-6" transform="translate(0 22) rotate(-0.866)"/><use xlink:href="#BassCab-part-7" transform="translate(-22 -8) rotate(37.5) scale(0.88 0.88)"/></g>
+<g id="BassCab-f6" transform="scale(1)"><use xlink:href="#BassCab-part-0" transform="translate(-22 -14) rotate(20) scale(-1 1)"/><use xlink:href="#BassCab-part-1" transform="translate(22 -14) rotate(-20) scale(1 1)"/><use xlink:href="#BassCab-part-2"/><use xlink:href="#BassCab-part-3" transform="translate(-17 1) rotate(-60) scale(0.73 0.73)"/><use xlink:href="#BassCab-part-4" transform="translate(17 1) rotate(60) scale(0.73 0.73)"/><use xlink:href="#BassCab-part-5"/><use xlink:href="#BassCab-part-6" transform="translate(0 21) rotate(-1)"/><use xlink:href="#BassCab-part-7" transform="translate(-22 -8) rotate(45) scale(1.06 1.06)"/></g>
+<g id="BassCab-f7" transform="scale(1)"><use xlink:href="#BassCab-part-0" transform="translate(-22 -14) rotate(28.5) scale(-1 1)"/><use xlink:href="#BassCab-part-1" transform="translate(22 -14) rotate(-28.5) scale(1 1)"/><use xlink:href="#BassCab-part-2"/><use xlink:href="#BassCab-part-3" transform="translate(-17 1) rotate(-70) scale(0.825 0.825)"/><use xlink:href="#BassCab-part-4" transform="translate(17 1) rotate(70) scale(0.825 0.825)"/><use xlink:href="#BassCab-part-5"/><use xlink:href="#BassCab-part-6" transform="translate(0 20) rotate(-0.866)"/><use xlink:href="#BassCab-part-7" transform="translate(-22 -8) rotate(52.5) scale(0.88 0.88)"/></g>
+<g id="BassCab-f8" transform="scale(1)"><use xlink:href="#BassCab-part-0" transform="translate(-22 -14) rotate(34.722) scale(-1 1)"/><use xlink:href="#BassCab-part-1" transform="translate(22 -14) rotate(-34.722) scale(1 1)"/><use xlink:href="#BassCab-part-2"/><use xlink:href="#BassCab-part-3" transform="translate(-17 1) rotate(-80) scale(0.825 0.825)"/><use xlink:href="#BassCab-part-4" transform="translate(17 1) rotate(80) scale(0.825 0.825)"/><use xlink:href="#BassCab-part-5"/><use xlink:href="#BassCab-part-6" transform="translate(0 19.268) rotate(-0.5)"/><use xlink:href="#BassCab-part-7" transform="translate(-22 -8) rotate(60) scale(0.52 0.52)"/></g>
+<g id="BassCab-f9" transform="scale(1)"><use xlink:href="#BassCab-part-0" transform="translate(-22 -14) rotate(37) scale(-1 1)"/><use xlink:href="#BassCab-part-1" transform="translate(22 -14) rotate(-37) scale(1 1)"/><use xlink:href="#BassCab-part-2"/><use xlink:href="#BassCab-part-3" transform="translate(-17 1) rotate(-90) scale(0.73 0.73)"/><use xlink:href="#BassCab-part-4" transform="translate(17 1) rotate(90) scale(0.73 0.73)"/><use xlink:href="#BassCab-part-5"/><use xlink:href="#BassCab-part-6" transform="translate(0 19) rotate(-0)"/><use xlink:href="#BassCab-part-7" transform="translate(-22 -8) rotate(67.5) scale(0.34 0.34)"/></g>
+<g id="BassCab-f10" transform="scale(1)"><use xlink:href="#BassCab-part-0" transform="translate(-22 -14) rotate(34.722) scale(-1 1)"/><use xlink:href="#BassCab-part-1" transform="translate(22 -14) rotate(-34.722) scale(1 1)"/><use xlink:href="#BassCab-part-2"/><use xlink:href="#BassCab-part-3" transform="translate(-17 1) rotate(-100) scale(0.635 0.635)"/><use xlink:href="#BassCab-part-4" transform="translate(17 1) rotate(100) scale(0.635 0.635)"/><use xlink:href="#BassCab-part-5"/><use xlink:href="#BassCab-part-6" transform="translate(0 19.268) rotate(0.5)"/><use xlink:href="#BassCab-part-7" transform="translate(-22 -8) rotate(75) scale(0.52 0.52)"/></g>
+<g id="BassCab-f11" transform="scale(1)"><use xlink:href="#BassCab-part-0" transform="translate(-22 -14) rotate(28.5) scale(-1 1)"/><use xlink:href="#BassCab-part-1" transform="translate(22 -14) rotate(-28.5) scale(1 1)"/><use xlink:href="#BassCab-part-2"/><use xlink:href="#BassCab-part-3" transform="translate(-17 1) rotate(-110) scale(0.635 0.635)"/><use xlink:href="#BassCab-part-4" transform="translate(17 1) rotate(110) scale(0.635 0.635)"/><use xlink:href="#BassCab-part-5"/><use xlink:href="#BassCab-part-6" transform="translate(0 20) rotate(0.866)"/><use xlink:href="#BassCab-part-7" transform="translate(-22 -8) rotate(82.5) scale(0.88 0.88)"/></g>
+</defs>
 </svg>

@@ -1,73 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="224" height="208" viewBox="-5 -2 120 108" stroke="#1F172E" stroke-width="4" stroke-linejoin="round">
-<title>Rail battery · low caterpillar chassis, copper elevation gear</title>
-<g id="bogies">
- <rect x="13" y="71" width="91" height="27" rx="13" fill="url(#RailBattery-gold)" stroke-width="6"/>
- <path d="M22 84H96" stroke="#5EE8E8" stroke-width="12" stroke-dasharray="10 6"/>
-</g>
-<g id="tread"><path d="M35 96H94" stroke-dasharray="8 6" stroke-width="5" stroke="#5CDDD4"/></g>
-<g id="barrel">
- <path fill="url(#RailBattery-iron)" d="M14 29H66V47H14Z"/><path d="M25 35H61" stroke="#FFF9CF"/>
- <path fill="url(#RailBattery-gold)" d="M5 24H23V52H5Z"/><path d="M7 32V45" stroke="#FE9946" stroke-width="6"/>
- <path fill="url(#RailBattery-gold)" d="M47 11H79L96 28V55H42V23Z"/>
- <path d="M52 17H73L82 24H49Z" stroke="none" fill="url(#RailBattery-gold)"/>
- <path d="M63 31H89L81 42H61Z" fill="url(#RailBattery-iron)"/>
-</g>
-<g id="chassis">
- <path fill="url(#RailBattery-iron)" d="M30 50H89L104 73H15Z"/><path d="M32 63H88" stroke="#FFCF4C" stroke-width="10"/>
- <path d="M35 68L43 57M52 68L60 57M69 68L77 57" stroke-width="6"/>
- <circle cx="52" cy="44" r="12" fill="url(#RailBattery-gold)"/><circle cx="52" cy="44" r="5" fill="url(#RailBattery-iron)"/>
-</g>
-<g stroke="none" id="RailBattery-detail">
-<circle cx="25" cy="68" r="2.35" fill="#ffaf35" stroke="#160e29" stroke-width="1.5"/>
-<circle cx="24.34" cy="67.2" r="0.63" fill="#ffffed"/>
-<circle cx="86" cy="67" r="2.35" fill="#ffaf35" stroke="#160e29" stroke-width="1.5"/>
-<circle cx="85.34" cy="66.2" r="0.63" fill="#ffffed"/>
-<g transform="translate(52 44)">
-<g transform="rotate(0)">
-<g transform="translate(0 -9)">
-<circle cx="0" cy="0" r="1.3" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(45)">
-<g transform="translate(0 -9)">
-<circle cx="0" cy="0" r="1.3" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(90)">
-<g transform="translate(0 -9)">
-<circle cx="0" cy="0" r="1.3" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(135)">
-<g transform="translate(0 -9)">
-<circle cx="0" cy="0" r="1.3" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(180)">
-<g transform="translate(0 -9)">
-<circle cx="0" cy="0" r="1.3" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(225)">
-<g transform="translate(0 -9)">
-<circle cx="0" cy="0" r="1.3" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(270)">
-<g transform="translate(0 -9)">
-<circle cx="0" cy="0" r="1.3" fill="#ffefc5"/>
-</g>
-</g>
-<g transform="rotate(315)">
-<g transform="translate(0 -9)">
-<circle cx="0" cy="0" r="1.3" fill="#ffefc5"/>
-</g>
-</g>
-</g>
-</g>
-<defs id="RailBattery-inks">
-<linearGradient id="RailBattery-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
-<linearGradient id="RailBattery-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffed"/><stop offset="0.25" stop-color="#4ae3ee"/><stop offset="0.5" stop-color="#087994"/><stop offset="0.75" stop-color="#7deffa"/><stop offset="1" stop-color="#17558a"/></linearGradient>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="224" height="208" viewBox="-50 -50 100 100" stroke-linejoin="round" stroke-linecap="round">
+<title>RailBattery</title>
+<defs>
+<linearGradient id="RailBattery-amber" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#fffca0"/><stop offset="0.5" stop-color="#ffb626"/><stop offset="1.0" stop-color="#ed3254"/></linearGradient>
+<linearGradient id="RailBattery-ruby" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ff9166"/><stop offset="0.5" stop-color="#ff245c"/><stop offset="1.0" stop-color="#7a116a"/></linearGradient>
+<linearGradient id="RailBattery-rose" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffd3ce"/><stop offset="0.5" stop-color="#ff4899"/><stop offset="1.0" stop-color="#9220d9"/></linearGradient>
+<linearGradient id="RailBattery-ice" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffffed"/><stop offset="0.5" stop-color="#26f6ff"/><stop offset="1.0" stop-color="#394ac2"/></linearGradient>
+<linearGradient id="RailBattery-surf" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#d9ffbe"/><stop offset="0.5" stop-color="#26ffb0"/><stop offset="1.0" stop-color="#1661b9"/></linearGradient>
+<linearGradient id="RailBattery-plum" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ff85f1"/><stop offset="0.5" stop-color="#984aff"/><stop offset="1.0" stop-color="#351674"/></linearGradient>
+<linearGradient id="RailBattery-acid" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#f9ff72"/><stop offset="0.5" stop-color="#a6ff1d"/><stop offset="1.0" stop-color="#0c9e89"/></linearGradient>
+<linearGradient id="RailBattery-steel" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#defcff"/><stop offset="0.5" stop-color="#6984dc"/><stop offset="1.0" stop-color="#232052"/></linearGradient>
+<linearGradient id="RailBattery-night" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#65529d"/><stop offset="0.5" stop-color="#321759"/><stop offset="1.0" stop-color="#15092f"/></linearGradient>
+<linearGradient id="RailBattery-cream" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#ffe3a3"/><stop offset="1.0" stop-color="#fa6d4b"/></linearGradient>
 </defs>
-<g transform="translate(55.0 52.0) scale(1.50000 1.35000)" id="RailBattery-inlay" stroke="none" stroke-width="0"><g transform="translate(3 -11)"><g transform="rotate(0.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(45.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(90.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(135.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(180.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(225.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(270.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(315.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><circle cx="0" cy="0" r="9" fill="#ff366d" stroke="#180c32" stroke-width="2"/><circle cx="0" cy="0" r="6" fill="#180c32"/><g transform="rotate(0.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><g transform="rotate(45.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><g transform="rotate(90.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><g transform="rotate(135.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><g transform="rotate(180.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><g transform="rotate(225.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><g transform="rotate(270.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><g transform="rotate(315.0)"><path d="M0 -6L1 -3" fill="none" stroke="#ff366d" stroke-width="1.4"/></g><circle cx="0" cy="0" r="2.5" fill="#fff9d8"/></g><g transform="translate(-25 17)"><g transform="translate(0 0)"><path d="M4 -7L-1 0L4 7H-2L-7 0L-2 -7Z" fill="#42ffdf" stroke="#180c32" stroke-width="1.6"/></g><g transform="translate(9 0)"><path d="M4 -7L-1 0L4 7H-2L-7 0L-2 -7Z" fill="#42ffdf" stroke="#180c32" stroke-width="1.6"/></g><g transform="translate(18 0)"><path d="M4 -7L-1 0L4 7H-2L-7 0L-2 -7Z" fill="#42ffdf" stroke="#180c32" stroke-width="1.6"/></g><g transform="translate(27 0)"><path d="M4 -7L-1 0L4 7H-2L-7 0L-2 -7Z" fill="#42ffdf" stroke="#180c32" stroke-width="1.6"/></g><g transform="translate(36 0)"><path d="M4 -7L-1 0L4 7H-2L-7 0L-2 -7Z" fill="#42ffdf" stroke="#180c32" stroke-width="1.6"/></g><g transform="translate(45 0)"><path d="M4 -7L-1 0L4 7H-2L-7 0L-2 -7Z" fill="#42ffdf" stroke="#180c32" stroke-width="1.6"/></g></g><g transform="translate(-11 3)"><g transform="translate(0 0)"><path d="M-2 3V-3H2V3Z" fill="#42ffdf" stroke="#180c32" stroke-width="1"/></g><g transform="translate(5 0)"><path d="M-2 3V-3H2V3Z" fill="#42ffdf" stroke="#180c32" stroke-width="1"/></g><g transform="translate(10 0)"><path d="M-2 3V-3H2V3Z" fill="#b6ff49" stroke="#180c32" stroke-width="1"/></g><g transform="translate(15 0)"><path d="M-2 3V-3H2V3Z" fill="#ffd74b" stroke="#180c32" stroke-width="1"/></g><g transform="translate(20 0)"><path d="M-2 3V-3H2V3Z" fill="#ff366d" stroke="#180c32" stroke-width="1"/></g></g></g>
+<defs>
+<g id="RailBattery-part-0"><rect x="-32" y="5" width="64" height="30" rx="6" fill="url(#RailBattery-steel)" stroke="#160b31" stroke-width="2.5"/><g transform="translate(26 14) rotate(-90)"><path d="M10 -10H2L-9 0L2 10H10L1 0Z" fill="url(#RailBattery-amber)" stroke="#160b31" stroke-width="1.8"/></g><g transform="translate(0 0) scale(-1 1)"><g transform="translate(26 14) rotate(-90)"><path d="M10 -10H2L-9 0L2 10H10L1 0Z" fill="url(#RailBattery-amber)" stroke="#160b31" stroke-width="1.8"/></g></g></g>
+<g id="RailBattery-part-1"><g transform="translate(0 0)"><g transform="translate(0 0)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#RailBattery-amber)" stroke="#160b31" stroke-width="1.4"/></g><g transform="translate(0 0) rotate(45)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#RailBattery-amber)" stroke="#160b31" stroke-width="1.4"/></g><g transform="translate(0 0) rotate(90)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#RailBattery-amber)" stroke="#160b31" stroke-width="1.4"/></g><g transform="translate(0 0) rotate(135)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#RailBattery-amber)" stroke="#160b31" stroke-width="1.4"/></g><g transform="translate(0 0) rotate(180)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#RailBattery-amber)" stroke="#160b31" stroke-width="1.4"/></g><g transform="translate(0 0) rotate(225)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#RailBattery-amber)" stroke="#160b31" stroke-width="1.4"/></g><g transform="translate(0 0) rotate(270)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#RailBattery-amber)" stroke="#160b31" stroke-width="1.4"/></g><g transform="translate(0 0) rotate(315)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#RailBattery-amber)" stroke="#160b31" stroke-width="1.4"/></g><ellipse cx="0" cy="0" rx="10" ry="10" fill="url(#RailBattery-amber)" stroke="#160b31" stroke-width="1.6"/><ellipse cx="0" cy="0" rx="7" ry="7" fill="url(#RailBattery-night)" stroke="#160b31" stroke-width="1.5"/><g transform="translate(0 0)"><ellipse cx="0" cy="-5" rx="1.1" ry="1.1" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(60)"><ellipse cx="0" cy="-5" rx="1.1" ry="1.1" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(120)"><ellipse cx="0" cy="-5" rx="1.1" ry="1.1" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(180)"><ellipse cx="0" cy="-5" rx="1.1" ry="1.1" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(240)"><ellipse cx="0" cy="-5" rx="1.1" ry="1.1" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(300)"><ellipse cx="0" cy="-5" rx="1.1" ry="1.1" fill="#fffbe1" stroke="none" stroke-width="0"/></g><ellipse cx="0" cy="0" rx="3" ry="3" fill="url(#RailBattery-ice)" stroke="#160b31" stroke-width="1"/></g></g>
+<g id="RailBattery-part-2"><rect x="-30" y="-9" width="53" height="18" rx="4" fill="url(#RailBattery-steel)" stroke="#160b31" stroke-width="2.5"/><rect x="4" y="-12" width="9" height="24" rx="2" fill="url(#RailBattery-amber)" stroke="#160b31" stroke-width="2.5"/><g transform="translate(-23 -4)"><rect x="0" y="0" width="4" height="6" rx="1" fill="#2ee7ff" stroke="#160b31" stroke-width="0.7"/><rect x="5" y="0" width="4" height="6" rx="1" fill="#45ffdb" stroke="#160b31" stroke-width="0.7"/><rect x="10" y="0" width="4" height="6" rx="1" fill="#ffed53" stroke="#160b31" stroke-width="0.7"/><rect x="15" y="0" width="4" height="6" rx="1" fill="#ff3589" stroke="#160b31" stroke-width="0.7"/><rect x="20" y="0" width="4" height="6" rx="1" fill="#2ee7ff" stroke="#160b31" stroke-width="0.7"/></g></g>
+<g id="RailBattery-part-3"><g transform="translate(0 0) scale(1.364 1.364)"><ellipse cx="0" cy="0" rx="11" ry="11" fill="#160b31" stroke="#160b31" stroke-width="2.4"/><ellipse cx="0" cy="0" rx="9" ry="9" fill="url(#RailBattery-ruby)" stroke="#fffbe1" stroke-width="1"/><ellipse cx="0" cy="0" rx="5" ry="5" fill="#160b31" stroke="none" stroke-width="0"/><ellipse cx="-3" cy="-4" rx="2.7" ry="2.7" fill="#fffbe1" stroke="none" stroke-width="0"/><ellipse cx="3" cy="3" rx="1.5" ry="1.5" fill="#2ee7ff" stroke="none" stroke-width="0"/><path d="M-6 4Q-3 8 2 7" fill="none" stroke="#fffbe1" stroke-width="1.1"/></g></g>
+<g id="RailBattery-part-4"><g transform="translate(0 0)"><path d="M0 -8L1.7 -2L8 0L2 2L0 8L-2 2L-8 0L-2 -2Z" fill="#fffbe1" stroke="none" stroke-width="0"/></g></g>
+</defs>
+<g id="RailBattery-f0" transform="scale(0.98)"><use xlink:href="#RailBattery-part-0"/><use xlink:href="#RailBattery-part-1" transform="translate(0 7) scale(1.36 1.36)"/><use xlink:href="#RailBattery-part-2" transform="translate(-9 -10) rotate(14)"/><use xlink:href="#RailBattery-part-3" transform="translate(12 -6) scale(1 1)"/><use xlink:href="#RailBattery-part-4" transform="translate(-33 -13) scale(0.986 0.986)"/></g>
+<defs id="poses">
+<g id="RailBattery-f1" transform="scale(0.98)"><use xlink:href="#RailBattery-part-0"/><use xlink:href="#RailBattery-part-1" transform="translate(0 7) rotate(7.5) scale(1.36 1.36)"/><use xlink:href="#RailBattery-part-2" transform="translate(-9 -8) rotate(12.124)"/><use xlink:href="#RailBattery-part-3" transform="translate(12 -6) scale(1 1)"/><use xlink:href="#RailBattery-part-4" transform="translate(-33 -13) rotate(7.5) scale(0.818 0.818)"/></g>
+<g id="RailBattery-f2" transform="scale(0.98)"><use xlink:href="#RailBattery-part-0"/><use xlink:href="#RailBattery-part-1" transform="translate(0 7) rotate(15) scale(1.36 1.36)"/><use xlink:href="#RailBattery-part-2" transform="translate(-9 -6.536) rotate(7)"/><use xlink:href="#RailBattery-part-3" transform="translate(12 -6) scale(1 1)"/><use xlink:href="#RailBattery-part-4" transform="translate(-33 -13) rotate(15) scale(0.484 0.484)"/></g>
+<g id="RailBattery-f3" transform="scale(0.98)"><use xlink:href="#RailBattery-part-0"/><use xlink:href="#RailBattery-part-1" transform="translate(0 7) rotate(22.5) scale(1.36 1.36)"/><use xlink:href="#RailBattery-part-2" transform="translate(-9 -6) rotate(0)"/><use xlink:href="#RailBattery-part-3" transform="translate(12 -6) scale(1 1)"/><use xlink:href="#RailBattery-part-4" transform="translate(-33 -13) rotate(22.5) scale(0.316 0.316)"/></g>
+<g id="RailBattery-f4" transform="scale(0.98)"><use xlink:href="#RailBattery-part-0"/><use xlink:href="#RailBattery-part-1" transform="translate(0 7) rotate(30) scale(1.36 1.36)"/><use xlink:href="#RailBattery-part-2" transform="translate(-9 -6.536) rotate(-7)"/><use xlink:href="#RailBattery-part-3" transform="translate(12 -6) scale(1 1)"/><use xlink:href="#RailBattery-part-4" transform="translate(-33 -13) rotate(30) scale(0.484 0.484)"/></g>
+<g id="RailBattery-f5" transform="scale(0.98)"><use xlink:href="#RailBattery-part-0"/><use xlink:href="#RailBattery-part-1" transform="translate(0 7) rotate(37.5) scale(1.36 1.36)"/><use xlink:href="#RailBattery-part-2" transform="translate(-9 -8) rotate(-12.124)"/><use xlink:href="#RailBattery-part-3" transform="translate(12 -6) scale(1 0.884)"/><use xlink:href="#RailBattery-part-4" transform="translate(-33 -13) rotate(37.5) scale(0.818 0.818)"/></g>
+<g id="RailBattery-f6" transform="scale(0.98)"><use xlink:href="#RailBattery-part-0"/><use xlink:href="#RailBattery-part-1" transform="translate(0 7) rotate(45) scale(1.36 1.36)"/><use xlink:href="#RailBattery-part-2" transform="translate(-9 -10) rotate(-14)"/><use xlink:href="#RailBattery-part-3" transform="translate(12 -6) scale(1 0.13)"/><use xlink:href="#RailBattery-part-4" transform="translate(-33 -13) rotate(45) scale(0.986 0.986)"/></g>
+<g id="RailBattery-f7" transform="scale(0.98)"><use xlink:href="#RailBattery-part-0"/><use xlink:href="#RailBattery-part-1" transform="translate(0 7) rotate(52.5) scale(1.36 1.36)"/><use xlink:href="#RailBattery-part-2" transform="translate(-9 -12) rotate(-12.124)"/><use xlink:href="#RailBattery-part-3" transform="translate(12 -6) scale(1 0.884)"/><use xlink:href="#RailBattery-part-4" transform="translate(-33 -13) rotate(52.5) scale(0.818 0.818)"/></g>
+<g id="RailBattery-f8" transform="scale(0.98)"><use xlink:href="#RailBattery-part-0"/><use xlink:href="#RailBattery-part-1" transform="translate(0 7) rotate(60) scale(1.36 1.36)"/><use xlink:href="#RailBattery-part-2" transform="translate(-9 -13.464) rotate(-7)"/><use xlink:href="#RailBattery-part-3" transform="translate(12 -6) scale(1 1)"/><use xlink:href="#RailBattery-part-4" transform="translate(-33 -13) rotate(60) scale(0.484 0.484)"/></g>
+<g id="RailBattery-f9" transform="scale(0.98)"><use xlink:href="#RailBattery-part-0"/><use xlink:href="#RailBattery-part-1" transform="translate(0 7) rotate(67.5) scale(1.36 1.36)"/><use xlink:href="#RailBattery-part-2" transform="translate(-9 -14) rotate(-0)"/><use xlink:href="#RailBattery-part-3" transform="translate(12 -6) scale(1 1)"/><use xlink:href="#RailBattery-part-4" transform="translate(-33 -13) rotate(67.5) scale(0.316 0.316)"/></g>
+<g id="RailBattery-f10" transform="scale(0.98)"><use xlink:href="#RailBattery-part-0"/><use xlink:href="#RailBattery-part-1" transform="translate(0 7) rotate(75) scale(1.36 1.36)"/><use xlink:href="#RailBattery-part-2" transform="translate(-9 -13.464) rotate(7)"/><use xlink:href="#RailBattery-part-3" transform="translate(12 -6) scale(1 1)"/><use xlink:href="#RailBattery-part-4" transform="translate(-33 -13) rotate(75) scale(0.484 0.484)"/></g>
+<g id="RailBattery-f11" transform="scale(0.98)"><use xlink:href="#RailBattery-part-0"/><use xlink:href="#RailBattery-part-1" transform="translate(0 7) rotate(82.5) scale(1.36 1.36)"/><use xlink:href="#RailBattery-part-2" transform="translate(-9 -12) rotate(12.124)"/><use xlink:href="#RailBattery-part-3" transform="translate(12 -6) scale(1 1)"/><use xlink:href="#RailBattery-part-4" transform="translate(-33 -13) rotate(82.5) scale(0.818 0.818)"/></g>
+</defs>
 </svg>

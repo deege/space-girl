@@ -1,66 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="240" height="200" viewBox="0 0 120 100" stroke="#241435" stroke-width="4" stroke-linejoin="round">
-<title>Scrap Claw · two articulated salvage jaws and a hydraulic ram</title>
-<g id="ram"><path fill="url(#ScrapClaw-iron)" d="M68 40H109V60H68Z"/><path d="M93 40V60"/><path fill="url(#ScrapClaw-gold)" d="M101 30H113V70H101Z"/></g>
-<g id="upperJaw">
- <path fill="url(#ScrapClaw-gold)" d="M77 36L53 10H27L8 39L30 29L40 35L45 27L58 43Z"/>
- <path fill="url(#ScrapClaw-gold)" stroke="none" d="M21 29L30 14H50L55 19H34Z"/>
- <path d="M54 17L46 26M62 25L54 34" stroke-width="5"/>
-</g>
-<g id="lowerJaw">
- <path fill="url(#ScrapClaw-gold)" d="M77 64L53 90H27L8 61L30 71L40 65L45 73L58 57Z"/>
- <path fill="url(#ScrapClaw-gold)" stroke="none" d="M21 71L30 86H50L55 81H34Z"/>
- <path d="M54 83L46 74M62 75L54 66" stroke-width="5"/>
-</g>
-<g id="pivot"><path fill="url(#ScrapClaw-gold)" d="M53 30H79L91 44V59L78 72H53L43 57V44Z"/><circle cx="66" cy="50" r="16" fill="url(#ScrapClaw-iron)"/><circle cx="61" cy="50" r="9" fill="url(#ScrapClaw-iron)" stroke-width="2"/><circle cx="58" cy="47" r="3" fill="#fff" stroke="none"/><g stroke="none" id="ScrapClaw-detail">
-<g transform="translate(66 50)">
-<g transform="rotate(0)">
-<g transform="translate(0 -19)">
-<circle cx="0" cy="0" r="1.45" fill="#ffffed"/>
-</g>
-</g>
-<g transform="rotate(45)">
-<g transform="translate(0 -19)">
-<circle cx="0" cy="0" r="1.45" fill="#ffffed"/>
-</g>
-</g>
-<g transform="rotate(90)">
-<g transform="translate(0 -19)">
-<circle cx="0" cy="0" r="1.45" fill="#ffffed"/>
-</g>
-</g>
-<g transform="rotate(135)">
-<g transform="translate(0 -19)">
-<circle cx="0" cy="0" r="1.45" fill="#ffffed"/>
-</g>
-</g>
-<g transform="rotate(180)">
-<g transform="translate(0 -19)">
-<circle cx="0" cy="0" r="1.45" fill="#ffffed"/>
-</g>
-</g>
-<g transform="rotate(225)">
-<g transform="translate(0 -19)">
-<circle cx="0" cy="0" r="1.45" fill="#ffffed"/>
-</g>
-</g>
-<g transform="rotate(270)">
-<g transform="translate(0 -19)">
-<circle cx="0" cy="0" r="1.45" fill="#ffffed"/>
-</g>
-</g>
-<g transform="rotate(315)">
-<g transform="translate(0 -19)">
-<circle cx="0" cy="0" r="1.45" fill="#ffffed"/>
-</g>
-</g>
-</g>
-<circle cx="63" cy="50" r="5" fill="#160e29"/>
-<circle cx="60" cy="48" r="2" fill="#ffffed"/>
-</g>
-</g>
-<defs id="ScrapClaw-inks">
-<linearGradient id="ScrapClaw-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffed"/><stop offset="0.25" stop-color="#4ae3ee"/><stop offset="0.5" stop-color="#087994"/><stop offset="0.75" stop-color="#7deffa"/><stop offset="1" stop-color="#17558a"/></linearGradient>
-<linearGradient id="ScrapClaw-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="200" viewBox="-50 -50 100 100" stroke-linejoin="round" stroke-linecap="round">
+<title>ScrapClaw</title>
+<defs>
+<linearGradient id="ScrapClaw-amber" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#fffca0"/><stop offset="0.5" stop-color="#ffb626"/><stop offset="1.0" stop-color="#ed3254"/></linearGradient>
+<linearGradient id="ScrapClaw-ruby" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ff9166"/><stop offset="0.5" stop-color="#ff245c"/><stop offset="1.0" stop-color="#7a116a"/></linearGradient>
+<linearGradient id="ScrapClaw-rose" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffd3ce"/><stop offset="0.5" stop-color="#ff4899"/><stop offset="1.0" stop-color="#9220d9"/></linearGradient>
+<linearGradient id="ScrapClaw-ice" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffffed"/><stop offset="0.5" stop-color="#26f6ff"/><stop offset="1.0" stop-color="#394ac2"/></linearGradient>
+<linearGradient id="ScrapClaw-surf" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#d9ffbe"/><stop offset="0.5" stop-color="#26ffb0"/><stop offset="1.0" stop-color="#1661b9"/></linearGradient>
+<linearGradient id="ScrapClaw-plum" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ff85f1"/><stop offset="0.5" stop-color="#984aff"/><stop offset="1.0" stop-color="#351674"/></linearGradient>
+<linearGradient id="ScrapClaw-acid" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#f9ff72"/><stop offset="0.5" stop-color="#a6ff1d"/><stop offset="1.0" stop-color="#0c9e89"/></linearGradient>
+<linearGradient id="ScrapClaw-steel" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#defcff"/><stop offset="0.5" stop-color="#6984dc"/><stop offset="1.0" stop-color="#232052"/></linearGradient>
+<linearGradient id="ScrapClaw-night" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#65529d"/><stop offset="0.5" stop-color="#321759"/><stop offset="1.0" stop-color="#15092f"/></linearGradient>
+<linearGradient id="ScrapClaw-cream" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#ffe3a3"/><stop offset="1.0" stop-color="#fa6d4b"/></linearGradient>
 </defs>
-<g transform="translate(60.0 50.0) scale(1.50000 1.25000)" id="ScrapClaw-inlay" stroke="none" stroke-width="0"><g transform="translate(4 1) scale(1.25)"><g transform="rotate(0.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(45.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(90.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(135.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(180.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(225.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(270.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><g transform="rotate(315.0)"><path d="M-3 -6V-12H3V-6Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.2"/></g><circle cx="0" cy="0" r="9" fill="#2acfff" stroke="#180c32" stroke-width="2"/><circle cx="0" cy="0" r="6" fill="#180c32"/><g transform="rotate(0.0)"><path d="M0 -6L1 -3" fill="none" stroke="#2acfff" stroke-width="1.4"/></g><g transform="rotate(45.0)"><path d="M0 -6L1 -3" fill="none" stroke="#2acfff" stroke-width="1.4"/></g><g transform="rotate(90.0)"><path d="M0 -6L1 -3" fill="none" stroke="#2acfff" stroke-width="1.4"/></g><g transform="rotate(135.0)"><path d="M0 -6L1 -3" fill="none" stroke="#2acfff" stroke-width="1.4"/></g><g transform="rotate(180.0)"><path d="M0 -6L1 -3" fill="none" stroke="#2acfff" stroke-width="1.4"/></g><g transform="rotate(225.0)"><path d="M0 -6L1 -3" fill="none" stroke="#2acfff" stroke-width="1.4"/></g><g transform="rotate(270.0)"><path d="M0 -6L1 -3" fill="none" stroke="#2acfff" stroke-width="1.4"/></g><g transform="rotate(315.0)"><path d="M0 -6L1 -3" fill="none" stroke="#2acfff" stroke-width="1.4"/></g><circle cx="0" cy="0" r="2.5" fill="#fff9d8"/></g><g transform="translate(-18 -18) rotate(-27) scale(0.93)"><g transform="translate(0 0)"><path d="M4 -7L-1 0L4 7H-2L-7 0L-2 -7Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.6"/></g><g transform="translate(9 0)"><path d="M4 -7L-1 0L4 7H-2L-7 0L-2 -7Z" fill="#ffd74b" stroke="#180c32" stroke-width="1.6"/></g></g><g transform="translate(22 16) rotate(-90)"><g transform="translate(0 0)"><path d="M-2 3V-3H2V3Z" fill="#42ffdf" stroke="#180c32" stroke-width="1"/></g><g transform="translate(5 0)"><path d="M-2 3V-3H2V3Z" fill="#b6ff49" stroke="#180c32" stroke-width="1"/></g><g transform="translate(10 0)"><path d="M-2 3V-3H2V3Z" fill="#ffd74b" stroke="#180c32" stroke-width="1"/></g><g transform="translate(15 0)"><path d="M-2 3V-3H2V3Z" fill="#ff366d" stroke="#180c32" stroke-width="1"/></g></g></g>
+<defs>
+<g id="ScrapClaw-part-0"><rect x="-2" y="-9" width="42" height="18" rx="5" fill="url(#ScrapClaw-steel)" stroke="#160b31" stroke-width="2.5"/><g transform="translate(31 1)"><rect x="-14" y="-8" width="28" height="16" rx="3" fill="url(#ScrapClaw-steel)" stroke="#160b31" stroke-width="2.5"/><g transform="translate(-11 -4) scale(0.97 0.97)"><rect x="0" y="0" width="4" height="6" rx="1" fill="#2ee7ff" stroke="#160b31" stroke-width="0.7"/><rect x="5" y="0" width="4" height="6" rx="1" fill="#45ffdb" stroke="#160b31" stroke-width="0.7"/><rect x="10" y="0" width="4" height="6" rx="1" fill="#ffed53" stroke="#160b31" stroke-width="0.7"/><rect x="15" y="0" width="4" height="6" rx="1" fill="#ff3589" stroke="#160b31" stroke-width="0.7"/><rect x="20" y="0" width="4" height="6" rx="1" fill="#2ee7ff" stroke="#160b31" stroke-width="0.7"/></g><ellipse cx="9" cy="-2" rx="2" ry="2" fill="url(#ScrapClaw-ice)" stroke="none" stroke-width="0"/></g></g>
+<g id="ScrapClaw-part-1"><path d="M4 -9L-22 -16L-44 -3L-43 14L-33 6L-26 10L-16 -1L3 5Z" fill="url(#ScrapClaw-amber)" stroke="#160b31" stroke-width="2.6"/><path d="M-7 -6L-22 -10L-35 -3" fill="none" stroke="#fffbe1" stroke-width="2"/><g transform="translate(-29 -5) scale(0.86 0.86)"><rect x="0" y="0" width="4" height="6" rx="1" fill="#2ee7ff" stroke="#160b31" stroke-width="0.7"/><rect x="5" y="0" width="4" height="6" rx="1" fill="#45ffdb" stroke="#160b31" stroke-width="0.7"/><rect x="10" y="0" width="4" height="6" rx="1" fill="#ffed53" stroke="#160b31" stroke-width="0.7"/><rect x="15" y="0" width="4" height="6" rx="1" fill="#ff3589" stroke="#160b31" stroke-width="0.7"/></g></g>
+<g id="ScrapClaw-part-2"><path d="M4 -9L-22 -16L-44 -3L-43 14L-33 6L-26 10L-16 -1L3 5Z" fill="url(#ScrapClaw-amber)" stroke="#160b31" stroke-width="2.6"/><path d="M-7 -6L-22 -10L-35 -3" fill="none" stroke="#fffbe1" stroke-width="2"/><g transform="translate(-29 -5) scale(0.86 0.86)"><rect x="0" y="0" width="4" height="6" rx="1" fill="#2ee7ff" stroke="#160b31" stroke-width="0.7"/><rect x="5" y="0" width="4" height="6" rx="1" fill="#45ffdb" stroke="#160b31" stroke-width="0.7"/><rect x="10" y="0" width="4" height="6" rx="1" fill="#ffed53" stroke="#160b31" stroke-width="0.7"/><rect x="15" y="0" width="4" height="6" rx="1" fill="#ff3589" stroke="#160b31" stroke-width="0.7"/></g></g>
+<g id="ScrapClaw-part-3"><g transform="translate(0 0)"><g transform="translate(0 0)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#ScrapClaw-steel)" stroke="#160b31" stroke-width="1.4"/></g><g transform="translate(0 0) rotate(45)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#ScrapClaw-steel)" stroke="#160b31" stroke-width="1.4"/></g><g transform="translate(0 0) rotate(90)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#ScrapClaw-steel)" stroke="#160b31" stroke-width="1.4"/></g><g transform="translate(0 0) rotate(135)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#ScrapClaw-steel)" stroke="#160b31" stroke-width="1.4"/></g><g transform="translate(0 0) rotate(180)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#ScrapClaw-steel)" stroke="#160b31" stroke-width="1.4"/></g><g transform="translate(0 0) rotate(225)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#ScrapClaw-steel)" stroke="#160b31" stroke-width="1.4"/></g><g transform="translate(0 0) rotate(270)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#ScrapClaw-steel)" stroke="#160b31" stroke-width="1.4"/></g><g transform="translate(0 0) rotate(315)"><rect x="-3" y="-13" width="6" height="6" rx="1" fill="url(#ScrapClaw-steel)" stroke="#160b31" stroke-width="1.4"/></g><ellipse cx="0" cy="0" rx="10" ry="10" fill="url(#ScrapClaw-steel)" stroke="#160b31" stroke-width="1.6"/><ellipse cx="0" cy="0" rx="7" ry="7" fill="url(#ScrapClaw-night)" stroke="#160b31" stroke-width="1.5"/><g transform="translate(0 0)"><ellipse cx="0" cy="-5" rx="1.1" ry="1.1" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(60)"><ellipse cx="0" cy="-5" rx="1.1" ry="1.1" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(120)"><ellipse cx="0" cy="-5" rx="1.1" ry="1.1" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(180)"><ellipse cx="0" cy="-5" rx="1.1" ry="1.1" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(240)"><ellipse cx="0" cy="-5" rx="1.1" ry="1.1" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) rotate(300)"><ellipse cx="0" cy="-5" rx="1.1" ry="1.1" fill="#fffbe1" stroke="none" stroke-width="0"/></g><ellipse cx="0" cy="0" rx="3" ry="3" fill="url(#ScrapClaw-ice)" stroke="#160b31" stroke-width="1"/></g></g>
+<g id="ScrapClaw-part-4"><g transform="translate(0 0) scale(1.182 1.182)"><ellipse cx="0" cy="0" rx="11" ry="11" fill="#160b31" stroke="#160b31" stroke-width="2.4"/><ellipse cx="0" cy="0" rx="9" ry="9" fill="url(#ScrapClaw-ice)" stroke="#fffbe1" stroke-width="1"/><ellipse cx="0" cy="0" rx="5" ry="5" fill="#160b31" stroke="none" stroke-width="0"/><ellipse cx="-3" cy="-4" rx="2.7" ry="2.7" fill="#fffbe1" stroke="none" stroke-width="0"/><ellipse cx="3" cy="3" rx="1.5" ry="1.5" fill="#2ee7ff" stroke="none" stroke-width="0"/><path d="M-6 4Q-3 8 2 7" fill="none" stroke="#fffbe1" stroke-width="1.1"/></g></g>
+<g id="ScrapClaw-part-5"><g transform="translate(0 0)"><path d="M0 -8L1.7 -2L8 0L2 2L0 8L-2 2L-8 0L-2 -2Z" fill="#fffbe1" stroke="none" stroke-width="0"/></g></g>
+</defs>
+<g id="ScrapClaw-f0" transform="scale(0.88)"><use xlink:href="#ScrapClaw-part-0"/><use xlink:href="#ScrapClaw-part-1" transform="translate(4 -9) rotate(-19) scale(1 1)"/><use xlink:href="#ScrapClaw-part-2" transform="translate(4 9) rotate(19) scale(1 -1)"/><use xlink:href="#ScrapClaw-part-3" transform="translate(7 0) scale(1.62 1.62)"/><use xlink:href="#ScrapClaw-part-4" transform="translate(7 0) scale(1 1)"/><use xlink:href="#ScrapClaw-part-5" transform="translate(13 -7) scale(1.06 1.06)"/></g>
+<defs id="poses">
+<g id="ScrapClaw-f1" transform="scale(0.88)"><use xlink:href="#ScrapClaw-part-0"/><use xlink:href="#ScrapClaw-part-1" transform="translate(4 -9) rotate(-26.5) scale(1 1)"/><use xlink:href="#ScrapClaw-part-2" transform="translate(4 9) rotate(26.5) scale(1 -1)"/><use xlink:href="#ScrapClaw-part-3" transform="translate(7 0) rotate(7.5) scale(1.62 1.62)"/><use xlink:href="#ScrapClaw-part-4" transform="translate(7 0) scale(1 1)"/><use xlink:href="#ScrapClaw-part-5" transform="translate(13 -7) rotate(7.5) scale(0.88 0.88)"/></g>
+<g id="ScrapClaw-f2" transform="scale(0.88)"><use xlink:href="#ScrapClaw-part-0"/><use xlink:href="#ScrapClaw-part-1" transform="translate(4 -9) rotate(-31.99) scale(1 1)"/><use xlink:href="#ScrapClaw-part-2" transform="translate(4 9) rotate(31.99) scale(1 -1)"/><use xlink:href="#ScrapClaw-part-3" transform="translate(7 0) rotate(15) scale(1.62 1.62)"/><use xlink:href="#ScrapClaw-part-4" transform="translate(7 0) scale(1 1)"/><use xlink:href="#ScrapClaw-part-5" transform="translate(13 -7) rotate(15) scale(0.52 0.52)"/></g>
+<g id="ScrapClaw-f3" transform="scale(0.88)"><use xlink:href="#ScrapClaw-part-0"/><use xlink:href="#ScrapClaw-part-1" transform="translate(4 -9) rotate(-34) scale(1 1)"/><use xlink:href="#ScrapClaw-part-2" transform="translate(4 9) rotate(34) scale(1 -1)"/><use xlink:href="#ScrapClaw-part-3" transform="translate(7 0) rotate(22.5) scale(1.62 1.62)"/><use xlink:href="#ScrapClaw-part-4" transform="translate(7 0) scale(1 1)"/><use xlink:href="#ScrapClaw-part-5" transform="translate(13 -7) rotate(22.5) scale(0.34 0.34)"/></g>
+<g id="ScrapClaw-f4" transform="scale(0.88)"><use xlink:href="#ScrapClaw-part-0"/><use xlink:href="#ScrapClaw-part-1" transform="translate(4 -9) rotate(-31.99) scale(1 1)"/><use xlink:href="#ScrapClaw-part-2" transform="translate(4 9) rotate(31.99) scale(1 -1)"/><use xlink:href="#ScrapClaw-part-3" transform="translate(7 0) rotate(30) scale(1.62 1.62)"/><use xlink:href="#ScrapClaw-part-4" transform="translate(7 0) scale(1 1)"/><use xlink:href="#ScrapClaw-part-5" transform="translate(13 -7) rotate(30) scale(0.52 0.52)"/></g>
+<g id="ScrapClaw-f5" transform="scale(0.88)"><use xlink:href="#ScrapClaw-part-0"/><use xlink:href="#ScrapClaw-part-1" transform="translate(4 -9) rotate(-26.5) scale(1 1)"/><use xlink:href="#ScrapClaw-part-2" transform="translate(4 9) rotate(26.5) scale(1 -1)"/><use xlink:href="#ScrapClaw-part-3" transform="translate(7 0) rotate(37.5) scale(1.62 1.62)"/><use xlink:href="#ScrapClaw-part-4" transform="translate(7 0) scale(1 0.884)"/><use xlink:href="#ScrapClaw-part-5" transform="translate(13 -7) rotate(37.5) scale(0.88 0.88)"/></g>
+<g id="ScrapClaw-f6" transform="scale(0.88)"><use xlink:href="#ScrapClaw-part-0"/><use xlink:href="#ScrapClaw-part-1" transform="translate(4 -9) rotate(-19) scale(1 1)"/><use xlink:href="#ScrapClaw-part-2" transform="translate(4 9) rotate(19) scale(1 -1)"/><use xlink:href="#ScrapClaw-part-3" transform="translate(7 0) rotate(45) scale(1.62 1.62)"/><use xlink:href="#ScrapClaw-part-4" transform="translate(7 0) scale(1 0.13)"/><use xlink:href="#ScrapClaw-part-5" transform="translate(13 -7) rotate(45) scale(1.06 1.06)"/></g>
+<g id="ScrapClaw-f7" transform="scale(0.88)"><use xlink:href="#ScrapClaw-part-0"/><use xlink:href="#ScrapClaw-part-1" transform="translate(4 -9) rotate(-11.5) scale(1 1)"/><use xlink:href="#ScrapClaw-part-2" transform="translate(4 9) rotate(11.5) scale(1 -1)"/><use xlink:href="#ScrapClaw-part-3" transform="translate(7 0) rotate(52.5) scale(1.62 1.62)"/><use xlink:href="#ScrapClaw-part-4" transform="translate(7 0) scale(1 0.884)"/><use xlink:href="#ScrapClaw-part-5" transform="translate(13 -7) rotate(52.5) scale(0.88 0.88)"/></g>
+<g id="ScrapClaw-f8" transform="scale(0.88)"><use xlink:href="#ScrapClaw-part-0"/><use xlink:href="#ScrapClaw-part-1" transform="translate(4 -9) rotate(-6.01) scale(1 1)"/><use xlink:href="#ScrapClaw-part-2" transform="translate(4 9) rotate(6.01) scale(1 -1)"/><use xlink:href="#ScrapClaw-part-3" transform="translate(7 0) rotate(60) scale(1.62 1.62)"/><use xlink:href="#ScrapClaw-part-4" transform="translate(7 0) scale(1 1)"/><use xlink:href="#ScrapClaw-part-5" transform="translate(13 -7) rotate(60) scale(0.52 0.52)"/></g>
+<g id="ScrapClaw-f9" transform="scale(0.88)"><use xlink:href="#ScrapClaw-part-0"/><use xlink:href="#ScrapClaw-part-1" transform="translate(4 -9) rotate(-4) scale(1 1)"/><use xlink:href="#ScrapClaw-part-2" transform="translate(4 9) rotate(4) scale(1 -1)"/><use xlink:href="#ScrapClaw-part-3" transform="translate(7 0) rotate(67.5) scale(1.62 1.62)"/><use xlink:href="#ScrapClaw-part-4" transform="translate(7 0) scale(1 1)"/><use xlink:href="#ScrapClaw-part-5" transform="translate(13 -7) rotate(67.5) scale(0.34 0.34)"/></g>
+<g id="ScrapClaw-f10" transform="scale(0.88)"><use xlink:href="#ScrapClaw-part-0"/><use xlink:href="#ScrapClaw-part-1" transform="translate(4 -9) rotate(-6.01) scale(1 1)"/><use xlink:href="#ScrapClaw-part-2" transform="translate(4 9) rotate(6.01) scale(1 -1)"/><use xlink:href="#ScrapClaw-part-3" transform="translate(7 0) rotate(75) scale(1.62 1.62)"/><use xlink:href="#ScrapClaw-part-4" transform="translate(7 0) scale(1 1)"/><use xlink:href="#ScrapClaw-part-5" transform="translate(13 -7) rotate(75) scale(0.52 0.52)"/></g>
+<g id="ScrapClaw-f11" transform="scale(0.88)"><use xlink:href="#ScrapClaw-part-0"/><use xlink:href="#ScrapClaw-part-1" transform="translate(4 -9) rotate(-11.5) scale(1 1)"/><use xlink:href="#ScrapClaw-part-2" transform="translate(4 9) rotate(11.5) scale(1 -1)"/><use xlink:href="#ScrapClaw-part-3" transform="translate(7 0) rotate(82.5) scale(1.62 1.62)"/><use xlink:href="#ScrapClaw-part-4" transform="translate(7 0) scale(1 1)"/><use xlink:href="#ScrapClaw-part-5" transform="translate(13 -7) rotate(82.5) scale(0.88 0.88)"/></g>
+</defs>
 </svg>

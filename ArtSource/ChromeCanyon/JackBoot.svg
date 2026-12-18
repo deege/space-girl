@@ -1,46 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="220" viewBox="0 0 100 110" stroke="#211331" stroke-width="4" stroke-linejoin="round">
-<title>Jack Boot · glitter platforms with stacked sunset soles</title>
-<g id="far">
- <path fill="url(#JackBoot-iron)" d="M62 42H87L90 77Q79 86 50 83Q44 71 62 67Z"/>
- <path fill="url(#JackBoot-jade)" stroke="none" d="M65 54H83L84 61L65 69Z"/>
- <path fill="url(#JackBoot-gold)" d="M49 80Q68 82 90 74L94 94H80L77 88L68 96H48Z"/>
- <path stroke="#FFD251" stroke-width="3" fill="none" d="M50 86Q63 87 78 81L89 80"/>
- <path stroke="none" fill="#FFF9CF" d="M70 60h3v3h-3zM80 70h3v3h-3zM63 74h3v3h-3z"/>
- <path id="heelFlash" fill="#FFF9CF" stroke="none" d="M81 51L83 60L91 62L83 64L81 73L79 64L71 62L79 60Z"/>
-</g>
-<g id="near">
- <path fill="url(#JackBoot-gold)" d="M27 44H53L51 61L57 77Q47 86 7 83Q2 72 15 68L26 65Z"/>
- <path fill="url(#JackBoot-sunset)" stroke="none" d="M48 53L46 67L51 77L34 79L41 63Z"/>
- <path fill="url(#JackBoot-gold)" stroke="none" d="M9 77Q11 71 24 70Q33 69 34 56H41Q39 74 24 75Z"/>
- <path fill="url(#JackBoot-gold)" stroke="none" d="M11 73Q13 70 24 68L29 65Q26 72 11 73Z"/>
- <path fill="url(#JackBoot-gold)" d="M6 80Q32 83 56 74L60 96H44L43 87L34 98H6Q3 89 6 80Z"/>
- <path fill="url(#JackBoot-gold)" stroke="none" d="M7 82Q33 86 54 77L55 82Q29 90 7 88ZM8 93H33L31 96H8ZM46 91H57V94H46Z"/>
- <path stroke="none" fill="#FFF9CF" d="M30 57h3v3h-3zM36 63l2 2-2 2-2-2zM43 56h3v3h-3zM46 70h3v3h-3zM27 75h3v3h-3zM12 76h3v2h-3z"/>
- <path id="toeFlash" fill="#FFF9CF" stroke="none" d="M21 60L23 69L33 71L23 73L21 82L19 73L9 71L19 69Z"/>
- <path id="ankleFlash" fill="#FFF9CF" stroke="none" d="M41 59L43 65L49 67L43 69L41 75L39 69L33 67L39 65Z"/>
-</g>
-<g id="visor">
- <path fill="url(#JackBoot-gold)" d="M14 18H74L88 34L80 56H18L10 47Z"/>
- <path fill="url(#JackBoot-gold)" d="M13 19L27 10H65L78 19Z"/>
- <path fill="#382041" d="M8 27H67V46H8Z"/><path stroke="none" fill="url(#JackBoot-gold)" d="M14 30L30 35V42H14ZM44 35L60 30V42H44Z"/>
- <path fill="#FFF9CF" d="M72 24H88V48H72Z"/><path d="M76 32H85M76 40H85" stroke-width="3"/>
-<g stroke="none" id="JackBoot-detail">
-<path d="M13 25L33 27M43 27L62 25" fill="none" stroke="#ffffed" stroke-width="2"/>
-<circle cx="19" cy="18" r="2.35" fill="#ffaf35" stroke="#160e29" stroke-width="1.5"/>
-<circle cx="18.34" cy="17.2" r="0.63" fill="#ffffed"/>
-<circle cx="32" cy="18" r="2.35" fill="#ffaf35" stroke="#160e29" stroke-width="1.5"/>
-<circle cx="31.34" cy="17.2" r="0.63" fill="#ffffed"/>
-<circle cx="45" cy="18" r="2.35" fill="#ffaf35" stroke="#160e29" stroke-width="1.5"/>
-<circle cx="44.34" cy="17.2" r="0.63" fill="#ffffed"/>
-<circle cx="58" cy="18" r="2.35" fill="#ffaf35" stroke="#160e29" stroke-width="1.5"/>
-<circle cx="57.34" cy="17.2" r="0.63" fill="#ffffed"/>
-</g>
-</g>
-<defs id="JackBoot-inks">
-<linearGradient id="JackBoot-iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffed"/><stop offset="0.25" stop-color="#4ae3ee"/><stop offset="0.5" stop-color="#087994"/><stop offset="0.75" stop-color="#7deffa"/><stop offset="1" stop-color="#17558a"/></linearGradient>
-<radialGradient id="JackBoot-jade" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fdffa2"/><stop offset="0.33" stop-color="#91df55"/><stop offset="0.67" stop-color="#14a482"/><stop offset="1" stop-color="#15384d"/></radialGradient>
-<linearGradient id="JackBoot-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
-<radialGradient id="JackBoot-sunset" cx=".34" cy=".25" r=".82"><stop offset="0" stop-color="#fff098"/><stop offset="0.33" stop-color="#ff8351"/><stop offset="0.67" stop-color="#fb374f"/><stop offset="1" stop-color="#a51547"/></radialGradient>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="220" viewBox="-50 -50 100 100" stroke-linejoin="round" stroke-linecap="round">
+<title>JackBoot</title>
+<defs>
+<linearGradient id="JackBoot-amber" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#fffca0"/><stop offset="0.5" stop-color="#ffb626"/><stop offset="1.0" stop-color="#ed3254"/></linearGradient>
+<linearGradient id="JackBoot-ruby" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ff9166"/><stop offset="0.5" stop-color="#ff245c"/><stop offset="1.0" stop-color="#7a116a"/></linearGradient>
+<linearGradient id="JackBoot-rose" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffd3ce"/><stop offset="0.5" stop-color="#ff4899"/><stop offset="1.0" stop-color="#9220d9"/></linearGradient>
+<linearGradient id="JackBoot-ice" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffffed"/><stop offset="0.5" stop-color="#26f6ff"/><stop offset="1.0" stop-color="#394ac2"/></linearGradient>
+<linearGradient id="JackBoot-surf" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#d9ffbe"/><stop offset="0.5" stop-color="#26ffb0"/><stop offset="1.0" stop-color="#1661b9"/></linearGradient>
+<linearGradient id="JackBoot-plum" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ff85f1"/><stop offset="0.5" stop-color="#984aff"/><stop offset="1.0" stop-color="#351674"/></linearGradient>
+<linearGradient id="JackBoot-acid" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#f9ff72"/><stop offset="0.5" stop-color="#a6ff1d"/><stop offset="1.0" stop-color="#0c9e89"/></linearGradient>
+<linearGradient id="JackBoot-steel" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#defcff"/><stop offset="0.5" stop-color="#6984dc"/><stop offset="1.0" stop-color="#232052"/></linearGradient>
+<linearGradient id="JackBoot-night" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#65529d"/><stop offset="0.5" stop-color="#321759"/><stop offset="1.0" stop-color="#15092f"/></linearGradient>
+<linearGradient id="JackBoot-cream" x1="0" x2=".24" y1="0" y2="1"><stop offset="0.0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#ffe3a3"/><stop offset="1.0" stop-color="#fa6d4b"/></linearGradient>
 </defs>
-<g transform="translate(50.0 55.0) scale(1.25000 1.37500)" id="JackBoot-inlay" stroke="none" stroke-width="0"><g transform="translate(-22 -14) scale(0.89)"><g transform="translate(0 0)"><path d="M-2 3V-3H2V3Z" fill="#42ffdf" stroke="#180c32" stroke-width="1"/></g><g transform="translate(5 0)"><path d="M-2 3V-3H2V3Z" fill="#42ffdf" stroke="#180c32" stroke-width="1"/></g><g transform="translate(10 0)"><path d="M-2 3V-3H2V3Z" fill="#42ffdf" stroke="#180c32" stroke-width="1"/></g><g transform="translate(15 0)"><path d="M-2 3V-3H2V3Z" fill="#b6ff49" stroke="#180c32" stroke-width="1"/></g><g transform="translate(20 0)"><path d="M-2 3V-3H2V3Z" fill="#b6ff49" stroke="#180c32" stroke-width="1"/></g><g transform="translate(25 0)"><path d="M-2 3V-3H2V3Z" fill="#b6ff49" stroke="#180c32" stroke-width="1"/></g><g transform="translate(30 0)"><path d="M-2 3V-3H2V3Z" fill="#ffd74b" stroke="#180c32" stroke-width="1"/></g><g transform="translate(35 0)"><path d="M-2 3V-3H2V3Z" fill="#ffd74b" stroke="#180c32" stroke-width="1"/></g><g transform="translate(40 0)"><path d="M-2 3V-3H2V3Z" fill="#ffd74b" stroke="#180c32" stroke-width="1"/></g><g transform="translate(45 0)"><path d="M-2 3V-3H2V3Z" fill="#ff366d" stroke="#180c32" stroke-width="1"/></g><g transform="translate(50 0)"><path d="M-2 3V-3H2V3Z" fill="#ff366d" stroke="#180c32" stroke-width="1"/></g></g><g transform="translate(-21 17)"><g transform="translate(0 0)"><path d="M4 -7L-1 0L4 7H-2L-7 0L-2 -7Z" fill="#42ffdf" stroke="#180c32" stroke-width="1.6"/></g><g transform="translate(9 0)"><path d="M4 -7L-1 0L4 7H-2L-7 0L-2 -7Z" fill="#42ffdf" stroke="#180c32" stroke-width="1.6"/></g><g transform="translate(18 0)"><path d="M4 -7L-1 0L4 7H-2L-7 0L-2 -7Z" fill="#42ffdf" stroke="#180c32" stroke-width="1.6"/></g></g><g transform="translate(20 21) scale(1.4)"><path d="M0 -7L1.8 -2L7 0L2 1.7L0 7L-2 2L-7 0L-2 -2Z" fill="#fff9d8"/></g><g transform="translate(14 0) scale(0.88)"><path d="M0 -7L6 0L0 7L-6 0Z" fill="#ff366d" stroke="#180c32" stroke-width="1.6"/><path d="M0 -5L0 0L-4 0Z" fill="#fff9d8"/><path d="M0 5V0H4Z" fill="#180c32"/></g></g>
+<defs>
+<g id="JackBoot-part-0"><path d="M-12 -16H16L19 14H4L0 8L-4 15H-24V4L-11 -2Z" fill="url(#JackBoot-ruby)" stroke="#160b31" stroke-width="2.6"/><rect x="-23" y="9" width="43" height="7" rx="2" fill="url(#JackBoot-amber)" stroke="#160b31" stroke-width="2.5"/><g transform="translate(1 -4) rotate(16) scale(0.76 0.76)"><path d="M2 -16L-12 1H-2L-7 16L13 -5H4L10 -16Z" fill="url(#JackBoot-ice)" stroke="#160b31" stroke-width="2"/><path d="M3 -12L-4 -3H1" fill="none" stroke="#fffbe1" stroke-width="1.4"/></g><g transform="translate(-14 4) scale(0.86 0.86)"><path d="M0 -8L1.7 -2L8 0L2 2L0 8L-2 2L-8 0L-2 -2Z" fill="#fffbe1" stroke="none" stroke-width="0"/></g></g>
+<g id="JackBoot-part-1"><path d="M-12 -16H16L19 14H4L0 8L-4 15H-24V4L-11 -2Z" fill="url(#JackBoot-ruby)" stroke="#160b31" stroke-width="2.6"/><rect x="-23" y="9" width="43" height="7" rx="2" fill="url(#JackBoot-amber)" stroke="#160b31" stroke-width="2.5"/><g transform="translate(1 -4) rotate(16) scale(0.76 0.76)"><path d="M2 -16L-12 1H-2L-7 16L13 -5H4L10 -16Z" fill="url(#JackBoot-ice)" stroke="#160b31" stroke-width="2"/><path d="M3 -12L-4 -3H1" fill="none" stroke="#fffbe1" stroke-width="1.4"/></g><g transform="translate(-14 4) scale(0.86 0.86)"><path d="M0 -8L1.7 -2L8 0L2 2L0 8L-2 2L-8 0L-2 -2Z" fill="#fffbe1" stroke="none" stroke-width="0"/></g></g>
+<g id="JackBoot-part-2"><rect x="-31" y="-12" width="62" height="24" rx="6" fill="url(#JackBoot-amber)" stroke="#160b31" stroke-width="2.5"/><g transform="translate(0 0) scale(1.29 1.29)"><rect x="-19" y="-10" width="38" height="20" rx="7" fill="#160b31" stroke="#160b31" stroke-width="2.5"/><g transform="translate(0 0)"><g transform="translate(8 0)"><path d="M-7 1Q1 -4 9 -6Q7 7 -4 6Z" fill="#45ffdb" stroke="#160b31" stroke-width="2.2"/><ellipse cx="-1" cy="2" rx="1.85" ry="3.5" fill="#160b31" stroke="none" stroke-width="0"/><ellipse cx="0" cy="1" rx="1.3" ry="1.3" fill="#fffbe1" stroke="none" stroke-width="0"/></g><g transform="translate(0 0) scale(-1 1)"><g transform="translate(8 0)"><path d="M-7 1Q1 -4 9 -6Q7 7 -4 6Z" fill="#45ffdb" stroke="#160b31" stroke-width="2.2"/><ellipse cx="-1" cy="2" rx="1.85" ry="3.5" fill="#160b31" stroke="none" stroke-width="0"/><ellipse cx="0" cy="1" rx="1.3" ry="1.3" fill="#fffbe1" stroke="none" stroke-width="0"/></g></g></g></g><g transform="translate(-17 -17) scale(0.95 0.95)"><rect x="0" y="0" width="4" height="6" rx="1" fill="#2ee7ff" stroke="#160b31" stroke-width="0.7"/><rect x="5" y="0" width="4" height="6" rx="1" fill="#45ffdb" stroke="#160b31" stroke-width="0.7"/><rect x="10" y="0" width="4" height="6" rx="1" fill="#ffed53" stroke="#160b31" stroke-width="0.7"/><rect x="15" y="0" width="4" height="6" rx="1" fill="#ff3589" stroke="#160b31" stroke-width="0.7"/><rect x="20" y="0" width="4" height="6" rx="1" fill="#2ee7ff" stroke="#160b31" stroke-width="0.7"/><rect x="25" y="0" width="4" height="6" rx="1" fill="#45ffdb" stroke="#160b31" stroke-width="0.7"/><rect x="30" y="0" width="4" height="6" rx="1" fill="#ffed53" stroke="#160b31" stroke-width="0.7"/><rect x="35" y="0" width="4" height="6" rx="1" fill="#ff3589" stroke="#160b31" stroke-width="0.7"/></g></g>
+</defs>
+<g id="JackBoot-f0" transform="scale(0.95)"><use xlink:href="#JackBoot-part-0" transform="translate(20 11) rotate(14) scale(0.98 0.98)"/><use xlink:href="#JackBoot-part-1" transform="translate(-12 13) rotate(-14) scale(1.12 1.12)"/><use xlink:href="#JackBoot-part-2" transform="translate(0 -18) rotate(7)"/></g>
+<defs id="poses">
+<g id="JackBoot-f1" transform="scale(0.95)"><use xlink:href="#JackBoot-part-0" transform="translate(20 16) rotate(12.124) scale(0.98 0.98)"/><use xlink:href="#JackBoot-part-1" transform="translate(-12 8) rotate(-12.124) scale(1.12 1.12)"/><use xlink:href="#JackBoot-part-2" transform="translate(0 -16) rotate(6.062)"/></g>
+<g id="JackBoot-f2" transform="scale(0.95)"><use xlink:href="#JackBoot-part-0" transform="translate(20 19.66) rotate(7) scale(0.98 0.98)"/><use xlink:href="#JackBoot-part-1" transform="translate(-12 4.34) rotate(-7) scale(1.12 1.12)"/><use xlink:href="#JackBoot-part-2" transform="translate(0 -14.536) rotate(3.5)"/></g>
+<g id="JackBoot-f3" transform="scale(0.95)"><use xlink:href="#JackBoot-part-0" transform="translate(20 21) rotate(0) scale(0.98 0.98)"/><use xlink:href="#JackBoot-part-1" transform="translate(-12 3) rotate(-0) scale(1.12 1.12)"/><use xlink:href="#JackBoot-part-2" transform="translate(0 -14) rotate(0)"/></g>
+<g id="JackBoot-f4" transform="scale(0.95)"><use xlink:href="#JackBoot-part-0" transform="translate(20 19.66) rotate(-7) scale(0.98 0.98)"/><use xlink:href="#JackBoot-part-1" transform="translate(-12 4.34) rotate(7) scale(1.12 1.12)"/><use xlink:href="#JackBoot-part-2" transform="translate(0 -14.536) rotate(-3.5)"/></g>
+<g id="JackBoot-f5" transform="scale(0.95)"><use xlink:href="#JackBoot-part-0" transform="translate(20 16) rotate(-12.124) scale(0.98 0.98)"/><use xlink:href="#JackBoot-part-1" transform="translate(-12 8) rotate(12.124) scale(1.12 1.12)"/><use xlink:href="#JackBoot-part-2" transform="translate(0 -16) rotate(-6.062)"/></g>
+<g id="JackBoot-f6" transform="scale(0.95)"><use xlink:href="#JackBoot-part-0" transform="translate(20 11) rotate(-14) scale(0.98 0.98)"/><use xlink:href="#JackBoot-part-1" transform="translate(-12 13) rotate(14) scale(1.12 1.12)"/><use xlink:href="#JackBoot-part-2" transform="translate(0 -18) rotate(-7)"/></g>
+<g id="JackBoot-f7" transform="scale(0.95)"><use xlink:href="#JackBoot-part-0" transform="translate(20 6) rotate(-12.124) scale(0.98 0.98)"/><use xlink:href="#JackBoot-part-1" transform="translate(-12 18) rotate(12.124) scale(1.12 1.12)"/><use xlink:href="#JackBoot-part-2" transform="translate(0 -20) rotate(-6.062)"/></g>
+<g id="JackBoot-f8" transform="scale(0.95)"><use xlink:href="#JackBoot-part-0" transform="translate(20 2.34) rotate(-7) scale(0.98 0.98)"/><use xlink:href="#JackBoot-part-1" transform="translate(-12 21.66) rotate(7) scale(1.12 1.12)"/><use xlink:href="#JackBoot-part-2" transform="translate(0 -21.464) rotate(-3.5)"/></g>
+<g id="JackBoot-f9" transform="scale(0.95)"><use xlink:href="#JackBoot-part-0" transform="translate(20 1) rotate(-0) scale(0.98 0.98)"/><use xlink:href="#JackBoot-part-1" transform="translate(-12 23) rotate(0) scale(1.12 1.12)"/><use xlink:href="#JackBoot-part-2" transform="translate(0 -22) rotate(-0)"/></g>
+<g id="JackBoot-f10" transform="scale(0.95)"><use xlink:href="#JackBoot-part-0" transform="translate(20 2.34) rotate(7) scale(0.98 0.98)"/><use xlink:href="#JackBoot-part-1" transform="translate(-12 21.66) rotate(-7) scale(1.12 1.12)"/><use xlink:href="#JackBoot-part-2" transform="translate(0 -21.464) rotate(3.5)"/></g>
+<g id="JackBoot-f11" transform="scale(0.95)"><use xlink:href="#JackBoot-part-0" transform="translate(20 6) rotate(12.124) scale(0.98 0.98)"/><use xlink:href="#JackBoot-part-1" transform="translate(-12 18) rotate(-12.124) scale(1.12 1.12)"/><use xlink:href="#JackBoot-part-2" transform="translate(0 -20) rotate(6.062)"/></g>
+</defs>
 </svg>
