@@ -246,6 +246,56 @@ namespace SpaceGirl.Tests
             Assert.That(beam.Touches(beam.Path[1].A, 8), Is.False);
         }
 
+        /// <summary>Check both scripted waves and patrols, including enemies drawn from articulated strips.</summary>
+        [Test]
+        public void EveryCampaignEnemyHasStageArt()
+        {
+            foreach (var stage in Campaign())
+            {
+                var data = stage.Load();
+                var art = stage.scenery;
+                string id = stage.stageId;
+                var patrols = (data.patrols ?? System.Array.Empty<GardenPatrol>()).SelectMany(p => p.Members());
+                var roster = data.waves.Concat(patrols).Where(w => !w.boss && !w.midBoss)
+                    .Select(w => w.enemy).Distinct();
+                var metadata = art.enemyRows ?? System.Array.Empty<StageArt.EnemyPoseRow>();
+                var animated = metadata.Select(row => row.enemy).ToList();
+                if (id == "chrome-canyon")
+                    animated.AddRange(new[] { GardenPatrol.Enemy, "ScrapClaw", "JackBoot", "BassCab",
+                        "BoilerTrain", "RailBattery", "ArcCoil", "SpikePress" });
+
+                int shots = animated.Count;
+                if (id == "midnight-garden")
+                    animated.AddRange(new[] { "VelvetSnaptrap", "EchoBud", "ThornCrown" });
+                // The Snaptrap has separate resting and striking cycles.
+                int rows = animated.Count + (id == "midnight-garden" ? 1 : 0);
+                Assert.That(art.enemyPoses.height * 12, Is.EqualTo(art.enemyPoses.width * rows), id);
+                Assert.That(metadata.All(row => row.period > 0), Is.True, id);
+                if (id == "sun-factory") Assert.That(art.solarLight, Is.Not.Null, id);
+                else Assert.That(art.prismShots.width, Is.EqualTo(art.prismShots.height * shots), id);
+
+                if (id == "midnight-garden")
+                {
+                    Assert.That(art.gardenParts.width, Is.EqualTo(10 * art.gardenParts.height), id);
+                    animated.AddRange(new[] { "RibbonWorm", "FlarePod" });
+                }
+                if (id == "chrome-canyon")
+                {
+                    Assert.That(art.canyonParts.width, Is.EqualTo(10 * art.canyonParts.height), id);
+                    Assert.That(art.generators.width, Is.EqualTo(5 * art.generators.height), id);
+                    animated.AddRange(new[] { "ChainWorm", "ForgePod", "Generator" });
+                }
+                if (id == "sky-ocean")
+                {
+                    Assert.That(art.generators.width, Is.EqualTo(8 * art.generators.height), id);
+                    animated.AddRange(new[] { "VoltUrchin", "JetSquid" });
+                }
+                Assert.That(animated, Is.EquivalentTo(roster), id);
+                Assert.That(art.bossParts.width, Is.EqualTo(5 * art.bossParts.height), id);
+                Assert.That(art.bossFaces, Is.Not.Null, id);
+            }
+        }
+
         /// <summary>Keep the thirty flight cycles and signature projectiles in step with the actual chart.</summary>
         [Test]
         public void PrismRosterHasPlayablePosesAndWeapons()
