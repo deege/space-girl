@@ -48,13 +48,27 @@ def chase(name, dx, dy):
     return pose
 
 
+def equalizer(pose):
+    """Run the LED ramp across the individual meter columns as the machine moves."""
+    def animate(layers, t):
+        pose(layers, t)
+        for led in layers.findall(".//{*}g[{*}path]"):
+            if led[0].get("class") != "equalizer":
+                continue
+            x, y = map(float, led.get("transform")[10:-1].split())
+            if -y > 8 + 6 * sin(2*t + x*.44):
+                led.set("opacity", ".22")
+    return animate
+
+
 if __name__ == "__main__":
-    bake([("MetroCar", turn("collector", 41, 22, 12)), ("TaxiCab", wheels(19, 60, 52)),
+    rows = [("MetroCar", turn("collector", 41, 22, 12)), ("TaxiCab", wheels(19, 60, 52)),
           ("TicketMeter", turn("needle", 40, 27, 55)), ("SignalBot", chase("light", 0, 18)),
           ("RoadCone", turn("cone", 40, 56, 9)), ("PowerPlug", turn("cord", 50, 35, 13)),
           ("BoomBox", speakers), ("MixTape", wheels(25, 55, 33, ("left", "right"))),
           ("RollerSkate", wheels(22, 55, 57)), ("NeonArrow", chase("chase", -15, 0)),
           ("MirrorBall", pulse("glint", 60, 17, .24)), ("VinylWheel", turn("grooves", 40, 36)),
           ("BroadcastBot", turn("aerial", 39, 24, 8)), ("DiscoStar", turn("star", 40, 36, 10)),
-          ("PinwheelFan", turn("rotor", 40, 36))],
+          ("PinwheelFan", turn("rotor", 40, 36))]
+    bake([(name, equalizer(pose)) for name, pose in rows],
          SOURCE, SOURCE.parents[1] / "Assets/_Game/Levels/ElectricCity/Art")

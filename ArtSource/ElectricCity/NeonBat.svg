@@ -22,4 +22,5 @@
 <defs id="NeonBat-inks">
 <linearGradient id="NeonBat-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffefc5"/><stop offset="0.25" stop-color="#ffb22d"/><stop offset="0.5" stop-color="#e95818"/><stop offset="0.75" stop-color="#ffda58"/><stop offset="1" stop-color="#b53c1b"/></linearGradient>
 </defs>
+<g transform="translate(48.0 48.0) scale(1.20000 1.20000)" id="NeonBat-inlay" stroke="none" stroke-width="0"><g transform="translate(21 -5) rotate(37)"><path d="M-1 -14L-10 2H-2L-6 14L10 -3H2L7 -14Z" fill="#ffd74b" stroke="#180c32" stroke-width="2"/><path d="M0 -10L-5 -1H0" fill="none" stroke="#fff9d8" stroke-width="1.6"/></g><g transform="scale(-1 1)"><g transform="translate(21 -5) rotate(37)"><path d="M-1 -14L-10 2H-2L-6 14L10 -3H2L7 -14Z" fill="#ffd74b" stroke="#180c32" stroke-width="2"/><path d="M0 -10L-5 -1H0" fill="none" stroke="#fff9d8" stroke-width="1.6"/></g></g><g transform="translate(0 9)"><path d="M0 -7L6 0L0 7L-6 0Z" fill="#42ffdf" stroke="#180c32" stroke-width="1.6"/><path d="M0 -5L0 0L-4 0Z" fill="#fff9d8"/><path d="M0 5V0H4Z" fill="#180c32"/></g></g>
 </svg>
