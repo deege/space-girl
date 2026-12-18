@@ -11,7 +11,7 @@ namespace SpaceGirl
         private readonly Sprite[] discoParts = new Sprite[5];
         private static readonly Color[] Lamps =
         {
-            new Color32(39, 241, 255, 255), new Color32(255, 91, 196, 255), new Color32(255, 182, 65, 255)
+            new Color32(39, 241, 255, 255), new Color32(255, 91, 196, 255), new Color32(152, 113, 255, 255)
         };
 
         private const int MirrorFrames = 24;

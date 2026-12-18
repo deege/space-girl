@@ -1,44 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 400 400" stroke-linecap="round" stroke-linejoin="round">
 <defs>
-<path id="star" d="M0-17Q1-2 12 0Q1 2 0 17Q-1 2-12 0Q-1-2 0-17Z" fill="#fff2c8"/>
+<path id="star" d="M0-17Q1-2 12 0Q1 2 0 17Q-1 2-12 0Q-1-2 0-17Z" fill="#ffffff"/>
 <g id="cloud">
- <path d="M-20 0Q-14-49 30-38C32-113 135-119 132-55C130-9 63-18 85-56Q101-70 113-47Q117-76 91-76C60-76 59-34 83-23Q112-14 137-40Q170-66 189-25Q234-40 265 16L-24 40Z" fill="#ffe2bc" stroke="#302159" stroke-width="5"/>
- <path d="M-14 0Q8-35 41-24Q35-66 65-78Q38-45 79-18Q125-2 150-28Q165-43 182-12Q207-25 254 23L0 34Z" fill="#f77197"/>
+ <path d="M-20 0Q-14-49 30-38C32-113 135-119 132-55C130-9 63-18 85-56Q101-70 113-47Q117-76 91-76C60-76 59-34 83-23Q112-14 137-40Q170-66 189-25Q234-40 265 16L-24 40Z" fill="#ffffff" stroke="#302159" stroke-width="5"/>
+ <path d="M-14 0Q8-35 41-24Q35-66 65-78Q38-45 79-18Q125-2 150-28Q165-43 182-12Q207-25 254 23L0 34Z" fill="#96dfdc"/>
 </g>
 <g id="fin" stroke="#271952" stroke-width="5">
- <path d="M-6-47C-79-41-113 17-173-29C-137 42-68 83-3 48Z" fill="#7b66d9"/>
- <path d="M-4-39Q-54-39-74-15Q-115 6-150-11Q-97 27-59 4Q-40-10-4-6Z" fill="#fff5cc"/>
+ <path d="M-6-47C-79-41-113 17-173-29C-137 42-68 83-3 48Z" fill="#5e32b9"/>
+ <path d="M-4-39Q-54-39-74-15Q-115 6-150-11Q-97 27-59 4Q-40-10-4-6Z" fill="#ffffff"/>
  <path d="M-10 13Q-36-1-76 17Q-87 22-119 16Q-74 52-12 32Z" fill="#5ee2dd"/>
- <path d="M-9 37Q-57 51-76 41Q-52 60-4 48" fill="#f679a7"/>
+ <path d="M-9 37Q-57 51-76 41Q-52 60-4 48" fill="#ff6047"/>
 </g>
 </defs>
-<rect width="400" height="400" fill="#302161"/>
-<path fill="#6754b0" d="M0 9Q43 92 195 51T400 86V400H0Z"/>
-<path fill="#ed599a" d="M0 72Q52 132 191 78T400 117V400H0Z"/>
-<circle cx="208" cy="184" r="147" fill="#ff9959" stroke="#302161" stroke-width="5"/>
-<circle cx="208" cy="184" r="130" fill="#ffce76" stroke="#302161" stroke-width="4"/>
-<circle cx="208" cy="184" r="112" fill="#fff2ce"/>
+<rect width="400" height="400" fill="#136794"/>
+<path fill="#136794" d="M0 9Q43 92 195 51T400 86V400H0Z"/>
+<path fill="#52aece" d="M0 72Q52 132 191 78T400 117V400H0Z"/>
+<circle cx="208" cy="184" r="147" fill="#ff6047" stroke="#136794" stroke-width="5"/>
+<circle cx="208" cy="184" r="130" fill="#ff9264" stroke="#136794" stroke-width="4"/>
+<circle cx="208" cy="184" r="112" fill="#ffffff"/>
 <use xlink:href="#cloud" transform="translate(-38 159) scale(.75)"/>
 <use xlink:href="#cloud" transform="translate(429 132) scale(-.76 .74)"/>
-<path d="M0 200Q86 166 146 220Q260 283 400 142V400H0Z" fill="#b892de" stroke="#332064" stroke-width="5"/>
+<path d="M0 200Q86 166 146 220Q260 283 400 142V400H0Z" fill="#52aece" stroke="#332064" stroke-width="5"/>
 <use xlink:href="#cloud" transform="translate(-25 277) scale(.85)"/>
 <use xlink:href="#cloud" transform="translate(394 319) scale(-1.3 1.13)"/>
-<path fill="#5240ae" d="M0 264Q122 221 208 301T400 275V400H0Z"/>
+<path fill="#136794" d="M0 264Q122 221 208 301T400 275V400H0Z"/>
 <g transform="translate(204 173) rotate(-23)">
  <path d="M2 27C-65 157 99 108 112 185C138 119-28 123 15 38Z" fill="#51e3dc" stroke="#261856" stroke-width="5"/>
  <use xlink:href="#fin"/><use xlink:href="#fin" transform="scale(-1 1)"/>
- <path d="M-18-37Q-32-51-22-67Q-23-44-3-46Q24-48 23-68Q35-50 18-34Q39-3 0 66Q-39 1-18-37Z" fill="#3a2a82" stroke="#241451" stroke-width="5"/>
- <path d="M0-24L13-4L0 20L-13-4Z" fill="#fff5cc"/>
- <path d="M0-14L6-4L0 6L-6-4Z" fill="#ff7892"/>
- <g fill="#71f4d5"><circle cx="33" cy="-27" r="3"/><circle cx="-33" cy="-27" r="3"/>
+ <path d="M-18-37Q-32-51-22-67Q-23-44-3-46Q24-48 23-68Q35-50 18-34Q39-3 0 66Q-39 1-18-37Z" fill="#136794" stroke="#241451" stroke-width="5"/>
+ <path d="M0-24L13-4L0 20L-13-4Z" fill="#ffffff"/>
+ <path d="M0-14L6-4L0 6L-6-4Z" fill="#96dfdc"/>
+ <g fill="#96dfdc"><circle cx="33" cy="-27" r="3"/><circle cx="-33" cy="-27" r="3"/>
 <circle cx="45" cy="-22" r="3"/><circle cx="-45" cy="-22" r="3"/>
 <circle cx="57" cy="-17" r="3"/><circle cx="-57" cy="-17" r="3"/>
 <circle cx="69" cy="-12" r="3"/><circle cx="-69" cy="-12" r="3"/></g>
 </g>
 <use xlink:href="#cloud" transform="translate(-32 358) scale(1.17 1.03)"/>
 <use xlink:href="#cloud" transform="translate(402 386) scale(-.81 .77)"/>
-<path d="M0 340Q56 297 151 349T402 341V400H0Z" fill="#6c61c4" stroke="#2b1e60" stroke-width="6"/>
-<path d="M0 371Q64 325 140 370T410 365V420H0Z" fill="#33205d" stroke="#fff2cb" stroke-width="5"/>
+<path d="M0 340Q56 297 151 349T402 341V400H0Z" fill="#52aece" stroke="#2b1e60" stroke-width="6"/>
+<path d="M0 371Q64 325 140 370T410 365V420H0Z" fill="#33205d" stroke="#ffffff" stroke-width="5"/>
 <use xlink:href="#star" transform="translate(31 36) scale(0.85)"/>
 <use xlink:href="#star" transform="translate(84 45) scale(1.2)"/>
 <use xlink:href="#star" transform="translate(317 48) scale(1.3)"/>
@@ -50,5 +50,5 @@
 <use xlink:href="#star" transform="translate(290 345) scale(1.2)"/>
 <use xlink:href="#star" transform="translate(32 377) scale(0.55)"/>
 <use xlink:href="#star" transform="translate(125 364) scale(0.61)"/>
-<rect x="9" y="9" width="382" height="382" rx="4" fill="none" stroke="#fff2c8" stroke-width="2"/>
+<rect x="9" y="9" width="382" height="382" rx="4" fill="none" stroke="#ffffff" stroke-width="2"/>
 </svg>

@@ -2,9 +2,9 @@
 <title>Dead Man’s Curve • twin cinema marquee</title>
 <defs>
   <linearGradient id="enamel" x2="0" y2="1"><stop stop-color="#633050"/><stop offset=".16" stop-color="#362044"/><stop offset=".55" stop-color="#201b38"/><stop offset="1" stop-color="#120f2c"/></linearGradient>
-  <radialGradient id="halo"><stop stop-color="#fffab1"/><stop offset=".32" stop-color="#ffb456"/><stop offset="1" stop-color="#ff4647" stop-opacity="0"/></radialGradient>
-  <g id="bulb"><circle r="13" fill="url(#halo)"/><circle r="5" fill="#fff5b1"/><circle cx="-1" cy="-1" r="3" fill="#fffdf3"/></g>
-  <g id="star"><path fill="#ab5472" d="M0 -27L6 -6 27 0 6 6 0 27 -6 6 -27 0 -6 -6Z"/><path fill="#ffb888" d="M0 -14L3 -3 11 0 3 3 0 14 -3 3 -11 0 -3 -3Z"/></g>
+  <radialGradient id="halo"><stop stop-color="#ffffff"/><stop offset=".32" stop-color="#54efff"/><stop offset="1" stop-color="#8a42ff" stop-opacity="0"/></radialGradient>
+  <g id="bulb"><circle r="13" fill="url(#halo)"/><circle r="5" fill="#e1faff"/><circle cx="-1" cy="-1" r="3" fill="#ffffff"/></g>
+  <g id="star"><path fill="#ab5472" d="M0 -27L6 -6 27 0 6 6 0 27 -6 6 -27 0 -6 -6Z"/><path fill="#7fbcff" d="M0 -14L3 -3 11 0 3 3 0 14 -3 3 -11 0 -3 -3Z"/></g>
   <g id="flute">
     <path d="M0 0H100V720H0Z" fill="url(#enamel)"/>
     <path d="M2 0V720M98 0V720" stroke="#170e29" stroke-width="4"/>
@@ -19,10 +19,10 @@
   <g transform="matrix(1 -1 0 1.414 0 100)">
     <rect y="0" width="100" height="52" fill="#19102e"/>
     <rect y="0" width="100" height="7" fill="#fc4f76"/>
-    <rect y="0" width="100" height="3" fill="#fff7ac"/>
+    <rect y="0" width="100" height="3" fill="#ffffff"/>
     <rect y="10" width="100" height="27" fill="#8e254c"/>
     <rect y="39" width="100" height="4" fill="#ff6780"/>
-    <rect y="46" width="100" height="2" fill="#fcac75"/>
+    <rect y="46" width="100" height="2" fill="#c788ff"/>
   </g>
   <use xlink:href="#bulb" x="10" y="123"/>
   <use xlink:href="#bulb" x="30" y="103"/>
@@ -35,10 +35,10 @@
   <g transform="matrix(1 0 0 1.414 0 0)">
     <rect y="0" width="100" height="52" fill="#19102e"/>
     <rect y="0" width="100" height="7" fill="#fc4f76"/>
-    <rect y="0" width="100" height="3" fill="#fff7ac"/>
+    <rect y="0" width="100" height="3" fill="#ffffff"/>
     <rect y="10" width="100" height="27" fill="#8e254c"/>
     <rect y="39" width="100" height="4" fill="#ff6780"/>
-    <rect y="46" width="100" height="2" fill="#fcac75"/>
+    <rect y="46" width="100" height="2" fill="#c788ff"/>
   </g>
   <use xlink:href="#bulb" x="12" y="33"/>
   <use xlink:href="#bulb" x="37" y="33"/>
@@ -50,10 +50,10 @@
   <g transform="matrix(1 1 0 1.414 0 0)">
     <rect y="0" width="100" height="52" fill="#19102e"/>
     <rect y="0" width="100" height="7" fill="#fc4f76"/>
-    <rect y="0" width="100" height="3" fill="#fff7ac"/>
+    <rect y="0" width="100" height="3" fill="#ffffff"/>
     <rect y="10" width="100" height="27" fill="#8e254c"/>
     <rect y="39" width="100" height="4" fill="#ff6780"/>
-    <rect y="46" width="100" height="2" fill="#fcac75"/>
+    <rect y="46" width="100" height="2" fill="#c788ff"/>
   </g>
   <use xlink:href="#bulb" x="10" y="43"/>
   <use xlink:href="#bulb" x="30" y="63"/>
@@ -67,10 +67,10 @@
   <g transform="matrix(1 -1 0 1.414 0 100)">
     <rect y="0" width="100" height="52" fill="#19102e"/>
     <rect y="0" width="100" height="7" fill="#fc4f76"/>
-    <rect y="0" width="100" height="3" fill="#fff7ac"/>
+    <rect y="0" width="100" height="3" fill="#ffffff"/>
     <rect y="10" width="100" height="27" fill="#8e254c"/>
     <rect y="39" width="100" height="4" fill="#ff6780"/>
-    <rect y="46" width="100" height="2" fill="#fcac75"/>
+    <rect y="46" width="100" height="2" fill="#c788ff"/>
   </g>
   <use xlink:href="#bulb" x="10" y="123"/>
   <use xlink:href="#bulb" x="30" y="103"/>
@@ -84,10 +84,10 @@
   <g transform="matrix(1 0 0 1.414 0 0)">
     <rect y="0" width="100" height="52" fill="#19102e"/>
     <rect y="0" width="100" height="7" fill="#fc4f76"/>
-    <rect y="0" width="100" height="3" fill="#fff7ac"/>
+    <rect y="0" width="100" height="3" fill="#ffffff"/>
     <rect y="10" width="100" height="27" fill="#8e254c"/>
     <rect y="39" width="100" height="4" fill="#ff6780"/>
-    <rect y="46" width="100" height="2" fill="#fcac75"/>
+    <rect y="46" width="100" height="2" fill="#c788ff"/>
   </g>
   <use xlink:href="#bulb" x="12" y="33"/>
   <use xlink:href="#bulb" x="37" y="33"/>
@@ -100,10 +100,10 @@
   <g transform="matrix(1 1 0 1.414 0 0)">
     <rect y="0" width="100" height="52" fill="#19102e"/>
     <rect y="0" width="100" height="7" fill="#fc4f76"/>
-    <rect y="0" width="100" height="3" fill="#fff7ac"/>
+    <rect y="0" width="100" height="3" fill="#ffffff"/>
     <rect y="10" width="100" height="27" fill="#8e254c"/>
     <rect y="39" width="100" height="4" fill="#ff6780"/>
-    <rect y="46" width="100" height="2" fill="#fcac75"/>
+    <rect y="46" width="100" height="2" fill="#c788ff"/>
   </g>
   <use xlink:href="#bulb" x="10" y="43"/>
   <use xlink:href="#bulb" x="30" y="63"/>

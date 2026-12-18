@@ -1,29 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 400 400" stroke-linecap="round" stroke-linejoin="round">
 <defs>
-<path id="star" d="M0-17Q1-2 12 0Q1 2 0 17Q-1 2-12 0Q-1-2 0-17Z" fill="#fff2c8"/>
+<path id="star" d="M0-17Q1-2 12 0Q1 2 0 17Q-1 2-12 0Q-1-2 0-17Z" fill="#ffffff"/>
 <g id="tower" stroke="#1c153a" stroke-width="5">
- <path d="M-23 4H22V192H-23Z" fill="#6f2f86"/>
+ <path d="M-23 4H22V192H-23Z" fill="#391271"/>
  <path d="M-23 4H7V192H-23Z" fill="#251641"/>
  <path d="M-17 18H-2M-17 32H-2M-17 46H-2M-17 60H-2M-17 74H-2M-17 88H-2M-17 102H-2M-17 116H-2M-17 130H-2M-17 144H-2" stroke="#fc498b" stroke-width="5"/>
- <path d="M14 12V155" stroke="#ffa066" stroke-width="3"/>
- <path stroke="#ccff5a" d="M-22 5H23"/>
+ <path d="M14 12V155" stroke="#ffa72d" stroke-width="3"/>
+ <path stroke="#29ffd7" d="M-22 5H23"/>
 </g>
 <g id="spire">
  <g stroke="#1c153a" stroke-width="5">
- <path d="M-23 4H22V192H-23Z" fill="#6f2f86"/>
+ <path d="M-23 4H22V192H-23Z" fill="#391271"/>
  <path d="M-23 4H7V192H-23Z" fill="#251641"/>
  <path d="M-17 18H-2M-17 32H-2M-17 46H-2M-17 60H-2M-17 74H-2M-17 88H-2M-17 102H-2M-17 116H-2M-17 130H-2M-17 144H-2" stroke="#fc498b" stroke-width="5"/>
- <path d="M14 12V155" stroke="#ffa066" stroke-width="3"/>
- <path stroke="#ccff5a" d="M-22 5H23"/>
+ <path d="M14 12V155" stroke="#ffa72d" stroke-width="3"/>
+ <path stroke="#29ffd7" d="M-22 5H23"/>
 </g>
  <path d="M-16 1V-24H-9L0-65L10-24H16V1" stroke="#1c153a" stroke-width="5" fill="#422065"/>
  <path stroke="#fd5680" stroke-width="4" d="M0-60V-21"/>
- <circle cy="-65" r="6" fill="#d6ff65"/>
+ <circle cy="-65" r="6" fill="#29ffd7"/>
 </g>
 <path id="bolt" d="M239 19L119 166L175 161L107 241L180 228L147 331L297 172L222 183L280 99L215 111L285 19Z"/>
 </defs>
-<rect width="400" height="400" fill="#21133f"/>
-<g fill="none" stroke="#653593" stroke-width="5">
+<rect width="400" height="400" fill="#100824"/>
+<g fill="none" stroke="#9761f2" stroke-width="5">
  <circle cx="200" cy="198" r="125"/>
  <circle cx="200" cy="198" r="144"/>
  <circle cx="200" cy="198" r="163"/>
@@ -31,8 +31,8 @@
  <circle cx="200" cy="198" r="201"/>
 </g>
 <circle cx="200" cy="198" r="121" fill="#fd3f79" stroke="#191339" stroke-width="5"/>
-<circle cx="200" cy="198" r="101" fill="#ff7248" stroke="#191339" stroke-width="5"/>
-<path d="M0 120L200 306L400 86V400H0Z" fill="#74329c"/>
+<circle cx="200" cy="198" r="101" fill="#ffa72d" stroke="#191339" stroke-width="5"/>
+<path d="M0 120L200 306L400 86V400H0Z" fill="#9761f2"/>
 <g stroke="#fc5a91" stroke-width="4" fill="none">
  <path d="M0 69L200 291L400 49M0 120L200 291L400 102M0 188L200 291L400 165"/>
 </g>
@@ -62,9 +62,9 @@
  <path d="M0 377H400M39 351H361M88 330H312M130 314H270"/>
 </g>
 <use xlink:href="#bolt" transform="translate(8 10)" fill="#a62e5f" stroke="#1a123b" stroke-width="9"/>
-<use xlink:href="#bolt" fill="#d8ff4c" stroke="#1a123b" stroke-width="8"/>
-<path fill="#fffbd3" d="M243 29H261L190 123L256 108L160 209L202 150L143 156Z"/>
-<path fill="#fffbd3" d="M207 198L258 187L163 295Z"/>
+<use xlink:href="#bolt" fill="#29ffd7" stroke="#1a123b" stroke-width="8"/>
+<path fill="#ffffff" d="M243 29H261L190 123L256 108L160 209L202 150L143 156Z"/>
+<path fill="#ffffff" d="M207 198L258 187L163 295Z"/>
 <use xlink:href="#star" transform="translate(81 55) scale(1.23)"/>
 <use xlink:href="#star" transform="translate(46 87) scale(0.57)"/>
 <use xlink:href="#star" transform="translate(155 53) scale(0.48)"/>
@@ -75,5 +75,5 @@
 <use xlink:href="#star" transform="translate(290 229) scale(0.6)"/>
 <use xlink:href="#star" transform="translate(48 319) scale(0.8)"/>
 <use xlink:href="#star" transform="translate(367 302) scale(0.86)"/>
-<rect x="9" y="9" width="382" height="382" rx="4" fill="none" stroke="#fff2c8" stroke-width="2"/>
+<rect x="9" y="9" width="382" height="382" rx="4" fill="none" stroke="#ffffff" stroke-width="2"/>
 </svg>

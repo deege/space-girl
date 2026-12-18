@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="300" height="800" viewBox="0 0 300 800">
   <defs>
     <linearGradient id="brass">
-      <stop stop-color="#35233a"/><stop offset=".14" stop-color="#b56040"/>
-      <stop offset=".29" stop-color="#fba358"/><stop offset=".36" stop-color="#b76449"/>
-      <stop offset=".65" stop-color="#8b4142"/><stop offset="1" stop-color="#311e37"/>
+      <stop stop-color="#35233a"/><stop offset=".14" stop-color="#624aba"/>
+      <stop offset=".29" stop-color="#bf85ff"/><stop offset=".36" stop-color="#7253aa"/>
+      <stop offset=".65" stop-color="#573c8c"/><stop offset="1" stop-color="#311e37"/>
     </linearGradient>
     <linearGradient id="steel">
       <stop stop-color="#1a1834"/><stop offset=".2" stop-color="#55405c"/>
-      <stop offset=".3" stop-color="#a47672"/><stop offset=".44" stop-color="#684452"/>
+      <stop offset=".3" stop-color="#9784c4"/><stop offset=".44" stop-color="#684452"/>
       <stop offset=".75" stop-color="#432c46"/><stop offset="1" stop-color="#251936"/>
     </linearGradient>
     <g id="piston">
@@ -20,15 +20,15 @@
       <path fill="#160f2b" d="M15 55h70v20L73 87H27L15 75z"/>
       <path stroke="#7adcce" stroke-width="5" d="M24 65h52M31 76h38"/>
       <path fill="#311c32" stroke="#845054" stroke-width="3" d="M5 158h90v26H5zM5 284h90v26H5zM5 410h90v26H5zM5 536h90v26H5zM5 662h90v26H5z"/>
-      <path stroke="#b77358" stroke-width="4" d="M10 164h80M10 290h80M10 416h80M10 542h80M10 668h80"/>
+      <path stroke="#8364ce" stroke-width="4" d="M10 164h80M10 290h80M10 416h80M10 542h80M10 668h80"/>
       <path stroke="#241932" stroke-width="9" d="M16 173h68M16 299h68M16 425h68M16 551h68M16 677h68"/>
-      <path stroke="#dc7051" stroke-width="4" d="M27 173h46M27 299h46M27 425h46M27 551h46M27 677h46"/>
+      <path stroke="#9362f0" stroke-width="4" d="M27 173h46M27 299h46M27 425h46M27 551h46M27 677h46"/>
     </g>
     <g id="rim">
       <path fill="#110f25" d="M0 0h100v48H0z"/>
-      <path fill="#ed8358" d="M0 0h100v12H0zM0 35h100v4H0z"/>
-      <path fill="#ffefd0" d="M0 0h100v6H0z"/>
-      <path fill="#ffb438" d="M0 31l13-16h13L13 31zm25 0l13-16h13L38 31zm25 0l13-16h13L63 31zm25 0l13-16h12L88 31z"/>
+      <path fill="#e35ccf" d="M0 0h100v12H0zM0 35h100v4H0z"/>
+      <path fill="#ffffff" d="M0 0h100v6H0z"/>
+      <path fill="#32eeff" d="M0 31l13-16h13L13 31zm25 0l13-16h13L38 31zm25 0l13-16h13L63 31zm25 0l13-16h12L88 31z"/>
       <path fill="#8a514f" d="M0 40h100v24H0z"/>
       <path fill="#120f28" d="M0 43h100v18H0z"/>
       <path stroke="#45304b" stroke-width="2" d="M1 44v16M25 44v16M50 44v16M75 44v16M99 44v16"/>
