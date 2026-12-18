@@ -13,6 +13,14 @@ namespace SpaceGirl
         internal int Age { get; private set; }
         internal bool Live => Age >= Warning && Age < Warning + Duration;
 
+        /// <summary>The iris fires through the marked point, with the aperture on the opposite rail.</summary>
+        internal PrismBeam(Vector2 target)
+        {
+            float slope = target.Y < 360 ? -.22f : .22f;
+            var start = new Vector2(1260, target.Y - slope * (1260 - target.X));
+            Trace(start, slope, false);
+        }
+
         /// <summary>Bank at the upper and lower rails. Keep an opening between the two halves of a portal.</summary>
         internal PrismBeam(Vector2 source, string attack, int side)
         {
@@ -58,6 +66,20 @@ namespace SpaceGirl
 
     internal sealed partial class GardenEncounter
     {
+        /// <summary>Lock the iris on the pilot at the start of the tell and let the bosses have the stage alone.</summary>
+        private void AdvanceIris()
+        {
+            if (bossEntered.HasValue || Boss != null)
+            {
+                Iris = null;
+                return;
+            }
+            if (Tick >= stage.irisInterval && Tick % stage.irisInterval == 0)
+                Iris = new PrismBeam(Torso);
+            else if (Iris != null && !Iris.Advance()) Iris = null;
+            if (Iris != null && Iris.Touches(Torso, TorsoRadius)) Hurt("blind-iris");
+        }
+
         /// <summary>Build the signature patterns from the firing bearing captured at the end of the tell.</summary>
         private void PrismVolley(Flower actor, float angle)
         {

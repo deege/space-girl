@@ -1,6 +1,7 @@
 {
   "campaignSlot": 10,
   "seed": 1975,
+  "irisInterval": 252,
   "kittenCap": 3,
   "kittenLossPerHit": 1,
   "kittenFireCadence": 36,

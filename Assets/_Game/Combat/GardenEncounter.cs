@@ -47,6 +47,7 @@ namespace SpaceGirl
         private int dischargeCount;
         private int grazes;
         private bool touchingWall;
+        public PrismBeam Iris { get; private set; }
         public CanyonPassage Passage { get; private set; }
         public IReadOnlyList<int> BubbleVentTicks => stage.bubbleVentTicks ?? Array.Empty<int>();
         public int RecordsCollected { get; private set; }
@@ -201,6 +202,7 @@ namespace SpaceGirl
             FireWeapons(command);
             MoveIslands();
             MoveFlowers();
+            if (stage.irisInterval > 0) AdvanceIris();
             if (Pinball) RollBalls();
             ExpandPulse();
             AdvancePowers();

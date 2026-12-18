@@ -211,6 +211,20 @@ namespace SpaceGirl.Tests
             public FlightCommand ReadTick(int tick) => new FlightCommand(System.Numerics.Vector2.UnitY * direction);
         }
 
+        /// <summary>Fly each record through the full finale using the equipment offered by Practice.</summary>
+        [TestCase(Heroine.GlamRock)]
+        [TestCase(Heroine.DiscoQueen)]
+        [TestCase(Heroine.SpaceRacer)]
+        public void PrismSoloClearsOnNormal(Heroine heroine)
+        {
+            var stage = Stage("InsideThePrism");
+            var solos = JsonUtility.FromJson<FlightReplay>(File.ReadAllText("Tools/Playtests/PrismSolos.json"));
+            var pilot = solos.Open(heroine.ToString());
+            var run = new GardenEncounter(stage.Load(), stage.PracticeEntry, PracticeDifficulty.Normal, heroine);
+            while (!run.Cleared && run.Hearts > 0 && run.Tick < 20000) run.Step(pilot);
+            Assert.That(run.Cleared, Is.True, $"{heroine} at tick {run.Tick}, {run.Hearts} hearts, {run.BossHealth} HP.");
+        }
+
         /// <summary>Both visible banks warn before they hurt and a portal leaves a traversable gap.</summary>
         [Test]
         public void ReflectionsShareTheirWarningAndStrikeGeometry()

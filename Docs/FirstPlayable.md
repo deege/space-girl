@@ -269,6 +269,18 @@ The seed 1971 campaign replay reached the Factory at Power 3 with three kittens.
 
 The Cut Door, Mirror Gallery and Blind Iris bring back the five Prism colors before the Heart of the Prism. Thirty illustrated acts share twelve-frame pose rows in `PrismCast.svg`. Match the row order to `PrismShots.svg` and `InsideThePrism.asset`. The first Fuzz King introduces the six-spoke record wheel. Mirror Cat banks a laser off the rails, Disco Ray splits the reflection, and Palm Hex leaves an opening between portals. Lux Stag and Prism Plume cross two paths. Amber warnings lock for 54 ticks before a 16-tick strike. The larger pinballs can rebound four times. Corona weaves orbiting crystals and rotating spokes between paired diamonds during Double Exposure. During the finale the Hollow Sun rises as a pyramid and splits the light into seven rays. The fan reverses between sweeps. Follow its dark wedge through garden wreaths, pinball rebounds and orbiting crystals. Editable art lives in `ArtSource/InsideThePrism/`.
 
+The iris at the right edge locks onto the pilot every 4.2 seconds outside boss fights. Move off the amber line before its 0.9-second warning ends. The shot follows the marked path even if the pilot changes direction.
+
+### Normal pressure in the Prism
+
+`Tools/Playtests/PrismSolos.json` holds a full Normal Practice input track per heroine. Run `PrismSoloClearsOnNormal` to replay them. Each starts with Power 2 and a Star Lance. For the stationary sample, branch from each track every ten seconds from 0:00 through 3:50. Use the Factory's fifteen positions and two-second approach, holding Fire and Bomb. Count the first hit or displacement of four pixels. Exclude damaged or protected arrivals and approaches that miss by more than three pixels. The desktop simulation used seed 1975.
+
+| Heroine | Valid entries | Median | Survived ten seconds |
+| --- | ---: | ---: | ---: |
+| Glam Rock | 181 | 1.32 s | 0 |
+| Disco Queen | 223 | 1.50 s | 0 |
+| Space Racer | 193 | 1.32 s | 0 |
+
 ## Boss Revue
 
 | Side | Slot | Stage | Mid-boss | Finale | What to watch |

@@ -9,6 +9,8 @@ namespace SpaceGirl
     {
         [NonSerialized] internal IStageCameraPath cameraPath;
         [NonSerialized] internal Dictionary<string, int> enemyRadii;
+        /// <summary>Ticks between locked iris beams. Zero disables the vault hazard.</summary>
+        public int irisInterval;
         public int seed, campaignSlot;
         public Wave[] waves;
         public RaceObstacle[] course;

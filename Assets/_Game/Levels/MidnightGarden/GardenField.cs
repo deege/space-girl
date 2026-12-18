@@ -460,6 +460,14 @@ namespace SpaceGirl
                 if (start >= run.Tick) break;
                 DrawBubbleVent(run.Tick - 1 - start);
             }
+            if (run.Iris != null)
+            {
+                var iris = run.Iris;
+                var eye = iris.Path[0].A;
+                Layer(bossParts[4], eye, 110, 110, run.Tick * 2, Color.white, 13);
+                Layer(bossParts[2], eye, 36, 49, 0, Color.white, 14);
+                DrawBankShot(iris, run.Tick);
+            }
             float shaft = DrawDropShaft(run);
             if (run.Pinball && pinParts[0]) DrawTable(run, musicSeconds, shaft);
             if (run.Passage != null && pressPanels[0]) DrawPressWalls(run);
