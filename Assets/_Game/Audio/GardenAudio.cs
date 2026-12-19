@@ -42,6 +42,8 @@ namespace SpaceGirl
     {
         private readonly AudioSource music, effects;
         private readonly AudioSource[] repeated = new AudioSource[4];
+        private readonly System.Random shotRandom = new();
+        private int shotStep = -1;
         private int voice;
         private readonly SoundLibrary sounds;
         private readonly System.Collections.Generic.Dictionary<string, SoundLibrary.Entry> arcade = new();
@@ -222,13 +224,22 @@ namespace SpaceGirl
                 var source = repeated[index] ??= effects.gameObject.AddComponent<AudioSource>();
                 source.Stop();
                 source.volume = effects.volume;
-                source.pitch = .95f + (voice * 7 % 11) * .01f;
+                source.pitch = hit.Cue == Cue.Fire && artist == Heroine.GlamRock
+                    ? NextGlamRockPitch()
+                    : .95f + (voice * 7 % 11) * .01f;
                 float gain = hit.Cue == Cue.Fire ? .24f :
                     hit.Cue == Cue.Impact || hit.Cue == Cue.Terrain ? .25f : .43f;
                 source.PlayOneShot(entry.Clip, gain * entry.Gain);
                 return;
             }
             effects.PlayOneShot(entry.Clip, entry.Gain * (hit.Cue == Cue.Warning ? .85f : .65f));
+        }
+
+        /// <summary>Pick one of seven pitches around the lowered shot, excluding the previous pitch.</summary>
+        private float NextGlamRockPitch()
+        {
+            shotStep = shotStep < 0 ? shotRandom.Next(7) : (shotStep + shotRandom.Next(1, 7)) % 7;
+            return .84f * (1f + (shotStep - 3) * (.05f / 3f));
         }
     }
 }

@@ -95,7 +95,7 @@ Ground and island plants show their seed before firing, then recoil as the petal
 | The Sky Is an Ocean | Fish schools, crustaceans, sharks, eels and sea cucumbers | Electric Eels and Velvet Jellies aim weaving pairs across your flight path | 3:52 | 172.5 | 95.2 |
 | The Electric City | Arc Cicadas, street traffic, electrical gear and disco dancers | Neon Bats, Mirror Balls and Vinyl Wheels bank shots off the top and bottom once | 3:59 | 97.4 | 97.4 |
 | Pinball Paradise | Pop Star, Flip Jack, Sling Shot, Eight Ball, Jackpot, Short Circuit, Tilt, Ball Hog, Double Trouble, Hot Quarter, Chrome Comet and Pin Wizard | Pin Wizards launch two orbiting balls in opposite directions | 4:00 | 209.8 | 122.5 |
-| The Haunted Drive-In | Boo Crew, Phantom Cruisers, Popcorn Poltergeists, Ushers, Flying Saucers, Graveyard Greasers, Scream Crawlers and Double Vision | Ghosts alternate between solid and transparent every two beats | 4:00 | 195.0 | 124.0 |
+| The Haunted Drive-In | Boo Crew, Phantom Cruisers, Popcorn Poltergeists, Ushers, Flying Saucers, Graveyard Greasers, Scream Crawlers and Double Vision | Ghosts alternate between solid and transparent every second | 4:00 | 195.0 | 124.0 |
 | Saturn’s Roller Disco | 22 types including Orbit Aces, Moon Mods, Black Holes and Quasars | Staggered lane shots, echo volleys and spinning spokes | 4:00 | 220.5 | 124.5 |
 | The Sun Factory | 25 types including Sun Sparks, Mirror Crowns and DKIST | Locked rays, arcing fireballs and echoes | 4:00 | 236.3 | 125.3 |
 | Inside the Prism | Tripwing | Fuzz King releases a rotating record wheel | 4:08 | 125.6 | 125.6 |
@@ -231,7 +231,7 @@ In **Dead Man’s Curve**, follow the marquee lights through two 45-degree climb
 
 Aim for the Spectral Projector’s lens at 1:50. Its green beam also exposes ghosts. When a movie frame stops near you, watch the countdown ring and dodge between the sparks as it bursts. At 2:46 **Double Feature** alternates solid rows every second. The rows swap at 3:10. At 4:00 the Reel Monster breaks through the screen. Its head fades as it takes damage. It fires paired frames, fans out spinning fangs, then strikes with a claw. Follow the dashed warning and slip through the claw on its transparent return.
 
-The 48-second *Double Feature* loop runs at 120 BPM. Combat counts 30 ticks per beat so replays and muted play keep the same timing. Editable art lives in `ArtSource/HauntedDriveIn/`.
+The 5:19 track *The Haunted Drive-In* plays at roughly 131 BPM. Ghosts follow a separate 120 BPM combat clock so replays and muted play keep the same timing. Use their eyes to time your shots. Editable art lives in `ArtSource/HauntedDriveIn/`.
 
 ## Saturn’s Roller Disco
 
@@ -241,7 +241,7 @@ Rocket Skate enters at 1:50. Its armor limits cumulative damage over the first 1
 
 Follow the illuminated rims through **Cassini Division**. Three long dividers split the track. The wide opening goes below, above and below again. The tight opening is on the opposite side each time. Start moving toward the next diagonal before the divider leaves the screen. The planet rings and the purple rink behind you are scenery.
 
-Saturn Ascendant arrives at 4:00. Watch her lips for a moon or a star. The moons arc down across the rink. The stardust fan leaves a gap along your position at launch. The stage uses *Garden Groove* as a temporary loop. Editable art lives in `ArtSource/SaturnDisco/`.
+Saturn Ascendant arrives at 4:00. Watch her lips for a moon or a star. The moons arc down across the rink. The stardust fan leaves a gap along your position at launch. The 5:14 track *Saturn’s Roller Disco* plays with the rink lighting set to 120 BPM. Editable art lives in `ArtSource/SaturnDisco/`.
 
 ## The Sun Factory
 
@@ -350,7 +350,7 @@ See [Art and stage handoff](ArtAndStageHandoff.md) for how to supply art, level 
 
 4. Assign **Boss Music** for a single looping track from the moment the boss enters. Leave it empty to keep the playlist playing. Pause and results lower the mix. Retry starts the opening track again. Practice previews always use the stage playlist. Put a theme shared between stages in `Assets/_Game/Audio/` so the demo audit can include it without pulling in another stage.
 
-For new music, use a clean loop without trailing silence. The chart above gives the target length to the boss for each stage. Ocean uses the 5:59 version of *The Sky Is an Ocean* with lighting set to 136 BPM. The 4:00 version of *The Electric City* uses 130.3 BPM and measured beat times for the skyline. The four-minute Pinball Paradise theme drives the cabinet lights at 128 BPM. Inside the Prism still needs about 4:08 of music before that transition. Boss fights vary in length, so the theme must loop until results or retry.
+For new music, use a clean loop without trailing silence. The chart above gives the target length to the boss for each stage. The Great Balloon Race uses a 5:14 track at roughly 136 BPM. Ocean uses the 5:59 version of *The Sky Is an Ocean* with lighting set to 136 BPM. The 4:00 version of *The Electric City* uses 130.3 BPM and measured beat times for the skyline. The four-minute Pinball Paradise theme drives the cabinet lights at 128 BPM. The six-minute *Inside the Prism* track accelerates from roughly 139 to 148 BPM. The stage lights run at a fixed 143 BPM. Boss fights vary in length, so the theme must loop until results or retry.
 
 ### Edit stage art
 

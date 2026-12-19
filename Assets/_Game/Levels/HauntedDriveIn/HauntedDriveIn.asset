@@ -19,8 +19,8 @@ MonoBehaviour:
   timeline: {fileID: 4900000, guid: ea2cfa67bd494ba1b0b6fecd4c190ca9, type: 3}
   practiceCover: {fileID: 21300000, guid: 94067984f0965ed556819a6122484b2e, type: 3}
   musicPlaylist:
-  - {fileID: 8300000, guid: 6de3e83b6b2c485ca50fc310f995d8bb, type: 3}
-  musicLevel: 78
+  - {fileID: 8300000, guid: f4e9c4acc9414d27b35ef729de37ed63, type: 3}
+  musicLevel: 75
   practicePrism: 1
   practicePower: 2
   scenery:

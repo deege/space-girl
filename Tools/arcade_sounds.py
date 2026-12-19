@@ -1,10 +1,15 @@
-"""Synthesize original mono arcade cues. Pass one stem to replace just that file."""
+"""Synthesize original mono arcade cues. Pass a stem to render one WAV or --list-only to refresh the catalog."""
+import html
 import math
 import random
+import re
 import struct
+import subprocess
 import sys
 import wave
+from itertools import chain
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'Assets/_Game/Audio/Resources/Arcade'
@@ -55,7 +60,9 @@ CUES = {
 
 
 def mix(name):
-    if name in ('Lightning', 'Fan', 'BurstShot'):
+    if name == 'Lightning':
+        return '0.24 | 0.798–0.882 (random ±5%, no repeats in a row)'
+    if name in ('Fan', 'BurstShot'):
         return '0.24 | 0.95–1.05'
     if name in ('Impact', 'Terrain', 'Burst', 'Land'):
         return ('0.25' if name in ('Impact', 'Terrain') else '0.43') + ' | 0.95–1.05'
@@ -81,20 +88,95 @@ def render(stem):
         out.writeframes(frames)
 
 
+def references(text, field):
+    """Read one Unity reference or an ordered list, skipping empty slots."""
+    value = re.search(rf'^ +{field}:([^\n]*(?:\n  - [^\n]*)*)', text, re.M)
+    return re.findall(r'guid: (\w+)', value[1]) if value else []
+
+
+def duration_seconds(path):
+    """Measure the assigned clip at its original pitch, before gameplay variation."""
+    if path.suffix.lower() == '.wav':
+        try:
+            with wave.open(str(path), 'rb') as clip:
+                return f'{clip.getnframes() / clip.getframerate():.3f}'
+        except wave.Error:
+            pass  # Non-PCM WAVs need a decoder too.
+    try:
+        info = subprocess.check_output(['afinfo', path], text=True)
+    except (FileNotFoundError, subprocess.CalledProcessError):
+        return '—'
+    duration = re.search(r'duration: *([\d.]+) sec', info)
+    return f'{float(duration[1]):.3f}' if duration else '—'
+
+
 def update_list():
+    game = ROOT / 'Assets/_Game'
+    assets = {}
+    for meta in chain(game.rglob('*.meta'), (ROOT / 'Assets/Plugins/Audio').rglob('*.meta')):
+        path = meta.with_suffix('')
+        if path.suffix.lower() in ('.asset', '.wav', '.mp3', '.ogg', '.aiff', '.aif', '.flac', '.m4a'):
+            guid = re.search(r'^guid: (\w+)', meta.read_text(), re.M)[1]
+            assets[guid] = path
+
+    def link(path, label, preview=True):
+        url = '../' + quote(path.relative_to(ROOT).as_posix())
+        if not path.is_file():
+            raise FileNotFoundError(path)
+        result = f'[{path.name if preview else label}]({url})'
+        if preview:
+            result += f' | <audio controls preload="none" src="{url}" aria-label="{html.escape(label)}"></audio>'
+        return result
+
+    music = ['| Where it plays | Level | Track | Preview |', '| --- | --- | --- | --- |']
+    effects = ['| Trigger | Duration (s) | Level | Gain | Pitch | Clip | Preview |',
+               '| --- | ---: | --- | --- | --- | --- | --- |']
+    library = (game / 'Audio/SoundLibrary.asset').read_text()
+    for i, entry in enumerate(re.split(r'^  (?:- |  )label: ', library, flags=re.M)[1:]):
+        label = entry.splitlines()[0]
+        original = assets[references(entry, 'original')[0]]
+        override = references(entry, 'clip')
+        if override and override[0] not in assets:
+            print(f'{label} override missing, using {original.name}', file=sys.stderr)
+        clip = assets.get(override[0], original) if override else original
+        level = re.search(r'^    level: (\d+)', entry, re.M)[1]
+        if i == 0:
+            music.append(f'| {label} | {level}% | {link(clip, label)} |')
+            continue
+        duration = duration_seconds(clip)
+        effects.append(f'| {label} | {duration} | {level}% | {mix(original.stem)} | {link(clip, label)} |')
+        if original.stem == 'Burst':
+            effects.append(f'| Mid-boss explosion | {duration} | {level}% | 0.65 | 1.0 | {link(clip, "Mid-boss explosion")} |')
+
+    for guid in references((game / 'Boot/Boot.unity').read_text(), 'campaign'):
+        stage = assets[guid].read_text()
+        title = re.search(r'^  title: (.+)', stage, re.M)[1]
+        for field, volume, suffix in [('musicPlaylist', 'musicLevel', ''), ('bossMusic', 'bossLevel', ' boss')]:
+            tracks = references(stage, field)
+            label = title + suffix
+            level = re.search(rf'^  {volume}: (\d+)', stage, re.M)
+            for track in tracks:
+                music.append(f'| {link(assets[guid], label, False)} | {level[1] if level else 100}% | '
+                             f'{link(assets[track], label)} |')
+            if not tracks and not suffix:
+                music.append(f'| {link(assets[guid], label, False)} | — | Silent | — |')
+
+    if len(effects) <= 2 or len(music) <= 3:
+        raise ValueError('Expected Sound Library effects and Boot campaign stages.')
     doc = ROOT / 'Docs/SoundEffects.md'
-    marker = '<!-- Generated by Tools/arcade_sounds.py -->'
-    intro, _ = doc.read_text().split(marker, 1)
-    rows = ['| Trigger | Original WAV | Gain | Pitch | Preview |', '| --- | --- | --- | --- | --- |']
-    for name, cue in CUES.items():
-        path = f'../{DEST.relative_to(ROOT)}/{name}.wav'
-        rows.append(f'| {cue[0]} | [{name}.wav]({path}) | {mix(name)} | '
-                    f'<audio controls preload="none" src="{path}" aria-label="{cue[0]}"></audio> |')
-    doc.write_text(intro + marker + '\n' + '\n'.join(rows) + '\n')
+    music_marker = '<!-- Generated music -->\n'
+    effects_marker = '<!-- Generated by Tools/arcade_sounds.py -->\n'
+    intro, rest = doc.read_text().split(music_marker)
+    _, notes = rest.split('## Sound effects\n')
+    notes, _ = notes.split(effects_marker)
+    doc.write_text(intro + music_marker + '\n'.join(music) +
+                   '\n\n## Sound effects\n' + notes + effects_marker +
+                   '\n'.join(effects) + '\n')
 
 
 if __name__ == '__main__':
-    DEST.mkdir(parents=True, exist_ok=True)
-    for name in sys.argv[1:] or CUES:
-        render(name)
+    if sys.argv[1:] != ['--list-only']:
+        DEST.mkdir(parents=True, exist_ok=True)
+        for name in sys.argv[1:] or CUES:
+            render(name)
     update_list()

@@ -20,6 +20,7 @@ MonoBehaviour:
   timeline: {fileID: 4900000, guid: 41d2df84415c452da32cbd6d7aeeae28, type: 3}
   musicPlaylist:
   - {fileID: 8300000, guid: 2ce027dc57c0435eaf541e9385130392, type: 3}
+  musicLevel: 89
   practicePower: 1
   practicePrism: 0
   scenery:

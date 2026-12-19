@@ -477,7 +477,8 @@ namespace SpaceGirl.Tests
                         run.Step(idle);
                         if (run.Events.Any(e => e.Cue == Cue.Warning)) warning = run.Tick;
                     }
-                    Assert.That(run.Tick - warning, Is.EqualTo(level == PracticeDifficulty.Easy ? 42 :
+                    Assert.That(run.Tick - warning, Is.EqualTo(3), stage.title);
+                    Assert.That(run.Flowers.Single(f => f.Boss).WarningTicks, Is.EqualTo(level == PracticeDifficulty.Easy ? 42 :
                         level == PracticeDifficulty.Normal ? 30 : 24), stage.title);
                     Assert.That(run.Shots.Count, Is.GreaterThan(previous), $"{stage.title} {level}");
                     previous = run.Shots.Count;

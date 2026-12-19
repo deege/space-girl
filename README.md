@@ -63,6 +63,73 @@ In Unity, open **Space Girl → Level Editor → Chrome Canyon**. Pick **Copper 
 
 ## Local Unity dependencies
 
+For Glam Rock’s shot, copy `1000videogamesoundeffects/SFX_Laser-Shoot/Laser_shoot 159.wav` from Spectacular Sounds Bundle to `Assets/Plugins/Audio/Spectacular Sounds Bundle/Laser_shoot 159.wav` before opening Unity. Copy `Assets/_Game/Audio/Resources/Arcade/Lightning.wav.meta` beside it as `Laser_shoot 159.wav.meta` and set its `guid` to `2a0dfd1bc5974cab90a1ef9eec97a378`. The licensed audio and metadata stay local. Without them the game uses Lightning.
+
+For Glam Rock’s bomb throw and Disco Queen’s disc throw, copy `Epic Asian SFX Pack/Weapons/ThrowBomb03.mp3` from the same bundle to `Assets/Plugins/Audio/Spectacular Sounds Bundle/ThrowBomb03.mp3`. Copy the same Lightning metadata template as `ThrowBomb03.mp3.meta` with `guid` set to `f22c6cbd8faf4b799f8ae3f5bebc9697`. If the clip is missing, Glam Rock uses Fireball and Disco Queen uses Disc.
+
+For the shared bomb impact, copy `Epic Asian SFX Pack/Weapons/BombExplosion01.mp3` from the same bundle to `Assets/Plugins/Audio/Spectacular Sounds Bundle/BombExplosion01.mp3`. Copy the Lightning metadata template as `BombExplosion01.mp3.meta` with `guid` set to `bf8b1a602db74f9889f922c3d388ae6c`. The impact falls back to Land if the clip is missing.
+
+For Glam Rock’s Sunburst, copy `Magic_Spells_Sound_Pack/WAV/General Magic/Cast_02.wav` from the same bundle to `Assets/Plugins/Audio/Spectacular Sounds Bundle/Cast_02.wav`. Copy the Lightning metadata template as `Cast_02.wav.meta` with `guid` set to `2d80de29b1314b80a91f306883f05ab5`. The original Sunburst plays if the clip is missing.
+
+For Glam Rock’s Groundwave, copy `Magic_Spells_Sound_Pack/WAV/Elemental Types/Arcane/Arcane_Spell_02.wav` from the same bundle to `Assets/Plugins/Audio/Spectacular Sounds Bundle/Arcane_Spell_02.wav`. Copy the Lightning metadata template as `Arcane_Spell_02.wav.meta` with `guid` set to `6b0adb8be10342aba88aab36d654f280`. The original Groundwave plays if the clip is missing.
+
+For Glam Rock’s Star Lance, copy `Sci_Fi_Guns_Sounds/Plasma_Rifle_08.wav` from the same bundle to `Assets/Plugins/Audio/Spectacular Sounds Bundle/Plasma_Rifle_08.wav`. Copy the Lightning metadata template as `Plasma_Rifle_08.wav.meta` with `guid` set to `685c425692c54bbb8241640895e5ceb7`. The original Star Lance plays if the clip is missing.
+
+For Glam Rock’s Spectrum Break, copy `200spacesoundeffects/Space-Robotic-Futuristic/spike_5.mp3` from the same bundle to `Assets/Plugins/Audio/Spectacular Sounds Bundle/spike_5.mp3`. Copy the Lightning metadata template as `spike_5.mp3.meta` with `guid` set to `25a5d9ff5e054b5e88029e0f5931e445`. The original Spectrum Break plays if the clip is missing.
+
+For Disco Queen’s shot, copy `Sword Sounds Pro/Heavy sword wooshes/Heavy sword woosh 16.wav` from Ultimate SFX 3 to `Assets/Plugins/Audio/Ultimate SFX 3/Heavy sword woosh 16.wav`. Copy the Lightning metadata template as `Heavy sword woosh 16.wav.meta` with `guid` set to `0766761f8b5c4d0e90eccef6ebdd3385`. The shot falls back to Fan if the clip is missing.
+
+For Disco Queen’s Mirrors, copy `Magic_Spells_Sound_Pack/WAV/General Magic/Cast_01.wav` from Spectacular Sounds Bundle to `Assets/Plugins/Audio/Spectacular Sounds Bundle/Cast_01.wav`. Copy the Lightning metadata template as `Cast_01.wav.meta` with `guid` set to `e904db2e54f64eadbbf3dd092a6e14cf`. The original Mirrors sound plays if the clip is missing.
+
+For Disco Queen’s Bass Drop, copy `344 Audio - Bass Drops & Downers Vol. 2/DSGNBass_Bass Drop & Downer Fast 12_344 Audio_Bass Drops & Downers Vol 2.wav` from the Sonniss GDC 2026 bundle to `Assets/Plugins/Audio/Sonniss GDC 2026/344 Audio/Bass Drop Fast 12.wav`. Copy the Lightning metadata template as `Bass Drop Fast 12.wav.meta` with `guid` set to `ec72942ee75743ee897208f5da27dee8`. The original Bass Drop plays if the clip is missing.
+
+For Disco Queen’s Chain Flash, copy `EchoEffect/Arcane_Magic_Spell_05.wav` from Retro RPG Sounds Bundle to `Assets/Plugins/Audio/Retro RPG Sounds Bundle/EchoEffect/Arcane_Magic_Spell_05.wav`. Copy the Lightning metadata template as `Arcane_Magic_Spell_05.wav.meta` with `guid` set to `930b188c5b1a415eaf9a96cbfa932bc4`. The original Chain Flash plays if the clip is missing.
+
+For Disco Queen’s Star Party, copy `EchoEffect/General_Attack_02.wav` from Retro RPG Sounds Bundle to `Assets/Plugins/Audio/Retro RPG Sounds Bundle/EchoEffect/General_Attack_02.wav`. Copy the Lightning metadata template as `General_Attack_02.wav.meta` with `guid` set to `2ece09c6652f45448452336046e20060`. The original Star Party plays if the clip is missing.
+
+For Space Racer’s shot, copy `NoEffect/Laser_Gun_Shot_DRY_05.wav` from Retro RPG Sounds Bundle to `Assets/Plugins/Audio/Retro RPG Sounds Bundle/NoEffect/Laser_Gun_Shot_DRY_05.wav`. Copy the Lightning metadata template as `Laser_Gun_Shot_DRY_05.wav.meta` with `guid` set to `4fd794f8d459430fa3d7aab5e00cd384`. The shot falls back to BurstShot if the clip is missing.
+
+For Space Racer’s Vertical Drop, copy `MMFeedbacks/Demos/SequencingDemo/Sounds/Kit/MMSequencingBass3.wav` from Feel to `Assets/Plugins/Audio/Feel/MMSequencingBass3.wav`. Copy the Lightning metadata template as `MMSequencingBass3.wav.meta` with `guid` set to `c12223b0312f46ecb4e3652b4c2f67f7`. The original VerticalDrop plays if the clip is missing.
+
+For Space Racer’s Laser Line, copy `200spacesoundeffects/Space-Robotic-Futuristic/laser2.mp3` from Spectacular Sounds Bundle to `Assets/Plugins/Audio/Spectacular Sounds Bundle/laser2.mp3`. Copy the Lightning metadata template as `laser2.mp3.meta` with `guid` set to `0e1a2d742186453f94a9607fec35932c`. The original Laser Line plays if the clip is missing.
+
+For Space Racer’s Time Warp, copy `SPACE_WARPS/SPACE_WARP_Type_03_Warp_B_mono.wav` from `usfx-1-6` to `Assets/Plugins/Audio/usfx-1-6/SPACE_WARPS/SPACE_WARP_Type_03_Warp_B_mono.wav`. Copy the Lightning metadata template as `SPACE_WARP_Type_03_Warp_B_mono.wav.meta` with `guid` set to `b2b2c6b95da94e1fb72383500eda823d`. The original Time Warp plays if the clip is missing.
+
+For the green Power upgrade, copy `NoEffect/Power_Up_Buff_DRY_04.wav` from Retro RPG Sounds Bundle to `Assets/Plugins/Audio/Retro RPG Sounds Bundle/NoEffect/Power_Up_Buff_DRY_04.wav`. Copy the Lightning metadata template as `Power_Up_Buff_DRY_04.wav.meta` with `guid` set to `f2fe4dae8be7411aa29152003baf9380`. The original Power sound plays if the clip is missing.
+
+For Prism color changes, copy `Shapeforms Arcane Activations/Arcane UI/UI Item Select 03.wav` from Spectacular Sounds Bundle to `Assets/Plugins/Audio/Spectacular Sounds Bundle/UI Item Select 03.wav`. Copy the Lightning metadata template as `UI Item Select 03.wav.meta` with `guid` set to `670ce08042a7451aa4276df7ddeb1291`. The original PrismCycle sound plays if the clip is missing.
+
+For a new Prism charge, copy `NoEffect/Power_Up_Buff_DRY_07.wav` from Retro RPG Sounds Bundle to `Assets/Plugins/Audio/Retro RPG Sounds Bundle/NoEffect/Power_Up_Buff_DRY_07.wav`. Copy the Lightning metadata template as `Power_Up_Buff_DRY_07.wav.meta` with `guid` set to `ae9873fc499c485097c67d5388b7535b`. The original Pickup sound plays if the clip is missing.
+
+For a stacked Prism charge, copy `EchoEffect/Power_Up_Buff_07.wav` from Retro RPG Sounds Bundle to `Assets/Plugins/Audio/Retro RPG Sounds Bundle/EchoEffect/Power_Up_Buff_07.wav`. Copy the Lightning metadata template as `Power_Up_Buff_07.wav.meta` with `guid` set to `7e9777cd330b45c7b65a1245049ebba9`. The original LevelUp sound plays if the clip is missing.
+
+For kitten rescues, copy `Animal Sounds Pro/Cat meows/Cat meow 4.wav` from Ultimate SFX 1 to `Assets/Plugins/Audio/Ultimate SFX 1/Cat meow 4.wav`. Copy the Lightning metadata template as `Cat meow 4.wav.meta` with `guid` set to `e0d2ffb7164a42edb9fe7cada47ce203`. The original Rescue sound plays if the clip is missing.
+
+For vinyl pickups and Perfect Album, use `Beeps_and_Bells_26.wav` and `Beeps_and_Bells_34.wav` from `Infographic_SFX__44_16/01_Info_Elements/02_Alerts_Beeps_and_Bells/` in Spectacular Sounds Bundle. Place both playback files below in `Assets/Plugins/Audio/Spectacular Sounds Bundle/` and copy the Lightning metadata template beside each as `<filename>.meta` with the indicated `guid`.
+
+- For Record, copy `Beeps_and_Bells_34.wav` unchanged. Use `cc705c53c7554d40b160bbffec782c00`.
+- For Album, mix Bells 26 at 0 seconds and Bells 34 at 0.350 seconds (frame 15,435) at unity gain, preserving both tails. Export `Album_Bells_26_34_350ms.wav` as stereo 44.1 kHz 16-bit PCM without normalization. Use `dfed32e14e26492186d4e3729766ceca`. The game applies the 0.65 gain at playback.
+
+For enemy and mid-boss explosions, copy `1000videogamesoundeffects/SFX_Explosion-Fire/Explosion 11 (3).wav` from Spectacular Sounds Bundle to `Assets/Plugins/Audio/Spectacular Sounds Bundle/Explosion 11 (3).wav`. Copy the Lightning metadata template as `Explosion 11 (3).wav.meta` with `guid` set to `44d685c049214e8cab60d0e02209a080`. The original Burst plays if the clip is missing.
+
+For stage boss explosions, copy `Puzzle SFX Pack/Misc/Explosion 2.mp3` from Spectacular Sounds Bundle to `Assets/Plugins/Audio/Spectacular Sounds Bundle/Explosion 2.mp3`. Copy the Lightning metadata template as `Explosion 2.mp3.meta` with `guid` set to `cde091527f4f485d8ebefba322aee24e`. The original Finale plays if the clip is missing.
+
+For terrain impacts, copy `retrogame_weaponsandfighting/Fusehive - 80s Retro Combat Weapons & Fighting Analog Arcade Game Sound Effects MINI PACK [HD WAV]/Classic Old School 8 Bit Retro Game - Body Hit or Hurt, Object Fall or Drop 03    [004899].wav` from Spectacular Sounds Bundle to `Assets/Plugins/Audio/Spectacular Sounds Bundle/Fusehive Body Hit 03 004899.wav`. Copy the Lightning metadata template as `Fusehive Body Hit 03 004899.wav.meta` with `guid` set to `7b949247be9d4fbeac3a1e8d49245312`. The original Terrain plays if the clip is missing.
+
+For pilot hits, copy `Mediveal Fight Sounds - HD Remake/Staff Hitting (Flesh) 4.wav` from Ultimate SFX 2 to `Assets/Plugins/Audio/Ultimate SFX 2/Staff Hitting (Flesh) 4.wav`. Copy the Lightning metadata template as `Staff Hitting (Flesh) 4.wav.meta` with `guid` set to `1c91405e2cb04347bc02a55aea4c97c0`. The original Hurt plays if the clip is missing.
+
+For pilot defeat, copy `MAGIC_SPELLS/MAGIC_SPELL_Energy_Beam_13_mono.wav` from `usfx-1-6` to `Assets/Plugins/Audio/usfx-1-6/MAGIC_SPELLS/MAGIC_SPELL_Energy_Beam_13_mono.wav`. Copy the Lightning metadata template as `MAGIC_SPELL_Energy_Beam_13_mono.wav.meta` with `guid` set to `b4c3e9c7e9c64ddcac451e89b4a0c9fe`. The original Defeat plays if the clip is missing.
+
+For boss attack warnings, copy `Shapeforms Arcane Activations/Arcane UI/UI Arcane Alert 01.wav` from Spectacular Sounds Bundle to `Assets/Plugins/Audio/Spectacular Sounds Bundle/UI Arcane Alert 01.wav`. Copy the Lightning metadata template as `UI Arcane Alert 01.wav.meta` with `guid` set to `b67b773db9004102a1f944f7c1c8e505`. The original Warning plays if the clip is missing.
+
+For Groove multipliers, use the bass clips from `two_notes_from_a_bas_#3-1797643480477.mp3` and `Bass_riff_smoke_on_t_#3-1797643648609.mp3`. Export stereo 48 kHz 16-bit WAVs to `Assets/Plugins/Audio/ElevenLabs/` with a 1 ms fade-in per play. For Double and Triple, apply a 28 ms raised-cosine fade ending 10 ms before each repeat ends. For Max, use a 42 ms raised-cosine fade ending 76 ms before the clip ends. Silence the remaining samples to preserve timing. Repeat the first clip back-to-back twice for Double and three times for Triple. Match the riff’s RMS to Double for Max. Leave the 0.65 gain to the game. Copy the Lightning metadata template beside each as `<filename>.meta` with the indicated `guid`.
+
+- Groove ×2 (Double) — `Double-Bass-2x.wav` with `b37b7ffc536647e98e363346139f4eae`.
+- Groove ×3 (Triple) — `Triple-Bass-3x.wav` with `24bf2a46ed834d9f8608b3ebab2eb24a`.
+- Groove ×5 (MaxGroove) — `Max-Bass-Riff-Matched.wav` with `d27178994dfd47eea16ff23228a80075`.
+
+For Groove Break, copy `MUSCSmpl-subtle_vinyl_record_-Elevenlabs.mp3` to `Assets/Plugins/Audio/ElevenLabs/Subtle Vinyl Record.mp3`. Copy the Lightning metadata template as `Subtle Vinyl Record.mp3.meta` with `guid` set to `e840e4930e5742f898097aff578e3490`. The original GrooveBreak plays if the clip is missing.
+
 Run `python3 Tools/install-ui-fonts.py` before opening Unity. It downloads pinned releases of [Oleo Script](https://fonts.google.com/specimen/Oleo+Script), [Barlow](https://fonts.google.com/specimen/Barlow), [Kanit](https://fonts.google.com/specimen/Kanit), [Noto Sans](https://github.com/notofonts/noto-fonts) and [Noto Sans CJK](https://github.com/notofonts/noto-cjk/tree/main/Sans) with their SIL Open Font licenses to the ignored `Assets/Plugins/Typography/` folder. See [Localization](Docs/Localization.md) for locale selection and overrides.
 
 Install the CC0 Kenney Input Prompts 1.5A before opening Unity. Run `python3 Tools/install-control-glyphs.py` from this checkout to use `../synty-assets-library/Assets/kenney_input-prompts`, or pass the extracted pack directory as the first argument. The script copies PNGs and the license into the ignored `Assets/Plugins/KenneyInputPrompts/` folder. Rerunning it preserves Unity metadata.

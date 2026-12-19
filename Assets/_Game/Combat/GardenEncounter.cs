@@ -478,7 +478,9 @@ namespace SpaceGirl
                 if (flower.Machine is CanyonMachine machine)
                     Graze(ref flower.Graze, machine.Touches(Torso - flower.Position, TorsoRadius + GardenTuning.GrazeWidth),
                         machine.Rotor ? 250 : 500, flower.Wave.id);
-                if (flower.Boss && flower.TicksUntilVolley == flower.WarningTicks)
+                // Arcane Alert peaks 58 ms into the clip, during the first frame of the release flash.
+                const int alertLeadTicks = 3;
+                if (flower.Boss && flower.TicksUntilVolley == alertLeadTicks)
                     CueAt(Cue.Warning, flower.Position, flower.Wave.id);
                 bool cutter = flower.Wave.attack == "chrome-cutter";
                 bool rail = cutter || flower.Wave.attack == "rail-salvo";

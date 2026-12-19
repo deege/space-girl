@@ -223,7 +223,10 @@ namespace SpaceGirl.Tests
             Assert.That(art.driveInParts.width, Is.EqualTo(21 * art.driveInParts.height));
             Assert.That(art.enemyRows.Select(r => r.enemy), Is.EquivalentTo(data.waves.Where(w => !w.boss && !w.midBoss)
                 .Select(w => w.enemy).Concat(data.patrols.Select(p => p.enemy)).Distinct()));
-            Assert.That(stage.musicPlaylist.Single().length, Is.EqualTo(48).Within(.1));
+            var track = stage.musicPlaylist.Single();
+            Assert.That(track.name, Is.EqualTo(stage.title));
+            Assert.That(track.loadType, Is.EqualTo(UnityEngine.AudioClipLoadType.Streaming));
+            Assert.That(track.length, Is.EqualTo(318.8f).Within(.2f));
             int start = data.sections.Single(section => section.id == "double").tick;
             var banks = data.patrols.Where(p => p.tick == start).SelectMany(p => p.Members())
                 .Select(w => new Flower(w, 0, 95, null)).ToList();
