@@ -661,7 +661,14 @@ namespace SpaceGirl.Tests
                     yield return FlyWithGamepad(Game.GetComponent<GardenGame>(), track, track.stageId == "chrome-canyon");
                 }
                 finally { Time.captureDeltaTime = previousInterval; }
-                if (final) yield return ViewEndStats("Victory");
+                if (final)
+                {
+                    Assert.That(canvas.GetComponentInChildren<CampaignEnding>(), Is.Not.Null);
+                    InputSystem.QueueStateEvent(gamepad, new GamepadState());
+                    yield return null;
+                    yield return Tap(true, Key.None, GamepadButton.South);
+                    yield return ViewEndStats("Victory");
+                }
                 Assert.That(Label("title").text, Is.EqualTo(names[index]));
                 Assert.That(Label("kicker").text, Is.EqualTo(final ? "CAMPAIGN CLEAR" : "LEVEL CLEAR"));
                 var levelRows = Label("levelStats").text.Split('\n');

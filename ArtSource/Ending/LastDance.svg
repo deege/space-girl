@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+  <linearGradient id="steel" x2="0" y2="1">
+    <stop stop-color="#56eafa"/><stop offset=".32" stop-color="#fffad8"/><stop offset=".46" stop-color="#6744db"/>
+    <stop offset=".5" stop-color="#1a1047"/><stop offset=".8" stop-color="#fa56ae"/><stop offset="1" stop-color="#6e39e4"/>
+  </linearGradient>
+  <linearGradient id="inferno" x2="0" y2="1">
+    <stop stop-color="#fff9a2"/><stop offset=".32" stop-color="#ff772c"/><stop offset=".72" stop-color="#f91867"/><stop offset="1" stop-color="#8615ba"/>
+  </linearGradient>
+  <linearGradient id="suit" x2=".7" y2="1">
+    <stop stop-color="#8537cd"/><stop offset=".5" stop-color="#360f63"/><stop offset="1" stop-color="#180c46"/>
+  </linearGradient>
+  <radialGradient id="dawn">
+    <stop stop-color="#ffffbc"/><stop offset=".32" stop-color="#ffb830" stop-opacity=".83"/>
+    <stop offset=".55" stop-color="#ff6b37" stop-opacity=".4"/><stop offset="1" stop-color="#ff458a" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glass" cx=".31" cy=".26" r=".79">
+    <stop stop-color="white"/><stop offset=".23" stop-color="#ffc77c"/><stop offset=".47" stop-color="#ff52a0"/>
+    <stop offset=".72" stop-color="#731ddc"/><stop offset=".91" stop-color="#271067"/><stop offset="1" stop-color="#58edff"/>
+  </radialGradient>
+  <g id="deck">
+    <path fill="url(#steel)" d="M12 24H276L307 89H3Z" />
+    <ellipse cx="150" cy="49" rx="117" ry="28" fill="#10072e" stroke="#ffbb61" stroke-width="4"/>
+    <ellipse cx="150" cy="49" rx="92" ry="19" fill="none" stroke="#734de6" stroke-width="4"/>
+    <ellipse cx="150" cy="49" rx="40" ry="11" fill="#f92a73" stroke="none"/>
+  </g>
+  <g id="half" stroke-linejoin="round">
+    <path fill="url(#suit)" d="M333 406H43Q7 268 215 246L293 201L342 299Z"/>
+    <path fill="#ff2864" d="M319 402L146 273L213 282L155 202L281 258L333 400Z"/>
+    <path fill="#ffbd39" stroke="none" d="M186 231L258 263L312 375Z"/>
+    <path fill="url(#steel)" d="M201 109Q102 93 104 12Q133 58 258 67L226 141Z"/>
+    <g transform="rotate(-10 184 174)">
+      <rect x="131" y="108" width="85" height="145" rx="33" fill="url(#steel)"/>
+      <rect x="160" y="104" width="55" height="154" rx="24" fill="#210c4c" stroke="#5defff" stroke-width="6"/>
+      <path d="M133 152V201" stroke="#fe2260" stroke-width="14"/>
+    </g>
+  </g>
+  <g id="claw">
+    <path fill="url(#inferno)" d="M4 36Q27-19 105 3L142 32L145 82L115 49L110 97L83 55L78 92L53 54L51 85L15 62Z"/>
+    <path fill="#fff295" stroke="none" d="M119 46L136 44L139 65ZM89 52L106 49L106 78ZM60 53L76 51L74 76Z"/>
+  </g>
+  <path id="spark" fill="#fffedf" d="M0-48Q4-3 36 0Q4 4 0 48Q-4 4-36 0Q-4-3 0-48"/>
+</defs>
+<g id="dj" stroke="#10082d" stroke-width="9" stroke-linejoin="round">
+  <path d="M45 365Q-8 275 145 250Q116 171 164 88Q299-84 500 64Q545 104 537 244Q649 260 620 368" fill="#10082d" stroke="#ff60b1" stroke-width="11"/>
+  <path d="M183 150C183-35 477-35 477 150" fill="none" stroke="url(#steel)" stroke-width="19"/>
+  <use xlink:href="#half"/><use xlink:href="#half" transform="translate(660 0) scale(-1 1)"/>
+  <path fill="url(#inferno)" d="M211 117Q235 44 330 44Q425 44 449 117Q473 209 387 257L330 305L273 257Q187 209 211 117Z"/>
+  <path fill="#1e0c43" d="M211 110Q247 155 331 160Q414 155 449 110Q461 211 330 211Q199 211 211 110Z"/>
+  <path stroke="none" fill="#ffeb67" d="M233 149L311 174Q250 206 233 149M427 149L349 174Q410 206 427 149"/>
+  <path fill="#fffadd" d="M257 203Q330 228 403 203Q330 310 257 203Z"/>
+  <path stroke-width="4" fill="none" d="M291 212L306 231L317 217L331 241L345 217L354 231L370 212"/>
+  <path fill="#ffeb73" stroke="none" d="M287 98L352 66L332 95L368 88L307 132L323 100Z"/>
+  <circle cx="330" cy="347" r="34" fill="url(#steel)"/><circle cx="330" cy="347" r="20" fill="#ff255d"/>
+  <path fill="#190c43" d="M35 368H625L656 452V491H4V452Z"/>
+  <use xlink:href="#deck" x="9" y="357"/><use xlink:href="#deck" transform="translate(651 357) scale(-1 1)"/>
+  <use xlink:href="#claw" transform="translate(69 318) rotate(-2)"/>
+  <use xlink:href="#claw" transform="translate(591 318) scale(-1 1) rotate(-2)"/>
+  <path d="M16 466H644" stroke="url(#inferno)" stroke-width="16"/>
+  <path stroke="#63ffff" stroke-width="14" stroke-dasharray="6 13" d="M24 466H641"/>
+</g>
+<g id="exit" transform="translate(668 8)" fill="#f4ffce">
+  <rect x="3" y="3" width="338" height="104" rx="10" fill="#00885b" stroke="#96ff97" stroke-width="6"/>
+  <path d="M26 23H73V36H41V47H68V60H41V74H74V87H26ZM79 23H97L109 43L121 23H139L119 55L140 87H121L109 66L96 87H78L99 55ZM148 23H164V87H148ZM173 23H223V37H206V87H190V37H173ZM244 48H284L268 32L280 20L315 55L280 90L268 78L284 62H244Z"/>
+</g>
+<defs>
+  <g id="head" stroke="#83ffc0" stroke-width="5">
+    <path d="M-20-31L-35-61M16-33L24-65"/><circle cx="-36" cy="-61" r="8"/><circle cx="25" cy="-64" r="8"/>
+    <ellipse rx="39" ry="40"/>
+    <path d="M-29-7Q-4-10-6 10Q-20 13-29-7M27-7Q2-10 4 10Q18 13 27-7" fill="#fdff98" stroke="none"/>
+    <path d="M-7 19Q0 28 9 19" stroke="#ff8cbf" stroke-width="4"/>
+  </g>
+</defs>
+<g id="last-dancer" fill="#190e40" stroke="#83ffc0" stroke-linejoin="round" stroke-width="5">
+  <g transform="translate(758 416) scale(.86 1)">
+    <path d="M-15-125L-59-139L-78-191L-94-184L-78-122L-29-98L-34-69L-63 0H-17L-6-59L26-43L28 0H75L44-65L12-95L22-108L60-150L82-228L61-231L41-158L10-132Z"/>
+    <path d="M-30-84L11-96" stroke="#ffc338" stroke-width="10"/>
+    <path d="M66-223L83-262M66-223L56-241M-84-185L-103-219M-84-188L-77-219" stroke-width="10"/>
+    <use xlink:href="#head" y="-156"/>
+  </g>
+  <g transform="translate(936 416) scale(.86 1)">
+    <path d="M-5-119L-58-156L-81-229L-60-234L-40-171L10-144L62-118L74-168L92-161L81-91L34-101L26-75L60 0H17L-2-58L-41-61L-61-23L-95-35L-59-87L-13-96Z"/>
+    <path d="M-11-94L26-83" stroke="#ffc338" stroke-width="10"/>
+    <path d="M-74-226L-88-262M-74-226L-57-249M85-163L94-195M85-163L72-187" stroke-width="10"/>
+    <use xlink:href="#head" transform="translate(10 -162) rotate(12)"/>
+  </g>
+</g>
+<g id="horizon" transform="translate(256 768)">
+  <circle r="255" fill="url(#dawn)"/>
+  <path id="rays" d="M-250 0L-60-9L-212-106L-37-30L-112-213L-9-79L0-246L9-79L112-213L37-30L212-106L60-9L250 0L60 9L212 106L37 30L112 213L9 79L0 246L-9 79L-112 213L-37 30L-212 106L-60 9Z" fill="#ffdfa1" opacity=".38"/>
+</g>
+<g id="mirror" transform="translate(768 768)">
+  <circle r="248" fill="url(#glass)"/>
+  <g id="tiles" fill="none" stroke="#120a42" opacity=".65" stroke-width="5">
+    <path id="meridians" d="M0-248V248M0-248C95-248 95 248 0 248M0-248C188-248 188 248 0 248M0-248C265-248 265 248 0 248M0-248C312-248 312 248 0 248"/>
+    <use xlink:href="#meridians" transform="scale(-1 1)"/>
+    <path id="parallels" d="M-247 0Q0 60 247 0M-244-46Q0 12 244-46M-231-92Q0-30 231-92M-208-134Q0-80 208-134M-174-176Q0-132 174-176M-135-208Q0-172 135-208M-87-232Q0-213 87-232M-244 46Q0 103 244 46M-230 92Q0 145 230 92M-207 135Q0 182 207 135M-173 175Q0 215 173 175M-133 208Q0 236 133 208"/>
+  </g>
+  <use xlink:href="#spark" x="-98" y="-128"/><use xlink:href="#spark" x="127" y="84"/>
+</g>
+</svg>

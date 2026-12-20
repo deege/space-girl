@@ -15,6 +15,12 @@ namespace SpaceGirl
         public Texture2D opening;
         [Tooltip("Shot durations in seconds. X theft, Y disco reveal, Z chase and dissolve.")]
         public Vector3 openingSeconds = new(4, 4, 4);
+        [Tooltip("Last Dance prototype layers. The finale also uses the orbit and ballroom from Stolen Sun.")]
+        public Texture2D ending;
+        [Tooltip("Seconds for the sunrise, blackout and credit roll respectively.")]
+        public Vector3 endingSeconds = new(5, 5, 12);
+        [Tooltip("Optional back sleeve credits in reading order. Leave empty to roll the campaign track list.")]
+        public SleeveCredit[] credits;
         [Tooltip("Six columns. Five rows of continuous flight, one hit reaction and one firing gesture, then optional cape.")]
         public Texture2D[] cels;
         [Tooltip("Additive vertex colors for the pilots' boot trails and stardust.")]

@@ -569,6 +569,8 @@ namespace SpaceGirl
                     Debug.LogWarning($"Could not update the campaign checkpoint: {error.Message}");
                     saveMessage = text[hasNext ? "save.failed" : "save.clearFailed"];
                 }
+                if (!hasNext && pilot == input && !replayRequested && playtest == null)
+                    yield return menu.Ending(shortArt, selectedAlbum, campaign);
             }
             menu.Results(run.Result, run.Cleared, CampaignRun, FlightStage.title, hasNext ? campaign[stageIndex + 1].title : null,
                 hasNext ? NextStage : null, Retry, MainMenu, hasNext ? Application.Quit : null, saveMessage,

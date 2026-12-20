@@ -23,6 +23,9 @@ MonoBehaviour:
   attacks: {fileID: 2800000, guid: b91d5f81fee34861a18e9f4c29ee15a1, type: 3}
   opening: {fileID: 2800000, guid: 8c99135b23be43eeb56cff83ffcb46af, type: 3}
   openingSeconds: {x: 4, y: 4, z: 4}
+  ending: {fileID: 2800000, guid: 1dc897416226491e8196178bf3d230db, type: 3}
+  endingSeconds: {x: 5, y: 5, z: 12}
+  credits: []
   cels:
   - {fileID: 2800000, guid: 907f500a793d47a591f6c6a83368a403, type: 3}
   - {fileID: 2800000, guid: bdb0ff8fe942445384bedecd1480ddee, type: 3}

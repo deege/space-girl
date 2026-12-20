@@ -316,7 +316,17 @@ Each stage’s editable `BossParts.svg` strip contains five square cells in body
 
 ## End of a run
 
-Losing your last heart freezes the encounter while the pilot explodes. **DEFEATED** appears briefly, then stats open automatically. Beating the Hollow Sun or clearing a single-stage run opens **Victory**. Press Enter or the controller’s south button to **View Stats** after a victory. The stats screen offers **Main Menu** and **Retry Level**.
+Losing your last heart freezes the encounter while the pilot explodes. **DEFEATED** appears briefly, then stats open automatically.
+
+Clearing the campaign saves the result before the sunrise, disco blackout and closing sleeve. The final track continues at the menu mix. Use Enter or controller South to skip from either shot or leave the sleeve. Both paths open **Victory**. Single-stage clears go straight to **Victory**. Press again to **View Stats**. The stats screen offers **Main Menu** and **Retry Level**.
+
+### Preview and edit the ending
+
+Run **GardenMenuFlowTests.CampaignEndingPreview** in the Unity Test Runner’s PlayMode tab and watch Game view. It uses a disposable Disco Queen checkpoint and fast-forwards the final encounter. The ending plays in real time. Use **CampaignEndingControllerExit** to exercise the ten-stage route and controller exit.
+
+In `ShortGardenArt.asset`, **Ending Seconds** sets the sunrise, blackout and sleeve roll in seconds (X, Y, Z). Leave **Credits** empty to display the ten stage titles in campaign order. Adding role and name pairs replaces the track list.
+
+The prototype DJ, mirror ball, dancer, exit sign and dawn rays live in [LastDance.svg](../ArtSource/Ending/LastDance.svg). Export at 1024 × 1024 with transparency to `Assets/_Game/Ending/LastDance.png`. Keep the cell bounds aligned with `CampaignEnding.cs`. The orbits, Earth, sun, cage and crowd reuse the opening atlas.
 
 ## Arcade
 

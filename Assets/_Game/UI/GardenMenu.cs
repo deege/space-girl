@@ -39,6 +39,9 @@ namespace SpaceGirl
         /// <summary>Shows the timed defeat message without accepting menu input.</summary>
         IEnumerator Defeated();
 
+        /// <summary>Wait for the final campaign sleeve or a fresh menu press before showing Victory.</summary>
+        IEnumerator Ending(ShortGardenArt art, FlightCels album, CampaignStage[] stages);
+
         /// <summary>Shows stats directly after defeat or a stage clear, with a victory prompt after the finale.</summary>
         void Results(StageResult result, bool cleared, bool campaign, string stageTitle, string destination, Action next, Action retry, Action mainMenu, Action quit, string saveMessage, Action practice, PracticeDifficulty difficulty);
 
@@ -469,6 +472,33 @@ namespace SpaceGirl
             glyphs.Initialize(skip, controls, prompts);
             glyphs.Show(text["lesson.skip"].Replace("[Pause]", "[submit]"));
             navigation.SetSelectedGameObject(opening.gameObject);
+        }
+
+        /// <inheritdoc/>
+        public IEnumerator Ending(ShortGardenArt art, FlightCels album, CampaignStage[] stages)
+        {
+            if (!art.ending || !art.opening) yield break;
+            hud.SetActive(false);
+            ShowTouch(false);
+            var ending = new GameObject("Last Dance", typeof(RectTransform)).AddComponent<CampaignEnding>();
+            ending.transform.SetParent(frame, false);
+            var rows = art.credits;
+            if (rows == null || rows.Length == 0)
+            {
+                int track = 0;
+                rows = Array.ConvertAll(stages, stage => new SleeveCredit
+                {
+                    role = $"TRACK {++track:00}", name = text.FromSource(stage.title)
+                });
+            }
+            var skip = ending.Play(art, album, rows, hint.font, TitleArtwork(), displaySettings.Current.reduceFlashes);
+            var glyphs = skip.gameObject.AddComponent<ControlPrompts>();
+            glyphs.Initialize(skip, controls, prompts);
+            glyphs.Show(text["lesson.skip"].Replace("[Pause]", "[submit]"));
+            navigation.SetSelectedGameObject(ending.gameObject);
+            while (ending.Advance()) yield return null;
+            ending.gameObject.SetActive(false);
+            Destroy(ending.gameObject);
         }
 
         /// <inheritdoc/>
