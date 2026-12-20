@@ -21,27 +21,27 @@ MonoBehaviour:
   - label: Glam Rock shot
     original: {fileID: 8300000, guid: 67aeb293de63c458da0ab2d46138828f, type: 3}
     clip: {fileID: 8300000, guid: 2a0dfd1bc5974cab90a1ef9eec97a378, type: 3}
-    level: 100
+    level: 35
   - label: Glam Rock bomb
     original: {fileID: 8300000, guid: 63fdce94dd40b4b4db175679849b6ca2, type: 3}
     clip: {fileID: 8300000, guid: f22c6cbd8faf4b799f8ae3f5bebc9697, type: 3}
-    level: 100
+    level: 75
   - label: Glam Rock Sunburst
     original: {fileID: 8300000, guid: 9b789c8ee78e1485f98808a0215e1be8, type: 3}
     clip: {fileID: 8300000, guid: 2d80de29b1314b80a91f306883f05ab5, type: 3}
-    level: 100
+    level: 89
   - label: Glam Rock Groundwave
     original: {fileID: 8300000, guid: 0bc93db7a86dd44b4992555ecfb31dbe, type: 3}
     clip: {fileID: 8300000, guid: 6b0adb8be10342aba88aab36d654f280, type: 3}
-    level: 100
+    level: 84
   - label: Glam Rock Star Lance
     original: {fileID: 8300000, guid: 18b0239613a784f45a339053b0c202e1, type: 3}
     clip: {fileID: 8300000, guid: 685c425692c54bbb8241640895e5ceb7, type: 3}
-    level: 100
+    level: 79
   - label: Glam Rock Spectrum Break
     original: {fileID: 8300000, guid: 87265724590dd4616b1653dad8cc150d, type: 3}
     clip: {fileID: 8300000, guid: 25a5d9ff5e054b5e88029e0f5931e445, type: 3}
-    level: 100
+    level: 55
   - label: Disco Queen shot
     original: {fileID: 8300000, guid: e5b3a5873aa0544ed942cb09613c82d4, type: 3}
     clip: {fileID: 8300000, guid: 0766761f8b5c4d0e90eccef6ebdd3385, type: 3}
@@ -49,35 +49,35 @@ MonoBehaviour:
   - label: Disco Queen bouncing disc
     original: {fileID: 8300000, guid: ff9108f09503b485ea4228b53ce43877, type: 3}
     clip: {fileID: 8300000, guid: f22c6cbd8faf4b799f8ae3f5bebc9697, type: 3}
-    level: 100
+    level: 75
   - label: Disco Queen Mirrors
     original: {fileID: 8300000, guid: 41b567eefcdc643938ea05cf499e1891, type: 3}
     clip: {fileID: 8300000, guid: e904db2e54f64eadbbf3dd092a6e14cf, type: 3}
-    level: 100
+    level: 83
   - label: Disco Queen Bass Drop
     original: {fileID: 8300000, guid: 833f934b27ea5458a835ed4a32a98bf2, type: 3}
     clip: {fileID: 8300000, guid: ec72942ee75743ee897208f5da27dee8, type: 3}
-    level: 100
+    level: 86
   - label: Disco Queen Chain Flash
     original: {fileID: 8300000, guid: ab8b9047267954fe7af7621f8366acda, type: 3}
     clip: {fileID: 8300000, guid: 930b188c5b1a415eaf9a96cbfa932bc4, type: 3}
-    level: 100
+    level: 58
   - label: Disco Queen Star Party
     original: {fileID: 8300000, guid: 8bd9d5365ac054c4fa5288a2a9edb34e, type: 3}
     clip: {fileID: 8300000, guid: 2ece09c6652f45448452336046e20060, type: 3}
-    level: 100
+    level: 78
   - label: Space Racer shot
     original: {fileID: 8300000, guid: c2388b7c8c64244d3b981314be68faa9, type: 3}
     clip: {fileID: 8300000, guid: 4fd794f8d459430fa3d7aab5e00cd384, type: 3}
-    level: 100
+    level: 42
   - label: Space Racer vertical drop
     original: {fileID: 8300000, guid: 40261818d84f541b282f91c15756411b, type: 3}
     clip: {fileID: 8300000, guid: c12223b0312f46ecb4e3652b4c2f67f7, type: 3}
-    level: 100
+    level: 82
   - label: Space Racer Slipstream
     original: {fileID: 8300000, guid: fc59b0f24f77e40b79eb75d3caea20a7, type: 3}
     clip: {fileID: 0}
-    level: 100
+    level: 80
   - label: Space Racer Pile Driver
     original: {fileID: 8300000, guid: fa64744ee47404d15b3faa3746fe932a, type: 3}
     clip: {fileID: 0}
@@ -85,11 +85,11 @@ MonoBehaviour:
   - label: Space Racer Laser Line
     original: {fileID: 8300000, guid: 0ad969075b4ca4de4bc09b599bff3a74, type: 3}
     clip: {fileID: 8300000, guid: 0e1a2d742186453f94a9607fec35932c, type: 3}
-    level: 100
+    level: 37
   - label: Space Racer Time Warp
     original: {fileID: 8300000, guid: 19bf3375b0c91427a83abdfc30ce982f, type: 3}
     clip: {fileID: 8300000, guid: b2b2c6b95da94e1fb72383500eda823d, type: 3}
-    level: 100
+    level: 64
   - label: Green power upgrade
     original: {fileID: 8300000, guid: a60cf4122fd134ff0a1a4599201f6b04, type: 3}
     clip: {fileID: 8300000, guid: f2fe4dae8be7411aa29152003baf9380, type: 3}
@@ -97,15 +97,15 @@ MonoBehaviour:
   - label: Prism color change
     original: {fileID: 8300000, guid: 3cc8345a64ed34c9ba75067d4480da83, type: 3}
     clip: {fileID: 8300000, guid: 670ce08042a7451aa4276df7ddeb1291, type: 3}
-    level: 100
+    level: 81
   - label: New Prism charge
     original: {fileID: 8300000, guid: c6e600d0ddcfd45baabcb67ce0ded950, type: 3}
     clip: {fileID: 8300000, guid: ae9873fc499c485097c67d5388b7535b, type: 3}
-    level: 100
+    level: 32
   - label: Stacked Prism charge
     original: {fileID: 8300000, guid: 484e528c303f0412496648d3c3b540df, type: 3}
     clip: {fileID: 8300000, guid: 7e9777cd330b45c7b65a1245049ebba9, type: 3}
-    level: 100
+    level: 43
   - label: Kitten rescue
     original: {fileID: 8300000, guid: 677e505651eaf4b658beda70b50475d6, type: 3}
     clip: {fileID: 8300000, guid: e0d2ffb7164a42edb9fe7cada47ce203, type: 3}
@@ -113,15 +113,15 @@ MonoBehaviour:
   - label: Safe graze
     original: {fileID: 8300000, guid: 8e8ca0bbf6c1f470fac0cd3ecc3d17b7, type: 3}
     clip: {fileID: 0}
-    level: 100
+    level: 54
   - label: Vinyl pickup
     original: {fileID: 8300000, guid: 2ea7f07ea09a44d02a02465babcda6da, type: 3}
     clip: {fileID: 8300000, guid: cc705c53c7554d40b160bbffec782c00, type: 3}
-    level: 100
+    level: 96
   - label: Perfect Album
     original: {fileID: 8300000, guid: df82accc7238c47dbaf915820e2db9d5, type: 3}
     clip: {fileID: 8300000, guid: dfed32e14e26492186d4e3729766ceca, type: 3}
-    level: 100
+    level: 94
   - label: Enemy hit
     original: {fileID: 8300000, guid: 18ed99331162e4e39a33b8a64ba333f9, type: 3}
     clip: {fileID: 0}
@@ -133,7 +133,7 @@ MonoBehaviour:
   - label: Bomb impact
     original: {fileID: 8300000, guid: 98ad927acfa084f88a7fcd3deae04eea, type: 3}
     clip: {fileID: 8300000, guid: bf8b1a602db74f9889f922c3d388ae6c, type: 3}
-    level: 100
+    level: 80
   - label: Terrain impact
     original: {fileID: 8300000, guid: 160bd31731b9e456e8e6e60033386fc3, type: 3}
     clip: {fileID: 8300000, guid: 7b949247be9d4fbeac3a1e8d49245312, type: 3}
@@ -145,11 +145,11 @@ MonoBehaviour:
   - label: Pilot defeat
     original: {fileID: 8300000, guid: dee0c0b6c2e24486790d98234e14f30e, type: 3}
     clip: {fileID: 8300000, guid: b4c3e9c7e9c64ddcac451e89b4a0c9fe, type: 3}
-    level: 100
+    level: 86
   - label: Boss attack warning
     original: {fileID: 8300000, guid: e3d2d312816aa421db471063329c244f, type: 3}
     clip: {fileID: 8300000, guid: b67b773db9004102a1f944f7c1c8e505, type: 3}
-    level: 100
+    level: 95
   - label: Boss transformation
     original: {fileID: 8300000, guid: 30298bafdb1c84196a848bfa45dd1fe4, type: 3}
     clip: {fileID: 0}
@@ -157,7 +157,7 @@ MonoBehaviour:
   - label: Boss explosion
     original: {fileID: 8300000, guid: 85587c37de19540d9a5392868fec7ed6, type: 3}
     clip: {fileID: 8300000, guid: cde091527f4f485d8ebefba322aee24e, type: 3}
-    level: 100
+    level: 82
   - label: Groove ×2
     original: {fileID: 8300000, guid: 9c1b102ca0a534e4fb7f43c246b6ba77, type: 3}
     clip: {fileID: 8300000, guid: b37b7ffc536647e98e363346139f4eae, type: 3}
@@ -169,23 +169,23 @@ MonoBehaviour:
   - label: Groove ×5
     original: {fileID: 8300000, guid: c0029f126e1c140089407d2bae36188a, type: 3}
     clip: {fileID: 8300000, guid: d27178994dfd47eea16ff23228a80075, type: 3}
-    level: 100
+    level: 90
   - label: Lost streak
     original: {fileID: 8300000, guid: 395505457758a45759101a224db6a2b8, type: 3}
     clip: {fileID: 8300000, guid: e840e4930e5742f898097aff578e3490, type: 3}
-    level: 100
+    level: 40
   - label: Extra heart
     original: {fileID: 8300000, guid: 6cc0833f956bd41959d9093c06dafa53, type: 3}
     clip: {fileID: 0}
-    level: 100
+    level: 90
   - label: Low bumper
     original: {fileID: 8300000, guid: b8f9170540034eab8b4b3104a9c70486, type: 3}
     clip: {fileID: 0}
-    level: 62
+    level: 48
   - label: High bumper
     original: {fileID: 8300000, guid: ca3fa1f9f5104124947e4060ea2dcd66, type: 3}
     clip: {fileID: 0}
-    level: 60
+    level: 41
   - label: Rail bounce
     original: {fileID: 8300000, guid: cb0ccb1c98174c3e8c64a3512da812cf, type: 3}
     clip: {fileID: 0}
@@ -197,12 +197,12 @@ MonoBehaviour:
   - label: Ball launch
     original: {fileID: 8300000, guid: 0933fa30618a44de990d84901bca0a24, type: 3}
     clip: {fileID: 0}
-    level: 73
+    level: 83
   - label: Jackpot bells
     original: {fileID: 8300000, guid: b031751fcaac4a448da35c5169df1573, type: 3}
     clip: {fileID: 0}
-    level: 64
+    level: 81
   - label: Multiball call
     original: {fileID: 8300000, guid: a1b0cccfd91b49c98957e597396aa4be, type: 3}
     clip: {fileID: 0}
-    level: 100
+    level: 50

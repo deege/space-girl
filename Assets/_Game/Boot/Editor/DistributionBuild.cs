@@ -41,6 +41,21 @@ namespace SpaceGirl.Editor
             if (!Directory.Exists(Path.Combine(root, "Mac", "UltravioletChrome.app")) || Directory.Exists(output))
                 throw new BuildFailedException($"Expected a Mac build and no existing iOS export in {root}.");
 
+            BuildIOS(root, number, BuildOptions.None);
+        }
+
+        /// <summary>Exports a local development player with full Practice access, separate from distribution builds.</summary>
+        public static void ExportDevelopmentIOS()
+        {
+            string root = Path.GetFullPath(Path.Combine("Builds", "Development"));
+            Directory.CreateDirectory(root);
+            BuildIOS(root, File.ReadAllText(Counter).Trim(), BuildOptions.Development);
+        }
+
+        /// <summary>Exports the campaign and restores the editor’s signing and version settings.</summary>
+        private static void BuildIOS(string root, string number, BuildOptions options)
+        {
+            string output = Path.Combine(root, "iOS");
             string previousName = PlayerSettings.productName;
             string previousVersion = PlayerSettings.bundleVersion;
             string previousNumber = PlayerSettings.iOS.buildNumber;
@@ -48,7 +63,7 @@ namespace SpaceGirl.Editor
             try
             {
                 PlayerSettings.productName = FullName;
-                PlayerSettings.bundleVersion = version;
+                PlayerSettings.bundleVersion = $"1.0.{number}";
                 PlayerSettings.iOS.buildNumber = number;
                 PlayerSettings.iOS.appleDeveloperTeamID = Environment.GetEnvironmentVariable("SG_APPLE_TEAM") ?? previousTeam;
                 var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
@@ -56,7 +71,7 @@ namespace SpaceGirl.Editor
                     scenes = new[] { Boot },
                     locationPathName = output,
                     target = BuildTarget.iOS,
-                    options = BuildOptions.CleanBuildCache | BuildOptions.DetailedBuildReport
+                    options = options | BuildOptions.CleanBuildCache | BuildOptions.DetailedBuildReport
                 });
                 if (report.summary.result != BuildResult.Succeeded)
                     throw new BuildFailedException($"iOS export ended with {report.summary.result}.");

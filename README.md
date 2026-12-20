@@ -41,9 +41,12 @@ For local playtesting from the project root, connect and unlock your paired devi
 | `Tools/deploy-ios.py iphone --check` | Check device availability, the current export and team settings without building or installing. |
 | `Tools/deploy-ios.py iphone --fresh` | With Unity closed, build Mac and export the current game to iOS, advance the version once, then install and launch on iPhone. |
 | `Tools/deploy-ios.py ipad` | Build and deploy the existing export to iPad, keeping the version. |
+| `Tools/deploy-ios.py ipad --development` | Build and launch a separate iOS development player with all ten Practice levels. Keeps the current version and skips the Mac build. |
 | `Tools/deploy-ios.py both` | Check both devices first, then deploy the same export to each in turn. |
 
-Use `iphone`, `ipad` or `both` with either option. Use `--fresh` after Unity changes. The helper uses the current export's team unless you set `SG_APPLE_TEAM`. It runs the scheme's ReleaseForRunning configuration, lets Xcode update provisioning, and replaces and relaunches the game on each selected device. If several devices of one kind are available, disconnect the extras first.
+Use `iphone`, `ipad` or `both` with any one option. For local Practice testing, use `--development` each time. It exports to `Builds/Development/iOS` and leaves saved unlocks and Score Attack eligibility unchanged. Use `--fresh` for a new regular export with campaign unlock rules. Deploying without a flag reuses the regular export.
+
+The helper uses the current regular export's team unless you set `SG_APPLE_TEAM`. It runs the scheme's ReleaseForRunning configuration, lets Xcode update provisioning, and replaces and relaunches the game on each selected device. If several devices of one kind are available, disconnect the extras first.
 
 #### Manual Xcode workflow
 

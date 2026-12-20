@@ -61,9 +61,9 @@ CUES = {
 
 def mix(name):
     if name == 'Lightning':
-        return '0.24 | 0.798–0.882 (random ±5%, no repeats in a row)'
+        return '0.52 | 0.798–0.882 (random ±5%, no repeats in a row)'
     if name in ('Fan', 'BurstShot'):
-        return '0.24 | 0.95–1.05'
+        return '0.52 | 0.95–1.05'
     if name in ('Impact', 'Terrain', 'Burst', 'Land'):
         return ('0.25' if name in ('Impact', 'Terrain') else '0.43') + ' | 0.95–1.05'
     return ('0.85' if name == 'Warning' else '0.65') + ' | 1.0'

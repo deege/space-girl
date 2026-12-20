@@ -66,20 +66,24 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="Check devices and export settings without deploying")
     mode.add_argument("--fresh", action="store_true", help="Build Mac and export iOS first, advancing version.txt")
+    mode.add_argument("--development", action="store_true", help="Build a separate iOS development player with all Practice levels")
     args = parser.parse_args()
     targets = devices(args.target)
     path = project()
     team = os.getenv("SG_APPLE_TEAM")
-    if args.fresh:
+    if args.fresh or args.development:
         if (ROOT / "Temp/UnityLockfile").exists():
-            raise SystemExit("Close the Unity project before using --fresh.")
+            raise SystemExit("Close the Unity project before exporting iOS.")
         if not team and path.is_dir():
             team = settings(path).get("DEVELOPMENT_TEAM")
         if not team:
             raise SystemExit("Set SG_APPLE_TEAM to your Apple development team ID before exporting.")
-        subprocess.run([ROOT / "Tools/build-apple.sh"], check=True,
+        command = [ROOT / "Tools/build-apple.sh"]
+        if args.development:
+            command.append("--development")
+        subprocess.run(command, check=True,
                        env=dict(os.environ, SG_SKIP_XCODE="1", SG_APPLE_TEAM=team))
-        path = project()
+        path = ROOT / "Builds/Development/iOS" / f"{SCHEME}.xcodeproj" if args.development else project()
 
     config = settings(path)
     team = team or config.get("DEVELOPMENT_TEAM")

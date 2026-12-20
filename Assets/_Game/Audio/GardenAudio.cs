@@ -227,7 +227,7 @@ namespace SpaceGirl
                 source.pitch = hit.Cue == Cue.Fire && artist == Heroine.GlamRock
                     ? NextGlamRockPitch()
                     : .95f + (voice * 7 % 11) * .01f;
-                float gain = hit.Cue == Cue.Fire ? .24f :
+                float gain = hit.Cue == Cue.Fire ? .52f :
                     hit.Cue == Cue.Impact || hit.Cue == Cue.Terrain ? .25f : .43f;
                 source.PlayOneShot(entry.Clip, gain * entry.Gain);
                 return;
