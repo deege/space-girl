@@ -42,7 +42,7 @@ namespace SpaceGirl.Tests
             yield return Choose("Back");
             yield return Choose("Back");
             yield return Choose("Play");
-            yield return Tap(false, Key.Enter, GamepadButton.South);
+            yield return ConfirmCampaign(false);
             yield return Tap(false, Key.Escape, GamepadButton.Start);
             Assert.That(Glyphs(), Does.Contain("keyboard_f").And.Not.Contain("keyboard_z"));
             SaveFrame("KeyboardPause");
@@ -77,6 +77,9 @@ namespace SpaceGirl.Tests
                 var play = Label("Confirm heroine").transform;
                 yield return Finger(screen, 2, TouchPhase.Began, play);
                 yield return Finger(screen, 2, TouchPhase.Ended, play);
+                var skip = Label("Skip").transform;
+                yield return Finger(screen, 9, TouchPhase.Began, skip);
+                yield return Finger(screen, 9, TouchPhase.Ended, skip);
                 AssertFreshHud();
                 var buttons = canvas.GetComponentsInChildren<FlightTouchButton>().ToDictionary(b => b.name, b => b.transform);
                 Assert.That(buttons.Count, Is.EqualTo(5));

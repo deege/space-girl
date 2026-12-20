@@ -27,7 +27,7 @@ namespace SpaceGirl.Tests
                 yield return PadChoose("Play");
                 if (heroine != Heroine.GlamRock)
                     yield return Tap(true, Key.None, GamepadButton.DpadRight);
-                yield return Tap(false, Key.Enter, GamepadButton.South);
+                yield return ConfirmCampaign(false);
                 AssertFreshHud();
                 Assert.That(pose.sprite.texture.name, Is.EqualTo(heroine.ToString()));
                 Assert.That(pose.sprite.pivot, Is.EqualTo(new Vector2(236, 112)));
@@ -383,7 +383,7 @@ namespace SpaceGirl.Tests
             yield return UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(boot);
             yield return LoadBoot();
             yield return PadChoose("Play");
-            yield return Tap(false, Key.Enter, GamepadButton.South);
+            yield return ConfirmCampaign(false);
             var pilot = Game.transform.Find("Midnight Garden/Space Girl");
             var body = pilot.Find("Drawn heroine").GetComponent<SpriteRenderer>();
             var arm = pilot.Find("Firing gesture").GetComponent<SpriteRenderer>();
@@ -453,7 +453,7 @@ namespace SpaceGirl.Tests
             yield return PadChoose("Play");
             yield return Tap(true, Key.None, GamepadButton.DpadLeft);
             Assert.That(Label("Confirm heroine").text, Does.EndWith("Disco Queen"));
-            yield return Tap(true, Key.None, GamepadButton.South);
+            yield return ConfirmCampaign(true);
             AssertFreshHud();
             var pilot = Game.transform.Find("Midnight Garden/Space Girl");
             var pose = pilot.Find("Drawn heroine").GetComponent<SpriteRenderer>();
@@ -483,7 +483,7 @@ namespace SpaceGirl.Tests
             yield return Tap(true, Key.None, GamepadButton.Start);
             yield return PadChoose("Main Menu");
             yield return PadChoose("Play");
-            yield return Tap(true, Key.Enter, GamepadButton.South);
+            yield return ConfirmCampaign(true);
             Assert.That(pilot.Find("Flight art").gameObject.activeSelf, Is.False);
             Assert.That(pose.enabled && arm.enabled, Is.True);
             Assert.That(pose.sprite.name, Does.StartWith("DiscoQueen-"));

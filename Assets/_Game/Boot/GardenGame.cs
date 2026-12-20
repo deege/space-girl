@@ -110,14 +110,15 @@ namespace SpaceGirl
             DisplayStore ??= new EasySaveDisplayStore(directory);
             AudioStore ??= new EasySaveAudioStore(directory);
             BindingStore ??= new EasySaveBindingStore(directory);
-            stageData = campaign[0].Load();
+            if (singleStageDemo) stageData = campaign[0].Load();
             if (!singleStageDemo && Debug.isDebugBuild && Array.IndexOf(args, "-sg-scenery-tour") >= 0)
             {
                 sceneryTour = true;
+                var garden = campaign[0].Load();
                 stageData = new GardenStageData
                 {
-                    seed = stageData.seed,
-                    sections = stageData.sections,
+                    seed = garden.seed,
+                    sections = garden.sections,
                     minimumTicks = 280 * GardenTuning.Hz
                 };
                 Application.runInBackground = true;
@@ -132,7 +133,6 @@ namespace SpaceGirl
                 }
                 catch (Exception error) { Debug.LogWarning($"Could not load flight replay: {error.Message}"); }
             }
-            activeStage = stageData;
             input = new GardenInput(controls, BindingStore, menuView.Touch);
             menu = menuView;
             field = new GardenField(GetComponent<Camera>(), art, campaign[0].scenery);
@@ -348,7 +348,7 @@ namespace SpaceGirl
                 selectedAlbum = album;
                 campaignIdentity = CampaignRunIdentity.Start(replayRequested);
                 ranked = campaignIdentity.Eligible;
-                EnterStage(0, StageEntry.Fresh(difficulty));
+                EnterStage(0, StageEntry.Fresh(difficulty), showOpening: !replayRequested && shortArt.opening);
             }, MainMenu, level => difficulty = level);
         }
 
@@ -384,7 +384,7 @@ namespace SpaceGirl
         private void StartRoute(GardenStageData route)
         {
             stageIndex = 0;
-            route.enemyRadii ??= stageData.enemyRadii;
+            route.enemyRadii ??= (stageData ??= campaign[0].Load()).enemyRadii;
             stageEntry = StageEntry.Starter;
             activeStage = route;
             runKind = RunKind.Development;
@@ -409,7 +409,7 @@ namespace SpaceGirl
         }
 
         /// <summary>Starts Next Level or Continue from the same entrance snapshot and resets the retry point.</summary>
-        private void EnterStage(int index, StageEntry entry)
+        private void EnterStage(int index, StageEntry entry, bool showOpening = false)
         {
             runKind = RunKind.Campaign;
             difficulty = entry.Difficulty;
@@ -419,7 +419,7 @@ namespace SpaceGirl
             stageIndex = index;
             activeStage = campaign[index].Load();
             if (playtest != null) activeStage.seed = playtest.Seed;
-            NewRun();
+            NewRun(showOpening);
         }
 
         /// <summary>Mark the saved entrance as used before play. The live attempt retains its eligibility.</summary>
@@ -451,12 +451,9 @@ namespace SpaceGirl
         }
 
         /// <summary>Resets the simulation, scenery, and camera bank for the selected route.</summary>
-        private void NewRun()
+        private void NewRun(bool showOpening = false)
         {
             var stage = FlightStage;
-            if (runKind == RunKind.BossPractice && stage.musicPlaylist.Length == 0)
-                sound.StartPlaylist(sounds.menu.Gain, sounds.menu.Clip);
-            else sound.StartPlaylist(stage.musicLevel * .01f, stage.musicPlaylist);
             var track = CampaignRun || runKind == RunKind.Demo ? replay?.Open(stage.stageId) : null;
             pilot = track ?? input;
             bank = 0;
@@ -474,6 +471,22 @@ namespace SpaceGirl
             RefreshStageTitle();
             field.BeginRun(activeStage.sections, stage.scenery, selectedAlbum, activeStage == shortStageData ? shortArt : null);
             nextSceneryCapture = 0;
+            if (showOpening)
+            {
+                // Hold the actual entrance at tick zero underneath the final dissolve.
+                RenderFlight();
+                menu.Opening(shortArt, selectedAlbum, run.World.Torso, sound, StartFlight);
+            }
+            else StartFlight();
+        }
+
+        /// <summary>Starts the stage playlist and enables input once, including after a skip.</summary>
+        private void StartFlight()
+        {
+            var stage = FlightStage;
+            if (runKind == RunKind.BossPractice && stage.musicPlaylist.Length == 0)
+                sound.StartPlaylist(sounds.menu.Gain, sounds.menu.Clip);
+            else sound.StartPlaylist(stage.musicLevel * .01f, stage.musicPlaylist);
             Resume();
         }
 

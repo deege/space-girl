@@ -11,6 +11,10 @@ namespace SpaceGirl
         public Texture2D recordShop, vinyl, playButton;
         [Tooltip("One row of three square sleeve illustrations in heroine order.")]
         public Texture2D sleeves;
+        [Tooltip("Stolen Sun prototype atlas. Clear to go straight from the campaign record to flight.")]
+        public Texture2D opening;
+        [Tooltip("Shot durations in seconds. X theft, Y disco reveal, Z chase and dissolve.")]
+        public Vector3 openingSeconds = new(4, 4, 4);
         [Tooltip("Six columns. Five rows of continuous flight, one hit reaction and one firing gesture, then optional cape.")]
         public Texture2D[] cels;
         [Tooltip("Additive vertex colors for the pilots' boot trails and stardust.")]

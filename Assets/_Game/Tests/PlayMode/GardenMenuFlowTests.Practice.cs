@@ -61,7 +61,7 @@ namespace SpaceGirl.Tests
             Assert.That(unlocks.Load(), Is.Empty);
             Assert.That(slot.Current, Is.Null);
             yield return PadChoose("Play");
-            yield return Tap(true, Key.Enter, GamepadButton.South);
+            yield return ConfirmCampaign(true);
             Assert.That(unlocks.Load(), Is.EqualTo(new[] { "midnight-garden" }));
             yield return Tap(true, Key.None, GamepadButton.Start);
             yield return PadChoose("Main Menu");

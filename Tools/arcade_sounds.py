@@ -69,7 +69,41 @@ def mix(name):
     return ('0.85' if name == 'Warning' else '0.65') + ' | 1.0'
 
 
+def claw_click(t, rng):
+    """Two steel contacts, with a short mechanical knock beneath the ringing teeth."""
+    sample = 0
+    for delay, strength in [(0, .58), (.034, 1)]:
+        age = t - delay
+        if age < 0:
+            continue
+        snap = rng.uniform(-1, 1) * math.exp(-age * 260)
+        ring = sum(gain * math.sin(math.tau * hz * age) * math.exp(-age * decay)
+                   for hz, gain, decay in [(315, .56, 91), (1562, .38, 57),
+                                           (3320, .32, 36), (5177, .19, 64)])
+        sample += strength * min(1, age * 4000) * (snap + ring)
+    return sample
+
+
+def power_down(t, rng):
+    """A slowing motor with a falling electrical whine and a soft air release."""
+    spin = math.tau * (43 * t + 130 * (1 - math.exp(-2.6 * t)))
+    motor = math.sin(spin) + .36 * math.sin(2 * spin) + .22 * math.sin(4.03 * spin)
+    whine = math.sin(3.01 * spin + .5 * math.sin(19 * t))
+    air = rng.uniform(-1, 1) * .17 * math.exp(-3 * t)
+    return min(1, t * 26) * (1 - t / 1.28)**.65 * (.55 * motor + .33 * whine + air)
+
+
+OPENING = {'ClawClick': (.21, claw_click), 'PowerDown': (1.28, power_down)}
+
+
 def render(stem):
+    if stem in OPENING:
+        duration, sample = OPENING[stem]
+        rng = random.Random(stem)
+        samples = [sample(i / RATE, rng) for i in range(round(RATE * duration))]
+        gain = 28000 / max(map(abs, samples))
+        write_clip(stem, struct.pack(f'<{len(samples)}h', *(round(gain * s) for s in samples)))
+        return
     _, notes, duration, bend, noise = CUES[stem]
     rng = random.Random(stem)
     frames = bytearray()
@@ -83,6 +117,10 @@ def render(stem):
             sound = tone * (1 - noise) + noise * rng.uniform(-1, 1)
             envelope = min(1, i / 95) * (1 - t)**1.45
             frames.extend(struct.pack('<h', round(18500 * envelope * sound)))
+    write_clip(stem, frames)
+
+
+def write_clip(stem, frames):
     with wave.open(str(DEST / (stem + '.wav')), 'wb') as out:
         out.setparams((1, 2, RATE, 0, 'NONE', 'NONE'))
         out.writeframes(frames)
@@ -177,6 +215,6 @@ def update_list():
 if __name__ == '__main__':
     if sys.argv[1:] != ['--list-only']:
         DEST.mkdir(parents=True, exist_ok=True)
-        for name in sys.argv[1:] or CUES:
+        for name in sys.argv[1:] or chain(CUES, OPENING):
             render(name)
     update_list()

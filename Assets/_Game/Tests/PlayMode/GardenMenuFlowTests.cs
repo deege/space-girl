@@ -171,7 +171,7 @@ namespace SpaceGirl.Tests
             yield return Tap(true, Key.UpArrow, GamepadButton.DpadUp);
             Assert.That(Label("Campaign difficulty").text, Does.EndWith("Hard"));
             SaveFrame("Hard");
-            yield return Tap(true, Key.Enter, GamepadButton.South);
+            yield return ConfirmCampaign(true);
             var game = Game.GetComponent<GardenGame>();
             Assert.That(((GardenEncounter)game.FlightWorld).Difficulty, Is.EqualTo(PracticeDifficulty.Hard));
             yield return Tap(true, Key.Escape, GamepadButton.Start);
@@ -328,7 +328,7 @@ namespace SpaceGirl.Tests
                 stage.musicLevel = 50;
                 stage.bossLevel = 75;
                 yield return Choose("Play");
-                yield return Tap(false, Key.Enter, GamepadButton.South);
+                yield return ConfirmCampaign(false);
                 var opening = stage.musicPlaylist[0];
                 Assert.That(music.volume, Is.EqualTo(.43f * .5f).Within(.001f));
                 Assert.That(music.clip, Is.SameAs(opening));
@@ -377,7 +377,7 @@ namespace SpaceGirl.Tests
             {
                 stage.musicPlaylist = new[] { first, null, second, third };
                 yield return Choose("Play");
-                yield return Tap(false, Key.Enter, GamepadButton.South);
+                yield return ConfirmCampaign(false);
                 Assert.That(music.clip, Is.SameAs(first));
                 Assert.That(music.loop, Is.False);
                 yield return WaitForTrack(music, second);
@@ -499,6 +499,7 @@ namespace SpaceGirl.Tests
                 Assert.That(Label("Confirm heroine").isActiveAndEnabled, Is.True);
                 SaveFrame("XboxRecord");
                 yield return TapXbox(pad, buttons: 1);
+                yield return TapXbox(pad, buttons: 1);
                 AssertFreshHud();
                 if (!Application.isEditor)
                 {
@@ -537,7 +538,7 @@ namespace SpaceGirl.Tests
                 yield return null;
                 yield return null;
                 Assert.That(Label("Confirm heroine").text, Does.EndWith("Glam Rock"));
-                yield return Tap(true, Key.Enter, GamepadButton.South);
+                yield return ConfirmCampaign(true);
                 AssertFreshHud();
 
                 yield return Tap(true, Key.Escape, GamepadButton.Start);
@@ -643,7 +644,7 @@ namespace SpaceGirl.Tests
             var hitbox = pilot.Find("Torso hitbox").GetComponent<SpriteRenderer>();
             var hearts = Label("hearts");
             yield return Choose("Play");
-            yield return Tap(false, Key.Enter, GamepadButton.South);
+            yield return ConfirmCampaign(false);
             AssertFreshHud();
             SaveFrame("Sunset-Garden");
 
@@ -719,7 +720,7 @@ namespace SpaceGirl.Tests
             Assert.That(Label("title").text, Is.EqualTo("Space Girl"));
             yield return Tap(pad, Key.Enter, GamepadButton.South);
             Assert.That(Label("Confirm heroine").text, Does.EndWith("Glam Rock"));
-            yield return Tap(pad, Key.Enter, GamepadButton.South);
+            yield return ConfirmCampaign(pad);
             AssertFreshHud();
             yield return Tap(pad, Key.Escape, GamepadButton.Start);
             Assert.That(Label("title").text, Is.EqualTo("Paused"));
@@ -729,7 +730,7 @@ namespace SpaceGirl.Tests
             Assert.That(Label("title").text, Is.EqualTo("Space Girl"));
             yield return Tap(pad, Key.Enter, GamepadButton.South);
             Assert.That(Label("Confirm heroine").text, Does.EndWith("Glam Rock"));
-            yield return Tap(pad, Key.Enter, GamepadButton.South);
+            yield return ConfirmCampaign(pad);
             AssertFreshHud();
         }
 

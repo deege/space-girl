@@ -64,7 +64,7 @@ namespace SpaceGirl.Tests
             yield return Choose("Back");
             yield return Choose("Back");
             yield return Choose("Play");
-            yield return Tap(false, Key.Enter, GamepadButton.South);
+            yield return ConfirmCampaign(false);
             yield return Tap(false, Key.Escape, GamepadButton.Start);
             yield return Choose("Main Menu");
             yield return Choose("Arcade");

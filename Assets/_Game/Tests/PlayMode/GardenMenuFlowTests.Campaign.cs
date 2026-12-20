@@ -128,7 +128,7 @@ namespace SpaceGirl.Tests
         public IEnumerator LayeredSceneryTracksFlight()
         {
             yield return Choose("Play");
-            yield return Tap(false, Key.Enter, GamepadButton.South);
+            yield return ConfirmCampaign(false);
             var stage = Resources.FindObjectsOfTypeAll<CampaignStage>().First(s => s.stageId == "midnight-garden");
             var art = stage.scenery;
             var sprites = new[] { art.skyDetails, art.skyline, art.foreground, art.overhead, art.nearEdge };
@@ -173,7 +173,7 @@ namespace SpaceGirl.Tests
         {
             if (!Application.isEditor) Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
             yield return Choose("Play");
-            yield return Tap(false, Key.Enter, GamepadButton.South);
+            yield return ConfirmCampaign(false);
             var game = Game.GetComponent<GardenGame>();
             float previous = Time.captureDeltaTime;
             try
@@ -233,7 +233,7 @@ namespace SpaceGirl.Tests
         {
             if (!Application.isEditor) Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
             yield return Choose("Play");
-            yield return Tap(false, Key.Enter, GamepadButton.South);
+            yield return ConfirmCampaign(false);
             var game = Game.GetComponent<GardenGame>();
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Z, Key.X));
             var widths = new List<float>();
@@ -281,7 +281,7 @@ namespace SpaceGirl.Tests
         {
             if (!Application.isEditor) Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
             yield return Choose("Play");
-            yield return Tap(false, Key.Enter, GamepadButton.South);
+            yield return ConfirmCampaign(false);
             AssertFreshHud();
             var game = Game.GetComponent<GardenGame>();
             while (game.FlightTick is int tick)
@@ -647,7 +647,7 @@ namespace SpaceGirl.Tests
                 string button = index == 0 ? "Play" : final ? "Continue" : "Next Level";
                 Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo(button));
                 yield return PadChoose(button);
-                if (index == 0) yield return Tap(true, Key.Enter, GamepadButton.South);
+                if (index == 0) yield return ConfirmCampaign(true);
                 Assert.That(Label("stage-name").text, Is.EqualTo($"LEVEL {index + 1} · {names[index].ToUpperInvariant()}"));
                 var pilot = Game.transform.Find("Midnight Garden/Space Girl/Drawn heroine").GetComponent<SpriteRenderer>();
                 Assert.That(pilot.sprite.name, Does.StartWith("GlamRock-"));

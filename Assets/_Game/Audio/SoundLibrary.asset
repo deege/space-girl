@@ -206,3 +206,11 @@ MonoBehaviour:
     original: {fileID: 8300000, guid: a1b0cccfd91b49c98957e597396aa4be, type: 3}
     clip: {fileID: 0}
     level: 50
+  - label: Opening - chrome claw
+    original: {fileID: 8300000, guid: 7d9db24f6a6344b7937a8b16517aab5f, type: 3}
+    clip: {fileID: 0}
+    level: 87
+  - label: Opening - Earth goes dark
+    original: {fileID: 8300000, guid: c29938ba1a004e3682eecbe9b29202d9, type: 3}
+    clip: {fileID: 0}
+    level: 22

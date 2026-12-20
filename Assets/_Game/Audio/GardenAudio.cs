@@ -13,8 +13,24 @@ namespace SpaceGirl
         void SetLevels(AudioLevels levels);
     }
 
+    /// <summary>Presentation cues for the campaign opening, independent of combat events.</summary>
+    internal interface IOpeningAudio
+    {
+        /// <summary>Latch the claws around the sun.</summary>
+        void ClawClick();
+
+        /// <summary>Wind down as the daylight drains away.</summary>
+        void PowerDown();
+
+        /// <summary>Accents the disco lights on the existing music channel.</summary>
+        void OpeningHit();
+
+        /// <summary>Cut off the theft sounds if the player skips during the first shot.</summary>
+        void StopTheft();
+    }
+
     /// <summary>Music transitions and one-shot cues requested by the scene host.</summary>
-    internal interface IGardenAudio : IAudioSettings
+    internal interface IGardenAudio : IAudioSettings, IOpeningAudio
     {
         /// <summary>Playback position within the current track, or null when no music is playing.</summary>
         float? MusicSeconds { get; }
@@ -153,6 +169,27 @@ namespace SpaceGirl
             trackIndex = (trackIndex + 1) % playlist.Length;
             music.clip = playlist[trackIndex];
             music.Play();
+        }
+
+        /// <inheritdoc/>
+        public void ClawClick() => PlayTheft("ClawClick");
+
+        /// <inheritdoc/>
+        public void PowerDown() => PlayTheft("PowerDown");
+
+        /// <summary>The menu has exclusive use of the effects channel until flight begins.</summary>
+        private void PlayTheft(string stem)
+        {
+            if (arcade.TryGetValue(stem, out var entry)) effects.PlayOneShot(entry.Clip, .65f * entry.Gain);
+        }
+
+        /// <inheritdoc/>
+        public void StopTheft() => effects.Stop();
+
+        /// <inheritdoc/>
+        public void OpeningHit()
+        {
+            if (arcade.TryGetValue("MaxGroove", out var riff)) music.PlayOneShot(riff.Clip, riff.Gain);
         }
 
         /// <inheritdoc/>

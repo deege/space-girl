@@ -12,7 +12,7 @@ namespace SpaceGirl.Tests
     {
         /// <summary>Exercise every sound route, including the three kits and context-dependent pickups.</summary>
         [Test]
-        public void EventRoutesCoverAllFortyImportedSounds()
+        public void EventRoutesAndOpeningCoverAllImportedSounds()
         {
             var names = new HashSet<string>();
             foreach (Cue cue in Enum.GetValues(typeof(Cue)))
@@ -33,6 +33,7 @@ namespace SpaceGirl.Tests
             names.Add(GardenAudio.Stem(new GardenEvent(Cue.Record, default, null), default, true));
             names.Add(GardenAudio.Stem(new GardenEvent(Cue.Burst, default, null, boss: true), default));
             Assert.That(names.Count, Is.EqualTo(47));
+            names.UnionWith(new[] { "ClawClick", "PowerDown" });
             var library = AssetDatabase.LoadAssetAtPath<SoundLibrary>(SoundLibraryEditor.LibraryPath);
             Assert.That(library.menu.Clip, Is.Not.Null);
             Assert.That(library.effects.Select(entry => entry.original.name), Is.EquivalentTo(names));

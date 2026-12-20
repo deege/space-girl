@@ -45,6 +45,9 @@ namespace SpaceGirl
         /// <summary>Shows the flight HUD and clears any notice left by the preceding screen.</summary>
         void Flight();
 
+        /// <summary>Plays the fresh campaign sleeve over the still Garden entrance.</summary>
+        void Opening(ShortGardenArt art, FlightCels album, System.Numerics.Vector2 entrance, IOpeningAudio sound, Action finished);
+
         /// <summary>Identifies the active level and boss throughout the HUD, pause, and stats screens.</summary>
         void SetStage(string stageName, string bossName, string midBossName = null);
 
@@ -452,6 +455,20 @@ namespace SpaceGirl
             records.Fit(frame.sizeDelta.y);
             records.Open(albums, mode, start, back, level);
             navigation.SetSelectedGameObject(records.gameObject);
+        }
+
+        /// <inheritdoc/>
+        public void Opening(ShortGardenArt art, FlightCels album, System.Numerics.Vector2 entrance, IOpeningAudio sound, Action finished)
+        {
+            var opening = new GameObject("Stolen Sun", typeof(RectTransform)).AddComponent<CampaignOpening>();
+            opening.transform.SetParent(frame, false);
+            var skip = opening.Play(art, album, new Vector2(entrance.X, entrance.Y),
+                displaySettings.Current.reduceFlashes, sound, finished);
+            skip.font = hint.font;
+            var glyphs = skip.gameObject.AddComponent<ControlPrompts>();
+            glyphs.Initialize(skip, controls, prompts);
+            glyphs.Show(text["lesson.skip"].Replace("[Pause]", "[submit]"));
+            navigation.SetSelectedGameObject(opening.gameObject);
         }
 
         /// <inheritdoc/>
