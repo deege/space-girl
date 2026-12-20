@@ -69,6 +69,8 @@ namespace SpaceGirl
             Caption(stageLabel, 0, 210, 316, RecordCarousel.White, 24);
             stageLabel.resizeTextForBestFit = false;
             stageLabel.horizontalOverflow = HorizontalWrapMode.Overflow;
+            // CJK and Thai ascenders can exceed the nominal line box even when the visible text fits.
+            stageLabel.verticalOverflow = VerticalWrapMode.Overflow;
             Ink(stageLabel, RecordCarousel.Pink, 2);
             Caption(score, .5f, 0, 268, RecordCarousel.White, 31);
             score.supportRichText = true;

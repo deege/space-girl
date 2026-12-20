@@ -17,6 +17,10 @@ namespace SpaceGirl
         private GardenPercentSlider volumeSliderPrefab;
         private readonly List<GardenPercentSlider> volumeSliders = new();
         private GameObject settingsButton;
+        internal Action<string> LanguageSelected { private get; set; }
+        private bool followsSystem;
+        private GameObject languageArrow;
+        private const int LanguageIndex = 4;
         [SerializeField, Tooltip("Width of control-binding rows in reference pixels.")] private float settingsButtonWidth = 530;
         [SerializeField, Tooltip("Heading size for the denser control-binding pages.")] private int settingsTitleSize = 64;
         private int titleSize;
@@ -50,10 +54,71 @@ namespace SpaceGirl
                 leave();
                 navigation.SetSelectedGameObject(settingsButton);
             }
-            Show(text["settings.options"], text["menu.settings"], text.FromSource(controls.LoadMessage) ?? text["settings.choose"], Back,
+            string current = followsSystem ? text["settings.system"] : text["settings.native"];
+            Show(text["settings.options"], text["menu.settings"], text.FromSource(displaySettings.Message ?? controls.LoadMessage) ?? text["settings.choose"], Back,
                 new (string, Action)[] { (text["settings.keyboard"], () => BindingPage(false, false, leave)),
                     (text["settings.controller"], () => BindingPage(true, false, leave)), (text["settings.audio"], () => AudioPage(leave)),
-                    (text["settings.display"], () => DisplayPage(leave)), (text["menu.back"], Back) }, settings: true, focus: focus);
+                    (text["settings.display"], () => DisplayPage(leave)),
+                    (text["settings.language"] + "    ·    " + current, () => Languages(leave)),
+                    (text["menu.back"], Back) }, settings: true, focus: focus);
+            if (!languageArrow)
+            {
+                languageArrow = new GameObject("Dropdown arrow", typeof(RectTransform));
+                var rect = (RectTransform)languageArrow.transform;
+                rect.SetParent(buttons[LanguageIndex].transform, false);
+                rect.anchorMin = rect.anchorMax = new Vector2(1, .5f);
+                rect.anchoredPosition = new Vector2(-26, 0);
+                foreach (int side in new[] { -1, 1 })
+                {
+                    var stroke = new GameObject("Chevron", typeof(RectTransform)).AddComponent<Image>();
+                    stroke.rectTransform.SetParent(rect, false);
+                    stroke.rectTransform.sizeDelta = new Vector2(13, 4);
+                    stroke.rectTransform.anchoredPosition = new Vector2(side * 4, 0);
+                    stroke.rectTransform.localRotation = Quaternion.Euler(0, 0, side * 45);
+                    stroke.color = RecordCarousel.Orange;
+                    stroke.raycastTarget = false;
+                }
+            }
+            languageArrow.SetActive(true);
+        }
+
+        /// <summary>List each installed language in its own script and commit only on selection.</summary>
+        private void Languages(Action leave)
+        {
+            var anchor = (RectTransform)buttons[LanguageIndex].transform;
+            LanguageDropdown list = null;
+
+            /// <summary>Dismiss the list without changing the profile.</summary>
+            void Close()
+            {
+                list.gameObject.SetActive(false);
+                Destroy(list.gameObject);
+                navigation.SetSelectedGameObject(anchor.gameObject);
+            }
+
+            /// <summary>Rebuild the settings page using the newly applied catalog.</summary>
+            void Select(string locale)
+            {
+                Close();
+                var prefs = displaySettings.Current;
+                prefs.language = locale;
+                displaySettings.Change(prefs);
+                LanguageSelected(locale);
+                Settings(leave, LanguageIndex);
+            }
+
+            list = LanguageDropdown.Open(overlay.rectTransform, anchor, Close);
+            list.Add(firstChoice, text["settings.system"], hint.font, () => Select(null));
+            int focus = 0, index = 0;
+            foreach (string tag in GameText.Supported)
+            {
+                string name = GameText.NativeName(Resources.Load<TextAsset>("Localization/" + tag)?.text);
+                if (name == null) continue;
+                index++;
+                if (!followsSystem && tag == text.Locale) focus = index;
+                list.Add(firstChoice, name, LanguageFont(tag, out _, out _), () => Select(tag));
+            }
+            list.Focus(focus);
         }
 
         /// <summary>Shows the HUD scale slider and two independent effects switches.</summary>
@@ -84,7 +149,7 @@ namespace SpaceGirl
             {
                 hudSlider = Instantiate(volumeSliderPrefab, firstChoice.transform.parent);
                 ApplySliderFont(hudSlider);
-                hudSlider.Initialize(text["settings.scale"], settingsButtonWidth, DisplayPreferences.MinScale, DisplayPreferences.MaxScale);
+                hudSlider.Initialize(text, text["settings.scale"], settingsButtonWidth, DisplayPreferences.MinScale, DisplayPreferences.MaxScale);
                 hudSlider.transform.SetAsFirstSibling();
             }
             hudSlider.Open(prefs.hudPercent, back, ChangeHudScale);
@@ -124,7 +189,7 @@ namespace SpaceGirl
                 {
                     var slider = Instantiate(volumeSliderPrefab, firstChoice.transform.parent);
                     ApplySliderFont(slider);
-                    slider.Initialize(label, settingsButtonWidth);
+                    slider.Initialize(text, label, settingsButtonWidth);
                     slider.transform.SetSiblingIndex(volumeSliders.Count);
                     volumeSliders.Add(slider);
                 }

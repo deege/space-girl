@@ -10,6 +10,8 @@ namespace SpaceGirl
         public const int MinScale = 80, MaxScale = 115;
         public int hudPercent;
         public bool reduceFlashes, screenShake;
+        /// <summary>Optional language override. Empty profiles follow the system UI culture.</summary>
+        public string language;
 
         /// <summary>Creates a profile with a HUD scale supported by the playfield layout.</summary>
         public DisplayPreferences(int percent, bool reduceFlashes, bool screenShake)
@@ -17,6 +19,7 @@ namespace SpaceGirl
             hudPercent = Math.Clamp(percent, MinScale, MaxScale);
             this.reduceFlashes = reduceFlashes;
             this.screenShake = screenShake;
+            language = null;
         }
 
         public static DisplayPreferences Default => new DisplayPreferences(100, false, true);
@@ -28,7 +31,7 @@ namespace SpaceGirl
         /// <summary>Reads the profile or returns the original presentation defaults.</summary>
         DisplayPreferences Load();
 
-        /// <summary>Writes all three preferences together.</summary>
+        /// <summary>Writes the display preferences together.</summary>
         void Save(DisplayPreferences preferences);
     }
 
@@ -45,7 +48,8 @@ namespace SpaceGirl
         public DisplayPreferences Load()
         {
             var saved = ES3.Load("display", path, DisplayPreferences.Default, settings);
-            return new DisplayPreferences(saved.hudPercent, saved.reduceFlashes, saved.screenShake);
+            saved.hudPercent = Math.Clamp(saved.hudPercent, DisplayPreferences.MinScale, DisplayPreferences.MaxScale);
+            return saved;
         }
 
         /// <inheritdoc/>

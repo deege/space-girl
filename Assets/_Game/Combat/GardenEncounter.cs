@@ -10,7 +10,7 @@ namespace SpaceGirl
         internal const int Hz = 60;
         internal const float ScenerySpeed = 100, MinimumFlightSpeed = 120;
         internal const float VentLiftPerSecond = 268.75f;
-        internal const int AlbumSize = 5, GrazeWidth = 16;
+        internal const int AlbumSize = 5, AlbumBonus = 10_000, GrazeWidth = 16;
         internal const int RailChargeTicks = 48, RailLiveTicks = 12, RailHalfHeight = 11;
         internal const int MaxPower = 3, ChargeCap = 3;
         internal const int FireCadence = 9, BombCadence = 28, GroundwaveCadence = 14;
@@ -745,7 +745,7 @@ namespace SpaceGirl
                 if (Hearts > 0 && Overlaps(record.Position, Torso, 21))
                 {
                     int award = Award(500, true);
-                    if (++RecordsCollected == GardenTuning.AlbumSize) award += Award(10000, fixedBonus: true);
+                    if (++RecordsCollected == GardenTuning.AlbumSize) award += Award(GardenTuning.AlbumBonus, fixedBonus: true);
                     events.Add(new GardenEvent(Cue.Record, record.Position, record.Source, award, recordNumber: RecordsCollected));
                     records.RemoveAt(i);
                 }

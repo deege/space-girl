@@ -1,0 +1,355 @@
+menu.title	Ultraviolet Chrome
+menu.brand	Ultraviolet Chrome
+menu.campaign	Hikâye
+record.difficulty	Zorluk   {0}
+menu.records	Rekorlar
+records.failed	Yerel rekorlara ulaşılamıyor
+records.ranked	1CC sıralaması
+records.best	Bölüm rekorları
+records.awards	Başarımlar
+records.next	Sonraki zorluk
+records.empty	Listeye girmek için hikâyeyi tek denemede bitir.
+records.locked	Kilitli
+records.earned	Kazanıldı
+award.first-light	İlk Işık — Gece Yarısı Bahçesi bölümünü geç
+award.high-tide	Yükselen Sular — Gökyüzü Bir Okyanus bölümünü geç
+award.campaign-clear	Bis — Hikâyeyi bitir
+award.one-credit	1CC — Tek denemede bitir
+award.perfect-album	Kusursuz Albüm — Bir bölümü beş plakla bitir
+challenge.attack	Puan Avı
+challenge.revue	Patron Geçidi
+revue.select	Bir yüz seç
+revue.a	A yüzü
+revue.b	B yüzü
+revue.range	{0}  /  {1}
+records.category	{0}  /  {1}
+challenge.rush	Patron Maratonu
+challenge.locked	Patron Maratonu kilidini açmak için hikâyeyi bitir.
+challenge.start	Denemeye başla
+challenge.restart	Baştan başla
+challenge.empty	Henüz puan yok
+challenge.kit	Tek deneme · Üç kalp · Güç 1 · Prizma yok
+challenge.hud	{0} · {1} · {2}
+menu.arcade	Atari
+menu.tutorial	Uçuş Okulu
+lesson.1	[Move] Yön ver. Yalnızca göğsündeki işarete isabet eden atışlar hasar verir.
+lesson.2	[Fire] İleri ateş et. Sürekli ateş için basılı tut.
+lesson.3	[Ground Bomb] Altındaki hedeflere bomba bırak.
+lesson.4	[Fire] Yeşil prizmanın rengini değiştirmek için ona ateş et.
+lesson.5	[Move] Yükünü depolamak için prizmanın içine uç.
+lesson.6	[Prism Release] Mermileri temizlemek için Güneş Patlaması gücünü kullan.
+lesson.7	[Move] Sabit dur. Mermi göğsündeki işareti sıyırıp geçsin.
+lesson.8	[Move] Altın plağı yakala. Beş plakla Kusursuz Albüm kazanırsın.
+lesson.9	Düşman düşürmek, sıyrılmak ve plak toplamak ritmini artırır. Vurulursan ritmin bozulur.
+lesson.skip	[Pause] Atla
+menu.select	[submit] Seç
+menu.demo	Demo   •   {0}
+menu.continue	Devam et
+menu.resumeStage	Devam et  •  {0}
+menu.play	Oyna
+menu.practice	Antrenman
+menu.settings	Ayarlar
+menu.quit	Çık
+menu.back	Geri
+menu.main	Ana menü
+menu.cancel	İptal
+menu.paused	Duraklatıldı
+touch.fire	Ateş et
+touch.bomb	Bomba
+touch.prism	Prizma
+menu.resume	Devam et
+menu.retry	Tekrar dene
+menu.controls	[Move] Hareket et     [Fire] Ateş et     [Ground Bomb] Yer bombası     [Prism Release] Prizma     [Pause] Duraklat     [submit] Seç
+
+practice.select	Bölüm seçimi
+practice.locked	Bir bölümü burada açmak için önce hikâye modunda oyna.
+practice.title	Bölüm seç
+practice.move	Hareket et
+practice.choose	Seç
+practice.difficulty	Antrenman  /  Zorluk
+practice.empty	Prizma yükü yok
+practice.kit	Başlangıç • {0} kalp • Güç {1} • {2} • Yavru kedi yok\nZorluk, düşmanların ne sıklıkla ateş ettiğini belirler.
+practice.Easy	Kolay
+practice.Normal	Normal
+practice.Hard	Zor
+practice.clear	Antrenman tamamlandı · {0}
+practice.ended	Antrenman sona erdi · {0}
+practice.loadFailed	Kayıtlı antrenman bölümleri yüklenemedi.
+practice.saveFailed	Açılan antrenman bölümü bir sonraki oyun için kaydedilemedi.
+
+record.title	Kahramanını seç
+record.back	Geri
+record.play	{0} ile oyna
+record.GlamRock	Glam Rock
+record.DiscoQueen	Disko Kraliçesi
+record.SpaceRacer	Uzay Yarışçısı
+abilities.GlamRock	Güneş okları • Patlayan ateş topu • Dengeli uçuş
+abilities.DiscoQueen	Geniş açılı atışlar • Seken diskler • Yavaş uçuş
+abilities.SpaceRacer	Seri atışlar • Aşağı yönlü enerji darbesi • Hızlı uçuş
+
+results.victory	Zafer
+results.defeat	Yenilgi
+results.viewStats	İstatistikleri gör
+results.next	Sonraki bölüm
+results.practice	Antrenman bölümleri
+results.retry	Bölümü tekrar dene
+results.quit	Oyundan çık
+results.level	Bu bölüm
+results.total	Hikâye toplamı
+results.stats	İstatistikler
+results.score	Puan
+results.time	Uçuş süresi
+results.defeats	Yok edilen düşman
+results.hits	Alınan darbe
+results.rescues	Kurtarılanlar
+results.fireAccuracy	Atış isabeti
+results.bombAccuracy	Bomba isabeti
+results.power	Güç {0}/3
+results.hearts	Kalp {0}/3
+results.kittens	Yavru kedi {0}
+results.charge	{0} ×{1}
+results.grazes	Sıyrılma {0}
+results.records	Plak {0}/{1}
+results.legacy	Bu kaydın önceki bölümlerinde yalnızca puan tutuldu.
+results.noAccuracy	Bu kaydın önceki bölümlerinde silah isabeti kaydedilmedi.
+results.destination	Sıradaki   {0}
+results.complete	Hikâye tamamlandı
+results.clear	Bölüm tamamlandı
+results.ended	Oyun sona erdi
+save.incompatible	Kayıt noktası uyumsuz. Oyna seçeneği yeni bir hikâye başlatır.
+save.unreadable	Kayıt noktası okunamadı. Oyna seçeneği yeni bir hikâye başlatır.
+save.saved	Kaydedildi • Oyundan çıkarsan Devam et ile buraya dönersin.
+save.firstLight	İlk Işık açıldı
+save.failed	Hikâye kaydedilemedi. Bu oturumda sonraki bölüme geçebilirsin.
+save.clearFailed	Hikâye tamamlandı olarak kaydedilemedi ve kayıt noktası silinemedi.
+
+hud.level	Bölüm {0} · {1}
+hud.practice	Antrenman · {0} · {1}
+hud.score	Puan
+hud.groove	Ritim ×{0}
+notice.extend	Ek kalp
+results.oneCredit	1CC • Tek denemede tamamlandı
+hud.graze	Sıyrılma  +{0}
+notice.record	Plak  +{0}
+notice.album	Kusursuz Albüm  +{0}
+hud.hearts	Kalp
+hud.power	Güç
+hud.kittens	Yavru kedi
+hud.prism	Prizma
+hud.charges	{0} Sv. {1}
+notice.spectrum	Tayf Kırılması  +{0}
+notice.power	Güç arttı • Seviye {0}
+notice.charge	{0} Sv. {1}
+notice.maxPower	Tam güç!
+notice.fullCharge	Yük dolu!
+notice.cycle	Prizma  •  {0}
+notice.match	Eşleşti!  +{0}
+notice.release	{0} kullanıldı
+notice.rescue	Yavru kedi kurtarıldı
+notice.rescueBonus	Yavru kedi kurtarıldı  +{0}
+notice.saved	Ekran görüntüsü kaydedildi
+notice.failed	Ekran görüntüsü alınamadı
+
+settings.options	Seçenekler
+settings.choose	[submit] Değiştirmek istediğin ayarı seç.
+settings.language	Dil
+settings.system	Sistem dili
+settings.native	Türkçe
+settings.keyboard	Klavye
+settings.controller	Oyun kumandası
+settings.audio	Ses
+settings.display	Görüntü
+settings.flashes	Parlamaları azalt    ·    {0}
+settings.shake	Ekran sarsıntısı    ·    {0}
+settings.on	Açık
+settings.off	Kapalı
+settings.scale	Gösterge boyutu
+settings.displayHelp	[horizontal] Boyutu değiştir   [submit] Aç/kapat
+settings.audioHelp	[vertical] Ses türünü seç   [horizontal] Sesi ayarla
+settings.master	Genel ses
+settings.music	Müzik
+settings.effects	Ses efektleri
+settings.movement	Hareket
+settings.restore	Varsayılana dön
+settings.controls	Oyun kontrolleri
+settings.rebind	[submit] Tuş atamasını değiştir
+settings.stick	[stick] çubuğunu oynat veya [dpad] tuşuna bas     [padCancel] İptal   •   10 s
+settings.padPrompt	Kumandada bir tuşa bas     [padCancel] İptal   •   10 s
+settings.keyPrompt	Bir tuşa bas     [keyCancel] İptal   •   10 s
+settings.listening	Giriş bekleniyor…
+settings.unchanged	Atama değişmedi.
+settings.conflict	Tuş çakışması
+settings.swapTitle	Tuşlar değiştirilsin mi?
+settings.swapHelp	{0} şu anda {1} için kullanılıyor. {2} ile yer değiştirsin mi?
+settings.swap	Değiştir
+settings.keep	Atamalar değişmedi.
+settings.resetTitle	Varsayılana dönülsün mü?
+settings.resetHelp	[submit] Onayla • Bu cihazın varsayılan tuş atamaları geri yüklensin mi?
+
+source.controls.load	Kontroller okunamadı. Varsayılan ayarlar kullanılıyor.
+source.controls.saved	Kontroller kaydedildi.
+source.controls.failed	Kaydedilemedi. Önceki tuş atamaları geri yüklendi.
+source.audio.load	Ses düzeyleri yüklenemedi. Varsayılan ayarlar kullanılıyor.
+source.audio.failed	Ses kaydedilemedi. Değişiklik yalnızca bu oturumda geçerli.
+source.display.load	Görüntü ayarları yüklenemedi. Varsayılan ayarlar kullanılıyor.
+source.display.failed	Görüntü kaydedilemedi. Değişiklik yalnızca bu oturumda geçerli.
+source.binding.move	Hareket et
+source.binding.moveAlt	Hareket et (alternatif)
+source.binding.fire	Ateş et
+source.binding.fireAlt	Ateş et (alternatif)
+source.binding.bomb	Yer bombası
+source.binding.release	Prizma kullan
+source.binding.pause	Duraklat
+source.binding.capture	Ekran görüntüsü
+source.binding.up	Yukarı
+source.binding.down	Aşağı
+source.binding.left	Sola
+source.binding.right	Sağa
+source.binding.upAlt	Yukarı (alternatif)
+source.binding.downAlt	Aşağı (alternatif)
+source.binding.leftAlt	Sola (alternatif)
+source.binding.rightAlt	Sağa (alternatif)
+
+source.effect.power	Güç
+source.effect.sunburst	Güneş Patlaması
+source.effect.groundwave	Yer Dalgası
+source.effect.starLance	Yıldız Mızrağı
+source.effect.spectrum	Tayf Kırılması
+source.effect.mirrors	Aynalar
+source.effect.bass	Bas Darbesi
+source.effect.chain	Zincirleme Şimşek
+source.effect.party	Yıldız Partisi
+source.effect.slipstream	Hava Koridoru
+source.effect.pileDriver	Şahmerdan
+source.effect.laser	Lazer Çizgisi
+source.effect.timeWarp	Zaman Bükülmesi
+
+source.stage.midnight-garden	Gece Yarısı Bahçesi
+source.boss.midnight-garden	Güneş Çiçeği
+source.section.seedbeds	Açık Fidelikler
+source.section.planters	Uçan Saksılar
+source.section.canopy	Alçak Dallar
+source.section.fissure	Yarığa Doğru
+source.section.clearing	Güneş Çiçeği Meydanı
+source.phase.solar-bloom	Güneş Çiçeği · Tutulma
+
+source.stage.chrome-canyon	Krom Kanyonu
+source.stage.balloon-race	Büyük Balon Yarışı
+source.boss.chrome-canyon	Makas Bekçisi
+source.section.cut	Krom Geçidi
+source.section.viaduct	Bakır Viyadük
+source.section.foundry	Virajlı Dökümhane
+source.section.switchyard	Makas Sahası
+source.phase.switchyard-warden	Bekçinin raylı topları hazır
+
+source.stage.sky-ocean	Gökyüzü Bir Okyanus
+source.boss.sky-ocean	Gelgit Vatozu
+source.section.shoal	Mor Sığlık
+source.section.reef	Sürüklenen Resif
+source.section.tide	Gelgit Çizgisi
+source.phase.tidekeeper	Gelgit Vatozu • Sular yükseliyor
+
+source.stage.electric-city	Elektrik Şehri
+source.stage.pinball-paradise	Pinball Cenneti
+source.stage.haunted-drive-in	Hayaletli Arabalı Sinema
+source.stage.saturn-disco	Satürn Paten Diskosu
+source.stage.sun-factory	Güneş Fabrikası
+source.boss.electric-city	Şebeke Şefi
+source.section.tram	Eve Giden Son Tramvay
+source.section.arcade	Karanlık Atari Salonu
+source.section.exchange	Röle Merkezi
+source.section.grid	Canlı Şebeke
+source.phase.grid-conductor	Şebeke Şefi • İki bobin de aktif
+
+source.stage.inside-the-prism	Prizmanın İçinde
+source.boss.inside-the-prism	İçi Boş Güneş
+source.section.threshold	Yontulmuş Kapı
+source.section.gallery	Aynalı Galeri
+source.section.iris	Kör İris
+source.section.heart	Prizmanın Kalbi
+source.phase.hollow-sun	İçi Boş Güneş • Parçalanmış taç
+source.phase.open	Güneş Çiçeği açılıyor
+
+source.section.balloon-race-start	Başlangıç Çizgisi
+source.section.balloon-race-circus	Uçan Sirk
+source.section.balloon-race-clouds	Bulutların Üstünde
+source.section.balloon-race-storm	Fırtına Cephesi
+source.section.balloon-race-finish	Bitiş Çizgisi
+source.phase.balloon-race-second-wind	İkinci Nefes
+source.phase.balloon-race-headwind	Karşı Rüzgâr
+source.midBossTitle.balloon-race	Fırtına Lepistesi
+source.bossTitle.balloon-race	Baron Körük
+source.section.chrome-canyon-brass-elevator	Pirinç Asansör
+source.section.chrome-canyon-hot-wax-bend	Sıcak Balmumu Virajı
+source.section.chrome-canyon-boogie-boiler	Bugi Kazanı
+source.section.chrome-canyon-gold-rush-express	Altına Hücum Ekspresi
+source.phase.chrome-canyon-double-shift	Çift vardiya
+source.midBossTitle.chrome-canyon	Ray Bekçisi
+source.section.electric-city-penthouse-funk	Çatı Katında Funk
+source.section.electric-city-neon-fire-escape	Neon Yangın Merdiveni
+source.section.electric-city-radio-freefall	Radyo Serbest Düşüş
+source.section.electric-city-electric-slide	Elektrikli Kaydırak
+source.section.electric-city-midnight-line	Gece Yarısı Hattı
+source.phase.electric-city-grid-overload	Şebeke aşırı yüklendi
+source.midBossTitle.electric-city	Şalter Ustası
+source.section.haunted-drive-in-gate	Şimdi Gösterimde
+source.section.haunted-drive-in-snacks	Büfe
+source.section.haunted-drive-in-ushers	Işığı Takip Et
+source.section.haunted-drive-in-saucers	İstila!
+source.section.haunted-drive-in-projector	Hayalet Projektör
+source.section.haunted-drive-in-cruise	Ölüm Virajı
+source.section.haunted-drive-in-double	İki Film Birden
+source.section.haunted-drive-in-reverse	Makarayı Değiştir!
+source.section.haunted-drive-in-claw	Beyaz Perdeden Gelen
+source.section.haunted-drive-in-monster	Makara Canavarı
+source.phase.haunted-drive-in-final-reel	Son makara
+source.section.inside-the-prism-kaleidoscope	Kaleydoskop
+source.section.inside-the-prism-mirrorball-stair	Disko Topu Merdiveni
+source.section.inside-the-prism-double-exposure	Çift Pozlama
+source.section.inside-the-prism-ultraviolet-dive	Morötesi Dalış
+source.section.inside-the-prism-last-dance	Son Dans
+source.phase.inside-the-prism-full-spectrum	Tam tayf
+source.midBossTitle.inside-the-prism	Taç Küre
+source.bossTitle.inside-the-prism	İçi Boş Güneş
+source.midBossTitle.midnight-garden	Güneş Tomurcuğu
+source.phase.midnight-garden-high-pollen	Yoğun polen
+source.section.pinball-paradise-insert	Jeton At
+source.section.pinball-paradise-bumpers	Tampon Geçidi
+source.section.pinball-paradise-flippers	Pinball Çılgınlığı
+source.section.pinball-paradise-crown	Kral Tampon
+source.section.pinball-paradise-tilt	TİLT!
+source.section.pinball-paradise-multiball	ÇOKLU TOP!
+source.section.pinball-paradise-million	Milyon Dolarlık Yol
+source.section.pinball-paradise-jackpot	Şanslı Yediler
+source.phase.pinball-paradise-jackpot	Büyük ikramiye
+source.section.saturn-disco-stardust	Yıldız Tozu Dansı
+source.section.saturn-disco-slingshot	Ay Sapanı
+source.section.saturn-disco-binary	İkili Bugi
+source.section.saturn-disco-meteor	Meteor Derbisi
+source.section.saturn-disco-skate	Roket Paten
+source.section.saturn-disco-cassini	Cassini Bölümü
+source.section.saturn-disco-switch	Keskin Dönüş
+source.section.saturn-disco-rings	Buz Halkaları
+source.section.saturn-disco-eclipse	Tam Tutulma
+source.section.saturn-disco-saturn	Satürn Yükseliyor
+source.phase.saturn-disco-meteor-shower	Meteor yağmuru
+source.section.sky-ocean-pearl-dive	İnci Dalışı
+source.section.sky-ocean-foam-fanfare	Köpük Fanfarı
+source.section.sky-ocean-blue-vinyl-whirlpool	Mavi Plak Girdabı
+source.section.sky-ocean-jellyfish-jive	Denizanası Dansı
+source.section.sky-ocean-breakwater-boogie	Dalgakıran Bugisi
+source.phase.sky-ocean-ink-tide	Mürekkep dalgası
+source.bossTitle.sky-ocean	Madam Hokka
+source.section.sun-factory-day-shift	Gündüz Vardiyası
+source.section.sun-factory-stamping-line	Pres Hattı
+source.section.sun-factory-liquid-gold	Sıvı Altın
+source.section.sun-factory-furnace-hall	Fırın Salonu
+source.section.sun-factory-kiln-imp	Fırın Cini
+source.section.sun-factory-conveyor-dive	Taşıma Bandına Dalış
+source.section.sun-factory-counterweight	Karşı Ağırlık
+source.section.sun-factory-hot-rollers	Sıcak Silindirler
+source.section.sun-factory-solar-maximum	Güneş Maksimumu
+source.section.sun-factory-lady-sol	Leydi Sol
+source.phase.sun-factory-stoke-the-forge	Ocağı harla
+source.phase.sun-factory-solar-maximum	Güneş maksimumu
+source.phase.finale	Son bölüm

@@ -1,0 +1,355 @@
+menu.title	Ultraviolet Chrome
+menu.brand	Ultraviolet Chrome
+menu.campaign	Kampaň
+record.difficulty	Obtížnost {0}
+menu.records	Rekordy
+records.failed	Místní rekordy nejsou dostupné
+records.ranked	Nejlepší skóre 1CC
+records.best	Rekordy úrovní
+records.awards	Úspěchy
+records.next	Další obtížnost
+records.empty	Pro zápis do žebříčku dokonči kampaň bez opakování.
+records.locked	Zamčeno
+records.earned	Získáno
+award.first-light	První paprsek — dokonči Půlnoční zahradu
+award.high-tide	Příliv — dokonči úroveň Nebe je oceán
+award.campaign-clear	Přídavek — dokonči kampaň
+award.one-credit	1CC — dohraj hru na jeden pokus
+award.perfect-album	Kompletní album — dokonči úroveň s pěti deskami
+challenge.attack	Honba za skóre
+challenge.revue	Přehlídka bossů
+revue.select	Vyber stranu
+revue.a	Strana A
+revue.b	Strana B
+revue.range	{0}  /  {1}
+records.category	{0}  /  {1}
+challenge.rush	Maraton bossů
+challenge.locked	Dokonči kampaň a odemkni maraton bossů.
+challenge.start	Začít
+challenge.restart	Začít znovu
+challenge.empty	Zatím žádné skóre
+challenge.kit	Jeden pokus · Tři srdce · Síla 1 · Bez hranolu
+challenge.hud	{0} · {1} · {2}
+menu.arcade	Arkáda
+menu.tutorial	Letecká škola
+lesson.1	[Move] Řiď let. Zásah platí jen do značky na hrudi.
+lesson.2	[Fire] Střílej vpřed. Podržením střílíš nepřetržitě.
+lesson.3	[Ground Bomb] Svrhni bombu na cíle pod sebou.
+lesson.4	[Fire] Střel do zeleného hranolu a změň jeho barvu.
+lesson.5	[Move] Vleť do hranolu a získej náboj.
+lesson.6	[Prism Release] Spusť sluneční erupci a vyčisti obrazovku od střel.
+lesson.7	[Move] Zůstaň na místě. Nech střelu proletět těsně kolem značky.
+lesson.8	[Move] Chyť zlatou desku. Pět desek tvoří kompletní album.
+lesson.9	Sestřely, těsné úhyby a desky zrychlují rytmus. Zásah ho přeruší.
+lesson.skip	[Pause] Přeskočit
+menu.select	[submit] Vybrat
+menu.demo	Demo • {0}
+menu.continue	Pokračovat
+menu.resumeStage	Pokračovat  •  {0}
+menu.play	Hrát
+menu.practice	Trénink
+menu.settings	Nastavení
+menu.quit	Konec
+menu.back	Zpět
+menu.main	Hlavní nabídka
+menu.cancel	Zrušit
+menu.paused	Pauza
+touch.fire	Střelba
+touch.bomb	Bomba
+touch.prism	Hranol
+menu.resume	Pokračovat
+menu.retry	Zkusit znovu
+menu.controls	[Move] Pohyb   [Fire] Střelba   [Ground Bomb] Svrhnout bombu   [Prism Release] Hranol   [Pause] Pauza   [submit] Vybrat
+
+practice.select	Výběr úrovně
+practice.locked	Zahraj si úroveň v kampani a odemkni ji pro trénink.
+practice.title	Vyber úroveň
+practice.move	Pohyb
+practice.choose	Vybrat
+practice.difficulty	Trénink / Obtížnost
+practice.empty	Hranol bez náboje
+practice.kit	Výbava • Srdce {0} • Síla {1} • {2} • Bez koťat\nObtížnost určuje, jak často nepřátelé střílejí.
+practice.Easy	Lehká
+practice.Normal	Normální
+practice.Hard	Těžká
+practice.clear	Trénink splněn · {0}
+practice.ended	Konec tréninku · {0}
+practice.loadFailed	Uložené tréninkové úrovně se nepodařilo načíst.
+practice.saveFailed	Odemčenou tréninkovou úroveň se nepodařilo uložit.
+
+record.title	Vyber hrdinku
+record.back	Zpět
+record.play	Hrát jako {0}
+record.GlamRock	Glam Rock
+record.DiscoQueen	Královna diska
+record.SpaceRacer	Vesmírná závodnice
+abilities.GlamRock	Sluneční střely • Výbušná koule • Střední rychlost
+abilities.DiscoQueen	Vějíř střel • Odrazné disky • Pomalý let
+abilities.SpaceRacer	Rychlé dávky • Výboj dolů • Rychlý let
+
+results.victory	Vítězství
+results.defeat	Porážka
+results.viewStats	Statistiky
+results.next	Další úroveň
+results.practice	Trénink úrovní
+results.retry	Opakovat úroveň
+results.quit	Ukončit hru
+results.level	Tato úroveň
+results.total	Celá kampaň
+results.stats	Statistiky
+results.score	Skóre
+results.time	Doba letu
+results.defeats	Poražení nepřátelé
+results.hits	Utržené zásahy
+results.rescues	Zachráněná koťata
+results.fireAccuracy	Přesnost střelby
+results.bombAccuracy	Přesnost bomb
+results.power	Síla {0}/3
+results.hearts	Srdce {0}/3
+results.kittens	Koťata {0}
+results.charge	{0} ×{1}
+results.grazes	Těsné úhyby {0}
+results.records	Desky {0}/{1}
+results.legacy	Z dřívějších úrovní se uložilo jen skóre.
+results.noAccuracy	V dřívějších úrovních se přesnost nesledovala.
+results.destination	Následuje {0}
+results.complete	Kampaň dokončena
+results.clear	Úroveň dokončena
+results.ended	Konec pokusu
+save.incompatible	Nekompatibilní kontrolní bod. Volbou Hrát zahájíš novou kampaň.
+save.unreadable	Kontrolní bod nelze načíst. Volbou Hrát zahájíš novou kampaň.
+save.saved	Kontrolní bod uložen • Příště se sem vrátíš volbou Pokračovat.
+save.firstLight	Získán úspěch První paprsek
+save.failed	Kampaň se nepodařilo uložit. Do další úrovně můžeš přejít do ukončení hry.
+save.clearFailed	Dokončení kampaně nelze uložit nebo kontrolní bod nelze smazat.
+
+hud.level	Úroveň {0} · {1}
+hud.practice	Trénink · {0} · {1}
+hud.score	Skóre
+hud.groove	Rytmus ×{0}
+notice.extend	Srdce navíc
+results.oneCredit	1CC • Na jeden pokus
+hud.graze	Těsný úhyb +{0}
+notice.record	Deska +{0}
+notice.album	Kompletní album +{0}
+hud.hearts	Srdce
+hud.power	Síla
+hud.kittens	Koťata
+hud.prism	Hranol
+hud.charges	{0} úr. {1}
+notice.spectrum	Zlom spektra +{0}
+notice.power	Posílení • Stupeň {0}
+notice.charge	{0} úr. {1}
+notice.maxPower	Síla na maximu!
+notice.fullCharge	Plně nabito!
+notice.cycle	Hranol • {0}
+notice.match	Shoda! +{0}
+notice.release	Aktivace • {0}
+notice.rescue	Kotě zachráněno
+notice.rescueBonus	Kotě zachráněno +{0}
+notice.saved	Snímek uložen
+notice.failed	Snímek se nepodařilo uložit
+
+settings.options	Volby
+settings.choose	[submit] Vyber, co chceš upravit.
+settings.language	Jazyk
+settings.system	Podle systému
+settings.native	Čeština
+settings.keyboard	Klávesnice
+settings.controller	Ovladač
+settings.audio	Zvuk
+settings.display	Obraz
+settings.flashes	Méně záblesků · {0}
+settings.shake	Otřesy obrazu · {0}
+settings.on	Zap.
+settings.off	Vyp.
+settings.scale	Velikost rozhraní
+settings.displayHelp	[horizontal] Velikost   [submit] Přepnout
+settings.audioHelp	[vertical] Kanál   [horizontal] Hlasitost
+settings.master	Celková hlasitost
+settings.music	Hudba
+settings.effects	Zvukové efekty
+settings.movement	Pohyb
+settings.restore	Obnovit výchozí
+settings.controls	Ovládání hry
+settings.rebind	[submit] Změnit přiřazení
+settings.stick	Pohni [stick] nebo stiskni [dpad]    [padCancel] Zrušit  •  Čekám 10 s
+settings.padPrompt	Stiskni tlačítko na ovladači.    [padCancel] Zrušit  •  Čekám 10 s
+settings.keyPrompt	Stiskni klávesu.    [keyCancel] Zrušit  •  Čekám 10 s
+settings.listening	Čekám na vstup…
+settings.unchanged	Přiřazení nezměněno.
+settings.conflict	Obsazené tlačítko
+settings.swapTitle	Prohodit tlačítka?
+settings.swapHelp	Tlačítko {0} už slouží pro „{1}“. Prohodit s {2}?
+settings.swap	Prohodit
+settings.keep	Přiřazení se nezměnila.
+settings.resetTitle	Obnovit výchozí?
+settings.resetHelp	[submit] Potvrdit • Obnovit výchozí ovládání pro toto zařízení?
+
+source.controls.load	Ovládání nelze načíst. Platí výchozí nastavení.
+source.controls.saved	Ovládání uloženo.
+source.controls.failed	Ovládání nelze uložit. Platí předchozí přiřazení.
+source.audio.load	Hlasitost nelze načíst. Platí výchozí nastavení.
+source.audio.failed	Hlasitost nelze uložit. Změna platí do ukončení hry.
+source.display.load	Nastavení obrazu nelze načíst. Platí výchozí hodnoty.
+source.display.failed	Nastavení obrazu nelze uložit. Změna platí do ukončení hry.
+source.binding.move	Pohyb
+source.binding.moveAlt	Pohyb (náhradní)
+source.binding.fire	Střelba
+source.binding.fireAlt	Střelba (náhradní)
+source.binding.bomb	Svrhnout bombu
+source.binding.release	Aktivovat hranol
+source.binding.pause	Pauza
+source.binding.capture	Snímek obrazovky
+source.binding.up	Nahoru
+source.binding.down	Dolů
+source.binding.left	Doleva
+source.binding.right	Doprava
+source.binding.upAlt	Nahoru (náhradní)
+source.binding.downAlt	Dolů (náhradní)
+source.binding.leftAlt	Doleva (náhradní)
+source.binding.rightAlt	Doprava (náhradní)
+
+source.effect.power	Síla
+source.effect.sunburst	Sluneční erupce
+source.effect.groundwave	Zemní vlna
+source.effect.starLance	Hvězdné kopí
+source.effect.spectrum	Zlom spektra
+source.effect.mirrors	Zrcadla
+source.effect.bass	Basový úder
+source.effect.chain	Řetězový záblesk
+source.effect.party	Hvězdná párty
+source.effect.slipstream	Vzdušný proud
+source.effect.pileDriver	Beranidlo
+source.effect.laser	Laserový paprsek
+source.effect.timeWarp	Časový zlom
+
+source.stage.midnight-garden	Půlnoční zahrada
+source.boss.midnight-garden	Sluneční květ
+source.section.seedbeds	Otevřené záhony
+source.section.planters	Plovoucí truhlíky
+source.section.canopy	Pod korunami
+source.section.fissure	Cesta k průrvě
+source.section.clearing	Mýtina Slunečního květu
+source.phase.solar-bloom	Sluneční květ · Zatmění
+
+source.stage.chrome-canyon	Chromový kaňon
+source.stage.balloon-race	Velký závod balónů
+source.boss.chrome-canyon	Strážce kolejiště
+source.section.cut	Chromový zářez
+source.section.viaduct	Měděný viadukt
+source.section.foundry	Slévárna v zatáčce
+source.section.switchyard	Seřaďovací nádraží
+source.phase.switchyard-warden	Strážcova elektromagnetická děla připravena
+
+source.stage.sky-ocean	Nebe je oceán
+source.boss.sky-ocean	Rejnok, strážce přílivu
+source.section.shoal	Fialová mělčina
+source.section.reef	Bludný útes
+source.section.tide	Hranice přílivu
+source.phase.tidekeeper	Strážce • Příliv stoupá
+
+source.stage.electric-city	Elektrické město
+source.stage.pinball-paradise	Pinballový ráj
+source.stage.haunted-drive-in	Strašidelné autokino
+source.stage.saturn-disco	Diskotéka na bruslích na Saturnu
+source.stage.sun-factory	Továrna na slunce
+source.boss.electric-city	Dirigent sítě
+source.section.tram	Poslední tramvaj domů
+source.section.arcade	Herna potmě
+source.section.exchange	Reléová ústředna
+source.section.grid	Síť pod proudem
+source.phase.grid-conductor	Dirigent sítě • Obě cívky pod proudem
+
+source.stage.inside-the-prism	Uvnitř hranolu
+source.boss.inside-the-prism	Duté slunce
+source.section.threshold	Broušená brána
+source.section.gallery	Zrcadlová galerie
+source.section.iris	Slepá clona
+source.section.heart	Srdce hranolu
+source.phase.hollow-sun	Duté slunce • Rozbitá koróna
+source.phase.open	Sluneční květ se otevírá
+
+source.section.balloon-race-start	Startovní čára
+source.section.balloon-race-circus	Létající cirkus
+source.section.balloon-race-clouds	Nad oblaky
+source.section.balloon-race-storm	Bouřková fronta
+source.section.balloon-race-finish	Cílová čára
+source.phase.balloon-race-second-wind	Druhý dech
+source.phase.balloon-race-headwind	Protivítr
+source.midBossTitle.balloon-race	Vichřice Paví očko
+source.bossTitle.balloon-race	Baron Foukálek
+source.section.chrome-canyon-brass-elevator	Mosazný výtah
+source.section.chrome-canyon-hot-wax-bend	Zatáčka horkého vosku
+source.section.chrome-canyon-boogie-boiler	Boogie kotel
+source.section.chrome-canyon-gold-rush-express	Expres Zlatá horečka
+source.phase.chrome-canyon-double-shift	Dvojitá směna
+source.midBossTitle.chrome-canyon	Strážce kolejí
+source.section.electric-city-penthouse-funk	Funk v podkroví
+source.section.electric-city-neon-fire-escape	Neonové požární schodiště
+source.section.electric-city-radio-freefall	Rádio ve volném pádu
+source.section.electric-city-electric-slide	Elektrický skluz
+source.section.electric-city-midnight-line	Půlnoční linka
+source.phase.electric-city-grid-overload	Přetížení sítě
+source.midBossTitle.electric-city	Mistr vypínačů
+source.section.haunted-drive-in-gate	Právě promítáme
+source.section.haunted-drive-in-snacks	Občerstvení
+source.section.haunted-drive-in-ushers	Jdi za světlem
+source.section.haunted-drive-in-saucers	Invaze!
+source.section.haunted-drive-in-projector	Přízračná promítačka
+source.section.haunted-drive-in-cruise	Zatáčka smrti
+source.section.haunted-drive-in-double	Dva filmy za sebou
+source.section.haunted-drive-in-reverse	Vyměň cívky!
+source.section.haunted-drive-in-claw	Přišlo to z plátna
+source.section.haunted-drive-in-monster	Filmová příšera
+source.phase.haunted-drive-in-final-reel	Poslední cívka
+source.section.inside-the-prism-kaleidoscope	Kaleidoskop
+source.section.inside-the-prism-mirrorball-stair	Schody k disko kouli
+source.section.inside-the-prism-double-exposure	Dvojitá expozice
+source.section.inside-the-prism-ultraviolet-dive	Střemhlav do ultrafialova
+source.section.inside-the-prism-last-dance	Poslední tanec
+source.phase.inside-the-prism-full-spectrum	Celé spektrum
+source.midBossTitle.inside-the-prism	Koróna
+source.bossTitle.inside-the-prism	Duté slunce
+source.midBossTitle.midnight-garden	Sluneční poupě
+source.phase.midnight-garden-high-pollen	Oblak pylu
+source.section.pinball-paradise-insert	Vhoď minci
+source.section.pinball-paradise-bumpers	Ulička odrážečů
+source.section.pinball-paradise-flippers	Pinballová horečka
+source.section.pinball-paradise-crown	Král odrážečů
+source.section.pinball-paradise-tilt	TILT!
+source.section.pinball-paradise-multiball	MULTIBALL!
+source.section.pinball-paradise-million	Dráha za milion
+source.section.pinball-paradise-jackpot	Šťastné sedmičky
+source.phase.pinball-paradise-jackpot	Jackpot
+source.section.saturn-disco-stardust	Tanec v hvězdném prachu
+source.section.saturn-disco-slingshot	Měsíční prak
+source.section.saturn-disco-binary	Binární boogie
+source.section.saturn-disco-meteor	Meteorické derby
+source.section.saturn-disco-skate	Raketové brusle
+source.section.saturn-disco-cassini	Cassiniho dělení
+source.section.saturn-disco-switch	Vracečka
+source.section.saturn-disco-rings	Ledové prstence
+source.section.saturn-disco-eclipse	Úplné zatmění
+source.section.saturn-disco-saturn	Vzestup Saturnu
+source.phase.saturn-disco-meteor-shower	Meteorický roj
+source.section.sky-ocean-pearl-dive	Ponor za perlami
+source.section.sky-ocean-foam-fanfare	Pěnové fanfáry
+source.section.sky-ocean-blue-vinyl-whirlpool	Vír modrého vinylu
+source.section.sky-ocean-jellyfish-jive	Jive medúz
+source.section.sky-ocean-breakwater-boogie	Boogie na vlnolamu
+source.phase.sky-ocean-ink-tide	Inkoustový příliv
+source.bossTitle.sky-ocean	Madam Kalamářová
+source.section.sun-factory-day-shift	Denní směna
+source.section.sun-factory-stamping-line	Lisovací linka
+source.section.sun-factory-liquid-gold	Tekuté zlato
+source.section.sun-factory-furnace-hall	Hala pecí
+source.section.sun-factory-kiln-imp	Pecní čertík
+source.section.sun-factory-conveyor-dive	Střemhlav k pásu
+source.section.sun-factory-counterweight	Protizávaží
+source.section.sun-factory-hot-rollers	Rozžhavené válce
+source.section.sun-factory-solar-maximum	Sluneční maximum
+source.section.sun-factory-lady-sol	Lady Sol
+source.phase.sun-factory-stoke-the-forge	Rozdmýchej výheň
+source.phase.sun-factory-solar-maximum	Sluneční maximum
+source.phase.finale	Závěrečná věta

@@ -1,0 +1,355 @@
+menu.title	Ultraviolet Chrome
+menu.brand	Ultraviolet Chrome
+menu.campaign	Campanha
+record.difficulty	Dificuldade   {0}
+menu.records	Recordes
+records.failed	Recordes locais indisponíveis
+records.ranked	Recordes com 1 crédito
+records.best	Recordes por fase
+records.awards	Conquistas
+records.next	Próxima dificuldade
+records.empty	Termine a campanha sem repetir fases para entrar no ranking.
+records.locked	Bloqueado
+records.earned	Obtido
+award.first-light	Primeira luz — Conclua Jardim da Meia-Noite
+award.high-tide	Maré alta — Conclua O Céu é um Oceano
+award.campaign-clear	Bis — Conclua a campanha
+award.one-credit	1CC — Termine sem repetir fases
+award.perfect-album	Álbum perfeito — Conclua uma fase com cinco discos
+challenge.attack	Desafio de pontos
+challenge.revue	Show de chefes
+revue.select	Escolha um lado
+revue.a	Lado A
+revue.b	Lado B
+revue.range	{0}  /  {1}
+records.category	{0}  /  {1}
+challenge.rush	Maratona de chefes
+challenge.locked	Termine a campanha para liberar a maratona de chefes.
+challenge.start	Iniciar tentativa
+challenge.restart	Tentar de novo
+challenge.empty	Nenhuma pontuação
+challenge.kit	Uma tentativa · Três corações · Poder 1 · Sem prisma
+challenge.hud	{0} · {1} · {2}
+menu.arcade	Arcade
+menu.tutorial	Escola de voo
+lesson.1	[Move] Mova-se. Só a marca no peito recebe dano.
+lesson.2	[Fire] Atire para a frente. Segure para manter os disparos.
+lesson.3	[Ground Bomb] Solte uma bomba sobre os alvos abaixo de você.
+lesson.4	[Fire] Atire no prisma verde para mudar a cor dele.
+lesson.5	[Move] Atravesse o prisma para guardar a carga.
+lesson.6	[Prism Release] Use Explosão Solar para eliminar os projéteis.
+lesson.7	[Move] Fique onde está. Deixe o disparo passar de raspão pela marca.
+lesson.8	[Move] Pegue o disco dourado. Junte cinco para formar um álbum perfeito.
+lesson.9	Derrote inimigos, desvie de raspão e pegue discos para aumentar o ritmo. Se levar um golpe, o ritmo acaba.
+lesson.skip	[Pause] Pular
+menu.select	[submit] Selecionar
+menu.demo	Demo • {0}
+menu.continue	Continuar
+menu.resumeStage	Continuar  •  {0}
+menu.play	Jogar
+menu.practice	Treino
+menu.settings	Configurações
+menu.quit	Sair
+menu.back	Voltar
+menu.main	Menu principal
+menu.cancel	Cancelar
+menu.paused	Em pausa
+touch.fire	Atirar
+touch.bomb	Bomba
+touch.prism	Prisma
+menu.resume	Retomar
+menu.retry	Tentar de novo
+menu.controls	[Move] Mover    [Fire] Atirar    [Ground Bomb] Bomba terrestre    [Prism Release] Prisma    [Pause] Pausa    [submit] Selecionar
+
+practice.select	Seleção de fase
+practice.locked	Jogue uma fase na campanha para liberá-la aqui.
+practice.title	Escolha uma fase
+practice.move	Mover
+practice.choose	Selecionar
+practice.difficulty	Treino / Dificuldade
+practice.empty	Prisma sem carga
+practice.kit	Início • Corações: {0} • Poder {1} • {2} • Sem gatinhos\nA dificuldade muda a frequência dos disparos inimigos.
+practice.Easy	Fácil
+practice.Normal	Normal
+practice.Hard	Difícil
+practice.clear	Treino concluído · {0}
+practice.ended	Fim do treino · {0}
+practice.loadFailed	Não foi possível carregar as fases de treino salvas.
+practice.saveFailed	Não foi possível salvar a nova fase de treino.
+
+record.title	Escolha sua heroína
+record.back	Voltar
+record.play	Jogar como {0}
+record.GlamRock	Glam Rock
+record.DiscoQueen	Disco Queen
+record.SpaceRacer	Space Racer
+abilities.GlamRock	Raios solares • Bola de fogo explosiva • Voo equilibrado
+abilities.DiscoQueen	Tiros em leque • Discos que quicam • Voo lento
+abilities.SpaceRacer	Rajadas rápidas • Descarga vertical • Voo rápido
+
+results.victory	Vitória
+results.defeat	Derrota
+results.viewStats	Ver estatísticas
+results.next	Próxima fase
+results.practice	Fases de treino
+results.retry	Repetir fase
+results.quit	Sair do jogo
+results.level	Nesta fase
+results.total	Total da campanha
+results.stats	Estatísticas
+results.score	Pontos
+results.time	Tempo de voo
+results.defeats	Inimigos derrotados
+results.hits	Golpes sofridos
+results.rescues	Resgates
+results.fireAccuracy	Precisão dos tiros
+results.bombAccuracy	Precisão das bombas
+results.power	Poder {0}/3
+results.hearts	Corações {0}/3
+results.kittens	Gatinhos {0}
+results.charge	{0} ×{1}
+results.grazes	Raspões {0}
+results.records	Discos {0}/{1}
+results.legacy	Nas fases anteriores, só a pontuação foi salva.
+results.noAccuracy	A precisão das armas não foi registrada nas fases anteriores.
+results.destination	A seguir   {0}
+results.complete	Campanha concluída
+results.clear	Fase concluída
+results.ended	Fim de jogo
+save.incompatible	Ponto de controle incompatível. Jogar inicia uma nova campanha.
+save.unreadable	Erro ao ler o ponto de controle. Jogar inicia uma nova campanha.
+save.saved	Progresso salvo • Selecione Continuar para voltar a este ponto.
+save.firstLight	Conquista desbloqueada: Primeira luz
+save.failed	Erro ao salvar a campanha. Você ainda pode avançar nesta sessão.
+save.clearFailed	Não foi possível salvar a vitória nem apagar o ponto de controle.
+
+hud.level	Fase {0} · {1}
+hud.practice	Treino · {0} · {1}
+hud.score	Pontos
+hud.groove	Ritmo ×{0}
+notice.extend	Coração extra
+results.oneCredit	1CC • Vitória com um crédito
+hud.graze	Raspão +{0}
+notice.record	Disco +{0}
+notice.album	Álbum perfeito +{0}
+hud.hearts	Corações
+hud.power	Poder
+hud.kittens	Gatinhos
+hud.prism	Prisma
+hud.charges	{0} Nv. {1}
+notice.spectrum	Ruptura Espectral +{0}
+notice.power	Mais poder • Nível {0}
+notice.charge	{0} Nv. {1}
+notice.maxPower	Poder máximo!
+notice.fullCharge	Carga completa!
+notice.cycle	Prisma  •  {0}
+notice.match	Mesma cor! +{0}
+notice.release	Ativação: {0}
+notice.rescue	Gatinho resgatado!
+notice.rescueBonus	Gatinho resgatado! +{0}
+notice.saved	Captura salva
+notice.failed	Falha na captura de tela
+
+settings.options	Opções
+settings.choose	[submit] Escolha o que ajustar.
+settings.language	Idioma
+settings.system	Idioma do sistema
+settings.native	Português (Brasil)
+settings.keyboard	Teclado
+settings.controller	Controle
+settings.audio	Áudio
+settings.display	Tela
+settings.flashes	Reduzir clarões   ·   {0}
+settings.shake	Tremor de tela   ·   {0}
+settings.on	Sim
+settings.off	Não
+settings.scale	Escala do HUD
+settings.displayHelp	[horizontal] Tamanho do HUD   [submit] Ativar/desativar
+settings.audioHelp	[vertical] Escolher volume   [horizontal] Ajustar
+settings.master	Geral
+settings.music	Música
+settings.effects	Efeitos sonoros
+settings.movement	Movimento
+settings.restore	Restaurar padrões
+settings.controls	Controles de jogo
+settings.rebind	[submit] Alterar um comando
+settings.stick	Mova [stick] ou pressione [dpad]   [padCancel] Cancelar • 10 s
+settings.padPrompt	Pressione um botão do controle.   [padCancel] Cancelar • 10 s
+settings.keyPrompt	Pressione uma tecla.   [keyCancel] Cancelar • 10 s
+settings.listening	Aguardando…
+settings.unchanged	Comando inalterado.
+settings.conflict	Conflito de comandos
+settings.swapTitle	Trocar comandos?
+settings.swapHelp	{0} já está em uso para “{1}”. Trocar por {2}?
+settings.swap	Trocar
+settings.keep	Comandos inalterados.
+settings.resetTitle	Restaurar padrões?
+settings.resetHelp	[submit] Confirmar • Restaurar os comandos padrão deste dispositivo?
+
+source.controls.load	Erro ao ler os comandos salvos. Os padrões estão ativos.
+source.controls.saved	Comandos salvos.
+source.controls.failed	Erro ao salvar. Comandos anteriores restaurados.
+source.audio.load	Erro ao carregar o áudio. Volumes padrão em uso.
+source.audio.failed	Erro ao salvar o volume. A mudança só vale nesta sessão.
+source.display.load	Erro ao carregar a tela. Configurações padrão em uso.
+source.display.failed	Erro ao salvar as configurações de tela. Só valem nesta sessão.
+source.binding.move	Mover
+source.binding.moveAlt	Mover (alternativo)
+source.binding.fire	Atirar
+source.binding.fireAlt	Atirar (alternativo)
+source.binding.bomb	Bomba terrestre
+source.binding.release	Liberar prisma
+source.binding.pause	Pausa
+source.binding.capture	Captura de tela
+source.binding.up	Subir
+source.binding.down	Descer
+source.binding.left	Ir para a esquerda
+source.binding.right	Ir para a direita
+source.binding.upAlt	Subir (alternativo)
+source.binding.downAlt	Descer (alternativo)
+source.binding.leftAlt	Ir para a esquerda (alternativo)
+source.binding.rightAlt	Ir para a direita (alternativo)
+
+source.effect.power	Poder
+source.effect.sunburst	Explosão Solar
+source.effect.groundwave	Onda Terrestre
+source.effect.starLance	Lança Estelar
+source.effect.spectrum	Ruptura Espectral
+source.effect.mirrors	Espelhos
+source.effect.bass	Batida Grave
+source.effect.chain	Clarão em Cadeia
+source.effect.party	Festa Estelar
+source.effect.slipstream	Vácuo
+source.effect.pileDriver	Bate-Estacas
+source.effect.laser	Feixe de Laser
+source.effect.timeWarp	Distorção Temporal
+
+source.stage.midnight-garden	Jardim da Meia-Noite
+source.boss.midnight-garden	Flor Solar
+source.section.seedbeds	Canteiros abertos
+source.section.planters	Vasos flutuantes
+source.section.canopy	Copas baixas
+source.section.fissure	Rumo à fenda
+source.section.clearing	Clareira da Flor Solar
+source.phase.solar-bloom	Flor Solar · Eclipse
+
+source.stage.chrome-canyon	Cânion de Cromo
+source.stage.balloon-race	A Grande Corrida de Balões
+source.boss.chrome-canyon	Guardião dos Trilhos
+source.section.cut	Corte de cromo
+source.section.viaduct	Viaduto de cobre
+source.section.foundry	Fundição sinuosa
+source.section.switchyard	Pátio de manobras
+source.phase.switchyard-warden	Canhões eletromagnéticos do guardião prontos
+
+source.stage.sky-ocean	O Céu é um Oceano
+source.boss.sky-ocean	Arraia das Marés
+source.section.shoal	Banco de areia violeta
+source.section.reef	Recife à deriva
+source.section.tide	Linha da maré
+source.phase.tidekeeper	Arraia • Maré subindo
+
+source.stage.electric-city	A Cidade Elétrica
+source.stage.pinball-paradise	Paraíso do Pinball
+source.stage.haunted-drive-in	O Drive-in Assombrado
+source.stage.saturn-disco	Discoteca sobre Rodas em Saturno
+source.stage.sun-factory	A Fábrica de Sóis
+source.boss.electric-city	Maestro da Rede
+source.section.tram	Último bonde
+source.section.arcade	Apagão no fliperama
+source.section.exchange	Central de relés
+source.section.grid	Rede energizada
+source.phase.grid-conductor	Maestro da Rede • Duas bobinas ativas
+
+source.stage.inside-the-prism	Dentro do Prisma
+source.boss.inside-the-prism	Sol Oco
+source.section.threshold	Porta lapidada
+source.section.gallery	Galeria de espelhos
+source.section.iris	Íris cega
+source.section.heart	Coração do prisma
+source.phase.hollow-sun	Sol Oco • Coroa partida
+source.phase.open	A Flor Solar se abre
+
+source.section.balloon-race-start	Linha de largada
+source.section.balloon-race-circus	O circo voador
+source.section.balloon-race-clouds	Acima das nuvens
+source.section.balloon-race-storm	Frente de tempestade
+source.section.balloon-race-finish	Linha de chegada
+source.phase.balloon-race-second-wind	Novo fôlego
+source.phase.balloon-race-headwind	Vento contrário
+source.midBossTitle.balloon-race	Guppy do Vendaval
+source.bossTitle.balloon-race	Barão Fole
+source.section.chrome-canyon-brass-elevator	Elevador de latão
+source.section.chrome-canyon-hot-wax-bend	Curva de cera quente
+source.section.chrome-canyon-boogie-boiler	Caldeira do boogie
+source.section.chrome-canyon-gold-rush-express	Expresso da corrida do ouro
+source.phase.chrome-canyon-double-shift	Turno duplo
+source.midBossTitle.chrome-canyon	Guardião dos Trilhos
+source.section.electric-city-penthouse-funk	Funk na cobertura
+source.section.electric-city-neon-fire-escape	Escada de incêndio de neon
+source.section.electric-city-radio-freefall	Rádio Queda Livre
+source.section.electric-city-electric-slide	Deslize elétrico
+source.section.electric-city-midnight-line	Linha da meia-noite
+source.phase.electric-city-grid-overload	Sobrecarga na rede
+source.midBossTitle.electric-city	Mestre das Chaves
+source.section.haunted-drive-in-gate	Em cartaz
+source.section.haunted-drive-in-snacks	Lanchonete
+source.section.haunted-drive-in-ushers	Siga a luz
+source.section.haunted-drive-in-saucers	Invasão!
+source.section.haunted-drive-in-projector	Projetor Espectral
+source.section.haunted-drive-in-cruise	Curva da morte
+source.section.haunted-drive-in-double	Sessão dupla
+source.section.haunted-drive-in-reverse	Troque o rolo!
+source.section.haunted-drive-in-claw	Veio da tela
+source.section.haunted-drive-in-monster	Monstro do Filme
+source.phase.haunted-drive-in-final-reel	Último rolo
+source.section.inside-the-prism-kaleidoscope	Caleidoscópio
+source.section.inside-the-prism-mirrorball-stair	Escada de espelhos
+source.section.inside-the-prism-double-exposure	Dupla exposição
+source.section.inside-the-prism-ultraviolet-dive	Mergulho ultravioleta
+source.section.inside-the-prism-last-dance	Última dança
+source.phase.inside-the-prism-full-spectrum	Espectro completo
+source.midBossTitle.inside-the-prism	Coroa solar
+source.bossTitle.inside-the-prism	Sol Oco
+source.midBossTitle.midnight-garden	Botão Solar
+source.phase.midnight-garden-high-pollen	Alerta de pólen
+source.section.pinball-paradise-insert	Insira uma ficha
+source.section.pinball-paradise-bumpers	Corredor dos rebatedores
+source.section.pinball-paradise-flippers	Febre do pinball
+source.section.pinball-paradise-crown	Rei do Rebote
+source.section.pinball-paradise-tilt	TILT!
+source.section.pinball-paradise-multiball	MULTIBOLA!
+source.section.pinball-paradise-million	Pista do milhão
+source.section.pinball-paradise-jackpot	Setes da Sorte
+source.phase.pinball-paradise-jackpot	Prêmio máximo
+source.section.saturn-disco-stardust	Dança da poeira estelar
+source.section.saturn-disco-slingshot	Estilingue lunar
+source.section.saturn-disco-binary	Boogie binário
+source.section.saturn-disco-meteor	Corrida de meteoros
+source.section.saturn-disco-skate	Patim a Jato
+source.section.saturn-disco-cassini	Divisão de Cassini
+source.section.saturn-disco-switch	Curva fechada
+source.section.saturn-disco-rings	Anéis de gelo
+source.section.saturn-disco-eclipse	Eclipse total
+source.section.saturn-disco-saturn	Saturno Ascendente
+source.phase.saturn-disco-meteor-shower	Chuva de meteoros
+source.section.sky-ocean-pearl-dive	Mergulho em busca de pérolas
+source.section.sky-ocean-foam-fanfare	Fanfarra de espuma
+source.section.sky-ocean-blue-vinyl-whirlpool	Redemoinho de vinil azul
+source.section.sky-ocean-jellyfish-jive	Dança das águas-vivas
+source.section.sky-ocean-breakwater-boogie	Boogie do quebra-mar
+source.phase.sky-ocean-ink-tide	Maré de tinta
+source.bossTitle.sky-ocean	Madame Tinteiro
+source.section.sun-factory-day-shift	Turno diurno
+source.section.sun-factory-stamping-line	Linha de estampagem
+source.section.sun-factory-liquid-gold	Ouro líquido
+source.section.sun-factory-furnace-hall	Salão dos fornos
+source.section.sun-factory-kiln-imp	Diabrete do Forno
+source.section.sun-factory-conveyor-dive	Mergulho na esteira
+source.section.sun-factory-counterweight	Contrapeso
+source.section.sun-factory-hot-rollers	Rolos em brasa
+source.section.sun-factory-solar-maximum	Máximo solar
+source.section.sun-factory-lady-sol	Dama Sol
+source.phase.sun-factory-stoke-the-forge	Avive a forja
+source.phase.sun-factory-solar-maximum	Máximo solar
+source.phase.finale	Movimento final

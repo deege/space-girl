@@ -1,0 +1,343 @@
+menu.title	อัลตราไวโอเลต โครม
+menu.brand	อัลตราไวโอเลต โครม
+menu.campaign	แคมเปญ
+record.difficulty	ความยาก  {0}
+menu.records	สถิติ
+records.failed	อ่านสถิติในเครื่องไม่ได้
+records.ranked	อันดับคะแนนจบในเครดิตเดียว
+records.best	สถิติสูงสุดแต่ละด่าน
+records.awards	ความสำเร็จ
+records.next	ความยากถัดไป
+records.empty	เล่นให้จบแคมเปญโดยไม่ลองใหม่เพื่อขึ้นอันดับ
+records.locked	ยังไม่ปลดล็อก
+records.earned	ได้รับแล้ว
+award.first-light	แสงแรก — ผ่านสวนเที่ยงคืน
+award.high-tide	น้ำขึ้น — ผ่านทะเลฟากฟ้า
+award.campaign-clear	อังกอร์ — จบแคมเปญ
+award.one-credit	1CC — เล่นจบโดยไม่ลองใหม่
+award.perfect-album	อัลบั้มสมบูรณ์ — ผ่านด่านพร้อมแผ่นเสียง 5 แผ่น
+challenge.attack	ล่าคะแนน
+challenge.revue	โชว์บอส
+revue.select	เลือกหน้าแผ่นเสียง
+revue.a	หน้า A
+revue.b	หน้า B
+revue.range	{0}  /  {1}
+records.category	{0}  /  {1}
+challenge.rush	ศึกบอสต่อเนื่อง
+challenge.locked	จบแคมเปญเพื่อปลดล็อกศึกบอสต่อเนื่อง
+challenge.start	เริ่มท้าทาย
+challenge.restart	เริ่มใหม่
+challenge.empty	ยังไม่มีคะแนน
+challenge.kit	โอกาสเดียว · หัวใจ 3 ดวง · พลัง 1 · ไม่มีปริซึม
+challenge.hud	{0} · {1} · {2}
+menu.arcade	อาร์เคด
+menu.tutorial	โรงเรียนการบิน
+lesson.1	[Move] บังคับทิศทาง มีแค่จุดกลางอกที่โดนโจมตีได้
+lesson.2	[Fire] ยิงไปข้างหน้า กดค้างเพื่อยิงต่อเนื่อง
+lesson.3	[Ground Bomb] ทิ้งระเบิดใส่เป้าหมายด้านล่าง
+lesson.4	[Fire] ยิงปริซึมสีเขียวเพื่อเปลี่ยนสี
+lesson.5	[Move] บินไปแตะปริซึมเพื่อเก็บพลัง
+lesson.6	[Prism Release] ปล่อยสุริยะระเบิดเพื่อล้างกระสุน
+lesson.7	[Move] อยู่นิ่ง ๆ ให้กระสุนเฉียดจุดกลางอกเพื่อทำคะแนน
+lesson.8	[Move] เก็บแผ่นเสียงทองให้ครบ 5 แผ่นเพื่อรับอัลบั้มสมบูรณ์
+lesson.9	กำจัดศัตรู หลบแบบเฉียดฉิว และเก็บแผ่นเสียงเพื่อเพิ่มกรูฟ เมื่อโดนยิงกรูฟจะหายไป
+lesson.skip	[Pause] ข้าม
+menu.select	[submit] เลือก
+menu.demo	เดโม  •  {0}
+menu.continue	เล่นต่อ
+menu.resumeStage	เล่นต่อ  •  {0}
+menu.play	เริ่มเกม
+menu.practice	ฝึกซ้อม
+menu.settings	ตั้งค่า
+menu.quit	ออก
+menu.back	กลับ
+menu.main	เมนูหลัก
+menu.cancel	ยกเลิก
+menu.paused	หยุดชั่วคราว
+touch.fire	ยิง
+touch.bomb	ระเบิด
+touch.prism	ปริซึม
+menu.resume	เล่นต่อ
+menu.retry	ลองใหม่
+menu.controls	[Move] เคลื่อนที่   [Fire] ยิง   [Ground Bomb] ทิ้งระเบิด   [Prism Release] ปริซึม   [Pause] หยุดชั่วคราว   [submit] เลือก
+practice.select	เลือกด่าน
+practice.locked	เล่นด่านในแคมเปญเพื่อปลดล็อกด่านฝึกซ้อม
+practice.title	เลือกด่าน
+practice.move	เคลื่อนที่
+practice.choose	เลือก
+practice.difficulty	ฝึกซ้อม / ความยาก
+practice.empty	ไม่มีพลังปริซึม
+practice.kit	เริ่มด้วยหัวใจ {0} ดวง • พลัง {1} • {2} • ไม่มีลูกแมว\nระดับความยากมีผลต่อความถี่ในการยิงของศัตรู
+practice.Easy	ง่าย
+practice.Normal	ปกติ
+practice.Hard	ยาก
+practice.clear	ผ่านการฝึก  •  {0}
+practice.ended	จบการฝึก  •  {0}
+practice.loadFailed	โหลดด่านฝึกซ้อมที่บันทึกไว้ไม่ได้
+practice.saveFailed	บันทึกการปลดล็อกด่านฝึกซ้อมไม่ได้
+record.title	เลือกนางเอก
+record.back	กลับ
+record.play	เล่นเป็น{0}
+record.GlamRock	แกลมร็อก
+record.DiscoQueen	ดิสโก้ควีน
+record.SpaceRacer	นักซิ่งอวกาศ
+abilities.GlamRock	กระสุนสุริยะ • ลูกไฟระเบิด • ความเร็วปานกลาง
+abilities.DiscoQueen	ยิงกระจาย • จานเด้ง • บินช้า
+abilities.SpaceRacer	ยิงรัว • ทิ้งพลังงานแนวดิ่ง • บินเร็ว
+results.victory	ชนะ
+results.defeat	แพ้
+results.viewStats	ดูสถิติ
+results.next	ด่านถัดไป
+results.practice	ด่านฝึกซ้อม
+results.retry	ลองด่านนี้ใหม่
+results.quit	ออกจากเกม
+results.level	ด่านนี้
+results.total	รวมทั้งแคมเปญ
+results.stats	สถิติ
+results.score	คะแนน
+results.time	เวลาบิน
+results.defeats	ศัตรูที่กำจัด
+results.hits	ครั้งที่โดนโจมตี
+results.rescues	ช่วยเหลือ
+results.fireAccuracy	ความแม่นยำในการยิง
+results.bombAccuracy	ความแม่นยำในการทิ้งระเบิด
+results.power	พลัง {0}/3
+results.hearts	หัวใจ {0}/3
+results.kittens	ลูกแมว {0}
+results.charge	{0} ×{1}
+results.grazes	เฉียดฉิว {0}
+results.records	แผ่นเสียง {0}/{1}
+results.legacy	ด่านก่อนหน้าในเซฟนี้บันทึกไว้เฉพาะคะแนน
+results.noAccuracy	ด่านก่อนหน้าในเซฟนี้ไม่ได้บันทึกความแม่นยำของอาวุธ
+results.destination	ถัดไป  •  {0}
+results.complete	จบแคมเปญ
+results.clear	ผ่านด่าน
+results.ended	จบการเล่น
+save.incompatible	จุดบันทึกนี้ใช้กับเกมรุ่นนี้ไม่ได้ เลือกเริ่มเกมเพื่อเริ่มแคมเปญใหม่
+save.unreadable	อ่านจุดบันทึกไม่ได้ เลือกเริ่มเกมเพื่อเริ่มแคมเปญใหม่
+save.saved	บันทึกแล้ว • หลังออกจากเกม เลือกเล่นต่อเพื่อกลับมาที่นี่
+save.firstLight	ปลดล็อกแสงแรกแล้ว
+save.failed	บันทึกแคมเปญไม่ได้ ยังไปด่านถัดไปได้จนกว่าจะออกจากเกม
+save.clearFailed	บันทึกผลการจบแคมเปญหรือลบจุดบันทึกไม่ได้
+hud.level	ด่าน {0} · {1}
+hud.practice	ฝึกซ้อม · {0} · {1}
+hud.score	คะแนน
+hud.groove	กรูฟ ×{0}
+notice.extend	เพิ่มหัวใจ
+results.oneCredit	1CC • จบในเครดิตเดียว
+hud.graze	เฉียดฉิว +{0}
+notice.record	แผ่นเสียง +{0}
+notice.album	อัลบั้มสมบูรณ์ +{0}
+hud.hearts	หัวใจ
+hud.power	พลัง
+hud.kittens	ลูกแมว
+hud.prism	ปริซึม
+hud.charges	{0} ระดับ {1}
+notice.spectrum	สเปกตรัมแตกสลาย +{0}
+notice.power	พลังเพิ่ม • ขั้น {0}
+notice.charge	{0} ระดับ {1}
+notice.maxPower	พลังสูงสุด!
+notice.fullCharge	ชาร์จเต็มแล้ว!
+notice.cycle	ปริซึม • {0}
+notice.match	สีตรงกัน! +{0}
+notice.release	ปล่อย{0}แล้ว
+notice.rescue	ช่วยลูกแมวแล้ว
+notice.rescueBonus	ช่วยลูกแมวแล้ว +{0}
+notice.saved	บันทึกภาพหน้าจอแล้ว
+notice.failed	บันทึกภาพหน้าจอไม่ได้
+settings.options	ตัวเลือก
+settings.choose	[submit] เลือกสิ่งที่จะปรับ
+settings.language	ภาษา
+settings.system	ตามระบบ
+settings.native	ไทย
+settings.keyboard	แป้นพิมพ์
+settings.controller	จอยเกม
+settings.audio	เสียง
+settings.display	ภาพ
+settings.flashes	ลดแสงกะพริบ  •  {0}
+settings.shake	หน้าจอสั่น  •  {0}
+settings.on	เปิด
+settings.off	ปิด
+settings.scale	ขนาด HUD
+settings.displayHelp	[horizontal] ปรับขนาด HUD   [submit] สลับ
+settings.audioHelp	[vertical] เลือกระดับเสียง   [horizontal] ปรับ
+settings.master	เสียงหลัก
+settings.music	ดนตรี
+settings.effects	เสียงเอฟเฟกต์
+settings.movement	การเคลื่อนที่
+settings.restore	คืนค่าเริ่มต้น
+settings.controls	การควบคุม
+settings.rebind	[submit] เปลี่ยนปุ่ม
+settings.stick	โยก [stick] หรือกด [dpad]   [padCancel] ยกเลิก • รอ 10 วินาที
+settings.padPrompt	กดปุ่มบนจอยเกม   [padCancel] ยกเลิก • รอ 10 วินาที
+settings.keyPrompt	กดแป้นใดก็ได้   [keyCancel] ยกเลิก • รอ 10 วินาที
+settings.listening	รอการกดปุ่ม…
+settings.unchanged	ปุ่มไม่เปลี่ยนแปลง
+settings.conflict	ปุ่มซ้ำ
+settings.swapTitle	สลับปุ่มไหม
+settings.swapHelp	ใช้ {0} เพื่อ{1} อยู่แล้ว สลับกับ {2} ไหม
+settings.swap	สลับ
+settings.keep	ใช้ปุ่มเดิม
+settings.resetTitle	คืนค่าเริ่มต้นไหม
+settings.resetHelp	[submit] ยืนยัน • คืนค่าปุ่มเริ่มต้นของอุปกรณ์นี้ไหม
+source.controls.load	อ่านค่าปุ่มไม่ได้ ใช้ค่าเริ่มต้นแทน
+source.controls.saved	บันทึกปุ่มแล้ว
+source.controls.failed	บันทึกไม่ได้ คืนค่าปุ่มเดิมแล้ว
+source.audio.load	โหลดระดับเสียงไม่ได้ ใช้ค่าเริ่มต้นแทน
+source.audio.failed	บันทึกไม่ได้ ระดับเสียงจะเปลี่ยนจนกว่าจะออกจากเกม
+source.display.load	โหลดค่าภาพไม่ได้ ใช้ค่าเริ่มต้นแทน
+source.display.failed	บันทึกไม่ได้ ค่าภาพจะเปลี่ยนจนกว่าจะออกจากเกม
+source.binding.move	เคลื่อนที่
+source.binding.moveAlt	เคลื่อนที่ (สำรอง)
+source.binding.fire	ยิง
+source.binding.fireAlt	ยิง (สำรอง)
+source.binding.bomb	ทิ้งระเบิด
+source.binding.release	ปล่อยปริซึม
+source.binding.pause	หยุดชั่วคราว
+source.binding.capture	จับภาพหน้าจอ
+source.binding.up	ขึ้น
+source.binding.down	ลง
+source.binding.left	ซ้าย
+source.binding.right	ขวา
+source.binding.upAlt	ขึ้น (สำรอง)
+source.binding.downAlt	ลง (สำรอง)
+source.binding.leftAlt	ซ้าย (สำรอง)
+source.binding.rightAlt	ขวา (สำรอง)
+source.effect.power	พลัง
+source.effect.sunburst	สุริยะระเบิด
+source.effect.groundwave	คลื่นปฐพี
+source.effect.starLance	หอกดารา
+source.effect.spectrum	สเปกตรัมแตกสลาย
+source.effect.mirrors	กระจกเงา
+source.effect.bass	เบสดรอป
+source.effect.chain	แสงลูกโซ่
+source.effect.party	ปาร์ตี้ดวงดาว
+source.effect.slipstream	กระแสลมตาม
+source.effect.pileDriver	ค้อนตอก
+source.effect.laser	แนวเลเซอร์
+source.effect.timeWarp	บิดเวลา
+source.stage.midnight-garden	สวนเที่ยงคืน
+source.boss.midnight-garden	บุปผาสุริยะ
+source.section.seedbeds	แปลงเพาะกลางแจ้ง
+source.section.planters	กระถางลอยฟ้า
+source.section.canopy	พุ่มไม้เตี้ย
+source.section.fissure	ทางเข้ารอยแยก
+source.section.clearing	ลานบุปผาสุริยะ
+source.phase.solar-bloom	บุปผาสุริยะ · สุริยุปราคา
+source.stage.chrome-canyon	หุบผาโครม
+source.stage.balloon-race	มหาศึกบอลลูน
+source.boss.chrome-canyon	ผู้พิทักษ์ชุมทาง
+source.section.cut	ช่องเขาโครม
+source.section.viaduct	สะพานทองแดง
+source.section.foundry	โรงหล่อทางคดเคี้ยว
+source.section.switchyard	ลานสับราง
+source.phase.switchyard-warden	ปืนรางของผู้พิทักษ์พร้อมยิง
+source.stage.sky-ocean	ทะเลฟากฟ้า
+source.boss.sky-ocean	กระเบนผู้คุมกระแสน้ำ
+source.section.shoal	สันดอนม่วง
+source.section.reef	แนวปะการังลอยน้ำ
+source.section.tide	แนวน้ำขึ้น
+source.phase.tidekeeper	ผู้คุมกระแสน้ำ • น้ำกำลังขึ้น
+source.stage.electric-city	นครไฟฟ้า
+source.stage.pinball-paradise	สวรรค์พินบอล
+source.stage.haunted-drive-in	โรงหนังกลางแปลงผีสิง
+source.stage.saturn-disco	โรลเลอร์ดิสโก้ดาวเสาร์
+source.stage.sun-factory	โรงงานผลิตดวงอาทิตย์
+source.boss.electric-city	วาทยกรสายฟ้า
+source.section.tram	รถรางเที่ยวสุดท้าย
+source.section.arcade	อาร์เคดไฟดับ
+source.section.exchange	สถานีส่งสัญญาณ
+source.section.grid	ตาข่ายไฟฟ้า
+source.phase.grid-conductor	วาทยกรสายฟ้า • ขดลวดทั้งสองทำงาน
+source.stage.inside-the-prism	ในปริซึม
+source.boss.inside-the-prism	ตะวันกลวง
+source.section.threshold	ประตูเจียระไน
+source.section.gallery	โถงกระจก
+source.section.iris	ม่านตาบอด
+source.section.heart	หัวใจปริซึม
+source.phase.hollow-sun	ตะวันกลวง • โคโรนาแตกสลาย
+source.phase.open	บุปผาสุริยะผลิบาน
+
+source.section.balloon-race-start	จุดเริ่มต้น
+source.section.balloon-race-circus	ละครสัตว์เหินฟ้า
+source.section.balloon-race-clouds	เหนือเมฆ
+source.section.balloon-race-storm	แนวพายุ
+source.section.balloon-race-finish	เส้นชัย
+source.phase.balloon-race-second-wind	ฮึดสู้อีกครั้ง
+source.phase.balloon-race-headwind	ลมปะทะ
+source.midBossTitle.balloon-race	ปลาหางนกยูงจ้าวพายุ
+source.bossTitle.balloon-race	บารอนสูบลม
+source.section.chrome-canyon-brass-elevator	ลิฟต์ทองเหลือง
+source.section.chrome-canyon-hot-wax-bend	โค้งขี้ผึ้งร้อน
+source.section.chrome-canyon-boogie-boiler	หม้อต้มบูกี้
+source.section.chrome-canyon-gold-rush-express	รถด่วนตื่นทอง
+source.phase.chrome-canyon-double-shift	สองกะติด
+source.midBossTitle.chrome-canyon	ผู้พิทักษ์รางรถไฟ
+source.section.electric-city-penthouse-funk	ฟังก์บนชั้นดาดฟ้า
+source.section.electric-city-neon-fire-escape	บันไดหนีไฟนีออน
+source.section.electric-city-radio-freefall	ดิ่งตามคลื่นวิทยุ
+source.section.electric-city-electric-slide	สไลด์สายฟ้า
+source.section.electric-city-midnight-line	สายเที่ยงคืน
+source.phase.electric-city-grid-overload	ระบบไฟฟ้าเกินกำลัง
+source.midBossTitle.electric-city	จ้าวสวิตช์
+source.section.haunted-drive-in-gate	กำลังฉาย
+source.section.haunted-drive-in-snacks	ร้านขนม
+source.section.haunted-drive-in-ushers	ตามแสงไป
+source.section.haunted-drive-in-saucers	บุกแล้ว!
+source.section.haunted-drive-in-projector	เครื่องฉายผีสิง
+source.section.haunted-drive-in-cruise	โค้งมรณะ
+source.section.haunted-drive-in-double	ฉายควบสองเรื่อง
+source.section.haunted-drive-in-reverse	เปลี่ยนม้วนฟิล์ม!
+source.section.haunted-drive-in-claw	มันมาจากจอหนัง
+source.section.haunted-drive-in-monster	อสูรม้วนฟิล์ม
+source.phase.haunted-drive-in-final-reel	ฟิล์มม้วนสุดท้าย
+source.section.inside-the-prism-kaleidoscope	กล้องสลับลาย
+source.section.inside-the-prism-mirrorball-stair	บันไดลูกบอลกระจก
+source.section.inside-the-prism-double-exposure	ภาพซ้อน
+source.section.inside-the-prism-ultraviolet-dive	ดำดิ่งสู่อัลตราไวโอเลต
+source.section.inside-the-prism-last-dance	ระบำสุดท้าย
+source.phase.inside-the-prism-full-spectrum	ครบทุกช่วงสี
+source.midBossTitle.inside-the-prism	โคโรนา
+source.bossTitle.inside-the-prism	ตะวันกลวง
+source.midBossTitle.midnight-garden	ดอกตูมสุริยะ
+source.phase.midnight-garden-high-pollen	ละอองเกสรฟุ้ง
+source.section.pinball-paradise-insert	หยอดเหรียญ
+source.section.pinball-paradise-bumpers	ตรอกกันชน
+source.section.pinball-paradise-flippers	ครีบดีดคลั่ง
+source.section.pinball-paradise-crown	ราชากันชน
+source.section.pinball-paradise-tilt	เครื่องเอียง!
+source.section.pinball-paradise-multiball	หลายลูกพร้อมกัน!
+source.section.pinball-paradise-million	เลนล้านดอลลาร์
+source.section.pinball-paradise-jackpot	เลขเจ็ดนำโชค
+source.phase.pinball-paradise-jackpot	แจ็กพอต
+source.section.saturn-disco-stardust	ชัฟเฟิลละอองดาว
+source.section.saturn-disco-slingshot	หนังสติ๊กจันทรา
+source.section.saturn-disco-binary	บูกี้ดาวคู่
+source.section.saturn-disco-meteor	แข่งดาวตก
+source.section.saturn-disco-skate	สเกตจรวด
+source.section.saturn-disco-cassini	ช่องว่างแคสสินี
+source.section.saturn-disco-switch	โค้งหักศอก
+source.section.saturn-disco-rings	วงแหวนน้ำแข็ง
+source.section.saturn-disco-eclipse	สุริยุปราคาเต็มดวง
+source.section.saturn-disco-saturn	ดาวเสาร์ขึ้น
+source.phase.saturn-disco-meteor-shower	ฝนดาวตก
+source.section.sky-ocean-pearl-dive	ดำน้ำหาไข่มุก
+source.section.sky-ocean-foam-fanfare	แตรประโคมฟองคลื่น
+source.section.sky-ocean-blue-vinyl-whirlpool	วังวนแผ่นเสียงสีคราม
+source.section.sky-ocean-jellyfish-jive	ไจฟ์แมงกะพรุน
+source.section.sky-ocean-breakwater-boogie	บูกี้เขื่อนกันคลื่น
+source.phase.sky-ocean-ink-tide	คลื่นน้ำหมึก
+source.bossTitle.sky-ocean	มาดามน้ำหมึก
+source.section.sun-factory-day-shift	กะกลางวัน
+source.section.sun-factory-stamping-line	สายพานปั๊มขึ้นรูป
+source.section.sun-factory-liquid-gold	ทองคำเหลว
+source.section.sun-factory-furnace-hall	โถงเตาหลอม
+source.section.sun-factory-kiln-imp	ภูตเตาเผา
+source.section.sun-factory-conveyor-dive	ดิ่งสู่สายพาน
+source.section.sun-factory-counterweight	ตุ้มถ่วง
+source.section.sun-factory-hot-rollers	ลูกกลิ้งร้อน
+source.section.sun-factory-solar-maximum	ช่วงสุริยะสูงสุด
+source.section.sun-factory-lady-sol	เลดี้โซล
+source.phase.sun-factory-stoke-the-forge	เร่งไฟเตาหลอม
+source.phase.sun-factory-solar-maximum	ช่วงสุริยะสูงสุด
+source.phase.finale	ท่อนสุดท้าย

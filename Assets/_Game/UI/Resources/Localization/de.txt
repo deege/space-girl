@@ -1,0 +1,355 @@
+menu.title	Ultraviolet Chrome
+menu.brand	Ultraviolet Chrome
+menu.campaign	Kampagne
+record.difficulty	Schwierigkeit   {0}
+menu.records	Rekorde
+records.failed	Lokale Rekorde nicht verfügbar
+records.ranked	1CC-Bestenliste
+records.best	Levelrekorde
+records.awards	Erfolge
+records.next	Nächste Schwierigkeit
+records.empty	Schließe die Kampagne in einem Anlauf ab, um dich zu platzieren.
+records.locked	Gesperrt
+records.earned	Freigeschaltet
+award.first-light	Erstes Licht — Schaffe „Mitternachtsgarten“
+award.high-tide	Hochwasser — Schaffe „Der Himmel ist ein Meer“
+award.campaign-clear	Zugabe — Schließe die Kampagne ab
+award.one-credit	1CC — Spiele ohne Neustarts durch
+award.perfect-album	Perfektes Album — Schaffe ein Level mit fünf Platten
+challenge.attack	Punktejagd
+challenge.revue	Boss-Revue
+revue.select	Seite wählen
+revue.a	Seite A
+revue.b	Seite B
+revue.range	{0}  /  {1}
+records.category	{0}  /  {1}
+challenge.rush	Boss-Marathon
+challenge.locked	Schließe die Kampagne ab, um den Boss-Marathon freizuschalten.
+challenge.start	Versuch starten
+challenge.restart	Neu starten
+challenge.empty	Noch keine Punkte
+challenge.kit	Ein Versuch · Drei Herzen · Stärke 1 · Kein Prisma
+challenge.hud	{0} · {1} · {2}
+menu.arcade	Arcade
+menu.tutorial	Flugschule
+lesson.1	[Move] Steuere deine Figur. Nur die Markierung auf der Brust ist verwundbar.
+lesson.2	[Fire] Schieße nach vorn. Für Dauerfeuer gedrückt halten.
+lesson.3	[Ground Bomb] Wirf eine Bombe auf Ziele unter dir.
+lesson.4	[Fire] Schieß auf das grüne Prisma, um seine Farbe zu ändern.
+lesson.5	[Move] Flieg ins Prisma, um seine Ladung zu speichern.
+lesson.6	[Prism Release] Löse die Sonneneruption aus, um Geschosse zu beseitigen.
+lesson.7	[Move] Halte still. Lass den Schuss knapp an der Markierung vorbeifliegen.
+lesson.8	[Move] Schnapp dir die goldene Platte. Fünf ergeben ein perfektes Album.
+lesson.9	Abschüsse, Streifschüsse und Platten steigern den Groove. Ein Treffer beendet ihn.
+lesson.skip	[Pause] Überspringen
+menu.select	[submit] Auswählen
+menu.demo	Demo   •   {0}
+menu.continue	Fortsetzen
+menu.resumeStage	Fortsetzen  •  {0}
+menu.play	Spielen
+menu.practice	Training
+menu.settings	Einstellungen
+menu.quit	Beenden
+menu.back	Zurück
+menu.main	Hauptmenü
+menu.cancel	Abbrechen
+menu.paused	Pause
+touch.fire	Feuern
+touch.bomb	Bombe
+touch.prism	Prisma
+menu.resume	Weiter
+menu.retry	Erneut versuchen
+menu.controls	[Move] Bewegen     [Fire] Feuern     [Ground Bomb] Bodenbombe     [Prism Release] Prisma     [Pause] Pause     [submit] Auswählen
+
+practice.select	Levelauswahl
+practice.locked	Spiele ein Level in der Kampagne, um es hier freizuschalten.
+practice.title	Level wählen
+practice.move	Bewegen
+practice.choose	Auswählen
+practice.difficulty	Training  /  Schwierigkeit
+practice.empty	Keine Prismaladung
+practice.kit	Startausrüstung • {0} Herzen • Stärke {1} • {2} • Keine Kätzchen\nDie Schwierigkeit bestimmt, wie oft Gegner schießen.
+practice.Easy	Leicht
+practice.Normal	Normal
+practice.Hard	Schwer
+practice.clear	Training geschafft · {0}
+practice.ended	Training beendet · {0}
+practice.loadFailed	Die gespeicherten Trainingslevel konnten nicht geladen werden.
+practice.saveFailed	Das freigeschaltete Trainingslevel konnte nicht gespeichert werden.
+
+record.title	Wähle deine Heldin
+record.back	Zurück
+record.play	Als {0} spielen
+record.GlamRock	Glam Rock
+record.DiscoQueen	Disco-Queen
+record.SpaceRacer	Weltraumflitzerin
+abilities.GlamRock	Sonnenblitze • Explosiver Feuerball • Ausgewogenes Flugtempo
+abilities.DiscoQueen	Breites Streufeuer • Abprallende Scheiben • Langsamer Flug
+abilities.SpaceRacer	Schnelle Salven • Energiestoß nach unten • Schneller Flug
+
+results.victory	Sieg
+results.defeat	Niederlage
+results.viewStats	Statistik anzeigen
+results.next	Nächstes Level
+results.practice	Trainingslevel
+results.retry	Level neu starten
+results.quit	Spiel beenden
+results.level	Dieses Level
+results.total	Kampagne gesamt
+results.stats	Statistik
+results.score	Punkte
+results.time	Flugzeit
+results.defeats	Besiegte Gegner
+results.hits	Treffer erhalten
+results.rescues	Rettungen
+results.fireAccuracy	Trefferquote Schüsse
+results.bombAccuracy	Trefferquote Bomben
+results.power	Stärke {0}/3
+results.hearts	Herzen {0}/3
+results.kittens	Kätzchen {0}
+results.charge	{0} ×{1}
+results.grazes	Streifschüsse {0}
+results.records	Platten {0}/{1}
+results.legacy	Für frühere Level sind in diesem Spielstand nur Punkte gespeichert.
+results.noAccuracy	Für frühere Level wurde die Trefferquote nicht erfasst.
+results.destination	Weiter zu {0}
+results.complete	Kampagne geschafft
+results.clear	Level geschafft
+results.ended	Durchgang beendet
+save.incompatible	Inkompatibler Kontrollpunkt. „Spielen“ startet eine neue Kampagne.
+save.unreadable	Kontrollpunkt nicht lesbar. „Spielen“ startet eine neue Kampagne.
+save.saved	Gespeichert • Mit „Fortsetzen“ spielst du später hier weiter.
+save.firstLight	„Erstes Licht“ freigeschaltet
+save.failed	Speichern fehlgeschlagen. Du kannst jetzt noch das nächste Level spielen.
+save.clearFailed	Kampagnenabschluss nicht gespeichert. Kontrollpunkt wurde nicht gelöscht.
+
+hud.level	Level {0} · {1}
+hud.practice	Training · {0} · {1}
+hud.score	Punkte
+hud.groove	Groove ×{0}
+notice.extend	Extra-Herz
+results.oneCredit	1CC • Ohne Neustart geschafft
+hud.graze	Streifschuss  +{0}
+notice.record	Platte  +{0}
+notice.album	Perfektes Album  +{0}
+hud.hearts	Herzen
+hud.power	Stärke
+hud.kittens	Kätzchen
+hud.prism	Prisma
+hud.charges	{0} St. {1}
+notice.spectrum	Spektralbruch  +{0}
+notice.power	Mehr Stärke • Stufe {0}
+notice.charge	{0} St. {1}
+notice.maxPower	Maximale Stärke!
+notice.fullCharge	Voll aufgeladen!
+notice.cycle	Prisma  •  {0}
+notice.match	Passt!  +{0}
+notice.release	{0} ausgelöst
+notice.rescue	Kätzchen gerettet
+notice.rescueBonus	Kätzchen gerettet  +{0}
+notice.saved	Screenshot gespeichert
+notice.failed	Screenshot fehlgeschlagen
+
+settings.options	Optionen
+settings.choose	[submit] Wähle eine Einstellung.
+settings.language	Sprache
+settings.system	Systemsprache
+settings.native	Deutsch
+settings.keyboard	Tastatur
+settings.controller	Controller
+settings.audio	Ton
+settings.display	Anzeige
+settings.flashes	Weniger Blitze    ·    {0}
+settings.shake	Bildschirmbeben    ·    {0}
+settings.on	Ein
+settings.off	Aus
+settings.scale	HUD-Größe
+settings.displayHelp	[horizontal] HUD-Größe ändern   [submit] Umschalten
+settings.audioHelp	[vertical] Tonspur wählen   [horizontal] Lautstärke ändern
+settings.master	Gesamt
+settings.music	Musik
+settings.effects	Soundeffekte
+settings.movement	Bewegung
+settings.restore	Standard wiederherstellen
+settings.controls	Steuerung
+settings.rebind	[submit] Belegung ändern
+settings.stick	[stick] bewegen oder [dpad] drücken     [padCancel] Abbrechen   •   10 s
+settings.padPrompt	Controller-Taste drücken     [padCancel] Abbrechen   •   10 s
+settings.keyPrompt	Taste drücken     [keyCancel] Abbrechen   •   10 s
+settings.listening	Warte auf Eingabe…
+settings.unchanged	Belegung unverändert.
+settings.conflict	Doppelte Belegung
+settings.swapTitle	Belegung tauschen?
+settings.swapHelp	{0} ist mit {1} belegt. Mit {2} tauschen?
+settings.swap	Tauschen
+settings.keep	Belegungen unverändert.
+settings.resetTitle	Standard wiederherstellen?
+settings.resetHelp	[submit] Bestätigen • Standardbelegung für dieses Gerät wiederherstellen?
+
+source.controls.load	Steuerung nicht lesbar. Standardbelegung aktiv.
+source.controls.saved	Steuerung gespeichert.
+source.controls.failed	Speichern fehlgeschlagen. Vorherige Belegung wiederhergestellt.
+source.audio.load	Lautstärke nicht geladen. Standardwerte aktiv.
+source.audio.failed	Lautstärke nur für diese Sitzung geändert. Speichern fehlgeschlagen.
+source.display.load	Anzeigeeinstellungen nicht geladen. Standardwerte aktiv.
+source.display.failed	Anzeige nur für diese Sitzung geändert. Speichern fehlgeschlagen.
+source.binding.move	Bewegen
+source.binding.moveAlt	Bewegen (alternativ)
+source.binding.fire	Feuern
+source.binding.fireAlt	Feuern (alternativ)
+source.binding.bomb	Bodenbombe
+source.binding.release	Prisma auslösen
+source.binding.pause	Pause
+source.binding.capture	Screenshot
+source.binding.up	Nach oben
+source.binding.down	Nach unten
+source.binding.left	Nach links
+source.binding.right	Nach rechts
+source.binding.upAlt	Nach oben (alternativ)
+source.binding.downAlt	Nach unten (alternativ)
+source.binding.leftAlt	Nach links (alternativ)
+source.binding.rightAlt	Nach rechts (alternativ)
+
+source.effect.power	Stärke
+source.effect.sunburst	Sonneneruption
+source.effect.groundwave	Bodenwelle
+source.effect.starLance	Sternenlanze
+source.effect.spectrum	Spektralbruch
+source.effect.mirrors	Spiegel
+source.effect.bass	Basswelle
+source.effect.chain	Kettenblitz
+source.effect.party	Sternenparty
+source.effect.slipstream	Windschatten
+source.effect.pileDriver	Rammstoß
+source.effect.laser	Laserlinie
+source.effect.timeWarp	Zeitkrümmung
+
+source.stage.midnight-garden	Mitternachtsgarten
+source.boss.midnight-garden	Sonnenblüte
+source.section.seedbeds	Offene Saatbeete
+source.section.planters	Schwebende Blumenkästen
+source.section.canopy	Tiefes Blätterdach
+source.section.fissure	Anflug auf die Spalte
+source.section.clearing	Lichtung der Sonnenblüte
+source.phase.solar-bloom	Sonnenblüte · Finsternis
+
+source.stage.chrome-canyon	Chromschlucht
+source.stage.balloon-race	Das große Ballonrennen
+source.boss.chrome-canyon	Weichenwärter
+source.section.cut	Chrompass
+source.section.viaduct	Kupferviadukt
+source.section.foundry	Serpentinengießerei
+source.section.switchyard	Rangierbahnhof
+source.phase.switchyard-warden	Weichenwärter • Railguns bereit
+
+source.stage.sky-ocean	Der Himmel ist ein Meer
+source.boss.sky-ocean	Gezeitenrochen
+source.section.shoal	Violette Untiefe
+source.section.reef	Treibendes Riff
+source.section.tide	Gezeitenlinie
+source.phase.tidekeeper	Gezeitenrochen • Flut setzt ein
+
+source.stage.electric-city	Elektrostadt
+source.stage.pinball-paradise	Flipperparadies
+source.stage.haunted-drive-in	Das Spukautokino
+source.stage.saturn-disco	Saturns Rollschuhdisco
+source.stage.sun-factory	Die Sonnenfabrik
+source.boss.electric-city	Netzdirigent
+source.section.tram	Letzte Bahn nach Hause
+source.section.arcade	Spielhalle im Dunkeln
+source.section.exchange	Relaisstation
+source.section.grid	Netz unter Strom
+source.phase.grid-conductor	Netzdirigent • Beide Spulen aktiv
+
+source.stage.inside-the-prism	Im Prisma
+source.boss.inside-the-prism	Hohle Sonne
+source.section.threshold	Das geschliffene Tor
+source.section.gallery	Spiegelgalerie
+source.section.iris	Die blinde Iris
+source.section.heart	Herz des Prismas
+source.phase.hollow-sun	Hohle Sonne • Zerbrochene Korona
+source.phase.open	Sonnenblüte öffnet sich
+
+source.section.balloon-race-start	Startlinie
+source.section.balloon-race-circus	Der fliegende Zirkus
+source.section.balloon-race-clouds	Über den Wolken
+source.section.balloon-race-storm	Sturmfront
+source.section.balloon-race-finish	Ziellinie
+source.phase.balloon-race-second-wind	Neue Kraft
+source.phase.balloon-race-headwind	Gegenwind
+source.midBossTitle.balloon-race	Sturmguppy
+source.bossTitle.balloon-race	Baron Blasebalg
+source.section.chrome-canyon-brass-elevator	Messingaufzug
+source.section.chrome-canyon-hot-wax-bend	Heißwachskurve
+source.section.chrome-canyon-boogie-boiler	Boogie-Kessel
+source.section.chrome-canyon-gold-rush-express	Goldrausch-Express
+source.phase.chrome-canyon-double-shift	Doppelschicht
+source.midBossTitle.chrome-canyon	Gleiswächter
+source.section.electric-city-penthouse-funk	Penthouse-Funk
+source.section.electric-city-neon-fire-escape	Neonfeuertreppe
+source.section.electric-city-radio-freefall	Radio Freier Fall
+source.section.electric-city-electric-slide	Elektro-Rutschbahn
+source.section.electric-city-midnight-line	Mitternachtslinie
+source.phase.electric-city-grid-overload	Netz überlastet
+source.midBossTitle.electric-city	Schaltmeister
+source.section.haunted-drive-in-gate	Jetzt im Kino
+source.section.haunted-drive-in-snacks	Imbiss
+source.section.haunted-drive-in-ushers	Folge dem Licht
+source.section.haunted-drive-in-saucers	Invasion!
+source.section.haunted-drive-in-projector	Geisterprojektor
+source.section.haunted-drive-in-cruise	Todeskurve
+source.section.haunted-drive-in-double	Doppelvorstellung
+source.section.haunted-drive-in-reverse	Filmrolle wechseln!
+source.section.haunted-drive-in-claw	Es kam aus der Leinwand
+source.section.haunted-drive-in-monster	Filmrollenmonster
+source.phase.haunted-drive-in-final-reel	Letzte Filmrolle
+source.section.inside-the-prism-kaleidoscope	Kaleidoskop
+source.section.inside-the-prism-mirrorball-stair	Discokugeltreppe
+source.section.inside-the-prism-double-exposure	Doppelbelichtung
+source.section.inside-the-prism-ultraviolet-dive	Ultravioletter Sturzflug
+source.section.inside-the-prism-last-dance	Letzter Tanz
+source.phase.inside-the-prism-full-spectrum	Volles Spektrum
+source.midBossTitle.inside-the-prism	Korona
+source.bossTitle.inside-the-prism	Die hohle Sonne
+source.midBossTitle.midnight-garden	Sonnenknospe
+source.phase.midnight-garden-high-pollen	Starker Pollenflug
+source.section.pinball-paradise-insert	Münze einwerfen
+source.section.pinball-paradise-bumpers	Bumper-Gasse
+source.section.pinball-paradise-flippers	Flipperfieber
+source.section.pinball-paradise-crown	König Bumper
+source.section.pinball-paradise-tilt	TILT!
+source.section.pinball-paradise-multiball	MULTIBALL!
+source.section.pinball-paradise-million	Millionenbahn
+source.section.pinball-paradise-jackpot	Glückssieben
+source.phase.pinball-paradise-jackpot	Jackpot
+source.section.saturn-disco-stardust	Sternenstaub-Shuffle
+source.section.saturn-disco-slingshot	Mondschleuder
+source.section.saturn-disco-binary	Binär-Boogie
+source.section.saturn-disco-meteor	Meteor-Derby
+source.section.saturn-disco-skate	Raketenrollschuh
+source.section.saturn-disco-cassini	Cassinische Teilung
+source.section.saturn-disco-switch	Haarnadelkurve
+source.section.saturn-disco-rings	Eisringe
+source.section.saturn-disco-eclipse	Totale Finsternis
+source.section.saturn-disco-saturn	Saturn steigt auf
+source.phase.saturn-disco-meteor-shower	Meteorschauer
+source.section.sky-ocean-pearl-dive	Perlentauchen
+source.section.sky-ocean-foam-fanfare	Schaumfanfare
+source.section.sky-ocean-blue-vinyl-whirlpool	Blauer Vinylstrudel
+source.section.sky-ocean-jellyfish-jive	Quallen-Jive
+source.section.sky-ocean-breakwater-boogie	Wellenbrecher-Boogie
+source.phase.sky-ocean-ink-tide	Tintenflut
+source.bossTitle.sky-ocean	Madame Tintenfass
+source.section.sun-factory-day-shift	Tagschicht
+source.section.sun-factory-stamping-line	Stanzstraße
+source.section.sun-factory-liquid-gold	Flüssiges Gold
+source.section.sun-factory-furnace-hall	Ofenhalle
+source.section.sun-factory-kiln-imp	Ofenkobold
+source.section.sun-factory-conveyor-dive	Sturzflug aufs Förderband
+source.section.sun-factory-counterweight	Gegengewicht
+source.section.sun-factory-hot-rollers	Heiße Walzen
+source.section.sun-factory-solar-maximum	Sonnenmaximum
+source.section.sun-factory-lady-sol	Lady Sol
+source.phase.sun-factory-stoke-the-forge	Schmiedefeuer anfachen
+source.phase.sun-factory-solar-maximum	Sonnenmaximum
+source.phase.finale	Letzter Satz

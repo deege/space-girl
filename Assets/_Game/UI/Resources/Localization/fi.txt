@@ -1,0 +1,355 @@
+menu.title	Ultraviolet Chrome
+menu.brand	Ultraviolet Chrome
+menu.campaign	Kampanja
+record.difficulty	Vaikeustaso   {0}
+menu.records	Ennätykset
+records.failed	Paikalliset ennätykset eivät ole käytettävissä
+records.ranked	1CC-huipputulokset
+records.best	Kenttäennätykset
+records.awards	Saavutukset
+records.next	Seuraava vaikeustaso
+records.empty	Pääset listalle läpäisemällä kampanjan yhdellä yrityksellä.
+records.locked	Lukittu
+records.earned	Saavutettu
+award.first-light	Ensivalo — Läpäise Keskiyön puutarha
+award.high-tide	Nousuvesi — Läpäise Taivas on meri
+award.campaign-clear	Encore — Läpäise kampanja
+award.one-credit	1CC — Läpäise peli yhdellä yrityksellä
+award.perfect-album	Täydellinen albumi — Läpäise kenttä viidellä levyllä
+challenge.attack	Pistejahti
+challenge.revue	Pomokavalkadi
+revue.select	Valitse puoli
+revue.a	A-puoli
+revue.b	B-puoli
+revue.range	{0}  /  {1}
+records.category	{0}  /  {1}
+challenge.rush	Pomomaraton
+challenge.locked	Avaa pomomaraton läpäisemällä kampanja.
+challenge.start	Aloita yritys
+challenge.restart	Aloita alusta
+challenge.empty	Ei vielä tuloksia
+challenge.kit	Yksi yritys · Kolme sydäntä · Teho 1 · Ei prismaa
+challenge.hud	{0} · {1} · {2}
+menu.arcade	Pelihalli
+menu.tutorial	Lentokoulu
+lesson.1	[Move] Ohjaa hahmoa. Vain rintamerkkiin osuneet laukaukset vahingoittavat.
+lesson.2	[Fire] Ammu eteenpäin. Jatka tulitusta pitämällä painike pohjassa.
+lesson.3	[Ground Bomb] Pudota pommi alapuolellasi oleviin kohteisiin.
+lesson.4	[Fire] Vaihda vihreän prisman väriä ampumalla sitä.
+lesson.5	[Move] Kerää lataus lentämällä prismaan.
+lesson.6	[Prism Release] Poista luodit laukaisemalla Auringonpurkaus.
+lesson.7	[Move] Pysy paikallasi. Anna luodin viistää rintamerkkiä.
+lesson.8	[Move] Nappaa kultalevy. Viidestä levystä saat täydellisen albumin.
+lesson.9	Pudotukset, hipaisut ja levyt kasvattavat Groovea. Osuma katkaisee sen.
+lesson.skip	[Pause] Ohita
+menu.select	[submit] Valitse
+menu.demo	Demo   •   {0}
+menu.continue	Jatka
+menu.resumeStage	Jatka  •  {0}
+menu.play	Pelaa
+menu.practice	Harjoittelu
+menu.settings	Asetukset
+menu.quit	Lopeta
+menu.back	Takaisin
+menu.main	Päävalikko
+menu.cancel	Peruuta
+menu.paused	Tauko
+touch.fire	Ammu
+touch.bomb	Pommi
+touch.prism	Prisma
+menu.resume	Jatka
+menu.retry	Yritä uudelleen
+menu.controls	[Move] Liiku     [Fire] Ammu     [Ground Bomb] Maapommi     [Prism Release] Prisma     [Pause] Tauko     [submit] Valitse
+
+practice.select	Kentän valinta
+practice.locked	Avaa kenttä täällä pelaamalla sitä kampanjassa.
+practice.title	Valitse kenttä
+practice.move	Liiku
+practice.choose	Valitse
+practice.difficulty	Harjoittelu  /  Vaikeustaso
+practice.empty	Ei prismalatausta
+practice.kit	Alkuvarustus • {0} sydäntä • Teho {1} • {2} • Ei kissanpentuja\nVaikeustaso vaikuttaa vihollisten tulinopeuteen.
+practice.Easy	Helppo
+practice.Normal	Normaali
+practice.Hard	Vaikea
+practice.clear	Harjoituskenttä läpäisty · {0}
+practice.ended	Harjoittelu päättyi · {0}
+practice.loadFailed	Tallennettuja harjoituskenttiä ei voitu ladata.
+practice.saveFailed	Uutta harjoituskenttää ei voitu tallentaa seuraavaa kertaa varten.
+
+record.title	Valitse sankarittaresi
+record.back	Takaisin
+record.play	Pelaa hahmolla {0}
+record.GlamRock	Glamrock
+record.DiscoQueen	Diskokuningatar
+record.SpaceRacer	Avaruuskiitäjä
+abilities.GlamRock	Aurinkosäteet • Räjähtävä tulipallo • Tasainen lento
+abilities.DiscoQueen	Leveä viuhkatuli • Pomppivat kiekot • Hidas lento
+abilities.SpaceRacer	Nopeat sarjat • Energiaisku alas • Nopea lento
+
+results.victory	Voitto
+results.defeat	Tappio
+results.viewStats	Näytä tilastot
+results.next	Seuraava kenttä
+results.practice	Harjoituskentät
+results.retry	Yritä kenttää uudelleen
+results.quit	Lopeta peli
+results.level	Tämä kenttä
+results.total	Koko kampanja
+results.stats	Tilastot
+results.score	Pisteet
+results.time	Lentoaika
+results.defeats	Tuhotut viholliset
+results.hits	Saadut osumat
+results.rescues	Pelastukset
+results.fireAccuracy	Laukausten tarkkuus
+results.bombAccuracy	Pommien tarkkuus
+results.power	Teho {0}/3
+results.hearts	Sydämet {0}/3
+results.kittens	Pennut {0}
+results.charge	{0} ×{1}
+results.grazes	Hipaisut {0}
+results.records	Levyt {0}/{1}
+results.legacy	Tallennuksen aiemmista kentistä on kirjattu vain pisteet.
+results.noAccuracy	Tallennuksen aiemmissa kentissä ei kirjattu aseiden tarkkuutta.
+results.destination	Seuraavaksi   {0}
+results.complete	Kampanja läpäisty
+results.clear	Kenttä läpäisty
+results.ended	Peli päättyi
+save.incompatible	Tarkistuspiste ei ole yhteensopiva. Pelaa aloittaa uuden kampanjan.
+save.unreadable	Tarkistuspistettä ei voi lukea. Pelaa aloittaa uuden kampanjan.
+save.saved	Tarkistuspiste tallennettu • Valitse ensi kerralla Jatka, niin palaat tähän.
+save.firstLight	Ensivalo avattu
+save.failed	Kampanjan tallennus epäonnistui. Voit silti pelata seuraavan kentän nyt.
+save.clearFailed	Kampanjan läpäisyä ei voitu tallentaa eikä tarkistuspistettä poistaa.
+
+hud.level	Kenttä {0} · {1}
+hud.practice	Harjoittelu · {0} · {1}
+hud.score	Pisteet
+hud.groove	Groove ×{0}
+notice.extend	Lisäsydän
+results.oneCredit	1CC • Läpäisty yhdellä yrityksellä
+hud.graze	Hipaisu  +{0}
+notice.record	Levy  +{0}
+notice.album	Täydellinen albumi  +{0}
+hud.hearts	Sydämet
+hud.power	Teho
+hud.kittens	Pennut
+hud.prism	Prisma
+hud.charges	{0} taso {1}
+notice.spectrum	Kirjomurros  +{0}
+notice.power	Lisää tehoa • Taso {0}
+notice.charge	{0} taso {1}
+notice.maxPower	Täysi teho!
+notice.fullCharge	Täysi lataus!
+notice.cycle	Prisma  •  {0}
+notice.match	Sama väri!  +{0}
+notice.release	{0} laukaistu
+notice.rescue	Kissanpentu pelastettu
+notice.rescueBonus	Kissanpentu pelastettu  +{0}
+notice.saved	Kuvakaappaus tallennettu
+notice.failed	Kuvakaappaus epäonnistui
+
+settings.options	Asetukset
+settings.choose	[submit] Valitse säädettävä asetus.
+settings.language	Kieli
+settings.system	Järjestelmän kieli
+settings.native	Suomi
+settings.keyboard	Näppäimistö
+settings.controller	Ohjain
+settings.audio	Ääni
+settings.display	Näyttö
+settings.flashes	Vähennä välähdyksiä    ·    {0}
+settings.shake	Ruudun tärinä    ·    {0}
+settings.on	Päällä
+settings.off	Pois
+settings.scale	HUD-koko
+settings.displayHelp	[horizontal] Säädä HUD-kokoa   [submit] Vaihda
+settings.audioHelp	[vertical] Valitse äänikanava   [horizontal] Säädä voimakkuutta
+settings.master	Yleisvoimakkuus
+settings.music	Musiikki
+settings.effects	Äänitehosteet
+settings.movement	Liikkuminen
+settings.restore	Palauta oletukset
+settings.controls	Ohjaus
+settings.rebind	[submit] Vaihda painiketta
+settings.stick	Liikuta sauvaa [stick] tai paina [dpad]     [padCancel] Peruuta   •   10 s
+settings.padPrompt	Paina ohjaimen painiketta     [padCancel] Peruuta   •   10 s
+settings.keyPrompt	Paina näppäintä     [keyCancel] Peruuta   •   10 s
+settings.listening	Odotetaan syötettä…
+settings.unchanged	Painike ei muuttunut.
+settings.conflict	Painike on jo käytössä
+settings.swapTitle	Vaihdettaanko painikkeita?
+settings.swapHelp	{0} on käytössä toiminnolla {1}. Vaihdetaanko painikkeeseen {2}?
+settings.swap	Vaihda
+settings.keep	Painikkeet eivät muuttuneet.
+settings.resetTitle	Palautetaanko oletukset?
+settings.resetHelp	[submit] Vahvista • Palautetaanko laitteen oletuspainikkeet?
+
+source.controls.load	Ohjausasetuksia ei voitu lukea. Oletukset käytössä.
+source.controls.saved	Ohjausasetukset tallennettu.
+source.controls.failed	Tallennus epäonnistui. Aiemmat painikkeet palautettu.
+source.audio.load	Äänenvoimakkuuksia ei voitu ladata. Oletukset käytössä.
+source.audio.failed	Tallennus epäonnistui. Äänimuutos koskee vain tätä pelikertaa.
+source.display.load	Näyttöasetuksia ei voitu ladata. Oletukset käytössä.
+source.display.failed	Tallennus epäonnistui. Näyttömuutos koskee vain tätä pelikertaa.
+source.binding.move	Liiku
+source.binding.moveAlt	Liiku (vaihtoehtoinen)
+source.binding.fire	Ammu
+source.binding.fireAlt	Ammu (vaihtoehtoinen)
+source.binding.bomb	Maapommi
+source.binding.release	Laukaise prisma
+source.binding.pause	Tauko
+source.binding.capture	Kuvakaappaus
+source.binding.up	Ylös
+source.binding.down	Alas
+source.binding.left	Vasemmalle
+source.binding.right	Oikealle
+source.binding.upAlt	Ylös (vaihtoehtoinen)
+source.binding.downAlt	Alas (vaihtoehtoinen)
+source.binding.leftAlt	Vasemmalle (vaihtoehtoinen)
+source.binding.rightAlt	Oikealle (vaihtoehtoinen)
+
+source.effect.power	Teho
+source.effect.sunburst	Auringonpurkaus
+source.effect.groundwave	Maa-aalto
+source.effect.starLance	Tähtipeitsi
+source.effect.spectrum	Kirjomurros
+source.effect.mirrors	Peilit
+source.effect.bass	Bassojysäys
+source.effect.chain	Ketjusalama
+source.effect.party	Tähtijuhla
+source.effect.slipstream	Imuvirtaus
+source.effect.pileDriver	Paalujuntta
+source.effect.laser	Lasersäde
+source.effect.timeWarp	Aikavääristymä
+
+source.stage.midnight-garden	Keskiyön puutarha
+source.boss.midnight-garden	Aurinkokukka
+source.section.seedbeds	Avoimet kylvöpenkit
+source.section.planters	Leijuvat kukkalaatikot
+source.section.canopy	Matala lehvästö
+source.section.fissure	Kohti railoa
+source.section.clearing	Aurinkokukan aukio
+source.phase.solar-bloom	Aurinkokukka · Pimennys
+
+source.stage.chrome-canyon	Kromikanjoni
+source.stage.balloon-race	Suuri ilmapallokisa
+source.boss.chrome-canyon	Ratapihan vartija
+source.section.cut	Kromisola
+source.section.viaduct	Kuparisilta
+source.section.foundry	Mutkan valimo
+source.section.switchyard	Ratapiha
+source.phase.switchyard-warden	Vartijan raidetykit ladattu
+
+source.stage.sky-ocean	Taivas on meri
+source.boss.sky-ocean	Vuorovesirausku
+source.section.shoal	Violetti matalikko
+source.section.reef	Ajautuva riutta
+source.section.tide	Vesiraja
+source.phase.tidekeeper	Vuorovesirausku • Vesi nousee
+
+source.stage.electric-city	Sähkökaupunki
+source.stage.pinball-paradise	Flipperiparatiisi
+source.stage.haunted-drive-in	Kummitusten autokino
+source.stage.saturn-disco	Saturnuksen rullaluistindisko
+source.stage.sun-factory	Aurinkotehdas
+source.boss.electric-city	Verkkokapellimestari
+source.section.tram	Viimeinen ratikka kotiin
+source.section.arcade	Pimentynyt pelihalli
+source.section.exchange	Relekeskus
+source.section.grid	Jännitteinen verkko
+source.phase.grid-conductor	Verkkokapellimestari • Molemmat kelat päällä
+
+source.stage.inside-the-prism	Prisman sisällä
+source.boss.inside-the-prism	Ontto aurinko
+source.section.threshold	Hiottu portti
+source.section.gallery	Peiligalleria
+source.section.iris	Sokea iiris
+source.section.heart	Prisman sydän
+source.phase.hollow-sun	Ontto aurinko • Särkynyt korona
+source.phase.open	Aurinkokukka avautuu
+
+source.section.balloon-race-start	Lähtöviiva
+source.section.balloon-race-circus	Lentävä sirkus
+source.section.balloon-race-clouds	Pilvien yläpuolella
+source.section.balloon-race-storm	Myrskyrintama
+source.section.balloon-race-finish	Maaliviiva
+source.phase.balloon-race-second-wind	Uutta puhtia
+source.phase.balloon-race-headwind	Vastatuuli
+source.midBossTitle.balloon-race	Myrskymiljoonakala
+source.bossTitle.balloon-race	Paroni Palje
+source.section.chrome-canyon-brass-elevator	Messinkihissi
+source.section.chrome-canyon-hot-wax-bend	Kuumavahamutka
+source.section.chrome-canyon-boogie-boiler	Boogiekattila
+source.section.chrome-canyon-gold-rush-express	Kultakuumeen pikajuna
+source.phase.chrome-canyon-double-shift	Tuplavuoro
+source.midBossTitle.chrome-canyon	Raidevahti
+source.section.electric-city-penthouse-funk	Kattohuoneiston funk
+source.section.electric-city-neon-fire-escape	Neonpalotikkaat
+source.section.electric-city-radio-freefall	Radio Vapaapudotus
+source.section.electric-city-electric-slide	Sähköliuku
+source.section.electric-city-midnight-line	Keskiyön linja
+source.phase.electric-city-grid-overload	Verkon ylikuormitus
+source.midBossTitle.electric-city	Kytkinmestari
+source.section.haunted-drive-in-gate	Nyt ohjelmistossa
+source.section.haunted-drive-in-snacks	Kioski
+source.section.haunted-drive-in-ushers	Seuraa valoa
+source.section.haunted-drive-in-saucers	Hyökkäys!
+source.section.haunted-drive-in-projector	Aaveprojektori
+source.section.haunted-drive-in-cruise	Kuolleen miehen mutka
+source.section.haunted-drive-in-double	Kaksoisnäytös
+source.section.haunted-drive-in-reverse	Vaihda kela!
+source.section.haunted-drive-in-claw	Se tuli valkokankaalta
+source.section.haunted-drive-in-monster	Kelapeto
+source.phase.haunted-drive-in-final-reel	Viimeinen kela
+source.section.inside-the-prism-kaleidoscope	Kaleidoskooppi
+source.section.inside-the-prism-mirrorball-stair	Diskopallon portaat
+source.section.inside-the-prism-double-exposure	Kaksoisvalotus
+source.section.inside-the-prism-ultraviolet-dive	Ultravioletti syöksy
+source.section.inside-the-prism-last-dance	Viimeinen tanssi
+source.phase.inside-the-prism-full-spectrum	Koko kirjo
+source.midBossTitle.inside-the-prism	Korona
+source.bossTitle.inside-the-prism	Ontto aurinko
+source.midBossTitle.midnight-garden	Aurinkonuppu
+source.phase.midnight-garden-high-pollen	Siitepölyä ilmassa
+source.section.pinball-paradise-insert	Syötä kolikko
+source.section.pinball-paradise-bumpers	Kimpoilukuja
+source.section.pinball-paradise-flippers	Flipperikuume
+source.section.pinball-paradise-crown	Kimmokuningas
+source.section.pinball-paradise-tilt	TILT!
+source.section.pinball-paradise-multiball	MONIPALLO!
+source.section.pinball-paradise-million	Miljoonarata
+source.section.pinball-paradise-jackpot	Onnenseiskat
+source.phase.pinball-paradise-jackpot	Päävoitto
+source.section.saturn-disco-stardust	Tähtipölyshuffle
+source.section.saturn-disco-slingshot	Kuulinko
+source.section.saturn-disco-binary	Binaariboogie
+source.section.saturn-disco-meteor	Meteorikisa
+source.section.saturn-disco-skate	Rakettiluistin
+source.section.saturn-disco-cassini	Cassinin jako
+source.section.saturn-disco-switch	Hiusneulamutka
+source.section.saturn-disco-rings	Jäärenkaat
+source.section.saturn-disco-eclipse	Täydellinen pimennys
+source.section.saturn-disco-saturn	Saturnus nousee
+source.phase.saturn-disco-meteor-shower	Meteorikuuro
+source.section.sky-ocean-pearl-dive	Helmensukellus
+source.section.sky-ocean-foam-fanfare	Vaahtofanfaarit
+source.section.sky-ocean-blue-vinyl-whirlpool	Sininen vinyylipyörre
+source.section.sky-ocean-jellyfish-jive	Meduusajive
+source.section.sky-ocean-breakwater-boogie	Aallonmurtajaboogie
+source.phase.sky-ocean-ink-tide	Mustetulva
+source.bossTitle.sky-ocean	Rouva Mustepullo
+source.section.sun-factory-day-shift	Päivävuoro
+source.section.sun-factory-stamping-line	Meistolinja
+source.section.sun-factory-liquid-gold	Sula kulta
+source.section.sun-factory-furnace-hall	Uunihalli
+source.section.sun-factory-kiln-imp	Uunipeikko
+source.section.sun-factory-conveyor-dive	Syöksy liukuhihnalle
+source.section.sun-factory-counterweight	Vastapaino
+source.section.sun-factory-hot-rollers	Kuumat telat
+source.section.sun-factory-solar-maximum	Auringon aktiivisuushuippu
+source.section.sun-factory-lady-sol	Lady Sol
+source.phase.sun-factory-stoke-the-forge	Kohenna ahjon tulta
+source.phase.sun-factory-solar-maximum	Auringon aktiivisuushuippu
+source.phase.finale	Viimeinen osa

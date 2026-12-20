@@ -1,0 +1,355 @@
+menu.title	Ultraviolet Chrome
+menu.brand	Ultraviolet Chrome
+menu.campaign	Кампания
+record.difficulty	Трудност {0}
+menu.records	Рекорди
+records.failed	Локалните рекорди не са достъпни
+records.ranked	Рекорди 1CC
+records.best	Рекорди по нива
+records.awards	Постижения
+records.next	Следваща трудност
+records.empty	Завърши кампанията без повторни опити, за да влезеш в класацията.
+records.locked	Заключено
+records.earned	Спечелено
+award.first-light	Първи лъч — премини „Среднощна градина“
+award.high-tide	Прилив — премини „Небето е океан“
+award.campaign-clear	На бис — завърши кампанията
+award.one-credit	1CC — завърши от първия опит
+award.perfect-album	Пълен албум — завърши ниво с пет плочи
+challenge.attack	Гонитба за точки
+challenge.revue	Парад на босовете
+revue.select	Избери страна
+revue.a	Страна А
+revue.b	Страна Б
+revue.range	{0}  /  {1}
+records.category	{0}  /  {1}
+challenge.rush	Маратон на босовете
+challenge.locked	Завърши кампанията, за да отключиш маратона на босовете.
+challenge.start	Начало
+challenge.restart	Отначало
+challenge.empty	Все още няма резултати
+challenge.kit	Един опит · Три сърца · Мощност 1 · Без призма
+challenge.hud	{0} · {1} · {2}
+menu.arcade	Аркада
+menu.tutorial	Летателна школа
+lesson.1	[Move] Управлявай полета. Само знакът на гърдите е уязвим.
+lesson.2	[Fire] Стреляй напред. Задръж за непрекъснат огън.
+lesson.3	[Ground Bomb] Пусни бомба върху целите под теб.
+lesson.4	[Fire] Стреляй по зелената призма, за да смениш цвета ѝ.
+lesson.5	[Move] Докосни призмата, за да вземеш заряда ѝ.
+lesson.6	[Prism Release] Използвай слънчево изригване, за да изчистиш куршумите.
+lesson.7	[Move] Стой на място. Нека куршумът мине на косъм от знака.
+lesson.8	[Move] Хвани златната плоча. Пет плочи правят пълен албум.
+lesson.9	Сваляй врагове, разминавай се на косъм и събирай плочи. При удар губиш ритъма.
+lesson.skip	[Pause] Пропусни
+menu.select	[submit] Избор
+menu.demo	Демо • {0}
+menu.continue	Продължи
+menu.resumeStage	Продължи  •  {0}
+menu.play	Играй
+menu.practice	Тренировка
+menu.settings	Настройки
+menu.quit	Изход
+menu.back	Назад
+menu.main	Главно меню
+menu.cancel	Отказ
+menu.paused	Пауза
+touch.fire	Огън
+touch.bomb	Бомба
+touch.prism	Призма
+menu.resume	Продължи
+menu.retry	Нов опит
+menu.controls	[Move] Движение   [Fire] Огън   [Ground Bomb] Бомба надолу   [Prism Release] Призма   [Pause] Пауза   [submit] Избор
+
+practice.select	Избор на ниво
+practice.locked	Играй нивото в кампанията, за да го отключиш тук.
+practice.title	Избери ниво
+practice.move	Движение
+practice.choose	Избор
+practice.difficulty	Тренировка / Трудност
+practice.empty	Призма без заряд
+practice.kit	В началото • Сърца {0} • Мощност {1} • {2} • Без котенца\nТрудността определя колко често стрелят враговете.
+practice.Easy	Лесно
+practice.Normal	Нормално
+practice.Hard	Трудно
+practice.clear	Успешна тренировка · {0}
+practice.ended	Край на тренировката · {0}
+practice.loadFailed	Грешка при зареждане на отключените нива за тренировка.
+practice.saveFailed	Новото ниво за тренировка няма да се запази след изход.
+
+record.title	Избери героиня
+record.back	Назад
+record.play	Играй като {0}
+record.GlamRock	Глем рок
+record.DiscoQueen	Диско кралица
+record.SpaceRacer	Космическа състезателка
+abilities.GlamRock	Слънчеви лъчи • Огнено кълбо • Средна скорост
+abilities.DiscoQueen	Ветрило от куршуми • Рикоширащи дискове • Бавен полет
+abilities.SpaceRacer	Бързи откоси • Разряд надолу • Бърз полет
+
+results.victory	Победа
+results.defeat	Загуба
+results.viewStats	Статистика
+results.next	Следващо ниво
+results.practice	Тренировки
+results.retry	Повтори нивото
+results.quit	Изход от играта
+results.level	За нивото
+results.total	Общо за кампанията
+results.stats	Статистика
+results.score	Точки
+results.time	Време в полет
+results.defeats	Победени врагове
+results.hits	Понесени удари
+results.rescues	Спасени
+results.fireAccuracy	Точност на огъня
+results.bombAccuracy	Точност на бомбите
+results.power	Мощност {0}/3
+results.hearts	Сърца {0}/3
+results.kittens	Котенца {0}
+results.charge	{0} ×{1}
+results.grazes	На косъм {0}
+results.records	Плочи {0}/{1}
+results.legacy	За предишните нива са запазени само точките.
+results.noAccuracy	За предишните нива няма данни за точността.
+results.destination	Следва {0}
+results.complete	Успешна кампания
+results.clear	Успешно ниво
+results.ended	Край на опита
+save.incompatible	Несъвместима контролна точка. „Играй“ започва нова кампания.
+save.unreadable	Нечетима контролна точка. „Играй“ започва нова кампания.
+save.saved	Запазено • При следващо пускане избери „Продължи“.
+save.firstLight	Отключено постижение „Първи лъч“
+save.failed	Грешка при запис. Можеш да преминеш напред до изход от играта.
+save.clearFailed	Неуспешен запис на победата или изтриване на контролната точка.
+
+hud.level	Ниво {0} · {1}
+hud.practice	Тренировка · {0} · {1}
+hud.score	Точки
+hud.groove	Ритъм ×{0}
+notice.extend	Още едно сърце
+results.oneCredit	1CC • Без повторни опити
+hud.graze	На косъм +{0}
+notice.record	Плоча +{0}
+notice.album	Пълен албум +{0}
+hud.hearts	Сърца
+hud.power	Мощност
+hud.kittens	Котенца
+hud.prism	Призма
+hud.charges	{0} ниво {1}
+notice.spectrum	Спектрален пробив +{0}
+notice.power	Повече мощност • Степен {0}
+notice.charge	{0} ниво {1}
+notice.maxPower	Пълна мощност!
+notice.fullCharge	Пълен заряд!
+notice.cycle	Призма • {0}
+notice.match	Съвпадение! +{0}
+notice.release	В действие • {0}
+notice.rescue	Спасено котенце
+notice.rescueBonus	Спасено котенце +{0}
+notice.saved	Снимката е запазена
+notice.failed	Грешка при снимане
+
+settings.options	Опции
+settings.choose	[submit] Избери какво да настроиш.
+settings.language	Език
+settings.system	Системен език
+settings.native	Български
+settings.keyboard	Клавиатура
+settings.controller	Геймпад
+settings.audio	Звук
+settings.display	Екран
+settings.flashes	По-малко проблясъци · {0}
+settings.shake	Трептене на екрана · {0}
+settings.on	Вкл.
+settings.off	Изкл.
+settings.scale	Размер на интерфейса
+settings.displayHelp	[horizontal] Размер   [submit] Превключване
+settings.audioHelp	[vertical] Канал   [horizontal] Сила на звука
+settings.master	Обща сила
+settings.music	Музика
+settings.effects	Звукови ефекти
+settings.movement	Движение
+settings.restore	Начални настройки
+settings.controls	Управление
+settings.rebind	[submit] Промени бутон
+settings.stick	Премести [stick] или натисни [dpad]    [padCancel] Отказ  •  Изчакване 10 сек.
+settings.padPrompt	Натисни бутон на геймпада.    [padCancel] Отказ  •  Изчакване 10 сек.
+settings.keyPrompt	Натисни клавиш.    [keyCancel] Отказ  •  Изчакване 10 сек.
+settings.listening	Изчакване…
+settings.unchanged	Бутонът не е променен.
+settings.conflict	Зает бутон
+settings.swapTitle	Размяна на бутони?
+settings.swapHelp	{0} се използва за „{1}“. Размяна с {2}?
+settings.swap	Размени
+settings.keep	Няма промени в управлението.
+settings.resetTitle	Начални настройки?
+settings.resetHelp	[submit] Потвърди • Връщане към началните бутони на устройството?
+
+source.controls.load	Грешка при зареждане на управлението. Важат началните настройки.
+source.controls.saved	Управлението е запазено.
+source.controls.failed	Грешка при запис. Върнати са предишните бутони.
+source.audio.load	Грешка при зареждане на звука. Важат началните настройки.
+source.audio.failed	Грешка при запис. Звукът е променен до изход от играта.
+source.display.load	Грешка при зареждане на екрана. Важат началните настройки.
+source.display.failed	Грешка при запис. Екранът е настроен до изход от играта.
+source.binding.move	Движение
+source.binding.moveAlt	Движение (доп.)
+source.binding.fire	Огън
+source.binding.fireAlt	Огън (доп.)
+source.binding.bomb	Бомба надолу
+source.binding.release	Задействай призмата
+source.binding.pause	Пауза
+source.binding.capture	Екранна снимка
+source.binding.up	Нагоре
+source.binding.down	Надолу
+source.binding.left	Наляво
+source.binding.right	Надясно
+source.binding.upAlt	Нагоре (доп.)
+source.binding.downAlt	Надолу (доп.)
+source.binding.leftAlt	Наляво (доп.)
+source.binding.rightAlt	Надясно (доп.)
+
+source.effect.power	Мощност
+source.effect.sunburst	Слънчево изригване
+source.effect.groundwave	Наземна вълна
+source.effect.starLance	Звездно копие
+source.effect.spectrum	Спектрален пробив
+source.effect.mirrors	Огледала
+source.effect.bass	Басов удар
+source.effect.chain	Верижен проблясък
+source.effect.party	Звездно парти
+source.effect.slipstream	Въздушна струя
+source.effect.pileDriver	Таран
+source.effect.laser	Лазерен лъч
+source.effect.timeWarp	Изкривяване на времето
+
+source.stage.midnight-garden	Среднощна градина
+source.boss.midnight-garden	Слънчев цвят
+source.section.seedbeds	Открити лехи
+source.section.planters	Летящи саксии
+source.section.canopy	Под клоните
+source.section.fissure	Към пукнатината
+source.section.clearing	Поляната на Слънчевия цвят
+source.phase.solar-bloom	Слънчев цвят · Затъмнение
+
+source.stage.chrome-canyon	Хромиран каньон
+source.stage.balloon-race	Голямата надпревара с балони
+source.boss.chrome-canyon	Пазителят на гарата
+source.section.cut	Хромираният проход
+source.section.viaduct	Меден виадукт
+source.section.foundry	Леярната на завоя
+source.section.switchyard	Разпределителна гара
+source.phase.switchyard-warden	Релсовите оръдия на Пазителя са готови
+
+source.stage.sky-ocean	Небето е океан
+source.boss.sky-ocean	Скатът на приливите
+source.section.shoal	Виолетова плитчина
+source.section.reef	Плаващ риф
+source.section.tide	Приливна линия
+source.phase.tidekeeper	Скатът • Настъпва прилив
+
+source.stage.electric-city	Електрическият град
+source.stage.pinball-paradise	Рай за флипер
+source.stage.haunted-drive-in	Автокино с духове
+source.stage.saturn-disco	Ролер диско на Сатурн
+source.stage.sun-factory	Фабриката за слънца
+source.boss.electric-city	Диригентът на мрежата
+source.section.tram	Последният трамвай до дома
+source.section.arcade	Тъмна игрална зала
+source.section.exchange	Релеен възел
+source.section.grid	Мрежа под напрежение
+source.phase.grid-conductor	Диригентът • Двете бобини са под напрежение
+
+source.stage.inside-the-prism	В призмата
+source.boss.inside-the-prism	Кухо слънце
+source.section.threshold	Шлифованата врата
+source.section.gallery	Огледална галерия
+source.section.iris	Слепият ирис
+source.section.heart	Сърцето на призмата
+source.phase.hollow-sun	Кухо слънце • Счупена корона
+source.phase.open	Слънчевият цвят се отваря
+
+source.section.balloon-race-start	Стартова линия
+source.section.balloon-race-circus	Летящият цирк
+source.section.balloon-race-clouds	Над облаците
+source.section.balloon-race-storm	Буреносен фронт
+source.section.balloon-race-finish	Финална линия
+source.phase.balloon-race-second-wind	Втори дъх
+source.phase.balloon-race-headwind	Насрещен вятър
+source.midBossTitle.balloon-race	Бурното гупи
+source.bossTitle.balloon-race	Барон Духало
+source.section.chrome-canyon-brass-elevator	Месингов асансьор
+source.section.chrome-canyon-hot-wax-bend	Завой с горещ восък
+source.section.chrome-canyon-boogie-boiler	Буги котел
+source.section.chrome-canyon-gold-rush-express	Експрес „Златна треска“
+source.phase.chrome-canyon-double-shift	Двойна смяна
+source.midBossTitle.chrome-canyon	Пазителят на релсите
+source.section.electric-city-penthouse-funk	Фънк в мезонета
+source.section.electric-city-neon-fire-escape	Неонова пожарна стълба
+source.section.electric-city-radio-freefall	Радио в свободно падане
+source.section.electric-city-electric-slide	Електрическа пързалка
+source.section.electric-city-midnight-line	Среднощна линия
+source.phase.electric-city-grid-overload	Претоварване на мрежата
+source.midBossTitle.electric-city	Властелинът на ключовете
+source.section.haunted-drive-in-gate	Сега на екран
+source.section.haunted-drive-in-snacks	Закусвалня
+source.section.haunted-drive-in-ushers	Следвай светлината
+source.section.haunted-drive-in-saucers	Нашествие!
+source.section.haunted-drive-in-projector	Призрачен прожектор
+source.section.haunted-drive-in-cruise	Смъртоносен завой
+source.section.haunted-drive-in-double	Двойна прожекция
+source.section.haunted-drive-in-reverse	Смяна на ролките!
+source.section.haunted-drive-in-claw	То излезе от екрана
+source.section.haunted-drive-in-monster	Чудовището от лентата
+source.phase.haunted-drive-in-final-reel	Последна ролка
+source.section.inside-the-prism-kaleidoscope	Калейдоскоп
+source.section.inside-the-prism-mirrorball-stair	Стълба към диско топката
+source.section.inside-the-prism-double-exposure	Двойна експозиция
+source.section.inside-the-prism-ultraviolet-dive	Гмуркане в ултравиолета
+source.section.inside-the-prism-last-dance	Последен танц
+source.phase.inside-the-prism-full-spectrum	Пълен спектър
+source.midBossTitle.inside-the-prism	Корона
+source.bossTitle.inside-the-prism	Кухо слънце
+source.midBossTitle.midnight-garden	Слънчева пъпка
+source.phase.midnight-garden-high-pollen	Облак от прашец
+source.section.pinball-paradise-insert	Пусни монета
+source.section.pinball-paradise-bumpers	Алея на отбивачите
+source.section.pinball-paradise-flippers	Флипер треска
+source.section.pinball-paradise-crown	Кралят на отбивачите
+source.section.pinball-paradise-tilt	ТИЛТ!
+source.section.pinball-paradise-multiball	МУЛТИБОЛ!
+source.section.pinball-paradise-million	Пътека за милион
+source.section.pinball-paradise-jackpot	Щастливи седмици
+source.phase.pinball-paradise-jackpot	Джакпот
+source.section.saturn-disco-stardust	Шъфъл в звезден прах
+source.section.saturn-disco-slingshot	Лунна прашка
+source.section.saturn-disco-binary	Двоично буги
+source.section.saturn-disco-meteor	Метеорно дерби
+source.section.saturn-disco-skate	Ракетни кънки
+source.section.saturn-disco-cassini	Процепът на Касини
+source.section.saturn-disco-switch	Остър завой
+source.section.saturn-disco-rings	Ледени пръстени
+source.section.saturn-disco-eclipse	Пълно затъмнение
+source.section.saturn-disco-saturn	Изгревът на Сатурн
+source.phase.saturn-disco-meteor-shower	Метеорен дъжд
+source.section.sky-ocean-pearl-dive	На лов за перли
+source.section.sky-ocean-foam-fanfare	Пенести фанфари
+source.section.sky-ocean-blue-vinyl-whirlpool	Водовъртеж от син винил
+source.section.sky-ocean-jellyfish-jive	Джайв на медузите
+source.section.sky-ocean-breakwater-boogie	Буги на вълнолома
+source.phase.sky-ocean-ink-tide	Мастилен прилив
+source.bossTitle.sky-ocean	Мадам Мастилница
+source.section.sun-factory-day-shift	Дневна смяна
+source.section.sun-factory-stamping-line	Щамповъчна линия
+source.section.sun-factory-liquid-gold	Течно злато
+source.section.sun-factory-furnace-hall	Зала с пещи
+source.section.sun-factory-kiln-imp	Пещно дяволче
+source.section.sun-factory-conveyor-dive	Спускане към конвейера
+source.section.sun-factory-counterweight	Противотежест
+source.section.sun-factory-hot-rollers	Нажежени валяци
+source.section.sun-factory-solar-maximum	Слънчев максимум
+source.section.sun-factory-lady-sol	Лейди Сол
+source.phase.sun-factory-stoke-the-forge	Разпали пещта
+source.phase.sun-factory-solar-maximum	Слънчев максимум
+source.phase.finale	Финална част

@@ -44,6 +44,12 @@ namespace SpaceGirl
                 label.font = hint.font;
                 Caption(label, 0, left + 16 + width / 2, width - 44, RecordCarousel.White, 17);
                 label.fontStyle = hint.fontStyle;
+                if (text.HasTranslations)
+                {
+                    // Leave room for a second line so the count stays visible beside longer names.
+                    label.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 49);
+                    label.lineSpacing = .9f;
+                }
                 label.rectTransform.anchoredPosition += Vector2.down * 187;
                 loadout[i] = label;
             }
@@ -70,7 +76,7 @@ namespace SpaceGirl
                 ? text.FromSource(HeroineArsenal.Name(kit.Heroine, kit.ChargeKind.Value)) : text["hud.prism"];
             SetPrismIcon(chargeIcon, kit.ChargeKind ?? PrismKind.Sunburst);
             loadout[3].text = text.Format("results.charge", charge, kit.Charges);
-            loadout[4].text = text.Format("results.grazes", result.Level.Grazes);
+            loadout[4].text = text.Format("results.grazes", text.Number(result.Level.Grazes));
             loadout[5].text = text.Format("results.records", result.Level.RecordsCollected, GardenTuning.AlbumSize);
 
             card.GetComponent<VerticalLayoutGroup>().enabled = false;

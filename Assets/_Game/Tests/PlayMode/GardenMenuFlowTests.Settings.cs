@@ -24,6 +24,54 @@ namespace SpaceGirl.Tests
             yield return Tap(pad, Key.Enter, GamepadButton.South);
         }
 
+        /// <summary>Cancel without changing the profile, then select a native script and restore it across Boot.</summary>
+        [UnityTest]
+        public IEnumerator LanguageDropdownPersistsAndCancels()
+        {
+            yield return Choose("Settings");
+            yield return Choose("Language", true);
+            var events = EventSystem.current;
+            Assert.That(events.currentSelectedGameObject.name, Is.EqualTo("System default"));
+            yield return Tap(true, Key.None, GamepadButton.DpadDown);
+            Assert.That(events.currentSelectedGameObject.name, Is.EqualTo("Български"));
+            yield return Tap(false, Key.Escape, GamepadButton.East);
+            Assert.That(events.currentSelectedGameObject.GetComponentInChildren<Text>().text, Does.StartWith("Language"));
+            yield return Choose("Language");
+            yield return Choose("日本語", true);
+            Assert.That(Label("title").text, Is.EqualTo("設定"));
+            Assert.That(new EasySaveDisplayStore(profile).Load().language, Is.EqualTo("ja"));
+            yield return Tap(false, Key.Escape, GamepadButton.East);
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            yield return Choose("設定");
+            yield return Choose("言語");
+            Assert.That(EventSystem.current.currentSelectedGameObject.name, Is.EqualTo("日本語"));
+            yield return Choose("English");
+            Assert.That(Label("title").text, Is.EqualTo("Settings"));
+            yield return Choose("Language");
+            yield return Choose("System default");
+            Assert.That(new EasySaveDisplayStore(profile).Load().language, Is.Null.Or.Empty);
+        }
+
+        /// <summary>Change the active catalog from pause and check that the existing run and carousel both update.</summary>
+        [UnityTest]
+        public IEnumerator LanguageDropdownUpdatesPausedFlight()
+        {
+            yield return Choose("Play");
+            yield return Tap(false, Key.Enter, GamepadButton.South);
+            yield return Tap(true, Key.None, GamepadButton.Start);
+            yield return Choose("Settings");
+            yield return Choose("Language");
+            yield return Choose("Deutsch");
+            yield return Choose("Zurück");
+            yield return Choose("Weiter");
+            Assert.That(Label("score").text, Does.Contain("Punkte"));
+            yield return Tap(true, Key.None, GamepadButton.Start);
+            yield return Choose("Hauptmenü");
+            yield return Choose("Spielen");
+            Assert.That(Label("Record title").text, Is.EqualTo("Wähle deine Heldin"));
+        }
+
         /// <summary>Adjusts each channel using the D-pad, reloads the disk profile, and checks menu and flight gains.</summary>
         [UnityTest]
         public IEnumerator AudioSlidersPersistControllerMix()

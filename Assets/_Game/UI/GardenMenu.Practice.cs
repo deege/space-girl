@@ -179,7 +179,7 @@ namespace SpaceGirl
             label.resizeTextMinSize = 18;
             var number = Instantiate(label, rect);
             number.name = "Level number";
-            number.text = (index + 1).ToString("00");
+            number.text = (index + 1).ToString("D2", text.Numbers);
             number.alignment = TextAnchor.MiddleCenter;
             number.color = RecordCarousel.Gold;
             Place(number.rectTransform, inset / 2 - 16, size + 36, 32, 44);

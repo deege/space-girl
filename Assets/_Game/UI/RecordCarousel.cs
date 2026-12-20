@@ -34,7 +34,7 @@ namespace SpaceGirl
         private float moved;
 
         /// <summary>Builds the record display once under the existing menu canvas.</summary>
-        internal static RecordCarousel Create(RectTransform parent, ShortGardenArt art, Font font, Font headingFont, GameText text)
+        internal static RecordCarousel Create(RectTransform parent, ShortGardenArt art, Font font, Func<string, Font> headingFont, GameText text)
         {
             var root = Element<Image>(parent, "Record collection", 1280, 800);
             root.color = Ocean;
@@ -73,7 +73,7 @@ namespace SpaceGirl
         }
 
         /// <summary>Layers the disc behind the three covers and the animated preview next to Play.</summary>
-        private void Build(ShortGardenArt art, Font headingFont)
+        private void Build(ShortGardenArt art, Func<string, Font> headingFont)
         {
             modeLabel = Label("Record mode", 148, 30, -521, 376);
             modeLabel.alignment = TextAnchor.MiddleLeft;
@@ -83,10 +83,12 @@ namespace SpaceGirl
             var heading = Label("Record title", 550, 67, -331, 324);
             heading.rectTransform.sizeDelta = new Vector2(550, 98);
             heading.alignment = TextAnchor.MiddleLeft;
-            heading.font = headingFont;
+            heading.font = headingFont(text["record.title"]);
             heading.text = text["record.title"];
             heading.resizeTextForBestFit = false;
-            GardenMenu.FitLine(heading, 67, 550);
+            heading.horizontalOverflow = HorizontalWrapMode.Overflow;
+            heading.verticalOverflow = VerticalWrapMode.Overflow;
+            GardenMenu.FitLine(heading, 67, 538);
             GardenMenu.Ink(heading, Pink, 9);
             GardenMenu.Ink(heading, Orange, 5);
 
@@ -100,6 +102,7 @@ namespace SpaceGirl
                 cover.texture = art.sleeves;
                 cover.uvRect = new Rect(index / 3f, 0, 1f / 3, 1);
                 cover.raycastTarget = true;
+                LocalizeSleeve(cover, (Heroine)index, headingFont);
                 sleeves[index] = cover;
             }
             difficulty = Label("Campaign difficulty", 308, 24, 0, -271);
@@ -135,6 +138,72 @@ namespace SpaceGirl
             playGlyph.enabled = playGlyph.texture;
             backGlyph.texture = ControlGlyphs.Load(prompts.MenuIcon(true));
             backGlyph.enabled = backGlyph.texture;
+        }
+
+        /// <summary>Keep the original lettering when it matches, otherwise typeset the name on the untitled art.</summary>
+        private void LocalizeSleeve(RawImage cover, Heroine heroine, Func<string, Font> headingFont)
+        {
+            string name = text["record." + heroine];
+            if (name == Names[(int)heroine]) return;
+            // The stacked GLAM / ROCK lettering works for both spellings.
+            if (heroine == Heroine.GlamRock && name == "Glamrock") return;
+            if (heroine == Heroine.DiscoQueen && name == "Disco-Queen") return;
+
+            cover.texture = Resources.Load<Texture2D>("Localization/Sleeves");
+            var racingTitle = heroine == Heroine.SpaceRacer
+                ? Resources.Load<Texture2D>("Localization/Racing/" + text.Locale)
+                : null;
+            if (racingTitle)
+            {
+                var lettering = Element<RawImage>(cover.transform, "Album title", 267, 82, -77, 167);
+                lettering.texture = racingTitle;
+                return;
+            }
+
+            bool glam = heroine == Heroine.GlamRock;
+            bool disco = heroine == Heroine.DiscoQueen;
+            int width = glam ? 178 : disco ? 378 : 263;
+            var title = Element<Text>(cover.transform, "Album title", width, 140,
+                glam ? -96 : disco ? 0 : -75, glam ? -112 : disco ? 182 : 169);
+            title.font = disco ? headingFont(name) : font;
+            title.alignment = TextAnchor.MiddleCenter;
+            title.horizontalOverflow = HorizontalWrapMode.Overflow;
+            title.verticalOverflow = VerticalWrapMode.Overflow;
+            title.fontStyle = FontStyle.Italic;
+            title.lineSpacing = glam ? .74f : .8f;
+            title.text = disco ? name : StackTitle(text.Numbers.TextInfo.ToUpper(name));
+            GardenMenu.FitLine(title, glam ? 52 : disco ? 48 : 45, width);
+            var scale = title.rectTransform.localScale;
+            scale.x = Mathf.Clamp(width / Mathf.Max(1, title.preferredWidth), 1, glam ? 1.25f : 1.5f);
+            if (!disco && !title.text.Contains("\n")) scale.y = 1.3f;
+            title.rectTransform.localScale = scale;
+            if (heroine == Heroine.SpaceRacer)
+            {
+                title.color = Color.black;
+                return;
+            }
+
+            var accent = Element<RawImage>(cover.transform, "Title flourish", 444, 444);
+            accent.texture = Resources.Load<Texture2D>("Localization/SleeveAccents");
+            accent.uvRect = new Rect(glam ? 0 : .5f, 0, .5f, 1);
+            title.rectTransform.localRotation = Quaternion.Euler(0, 0, glam ? 15 : 3);
+            var outline = title.gameObject.AddComponent<Outline>();
+            outline.effectColor = glam ? new Color32(224, 0, 83, 255) : new Color32(176, 63, 223, 255);
+            outline.effectDistance = new Vector2(2, -2);
+        }
+
+        /// <summary>Break near the middle at a word boundary, keeping unspaced names intact.</summary>
+        private static string StackTitle(string name)
+        {
+            // Keep the Japanese loanwords and Chinese compounds together.
+            if (name == "グラムロック") return name.Insert(3, "\n");
+            if (name == "スペースレーサー") return name.Insert(4, "\n");
+            if (name is "摇滚之星" or "搖滾之星" or "太空飞车手" or "太空飛車手") return name.Insert(2, "\n");
+            int split = -1;
+            for (int i = 0; i < name.Length; i++)
+                if (name[i] == ' ' && Math.Abs(i - name.Length / 2) < Math.Abs(split - name.Length / 2))
+                    split = i;
+            return split < 0 ? name : name.Substring(0, split) + "\n" + name.Substring(split + 1);
         }
 
         /// <summary>Scale the sleeves uniformly, extending only the solid background across the side margins.</summary>

@@ -19,6 +19,13 @@ namespace SpaceGirl
         private float helpWidth;
         private Color helpColor;
 
+        /// <summary>Use the selected language's title art when available.</summary>
+        private Sprite TitleArtwork()
+        {
+            var localized = text.Locale == "en" ? null : Resources.Load<Sprite>("Localization/Wordmarks/" + text.Locale);
+            return localized ? localized : wordmark;
+        }
+
         /// <summary>Keep the whole title in one face when the script lacks an accent in a localized name.</summary>
         private Font HeadingFont(string heading)
         {
@@ -52,11 +59,7 @@ namespace SpaceGirl
             backdrop.rectTransform.anchoredPosition = Vector2.zero;
             backdrop.texture = concert.texture;
             backdrop.raycastTarget = false;
-            if (wordmark)
-            {
-                var localized = text.Locale == "en" ? null : Resources.Load<Sprite>("Localization/Wordmarks/" + text.Locale);
-                logo = Print(poster, localized ? localized : wordmark, 478, 239, -395, 261, preserveAspect: true);
-            }
+            if (wordmark) logo = Print(poster, TitleArtwork(), 478, 239, -395, 261, preserveAspect: true);
             stars[0] = Print(poster, shine, 32, 44, -51, 353);
             stars[1] = Print(poster, shine, 23, 32, 402, 302);
             stars[2] = Print(poster, shine, 29, 38, 163, -173);

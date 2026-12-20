@@ -1,0 +1,355 @@
+menu.title	Ultraviolet Chrome
+menu.brand	Ultraviolet Chrome
+menu.campaign	Kampanje
+record.difficulty	Vanskelighetsgrad   {0}
+menu.records	Rekorder
+records.failed	Lokale rekorder er utilgjengelige
+records.ranked	Toppliste for 1CC
+records.best	Banerekorder
+records.awards	Prestasjoner
+records.next	Neste vanskelighetsgrad
+records.empty	Fullfør kampanjen på ett forsøk for å komme på listen.
+records.locked	Låst
+records.earned	Oppnådd
+award.first-light	Første lys — Klar Midnattshagen
+award.high-tide	Høyvann — Klar Himmelen er et hav
+award.campaign-clear	Ekstranummer — Fullfør kampanjen
+award.one-credit	1CC — Fullfør på ett forsøk
+award.perfect-album	Perfekt album — Klar en bane med fem plater
+challenge.attack	Poengjakt
+challenge.revue	Bossrevy
+revue.select	Velg side
+revue.a	Side A
+revue.b	Side B
+revue.range	{0}  /  {1}
+records.category	{0}  /  {1}
+challenge.rush	Bossmaraton
+challenge.locked	Fullfør kampanjen for å låse opp bossmaraton.
+challenge.start	Start forsøk
+challenge.restart	Start på nytt
+challenge.empty	Ingen poeng ennå
+challenge.kit	Ett forsøk · Tre hjerter · Styrke 1 · Intet prisme
+challenge.hud	{0} · {1} · {2}
+menu.arcade	Arkade
+menu.tutorial	Flyskole
+lesson.1	[Move] Styr figuren. Bare merket på brystet kan treffes.
+lesson.2	[Fire] Skyt fremover. Hold inne for å skyte kontinuerlig.
+lesson.3	[Ground Bomb] Slipp en bombe på mål under deg.
+lesson.4	[Fire] Skyt på det grønne prismet for å skifte farge.
+lesson.5	[Move] Fly inn i prismet for å lagre ladningen.
+lesson.6	[Prism Release] Utløs Solutbrudd for å fjerne skudd.
+lesson.7	[Move] Hold deg i ro. La skuddet så vidt streife merket.
+lesson.8	[Move] Fang gullplata. Fem plater gir et perfekt album.
+lesson.9	Nedskytinger, streifskudd og plater øker grooven. Blir du truffet, mister du den.
+lesson.skip	[Pause] Hopp over
+menu.select	[submit] Velg
+menu.demo	Demo   •   {0}
+menu.continue	Fortsett
+menu.resumeStage	Fortsett  •  {0}
+menu.play	Spill
+menu.practice	Trening
+menu.settings	Innstillinger
+menu.quit	Avslutt
+menu.back	Tilbake
+menu.main	Hovedmeny
+menu.cancel	Avbryt
+menu.paused	Pause
+touch.fire	Skyt
+touch.bomb	Bombe
+touch.prism	Prisme
+menu.resume	Fortsett
+menu.retry	Prøv igjen
+menu.controls	[Move] Flytt     [Fire] Skyt     [Ground Bomb] Bakkebombe     [Prism Release] Prisme     [Pause] Pause     [submit] Velg
+
+practice.select	Banevalg
+practice.locked	Spill en bane i kampanjen for å låse den opp her.
+practice.title	Velg bane
+practice.move	Flytt
+practice.choose	Velg
+practice.difficulty	Trening  /  Vanskelighetsgrad
+practice.empty	Ingen prismeladning
+practice.kit	Startutstyr • {0} hjerter • Styrke {1} • {2} • Ingen kattunger\nVanskelighetsgraden avgjør hvor ofte fiendene skyter.
+practice.Easy	Lett
+practice.Normal	Normal
+practice.Hard	Vanskelig
+practice.clear	Treningsbane fullført · {0}
+practice.ended	Trening avsluttet · {0}
+practice.loadFailed	Kunne ikke laste inn lagrede treningsbaner.
+practice.saveFailed	Kunne ikke lagre den nye treningsbanen til neste gang.
+
+record.title	Velg heltinne
+record.back	Tilbake
+record.play	Spill som {0}
+record.GlamRock	Glamrock
+record.DiscoQueen	Diskodronningen
+record.SpaceRacer	Romraceren
+abilities.GlamRock	Solglimt • Eksplosiv ildkule • Jevn fart
+abilities.DiscoQueen	Stor spredning • Sprettende skiver • Lav fart
+abilities.SpaceRacer	Raske salver • Energistøt nedover • Høy fart
+
+results.victory	Seier
+results.defeat	Nederlag
+results.viewStats	Vis statistikk
+results.next	Neste bane
+results.practice	Treningsbaner
+results.retry	Prøv banen igjen
+results.quit	Avslutt spillet
+results.level	Denne banen
+results.total	Hele kampanjen
+results.stats	Statistikk
+results.score	Poeng
+results.time	Flytid
+results.defeats	Fiender beseiret
+results.hits	Ganger truffet
+results.rescues	Redninger
+results.fireAccuracy	Treffsikkerhet, skudd
+results.bombAccuracy	Treffsikkerhet, bomber
+results.power	Styrke {0}/3
+results.hearts	Hjerter {0}/3
+results.kittens	Kattunger {0}
+results.charge	{0} ×{1}
+results.grazes	Streifskudd {0}
+results.records	Plater {0}/{1}
+results.legacy	Bare poeng er lagret fra tidligere baner i dette spillet.
+results.noAccuracy	Treffsikkerhet ble ikke registrert på tidligere baner i dette spillet.
+results.destination	Neste   {0}
+results.complete	Kampanje fullført
+results.clear	Bane fullført
+results.ended	Runden er over
+save.incompatible	Kontrollpunktet er inkompatibelt. Spill starter en ny kampanje.
+save.unreadable	Kan ikke lese kontrollpunktet. Spill starter en ny kampanje.
+save.saved	Kontrollpunkt lagret • Velg Fortsett for å starte her neste gang.
+save.firstLight	Første lys låst opp
+save.failed	Kunne ikke lagre kampanjen. Du kan fortsatt spille neste bane nå.
+save.clearFailed	Kunne ikke lagre fullført kampanje eller slette kontrollpunktet.
+
+hud.level	Bane {0} · {1}
+hud.practice	Trening · {0} · {1}
+hud.score	Poeng
+hud.groove	Groove ×{0}
+notice.extend	Ekstra hjerte
+results.oneCredit	1CC • Fullført på ett forsøk
+hud.graze	Streifskudd  +{0}
+notice.record	Plate  +{0}
+notice.album	Perfekt album  +{0}
+hud.hearts	Hjerter
+hud.power	Styrke
+hud.kittens	Kattunger
+hud.prism	Prisme
+hud.charges	{0} niv. {1}
+notice.spectrum	Spektrumbrudd  +{0}
+notice.power	Mer styrke • Nivå {0}
+notice.charge	{0} niv. {1}
+notice.maxPower	Maks styrke!
+notice.fullCharge	Fulladet!
+notice.cycle	Prisme  •  {0}
+notice.match	Samme farge!  +{0}
+notice.release	{0} aktivert
+notice.rescue	Kattunge reddet
+notice.rescueBonus	Kattunge reddet  +{0}
+notice.saved	Skjermbilde lagret
+notice.failed	Kunne ikke lagre skjermbilde
+
+settings.options	Alternativer
+settings.choose	[submit] Velg hva du vil endre.
+settings.language	Språk
+settings.system	Systemspråk
+settings.native	Norsk bokmål
+settings.keyboard	Tastatur
+settings.controller	Kontroller
+settings.audio	Lyd
+settings.display	Skjerm
+settings.flashes	Færre lysglimt    ·    {0}
+settings.shake	Skjermristing    ·    {0}
+settings.on	På
+settings.off	Av
+settings.scale	HUD-størrelse
+settings.displayHelp	[horizontal] Endre HUD-størrelse   [submit] Slå av/på
+settings.audioHelp	[vertical] Velg lydkanal   [horizontal] Juster volum
+settings.master	Hovedvolum
+settings.music	Musikk
+settings.effects	Lydeffekter
+settings.movement	Bevegelse
+settings.restore	Gjenopprett standardvalg
+settings.controls	Spillkontroller
+settings.rebind	[submit] Endre knapp
+settings.stick	Beveg [stick] eller trykk på [dpad]     [padCancel] Avbryt   •   10 s
+settings.padPrompt	Trykk på en knapp på kontrolleren     [padCancel] Avbryt   •   10 s
+settings.keyPrompt	Trykk på en tast     [keyCancel] Avbryt   •   10 s
+settings.listening	Venter på inndata…
+settings.unchanged	Knappen er uendret.
+settings.conflict	Knapp i bruk
+settings.swapTitle	Bytte om på knappene?
+settings.swapHelp	{0} brukes til {1}. Bytte med {2}?
+settings.swap	Bytt
+settings.keep	Knappene er uendret.
+settings.resetTitle	Gjenopprette standardvalg?
+settings.resetHelp	[submit] Bekreft • Gjenopprette standardknappene for denne enheten?
+
+source.controls.load	Kunne ikke laste inn kontrollene. Standardvalg brukes.
+source.controls.saved	Kontroller lagret.
+source.controls.failed	Kunne ikke lagre. Tidligere kontroller gjenopprettet.
+source.audio.load	Kunne ikke laste inn volum. Standardverdier brukes.
+source.audio.failed	Kunne ikke lagre. Volumet endres bare denne gangen.
+source.display.load	Kunne ikke laste inn skjerminnstillinger. Standardverdier brukes.
+source.display.failed	Kunne ikke lagre. Skjerminnstillingene endres bare denne gangen.
+source.binding.move	Flytt
+source.binding.moveAlt	Flytt (alternativ)
+source.binding.fire	Skyt
+source.binding.fireAlt	Skyt (alternativ)
+source.binding.bomb	Bakkebombe
+source.binding.release	Utløs prisme
+source.binding.pause	Pause
+source.binding.capture	Skjermbilde
+source.binding.up	Opp
+source.binding.down	Ned
+source.binding.left	Til venstre
+source.binding.right	Til høyre
+source.binding.upAlt	Opp (alternativ)
+source.binding.downAlt	Ned (alternativ)
+source.binding.leftAlt	Til venstre (alternativ)
+source.binding.rightAlt	Til høyre (alternativ)
+
+source.effect.power	Styrke
+source.effect.sunburst	Solutbrudd
+source.effect.groundwave	Bakkebølge
+source.effect.starLance	Stjernelanse
+source.effect.spectrum	Spektrumbrudd
+source.effect.mirrors	Speil
+source.effect.bass	Bassdrønn
+source.effect.chain	Kjedelyn
+source.effect.party	Stjernefest
+source.effect.slipstream	Dragsug
+source.effect.pileDriver	Rambukk
+source.effect.laser	Laserlinje
+source.effect.timeWarp	Tidsforskyvning
+
+source.stage.midnight-garden	Midnattshagen
+source.boss.midnight-garden	Solblomsten
+source.section.seedbeds	Åpne såbed
+source.section.planters	Svevende blomsterkasser
+source.section.canopy	Lave trekroner
+source.section.fissure	Mot kløften
+source.section.clearing	Solblomstens lysning
+source.phase.solar-bloom	Solblomsten · Formørkelse
+
+source.stage.chrome-canyon	Kromkløften
+source.stage.balloon-race	Det store ballongløpet
+source.boss.chrome-canyon	Sporvokteren
+source.section.cut	Krompasset
+source.section.viaduct	Kobberviadukten
+source.section.foundry	Hårnålssvingens støperi
+source.section.switchyard	Skiftetomta
+source.phase.switchyard-warden	Sporvokteren • Skinnekanoner klare
+
+source.stage.sky-ocean	Himmelen er et hav
+source.boss.sky-ocean	Tidevannsrokken
+source.section.shoal	Fiolett grunne
+source.section.reef	Drivende rev
+source.section.tide	Vannlinjen
+source.phase.tidekeeper	Tidevannsrokken • Vannet stiger
+
+source.stage.electric-city	Den elektriske byen
+source.stage.pinball-paradise	Flipperparadis
+source.stage.haunted-drive-in	Den hjemsøkte utekinoen
+source.stage.saturn-disco	Rulleskøytedisko på Saturn
+source.stage.sun-factory	Solfabrikken
+source.boss.electric-city	Nettdirigenten
+source.section.tram	Siste trikk hjem
+source.section.arcade	Mørklagt spillehall
+source.section.exchange	Relésentralen
+source.section.grid	Strømførende nett
+source.phase.grid-conductor	Nettdirigenten • Begge spolene er aktive
+
+source.stage.inside-the-prism	Inne i prismet
+source.boss.inside-the-prism	Den hule solen
+source.section.threshold	Den slipte porten
+source.section.gallery	Speilgalleriet
+source.section.iris	Den blinde irisen
+source.section.heart	Prismets hjerte
+source.phase.hollow-sun	Den hule solen • Brutt korona
+source.phase.open	Solblomsten åpner seg
+
+source.section.balloon-race-start	Startstreken
+source.section.balloon-race-circus	Det flygende sirkuset
+source.section.balloon-race-clouds	Over skyene
+source.section.balloon-race-storm	Stormfront
+source.section.balloon-race-finish	Målstreken
+source.phase.balloon-race-second-wind	Nye krefter
+source.phase.balloon-race-headwind	Motvind
+source.midBossTitle.balloon-race	Stormguppyen
+source.bossTitle.balloon-race	Baron Blåsebelg
+source.section.chrome-canyon-brass-elevator	Messingheisen
+source.section.chrome-canyon-hot-wax-bend	Den varme vokssvingen
+source.section.chrome-canyon-boogie-boiler	Boogiekjelen
+source.section.chrome-canyon-gold-rush-express	Gullrushekspressen
+source.phase.chrome-canyon-double-shift	Dobbeltvakt
+source.midBossTitle.chrome-canyon	Sporvakten
+source.section.electric-city-penthouse-funk	Funk i toppetasjen
+source.section.electric-city-neon-fire-escape	Branntrapp i neon
+source.section.electric-city-radio-freefall	Radio Fritt Fall
+source.section.electric-city-electric-slide	Elektrisk sklie
+source.section.electric-city-midnight-line	Midnattslinjen
+source.phase.electric-city-grid-overload	Overbelastet strømnett
+source.midBossTitle.electric-city	Brytermesteren
+source.section.haunted-drive-in-gate	Nå på kino
+source.section.haunted-drive-in-snacks	Kiosken
+source.section.haunted-drive-in-ushers	Følg lyset
+source.section.haunted-drive-in-saucers	Invasjon!
+source.section.haunted-drive-in-projector	Spøkelsesprojektoren
+source.section.haunted-drive-in-cruise	Dødssvingen
+source.section.haunted-drive-in-double	Dobbeltforestilling
+source.section.haunted-drive-in-reverse	Bytt filmrull!
+source.section.haunted-drive-in-claw	Det kom fra lerretet
+source.section.haunted-drive-in-monster	Filmrullmonsteret
+source.phase.haunted-drive-in-final-reel	Siste filmrull
+source.section.inside-the-prism-kaleidoscope	Kaleidoskop
+source.section.inside-the-prism-mirrorball-stair	Diskokulas trapp
+source.section.inside-the-prism-double-exposure	Dobbelteksponering
+source.section.inside-the-prism-ultraviolet-dive	Ultrafiolett stup
+source.section.inside-the-prism-last-dance	Siste dans
+source.phase.inside-the-prism-full-spectrum	Hele spekteret
+source.midBossTitle.inside-the-prism	Korona
+source.bossTitle.inside-the-prism	Den hule solen
+source.midBossTitle.midnight-garden	Solknoppen
+source.phase.midnight-garden-high-pollen	Mye pollen
+source.section.pinball-paradise-insert	Legg på en mynt
+source.section.pinball-paradise-bumpers	Bumpersmuget
+source.section.pinball-paradise-flippers	Flipperfeber
+source.section.pinball-paradise-crown	Kong Bumper
+source.section.pinball-paradise-tilt	TILT!
+source.section.pinball-paradise-multiball	MULTIBALL!
+source.section.pinball-paradise-million	Millionbanen
+source.section.pinball-paradise-jackpot	Lykkesjuere
+source.phase.pinball-paradise-jackpot	Jackpot
+source.section.saturn-disco-stardust	Stjernestøvshuffle
+source.section.saturn-disco-slingshot	Måneslynge
+source.section.saturn-disco-binary	Binær boogie
+source.section.saturn-disco-meteor	Meteorderby
+source.section.saturn-disco-skate	Rakettrulleskøyte
+source.section.saturn-disco-cassini	Cassini-delingen
+source.section.saturn-disco-switch	Hårnålssving
+source.section.saturn-disco-rings	Isringer
+source.section.saturn-disco-eclipse	Total formørkelse
+source.section.saturn-disco-saturn	Saturn stiger
+source.phase.saturn-disco-meteor-shower	Meteorregn
+source.section.sky-ocean-pearl-dive	Perledykking
+source.section.sky-ocean-foam-fanfare	Skumfanfare
+source.section.sky-ocean-blue-vinyl-whirlpool	Blå vinylvirvel
+source.section.sky-ocean-jellyfish-jive	Manetjive
+source.section.sky-ocean-breakwater-boogie	Bølgebryterboogie
+source.phase.sky-ocean-ink-tide	Blekkflom
+source.bossTitle.sky-ocean	Madame Blekkhus
+source.section.sun-factory-day-shift	Dagskiftet
+source.section.sun-factory-stamping-line	Stanselinja
+source.section.sun-factory-liquid-gold	Flytende gull
+source.section.sun-factory-furnace-hall	Ovnshallen
+source.section.sun-factory-kiln-imp	Ovnstrollet
+source.section.sun-factory-conveyor-dive	Stup mot transportbåndet
+source.section.sun-factory-counterweight	Motvekt
+source.section.sun-factory-hot-rollers	Varme valser
+source.section.sun-factory-solar-maximum	Solmaksimum
+source.section.sun-factory-lady-sol	Lady Sol
+source.phase.sun-factory-stoke-the-forge	Fyr opp i smia
+source.phase.sun-factory-solar-maximum	Solmaksimum
+source.phase.finale	Siste sats

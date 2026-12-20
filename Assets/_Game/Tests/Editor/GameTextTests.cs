@@ -11,7 +11,7 @@ namespace SpaceGirl.Tests
     {
         private const string DirectoryPath = "Assets/_Game/UI/Resources/Localization";
 
-        /// <summary>Every supported locale can be requested explicitly, even before its translation arrives.</summary>
+        /// <summary>Every supported locale still works when only the English table is installed.</summary>
         [Test]
         public void AllThirtyLocalesRoundTripAndUseEnglishWhenMissing()
         {
@@ -60,14 +60,61 @@ namespace SpaceGirl.Tests
             Assert.That(GameText.ValidTranslation("{0}", "missing"), Is.False);
         }
 
-        /// <summary>Checks every checked-in table for malformed rows, duplicate IDs and invalid arguments.</summary>
+        /// <summary>Overrides must select both the translated reward and the regional number format.</summary>
+        [TestCase("de-DE", "10.000")]
+        [TestCase("en-US", "10,000")]
+        [TestCase("es-419", "10,000")]
+        [TestCase("pt-BR", "10.000")]
+        public void FormatsAlbumBonusForLaunchLanguage(string requested, string bonus)
+        {
+            var text = new GameText(requested, tag => File.ReadAllText(Path.Combine(DirectoryPath, tag + ".txt")));
+            Assert.That(text.AlbumNotice, Does.Contain(bonus));
+            Assert.That(text.Percent(.75), Does.Contain("75"));
+        }
+
+        /// <summary>Check symbol, direction and spacing independently of the editor’s language.</summary>
+        [TestCase("fr", "85 %")]
+        [TestCase("nb", "85 %")]
+        [TestCase("tr", "%85")]
+        [TestCase("en", "85%")]
+        public void FormatsPercentageForLaunchLanguage(string tag, string expected)
+        {
+            var text = new GameText(tag, _ => null);
+            Assert.That(text.Percent(.85).Replace('\u00a0', ' '), Is.EqualTo(expected));
+        }
+
+        /// <summary>Detects new boss and timeline names that would bypass translation in combat.</summary>
+        [Test]
+        public void AuthoredStageTextHasCatalogEntries()
+        {
+            var sources = File.ReadLines(Path.Combine(DirectoryPath, "en.txt"))
+                .Where(row => row.StartsWith("source.", StringComparison.Ordinal))
+                .Select(row => row.Split('\t')[1]).ToHashSet();
+            var ids = UnityEditor.AssetDatabase.FindAssets("t:CampaignStage", new[] { "Assets/_Game/Levels" });
+            Assert.That(ids, Is.Not.Empty);
+            foreach (string id in ids)
+            {
+                string path = UnityEditor.AssetDatabase.GUIDToAssetPath(id);
+                var stage = UnityEditor.AssetDatabase.LoadAssetAtPath<CampaignStage>(path);
+                var data = UnityEngine.JsonUtility.FromJson<GardenStageData>(stage.timeline.text);
+                var titles = new[] { stage.title, stage.midBossTitle, stage.bossTitle }
+                    .Concat(data.sections.Select(section => section.title))
+                    .Concat(data.waves.Select(wave => wave.phaseTitle));
+                foreach (string title in titles.Where(value => !string.IsNullOrEmpty(value)))
+                    Assert.That(sources, Does.Contain(title), path);
+            }
+        }
+
+        /// <summary>Checks every checked-in table for missing rows, duplicate IDs and invalid arguments.</summary>
         [Test]
         public void CatalogsMatchTheEnglishTemplate()
         {
-            var english = new GameText("en", _ => File.ReadAllText(Path.Combine(DirectoryPath, "en.txt")));
-            foreach (string path in Directory.GetFiles(DirectoryPath, "*.txt"))
+            var english = File.ReadLines(Path.Combine(DirectoryPath, "en.txt")).Where(row => row.Length > 0)
+                .Select(row => row.Split('\t')).ToDictionary(row => row[0], row => row[1]);
+            string[] paths = Directory.GetFiles(DirectoryPath, "*.txt");
+            Assert.That(paths.Select(Path.GetFileNameWithoutExtension), Is.EquivalentTo(GameText.Supported));
+            foreach (string path in paths)
             {
-                Assert.That(GameText.Supported, Does.Contain(Path.GetFileNameWithoutExtension(path)));
                 var keys = new HashSet<string>();
                 foreach (string line in File.ReadLines(path))
                 {
@@ -75,8 +122,10 @@ namespace SpaceGirl.Tests
                     string[] cells = line.Split('\t');
                     Assert.That(cells.Length, Is.EqualTo(2), line);
                     Assert.That(keys.Add(cells[0]), Is.True, line);
+                    Assert.That(string.IsNullOrWhiteSpace(cells[1]), Is.False, path + " " + cells[0]);
                     Assert.That(GameText.ValidTranslation(english[cells[0]], cells[1]), Is.True, line);
                 }
+                Assert.That(keys, Is.EquivalentTo(english.Keys), path);
             }
         }
     }

@@ -1,0 +1,355 @@
+menu.title	Ultraviolet Chrome
+menu.brand	Ultraviolet Chrome
+menu.campaign	Kampány
+record.difficulty	Nehézség {0}
+menu.records	Rekordok
+records.failed	A helyi rekordok nem érhetők el
+records.ranked	1CC ranglista
+records.best	Pályarekordok
+records.awards	Eredmények
+records.next	Következő nehézség
+records.empty	A ranglistához teljesítsd a kampányt újrakezdés nélkül.
+records.locked	Zárolva
+records.earned	Megszerezve
+award.first-light	Első fénysugár — teljesítsd az Éjféli kertet
+award.high-tide	Dagály — teljesítsd az Égi óceánt
+award.campaign-clear	Ráadás — teljesítsd a kampányt
+award.one-credit	1CC — teljesítsd egy próbálkozással
+award.perfect-album	Teljes album — fejezz be egy pályát öt lemezzel
+challenge.attack	Pontvadászat
+challenge.revue	Főellenfelek parádéja
+revue.select	Válassz lemezoldalt
+revue.a	A oldal
+revue.b	B oldal
+revue.range	{0}  /  {1}
+records.category	{0}  /  {1}
+challenge.rush	Főellenfél-maraton
+challenge.locked	A maraton feloldásához teljesítsd a kampányt.
+challenge.start	Indítás
+challenge.restart	Újrakezdés
+challenge.empty	Még nincs eredmény
+challenge.kit	Egy próba · Három szív · 1-es erő · Prizma nélkül
+challenge.hud	{0} · {1} · {2}
+menu.arcade	Árkád
+menu.tutorial	Repülőiskola
+lesson.1	[Move] Irányítsd a repülést! Csak a mellkasi jel sebezhető.
+lesson.2	[Fire] Lőj előre! Tartsd nyomva a folyamatos tüzeléshez.
+lesson.3	[Ground Bomb] Dobj bombát az alattad lévő célpontokra!
+lesson.4	[Fire] Lőj a zöld prizmára a színváltáshoz!
+lesson.5	[Move] Repülj a prizmába a töltet felvételéhez!
+lesson.6	[Prism Release] A napkitöréssel eltüntetheted a lövedékeket.
+lesson.7	[Move] Ne mozdulj! A lövedék épp a jel mellett süvítsen el.
+lesson.8	[Move] Kapd el az aranylemezt! Öt lemezzel teljes az album.
+lesson.9	A kilövések, a szoros kitérések és a lemezek fokozzák a ritmust. Egy találat megtöri.
+lesson.skip	[Pause] Kihagyás
+menu.select	[submit] Kiválasztás
+menu.demo	Demó • {0}
+menu.continue	Folytatás
+menu.resumeStage	Folytatás  •  {0}
+menu.play	Játék
+menu.practice	Gyakorlás
+menu.settings	Beállítások
+menu.quit	Kilépés
+menu.back	Vissza
+menu.main	Főmenü
+menu.cancel	Mégse
+menu.paused	Szünet
+touch.fire	Tűz
+touch.bomb	Bomba
+touch.prism	Prizma
+menu.resume	Folytatás
+menu.retry	Újra
+menu.controls	[Move] Mozgás   [Fire] Tűz   [Ground Bomb] Bombázás   [Prism Release] Prizma   [Pause] Szünet   [submit] Kiválasztás
+
+practice.select	Pályaválasztás
+practice.locked	A feloldáshoz játssz a pályán a kampányban.
+practice.title	Válassz pályát!
+practice.move	Mozgás
+practice.choose	Kiválasztás
+practice.difficulty	Gyakorlás / Nehézség
+practice.empty	Nincs prizmatöltet
+practice.kit	Kezdés • {0} szív • Erő {1} • {2} • Cicák nélkül\nA nehézség határozza meg, milyen gyakran lőnek az ellenfelek.
+practice.Easy	Könnyű
+practice.Normal	Normál
+practice.Hard	Nehéz
+practice.clear	Sikeres gyakorlás · {0}
+practice.ended	Gyakorlás vége · {0}
+practice.loadFailed	A mentett gyakorlópályák betöltése sikertelen.
+practice.saveFailed	A feloldott gyakorlópályát nem sikerült menteni.
+
+record.title	Válassz hősnőt!
+record.back	Vissza
+record.play	Játék • {0}
+record.GlamRock	Glam Rock
+record.DiscoQueen	Diszkókirálynő
+record.SpaceRacer	Űrversenyző
+abilities.GlamRock	Napsugarak • Robbanó tűzgolyó • Átlagos sebesség
+abilities.DiscoQueen	Legyezőtűz • Pattogó korongok • Lassú repülés
+abilities.SpaceRacer	Gyors sorozatok • Lefelé csapó energia • Gyors repülés
+
+results.victory	Győzelem
+results.defeat	Vereség
+results.viewStats	Statisztika
+results.next	Következő pálya
+results.practice	Gyakorlópályák
+results.retry	Pálya újra
+results.quit	Kilépés a játékból
+results.level	Ezen a pályán
+results.total	Teljes kampány
+results.stats	Statisztika
+results.score	Pontszám
+results.time	Repülési idő
+results.defeats	Legyőzött ellenfelek
+results.hits	Kapott találatok
+results.rescues	Megmentett cicák
+results.fireAccuracy	Lövések pontossága
+results.bombAccuracy	Bombák pontossága
+results.power	Erő {0}/3
+results.hearts	Szívek {0}/3
+results.kittens	Cicák {0}
+results.charge	{0} ×{1}
+results.grazes	Kitérések {0}
+results.records	Lemezek {0}/{1}
+results.legacy	A korábbi pályákról csak a pontszám maradt meg.
+results.noAccuracy	A korábbi pályákon a játék nem mérte a pontosságot.
+results.destination	Következik {0}
+results.complete	Kampány teljesítve
+results.clear	Pálya teljesítve
+results.ended	Próba vége
+save.incompatible	Nem kompatibilis mentés. A Játék új kampányt indít.
+save.unreadable	A mentés nem olvasható. A Játék új kampányt indít.
+save.saved	Mentés kész • Kilépés után a Folytatás innen indít.
+save.firstLight	Első fénysugár feloldva
+save.failed	A mentés sikertelen. Kilépésig elérhető a következő pálya.
+save.clearFailed	Nem sikerült menteni a győzelmet vagy törölni az ellenőrzőpontot.
+
+hud.level	{0}. pálya · {1}
+hud.practice	Gyakorlás · {0} · {1}
+hud.score	Pontszám
+hud.groove	Ritmus ×{0}
+notice.extend	Plusz szív
+results.oneCredit	1CC • Első próbára
+hud.graze	Hajszálon múlt +{0}
+notice.record	Lemez +{0}
+notice.album	Teljes album +{0}
+hud.hearts	Szívek
+hud.power	Erő
+hud.kittens	Cicák
+hud.prism	Prizma
+hud.charges	{0} • {1}. szint
+notice.spectrum	Spektrumtörés +{0}
+notice.power	Erősítés • Szint {0}
+notice.charge	{0} • {1}. szint
+notice.maxPower	Maximális erő!
+notice.fullCharge	Teljes töltés!
+notice.cycle	Prizma • {0}
+notice.match	Egyezés! +{0}
+notice.release	Aktiválva • {0}
+notice.rescue	Cica megmentve
+notice.rescueBonus	Cica megmentve +{0}
+notice.saved	Képernyőkép mentve
+notice.failed	Sikertelen képernyőkép
+
+settings.options	Beállítások
+settings.choose	[submit] Válaszd ki, min változtatnál!
+settings.language	Nyelv
+settings.system	Rendszer nyelve
+settings.native	Magyar
+settings.keyboard	Billentyűzet
+settings.controller	Kontroller
+settings.audio	Hang
+settings.display	Kép
+settings.flashes	Kevesebb villanás · {0}
+settings.shake	Képernyőrázás · {0}
+settings.on	Be
+settings.off	Ki
+settings.scale	HUD mérete
+settings.displayHelp	[horizontal] Méret   [submit] Váltás
+settings.audioHelp	[vertical] Csatorna   [horizontal] Hangerő
+settings.master	Fő hangerő
+settings.music	Zene
+settings.effects	Hanghatások
+settings.movement	Mozgás
+settings.restore	Alaphelyzet
+settings.controls	Irányítás
+settings.rebind	[submit] Gomb módosítása
+settings.stick	Mozgasd a kart [stick] vagy használd a [dpad] gombot!    [padCancel] Mégse  •  10 mp van rá
+settings.padPrompt	Nyomj meg egy gombot a kontrolleren!    [padCancel] Mégse  •  10 mp van rá
+settings.keyPrompt	Nyomj meg egy billentyűt!    [keyCancel] Mégse  •  10 mp van rá
+settings.listening	Várakozás…
+settings.unchanged	A kiosztás nem változott.
+settings.conflict	Foglalt gomb
+settings.swapTitle	Felcseréled a gombokat?
+settings.swapHelp	{0} jelenlegi funkciója: {1}. Felcseréled ezzel: {2}?
+settings.swap	Csere
+settings.keep	A gombkiosztás nem változott.
+settings.resetTitle	Alaphelyzetbe állítod?
+settings.resetHelp	[submit] Jóváhagyás • Visszaállítod az eszköz eredeti gombkiosztását?
+
+source.controls.load	Az irányítás betöltése sikertelen. Az alapbeállítások érvényesek.
+source.controls.saved	Irányítás mentve.
+source.controls.failed	A mentés sikertelen. Visszaállt az előző kiosztás.
+source.audio.load	A hangerő betöltése sikertelen. Az alapértékek érvényesek.
+source.audio.failed	A hangerőt nem sikerült menteni. Kilépésig érvényes.
+source.display.load	A képbeállítások nem tölthetők be. Az alapértékek érvényesek.
+source.display.failed	A képbeállítások mentése sikertelen. Kilépésig érvényesek.
+source.binding.move	Mozgás
+source.binding.moveAlt	Mozgás (másodlagos)
+source.binding.fire	Tűz
+source.binding.fireAlt	Tűz (másodlagos)
+source.binding.bomb	Bombázás
+source.binding.release	Prizma aktiválása
+source.binding.pause	Szünet
+source.binding.capture	Képernyőkép
+source.binding.up	Fel
+source.binding.down	Le
+source.binding.left	Balra
+source.binding.right	Jobbra
+source.binding.upAlt	Fel (másodlagos)
+source.binding.downAlt	Le (másodlagos)
+source.binding.leftAlt	Balra (másodlagos)
+source.binding.rightAlt	Jobbra (másodlagos)
+
+source.effect.power	Erő
+source.effect.sunburst	Napkitörés
+source.effect.groundwave	Talajhullám
+source.effect.starLance	Csillaglándzsa
+source.effect.spectrum	Spektrumtörés
+source.effect.mirrors	Tükrök
+source.effect.bass	Basszuscsapás
+source.effect.chain	Láncvillám
+source.effect.party	Csillagparti
+source.effect.slipstream	Szélárnyék
+source.effect.pileDriver	Cölöpverő
+source.effect.laser	Lézersugár
+source.effect.timeWarp	Időtorzítás
+
+source.stage.midnight-garden	Éjféli kert
+source.boss.midnight-garden	Napvirág
+source.section.seedbeds	Szabad ágyások
+source.section.planters	Lebegő virágládák
+source.section.canopy	Lombok alatt
+source.section.fissure	A hasadék felé
+source.section.clearing	A Napvirág tisztása
+source.phase.solar-bloom	Napvirág · Napfogyatkozás
+
+source.stage.chrome-canyon	Krómkanyon
+source.stage.balloon-race	A nagy léggömbverseny
+source.boss.chrome-canyon	A pályaudvar őre
+source.section.cut	Krómvágat
+source.section.viaduct	Rézviadukt
+source.section.foundry	Kanyargós öntöde
+source.section.switchyard	Rendező pályaudvar
+source.phase.switchyard-warden	Az őr sínágyúi készen állnak
+
+source.stage.sky-ocean	Égi óceán
+source.boss.sky-ocean	A dagály őre
+source.section.shoal	Lila zátony
+source.section.reef	Sodródó szirt
+source.section.tide	A dagály határa
+source.phase.tidekeeper	A dagály őre • Emelkedik a víz
+
+source.stage.electric-city	Elektromos város
+source.stage.pinball-paradise	Flipperparadicsom
+source.stage.haunted-drive-in	Kísértetjárta autósmozi
+source.stage.saturn-disco	Gördiszkó a Szaturnuszon
+source.stage.sun-factory	Napgyár
+source.boss.electric-city	A hálózat karmestere
+source.section.tram	Az utolsó villamos hazafelé
+source.section.arcade	Sötét játékterem
+source.section.exchange	Reléközpont
+source.section.grid	Élő hálózat
+source.phase.grid-conductor	A karmester • Mindkét tekercs áram alatt
+
+source.stage.inside-the-prism	A prizmában
+source.boss.inside-the-prism	Üreges nap
+source.section.threshold	Csiszolt kapu
+source.section.gallery	Tükörgaléria
+source.section.iris	Vak írisz
+source.section.heart	A prizma szíve
+source.phase.hollow-sun	Üreges nap • Törött korona
+source.phase.open	Kinyílik a Napvirág
+
+source.section.balloon-race-start	Rajtvonal
+source.section.balloon-race-circus	Repülő cirkusz
+source.section.balloon-race-clouds	A felhők felett
+source.section.balloon-race-storm	Viharfront
+source.section.balloon-race-finish	Célvonal
+source.phase.balloon-race-second-wind	Új lendület
+source.phase.balloon-race-headwind	Ellenszél
+source.midBossTitle.balloon-race	Szélvészguppi
+source.bossTitle.balloon-race	Fújtató báró
+source.section.chrome-canyon-brass-elevator	Rézlift
+source.section.chrome-canyon-hot-wax-bend	Forróviasz-kanyar
+source.section.chrome-canyon-boogie-boiler	Bugikazán
+source.section.chrome-canyon-gold-rush-express	Aranyláz expressz
+source.phase.chrome-canyon-double-shift	Dupla műszak
+source.midBossTitle.chrome-canyon	A sínek őre
+source.section.electric-city-penthouse-funk	Funk a tetőteraszon
+source.section.electric-city-neon-fire-escape	Neon vészlépcső
+source.section.electric-city-radio-freefall	Szabadesés rádió
+source.section.electric-city-electric-slide	Elektromos siklás
+source.section.electric-city-midnight-line	Éjféli járat
+source.phase.electric-city-grid-overload	Hálózati túlterhelés
+source.midBossTitle.electric-city	Kapcsolómester
+source.section.haunted-drive-in-gate	Most vetítjük
+source.section.haunted-drive-in-snacks	Büfé
+source.section.haunted-drive-in-ushers	Kövesd a fényt!
+source.section.haunted-drive-in-saucers	Invázió!
+source.section.haunted-drive-in-projector	Szellemvetítő
+source.section.haunted-drive-in-cruise	Halálkanyar
+source.section.haunted-drive-in-double	Dupla vetítés
+source.section.haunted-drive-in-reverse	Tekercscsere!
+source.section.haunted-drive-in-claw	A vászonról érkezett
+source.section.haunted-drive-in-monster	Filmszörny
+source.phase.haunted-drive-in-final-reel	Az utolsó tekercs
+source.section.inside-the-prism-kaleidoscope	Kaleidoszkóp
+source.section.inside-the-prism-mirrorball-stair	Lépcső a diszkógömbhöz
+source.section.inside-the-prism-double-exposure	Dupla expozíció
+source.section.inside-the-prism-ultraviolet-dive	Zuhanás az ultraibolyába
+source.section.inside-the-prism-last-dance	Utolsó tánc
+source.phase.inside-the-prism-full-spectrum	Teljes spektrum
+source.midBossTitle.inside-the-prism	Napkorona
+source.bossTitle.inside-the-prism	Üreges nap
+source.midBossTitle.midnight-garden	Napbimbó
+source.phase.midnight-garden-high-pollen	Pollenfelhő
+source.section.pinball-paradise-insert	Dobj be egy érmét!
+source.section.pinball-paradise-bumpers	Ütközők sikátora
+source.section.pinball-paradise-flippers	Flipperláz
+source.section.pinball-paradise-crown	Ütközőkirály
+source.section.pinball-paradise-tilt	TILT!
+source.section.pinball-paradise-multiball	TÖBB GOLYÓ!
+source.section.pinball-paradise-million	Milliódolláros pálya
+source.section.pinball-paradise-jackpot	Szerencsés hetesek
+source.phase.pinball-paradise-jackpot	Főnyeremény
+source.section.saturn-disco-stardust	Tánc a csillagporban
+source.section.saturn-disco-slingshot	Holdcsúzli
+source.section.saturn-disco-binary	Bináris bugi
+source.section.saturn-disco-meteor	Meteorderbi
+source.section.saturn-disco-skate	Rakétakorcsolya
+source.section.saturn-disco-cassini	Cassini-rés
+source.section.saturn-disco-switch	Hajtűkanyar
+source.section.saturn-disco-rings	Jéggyűrűk
+source.section.saturn-disco-eclipse	Teljes napfogyatkozás
+source.section.saturn-disco-saturn	A Szaturnusz felemelkedik
+source.phase.saturn-disco-meteor-shower	Meteorraj
+source.section.sky-ocean-pearl-dive	Merülés gyöngyökért
+source.section.sky-ocean-foam-fanfare	Habfanfár
+source.section.sky-ocean-blue-vinyl-whirlpool	Kék bakelitörvény
+source.section.sky-ocean-jellyfish-jive	Medúzadzsájv
+source.section.sky-ocean-breakwater-boogie	Bugi a hullámtörőn
+source.phase.sky-ocean-ink-tide	Tintadagály
+source.bossTitle.sky-ocean	Madame Tintatartó
+source.section.sun-factory-day-shift	Nappali műszak
+source.section.sun-factory-stamping-line	Préssor
+source.section.sun-factory-liquid-gold	Folyékony arany
+source.section.sun-factory-furnace-hall	Kemencecsarnok
+source.section.sun-factory-kiln-imp	Kemencemanó
+source.section.sun-factory-conveyor-dive	Zuhanás a szalagra
+source.section.sun-factory-counterweight	Ellensúly
+source.section.sun-factory-hot-rollers	Izzó hengerek
+source.section.sun-factory-solar-maximum	Naptevékenységi maximum
+source.section.sun-factory-lady-sol	Lady Sol
+source.phase.sun-factory-stoke-the-forge	Szítsd fel a tüzet!
+source.phase.sun-factory-solar-maximum	Naptevékenységi maximum
+source.phase.finale	Zárótétel

@@ -1,0 +1,343 @@
+menu.title	紫光幻境
+menu.brand	紫光幻境
+menu.campaign	戰役
+record.difficulty	難度  {0}
+menu.records	紀錄
+records.failed	無法讀取本機紀錄
+records.ranked	一幣通關榜
+records.best	關卡最高分
+records.awards	成就
+records.next	下一難度
+records.empty	不重試通關戰役即可上榜。
+records.locked	未解鎖
+records.earned	已獲得
+award.first-light	破曉 — 通關午夜花園
+award.high-tide	漲潮 — 通關天空之海
+award.campaign-clear	安可 — 完成戰役
+award.one-credit	一幣通關 — 全程不重試
+award.perfect-album	完美專輯 — 集齊五張黑膠唱片並通關
+challenge.attack	得分挑戰
+challenge.revue	頭目秀
+revue.select	選擇唱片面
+revue.a	A 面
+revue.b	B 面
+revue.range	{0}  /  {1}
+records.category	{0}  /  {1}
+challenge.rush	頭目連戰
+challenge.locked	完成戰役即可解鎖頭目連戰。
+challenge.start	開始挑戰
+challenge.restart	重新挑戰
+challenge.empty	尚無成績
+challenge.kit	一次機會 · 三顆心 · 火力 1 · 無稜鏡
+challenge.hud	{0} · {1} · {2}
+menu.arcade	街機
+menu.tutorial	飛行學校
+lesson.1	[Move] 控制飛行。只有胸前的標記會被擊中。
+lesson.2	[Fire] 向前射擊。按住可連射。
+lesson.3	[Ground Bomb] 投下炸彈，攻擊下方目標。
+lesson.4	[Fire] 射擊綠色稜鏡，讓它變色。
+lesson.5	[Move] 飛向稜鏡，儲存能量。
+lesson.6	[Prism Release] 釋放日爆，清除敵彈。
+lesson.7	[Move] 穩住，讓子彈掠過標記邊緣，完成擦彈。
+lesson.8	[Move] 接住金色唱片。集齊五張即可組成完美專輯。
+lesson.9	擊殺、擦彈和收集唱片都能累積律動。中彈後律動清零。
+lesson.skip	[Pause] 跳過
+menu.select	[submit] 確認
+menu.demo	試玩版  •  {0}
+menu.continue	繼續
+menu.resumeStage	繼續  •  {0}
+menu.play	開始遊戲
+menu.practice	練習
+menu.settings	設定
+menu.quit	離開
+menu.back	返回
+menu.main	主選單
+menu.cancel	取消
+menu.paused	已暫停
+touch.fire	射擊
+touch.bomb	炸彈
+touch.prism	稜鏡
+menu.resume	繼續遊戲
+menu.retry	重試
+menu.controls	[Move] 移動   [Fire] 射擊   [Ground Bomb] 對地轟炸   [Prism Release] 稜鏡   [Pause] 暫停   [submit] 確認
+practice.select	關卡選擇
+practice.locked	在戰役中遊玩過的關卡可在此練習。
+practice.title	選擇關卡
+practice.move	移動
+practice.choose	確認
+practice.difficulty	練習 / 難度
+practice.empty	無稜鏡能量
+practice.kit	初始配置 • {0} 顆心 • 火力 {1} • {2} • 無小貓\n難度會影響敵人的射擊頻率。
+practice.Easy	簡單
+practice.Normal	普通
+practice.Hard	困難
+practice.clear	練習通關  •  {0}
+practice.ended	練習結束  •  {0}
+practice.loadFailed	無法讀取已儲存的練習關卡。
+practice.saveFailed	無法儲存新解鎖的練習關卡。
+record.title	選擇角色
+record.back	返回
+record.play	使用{0}出戰
+record.GlamRock	搖滾之星
+record.DiscoQueen	迪斯科女王
+record.SpaceRacer	太空飛車手
+abilities.GlamRock	太陽彈 • 爆裂火球 • 速度適中
+abilities.DiscoQueen	扇形射擊 • 彈跳飛盤 • 速度較慢
+abilities.SpaceRacer	高速連射 • 垂直能量彈 • 速度快
+results.victory	勝利
+results.defeat	失敗
+results.viewStats	查看統計
+results.next	下一關
+results.practice	練習關卡
+results.retry	重試本關
+results.quit	離開遊戲
+results.level	本關
+results.total	戰役總計
+results.stats	統計
+results.score	得分
+results.time	飛行時間
+results.defeats	擊敗敵人
+results.hits	中彈次數
+results.rescues	救援次數
+results.fireAccuracy	射擊命中率
+results.bombAccuracy	對地轟炸命中率
+results.power	火力 {0}/3
+results.hearts	生命 {0}/3
+results.kittens	小貓 {0}
+results.charge	{0} ×{1}
+results.grazes	擦彈 {0}
+results.records	唱片 {0}/{1}
+results.legacy	此存檔的早期關卡僅紀錄了得分。
+results.noAccuracy	此存檔的早期關卡未紀錄武器命中率。
+results.destination	下一關  •  {0}
+results.complete	戰役通關
+results.clear	關卡通過
+results.ended	本局結束
+save.incompatible	存檔點不兼容。選擇「開始遊戲」將開啓新戰役。
+save.unreadable	無法讀取存檔點。選擇「開始遊戲」將開啓新戰役。
+save.saved	存檔點已儲存 • 離開後選擇「繼續」即可從此處開始。
+save.firstLight	已解鎖「破曉」
+save.failed	戰役儲存失敗。本次遊戲仍可進入下一關。
+save.clearFailed	無法儲存通關紀錄或刪除存檔點。
+hud.level	第 {0} 關 · {1}
+hud.practice	練習 · {0} · {1}
+hud.score	得分
+hud.groove	律動 ×{0}
+notice.extend	額外生命
+results.oneCredit	1CC • 一幣通關
+hud.graze	擦彈 +{0}
+notice.record	黑膠唱片 +{0}
+notice.album	完美專輯 +{0}
+hud.hearts	生命
+hud.power	火力
+hud.kittens	小貓
+hud.prism	稜鏡
+hud.charges	{0} {1} 級
+notice.spectrum	光譜破碎 +{0}
+notice.power	火力提升 • {0} 級
+notice.charge	{0} {1} 級
+notice.maxPower	火力全開！
+notice.fullCharge	充能已滿！
+notice.cycle	稜鏡 • {0}
+notice.match	配對成功！ +{0}
+notice.release	已釋放{0}
+notice.rescue	小貓獲救
+notice.rescueBonus	小貓獲救 +{0}
+notice.saved	螢幕截圖已儲存
+notice.failed	螢幕截圖失敗
+settings.options	選項
+settings.choose	[submit] 選擇要調整的項目。
+settings.language	語言
+settings.system	使用系統語言
+settings.native	繁體中文
+settings.keyboard	鍵盤
+settings.controller	控制器
+settings.audio	音訊
+settings.display	顯示
+settings.flashes	減少閃光  •  {0}
+settings.shake	畫面震動  •  {0}
+settings.on	開
+settings.off	關
+settings.scale	介面縮放
+settings.displayHelp	[horizontal] 縮放介面   [submit] 切換
+settings.audioHelp	[vertical] 選擇音量   [horizontal] 調整
+settings.master	主音量
+settings.music	音樂
+settings.effects	音效
+settings.movement	移動
+settings.restore	恢復預設設定
+settings.controls	遊戲操作
+settings.rebind	[submit] 更改按鍵
+settings.stick	推動 [stick] 或按 [dpad]   [padCancel] 取消 • 限時 10 秒
+settings.padPrompt	按下控制器按鍵   [padCancel] 取消 • 限時 10 秒
+settings.keyPrompt	按下鍵盤按鍵   [keyCancel] 取消 • 限時 10 秒
+settings.listening	等待輸入…
+settings.unchanged	按鍵未更改。
+settings.conflict	按鍵衝突
+settings.swapTitle	交換按鍵？
+settings.swapHelp	{0} 已用於{1}。與 {2} 交換嗎？
+settings.swap	交換
+settings.keep	按鍵設定未更改。
+settings.resetTitle	恢復預設設定？
+settings.resetHelp	[submit] 確認 • 恢復此裝置的預設按鍵設定嗎？
+source.controls.load	無法讀取按鍵設定。已使用預設設定。
+source.controls.saved	按鍵設定已儲存。
+source.controls.failed	儲存失敗。已恢復之前的按鍵設定。
+source.audio.load	無法讀取音量設定。已使用預設值。
+source.audio.failed	無法儲存音量。更改僅在本次遊戲中生效。
+source.display.load	無法讀取顯示設定。已使用預設值。
+source.display.failed	無法儲存顯示設定。更改僅在本次遊戲中生效。
+source.binding.move	移動
+source.binding.moveAlt	移動（備用）
+source.binding.fire	射擊
+source.binding.fireAlt	射擊（備用）
+source.binding.bomb	對地轟炸
+source.binding.release	釋放稜鏡
+source.binding.pause	暫停
+source.binding.capture	螢幕截圖
+source.binding.up	向上移動
+source.binding.down	向下移動
+source.binding.left	向左移動
+source.binding.right	向右移動
+source.binding.upAlt	向上移動（備用）
+source.binding.downAlt	向下移動（備用）
+source.binding.leftAlt	向左移動（備用）
+source.binding.rightAlt	向右移動（備用）
+source.effect.power	火力
+source.effect.sunburst	日爆
+source.effect.groundwave	地波
+source.effect.starLance	星光長槍
+source.effect.spectrum	光譜破碎
+source.effect.mirrors	鏡像
+source.effect.bass	重低音衝擊
+source.effect.chain	連鎖閃光
+source.effect.party	星光派對
+source.effect.slipstream	尾流
+source.effect.pileDriver	重錘猛擊
+source.effect.laser	雷射束
+source.effect.timeWarp	時空扭曲
+source.stage.midnight-garden	午夜花園
+source.boss.midnight-garden	太陽花
+source.section.seedbeds	露天苗床
+source.section.planters	浮空花盆
+source.section.canopy	低垂樹冠
+source.section.fissure	裂隙入口
+source.section.clearing	太陽花空地
+source.phase.solar-bloom	太陽花 · 日食
+source.stage.chrome-canyon	銀鉻峽谷
+source.stage.balloon-race	熱氣球大賽
+source.boss.chrome-canyon	調車場守衛
+source.section.cut	銀鉻隘口
+source.section.viaduct	銅色高架橋
+source.section.foundry	急彎鑄造廠
+source.section.switchyard	調車場
+source.phase.switchyard-warden	守衛的軌道炮準備完畢
+source.stage.sky-ocean	天空之海
+source.boss.sky-ocean	守潮巨鰩
+source.section.shoal	紫羅蘭淺灘
+source.section.reef	漂流礁
+source.section.tide	潮汐線
+source.phase.tidekeeper	守潮巨鰩 • 漲潮
+source.stage.electric-city	電光都市
+source.stage.pinball-paradise	彈珠天堂
+source.stage.haunted-drive-in	鬧鬼的汽車電影院
+source.stage.saturn-disco	土星溜冰舞廳
+source.stage.sun-factory	太陽工廠
+source.boss.electric-city	電網指揮家
+source.section.tram	末班電車
+source.section.arcade	停電的遊樂場
+source.section.exchange	中繼站
+source.section.grid	帶電電網
+source.phase.grid-conductor	電網指揮家 • 雙線圈通電
+source.stage.inside-the-prism	稜鏡之中
+source.boss.inside-the-prism	空心太陽
+source.section.threshold	切面之門
+source.section.gallery	鏡之長廊
+source.section.iris	失明的虹膜
+source.section.heart	稜鏡之心
+source.phase.hollow-sun	空心太陽 • 日冕破碎
+source.phase.open	太陽花綻放
+
+source.section.balloon-race-start	起跑線
+source.section.balloon-race-circus	空中馬戲團
+source.section.balloon-race-clouds	雲端之上
+source.section.balloon-race-storm	風暴前線
+source.section.balloon-race-finish	終點線
+source.phase.balloon-race-second-wind	重振旗鼓
+source.phase.balloon-race-headwind	逆風來襲
+source.midBossTitle.balloon-race	疾風孔雀魚
+source.bossTitle.balloon-race	風箱男爵
+source.section.chrome-canyon-brass-elevator	黃銅升降梯
+source.section.chrome-canyon-hot-wax-bend	熱蠟彎道
+source.section.chrome-canyon-boogie-boiler	搖擺鍋爐
+source.section.chrome-canyon-gold-rush-express	淘金特快
+source.phase.chrome-canyon-double-shift	連上兩班
+source.midBossTitle.chrome-canyon	鐵軌守衛
+source.section.electric-city-penthouse-funk	頂樓放克派對
+source.section.electric-city-neon-fire-escape	霓虹逃生梯
+source.section.electric-city-radio-freefall	電波自由落體
+source.section.electric-city-electric-slide	電光滑步
+source.section.electric-city-midnight-line	午夜線
+source.phase.electric-city-grid-overload	電網過載
+source.midBossTitle.electric-city	開關大師
+source.section.haunted-drive-in-gate	現正熱映
+source.section.haunted-drive-in-snacks	販賣部
+source.section.haunted-drive-in-ushers	跟著光走
+source.section.haunted-drive-in-saucers	入侵！
+source.section.haunted-drive-in-projector	幽靈放映機
+source.section.haunted-drive-in-cruise	奪命彎道
+source.section.haunted-drive-in-double	雙片連映
+source.section.haunted-drive-in-reverse	換片！
+source.section.haunted-drive-in-claw	銀幕來客
+source.section.haunted-drive-in-monster	膠卷怪獸
+source.phase.haunted-drive-in-final-reel	最後一卷
+source.section.inside-the-prism-kaleidoscope	萬花筒
+source.section.inside-the-prism-mirrorball-stair	鏡球階梯
+source.section.inside-the-prism-double-exposure	雙重曝光
+source.section.inside-the-prism-ultraviolet-dive	紫外俯衝
+source.section.inside-the-prism-last-dance	最後一舞
+source.phase.inside-the-prism-full-spectrum	全光譜
+source.midBossTitle.inside-the-prism	日冕
+source.bossTitle.inside-the-prism	空心太陽
+source.midBossTitle.midnight-garden	太陽花苞
+source.phase.midnight-garden-high-pollen	花粉濃度飆升
+source.section.pinball-paradise-insert	請投幣
+source.section.pinball-paradise-bumpers	彈力巷
+source.section.pinball-paradise-flippers	擋板狂熱
+source.section.pinball-paradise-crown	彈力之王
+source.section.pinball-paradise-tilt	機台傾斜！
+source.section.pinball-paradise-multiball	多球齊發！
+source.section.pinball-paradise-million	百萬球道
+source.section.pinball-paradise-jackpot	幸運七星
+source.phase.pinball-paradise-jackpot	頭獎
+source.section.saturn-disco-stardust	星塵滑步
+source.section.saturn-disco-slingshot	月球彈弓
+source.section.saturn-disco-binary	雙星搖擺舞
+source.section.saturn-disco-meteor	流星競速
+source.section.saturn-disco-skate	火箭溜冰
+source.section.saturn-disco-cassini	卡西尼環縫
+source.section.saturn-disco-switch	髮夾彎
+source.section.saturn-disco-rings	冰環
+source.section.saturn-disco-eclipse	日全食
+source.section.saturn-disco-saturn	土星升起
+source.phase.saturn-disco-meteor-shower	流星雨
+source.section.sky-ocean-pearl-dive	潛海採珠
+source.section.sky-ocean-foam-fanfare	浪花號角
+source.section.sky-ocean-blue-vinyl-whirlpool	藍色唱片漩渦
+source.section.sky-ocean-jellyfish-jive	水母捷舞
+source.section.sky-ocean-breakwater-boogie	防波堤搖擺舞
+source.phase.sky-ocean-ink-tide	墨潮
+source.bossTitle.sky-ocean	墨水夫人
+source.section.sun-factory-day-shift	日班
+source.section.sun-factory-stamping-line	沖壓生產線
+source.section.sun-factory-liquid-gold	流動的黃金
+source.section.sun-factory-furnace-hall	熔爐大廳
+source.section.sun-factory-kiln-imp	窯爐小鬼
+source.section.sun-factory-conveyor-dive	輸送帶俯衝
+source.section.sun-factory-counterweight	配重塊
+source.section.sun-factory-hot-rollers	熾熱滾輪
+source.section.sun-factory-solar-maximum	太陽活動極大期
+source.section.sun-factory-lady-sol	太陽女爵
+source.phase.sun-factory-stoke-the-forge	爐火加旺
+source.phase.sun-factory-solar-maximum	太陽活動極大期
+source.phase.finale	終章

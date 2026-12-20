@@ -25,7 +25,7 @@ namespace SpaceGirl
             string category = text.Upper(text["practice." + difficulty]);
             if (stage != null) category += "   ·   " + text.Upper(text.FromSource(stage));
             string details = result == null ? text["challenge.kit"] :
-                text[result.cleared ? "results.clear" : "results.ended"] + $"    {result.points:D6}";
+                text[result.cleared ? "results.clear" : "results.ended"] + $"    {result.points.ToString("D6", text.Numbers)}";
             if (scores == null || scores.Length == 0)
                 details += "\n\n" + text[scores == null ? "records.failed" : "challenge.empty"];
             Show(category, mode, details, back, new[]
@@ -35,7 +35,7 @@ namespace SpaceGirl
             });
             if (scores != null && scores.Length > 0)
                 ShowScoreRows(scores.Select(s => (text["record." + s.heroine] +
-                    (s.cleared ? "    " + text["results.clear"] : ""), s.points.ToString("D6"))).ToArray());
+                    (s.cleared ? "    " + text["results.clear"] : ""), s.points.ToString("D6", text.Numbers))).ToArray());
         }
 
         private GameObject scoreRows;
@@ -58,7 +58,7 @@ namespace SpaceGirl
                 Place(line.rectTransform, 0, y + height, width, 1);
                 line.color = new Color(1, 1, 1, .25f);
                 line.raycastTarget = false;
-                Column((i + 1).ToString("D2"), 0, 46, RecordCarousel.Gold);
+                Column((i + 1).ToString("D2", text.Numbers), 0, 46, RecordCarousel.Gold);
                 Column(rows[i].name, 56, 470, RecordCarousel.White);
                 Column(rows[i].value, 536, 154, RecordCarousel.Gold, TextAnchor.MiddleRight);
 
@@ -122,9 +122,9 @@ namespace SpaceGirl
                     });
                 if (personal)
                     ShowScoreRows(stages.Select(s => (text.FromSource(s.title),
-                        ledger.Best(s.stageId, key)?.ToString("D6") ?? "—")).ToArray());
+                        ledger.Best(s.stageId, key)?.ToString("D6", text.Numbers) ?? "—")).ToArray());
                 else if (leaders.Length > 0)
-                    ShowScoreRows(leaders.Select(c => (text["record." + c.heroine], c.totalScore.ToString("D6"))).ToArray());
+                    ShowScoreRows(leaders.Select(c => (text["record." + c.heroine], c.totalScore.ToString("D6", text.Numbers))).ToArray());
             }
 
             /// <summary>Keep locked goals visible alongside earned awards.</summary>

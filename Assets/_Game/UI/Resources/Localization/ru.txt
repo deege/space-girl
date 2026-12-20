@@ -1,0 +1,355 @@
+menu.title	Ultraviolet Chrome
+menu.brand	Ultraviolet Chrome
+menu.campaign	Кампания
+record.difficulty	Сложность {0}
+menu.records	Рекорды
+records.failed	Локальные рекорды недоступны
+records.ranked	Рекорды 1CC
+records.best	Лучшие по уровням
+records.awards	Достижения
+records.next	Следующая сложность
+records.empty	Чтобы попасть в таблицу, пройди кампанию без повторных попыток.
+records.locked	Закрыто
+records.earned	Получено
+award.first-light	Первый луч — пройди «Полночный сад»
+award.high-tide	Прилив — пройди «Небо — океан»
+award.campaign-clear	На бис — заверши кампанию
+award.one-credit	1CC — пройди игру с первой попытки
+award.perfect-album	Полный альбом — заверши уровень с пятью пластинками
+challenge.attack	Погоня за очками
+challenge.revue	Парад боссов
+revue.select	Выбери сторону
+revue.a	Сторона А
+revue.b	Сторона Б
+revue.range	{0}  /  {1}
+records.category	{0}  /  {1}
+challenge.rush	Марафон боссов
+challenge.locked	Заверши кампанию, чтобы открыть марафон боссов.
+challenge.start	Начать
+challenge.restart	Начать заново
+challenge.empty	Пока нет рекордов
+challenge.kit	Одна попытка · Три сердца · Мощность 1 · Без призмы
+challenge.hud	{0} · {1} · {2}
+menu.arcade	Аркада
+menu.tutorial	Школа пилотов
+lesson.1	[Move] Управляй полётом. Уязвима только метка на груди.
+lesson.2	[Fire] Стреляй вперёд. Удерживай для непрерывного огня.
+lesson.3	[Ground Bomb] Сбрось бомбу на цели внизу.
+lesson.4	[Fire] Выстрели в зелёную призму, чтобы сменить её цвет.
+lesson.5	[Move] Коснись призмы, чтобы получить заряд.
+lesson.6	[Prism Release] Используй солнечную вспышку, чтобы убрать пули.
+lesson.7	[Move] Не двигайся. Пусть пуля пролетит у самой метки.
+lesson.8	[Move] Поймай золотую пластинку. Собери пять для полного альбома.
+lesson.9	Сбивай врагов, уклоняйся впритирку и собирай пластинки в ритм. Удар собьёт его.
+lesson.skip	[Pause] Пропустить
+menu.select	[submit] Выбор
+menu.demo	Демо • {0}
+menu.continue	Продолжить
+menu.resumeStage	Продолжить  •  {0}
+menu.play	Играть
+menu.practice	Тренировка
+menu.settings	Настройки
+menu.quit	Выйти
+menu.back	Назад
+menu.main	Главное меню
+menu.cancel	Отмена
+menu.paused	Пауза
+touch.fire	Огонь
+touch.bomb	Бомба
+touch.prism	Призма
+menu.resume	Продолжить
+menu.retry	Ещё раз
+menu.controls	[Move] Движение   [Fire] Огонь   [Ground Bomb] Бомба вниз   [Prism Release] Призма   [Pause] Пауза   [submit] Выбор
+
+practice.select	Выбор уровня
+practice.locked	Начни уровень в кампании, чтобы открыть его здесь.
+practice.title	Выбери уровень
+practice.move	Движение
+practice.choose	Выбор
+practice.difficulty	Тренировка / Сложность
+practice.empty	Нет заряда призмы
+practice.kit	На старте • Сердца {0} • Мощность {1} • {2} • Без котят\nОт сложности зависит частота выстрелов врагов.
+practice.Easy	Легко
+practice.Normal	Нормально
+practice.Hard	Сложно
+practice.clear	Тренировка пройдена · {0}
+practice.ended	Тренировка окончена · {0}
+practice.loadFailed	Не удалось загрузить открытые уровни тренировки.
+practice.saveFailed	Не удалось сохранить доступ к новому уровню тренировки.
+
+record.title	Выбери героиню
+record.back	Назад
+record.play	В бой • {0}
+record.GlamRock	Глэм-рок
+record.DiscoQueen	Королева диско
+record.SpaceRacer	Космическая гонщица
+abilities.GlamRock	Солнечные заряды • Огненный шар • Средняя скорость
+abilities.DiscoQueen	Веер пуль • Диски с отскоком • Низкая скорость
+abilities.SpaceRacer	Частые очереди • Разряд вниз • Высокая скорость
+
+results.victory	Победа
+results.defeat	Поражение
+results.viewStats	Статистика
+results.next	Дальше
+results.practice	Тренировки
+results.retry	Пройти заново
+results.quit	Выйти из игры
+results.level	За уровень
+results.total	За кампанию
+results.stats	Статистика
+results.score	Очки
+results.time	Время полёта
+results.defeats	Враги уничтожены
+results.hits	Получено ударов
+results.rescues	Спасено
+results.fireAccuracy	Точность огня
+results.bombAccuracy	Точность бомб
+results.power	Мощность {0}/3
+results.hearts	Сердца {0}/3
+results.kittens	Котята {0}
+results.charge	{0} ×{1}
+results.grazes	Впритирку {0}
+results.records	Пластинки {0}/{1}
+results.legacy	На предыдущих уровнях сохранились только очки.
+results.noAccuracy	На предыдущих уровнях точность не учитывалась.
+results.destination	Далее {0}
+results.complete	Кампания пройдена
+results.clear	Уровень пройден
+results.ended	Игра окончена
+save.incompatible	Несовместимое сохранение. «Играть» начнёт новую кампанию.
+save.unreadable	Ошибка чтения сохранения. «Играть» начнёт новую кампанию.
+save.saved	Игра сохранена • При следующем запуске выбери «Продолжить».
+save.firstLight	Открыто достижение «Первый луч»
+save.failed	Ошибка сохранения. Пока игра открыта, можно перейти дальше.
+save.clearFailed	Не удалось сохранить победу или удалить контрольную точку.
+
+hud.level	Уровень {0} · {1}
+hud.practice	Тренировка · {0} · {1}
+hud.score	Очки
+hud.groove	Ритм ×{0}
+notice.extend	Ещё одно сердце
+results.oneCredit	1CC • Без повторных попыток
+hud.graze	Впритирку +{0}
+notice.record	Пластинка +{0}
+notice.album	Полный альбом +{0}
+hud.hearts	Сердца
+hud.power	Мощность
+hud.kittens	Котята
+hud.prism	Призма
+hud.charges	{0} ур. {1}
+notice.spectrum	Спектральный разлом +{0}
+notice.power	Мощность ↑ • Ур. {0}
+notice.charge	{0} ур. {1}
+notice.maxPower	Макс. мощность!
+notice.fullCharge	Полный заряд!
+notice.cycle	Призма • {0}
+notice.match	Совпадение! +{0}
+notice.release	В действии • {0}
+notice.rescue	Котёнок спасён
+notice.rescueBonus	Котёнок спасён +{0}
+notice.saved	Снимок сохранён
+notice.failed	Ошибка снимка экрана
+
+settings.options	Параметры
+settings.choose	[submit] Выбери раздел настроек.
+settings.language	Язык
+settings.system	Язык системы
+settings.native	Русский
+settings.keyboard	Клавиатура
+settings.controller	Геймпад
+settings.audio	Звук
+settings.display	Экран
+settings.flashes	Меньше вспышек · {0}
+settings.shake	Тряска экрана · {0}
+settings.on	Вкл.
+settings.off	Выкл.
+settings.scale	Масштаб интерфейса
+settings.displayHelp	[horizontal] Масштаб   [submit] Переключить
+settings.audioHelp	[vertical] Канал   [horizontal] Громкость
+settings.master	Общая громкость
+settings.music	Музыка
+settings.effects	Звуковые эффекты
+settings.movement	Движение
+settings.restore	Сбросить настройки
+settings.controls	Управление
+settings.rebind	[submit] Изменить назначение
+settings.stick	Отклони [stick] или нажми [dpad]    [padCancel] Отмена  •  Ожидание 10 с
+settings.padPrompt	Нажми кнопку геймпада.    [padCancel] Отмена  •  Ожидание 10 с
+settings.keyPrompt	Нажми клавишу.    [keyCancel] Отмена  •  Ожидание 10 с
+settings.listening	Жду нажатия…
+settings.unchanged	Назначение не изменено.
+settings.conflict	Кнопка занята
+settings.swapTitle	Поменять местами?
+settings.swapHelp	{0} уже отвечает за «{1}». Поменять с {2}?
+settings.swap	Поменять
+settings.keep	Управление не изменено.
+settings.resetTitle	Сбросить настройки?
+settings.resetHelp	[submit] Подтвердить • Вернуть исходное управление для устройства?
+
+source.controls.load	Ошибка загрузки управления. Действуют исходные настройки.
+source.controls.saved	Управление сохранено.
+source.controls.failed	Не удалось сохранить управление. Возвращены прежние настройки.
+source.audio.load	Ошибка загрузки громкости. Действуют исходные настройки.
+source.audio.failed	Громкость изменена до выхода из игры. Ошибка сохранения.
+source.display.load	Ошибка загрузки настроек экрана. Действуют исходные настройки.
+source.display.failed	Экран настроен до выхода из игры. Ошибка сохранения.
+source.binding.move	Движение
+source.binding.moveAlt	Движение (доп.)
+source.binding.fire	Огонь
+source.binding.fireAlt	Огонь (доп.)
+source.binding.bomb	Бомба вниз
+source.binding.release	Активировать призму
+source.binding.pause	Пауза
+source.binding.capture	Снимок экрана
+source.binding.up	Вверх
+source.binding.down	Вниз
+source.binding.left	Влево
+source.binding.right	Вправо
+source.binding.upAlt	Вверх (доп.)
+source.binding.downAlt	Вниз (доп.)
+source.binding.leftAlt	Влево (доп.)
+source.binding.rightAlt	Вправо (доп.)
+
+source.effect.power	Мощность
+source.effect.sunburst	Солнечная вспышка
+source.effect.groundwave	Наземная волна
+source.effect.starLance	Звёздное копьё
+source.effect.spectrum	Спектральный разлом
+source.effect.mirrors	Зеркала
+source.effect.bass	Басовый удар
+source.effect.chain	Цепная вспышка
+source.effect.party	Звёздная вечеринка
+source.effect.slipstream	Воздушный поток
+source.effect.pileDriver	Копёр
+source.effect.laser	Лазерный луч
+source.effect.timeWarp	Искажение времени
+
+source.stage.midnight-garden	Полночный сад
+source.boss.midnight-garden	Солнечный цветок
+source.section.seedbeds	Открытые грядки
+source.section.planters	Парящие клумбы
+source.section.canopy	Под кронами
+source.section.fissure	На подступах к разлому
+source.section.clearing	Поляна Солнечного цветка
+source.phase.solar-bloom	Солнечный цветок · Затмение
+
+source.stage.chrome-canyon	Хромовый каньон
+source.stage.balloon-race	Большая гонка на воздушных шарах
+source.boss.chrome-canyon	Страж станции
+source.section.cut	Хромовый разрез
+source.section.viaduct	Медный виадук
+source.section.foundry	Литейная на повороте
+source.section.switchyard	Сортировочная станция
+source.phase.switchyard-warden	Рельсотроны Стража готовы
+
+source.stage.sky-ocean	Небо — океан
+source.boss.sky-ocean	Скат — хранитель приливов
+source.section.shoal	Лиловая отмель
+source.section.reef	Дрейфующий риф
+source.section.tide	Линия прилива
+source.phase.tidekeeper	Хранитель • Прилив
+
+source.stage.electric-city	Электрический город
+source.stage.pinball-paradise	Рай пинбола
+source.stage.haunted-drive-in	Автокино с привидениями
+source.stage.saturn-disco	Роллер-диско на Сатурне
+source.stage.sun-factory	Фабрика солнц
+source.boss.electric-city	Дирижёр сети
+source.section.tram	Последний трамвай домой
+source.section.arcade	Тёмный зал автоматов
+source.section.exchange	Узел реле
+source.section.grid	Сеть под током
+source.phase.grid-conductor	Дирижёр сети • Обе катушки под током
+
+source.stage.inside-the-prism	Внутри призмы
+source.boss.inside-the-prism	Полое солнце
+source.section.threshold	Гранёная дверь
+source.section.gallery	Зеркальная галерея
+source.section.iris	Слепая диафрагма
+source.section.heart	Сердце призмы
+source.phase.hollow-sun	Полое солнце • Расколотая корона
+source.phase.open	Солнечный цветок раскрывается
+
+source.section.balloon-race-start	Стартовая черта
+source.section.balloon-race-circus	Летающий цирк
+source.section.balloon-race-clouds	Над облаками
+source.section.balloon-race-storm	Грозовой фронт
+source.section.balloon-race-finish	Финишная черта
+source.phase.balloon-race-second-wind	Второе дыхание
+source.phase.balloon-race-headwind	Встречный ветер
+source.midBossTitle.balloon-race	Гуппи-шквал
+source.bossTitle.balloon-race	Барон Дуйветер
+source.section.chrome-canyon-brass-elevator	Латунный лифт
+source.section.chrome-canyon-hot-wax-bend	Вираж горячего воска
+source.section.chrome-canyon-boogie-boiler	Буги-котёл
+source.section.chrome-canyon-gold-rush-express	Экспресс «Золотая лихорадка»
+source.phase.chrome-canyon-double-shift	Двойная смена
+source.midBossTitle.chrome-canyon	Страж путей
+source.section.electric-city-penthouse-funk	Фанк в пентхаусе
+source.section.electric-city-neon-fire-escape	Неоновая пожарная лестница
+source.section.electric-city-radio-freefall	Радио в свободном падении
+source.section.electric-city-electric-slide	Электрический слайд
+source.section.electric-city-midnight-line	Полночная линия
+source.phase.electric-city-grid-overload	Перегрузка сети
+source.midBossTitle.electric-city	Повелитель рубильников
+source.section.haunted-drive-in-gate	Сегодня на экране
+source.section.haunted-drive-in-snacks	Буфет
+source.section.haunted-drive-in-ushers	Иди на свет
+source.section.haunted-drive-in-saucers	Вторжение!
+source.section.haunted-drive-in-projector	Призрачный проектор
+source.section.haunted-drive-in-cruise	Смертельный поворот
+source.section.haunted-drive-in-double	Два фильма подряд
+source.section.haunted-drive-in-reverse	Смена бобин!
+source.section.haunted-drive-in-claw	Оно сошло с экрана
+source.section.haunted-drive-in-monster	Плёночный монстр
+source.phase.haunted-drive-in-final-reel	Последняя бобина
+source.section.inside-the-prism-kaleidoscope	Калейдоскоп
+source.section.inside-the-prism-mirrorball-stair	Лестница к диско-шару
+source.section.inside-the-prism-double-exposure	Двойная экспозиция
+source.section.inside-the-prism-ultraviolet-dive	Пике в ультрафиолет
+source.section.inside-the-prism-last-dance	Последний танец
+source.phase.inside-the-prism-full-spectrum	Полный спектр
+source.midBossTitle.inside-the-prism	Корона
+source.bossTitle.inside-the-prism	Полое солнце
+source.midBossTitle.midnight-garden	Солнечный бутон
+source.phase.midnight-garden-high-pollen	Облако пыльцы
+source.section.pinball-paradise-insert	Вставь монету
+source.section.pinball-paradise-bumpers	Аллея отбойников
+source.section.pinball-paradise-flippers	Пинбольная лихорадка
+source.section.pinball-paradise-crown	Король отбойников
+source.section.pinball-paradise-tilt	ТИЛЬТ!
+source.section.pinball-paradise-multiball	МУЛЬТИБОЛ!
+source.section.pinball-paradise-million	Дорожка на миллион
+source.section.pinball-paradise-jackpot	Счастливые семёрки
+source.phase.pinball-paradise-jackpot	Джекпот
+source.section.saturn-disco-stardust	Шаффл в звёздной пыли
+source.section.saturn-disco-slingshot	Лунная праща
+source.section.saturn-disco-binary	Двоичный буги
+source.section.saturn-disco-meteor	Метеорное дерби
+source.section.saturn-disco-skate	Реактивные ролики
+source.section.saturn-disco-cassini	Щель Кассини
+source.section.saturn-disco-switch	Крутой разворот
+source.section.saturn-disco-rings	Ледяные кольца
+source.section.saturn-disco-eclipse	Полное затмение
+source.section.saturn-disco-saturn	Восход Сатурна
+source.phase.saturn-disco-meteor-shower	Метеорный дождь
+source.section.sky-ocean-pearl-dive	За жемчугом на дно
+source.section.sky-ocean-foam-fanfare	Фанфары пены
+source.section.sky-ocean-blue-vinyl-whirlpool	Водоворот синего винила
+source.section.sky-ocean-jellyfish-jive	Джайв медуз
+source.section.sky-ocean-breakwater-boogie	Буги на волнорезе
+source.phase.sky-ocean-ink-tide	Чернильный прилив
+source.bossTitle.sky-ocean	Мадам Чернильница
+source.section.sun-factory-day-shift	Дневная смена
+source.section.sun-factory-stamping-line	Штамповочная линия
+source.section.sun-factory-liquid-gold	Жидкое золото
+source.section.sun-factory-furnace-hall	Печной зал
+source.section.sun-factory-kiln-imp	Печной бесёнок
+source.section.sun-factory-conveyor-dive	Пике к конвейеру
+source.section.sun-factory-counterweight	Противовес
+source.section.sun-factory-hot-rollers	Раскалённые валики
+source.section.sun-factory-solar-maximum	Солнечный максимум
+source.section.sun-factory-lady-sol	Леди Соль
+source.phase.sun-factory-stoke-the-forge	Раздуй горн
+source.phase.sun-factory-solar-maximum	Солнечный максимум
+source.phase.finale	Финальная часть

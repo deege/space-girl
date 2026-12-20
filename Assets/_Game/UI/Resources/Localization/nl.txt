@@ -1,0 +1,355 @@
+menu.title	Ultraviolet Chrome
+menu.brand	Ultraviolet Chrome
+menu.campaign	Campagne
+record.difficulty	Moeilijkheid   {0}
+menu.records	Records
+records.failed	Lokale records niet beschikbaar
+records.ranked	1CC-toplijst
+records.best	Levelrecords
+records.awards	Prestaties
+records.next	Volgende moeilijkheid
+records.empty	Voltooi een campagne zonder nieuwe pogingen om hier te komen.
+records.locked	Vergrendeld
+records.earned	Behaald
+award.first-light	Eerste licht — Voltooi Middernachttuin
+award.high-tide	Hoogwater — Voltooi De hemel is een oceaan
+award.campaign-clear	Toegift — Voltooi de campagne
+award.one-credit	1CC — Speel alles in één poging uit
+award.perfect-album	Perfect album — Voltooi een level met vijf platen
+challenge.attack	Puntenjacht
+challenge.revue	Bazenrevue
+revue.select	Kies een kant
+revue.a	Kant A
+revue.b	Kant B
+revue.range	{0}  /  {1}
+records.category	{0}  /  {1}
+challenge.rush	Bazenmarathon
+challenge.locked	Voltooi de campagne om de bazenmarathon vrij te spelen.
+challenge.start	Poging starten
+challenge.restart	Opnieuw beginnen
+challenge.empty	Nog geen scores
+challenge.kit	Eén poging · Drie hartjes · Kracht 1 · Geen prisma
+challenge.hud	{0} · {1} · {2}
+menu.arcade	Arcade
+menu.tutorial	Vliegschool
+lesson.1	[Move] Stuur je personage. Alleen de stip op je borst is kwetsbaar.
+lesson.2	[Fire] Schiet vooruit. Houd ingedrukt om te blijven vuren.
+lesson.3	[Ground Bomb] Laat een bom vallen op doelen onder je.
+lesson.4	[Fire] Schiet op het groene prisma om de kleur te veranderen.
+lesson.5	[Move] Vlieg door het prisma om de lading op te slaan.
+lesson.6	[Prism Release] Gebruik Zonnevlam om kogels te wissen.
+lesson.7	[Move] Blijf stil. Laat het schot vlak langs de stip scheren.
+lesson.8	[Move] Pak de gouden plaat. Vijf platen vormen een perfect album.
+lesson.9	Bouw Groove op met neergehaalde vijanden, rakelings ontwijken en platen. Bij schade verlies je je Groove.
+lesson.skip	[Pause] Overslaan
+menu.select	[submit] Kiezen
+menu.demo	Demo   •   {0}
+menu.continue	Doorgaan
+menu.resumeStage	Doorgaan  •  {0}
+menu.play	Spelen
+menu.practice	Oefenen
+menu.settings	Instellingen
+menu.quit	Afsluiten
+menu.back	Terug
+menu.main	Hoofdmenu
+menu.cancel	Annuleren
+menu.paused	Gepauzeerd
+touch.fire	Vuren
+touch.bomb	Bom
+touch.prism	Prisma
+menu.resume	Hervatten
+menu.retry	Opnieuw proberen
+menu.controls	[Move] Bewegen     [Fire] Vuren     [Ground Bomb] Grondbom     [Prism Release] Prisma     [Pause] Pauze     [submit] Kiezen
+
+practice.select	Levelkeuze
+practice.locked	Speel een level in de campagne om het hier vrij te spelen.
+practice.title	Kies een level
+practice.move	Bewegen
+practice.choose	Kiezen
+practice.difficulty	Oefenen  /  Moeilijkheid
+practice.empty	Geen prismalading
+practice.kit	Startuitrusting • {0} hartjes • Kracht {1} • {2} • Geen katjes\nDe moeilijkheid bepaalt hoe vaak vijanden schieten.
+practice.Easy	Makkelijk
+practice.Normal	Normaal
+practice.Hard	Moeilijk
+practice.clear	Oefenlevel gehaald · {0}
+practice.ended	Oefening afgelopen · {0}
+practice.loadFailed	Opgeslagen oefenlevels konden niet worden geladen.
+practice.saveFailed	Het vrijgespeelde oefenlevel kon niet worden opgeslagen.
+
+record.title	Kies je heldin
+record.back	Terug
+record.play	Speel als {0}
+record.GlamRock	Glam Rock
+record.DiscoQueen	Discokoningin
+record.SpaceRacer	Ruimteracer
+abilities.GlamRock	Zonneflitsen • Explosieve vuurbal • Gemiddelde snelheid
+abilities.DiscoQueen	Breed spreidvuur • Stuiterende schijven • Lage snelheid
+abilities.SpaceRacer	Snelle salvo’s • Energiestoot omlaag • Hoge snelheid
+
+results.victory	Gewonnen
+results.defeat	Verslagen
+results.viewStats	Statistieken tonen
+results.next	Volgend level
+results.practice	Oefenlevels
+results.retry	Opnieuw spelen
+results.quit	Spel afsluiten
+results.level	Dit level
+results.total	Totale campagne
+results.stats	Statistieken
+results.score	Score
+results.time	Vliegtijd
+results.defeats	Vijanden verslagen
+results.hits	Keer geraakt
+results.rescues	Reddingen
+results.fireAccuracy	Precisie schoten
+results.bombAccuracy	Precisie bommen
+results.power	Kracht {0}/3
+results.hearts	Hartjes {0}/3
+results.kittens	Katjes {0}
+results.charge	{0} ×{1}
+results.grazes	Net ontweken {0}
+results.records	Platen {0}/{1}
+results.legacy	Bij eerdere levels is alleen de score opgeslagen.
+results.noAccuracy	Bij eerdere levels is de nauwkeurigheid niet bijgehouden.
+results.destination	Hierna   {0}
+results.complete	Campagne voltooid
+results.clear	Level voltooid
+results.ended	Poging voorbij
+save.incompatible	Dit controlepunt is niet compatibel. Met Spelen start je een nieuwe campagne.
+save.unreadable	Controlepunt onleesbaar. Met Spelen start je een nieuwe campagne.
+save.saved	Controlepunt opgeslagen • Met Doorgaan speel je hier later verder.
+save.firstLight	Eerste licht vrijgespeeld
+save.failed	Opslaan mislukt. Je kunt nu nog naar het volgende level.
+save.clearFailed	Campagne niet als voltooid opgeslagen. Controlepunt niet verwijderd.
+
+hud.level	Level {0} · {1}
+hud.practice	Oefenen · {0} · {1}
+hud.score	Score
+hud.groove	Groove ×{0}
+notice.extend	Extra hartje
+results.oneCredit	1CC • In één poging uitgespeeld
+hud.graze	Net ontweken  +{0}
+notice.record	Plaat  +{0}
+notice.album	Perfect album  +{0}
+hud.hearts	Hartjes
+hud.power	Kracht
+hud.kittens	Katjes
+hud.prism	Prisma
+hud.charges	{0} niv. {1}
+notice.spectrum	Spectrumbreuk  +{0}
+notice.power	Meer kracht • Niveau {0}
+notice.charge	{0} niv. {1}
+notice.maxPower	Maximale kracht!
+notice.fullCharge	Volledig opgeladen!
+notice.cycle	Prisma  •  {0}
+notice.match	Zelfde kleur!  +{0}
+notice.release	{0} geactiveerd
+notice.rescue	Katje gered
+notice.rescueBonus	Katje gered  +{0}
+notice.saved	Screenshot opgeslagen
+notice.failed	Screenshot mislukt
+
+settings.options	Opties
+settings.choose	[submit] Kies wat je wilt aanpassen.
+settings.language	Taal
+settings.system	Systeemtaal
+settings.native	Nederlands
+settings.keyboard	Toetsenbord
+settings.controller	Controller
+settings.audio	Geluid
+settings.display	Beeld
+settings.flashes	Minder flitsen    ·    {0}
+settings.shake	Schermtrillingen    ·    {0}
+settings.on	Aan
+settings.off	Uit
+settings.scale	HUD-grootte
+settings.displayHelp	[horizontal] HUD-grootte wijzigen   [submit] Omschakelen
+settings.audioHelp	[vertical] Geluidskanaal kiezen   [horizontal] Volume regelen
+settings.master	Hoofdvolume
+settings.music	Muziek
+settings.effects	Geluidseffecten
+settings.movement	Beweging
+settings.restore	Standaard herstellen
+settings.controls	Besturing
+settings.rebind	[submit] Toewijzing wijzigen
+settings.stick	Beweeg [stick] of druk op [dpad]     [padCancel] Annuleren   •   10 s
+settings.padPrompt	Druk op een controllerknop     [padCancel] Annuleren   •   10 s
+settings.keyPrompt	Druk op een toets     [keyCancel] Annuleren   •   10 s
+settings.listening	Wacht op invoer…
+settings.unchanged	Toewijzing ongewijzigd.
+settings.conflict	Dubbele toewijzing
+settings.swapTitle	Knoppen wisselen?
+settings.swapHelp	{0} is gekoppeld aan {1}. Wisselen met {2}?
+settings.swap	Wisselen
+settings.keep	Toewijzingen ongewijzigd.
+settings.resetTitle	Standaard herstellen?
+settings.resetHelp	[submit] Bevestigen • Standaardbesturing voor dit apparaat herstellen?
+
+source.controls.load	Besturing niet geladen. Standaardinstellingen actief.
+source.controls.saved	Besturing opgeslagen.
+source.controls.failed	Opslaan mislukt. Vorige besturing hersteld.
+source.audio.load	Volume niet geladen. Standaardwaarden actief.
+source.audio.failed	Volume alleen voor deze sessie gewijzigd. Opslaan mislukt.
+source.display.load	Beeldinstellingen niet geladen. Standaardwaarden actief.
+source.display.failed	Beeld alleen voor deze sessie gewijzigd. Opslaan mislukt.
+source.binding.move	Bewegen
+source.binding.moveAlt	Bewegen (alternatief)
+source.binding.fire	Vuren
+source.binding.fireAlt	Vuren (alternatief)
+source.binding.bomb	Grondbom
+source.binding.release	Prisma activeren
+source.binding.pause	Pauze
+source.binding.capture	Screenshot
+source.binding.up	Omhoog
+source.binding.down	Omlaag
+source.binding.left	Naar links
+source.binding.right	Naar rechts
+source.binding.upAlt	Omhoog (alternatief)
+source.binding.downAlt	Omlaag (alternatief)
+source.binding.leftAlt	Naar links (alternatief)
+source.binding.rightAlt	Naar rechts (alternatief)
+
+source.effect.power	Kracht
+source.effect.sunburst	Zonnevlam
+source.effect.groundwave	Grondgolf
+source.effect.starLance	Sterrenlans
+source.effect.spectrum	Spectrumbreuk
+source.effect.mirrors	Spiegels
+source.effect.bass	Basdreun
+source.effect.chain	Kettingflits
+source.effect.party	Sterrenfeest
+source.effect.slipstream	Slipstream
+source.effect.pileDriver	Heiblok
+source.effect.laser	Laserlijn
+source.effect.timeWarp	Tijdsprong
+
+source.stage.midnight-garden	Middernachttuin
+source.boss.midnight-garden	Zonnebloesem
+source.section.seedbeds	Open zaaibedden
+source.section.planters	Zwevende plantenbakken
+source.section.canopy	Laag bladerdak
+source.section.fissure	Op weg naar de kloof
+source.section.clearing	Open plek bij Zonnebloesem
+source.phase.solar-bloom	Zonnebloesem · Verduistering
+
+source.stage.chrome-canyon	Chroomkloof
+source.stage.balloon-race	De grote ballonrace
+source.boss.chrome-canyon	Wisselwachter
+source.section.cut	Chroompas
+source.section.viaduct	Koperviaduct
+source.section.foundry	Haarspeldgieterij
+source.section.switchyard	Rangeerterrein
+source.phase.switchyard-warden	Wisselwachter • Railguns geladen
+
+source.stage.sky-ocean	De hemel is een oceaan
+source.boss.sky-ocean	Getijdenrog
+source.section.shoal	Paarse zandbank
+source.section.reef	Drijvend rif
+source.section.tide	Vloedlijn
+source.phase.tidekeeper	Getijdenrog • Het water stijgt
+
+source.stage.electric-city	De elektrische stad
+source.stage.pinball-paradise	Flipperparadijs
+source.stage.haunted-drive-in	De spookdrive-in
+source.stage.saturn-disco	Rolschaatsdisco op Saturnus
+source.stage.sun-factory	De zonnefabriek
+source.boss.electric-city	Netdirigent
+source.section.tram	Laatste tram naar huis
+source.section.arcade	Speelhal zonder stroom
+source.section.exchange	Relaiscentrale
+source.section.grid	Net onder spanning
+source.phase.grid-conductor	Netdirigent • Beide spoelen actief
+
+source.stage.inside-the-prism	In het prisma
+source.boss.inside-the-prism	Holle zon
+source.section.threshold	De geslepen poort
+source.section.gallery	Spiegelgalerij
+source.section.iris	De blinde iris
+source.section.heart	Hart van het prisma
+source.phase.hollow-sun	Holle zon • Gebroken corona
+source.phase.open	Zonnebloesem opent zich
+
+source.section.balloon-race-start	De startlijn
+source.section.balloon-race-circus	Het vliegende circus
+source.section.balloon-race-clouds	Boven de wolken
+source.section.balloon-race-storm	Stormfront
+source.section.balloon-race-finish	De finishlijn
+source.phase.balloon-race-second-wind	Nieuwe energie
+source.phase.balloon-race-headwind	Tegenwind
+source.midBossTitle.balloon-race	Stormguppy
+source.bossTitle.balloon-race	Baron Blaasbalg
+source.section.chrome-canyon-brass-elevator	Messing lift
+source.section.chrome-canyon-hot-wax-bend	Hete wasbocht
+source.section.chrome-canyon-boogie-boiler	Boogieketel
+source.section.chrome-canyon-gold-rush-express	Goudkoortsexpres
+source.phase.chrome-canyon-double-shift	Dubbele dienst
+source.midBossTitle.chrome-canyon	Spoorwachter
+source.section.electric-city-penthouse-funk	Penthousefunk
+source.section.electric-city-neon-fire-escape	Neonbrandtrap
+source.section.electric-city-radio-freefall	Radio Vrije Val
+source.section.electric-city-electric-slide	Elektrische glijbaan
+source.section.electric-city-midnight-line	Middernachtlijn
+source.phase.electric-city-grid-overload	Stroomnet overbelast
+source.midBossTitle.electric-city	Schakelmeester
+source.section.haunted-drive-in-gate	Nu in de bioscoop
+source.section.haunted-drive-in-snacks	Snackbar
+source.section.haunted-drive-in-ushers	Volg het licht
+source.section.haunted-drive-in-saucers	Invasie!
+source.section.haunted-drive-in-projector	Spookprojector
+source.section.haunted-drive-in-cruise	Dodemansbocht
+source.section.haunted-drive-in-double	Dubbelvoorstelling
+source.section.haunted-drive-in-reverse	Wissel de filmrol!
+source.section.haunted-drive-in-claw	Het kwam uit het witte doek
+source.section.haunted-drive-in-monster	Filmrolmonster
+source.phase.haunted-drive-in-final-reel	Laatste filmrol
+source.section.inside-the-prism-kaleidoscope	Caleidoscoop
+source.section.inside-the-prism-mirrorball-stair	Discoboltrap
+source.section.inside-the-prism-double-exposure	Dubbele belichting
+source.section.inside-the-prism-ultraviolet-dive	Ultraviolette duikvlucht
+source.section.inside-the-prism-last-dance	Laatste dans
+source.phase.inside-the-prism-full-spectrum	Volledig spectrum
+source.midBossTitle.inside-the-prism	Corona
+source.bossTitle.inside-the-prism	De holle zon
+source.midBossTitle.midnight-garden	Zonneknop
+source.phase.midnight-garden-high-pollen	Veel stuifmeel
+source.section.pinball-paradise-insert	Werp een munt in
+source.section.pinball-paradise-bumpers	Bumpersteeg
+source.section.pinball-paradise-flippers	Flipperkoorts
+source.section.pinball-paradise-crown	Koning Bumper
+source.section.pinball-paradise-tilt	TILT!
+source.section.pinball-paradise-multiball	MULTIBALL!
+source.section.pinball-paradise-million	Miljoenenbaan
+source.section.pinball-paradise-jackpot	Gelukszevens
+source.phase.pinball-paradise-jackpot	Jackpot
+source.section.saturn-disco-stardust	Sterrenstofshuffle
+source.section.saturn-disco-slingshot	Maankatapult
+source.section.saturn-disco-binary	Binaire boogie
+source.section.saturn-disco-meteor	Meteorenderby
+source.section.saturn-disco-skate	Raketschaats
+source.section.saturn-disco-cassini	Cassinischeiding
+source.section.saturn-disco-switch	Haarspeldbocht
+source.section.saturn-disco-rings	IJsringen
+source.section.saturn-disco-eclipse	Totale verduistering
+source.section.saturn-disco-saturn	Saturnus rijst op
+source.phase.saturn-disco-meteor-shower	Meteorenregen
+source.section.sky-ocean-pearl-dive	Parelduiken
+source.section.sky-ocean-foam-fanfare	Schuimfanfare
+source.section.sky-ocean-blue-vinyl-whirlpool	Blauwe vinylkolk
+source.section.sky-ocean-jellyfish-jive	Kwallenjive
+source.section.sky-ocean-breakwater-boogie	Golfbrekerboogie
+source.phase.sky-ocean-ink-tide	Inktvloed
+source.bossTitle.sky-ocean	Madame Inktpot
+source.section.sun-factory-day-shift	Dagdienst
+source.section.sun-factory-stamping-line	Stanslijn
+source.section.sun-factory-liquid-gold	Vloeibaar goud
+source.section.sun-factory-furnace-hall	Ovenhal
+source.section.sun-factory-kiln-imp	Ovenduiveltje
+source.section.sun-factory-conveyor-dive	Duik naar de lopende band
+source.section.sun-factory-counterweight	Tegengewicht
+source.section.sun-factory-hot-rollers	Hete walsen
+source.section.sun-factory-solar-maximum	Zonnemaximum
+source.section.sun-factory-lady-sol	Lady Sol
+source.phase.sun-factory-stoke-the-forge	Stook het smidsvuur op
+source.phase.sun-factory-solar-maximum	Zonnemaximum
+source.phase.finale	Slotdeel

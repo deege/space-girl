@@ -1,0 +1,355 @@
+menu.title	Ultraviolet Chrome
+menu.brand	Ultraviolet Chrome
+menu.campaign	Kampanj
+record.difficulty	Svårighetsgrad   {0}
+menu.records	Rekord
+records.failed	Lokala rekord är inte tillgängliga
+records.ranked	Topplista för 1CC
+records.best	Banrekord
+records.awards	Prestationer
+records.next	Nästa svårighetsgrad
+records.empty	Klara kampanjen utan omförsök för att hamna här.
+records.locked	Låst
+records.earned	Upplåst
+award.first-light	Första ljuset — Klara Midnattsträdgården
+award.high-tide	Högvatten — Klara Himlen är ett hav
+award.campaign-clear	Extranummer — Klara kampanjen
+award.one-credit	1CC — Klara spelet på ett försök
+award.perfect-album	Perfekt album — Klara en bana med fem skivor
+challenge.attack	Poängjakt
+challenge.revue	Bossrevy
+revue.select	Välj sida
+revue.a	Sida A
+revue.b	Sida B
+revue.range	{0}  /  {1}
+records.category	{0}  /  {1}
+challenge.rush	Bossmaraton
+challenge.locked	Klara kampanjen för att låsa upp bossmaraton.
+challenge.start	Starta försök
+challenge.restart	Börja om
+challenge.empty	Inga poäng än
+challenge.kit	Ett försök · Tre hjärtan · Styrka 1 · Inget prisma
+challenge.hud	{0} · {1} · {2}
+menu.arcade	Arkad
+menu.tutorial	Flygskola
+lesson.1	[Move] Styr din figur. Bara markeringen på bröstet kan träffas.
+lesson.2	[Fire] Skjut framåt. Håll inne för att skjuta oavbrutet.
+lesson.3	[Ground Bomb] Släpp en bomb på mål under dig.
+lesson.4	[Fire] Skjut på det gröna prismat för att byta färg.
+lesson.5	[Move] Flyg in i prismat för att lagra laddningen.
+lesson.6	[Prism Release] Utlös Solutbrott för att rensa bort skott.
+lesson.7	[Move] Håll dig stilla. Låt skottet precis snudda vid markeringen.
+lesson.8	[Move] Fånga guldskivan. Fem skivor ger ett perfekt album.
+lesson.9	Nedskjutningar, snuddar och skivor ökar din Groove. En träff bryter den.
+lesson.skip	[Pause] Hoppa över
+menu.select	[submit] Välj
+menu.demo	Demo   •   {0}
+menu.continue	Fortsätt
+menu.resumeStage	Fortsätt  •  {0}
+menu.play	Spela
+menu.practice	Träning
+menu.settings	Inställningar
+menu.quit	Avsluta
+menu.back	Tillbaka
+menu.main	Huvudmeny
+menu.cancel	Avbryt
+menu.paused	Paus
+touch.fire	Skjut
+touch.bomb	Bomb
+touch.prism	Prisma
+menu.resume	Fortsätt
+menu.retry	Försök igen
+menu.controls	[Move] Flytta     [Fire] Skjut     [Ground Bomb] Markbomb     [Prism Release] Prisma     [Pause] Paus     [submit] Välj
+
+practice.select	Banval
+practice.locked	Spela en bana i kampanjen för att låsa upp den här.
+practice.title	Välj bana
+practice.move	Flytta
+practice.choose	Välj
+practice.difficulty	Träning  /  Svårighetsgrad
+practice.empty	Ingen prismaladdning
+practice.kit	Startutrustning • {0} hjärtan • Styrka {1} • {2} • Inga kattungar\nSvårighetsgraden styr hur ofta fienderna skjuter.
+practice.Easy	Lätt
+practice.Normal	Normal
+practice.Hard	Svår
+practice.clear	Träningsbana klar · {0}
+practice.ended	Träningen är slut · {0}
+practice.loadFailed	Det gick inte att läsa in sparade träningsbanor.
+practice.saveFailed	Det gick inte att spara den upplåsta träningsbanan.
+
+record.title	Välj din hjältinna
+record.back	Tillbaka
+record.play	Spela som {0}
+record.GlamRock	Glamrock
+record.DiscoQueen	Discodrottningen
+record.SpaceRacer	Rymdracern
+abilities.GlamRock	Solblixtar • Explosivt eldklot • Jämn flygfart
+abilities.DiscoQueen	Bred spridning • Studsande skivor • Låg flygfart
+abilities.SpaceRacer	Snabba salvor • Energistöt nedåt • Hög flygfart
+
+results.victory	Seger
+results.defeat	Förlust
+results.viewStats	Visa statistik
+results.next	Nästa bana
+results.practice	Träningsbanor
+results.retry	Spela om banan
+results.quit	Avsluta spelet
+results.level	Den här banan
+results.total	Kampanjen totalt
+results.stats	Statistik
+results.score	Poäng
+results.time	Flygtid
+results.defeats	Besegrade fiender
+results.hits	Mottagna träffar
+results.rescues	Räddningar
+results.fireAccuracy	Träffsäkerhet skott
+results.bombAccuracy	Träffsäkerhet bomber
+results.power	Styrka {0}/3
+results.hearts	Hjärtan {0}/3
+results.kittens	Kattungar {0}
+results.charge	{0} ×{1}
+results.grazes	Snuddar {0}
+results.records	Skivor {0}/{1}
+results.legacy	Bara poäng finns sparade för tidigare banor.
+results.noAccuracy	Träffsäkerheten sparades inte på tidigare banor.
+results.destination	Nästa   {0}
+results.complete	Kampanjen klar
+results.clear	Banan klar
+results.ended	Omgången är slut
+save.incompatible	Kontrollpunkten är inkompatibel. Spela startar en ny kampanj.
+save.unreadable	Kan inte läsa kontrollpunkten. Spela startar en ny kampanj.
+save.saved	Kontrollpunkt sparad • Välj Fortsätt för att börja här nästa gång.
+save.firstLight	Första ljuset upplåst
+save.failed	Kampanjen kunde inte sparas. Du kan spela nästa bana nu.
+save.clearFailed	Kunde inte spara avklarad kampanj eller ta bort kontrollpunkten.
+
+hud.level	Bana {0} · {1}
+hud.practice	Träning · {0} · {1}
+hud.score	Poäng
+hud.groove	Groove ×{0}
+notice.extend	Extra hjärta
+results.oneCredit	1CC • Klarat på ett försök
+hud.graze	Snudd  +{0}
+notice.record	Skiva  +{0}
+notice.album	Perfekt album  +{0}
+hud.hearts	Hjärtan
+hud.power	Styrka
+hud.kittens	Kattungar
+hud.prism	Prisma
+hud.charges	{0} niv. {1}
+notice.spectrum	Spektrumbrott  +{0}
+notice.power	Ökad styrka • Nivå {0}
+notice.charge	{0} niv. {1}
+notice.maxPower	Maxstyrka!
+notice.fullCharge	Fulladdat!
+notice.cycle	Prisma  •  {0}
+notice.match	Färgmatchning!  +{0}
+notice.release	Aktiverat • {0}
+notice.rescue	Kattunge räddad
+notice.rescueBonus	Kattunge räddad  +{0}
+notice.saved	Skärmbild sparad
+notice.failed	Kunde inte spara skärmbilden
+
+settings.options	Alternativ
+settings.choose	[submit] Välj vad du vill ändra.
+settings.language	Språk
+settings.system	Systemspråk
+settings.native	Svenska
+settings.keyboard	Tangentbord
+settings.controller	Handkontroll
+settings.audio	Ljud
+settings.display	Bild
+settings.flashes	Minska blinkningar    ·    {0}
+settings.shake	Skärmskakningar    ·    {0}
+settings.on	På
+settings.off	Av
+settings.scale	HUD-storlek
+settings.displayHelp	[horizontal] Ändra HUD-storlek   [submit] Växla
+settings.audioHelp	[vertical] Välj ljudkanal   [horizontal] Justera volym
+settings.master	Huvudvolym
+settings.music	Musik
+settings.effects	Ljudeffekter
+settings.movement	Förflyttning
+settings.restore	Återställ standard
+settings.controls	Spelkontroller
+settings.rebind	[submit] Ändra knapp
+settings.stick	Rör [stick] eller tryck på [dpad]     [padCancel] Avbryt   •   10 s
+settings.padPrompt	Tryck på en knapp på handkontrollen     [padCancel] Avbryt   •   10 s
+settings.keyPrompt	Tryck på en tangent     [keyCancel] Avbryt   •   10 s
+settings.listening	Väntar på inmatning…
+settings.unchanged	Knappen är oförändrad.
+settings.conflict	Knappkonflikt
+settings.swapTitle	Byta plats på knapparna?
+settings.swapHelp	{0} används för {1}. Byta plats med {2}?
+settings.swap	Byt plats
+settings.keep	Knapparna är oförändrade.
+settings.resetTitle	Återställa standardvalen?
+settings.resetHelp	[submit] Bekräfta • Återställa enhetens standardknappar?
+
+source.controls.load	Kunde inte läsa in kontrollerna. Standardvalen används.
+source.controls.saved	Kontroller sparade.
+source.controls.failed	Kunde inte spara. Tidigare kontroller har återställts.
+source.audio.load	Kunde inte läsa in volymerna. Standardvärden används.
+source.audio.failed	Kunde inte spara. Volymen ändras bara den här gången.
+source.display.load	Kunde inte läsa in bildinställningar. Standardvärden används.
+source.display.failed	Kunde inte spara. Bilden ändras bara den här gången.
+source.binding.move	Flytta
+source.binding.moveAlt	Flytta (alternativ)
+source.binding.fire	Skjut
+source.binding.fireAlt	Skjut (alternativ)
+source.binding.bomb	Markbomb
+source.binding.release	Utlös prisma
+source.binding.pause	Paus
+source.binding.capture	Skärmbild
+source.binding.up	Uppåt
+source.binding.down	Nedåt
+source.binding.left	Åt vänster
+source.binding.right	Åt höger
+source.binding.upAlt	Uppåt (alternativ)
+source.binding.downAlt	Nedåt (alternativ)
+source.binding.leftAlt	Åt vänster (alternativ)
+source.binding.rightAlt	Åt höger (alternativ)
+
+source.effect.power	Styrka
+source.effect.sunburst	Solutbrott
+source.effect.groundwave	Markvåg
+source.effect.starLance	Stjärnlans
+source.effect.spectrum	Spektrumbrott
+source.effect.mirrors	Speglar
+source.effect.bass	Basstöt
+source.effect.chain	Kedjeblixt
+source.effect.party	Stjärnfest
+source.effect.slipstream	Luftström
+source.effect.pileDriver	Pålslagare
+source.effect.laser	Laserlinje
+source.effect.timeWarp	Tidsförvrängning
+
+source.stage.midnight-garden	Midnattsträdgården
+source.boss.midnight-garden	Solblomman
+source.section.seedbeds	Öppna såbäddar
+source.section.planters	Svävande blomlådor
+source.section.canopy	Låga trädkronor
+source.section.fissure	Mot sprickan
+source.section.clearing	Solblommans glänta
+source.phase.solar-bloom	Solblomman · Förmörkelse
+
+source.stage.chrome-canyon	Kromravinen
+source.stage.balloon-race	Den stora ballongtävlingen
+source.boss.chrome-canyon	Växelvakten
+source.section.cut	Krompasset
+source.section.viaduct	Kopparviadukten
+source.section.foundry	Hårnålsgjuteriet
+source.section.switchyard	Bangården
+source.phase.switchyard-warden	Växelvakten • Skenkanoner laddade
+
+source.stage.sky-ocean	Himlen är ett hav
+source.boss.sky-ocean	Tidvattensrockan
+source.section.shoal	Violett grund
+source.section.reef	Drivande rev
+source.section.tide	Tidvattenlinjen
+source.phase.tidekeeper	Tidvattensrockan • Vattnet stiger
+
+source.stage.electric-city	Elstaden
+source.stage.pinball-paradise	Flipperparadiset
+source.stage.haunted-drive-in	Spökarnas drive-in-bio
+source.stage.saturn-disco	Saturnus rullskridskodisco
+source.stage.sun-factory	Solfabriken
+source.boss.electric-city	Nätdirigenten
+source.section.tram	Sista spårvagnen hem
+source.section.arcade	Mörklagd spelhall
+source.section.exchange	Relästationen
+source.section.grid	Strömförande nät
+source.phase.grid-conductor	Nätdirigenten • Båda spolarna aktiva
+
+source.stage.inside-the-prism	Inuti prismat
+source.boss.inside-the-prism	Den ihåliga solen
+source.section.threshold	Den slipade porten
+source.section.gallery	Spegelgalleriet
+source.section.iris	Den blinda irisen
+source.section.heart	Prismats hjärta
+source.phase.hollow-sun	Den ihåliga solen • Bruten korona
+source.phase.open	Solblomman slår ut
+
+source.section.balloon-race-start	Startlinjen
+source.section.balloon-race-circus	Den flygande cirkusen
+source.section.balloon-race-clouds	Ovan molnen
+source.section.balloon-race-storm	Stormfront
+source.section.balloon-race-finish	Mållinjen
+source.phase.balloon-race-second-wind	Nya krafter
+source.phase.balloon-race-headwind	Motvind
+source.midBossTitle.balloon-race	Stormguppyn
+source.bossTitle.balloon-race	Baron Blåsbälg
+source.section.chrome-canyon-brass-elevator	Mässingshissen
+source.section.chrome-canyon-hot-wax-bend	Hetvaxkurvan
+source.section.chrome-canyon-boogie-boiler	Boogiepannan
+source.section.chrome-canyon-gold-rush-express	Guldrusningsexpressen
+source.phase.chrome-canyon-double-shift	Dubbelskift
+source.midBossTitle.chrome-canyon	Spårvakten
+source.section.electric-city-penthouse-funk	Funk på takvåningen
+source.section.electric-city-neon-fire-escape	Brandtrappa i neon
+source.section.electric-city-radio-freefall	Radio Fritt fall
+source.section.electric-city-electric-slide	Elektrisk rutschbana
+source.section.electric-city-midnight-line	Midnattslinjen
+source.phase.electric-city-grid-overload	Överbelastat elnät
+source.midBossTitle.electric-city	Brytarmästaren
+source.section.haunted-drive-in-gate	Nu på bio
+source.section.haunted-drive-in-snacks	Snackbaren
+source.section.haunted-drive-in-ushers	Följ ljuset
+source.section.haunted-drive-in-saucers	Invasion!
+source.section.haunted-drive-in-projector	Spökprojektorn
+source.section.haunted-drive-in-cruise	Dödskurvan
+source.section.haunted-drive-in-double	Dubbelvisning
+source.section.haunted-drive-in-reverse	Byt filmrulle!
+source.section.haunted-drive-in-claw	Det kom från bioduken
+source.section.haunted-drive-in-monster	Filmrullemonstret
+source.phase.haunted-drive-in-final-reel	Sista filmrullen
+source.section.inside-the-prism-kaleidoscope	Kalejdoskop
+source.section.inside-the-prism-mirrorball-stair	Diskokulans trappa
+source.section.inside-the-prism-double-exposure	Dubbelexponering
+source.section.inside-the-prism-ultraviolet-dive	Ultraviolett störtdykning
+source.section.inside-the-prism-last-dance	Sista dansen
+source.phase.inside-the-prism-full-spectrum	Hela spektrumet
+source.midBossTitle.inside-the-prism	Korona
+source.bossTitle.inside-the-prism	Den ihåliga solen
+source.midBossTitle.midnight-garden	Solknoppen
+source.phase.midnight-garden-high-pollen	Höga pollenhalter
+source.section.pinball-paradise-insert	Lägg i ett mynt
+source.section.pinball-paradise-bumpers	Bumpergränden
+source.section.pinball-paradise-flippers	Flipperfeber
+source.section.pinball-paradise-crown	Kung Bumper
+source.section.pinball-paradise-tilt	TILT!
+source.section.pinball-paradise-multiball	MULTIBALL!
+source.section.pinball-paradise-million	Miljonbanan
+source.section.pinball-paradise-jackpot	Lyckosjuor
+source.phase.pinball-paradise-jackpot	Jackpott
+source.section.saturn-disco-stardust	Stjärnstoftsshuffle
+source.section.saturn-disco-slingshot	Månslunga
+source.section.saturn-disco-binary	Binär boogie
+source.section.saturn-disco-meteor	Meteorderby
+source.section.saturn-disco-skate	Raketrullskridsko
+source.section.saturn-disco-cassini	Cassinidelningen
+source.section.saturn-disco-switch	Hårnålskurva
+source.section.saturn-disco-rings	Isringar
+source.section.saturn-disco-eclipse	Total förmörkelse
+source.section.saturn-disco-saturn	Saturnus stiger
+source.phase.saturn-disco-meteor-shower	Meteorregn
+source.section.sky-ocean-pearl-dive	Pärldykning
+source.section.sky-ocean-foam-fanfare	Skumfanfar
+source.section.sky-ocean-blue-vinyl-whirlpool	Blå vinylvirvel
+source.section.sky-ocean-jellyfish-jive	Manetjive
+source.section.sky-ocean-breakwater-boogie	Vågbrytarboogie
+source.phase.sky-ocean-ink-tide	Bläckflod
+source.bossTitle.sky-ocean	Madame Bläckhorn
+source.section.sun-factory-day-shift	Dagskift
+source.section.sun-factory-stamping-line	Stanslinjen
+source.section.sun-factory-liquid-gold	Flytande guld
+source.section.sun-factory-furnace-hall	Ugnshallen
+source.section.sun-factory-kiln-imp	Ugnstrollet
+source.section.sun-factory-conveyor-dive	Dyk mot transportbandet
+source.section.sun-factory-counterweight	Motvikt
+source.section.sun-factory-hot-rollers	Heta valsar
+source.section.sun-factory-solar-maximum	Solmaximum
+source.section.sun-factory-lady-sol	Lady Sol
+source.phase.sun-factory-stoke-the-forge	Elda på i smedjan
+source.phase.sun-factory-solar-maximum	Solmaximum
+source.phase.finale	Sista satsen

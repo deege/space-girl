@@ -1,0 +1,343 @@
+menu.title	울트라바이올렛 크롬
+menu.brand	울트라바이올렛 크롬
+menu.campaign	캠페인
+record.difficulty	난이도  {0}
+menu.records	기록
+records.failed	로컬 기록을 불러올 수 없습니다
+records.ranked	원코인 순위
+records.best	스테이지별 최고점
+records.awards	도전 과제
+records.next	다음 난이도
+records.empty	재도전 없이 캠페인을 완료하면 순위에 오릅니다.
+records.locked	잠김
+records.earned	달성
+award.first-light	첫 빛 — 한밤의 정원 클리어
+award.high-tide	만조 — 하늘은 바다 클리어
+award.campaign-clear	앙코르 — 캠페인 완료
+award.one-credit	원코인 — 재도전 없이 완료
+award.perfect-album	퍼펙트 앨범 — 레코드 5장을 모아 스테이지 클리어
+challenge.attack	스코어 어택
+challenge.revue	보스 쇼
+revue.select	재생할 면 선택
+revue.a	A면
+revue.b	B면
+revue.range	{0}  /  {1}
+records.category	{0}  /  {1}
+challenge.rush	보스 러시
+challenge.locked	캠페인을 완료하면 보스 러시가 열립니다.
+challenge.start	도전 시작
+challenge.restart	다시 도전
+challenge.empty	기록 없음
+challenge.kit	기회 1회 · 하트 3개 · 화력 1 · 프리즘 없음
+challenge.hud	{0} · {1} · {2}
+menu.arcade	아케이드
+menu.tutorial	비행 학교
+lesson.1	[Move] 방향을 조절하세요. 가슴의 표식에 맞아야만 피해를 입습니다.
+lesson.2	[Fire] 앞으로 발사하세요. 길게 누르면 연사합니다.
+lesson.3	[Ground Bomb] 아래에 있는 적에게 폭탄을 떨어뜨리세요.
+lesson.4	[Fire] 초록 프리즘을 쏴서 색을 바꾸세요.
+lesson.5	[Move] 프리즘에 닿아 에너지를 충전하세요.
+lesson.6	[Prism Release] 선버스트를 발동해 적의 탄을 없애세요.
+lesson.7	[Move] 가만히 있으면 탄이 표식을 스치며 아슬아슬하게 빗나갑니다.
+lesson.8	[Move] 황금 레코드를 잡으세요. 5장이면 퍼펙트 앨범 완성!
+lesson.9	적 처치, 스치기, 레코드 수집으로 그루브가 쌓입니다. 피격 시 초기화됩니다.
+lesson.skip	[Pause] 건너뛰기
+menu.select	[submit] 선택
+menu.demo	체험판  •  {0}
+menu.continue	이어하기
+menu.resumeStage	이어하기  •  {0}
+menu.play	게임 시작
+menu.practice	연습
+menu.settings	설정
+menu.quit	종료
+menu.back	뒤로
+menu.main	메인 메뉴
+menu.cancel	취소
+menu.paused	일시 정지
+touch.fire	발사
+touch.bomb	폭탄
+touch.prism	프리즘
+menu.resume	계속하기
+menu.retry	재도전
+menu.controls	[Move] 이동   [Fire] 발사   [Ground Bomb] 지상 폭격   [Prism Release] 프리즘   [Pause] 일시 정지   [submit] 선택
+practice.select	스테이지 선택
+practice.locked	캠페인에서 플레이한 스테이지를 연습할 수 있습니다.
+practice.title	스테이지 선택
+practice.move	이동
+practice.choose	선택
+practice.difficulty	연습 / 난이도
+practice.empty	프리즘 미충전
+practice.kit	시작 조건 • 하트 {0}개 • 화력 {1} • {2} • 아기 고양이 없음\n난이도에 따라 적의 발사 빈도가 달라집니다.
+practice.Easy	쉬움
+practice.Normal	보통
+practice.Hard	어려움
+practice.clear	연습 클리어  •  {0}
+practice.ended	연습 종료  •  {0}
+practice.loadFailed	저장된 연습 스테이지를 불러오지 못했습니다.
+practice.saveFailed	연습 스테이지 해금 정보를 저장하지 못했습니다.
+record.title	주인공 선택
+record.back	뒤로
+record.play	{0} 선택
+record.GlamRock	글램 록
+record.DiscoQueen	디스코 퀸
+record.SpaceRacer	스페이스 레이서
+abilities.GlamRock	태양탄 • 폭발하는 화염구 • 보통 속도
+abilities.DiscoQueen	부채꼴 사격 • 튕기는 원반 • 느린 비행
+abilities.SpaceRacer	고속 연사 • 수직 에너지탄 • 빠른 비행
+results.victory	승리
+results.defeat	패배
+results.viewStats	통계 보기
+results.next	다음 스테이지
+results.practice	연습 스테이지
+results.retry	다시 도전
+results.quit	게임 종료
+results.level	이번 스테이지
+results.total	캠페인 합계
+results.stats	통계
+results.score	점수
+results.time	비행 시간
+results.defeats	적 처치
+results.hits	피격 횟수
+results.rescues	구조 횟수
+results.fireAccuracy	사격 명중률
+results.bombAccuracy	폭탄 명중률
+results.power	화력 {0}/3
+results.hearts	하트 {0}/3
+results.kittens	아기 고양이 {0}
+results.charge	{0} ×{1}
+results.grazes	스치기 {0}
+results.records	레코드 {0}/{1}
+results.legacy	이 저장 파일의 이전 스테이지에는 점수만 기록됐습니다.
+results.noAccuracy	이전 스테이지의 무기 명중률 기록이 없습니다.
+results.destination	다음  •  {0}
+results.complete	캠페인 완료
+results.clear	스테이지 클리어
+results.ended	도전 종료
+save.incompatible	호환되지 않는 체크포인트입니다. 게임 시작을 선택하면 새 캠페인이 시작됩니다.
+save.unreadable	체크포인트를 읽지 못했습니다. 게임 시작을 선택하면 새 캠페인이 시작됩니다.
+save.saved	체크포인트 저장 완료 • 종료 후 이어하기로 여기서 다시 시작할 수 있습니다.
+save.firstLight	첫 빛 달성
+save.failed	캠페인 저장 실패. 게임 종료 전에는 다음 스테이지로 진행할 수 있습니다.
+save.clearFailed	완료 기록을 저장하거나 체크포인트를 삭제하지 못했습니다.
+hud.level	스테이지 {0} · {1}
+hud.practice	연습 · {0} · {1}
+hud.score	점수
+hud.groove	그루브 ×{0}
+notice.extend	하트 추가
+results.oneCredit	1CC • 원코인 클리어
+hud.graze	스치기 +{0}
+notice.record	레코드 +{0}
+notice.album	퍼펙트 앨범 +{0}
+hud.hearts	하트
+hud.power	화력
+hud.kittens	아기 고양이
+hud.prism	프리즘
+hud.charges	{0} {1}레벨
+notice.spectrum	스펙트럼 브레이크 +{0}
+notice.power	화력 상승 • {0}단계
+notice.charge	{0} {1}레벨
+notice.maxPower	최대 화력!
+notice.fullCharge	충전 완료!
+notice.cycle	프리즘 • {0}
+notice.match	색 일치! +{0}
+notice.release	{0} 발동!
+notice.rescue	아기 고양이 구조
+notice.rescueBonus	아기 고양이 구조 +{0}
+notice.saved	스크린샷 저장 완료
+notice.failed	스크린샷 저장 실패
+settings.options	옵션
+settings.choose	[submit] 조정할 항목을 선택하세요.
+settings.language	언어
+settings.system	시스템 언어
+settings.native	한국어
+settings.keyboard	키보드
+settings.controller	컨트롤러
+settings.audio	오디오
+settings.display	화면
+settings.flashes	섬광 줄이기  •  {0}
+settings.shake	화면 흔들림  •  {0}
+settings.on	켜기
+settings.off	끄기
+settings.scale	HUD 크기
+settings.displayHelp	[horizontal] HUD 크기 조정   [submit] 전환
+settings.audioHelp	[vertical] 음량 선택   [horizontal] 조정
+settings.master	전체 음량
+settings.music	음악
+settings.effects	효과음
+settings.movement	이동
+settings.restore	기본값 복원
+settings.controls	게임 조작
+settings.rebind	[submit] 키 변경
+settings.stick	[stick] 조작 또는 [dpad] 입력   [padCancel] 취소 • 제한 시간 10초
+settings.padPrompt	컨트롤러 버튼을 누르세요.   [padCancel] 취소 • 제한 시간 10초
+settings.keyPrompt	키를 누르세요.   [keyCancel] 취소 • 제한 시간 10초
+settings.listening	입력 대기 중…
+settings.unchanged	키가 변경되지 않았습니다.
+settings.conflict	키 중복
+settings.swapTitle	키를 맞바꿀까요?
+settings.swapHelp	{0} 키는 이미 {1}에 사용 중입니다. {2} 키와 맞바꿀까요?
+settings.swap	맞바꾸기
+settings.keep	기존 설정을 유지합니다.
+settings.resetTitle	기본값을 복원할까요?
+settings.resetHelp	[submit] 확인 • 이 기기의 조작 설정을 초기화할까요?
+source.controls.load	조작 설정을 읽지 못해 기본값을 사용합니다.
+source.controls.saved	조작 설정을 저장했습니다.
+source.controls.failed	저장에 실패해 이전 조작 설정으로 복원했습니다.
+source.audio.load	저장된 음량을 읽지 못해 기본값을 사용합니다.
+source.audio.failed	음량 저장 실패. 종료 전까지만 적용됩니다.
+source.display.load	화면 설정을 읽지 못해 기본값을 사용합니다.
+source.display.failed	화면 설정 저장 실패. 종료 전까지만 적용됩니다.
+source.binding.move	이동
+source.binding.moveAlt	이동 (보조)
+source.binding.fire	발사
+source.binding.fireAlt	발사 (보조)
+source.binding.bomb	지상 폭격
+source.binding.release	프리즘 발동
+source.binding.pause	일시 정지
+source.binding.capture	스크린샷
+source.binding.up	위로 이동
+source.binding.down	아래로 이동
+source.binding.left	왼쪽 이동
+source.binding.right	오른쪽 이동
+source.binding.upAlt	위로 이동 (보조)
+source.binding.downAlt	아래로 이동 (보조)
+source.binding.leftAlt	왼쪽 이동 (보조)
+source.binding.rightAlt	오른쪽 이동 (보조)
+source.effect.power	화력
+source.effect.sunburst	선버스트
+source.effect.groundwave	지면 파동
+source.effect.starLance	별빛 창
+source.effect.spectrum	스펙트럼 브레이크
+source.effect.mirrors	거울
+source.effect.bass	베이스 드롭
+source.effect.chain	연쇄 섬광
+source.effect.party	스타 파티
+source.effect.slipstream	슬립스트림
+source.effect.pileDriver	파일 드라이버
+source.effect.laser	레이저 광선
+source.effect.timeWarp	시간 왜곡
+source.stage.midnight-garden	한밤의 정원
+source.boss.midnight-garden	태양꽃
+source.section.seedbeds	탁 트인 모판
+source.section.planters	떠다니는 화분
+source.section.canopy	낮은 나뭇가지
+source.section.fissure	균열 진입로
+source.section.clearing	태양꽃 공터
+source.phase.solar-bloom	태양꽃 · 일식
+source.stage.chrome-canyon	크롬 협곡
+source.stage.balloon-race	열기구 대경주
+source.boss.chrome-canyon	조차장 파수꾼
+source.section.cut	크롬 절개지
+source.section.viaduct	구리 고가교
+source.section.foundry	굽이길 주조소
+source.section.switchyard	조차장
+source.phase.switchyard-warden	파수꾼 레일건 장전 완료
+source.stage.sky-ocean	하늘은 바다
+source.boss.sky-ocean	파수꾼 가오리
+source.section.shoal	보랏빛 여울
+source.section.reef	떠다니는 암초
+source.section.tide	조류 경계선
+source.phase.tidekeeper	파수꾼 가오리 • 밀물
+source.stage.electric-city	전기의 도시
+source.stage.pinball-paradise	핀볼 천국
+source.stage.haunted-drive-in	유령 자동차 극장
+source.stage.saturn-disco	토성의 롤러 디스코
+source.stage.sun-factory	태양 공장
+source.boss.electric-city	전력망 지휘자
+source.section.tram	집으로 가는 막차
+source.section.arcade	정전된 오락실
+source.section.exchange	중계소
+source.section.grid	전류가 흐르는 망
+source.phase.grid-conductor	전력망 지휘자 • 양쪽 코일 가동
+source.stage.inside-the-prism	프리즘 속으로
+source.boss.inside-the-prism	텅 빈 태양
+source.section.threshold	결정의 문
+source.section.gallery	거울 회랑
+source.section.iris	눈먼 홍채
+source.section.heart	프리즘의 심장
+source.phase.hollow-sun	텅 빈 태양 • 부서진 코로나
+source.phase.open	태양꽃 개화
+
+source.section.balloon-race-start	출발선
+source.section.balloon-race-circus	하늘의 서커스
+source.section.balloon-race-clouds	구름 위로
+source.section.balloon-race-storm	폭풍 전선
+source.section.balloon-race-finish	결승선
+source.phase.balloon-race-second-wind	다시 솟는 힘
+source.phase.balloon-race-headwind	맞바람
+source.midBossTitle.balloon-race	돌풍 구피
+source.bossTitle.balloon-race	풀무 남작
+source.section.chrome-canyon-brass-elevator	황동 승강기
+source.section.chrome-canyon-hot-wax-bend	뜨거운 밀랍 굽잇길
+source.section.chrome-canyon-boogie-boiler	부기 보일러
+source.section.chrome-canyon-gold-rush-express	골드러시 특급
+source.phase.chrome-canyon-double-shift	연속 근무
+source.midBossTitle.chrome-canyon	철로 파수꾼
+source.section.electric-city-penthouse-funk	펜트하우스 펑크
+source.section.electric-city-neon-fire-escape	네온 비상계단
+source.section.electric-city-radio-freefall	전파를 타고 낙하
+source.section.electric-city-electric-slide	일렉트릭 슬라이드
+source.section.electric-city-midnight-line	한밤의 노선
+source.phase.electric-city-grid-overload	전력망 과부하
+source.midBossTitle.electric-city	스위치 마스터
+source.section.haunted-drive-in-gate	절찬 상영 중
+source.section.haunted-drive-in-snacks	매점
+source.section.haunted-drive-in-ushers	빛을 따라가라
+source.section.haunted-drive-in-saucers	침공이다!
+source.section.haunted-drive-in-projector	유령 영사기
+source.section.haunted-drive-in-cruise	죽음의 커브
+source.section.haunted-drive-in-double	두 편 연속 상영
+source.section.haunted-drive-in-reverse	필름 교체!
+source.section.haunted-drive-in-claw	스크린에서 온 괴물
+source.section.haunted-drive-in-monster	필름 괴물
+source.phase.haunted-drive-in-final-reel	마지막 필름
+source.section.inside-the-prism-kaleidoscope	만화경
+source.section.inside-the-prism-mirrorball-stair	미러볼 계단
+source.section.inside-the-prism-double-exposure	이중 노출
+source.section.inside-the-prism-ultraviolet-dive	자외선 급강하
+source.section.inside-the-prism-last-dance	마지막 춤
+source.phase.inside-the-prism-full-spectrum	전체 스펙트럼
+source.midBossTitle.inside-the-prism	코로나
+source.bossTitle.inside-the-prism	텅 빈 태양
+source.midBossTitle.midnight-garden	태양 꽃봉오리
+source.phase.midnight-garden-high-pollen	꽃가루 폭증
+source.section.pinball-paradise-insert	동전을 넣으세요
+source.section.pinball-paradise-bumpers	범퍼 골목
+source.section.pinball-paradise-flippers	플리퍼 열풍
+source.section.pinball-paradise-crown	범퍼 왕
+source.section.pinball-paradise-tilt	기울기 경고!
+source.section.pinball-paradise-multiball	멀티볼!
+source.section.pinball-paradise-million	백만 달러 레인
+source.section.pinball-paradise-jackpot	행운의 7
+source.phase.pinball-paradise-jackpot	잭팟
+source.section.saturn-disco-stardust	별가루 셔플
+source.section.saturn-disco-slingshot	달의 새총
+source.section.saturn-disco-binary	쌍성 부기
+source.section.saturn-disco-meteor	유성 더비
+source.section.saturn-disco-skate	로켓 스케이트
+source.section.saturn-disco-cassini	카시니 간극
+source.section.saturn-disco-switch	급커브
+source.section.saturn-disco-rings	얼음 고리
+source.section.saturn-disco-eclipse	개기 일식
+source.section.saturn-disco-saturn	떠오르는 토성
+source.phase.saturn-disco-meteor-shower	유성우
+source.section.sky-ocean-pearl-dive	진주를 찾아 잠수
+source.section.sky-ocean-foam-fanfare	물거품 팡파르
+source.section.sky-ocean-blue-vinyl-whirlpool	푸른 레코드의 소용돌이
+source.section.sky-ocean-jellyfish-jive	해파리 자이브
+source.section.sky-ocean-breakwater-boogie	방파제 부기
+source.phase.sky-ocean-ink-tide	먹물 파도
+source.bossTitle.sky-ocean	잉크 부인
+source.section.sun-factory-day-shift	주간 근무
+source.section.sun-factory-stamping-line	프레스 공정
+source.section.sun-factory-liquid-gold	액체 황금
+source.section.sun-factory-furnace-hall	용광로 홀
+source.section.sun-factory-kiln-imp	가마 도깨비
+source.section.sun-factory-conveyor-dive	컨베이어 급강하
+source.section.sun-factory-counterweight	균형추
+source.section.sun-factory-hot-rollers	불타는 롤러
+source.section.sun-factory-solar-maximum	태양 활동 극대기
+source.section.sun-factory-lady-sol	레이디 솔
+source.phase.sun-factory-stoke-the-forge	용광로에 불을 지펴라
+source.phase.sun-factory-solar-maximum	태양 활동 극대기
+source.phase.finale	마지막 악장

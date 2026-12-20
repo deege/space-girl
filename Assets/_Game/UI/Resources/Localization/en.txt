@@ -131,7 +131,7 @@ notice.extend	EXTRA HEART
 results.oneCredit	1CC • ONE-CREDIT CLEAR
 hud.graze	GRAZE +{0}
 notice.record	VINYL  +{0}
-notice.album	PERFECT ALBUM  +10,000
+notice.album	PERFECT ALBUM  +{0}
 hud.hearts	HEARTS
 hud.power	POWER
 hud.kittens	KITTENS
@@ -152,6 +152,9 @@ notice.failed	SCREENSHOT FAILED
 
 settings.options	OPTIONS
 settings.choose	[submit] Choose what to adjust.
+settings.language	Language
+settings.system	System default
+settings.native	English
 settings.keyboard	Keyboard
 settings.controller	Controller
 settings.audio	Audio
@@ -266,3 +269,87 @@ source.section.iris	The Blind Iris
 source.section.heart	Heart of the Prism
 source.phase.hollow-sun	Hollow Sun • broken corona
 source.phase.open	Solar Bloom opens
+
+source.section.balloon-race-start	The Starting Line
+source.section.balloon-race-circus	The Flying Circus
+source.section.balloon-race-clouds	Above the Clouds
+source.section.balloon-race-storm	Storm Front
+source.section.balloon-race-finish	The Finish Line
+source.phase.balloon-race-second-wind	Second wind
+source.phase.balloon-race-headwind	Headwind
+source.midBossTitle.balloon-race	Gale Guppy
+source.bossTitle.balloon-race	Baron Bellows
+source.section.chrome-canyon-brass-elevator	Brass Elevator
+source.section.chrome-canyon-hot-wax-bend	Hot Wax Bend
+source.section.chrome-canyon-boogie-boiler	Boogie Boiler
+source.section.chrome-canyon-gold-rush-express	Gold Rush Express
+source.phase.chrome-canyon-double-shift	Double shift
+source.midBossTitle.chrome-canyon	Rail Warden
+source.section.electric-city-penthouse-funk	Penthouse Funk
+source.section.electric-city-neon-fire-escape	Neon Fire Escape
+source.section.electric-city-radio-freefall	Radio Freefall
+source.section.electric-city-electric-slide	Electric Slide
+source.section.electric-city-midnight-line	Midnight Line
+source.phase.electric-city-grid-overload	Grid overload
+source.midBossTitle.electric-city	Switchmaster
+source.section.haunted-drive-in-gate	Now Showing
+source.section.haunted-drive-in-snacks	Snack Bar
+source.section.haunted-drive-in-ushers	Follow the Light
+source.section.haunted-drive-in-saucers	Invasion!
+source.section.haunted-drive-in-projector	Spectral Projector
+source.section.haunted-drive-in-cruise	Dead Man’s Curve
+source.section.haunted-drive-in-double	Double Feature
+source.section.haunted-drive-in-reverse	Change Reels!
+source.section.haunted-drive-in-claw	It Came from the Screen
+source.section.haunted-drive-in-monster	Reel Monster
+source.phase.haunted-drive-in-final-reel	Final reel
+source.section.inside-the-prism-kaleidoscope	Kaleidoscope
+source.section.inside-the-prism-mirrorball-stair	Mirrorball Stair
+source.section.inside-the-prism-double-exposure	Double Exposure
+source.section.inside-the-prism-ultraviolet-dive	Ultraviolet Dive
+source.section.inside-the-prism-last-dance	Last Dance
+source.phase.inside-the-prism-full-spectrum	Full spectrum
+source.midBossTitle.inside-the-prism	Corona
+source.bossTitle.inside-the-prism	The Hollow Sun
+source.midBossTitle.midnight-garden	Sunbud
+source.phase.midnight-garden-high-pollen	High pollen
+source.section.pinball-paradise-insert	Insert Coin
+source.section.pinball-paradise-bumpers	Bumper Alley
+source.section.pinball-paradise-flippers	Flipper Fever
+source.section.pinball-paradise-crown	King Bumper
+source.section.pinball-paradise-tilt	TILT!
+source.section.pinball-paradise-multiball	MULTIBALL!
+source.section.pinball-paradise-million	Million Dollar Lane
+source.section.pinball-paradise-jackpot	Lucky Sevens
+source.phase.pinball-paradise-jackpot	Jackpot
+source.section.saturn-disco-stardust	Stardust Shuffle
+source.section.saturn-disco-slingshot	Lunar Slingshot
+source.section.saturn-disco-binary	Binary Boogie
+source.section.saturn-disco-meteor	Meteor Derby
+source.section.saturn-disco-skate	Rocket Skate
+source.section.saturn-disco-cassini	Cassini Division
+source.section.saturn-disco-switch	Switchback
+source.section.saturn-disco-rings	Ice Rings
+source.section.saturn-disco-eclipse	Total Eclipse
+source.section.saturn-disco-saturn	Saturn Ascendant
+source.phase.saturn-disco-meteor-shower	Meteor shower
+source.section.sky-ocean-pearl-dive	Pearl Dive
+source.section.sky-ocean-foam-fanfare	Foam Fanfare
+source.section.sky-ocean-blue-vinyl-whirlpool	Blue Vinyl Whirlpool
+source.section.sky-ocean-jellyfish-jive	Jellyfish Jive
+source.section.sky-ocean-breakwater-boogie	Breakwater Boogie
+source.phase.sky-ocean-ink-tide	Ink tide
+source.bossTitle.sky-ocean	Madame Inkwell
+source.section.sun-factory-day-shift	Day Shift
+source.section.sun-factory-stamping-line	Stamping Line
+source.section.sun-factory-liquid-gold	Liquid Gold
+source.section.sun-factory-furnace-hall	Furnace Hall
+source.section.sun-factory-kiln-imp	Kiln Imp
+source.section.sun-factory-conveyor-dive	Conveyor Dive
+source.section.sun-factory-counterweight	Counterweight
+source.section.sun-factory-hot-rollers	Hot Rollers
+source.section.sun-factory-solar-maximum	Solar Maximum
+source.section.sun-factory-lady-sol	Lady Sol
+source.phase.sun-factory-stoke-the-forge	Stoke the forge
+source.phase.sun-factory-solar-maximum	Solar maximum
+source.phase.finale	Final movement

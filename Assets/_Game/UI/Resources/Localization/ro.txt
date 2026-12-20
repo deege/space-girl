@@ -1,0 +1,355 @@
+menu.title	Ultraviolet Chrome
+menu.brand	Ultraviolet Chrome
+menu.campaign	Campanie
+record.difficulty	Dificultate {0}
+menu.records	Recorduri
+records.failed	Recorduri locale indisponibile
+records.ranked	Clasament 1CC
+records.best	Recorduri pe nivel
+records.awards	Realizări
+records.next	Dificultatea următoare
+records.empty	Termină campania dintr-o singură încercare pentru a intra în clasament.
+records.locked	Blocat
+records.earned	Obținut
+award.first-light	Prima rază — termină Grădina de la miezul nopții
+award.high-tide	Flux — termină Cerul e un ocean
+award.campaign-clear	Bis — termină campania
+award.one-credit	1CC — termină jocul din prima
+award.perfect-album	Album complet — termină un nivel cu cinci discuri
+challenge.attack	Goana după puncte
+challenge.revue	Parada boșilor
+revue.select	Alege fața discului
+revue.a	Fața A
+revue.b	Fața B
+revue.range	{0}  /  {1}
+records.category	{0}  /  {1}
+challenge.rush	Maratonul boșilor
+challenge.locked	Termină campania ca să deblochezi maratonul boșilor.
+challenge.start	Începe
+challenge.restart	Ia-o de la capăt
+challenge.empty	Niciun scor încă
+challenge.kit	O încercare · Trei inimi · Putere 1 · Fără prismă
+challenge.hud	{0} · {1} · {2}
+menu.arcade	Arcade
+menu.tutorial	Școala de zbor
+lesson.1	[Move] Controlează zborul. Doar semnul de pe piept e vulnerabil.
+lesson.2	[Fire] Trage înainte. Ține apăsat pentru foc continuu.
+lesson.3	[Ground Bomb] Lansează o bombă spre țintele de sub tine.
+lesson.4	[Fire] Trage în prisma verde ca să-i schimbi culoarea.
+lesson.5	[Move] Atinge prisma ca să-i preiei încărcătura.
+lesson.6	[Prism Release] Folosește erupția solară ca să elimini proiectilele.
+lesson.7	[Move] Stai pe loc. Lasă proiectilul să treacă razant pe lângă semn.
+lesson.8	[Move] Prinde discul de aur. Cu cinci discuri completezi albumul.
+lesson.9	Doborârile, eschivele la limită și discurile cresc ritmul. O lovitură îl întrerupe.
+lesson.skip	[Pause] Sari peste
+menu.select	[submit] Alege
+menu.demo	Demo • {0}
+menu.continue	Continuă
+menu.resumeStage	Continuă  •  {0}
+menu.play	Joacă
+menu.practice	Antrenament
+menu.settings	Setări
+menu.quit	Ieșire
+menu.back	Înapoi
+menu.main	Meniu principal
+menu.cancel	Anulează
+menu.paused	Pauză
+touch.fire	Foc
+touch.bomb	Bombă
+touch.prism	Prismă
+menu.resume	Reia
+menu.retry	Reîncearcă
+menu.controls	[Move] Mișcare   [Fire] Foc   [Ground Bomb] Bombă la sol   [Prism Release] Prismă   [Pause] Pauză   [submit] Alege
+
+practice.select	Alegere nivel
+practice.locked	Joacă nivelul în campanie ca să-l deblochezi aici.
+practice.title	Alege un nivel
+practice.move	Mișcare
+practice.choose	Alege
+practice.difficulty	Antrenament / Dificultate
+practice.empty	Prismă descărcată
+practice.kit	La start • Inimi {0} • Putere {1} • {2} • Fără pisoi\nDificultatea schimbă frecvența atacurilor inamice.
+practice.Easy	Ușor
+practice.Normal	Normal
+practice.Hard	Greu
+practice.clear	Antrenament reușit · {0}
+practice.ended	Final de antrenament · {0}
+practice.loadFailed	Nu s-au putut încărca nivelurile de antrenament salvate.
+practice.saveFailed	Nu s-a putut salva accesul la noul nivel de antrenament.
+
+record.title	Alege eroina
+record.back	Înapoi
+record.play	Joacă cu {0}
+record.GlamRock	Glam Rock
+record.DiscoQueen	Regina disco
+record.SpaceRacer	Pilota stelară
+abilities.GlamRock	Raze solare • Glob de foc exploziv • Zbor echilibrat
+abilities.DiscoQueen	Foc în evantai • Discuri cu ricoșeu • Zbor lent
+abilities.SpaceRacer	Rafale rapide • Descărcare în jos • Zbor rapid
+
+results.victory	Victorie
+results.defeat	Înfrângere
+results.viewStats	Vezi statistici
+results.next	Nivelul următor
+results.practice	Antrenamente
+results.retry	Repetă nivelul
+results.quit	Ieși din joc
+results.level	Acest nivel
+results.total	Total campanie
+results.stats	Statistici
+results.score	Scor
+results.time	Durata zborului
+results.defeats	Inamici învinși
+results.hits	Lovituri primite
+results.rescues	Salvări
+results.fireAccuracy	Precizia tragerii
+results.bombAccuracy	Precizia bombelor
+results.power	Putere {0}/3
+results.hearts	Inimi {0}/3
+results.kittens	Pisoi {0}
+results.charge	{0} ×{1}
+results.grazes	Eschive {0}
+results.records	Discuri {0}/{1}
+results.legacy	Pentru nivelurile anterioare s-a salvat doar scorul.
+results.noAccuracy	Precizia armelor nu s-a înregistrat în nivelurile anterioare.
+results.destination	Urmează {0}
+results.complete	Campanie terminată
+results.clear	Nivel terminat
+results.ended	Sfârșitul rundei
+save.incompatible	Punct de control incompatibil. „Joacă” începe o campanie nouă.
+save.unreadable	Punct de control ilizibil. „Joacă” începe o campanie nouă.
+save.saved	Punct de control salvat • Alege „Continuă” ca să revii aici.
+save.firstLight	Ai deblocat „Prima rază”
+save.failed	Campania nu s-a salvat. Poți trece mai departe până ieși din joc.
+save.clearFailed	Nu s-a putut salva victoria sau șterge punctul de control.
+
+hud.level	Nivelul {0} · {1}
+hud.practice	Antrenament · {0} · {1}
+hud.score	Scor
+hud.groove	Ritm ×{0}
+notice.extend	Inimă în plus
+results.oneCredit	1CC • Din prima încercare
+hud.graze	Eschivă +{0}
+notice.record	Disc de vinil +{0}
+notice.album	Album complet +{0}
+hud.hearts	Inimi
+hud.power	Putere
+hud.kittens	Pisoi
+hud.prism	Prismă
+hud.charges	{0} niv. {1}
+notice.spectrum	Ruptură spectrală +{0}
+notice.power	Putere sporită • Rang {0}
+notice.charge	{0} niv. {1}
+notice.maxPower	Putere maximă!
+notice.fullCharge	Încărcare completă!
+notice.cycle	Prismă • {0}
+notice.match	Potrivire! +{0}
+notice.release	Activare • {0}
+notice.rescue	Pisoi salvat
+notice.rescueBonus	Pisoi salvat +{0}
+notice.saved	Captură salvată
+notice.failed	Captură eșuată
+
+settings.options	Opțiuni
+settings.choose	[submit] Alege ce vrei să reglezi.
+settings.language	Limbă
+settings.system	Limba sistemului
+settings.native	Română
+settings.keyboard	Tastatură
+settings.controller	Controler
+settings.audio	Sunet
+settings.display	Afișaj
+settings.flashes	Mai puține sclipiri · {0}
+settings.shake	Tremurul ecranului · {0}
+settings.on	Da
+settings.off	Nu
+settings.scale	Mărime HUD
+settings.displayHelp	[horizontal] Mărime HUD   [submit] Comută
+settings.audioHelp	[vertical] Canal   [horizontal] Volum
+settings.master	Volum general
+settings.music	Muzică
+settings.effects	Efecte sonore
+settings.movement	Mișcare
+settings.restore	Setări implicite
+settings.controls	Comenzi de joc
+settings.rebind	[submit] Schimbă o comandă
+settings.stick	Mișcă [stick] sau apasă [dpad]    [padCancel] Anulează  •  Ai 10 secunde
+settings.padPrompt	Apasă un buton de pe controler.    [padCancel] Anulează  •  Ai 10 secunde
+settings.keyPrompt	Apasă o tastă.    [keyCancel] Anulează  •  Ai 10 secunde
+settings.listening	Se așteaptă…
+settings.unchanged	Comandă neschimbată.
+settings.conflict	Comandă ocupată
+settings.swapTitle	Inversezi comenzile?
+settings.swapHelp	{0} este deja folosit pentru „{1}”. Îl schimbi cu {2}?
+settings.swap	Inversează
+settings.keep	Comenzile nu s-au schimbat.
+settings.resetTitle	Revii la setările inițiale?
+settings.resetHelp	[submit] Confirmă • Restabilești comenzile implicite ale dispozitivului?
+
+source.controls.load	Comenzile nu s-au încărcat. Se folosesc cele implicite.
+source.controls.saved	Comenzi salvate.
+source.controls.failed	Salvare eșuată. S-a revenit la comenzile anterioare.
+source.audio.load	Volumul nu s-a încărcat. Se folosesc valorile implicite.
+source.audio.failed	Volumul nu s-a salvat. Modificarea e valabilă până ieși.
+source.display.load	Afișajul nu s-a încărcat. Se folosesc setările implicite.
+source.display.failed	Afișajul nu s-a salvat. Modificarea e valabilă până ieși.
+source.binding.move	Mișcare
+source.binding.moveAlt	Mișcare (alt.)
+source.binding.fire	Foc
+source.binding.fireAlt	Foc (alt.)
+source.binding.bomb	Bombă la sol
+source.binding.release	Activează prisma
+source.binding.pause	Pauză
+source.binding.capture	Captură de ecran
+source.binding.up	Sus
+source.binding.down	Jos
+source.binding.left	Stânga
+source.binding.right	Dreapta
+source.binding.upAlt	Sus (alt.)
+source.binding.downAlt	Jos (alt.)
+source.binding.leftAlt	Stânga (alt.)
+source.binding.rightAlt	Dreapta (alt.)
+
+source.effect.power	Putere
+source.effect.sunburst	Erupție solară
+source.effect.groundwave	Undă la sol
+source.effect.starLance	Lance stelară
+source.effect.spectrum	Ruptură spectrală
+source.effect.mirrors	Oglinzi
+source.effect.bass	Lovitură de bas
+source.effect.chain	Fulger în lanț
+source.effect.party	Petrecere stelară
+source.effect.slipstream	Curent de aer
+source.effect.pileDriver	Berbec
+source.effect.laser	Rază laser
+source.effect.timeWarp	Distorsiune temporală
+
+source.stage.midnight-garden	Grădina de la miezul nopții
+source.boss.midnight-garden	Floarea solară
+source.section.seedbeds	Răsadnițe în aer liber
+source.section.planters	Jardiniere plutitoare
+source.section.canopy	Sub coroane
+source.section.fissure	Spre fisură
+source.section.clearing	Poiana Florii solare
+source.phase.solar-bloom	Floarea solară · Eclipsă
+
+source.stage.chrome-canyon	Canionul de crom
+source.stage.balloon-race	Marea cursă de baloane
+source.boss.chrome-canyon	Paznicul triajului
+source.section.cut	Tăietura de crom
+source.section.viaduct	Viaductul de cupru
+source.section.foundry	Turnătoria din curbă
+source.section.switchyard	Triajul
+source.phase.switchyard-warden	Tunurile electromagnetice ale paznicului sunt gata
+
+source.stage.sky-ocean	Cerul e un ocean
+source.boss.sky-ocean	Pisica de mare, straja fluxului
+source.section.shoal	Bancul violet
+source.section.reef	Reciful în derivă
+source.section.tide	Linia fluxului
+source.phase.tidekeeper	Paznicul fluxului • Apele cresc
+
+source.stage.electric-city	Orașul electric
+source.stage.pinball-paradise	Paradisul fliperelor
+source.stage.haunted-drive-in	Cinematograful auto bântuit
+source.stage.saturn-disco	Disco pe role pe Saturn
+source.stage.sun-factory	Fabrica de sori
+source.boss.electric-city	Dirijorul rețelei
+source.section.tram	Ultimul tramvai spre casă
+source.section.arcade	Sala de jocuri în beznă
+source.section.exchange	Stația de relee
+source.section.grid	Rețeaua sub tensiune
+source.phase.grid-conductor	Dirijorul • Ambele bobine sub tensiune
+
+source.stage.inside-the-prism	În prismă
+source.boss.inside-the-prism	Soarele pustiu
+source.section.threshold	Poarta fațetată
+source.section.gallery	Galeria oglinzilor
+source.section.iris	Irisul orb
+source.section.heart	Inima prismei
+source.phase.hollow-sun	Soarele pustiu • Coroana spartă
+source.phase.open	Floarea solară se deschide
+
+source.section.balloon-race-start	Linia de start
+source.section.balloon-race-circus	Circul zburător
+source.section.balloon-race-clouds	Deasupra norilor
+source.section.balloon-race-storm	Front de furtună
+source.section.balloon-race-finish	Linia de sosire
+source.phase.balloon-race-second-wind	Forțe proaspete
+source.phase.balloon-race-headwind	Vânt din față
+source.midBossTitle.balloon-race	Guppy Vijelie
+source.bossTitle.balloon-race	Baronul Foale
+source.section.chrome-canyon-brass-elevator	Liftul de alamă
+source.section.chrome-canyon-hot-wax-bend	Curba de ceară fierbinte
+source.section.chrome-canyon-boogie-boiler	Cazanul boogie
+source.section.chrome-canyon-gold-rush-express	Expresul Febra aurului
+source.phase.chrome-canyon-double-shift	Tură dublă
+source.midBossTitle.chrome-canyon	Paznicul șinelor
+source.section.electric-city-penthouse-funk	Funk la ultimul etaj
+source.section.electric-city-neon-fire-escape	Scara de incendiu cu neon
+source.section.electric-city-radio-freefall	Radio în cădere liberă
+source.section.electric-city-electric-slide	Dans electric
+source.section.electric-city-midnight-line	Linia de la miezul nopții
+source.phase.electric-city-grid-overload	Rețea supraîncărcată
+source.midBossTitle.electric-city	Maestrul comutatoarelor
+source.section.haunted-drive-in-gate	Acum pe ecrane
+source.section.haunted-drive-in-snacks	Bufet
+source.section.haunted-drive-in-ushers	Urmează lumina
+source.section.haunted-drive-in-saucers	Invazie!
+source.section.haunted-drive-in-projector	Proiectorul fantomă
+source.section.haunted-drive-in-cruise	Curba morții
+source.section.haunted-drive-in-double	Două filme la rând
+source.section.haunted-drive-in-reverse	Schimbă rolele!
+source.section.haunted-drive-in-claw	A ieșit din ecran
+source.section.haunted-drive-in-monster	Monstrul de pe peliculă
+source.phase.haunted-drive-in-final-reel	Ultima rolă
+source.section.inside-the-prism-kaleidoscope	Caleidoscop
+source.section.inside-the-prism-mirrorball-stair	Scara spre globul disco
+source.section.inside-the-prism-double-exposure	Expunere dublă
+source.section.inside-the-prism-ultraviolet-dive	Picaj în ultraviolet
+source.section.inside-the-prism-last-dance	Ultimul dans
+source.phase.inside-the-prism-full-spectrum	Spectru complet
+source.midBossTitle.inside-the-prism	Coroana solară
+source.bossTitle.inside-the-prism	Soarele pustiu
+source.midBossTitle.midnight-garden	Boboc solar
+source.phase.midnight-garden-high-pollen	Nor de polen
+source.section.pinball-paradise-insert	Introdu o monedă
+source.section.pinball-paradise-bumpers	Aleea ricoșeurilor
+source.section.pinball-paradise-flippers	Febra fliperelor
+source.section.pinball-paradise-crown	Regele ricoșeurilor
+source.section.pinball-paradise-tilt	TILT!
+source.section.pinball-paradise-multiball	BILE MULTIPLE!
+source.section.pinball-paradise-million	Pista de un milion
+source.section.pinball-paradise-jackpot	Șeptari norocoși
+source.phase.pinball-paradise-jackpot	Marele premiu
+source.section.saturn-disco-stardust	Dans în praf de stele
+source.section.saturn-disco-slingshot	Praștia lunară
+source.section.saturn-disco-binary	Boogie binar
+source.section.saturn-disco-meteor	Derbiul meteorilor
+source.section.saturn-disco-skate	Patine cu reacție
+source.section.saturn-disco-cassini	Diviziunea Cassini
+source.section.saturn-disco-switch	Ac de păr
+source.section.saturn-disco-rings	Inele de gheață
+source.section.saturn-disco-eclipse	Eclipsă totală
+source.section.saturn-disco-saturn	Ascensiunea lui Saturn
+source.phase.saturn-disco-meteor-shower	Ploaie de meteori
+source.section.sky-ocean-pearl-dive	Scufundări după perle
+source.section.sky-ocean-foam-fanfare	Fanfară de spumă
+source.section.sky-ocean-blue-vinyl-whirlpool	Vârtej de vinil albastru
+source.section.sky-ocean-jellyfish-jive	Dansul meduzelor
+source.section.sky-ocean-breakwater-boogie	Boogie pe dig
+source.phase.sky-ocean-ink-tide	Flux de cerneală
+source.bossTitle.sky-ocean	Doamna Călimară
+source.section.sun-factory-day-shift	Tura de zi
+source.section.sun-factory-stamping-line	Linia de ștanțare
+source.section.sun-factory-liquid-gold	Aur lichid
+source.section.sun-factory-furnace-hall	Sala cuptoarelor
+source.section.sun-factory-kiln-imp	Drăcușorul din cuptor
+source.section.sun-factory-conveyor-dive	Picaj spre bandă
+source.section.sun-factory-counterweight	Contragreutate
+source.section.sun-factory-hot-rollers	Role încinse
+source.section.sun-factory-solar-maximum	Maxim solar
+source.section.sun-factory-lady-sol	Lady Sol
+source.phase.sun-factory-stoke-the-forge	Încinge forja
+source.phase.sun-factory-solar-maximum	Maxim solar
+source.phase.finale	Mișcarea finală

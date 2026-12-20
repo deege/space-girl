@@ -1,0 +1,355 @@
+menu.title	Ultraviolet Chrome
+menu.brand	Ultraviolet Chrome
+menu.campaign	Кампанія
+record.difficulty	Складність {0}
+menu.records	Рекорди
+records.failed	Місцеві рекорди недоступні
+records.ranked	Рекорди 1CC
+records.best	Рекорди рівнів
+records.awards	Досягнення
+records.next	Наступна складність
+records.empty	Щоб потрапити до рейтингу, пройди кампанію без повторних спроб.
+records.locked	Закрито
+records.earned	Здобуто
+award.first-light	Перший промінь — пройди «Опівнічний сад»
+award.high-tide	Приплив — пройди «Небо — океан»
+award.campaign-clear	На біс — заверши кампанію
+award.one-credit	1CC — пройди гру з першої спроби
+award.perfect-album	Повний альбом — заверши рівень із п’ятьма платівками
+challenge.attack	Гонитва за очками
+challenge.revue	Парад босів
+revue.select	Вибери бік
+revue.a	Бік А
+revue.b	Бік Б
+revue.range	{0}  /  {1}
+records.category	{0}  /  {1}
+challenge.rush	Марафон босів
+challenge.locked	Заверши кампанію, щоб відкрити марафон босів.
+challenge.start	Почати
+challenge.restart	Почати заново
+challenge.empty	Рекордів ще немає
+challenge.kit	Одна спроба · Три серця · Потужність 1 · Без призми
+challenge.hud	{0} · {1} · {2}
+menu.arcade	Аркада
+menu.tutorial	Школа пілотів
+lesson.1	[Move] Керуй польотом. Вразлива лише мітка на грудях.
+lesson.2	[Fire] Стріляй уперед. Утримуй для безперервного вогню.
+lesson.3	[Ground Bomb] Скинь бомбу на цілі внизу.
+lesson.4	[Fire] Вистріли в зелену призму, щоб змінити її колір.
+lesson.5	[Move] Торкнися призми, щоб отримати заряд.
+lesson.6	[Prism Release] Застосуй сонячний спалах, щоб прибрати кулі.
+lesson.7	[Move] Не рухайся. Нехай куля пролетить упритул до мітки.
+lesson.8	[Move] Лови золоту платівку. П’ять платівок — повний альбом.
+lesson.9	Збиті вороги, ухилення впритул і платівки задають ритм. Удар збиває його.
+lesson.skip	[Pause] Пропустити
+menu.select	[submit] Вибір
+menu.demo	Демо • {0}
+menu.continue	Продовжити
+menu.resumeStage	Продовжити  •  {0}
+menu.play	Грати
+menu.practice	Тренування
+menu.settings	Налаштування
+menu.quit	Вийти
+menu.back	Назад
+menu.main	Головне меню
+menu.cancel	Скасувати
+menu.paused	Пауза
+touch.fire	Вогонь
+touch.bomb	Бомба
+touch.prism	Призма
+menu.resume	Продовжити
+menu.retry	Ще раз
+menu.controls	[Move] Рух   [Fire] Вогонь   [Ground Bomb] Бомба вниз   [Prism Release] Призма   [Pause] Пауза   [submit] Вибір
+
+practice.select	Вибір рівня
+practice.locked	Почни рівень у кампанії, щоб відкрити його тут.
+practice.title	Вибери рівень
+practice.move	Рух
+practice.choose	Вибір
+practice.difficulty	Тренування / Складність
+practice.empty	Призма без заряду
+practice.kit	На старті • Серця {0} • Потужність {1} • {2} • Без кошенят\nВід складності залежить частота пострілів ворогів.
+practice.Easy	Легко
+practice.Normal	Звичайно
+practice.Hard	Важко
+practice.clear	Тренування пройдено · {0}
+practice.ended	Тренування завершено · {0}
+practice.loadFailed	Не вдалося завантажити відкриті рівні тренування.
+practice.saveFailed	Не вдалося зберегти доступ до нового рівня тренування.
+
+record.title	Вибери героїню
+record.back	Назад
+record.play	У бій • {0}
+record.GlamRock	Глем-рок
+record.DiscoQueen	Королева диско
+record.SpaceRacer	Космічна гонщиця
+abilities.GlamRock	Сонячні заряди • Вибухова куля • Середня швидкість
+abilities.DiscoQueen	Віяло куль • Диски з відскоком • Повільний політ
+abilities.SpaceRacer	Часті черги • Розряд униз • Швидкий політ
+
+results.victory	Перемога
+results.defeat	Поразка
+results.viewStats	Статистика
+results.next	Далі
+results.practice	Тренування
+results.retry	Повторити рівень
+results.quit	Вийти з гри
+results.level	За рівень
+results.total	За кампанію
+results.stats	Статистика
+results.score	Очки
+results.time	Час польоту
+results.defeats	Знищено ворогів
+results.hits	Зазнано ударів
+results.rescues	Врятовано
+results.fireAccuracy	Влучність стрільби
+results.bombAccuracy	Влучність бомб
+results.power	Потужність {0}/3
+results.hearts	Серця {0}/3
+results.kittens	Кошенята {0}
+results.charge	{0} ×{1}
+results.grazes	Упритул {0}
+results.records	Платівки {0}/{1}
+results.legacy	Для попередніх рівнів збережено лише очки.
+results.noAccuracy	На попередніх рівнях влучність не враховано.
+results.destination	Далі {0}
+results.complete	Кампанію пройдено
+results.clear	Рівень пройдено
+results.ended	Гру завершено
+save.incompatible	Несумісна контрольна точка. «Грати» почне нову кампанію.
+save.unreadable	Не вдалося прочитати контрольну точку. «Грати» почне нову кампанію.
+save.saved	Гру збережено • Після запуску вибери «Продовжити».
+save.firstLight	Здобуто «Перший промінь»
+save.failed	Помилка збереження. До виходу з гри можна перейти далі.
+save.clearFailed	Не вдалося зберегти перемогу або видалити контрольну точку.
+
+hud.level	Рівень {0} · {1}
+hud.practice	Тренування · {0} · {1}
+hud.score	Очки
+hud.groove	Ритм ×{0}
+notice.extend	Додаткове серце
+results.oneCredit	1CC • Без повторних спроб
+hud.graze	Упритул +{0}
+notice.record	Платівка +{0}
+notice.album	Повний альбом +{0}
+hud.hearts	Серця
+hud.power	Потужність
+hud.kittens	Кошенята
+hud.prism	Призма
+hud.charges	{0} рів. {1}
+notice.spectrum	Розрив спектра +{0}
+notice.power	Підсилення • Рівень {0}
+notice.charge	{0} рів. {1}
+notice.maxPower	Повна потужність!
+notice.fullCharge	Повний заряд!
+notice.cycle	Призма • {0}
+notice.match	Збіг! +{0}
+notice.release	Застосовано • {0}
+notice.rescue	Кошеня врятовано
+notice.rescueBonus	Кошеня врятовано +{0}
+notice.saved	Знімок збережено
+notice.failed	Не вдалося зробити знімок
+
+settings.options	Параметри
+settings.choose	[submit] Вибери розділ налаштувань.
+settings.language	Мова
+settings.system	Мова системи
+settings.native	Українська
+settings.keyboard	Клавіатура
+settings.controller	Геймпад
+settings.audio	Звук
+settings.display	Екран
+settings.flashes	Менше спалахів · {0}
+settings.shake	Тремтіння екрана · {0}
+settings.on	Увімк.
+settings.off	Вимк.
+settings.scale	Масштаб інтерфейсу
+settings.displayHelp	[horizontal] Масштаб   [submit] Перемкнути
+settings.audioHelp	[vertical] Канал   [horizontal] Гучність
+settings.master	Загальна гучність
+settings.music	Музика
+settings.effects	Звукові ефекти
+settings.movement	Рух
+settings.restore	Скинути налаштування
+settings.controls	Керування
+settings.rebind	[submit] Змінити призначення
+settings.stick	Нахили [stick] або натисни [dpad]    [padCancel] Скасувати  •  Очікування 10 с
+settings.padPrompt	Натисни кнопку геймпада.    [padCancel] Скасувати  •  Очікування 10 с
+settings.keyPrompt	Натисни клавішу.    [keyCancel] Скасувати  •  Очікування 10 с
+settings.listening	Очікування…
+settings.unchanged	Призначення не змінено.
+settings.conflict	Кнопка зайнята
+settings.swapTitle	Поміняти місцями?
+settings.swapHelp	{0} вже відповідає за «{1}». Поміняти з {2}?
+settings.swap	Поміняти
+settings.keep	Керування не змінено.
+settings.resetTitle	Скинути налаштування?
+settings.resetHelp	[submit] Підтвердити • Відновити типове керування для пристрою?
+
+source.controls.load	Не вдалося завантажити керування. Діють типові налаштування.
+source.controls.saved	Керування збережено.
+source.controls.failed	Помилка збереження. Відновлено попереднє керування.
+source.audio.load	Не вдалося завантажити гучність. Діють типові налаштування.
+source.audio.failed	Не вдалося зберегти гучність. Зміни діють до виходу.
+source.display.load	Не вдалося завантажити параметри екрана. Діють типові налаштування.
+source.display.failed	Не вдалося зберегти параметри екрана. Зміни діють до виходу.
+source.binding.move	Рух
+source.binding.moveAlt	Рух (дод.)
+source.binding.fire	Вогонь
+source.binding.fireAlt	Вогонь (дод.)
+source.binding.bomb	Бомба вниз
+source.binding.release	Задіяти призму
+source.binding.pause	Пауза
+source.binding.capture	Знімок екрана
+source.binding.up	Угору
+source.binding.down	Униз
+source.binding.left	Ліворуч
+source.binding.right	Праворуч
+source.binding.upAlt	Угору (дод.)
+source.binding.downAlt	Униз (дод.)
+source.binding.leftAlt	Ліворуч (дод.)
+source.binding.rightAlt	Праворуч (дод.)
+
+source.effect.power	Потужність
+source.effect.sunburst	Сонячний спалах
+source.effect.groundwave	Наземна хвиля
+source.effect.starLance	Зоряний спис
+source.effect.spectrum	Розрив спектра
+source.effect.mirrors	Дзеркала
+source.effect.bass	Басовий удар
+source.effect.chain	Ланцюговий спалах
+source.effect.party	Зоряна вечірка
+source.effect.slipstream	Повітряний потік
+source.effect.pileDriver	Таран
+source.effect.laser	Лазерний промінь
+source.effect.timeWarp	Викривлення часу
+
+source.stage.midnight-garden	Опівнічний сад
+source.boss.midnight-garden	Сонячна квітка
+source.section.seedbeds	Відкриті грядки
+source.section.planters	Летючі клумби
+source.section.canopy	Під кронами
+source.section.fissure	На підступах до розлому
+source.section.clearing	Галявина Сонячної квітки
+source.phase.solar-bloom	Сонячна квітка · Затемнення
+
+source.stage.chrome-canyon	Хромовий каньйон
+source.stage.balloon-race	Великі перегони на повітряних кулях
+source.boss.chrome-canyon	Вартовий станції
+source.section.cut	Хромовий розріз
+source.section.viaduct	Мідний віадук
+source.section.foundry	Ливарня на повороті
+source.section.switchyard	Сортувальна станція
+source.phase.switchyard-warden	Рейкові гармати Вартового готові
+
+source.stage.sky-ocean	Небо — океан
+source.boss.sky-ocean	Скат — вартовий припливів
+source.section.shoal	Лілова мілина
+source.section.reef	Мандрівний риф
+source.section.tide	Лінія припливу
+source.phase.tidekeeper	Вартовий • Приплив
+
+source.stage.electric-city	Електричне місто
+source.stage.pinball-paradise	Рай пінболу
+source.stage.haunted-drive-in	Автокіно з привидами
+source.stage.saturn-disco	Ролер-диско на Сатурні
+source.stage.sun-factory	Фабрика сонць
+source.boss.electric-city	Диригент мережі
+source.section.tram	Останній трамвай додому
+source.section.arcade	Зала автоматів у пітьмі
+source.section.exchange	Вузол реле
+source.section.grid	Мережа під напругою
+source.phase.grid-conductor	Диригент мережі • Обидві котушки під напругою
+
+source.stage.inside-the-prism	Усередині призми
+source.boss.inside-the-prism	Порожнисте сонце
+source.section.threshold	Грановані двері
+source.section.gallery	Дзеркальна галерея
+source.section.iris	Сліпа діафрагма
+source.section.heart	Серце призми
+source.phase.hollow-sun	Порожнисте сонце • Розколота корона
+source.phase.open	Сонячна квітка розкривається
+
+source.section.balloon-race-start	Лінія старту
+source.section.balloon-race-circus	Летючий цирк
+source.section.balloon-race-clouds	Над хмарами
+source.section.balloon-race-storm	Грозовий фронт
+source.section.balloon-race-finish	Лінія фінішу
+source.phase.balloon-race-second-wind	Друге дихання
+source.phase.balloon-race-headwind	Зустрічний вітер
+source.midBossTitle.balloon-race	Гупі-шквал
+source.bossTitle.balloon-race	Барон Вітродуй
+source.section.chrome-canyon-brass-elevator	Латунний ліфт
+source.section.chrome-canyon-hot-wax-bend	Віраж гарячого воску
+source.section.chrome-canyon-boogie-boiler	Бугі-котел
+source.section.chrome-canyon-gold-rush-express	Експрес «Золота лихоманка»
+source.phase.chrome-canyon-double-shift	Подвійна зміна
+source.midBossTitle.chrome-canyon	Вартовий колій
+source.section.electric-city-penthouse-funk	Фанк у пентхаусі
+source.section.electric-city-neon-fire-escape	Неонові пожежні сходи
+source.section.electric-city-radio-freefall	Радіо у вільному падінні
+source.section.electric-city-electric-slide	Електричний слайд
+source.section.electric-city-midnight-line	Опівнічна лінія
+source.phase.electric-city-grid-overload	Перевантаження мережі
+source.midBossTitle.electric-city	Володар вимикачів
+source.section.haunted-drive-in-gate	Сьогодні на екрані
+source.section.haunted-drive-in-snacks	Буфет
+source.section.haunted-drive-in-ushers	Іди на світло
+source.section.haunted-drive-in-saucers	Вторгнення!
+source.section.haunted-drive-in-projector	Примарний проєктор
+source.section.haunted-drive-in-cruise	Смертельний поворот
+source.section.haunted-drive-in-double	Два фільми поспіль
+source.section.haunted-drive-in-reverse	Зміна бобін!
+source.section.haunted-drive-in-claw	Воно зійшло з екрана
+source.section.haunted-drive-in-monster	Плівкове чудовисько
+source.phase.haunted-drive-in-final-reel	Остання бобіна
+source.section.inside-the-prism-kaleidoscope	Калейдоскоп
+source.section.inside-the-prism-mirrorball-stair	Сходи до диско-кулі
+source.section.inside-the-prism-double-exposure	Подвійна експозиція
+source.section.inside-the-prism-ultraviolet-dive	Піке в ультрафіолет
+source.section.inside-the-prism-last-dance	Останній танець
+source.phase.inside-the-prism-full-spectrum	Повний спектр
+source.midBossTitle.inside-the-prism	Корона
+source.bossTitle.inside-the-prism	Порожнисте сонце
+source.midBossTitle.midnight-garden	Сонячний пуп’янок
+source.phase.midnight-garden-high-pollen	Хмара пилку
+source.section.pinball-paradise-insert	Вкинь монету
+source.section.pinball-paradise-bumpers	Алея відбійників
+source.section.pinball-paradise-flippers	Пінбольна лихоманка
+source.section.pinball-paradise-crown	Король відбійників
+source.section.pinball-paradise-tilt	ТИЛЬТ!
+source.section.pinball-paradise-multiball	МУЛЬТИБОЛ!
+source.section.pinball-paradise-million	Доріжка на мільйон
+source.section.pinball-paradise-jackpot	Щасливі сімки
+source.phase.pinball-paradise-jackpot	Джекпот
+source.section.saturn-disco-stardust	Шафл у зоряному пилу
+source.section.saturn-disco-slingshot	Місячна праща
+source.section.saturn-disco-binary	Двійкове бугі
+source.section.saturn-disco-meteor	Метеорне дербі
+source.section.saturn-disco-skate	Реактивні ролики
+source.section.saturn-disco-cassini	Щілина Кассіні
+source.section.saturn-disco-switch	Крутий розворот
+source.section.saturn-disco-rings	Крижані кільця
+source.section.saturn-disco-eclipse	Повне затемнення
+source.section.saturn-disco-saturn	Схід Сатурна
+source.phase.saturn-disco-meteor-shower	Метеорний дощ
+source.section.sky-ocean-pearl-dive	На дно по перли
+source.section.sky-ocean-foam-fanfare	Фанфари піни
+source.section.sky-ocean-blue-vinyl-whirlpool	Вир синього вінілу
+source.section.sky-ocean-jellyfish-jive	Джайв медуз
+source.section.sky-ocean-breakwater-boogie	Бугі на хвилерізі
+source.phase.sky-ocean-ink-tide	Чорнильний приплив
+source.bossTitle.sky-ocean	Мадам Чорнильниця
+source.section.sun-factory-day-shift	Денна зміна
+source.section.sun-factory-stamping-line	Штампувальна лінія
+source.section.sun-factory-liquid-gold	Рідке золото
+source.section.sun-factory-furnace-hall	Зала печей
+source.section.sun-factory-kiln-imp	Пічний бісик
+source.section.sun-factory-conveyor-dive	Піке до конвеєра
+source.section.sun-factory-counterweight	Противага
+source.section.sun-factory-hot-rollers	Розпечені валки
+source.section.sun-factory-solar-maximum	Сонячний максимум
+source.section.sun-factory-lady-sol	Леді Соль
+source.phase.sun-factory-stoke-the-forge	Роздмухай горно
+source.phase.sun-factory-solar-maximum	Сонячний максимум
+source.phase.finale	Фінальна частина

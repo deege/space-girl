@@ -89,7 +89,7 @@ namespace SpaceGirl.Tests
                 var portrait = canvas.transform.Find("Frame/Menu overlay/Album results/Result portrait");
                 Assert.That(portrait.GetComponent<Image>().sprite.name, Is.EqualTo(heroine.ToString()));
                 Assert.That(Label("levelStats").cachedTextGenerator.lineCount, Is.EqualTo(8));
-                Assert.That(Label("campaignStats").text, Does.Contain("466/1607"));
+                Assert.That(Label("campaignStats").text, Does.Contain("466/1,607"));
                 Assert.That(Label("Loadout 4").text, Does.Contain("29"));
                 SaveFrame("Results-" + heroine);
                 yield return Tap(true, Key.None, GamepadButton.DpadRight);

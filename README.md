@@ -4,7 +4,7 @@ Working name for a horizontal arcade shooter. This checkout is the Unity Univers
 
 ## Supported languages
 
-Space Girl targets [30 interface languages](Docs/Localization.md). English is the source and fallback. The other 29 translations are pending.
+The game includes [30 interface languages](Docs/Localization.md). Settings → Language switches the interface and number formats immediately. System default follows the system UI language and region. Use `-sg-language fr-CA` to override them for one session. English is the source and fallback.
 
 ## Play the campaign
 

@@ -23,7 +23,7 @@ namespace SpaceGirl
         void Arcade(Action tutorial, Action back, CampaignClearLedger ledger, CampaignStage[] stages, Action attack, Action rush, Action pairs);
 
         /// <summary>Offers Continue first when a campaign checkpoint is available.</summary>
-        void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action quit, string demoStage, Action arcade);
+        void MainMenu(Action play, Action resume, Func<string> slotMessage, Action practice, Action quit, string demoStage, Action arcade);
 
         /// <summary>Offers an album for each reached stage before heroine and difficulty selection.</summary>
         void Practice(IReadOnlyList<CampaignStage> stages, Action<CampaignStage> preview,
@@ -82,7 +82,8 @@ namespace SpaceGirl
         private GameText text;
         private Font displayFont;
         private Shadow pinkInk, orangeInk;
-        private string bossName, midBossName, finaleName;
+        private string midBossName, finaleName;
+        private bool showingMidBoss;
         private int lastReserve = -1, lastGroove = -1;
         private int lastHealth = -1, lastPower = -1, lastScore = -1, lastKittens = -1, lastCharges = -1;
         private PrismKind? lastKind;
@@ -111,16 +112,11 @@ namespace SpaceGirl
             buttonWidth = firstChoice.GetComponent<LayoutElement>().preferredWidth;
         }
 
-        /// <summary>Applies the launch catalog to static labels and the reusable menu controls before first layout.</summary>
-        internal void SetText(GameText catalog)
+        /// <summary>Use each language's own typeface in the selector, independent of the active menu font.</summary>
+        private static Font LanguageFont(string locale, out Font custom, out string face)
         {
-            text = catalog;
-            hearts.text = text["hud.hearts"];
-            power.text = text["hud.power"];
-            kittens.text = text["hud.kittens"];
-            string locale = text.HasTranslations ? text.Locale : "en";
-            var custom = Resources.Load<Font>("Localization/Fonts/" + locale);
-            string face = locale switch
+            custom = Resources.Load<Font>("Localization/Fonts/" + locale);
+            face = locale switch
             {
                 "ja" => "NotoSansJP-Bold",
                 "ko" => "NotoSansKR-Bold",
@@ -130,7 +126,27 @@ namespace SpaceGirl
                 "th" => "Kanit-Bold",
                 _ => "Barlow-ExtraBold"
             };
-            var font = custom ? custom : Resources.Load<Font>("Type/" + face);
+            return custom ? custom : Resources.Load<Font>("Type/" + face);
+        }
+
+        /// <summary>Refresh menu fonts and invalidate controls built with the previous catalog.</summary>
+        internal void SetText(GameText catalog, bool automatic = false)
+        {
+            if (records) Destroy(records.gameObject);
+            records = null;
+            if (hudSlider) Destroy(hudSlider.gameObject);
+            hudSlider = null;
+            foreach (var slider in volumeSliders) Destroy(slider.gameObject);
+            volumeSliders.Clear();
+            followsSystem = automatic;
+            lastReserve = lastScore = -1;
+            text = catalog;
+            if (logo) logo.GetComponent<Image>().sprite = TitleArtwork();
+            hearts.text = text["hud.hearts"];
+            power.text = text["hud.power"];
+            kittens.text = text["hud.kittens"];
+            string locale = text.HasTranslations ? text.Locale : "en";
+            var font = LanguageFont(locale, out var custom, out var face);
             displayFont = !custom && face == "Barlow-ExtraBold" ? Resources.Load<Font>("Type/OleoScript-Bold") : null;
             if (font)
                 foreach (var label in GetComponentsInChildren<Text>(true))
@@ -140,8 +156,8 @@ namespace SpaceGirl
                     if (!custom) label.fontStyle &= ~FontStyle.Bold;
                 }
             if (!text.HasTranslations) return;
-            // The other menu choices are cloned from this one after the catalog is applied.
-            FitCaption(firstChoice.GetComponentInChildren<Text>(true));
+            if (buttons.Count == 0) FitCaption(firstChoice.GetComponentInChildren<Text>(true));
+            foreach (var button in buttons) FitCaption(button.GetComponentInChildren<Text>(true));
         }
 
         /// <summary>Lets a longer translation shrink within a fixed-height button or slider row.</summary>
@@ -228,7 +244,7 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void MainMenu(Action play, Action resume, string slotMessage, Action practice, Action quit, string demoStage, Action arcade)
+        public void MainMenu(Action play, Action resume, Func<string> slotMessage, Action practice, Action quit, string demoStage, Action arcade)
         {
             string help = demoStage == null ? text["menu.select"] : text.Format("menu.demo", text.FromSource(demoStage));
             var options = new List<(string, Action)>();
@@ -240,7 +256,7 @@ namespace SpaceGirl
                 MainMenu(play, resume, slotMessage, practice, quit, demoStage, arcade))));
             if (arcade != null) options.Add((text["menu.arcade"], arcade));
             if (ShowQuit && quit != null) options.Add((text["menu.quit"], quit));
-            Show(text["menu.campaign"], text["menu.title"], slotMessage == null ? help : slotMessage + "\n\n" + help,
+            Show(text["menu.campaign"], text["menu.title"], slotMessage == null ? help : slotMessage() + "\n\n" + help,
                 null, options, main: true);
             settingsButton = buttons[settingsIndex].gameObject;
         }
@@ -329,7 +345,7 @@ namespace SpaceGirl
             var notes = new List<string>();
             if (next != null) notes.Add(text.Format("results.destination", text.FromSource(destination)));
             if (saveMessage != null) notes.Add(saveMessage);
-            if (result.Level.RecordsCollected == GardenTuning.AlbumSize) notes.Add(text["notice.album"]);
+            if (result.Level.RecordsCollected == GardenTuning.AlbumSize) notes.Add(text.AlbumNotice);
             if (campaign && !kit.History.HasValue) notes.Add(text["results.legacy"]);
             else if (campaign && kit.History?.Accuracy == null) notes.Add(text["results.noAccuracy"]);
             string details = notes.Count == 0 ? text["menu.select"] : string.Join("    •    ", notes);
@@ -350,24 +366,25 @@ namespace SpaceGirl
         }
 
         /// <summary>Formats one comparison column. Older checkpoints have only a cumulative score.</summary>
-        private static string FormatStats(string heading, int points, FlightStats? counts)
+        private string FormatStats(string heading, int points, FlightStats? counts)
         {
-            string firstRows = $"{heading}\n<color=#FFD333>{points:N0}</color>";
+            string firstRows = $"{heading}\n<color=#FFD333>{text.Number(points)}</color>";
             if (counts is not FlightStats stats) return firstRows + "\n—\n—\n—\n—\n—\n—";
             long seconds = stats.Ticks / GardenTuning.Hz;
             string shots = stats.Accuracy is WeaponAccuracy accuracy
                 ? $"{FormatAccuracy(accuracy.fireHits, accuracy.fireFired)}\n{FormatAccuracy(accuracy.bombHits, accuracy.bombsFired)}"
                 : "—\n—";
-            return $"{firstRows}\n{seconds / 60}:{seconds % 60:00}\n{stats.EnemiesDefeated}\n{stats.HitsTaken}\n{stats.Rescues}\n{shots}";
+            return $"{firstRows}\n{seconds / 60}:{seconds % 60:00}\n{text.Number(stats.EnemiesDefeated)}\n{text.Number(stats.HitsTaken)}\n{text.Number(stats.Rescues)}\n{shots}";
         }
 
         /// <summary>Shows successful discharges over all discharges and leaves unused weapons blank.</summary>
-        private static string FormatAccuracy(long hits, long fired) => fired == 0 ? "—" : $"{hits}/{fired} ({hits / (double)fired:P0})";
+        private string FormatAccuracy(long hits, long fired) => fired == 0 ? "—" : $"{text.Number(hits)}/{text.Number(fired)} ({text.Percent(hits / (double)fired)})";
 
         /// <summary>Displays a menu, wires its choices and cancel action, and focuses the first button.</summary>
         private void Show(string eyebrow, string heading, string help, Action cancel,
             IReadOnlyList<(string text, Action action)> options, bool showStats = false, bool settings = false, int focus = 0, bool main = false)
         {
+            if (languageArrow) languageArrow.SetActive(false);
             HideScorecard();
             HideScoreRows();
             HidePractice();
@@ -422,7 +439,7 @@ namespace SpaceGirl
         {
             stageLabel.text = text.Upper(stageName);
             FitLine(stageLabel, 24, 308);
-            bossName = finaleName = text.Upper(text.FromSource(bossTitle));
+            finaleName = text.Upper(text.FromSource(bossTitle));
             midBossName = text.Upper(text.FromSource(midBossTitle ?? bossTitle));
         }
 
@@ -430,7 +447,7 @@ namespace SpaceGirl
         public void ChooseRecord(ShortGardenArt art, FlightCels[] albums, string mode, Action<FlightCels> start, Action back, Action<PracticeDifficulty> level = null)
         {
             overlay.gameObject.SetActive(false);
-            if (!records) records = RecordCarousel.Create(frame, art, hint.font, HeadingFont(text["record.title"]), text);
+            if (!records) records = RecordCarousel.Create(frame, art, hint.font, HeadingFont, text);
             records.SetPrompts(prompts);
             records.Fit(frame.sizeDelta.y);
             records.Open(albums, mode, start, back, level);
@@ -528,12 +545,12 @@ namespace SpaceGirl
             lastKittens = state.Kittens;
             boss.transform.parent.gameObject.SetActive(state.BossMaxHealth > 0);
             if (state.BossMaxHealth > 0)
-                boss.text = $"{bossName}   {Mathf.CeilToInt(100f * state.BossHealth / state.BossMaxHealth)}%";
+                boss.text = $"{(showingMidBoss ? midBossName : finaleName)}   {text.Percent(Mathf.CeilToInt(100f * state.BossHealth / state.BossMaxHealth) / 100d)}";
             if (lastScore != state.Score || lastGroove != state.Groove)
             {
                 lastGroove = state.Groove;
                 string caption = lastGroove == 0 ? text["hud.score"] : text.Format("hud.groove", state.Multiplier);
-                score.text = $"<size=17><color=#FFD333>{caption}</color></size>  {state.Score:000000}";
+                score.text = $"<size=17><color=#FFD333>{caption}</color></size>  {state.Score.ToString("D6", text.Numbers)}";
                 grooveFill.rectTransform.sizeDelta = new Vector2(198f * lastGroove / GrooveScoring.Maximum, 3);
             }
             lastHealth = state.Hearts;
@@ -554,7 +571,7 @@ namespace SpaceGirl
             switch (evt.Cue)
             {
                 case Cue.PrismRelease when evt.Source == nameof(PrismKind.SpectrumBreak) && state.Heroine == Heroine.GlamRock:
-                    Notify(text.Format("notice.spectrum", evt.ScoreAwarded));
+                    Notify(text.Format("notice.spectrum", text.Number(evt.ScoreAwarded)));
                     break;
                 case Cue.PrismCycle:
                     Notify(text.Format("notice.cycle", effect));
@@ -564,10 +581,10 @@ namespace SpaceGirl
                 case Cue.Graze when state is IGardenRun flight:
                     topRight.enabled = false;
                     grazeUntil = flight.World.Tick + 54;
-                    grazeAward.text = text.Format("hud.graze", evt.ScoreAwarded);
+                    grazeAward.text = text.Format("hud.graze", text.Number(evt.ScoreAwarded));
                     break;
-                case Cue.MidBossEnter: bossName = midBossName; break;
-                case Cue.BossEnter: bossName = finaleName; break;
+                case Cue.MidBossEnter: showingMidBoss = true; break;
+                case Cue.BossEnter: showingMidBoss = false; break;
                 case Cue.Section: case Cue.BossPhase: Notify(text.Upper(text.FromSource(evt.Source))); break;
             }
         }

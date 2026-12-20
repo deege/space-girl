@@ -67,13 +67,13 @@ namespace SpaceGirl
                     return true;
                 case Cue.Record:
                     if (evt.RecordNumber == GardenTuning.AlbumSize)
-                        FloatReward(text["notice.album"], new Vector2(0, 165), RecordCarousel.Gold, 34, true);
+                        FloatReward(text.AlbumNotice, new Vector2(0, 165), RecordCarousel.Gold, 34, true);
                     else
-                        FloatReward(text.Format("notice.record", evt.ScoreAwarded.ToString("N0")), AboveActor(point, 65),
+                        FloatReward(text.Format("notice.record", text.Number(evt.ScoreAwarded)), AboveActor(point, 65),
                             RecordCarousel.Gold, 28, shotAlpha: .75f, vinyl: true);
                     return true;
                 case Cue.Rescue:
-                    string rescue = evt.ScoreAwarded > 0 ? text.Format("notice.rescueBonus", evt.ScoreAwarded) : text["notice.rescue"];
+                    string rescue = evt.ScoreAwarded > 0 ? text.Format("notice.rescueBonus", text.Number(evt.ScoreAwarded)) : text["notice.rescue"];
                     FloatReward("♥ " + rescue, AboveActor(point, 65, -65), RecordCarousel.Pink, 30, shotAlpha: .75f);
                     return true;
                 case Cue.Power:
@@ -85,14 +85,14 @@ namespace SpaceGirl
                     bool boss = evt.Boss || evt.MidBoss;
                     if (!boss && evt.ScoreAwarded > 0)
                     {
-                        FloatReward(text.Format("notice.match", total.ToString("N0")), AboveActor(point, 42),
+                        FloatReward(text.Format("notice.match", text.Number(total)), AboveActor(point, 42),
                             PrismTint(evt.MatchedPrism), 34, shotAlpha: .75f);
                         return true;
                     }
                     if (total <= 0 || (!boss && total < 2000)) return false;
                     var origin = boss ? AboveActor(point, evt.Boss ? 320 : 220, boss: true) : AboveActor(point, 42);
                     int size = evt.Boss ? 84 : evt.MidBoss ? 64 : 28;
-                    FloatReward($"+{total:N0}", origin, RecordCarousel.Gold, size,
+                    FloatReward($"+{text.Number(total)}", origin, RecordCarousel.Gold, size,
                         major: boss, boss: boss, shotAlpha: boss ? .9f : .35f);
                     return true;
                 default:

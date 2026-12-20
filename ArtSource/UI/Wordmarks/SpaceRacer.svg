@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1098" height="3198" viewBox="0 0 366 1066">
+  <title>Space Racer · Latin lettering for localized sleeves</title>
+  <defs>
+    <path id="W" d="M0 0h12l3 21 6-21h9l6 21 3-21h12l-8 38H31l-6-18-5 18H8Z"/>
+    <path id="E" d="M36 0v10H15q-3 0-3 4h24v10H12q0 4 3 4h21v10H13Q0 38 0 25V13Q0 0 13 0Z"/>
+    <path id="L" d="M0 0h12v27h22v11H0Z"/>
+    <path id="T" d="M0 0h38v11H25v27H13V11H0Z"/>
+    <path id="R" fill-rule="evenodd" d="M0 0h28q12 0 12 12 0 12-13 12l15 14H26L12 24v14H0ZM12 10v5h13q3 0 3-2.5T25 10Z"/>
+    <path id="A" fill-rule="evenodd" d="M0 38 14 4q2-4 6-4h8l15 38H30l-2-6H14l-2 6ZM17 23h8l-4-11Z"/>
+    <path id="U" d="M0 0h12v23q0 5 5 5h6q5 0 5-5V0h12v25q0 13-13 13H13Q0 38 0 25Z"/>
+    <path id="M" d="M0 38V0h14l10 19L34 0h14v38H37V17L27 38h-6L11 17v21Z"/>
+    <path id="F" d="M0 38V0h36v10H12v5h23v10H12v13Z"/>
+    <path id="I" d="M0 0h12v38H0Z"/>
+    <path id="Z" d="M0 0h38v9L19 28h19v10H0v-9l19-19H0Z"/>
+    <path id="N" d="M0 38V0h12l18 20V0h12v38H30L12 18v20Z"/>
+
+    <path id="B" fill-rule="evenodd" d="M0 0H27Q39 0 39 10Q39 16 34 19Q39 21 39 28Q39 38 27 38H0ZM12 9v6h12a3 3 0 0 0 0-6ZM12 23v6h12a3 3 0 0 0 0-6Z"/>
+    <path id="C" d="M37 0v11H17q-5 0-5 5v6q0 5 5 5h20v11H14Q0 38 0 24V14Q0 0 14 0Z"/>
+    <path id="D" fill-rule="evenodd" d="M0 0h25q15 0 15 15v8q0 15-15 15H0ZM12 11v16h11q5 0 5-5v-6q0-5-5-5Z"/>
+    <g id="Đ"><use href="#D" x="4"/><path d="M0 16h23v6H0Z"/></g>
+    <path id="G" d="M40 0v10H17q-5 0-5 5v8q0 5 5 5h12v-5H18v-8h22v23H14Q0 38 0 24V14Q0 0 14 0Z"/>
+    <path id="J" d="M23 0h12v24q0 14-14 14H0V27h18q5 0 5-5Z"/>
+    <path id="K" d="M0 0h12v15L26 0h16L23 19l19 19H26L12 23v15H0Z"/>
+    <path id="O" fill-rule="evenodd" d="M14 0h14q14 0 14 14v10q0 14-14 14H14Q0 38 0 24V14Q0 0 14 0ZM17 11q-5 0-5 5v6q0 5 5 5h8q5 0 5-5v-6q0-5-5-5Z"/>
+    <path id="P" fill-rule="evenodd" d="M0 0H26Q39 0 39 13Q39 26 26 26H12V38H0ZM12 10v6h12a3 3 0 0 0 0-6Z"/>
+    <path id="S" d="M39 0v10H14a2 2 0 0 0 0 4h13q12 0 12 12T27 38H0V28h25a2 2 0 0 0 0-4H12Q0 24 0 12T12 0Z"/>
+    <path id="V" d="M0 0h13l9 24L30 0h13L28 38H15Z"/>
+    <path id="Y" d="M0 0h14l8 13 8-13h13L28 23v15H16V23Z"/>
+    <path id="acute" d="M-6-3 0-12H12L3-3Z"/>
+    <path id="double" d="M-13-3-8-12H1L-5-3ZM0-3 5-12H14L8-3Z"/>
+    <path id="dots" d="M-11-3v-8h8v8ZM3-3v-8h8v8Z"/>
+    <path id="breve" d="M-12-13h7Q0-6 5-13h7Q10-3 0-3T-12-13Z"/>
+    <path id="tilde" d="M-13-4q0-12 13-7 5 3 6-1h7Q12 0 0-5q-5-3-6 1Z"/>
+    <path id="dot" d="M-5 41H5V50H-5Z"/>
+    <path id="cedilla" d="M-3 37h7v3q8 1 5 8-2 5-17 3v-5h8q3-2-3-2Z"/>
+  </defs>
+  <g id="de"><title>Weltraumflitzerin</title>
+  <g transform="translate(21 1) skewX(-28) scale(1.025 1)">
+    <use href="#W"/><use href="#E" x="53"/><use href="#L" x="91"/><use href="#T" x="116"/>
+    <use href="#R" x="156"/><use href="#A" x="199"/><use href="#U" x="242"/><use href="#M" x="285"/>
+  </g>
+  <g transform="translate(21 43) skewX(-28) scale(1.11 1)">
+    <use href="#F"/><use href="#L" x="38"/><use href="#I" x="74"/><use href="#T" x="89"/>
+    <use href="#Z" x="129"/><use href="#E" x="169"/><use href="#R" x="207"/><use href="#I" x="251"/><use href="#N" x="266"/>
+  </g>
+  </g>
+  <g id="cs" transform="translate(0 82)"><title>Vesmírná závodnice</title>
+    <g transform="translate(21 11.23) skewX(-28) scale(1.0460 0.7308)"><use href="#V" x="0"/><use href="#E" x="46"/><use href="#S" x="85"/><use href="#M" x="127"/><use href="#I" x="178"/><use href="#acute" x="184"/><use href="#R" x="193"/><use href="#N" x="238"/><use href="#A" x="283"/><use href="#acute" x="304.5"/></g>
+    <g transform="translate(21 53.23) skewX(-28) scale(0.9552 0.7308)"><use href="#Z" x="0"/><use href="#A" x="41"/><use href="#acute" x="62.5"/><use href="#V" x="87"/><use href="#O" x="133"/><use href="#D" x="178"/><use href="#N" x="221"/><use href="#I" x="266"/><use href="#C" x="281"/><use href="#E" x="321"/></g>
+  </g>
+  <g id="da" transform="translate(0 164)"><title>Rumraceren</title>
+    <g transform="translate(38.5 1.00) skewX(-28) scale(2.2500 1.0000)"><use href="#R" x="0"/><use href="#U" x="45"/><use href="#M" x="88"/></g>
+    <g transform="translate(21 43.00) skewX(-28) scale(1.1520 1.0000)"><use href="#R" x="0"/><use href="#A" x="45"/><use href="#C" x="91"/><use href="#E" x="131"/><use href="#R" x="170"/><use href="#E" x="215"/><use href="#N" x="254"/></g>
+  </g>
+  <g id="fi" transform="translate(0 246)"><title>Avaruuskiitäjä</title>
+    <g transform="translate(21 1.00) skewX(-28) scale(1.1071 1.0000)"><use href="#A" x="0"/><use href="#V" x="46"/><use href="#A" x="92"/><use href="#R" x="138"/><use href="#U" x="183"/><use href="#U" x="226"/><use href="#S" x="269"/></g>
+    <g transform="translate(21 53.23) skewX(-28) scale(1.4033 0.7308)"><use href="#K" x="0"/><use href="#I" x="45"/><use href="#I" x="60"/><use href="#T" x="75"/><use href="#A" x="116"/><use href="#dots" x="137.5"/><use href="#J" x="162"/><use href="#A" x="200"/><use href="#dots" x="221.5"/></g>
+  </g>
+  <g id="hu" transform="translate(0 328)"><title>Űrversenyző</title>
+    <g transform="translate(95.875 11.23) skewX(-28) scale(2.2500 0.7308)"><use href="#U" x="0"/><use href="#double" x="20"/><use href="#R" x="43"/></g>
+    <g transform="translate(21 53.23) skewX(-28) scale(0.8857 0.7308)"><use href="#V" x="0"/><use href="#E" x="46"/><use href="#R" x="85"/><use href="#S" x="130"/><use href="#E" x="172"/><use href="#N" x="211"/><use href="#Y" x="256"/><use href="#Z" x="302"/><use href="#O" x="343"/><use href="#double" x="364"/></g>
+  </g>
+  <g id="id" transform="translate(0 410)"><title>Pembalap Antariksa</title>
+    <g transform="translate(21 1.00) skewX(-28) scale(0.9971 1.0000)"><use href="#P" x="0"/><use href="#E" x="42"/><use href="#M" x="81"/><use href="#B" x="132"/><use href="#A" x="174"/><use href="#L" x="220"/><use href="#A" x="257"/><use href="#P" x="303"/></g>
+    <g transform="translate(21 43.00) skewX(-28) scale(0.9266 1.0000)"><use href="#A" x="0"/><use href="#N" x="46"/><use href="#T" x="91"/><use href="#A" x="132"/><use href="#R" x="178"/><use href="#I" x="223"/><use href="#K" x="238"/><use href="#S" x="283"/><use href="#A" x="325"/></g>
+  </g>
+  <g id="ms" transform="translate(0 492)"><title>Pelumba Angkasa</title>
+    <g transform="translate(21 1.00) skewX(-28) scale(1.1481 1.0000)"><use href="#P" x="0"/><use href="#E" x="42"/><use href="#L" x="81"/><use href="#U" x="118"/><use href="#M" x="161"/><use href="#B" x="212"/><use href="#A" x="254"/></g>
+    <g transform="translate(21 43.00) skewX(-28) scale(1.1000 1.0000)"><use href="#A" x="0"/><use href="#N" x="46"/><use href="#G" x="91"/><use href="#K" x="134"/><use href="#A" x="179"/><use href="#S" x="225"/><use href="#A" x="267"/></g>
+  </g>
+  <g id="nb" transform="translate(0 574)"><title>Romraceren</title>
+    <g transform="translate(36.25 1.00) skewX(-28) scale(2.2500 1.0000)"><use href="#R" x="0"/><use href="#O" x="45"/><use href="#M" x="90"/></g>
+    <g transform="translate(21 43.00) skewX(-28) scale(1.1520 1.0000)"><use href="#R" x="0"/><use href="#A" x="45"/><use href="#C" x="91"/><use href="#E" x="131"/><use href="#R" x="170"/><use href="#E" x="215"/><use href="#N" x="254"/></g>
+  </g>
+  <g id="nl" transform="translate(0 656)"><title>Ruimteracer</title>
+    <g transform="translate(21 1.00) skewX(-28) scale(1.4762 1.0000)"><use href="#R" x="0"/><use href="#U" x="45"/><use href="#I" x="88"/><use href="#M" x="103"/><use href="#T" x="154"/><use href="#E" x="195"/></g>
+    <g transform="translate(21 43.00) skewX(-28) scale(1.6085 1.0000)"><use href="#R" x="0"/><use href="#A" x="45"/><use href="#C" x="91"/><use href="#E" x="131"/><use href="#R" x="170"/></g>
+  </g>
+  <g id="ro" transform="translate(0 738)"><title>Pilota stelară</title>
+    <g transform="translate(21 1.00) skewX(-28) scale(1.5291 1.0000)"><use href="#P" x="0"/><use href="#I" x="42"/><use href="#L" x="57"/><use href="#O" x="94"/><use href="#T" x="139"/><use href="#A" x="180"/></g>
+    <g transform="translate(21 53.23) skewX(-28) scale(1.1638 0.7308)"><use href="#S" x="0"/><use href="#T" x="42"/><use href="#E" x="83"/><use href="#L" x="122"/><use href="#A" x="159"/><use href="#R" x="205"/><use href="#A" x="250"/><use href="#breve" x="271.5"/></g>
+  </g>
+  <g id="sv" transform="translate(0 820)"><title>Rymdracern</title>
+    <g transform="translate(21 1.00) skewX(-28) scale(1.8736 1.0000)"><use href="#R" x="0"/><use href="#Y" x="45"/><use href="#M" x="91"/><use href="#D" x="142"/></g>
+    <g transform="translate(21 43.00) skewX(-28) scale(1.3268 1.0000)"><use href="#R" x="0"/><use href="#A" x="45"/><use href="#C" x="91"/><use href="#E" x="131"/><use href="#R" x="170"/><use href="#N" x="215"/></g>
+  </g>
+  <g id="tr" transform="translate(0 902)"><title>Uzay Yarışçısı</title>
+    <g transform="translate(21 1.00) skewX(-28) scale(1.9711 1.0000)"><use href="#U" x="0"/><use href="#Z" x="43"/><use href="#A" x="84"/><use href="#Y" x="130"/></g>
+    <g transform="translate(21 43.00) skewX(-28) scale(1.1254 0.7308)"><use href="#Y" x="0"/><use href="#A" x="46"/><use href="#R" x="92"/><use href="#I" x="137"/><use href="#S" x="152"/><use href="#cedilla" x="171.5"/><use href="#C" x="194"/><use href="#cedilla" x="212.5"/><use href="#I" x="234"/><use href="#S" x="249"/><use href="#I" x="291"/></g>
+  </g>
+  <g id="vi" transform="translate(0 984)"><title>Tay đua vũ trụ</title>
+    <g transform="translate(21 1.00) skewX(-28) scale(1.2007 1.0000)"><use href="#T" x="0"/><use href="#A" x="41"/><use href="#Y" x="87"/><use href="#Đ" x="151"/><use href="#U" x="198"/><use href="#A" x="241"/></g>
+    <g transform="translate(21 51.06) skewX(-28) scale(1.4635 0.5758)"><use href="#V" x="0"/><use href="#U" x="46"/><use href="#tilde" x="66"/><use href="#T" x="107"/><use href="#R" x="148"/><use href="#U" x="193"/><use href="#dot" x="213"/></g>
+  </g>
+</svg>

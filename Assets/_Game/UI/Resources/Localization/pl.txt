@@ -1,0 +1,355 @@
+menu.title	Ultraviolet Chrome
+menu.brand	Ultraviolet Chrome
+menu.campaign	Kampania
+record.difficulty	Trudność   {0}
+menu.records	Rekordy
+records.failed	Lokalne rekordy niedostępne
+records.ranked	Rekordy na 1 kredycie
+records.best	Rekordy etapów
+records.awards	Osiągnięcia
+records.next	Zmień trudność
+records.empty	Ukończ kampanię bez ponawiania etapów, by trafić do rankingu.
+records.locked	Zablokowane
+records.earned	Zdobyte
+award.first-light	Pierwszy blask — Ukończ Nocny ogród
+award.high-tide	Przypływ — Ukończ etap Niebo jest oceanem
+award.campaign-clear	Bis — Ukończ kampanię
+award.one-credit	1CC — Ukończ grę bez powtórek
+award.perfect-album	Idealny album — Ukończ etap z pięcioma płytami
+challenge.attack	Walka o punkty
+challenge.revue	Rewia bossów
+revue.select	Wybierz stronę
+revue.a	Strona A
+revue.b	Strona B
+revue.range	{0}  /  {1}
+records.category	{0}  /  {1}
+challenge.rush	Maraton bossów
+challenge.locked	Ukończ kampanię, by odblokować maraton bossów.
+challenge.start	Rozpocznij próbę
+challenge.restart	Spróbuj ponownie
+challenge.empty	Brak wyników
+challenge.kit	Jedna próba · Trzy serca · Moc 1 · Bez pryzmatu
+challenge.hud	{0} · {1} · {2}
+menu.arcade	Arcade
+menu.tutorial	Szkoła latania
+lesson.1	[Move] Steruj lotem. Tylko znacznik na piersi jest podatny na trafienia.
+lesson.2	[Fire] Strzelaj przed siebie. Przytrzymaj, by strzelać bez przerwy.
+lesson.3	[Ground Bomb] Zrzuć bombę na cele pod sobą.
+lesson.4	[Fire] Strzel w zielony pryzmat, by zmienić jego kolor.
+lesson.5	[Move] Przeleć przez pryzmat, by zebrać ładunek.
+lesson.6	[Prism Release] Użyj Rozbłysku Słońca, by usunąć pociski.
+lesson.7	[Move] Nie ruszaj się. Niech pocisk muśnie krawędź znacznika.
+lesson.8	[Move] Złap złotą płytę. Pięć płyt tworzy idealny album.
+lesson.9	Niszcz wrogów, muskaj pociski i zbieraj płyty, by podkręcać rytm. Trafienie go przerywa.
+lesson.skip	[Pause] Pomiń
+menu.select	[submit] Wybierz
+menu.demo	Demo • {0}
+menu.continue	Kontynuuj
+menu.resumeStage	Kontynuuj  •  {0}
+menu.play	Graj
+menu.practice	Trening
+menu.settings	Ustawienia
+menu.quit	Wyjdź
+menu.back	Wstecz
+menu.main	Menu główne
+menu.cancel	Anuluj
+menu.paused	Pauza
+touch.fire	Strzał
+touch.bomb	Bomba
+touch.prism	Pryzmat
+menu.resume	Wznów
+menu.retry	Spróbuj ponownie
+menu.controls	[Move] Ruch    [Fire] Strzał    [Ground Bomb] Bomba naziemna    [Prism Release] Pryzmat    [Pause] Pauza    [submit] Wybierz
+
+practice.select	Wybór etapu
+practice.locked	Zagraj w ten etap w kampanii, by go tu odblokować.
+practice.title	Wybierz etap
+practice.move	Ruch
+practice.choose	Wybierz
+practice.difficulty	Trening / Trudność
+practice.empty	Pryzmat bez ładunku
+practice.kit	Na start • Serca: {0} • Moc {1} • {2} • Bez kociąt\nPoziom trudności wpływa na częstotliwość ostrzału wrogów.
+practice.Easy	Łatwy
+practice.Normal	Normalny
+practice.Hard	Trudny
+practice.clear	Udany trening · {0}
+practice.ended	Koniec treningu · {0}
+practice.loadFailed	Nie udało się wczytać etapów treningowych.
+practice.saveFailed	Nie udało się zapisać odblokowanego etapu treningowego.
+
+record.title	Wybierz bohaterkę
+record.back	Wstecz
+record.play	Graj jako {0}
+record.GlamRock	Glam Rock
+record.DiscoQueen	Disco Queen
+record.SpaceRacer	Space Racer
+abilities.GlamRock	Słoneczne pociski • Wybuchowa kula ognia • Zrównoważony lot
+abilities.DiscoQueen	Wachlarz pocisków • Odbijające się dyski • Wolny lot
+abilities.SpaceRacer	Szybkie serie • Pionowa wiązka energii • Szybki lot
+
+results.victory	Zwycięstwo
+results.defeat	Porażka
+results.viewStats	Statystyki
+results.next	Następny etap
+results.practice	Etapy treningowe
+results.retry	Powtórz etap
+results.quit	Wyjdź z gry
+results.level	Ten etap
+results.total	Cała kampania
+results.stats	Statystyki
+results.score	Punkty
+results.time	Czas lotu
+results.defeats	Pokonani wrogowie
+results.hits	Otrzymane trafienia
+results.rescues	Uratowane kocięta
+results.fireAccuracy	Celność strzałów
+results.bombAccuracy	Celność bomb
+results.power	Moc {0}/3
+results.hearts	Serca {0}/3
+results.kittens	Kocięta {0}
+results.charge	{0} ×{1}
+results.grazes	Muśnięcia {0}
+results.records	Płyty {0}/{1}
+results.legacy	Z poprzednich etapów zapisano tylko wynik.
+results.noAccuracy	W poprzednich etapach nie zapisywano celności broni.
+results.destination	Dalej   {0}
+results.complete	Kampania ukończona
+results.clear	Etap ukończony
+results.ended	Koniec gry
+save.incompatible	Niezgodny punkt kontrolny. Opcja Graj rozpocznie nową kampanię.
+save.unreadable	Nie można odczytać punktu kontrolnego. Opcja Graj rozpocznie nową kampanię.
+save.saved	Zapisano postępy • Wybierz Kontynuuj, by wrócić do tego miejsca.
+save.firstLight	Zdobyto osiągnięcie: Pierwszy blask
+save.failed	Nie zapisano kampanii. W tej sesji możesz przejść do kolejnego etapu.
+save.clearFailed	Nie można zapisać ukończenia kampanii ani usunąć punktu kontrolnego.
+
+hud.level	Etap {0} · {1}
+hud.practice	Trening · {0} · {1}
+hud.score	Punkty
+hud.groove	Rytm ×{0}
+notice.extend	Dodatkowe serce
+results.oneCredit	1CC • Wygrana na jednym kredycie
+hud.graze	Muśnięcie +{0}
+notice.record	Płyta +{0}
+notice.album	Idealny album +{0}
+hud.hearts	Serca
+hud.power	Moc
+hud.kittens	Kocięta
+hud.prism	Pryzmat
+hud.charges	{0} poz. {1}
+notice.spectrum	Rozbicie widma +{0}
+notice.power	Większa moc • Poziom {0}
+notice.charge	{0} poz. {1}
+notice.maxPower	Pełna moc!
+notice.fullCharge	Pełny ładunek!
+notice.cycle	Pryzmat  •  {0}
+notice.match	Ten sam kolor! +{0}
+notice.release	Aktywacja: {0}
+notice.rescue	Uratowano kociaka!
+notice.rescueBonus	Uratowano kociaka! +{0}
+notice.saved	Zapisano zrzut ekranu
+notice.failed	Nie udało się zapisać zrzutu
+
+settings.options	Opcje
+settings.choose	[submit] Wybierz ustawienie.
+settings.language	Język
+settings.system	Język systemu
+settings.native	Polski
+settings.keyboard	Klawiatura
+settings.controller	Kontroler
+settings.audio	Dźwięk
+settings.display	Ekran
+settings.flashes	Ogranicz błyski   ·   {0}
+settings.shake	Wstrząsy ekranu   ·   {0}
+settings.on	Tak
+settings.off	Nie
+settings.scale	Skala interfejsu
+settings.displayHelp	[horizontal] Zmień skalę   [submit] Przełącz
+settings.audioHelp	[vertical] Wybierz kanał   [horizontal] Zmień głośność
+settings.master	Głośność ogólna
+settings.music	Muzyka
+settings.effects	Efekty dźwiękowe
+settings.movement	Ruch
+settings.restore	Przywróć domyślne
+settings.controls	Sterowanie
+settings.rebind	[submit] Zmień przypisanie
+settings.stick	Wychyl [stick] lub naciśnij [dpad]   [padCancel] Anuluj • 10 s
+settings.padPrompt	Naciśnij przycisk na kontrolerze.   [padCancel] Anuluj • 10 s
+settings.keyPrompt	Naciśnij klawisz.   [keyCancel] Anuluj • 10 s
+settings.listening	Oczekiwanie…
+settings.unchanged	Przypisanie bez zmian.
+settings.conflict	Konflikt przypisań
+settings.swapTitle	Zamienić przyciski?
+settings.swapHelp	{0} przypisano do „{1}”. Zamienić z {2}?
+settings.swap	Zamień
+settings.keep	Przypisania bez zmian.
+settings.resetTitle	Przywrócić domyślne?
+settings.resetHelp	[submit] Potwierdź • Przywrócić domyślne sterowanie na tym urządzeniu?
+
+source.controls.load	Błąd odczytu sterowania. Użyto ustawień domyślnych.
+source.controls.saved	Zapisano sterowanie.
+source.controls.failed	Błąd zapisu. Przywrócono poprzednie sterowanie.
+source.audio.load	Błąd odczytu głośności. Użyto ustawień domyślnych.
+source.audio.failed	Nie zapisano głośności. Zmiana dotyczy tylko tej sesji.
+source.display.load	Błąd odczytu ustawień ekranu. Użyto ustawień domyślnych.
+source.display.failed	Nie zapisano ustawień ekranu. Zmiana dotyczy tylko tej sesji.
+source.binding.move	Ruch
+source.binding.moveAlt	Ruch (dodatkowy)
+source.binding.fire	Strzał
+source.binding.fireAlt	Strzał (dodatkowy)
+source.binding.bomb	Bomba naziemna
+source.binding.release	Użyj pryzmatu
+source.binding.pause	Pauza
+source.binding.capture	Zrzut ekranu
+source.binding.up	W górę
+source.binding.down	W dół
+source.binding.left	W lewo
+source.binding.right	W prawo
+source.binding.upAlt	W górę (dodatkowo)
+source.binding.downAlt	W dół (dodatkowo)
+source.binding.leftAlt	W lewo (dodatkowo)
+source.binding.rightAlt	W prawo (dodatkowo)
+
+source.effect.power	Moc
+source.effect.sunburst	Rozbłysk Słońca
+source.effect.groundwave	Fala uderzeniowa
+source.effect.starLance	Gwiezdna lanca
+source.effect.spectrum	Rozbicie widma
+source.effect.mirrors	Lustra
+source.effect.bass	Uderzenie basu
+source.effect.chain	Łańcuch błysków
+source.effect.party	Gwiezdna impreza
+source.effect.slipstream	Tunel powietrzny
+source.effect.pileDriver	Kafar
+source.effect.laser	Promień lasera
+source.effect.timeWarp	Zakrzywienie czasu
+
+source.stage.midnight-garden	Nocny ogród
+source.boss.midnight-garden	Słoneczny Kwiat
+source.section.seedbeds	Otwarte grządki
+source.section.planters	Latające donice
+source.section.canopy	Niskie korony drzew
+source.section.fissure	Przed szczeliną
+source.section.clearing	Polana Słonecznego Kwiatu
+source.phase.solar-bloom	Słoneczny Kwiat · Zaćmienie
+
+source.stage.chrome-canyon	Chromowany kanion
+source.stage.balloon-race	Wielki wyścig balonów
+source.boss.chrome-canyon	Strażnik rozjazdów
+source.section.cut	Chromowy wąwóz
+source.section.viaduct	Miedziany wiadukt
+source.section.foundry	Odlewnia za zakrętem
+source.section.switchyard	Stacja rozrządowa
+source.phase.switchyard-warden	Działa szynowe strażnika gotowe
+
+source.stage.sky-ocean	Niebo jest oceanem
+source.boss.sky-ocean	Płaszczka Pływów
+source.section.shoal	Fioletowa mielizna
+source.section.reef	Dryfująca rafa
+source.section.tide	Linia przypływu
+source.phase.tidekeeper	Płaszczka • Nadchodzi przypływ
+
+source.stage.electric-city	Elektryczne miasto
+source.stage.pinball-paradise	Raj flipperów
+source.stage.haunted-drive-in	Nawiedzone kino samochodowe
+source.stage.saturn-disco	Dyskoteka na wrotkach na Saturnie
+source.stage.sun-factory	Fabryka słońc
+source.boss.electric-city	Dyrygent Sieci
+source.section.tram	Ostatni tramwaj
+source.section.arcade	Salon gier bez prądu
+source.section.exchange	Centrala przekaźników
+source.section.grid	Sieć pod napięciem
+source.phase.grid-conductor	Dyrygent Sieci • Obie cewki pod napięciem
+
+source.stage.inside-the-prism	Wewnątrz pryzmatu
+source.boss.inside-the-prism	Puste Słońce
+source.section.threshold	Szlifowana brama
+source.section.gallery	Galeria luster
+source.section.iris	Ślepa tęczówka
+source.section.heart	Serce pryzmatu
+source.phase.hollow-sun	Puste Słońce • Rozbita korona
+source.phase.open	Słoneczny Kwiat rozkwita
+
+source.section.balloon-race-start	Linia startu
+source.section.balloon-race-circus	Latający cyrk
+source.section.balloon-race-clouds	Ponad chmurami
+source.section.balloon-race-storm	Front burzowy
+source.section.balloon-race-finish	Linia mety
+source.phase.balloon-race-second-wind	Drugi oddech
+source.phase.balloon-race-headwind	Pod wiatr
+source.midBossTitle.balloon-race	Gupik Wichury
+source.bossTitle.balloon-race	Baron Miech
+source.section.chrome-canyon-brass-elevator	Mosiężna winda
+source.section.chrome-canyon-hot-wax-bend	Zakręt gorącego wosku
+source.section.chrome-canyon-boogie-boiler	Kocioł boogie
+source.section.chrome-canyon-gold-rush-express	Ekspres gorączki złota
+source.phase.chrome-canyon-double-shift	Podwójna zmiana
+source.midBossTitle.chrome-canyon	Strażnik Torów
+source.section.electric-city-penthouse-funk	Funk na ostatnim piętrze
+source.section.electric-city-neon-fire-escape	Neonowe schody pożarowe
+source.section.electric-city-radio-freefall	Radio Swobodny Spadek
+source.section.electric-city-electric-slide	Elektryczny ślizg
+source.section.electric-city-midnight-line	Linia północy
+source.phase.electric-city-grid-overload	Przeciążenie sieci
+source.midBossTitle.electric-city	Mistrz Zwrotnic
+source.section.haunted-drive-in-gate	Dziś na ekranie
+source.section.haunted-drive-in-snacks	Bar z przekąskami
+source.section.haunted-drive-in-ushers	Podążaj za światłem
+source.section.haunted-drive-in-saucers	Inwazja!
+source.section.haunted-drive-in-projector	Widmowy Projektor
+source.section.haunted-drive-in-cruise	Zakręt śmierci
+source.section.haunted-drive-in-double	Podwójny seans
+source.section.haunted-drive-in-reverse	Zmień szpulę!
+source.section.haunted-drive-in-claw	To wyszło z ekranu
+source.section.haunted-drive-in-monster	Potwór z taśmy
+source.phase.haunted-drive-in-final-reel	Ostatnia szpula
+source.section.inside-the-prism-kaleidoscope	Kalejdoskop
+source.section.inside-the-prism-mirrorball-stair	Lustrzane schody
+source.section.inside-the-prism-double-exposure	Podwójna ekspozycja
+source.section.inside-the-prism-ultraviolet-dive	Ultrafioletowe nurkowanie
+source.section.inside-the-prism-last-dance	Ostatni taniec
+source.phase.inside-the-prism-full-spectrum	Pełne widmo
+source.midBossTitle.inside-the-prism	Korona
+source.bossTitle.inside-the-prism	Puste Słońce
+source.midBossTitle.midnight-garden	Słoneczny Pąk
+source.phase.midnight-garden-high-pollen	Chmura pyłku
+source.section.pinball-paradise-insert	Wrzuć monetę
+source.section.pinball-paradise-bumpers	Aleja odbojników
+source.section.pinball-paradise-flippers	Gorączka flipperów
+source.section.pinball-paradise-crown	Król Odbić
+source.section.pinball-paradise-tilt	TILT!
+source.section.pinball-paradise-multiball	WIELE KUL!
+source.section.pinball-paradise-million	Tor za milion
+source.section.pinball-paradise-jackpot	Szczęśliwe Siódemki
+source.phase.pinball-paradise-jackpot	Główna wygrana
+source.section.saturn-disco-stardust	Taniec gwiezdnego pyłu
+source.section.saturn-disco-slingshot	Księżycowa proca
+source.section.saturn-disco-binary	Binarne boogie
+source.section.saturn-disco-meteor	Wyścig meteorów
+source.section.saturn-disco-skate	Rakietowa Wrotka
+source.section.saturn-disco-cassini	Przerwa Cassiniego
+source.section.saturn-disco-switch	Ostry nawrót
+source.section.saturn-disco-rings	Lodowe pierścienie
+source.section.saturn-disco-eclipse	Całkowite zaćmienie
+source.section.saturn-disco-saturn	Wschodzący Saturn
+source.phase.saturn-disco-meteor-shower	Deszcz meteorów
+source.section.sky-ocean-pearl-dive	W poszukiwaniu pereł
+source.section.sky-ocean-foam-fanfare	Fanfara piany
+source.section.sky-ocean-blue-vinyl-whirlpool	Wir błękitnego winylu
+source.section.sky-ocean-jellyfish-jive	Taniec meduz
+source.section.sky-ocean-breakwater-boogie	Boogie na falochronie
+source.phase.sky-ocean-ink-tide	Przypływ atramentu
+source.bossTitle.sky-ocean	Madame Kałamarz
+source.section.sun-factory-day-shift	Dzienna zmiana
+source.section.sun-factory-stamping-line	Linia tłocząca
+source.section.sun-factory-liquid-gold	Płynne złoto
+source.section.sun-factory-furnace-hall	Hala pieców
+source.section.sun-factory-kiln-imp	Piecowy Chochlik
+source.section.sun-factory-conveyor-dive	Pikowanie nad taśmą
+source.section.sun-factory-counterweight	Przeciwwaga
+source.section.sun-factory-hot-rollers	Rozgrzane walce
+source.section.sun-factory-solar-maximum	Maksimum słoneczne
+source.section.sun-factory-lady-sol	Pani Słońce
+source.phase.sun-factory-stoke-the-forge	Rozpal kuźnię
+source.phase.sun-factory-solar-maximum	Maksimum słoneczne
+source.phase.finale	Finał

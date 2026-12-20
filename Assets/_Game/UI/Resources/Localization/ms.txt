@@ -1,0 +1,343 @@
+menu.title	Ultraviolet Chrome
+menu.brand	Ultraviolet Chrome
+menu.campaign	Kempen
+record.difficulty	Kesukaran  {0}
+menu.records	Rekod
+records.failed	Rekod setempat tidak tersedia
+records.ranked	Skor tertinggi 1CC
+records.best	Rekod setiap tahap
+records.awards	Pencapaian
+records.next	Kesukaran seterusnya
+records.empty	Tamatkan kempen tanpa mencuba semula untuk masuk carta.
+records.locked	Terkunci
+records.earned	Dicapai
+award.first-light	Cahaya Pertama — Lepasi Taman Tengah Malam
+award.high-tide	Air Pasang — Lepasi Samudera Langit
+award.campaign-clear	Persembahan Semula — Tamatkan kempen
+award.one-credit	1CC — Tamat tanpa mencuba semula
+award.perfect-album	Album Sempurna — Lepasi satu tahap dengan 5 piring hitam
+challenge.attack	Kejar Skor
+challenge.revue	Pentas Bos
+revue.select	Pilih muka piring hitam
+revue.a	Muka A
+revue.b	Muka B
+revue.range	{0}  /  {1}
+records.category	{0}  /  {1}
+challenge.rush	Bos Berturut-turut
+challenge.locked	Tamatkan kempen untuk membuka cabaran Bos Berturut-turut.
+challenge.start	Mulakan cabaran
+challenge.restart	Ulang cabaran
+challenge.empty	Belum ada skor
+challenge.kit	Satu peluang · 3 hati · Kuasa 1 · Tanpa Prisma
+challenge.hud	{0} · {1} · {2}
+menu.arcade	Arked
+menu.tutorial	Sekolah Penerbangan
+lesson.1	[Move] Kawal arah penerbangan. Hanya tanda di dada boleh terkena serangan.
+lesson.2	[Fire] Tembak ke hadapan. Tekan lama untuk menembak tanpa henti.
+lesson.3	[Ground Bomb] Gugurkan bom ke arah sasaran di bawah.
+lesson.4	[Fire] Tembak Prisma hijau untuk menukar warnanya.
+lesson.5	[Move] Terbang ke arah Prisma untuk menyimpan cas.
+lesson.6	[Prism Release] Lepaskan Ledakan Suria untuk menghapuskan peluru.
+lesson.7	[Move] Jangan bergerak. Biarkan peluru melintas rapat di tepi tanda.
+lesson.8	[Move] Tangkap piring emas. Kumpul 5 untuk melengkapkan Album Sempurna.
+lesson.9	Kalahkan musuh, elak peluru dari jarak dekat dan kutip piring untuk meningkatkan Rentak. Terkena serangan, hilang Rentak.
+lesson.skip	[Pause] Langkau
+menu.select	[submit] Pilih
+menu.demo	Demo  •  {0}
+menu.continue	Sambung
+menu.resumeStage	Sambung  •  {0}
+menu.play	Main
+menu.practice	Latihan
+menu.settings	Tetapan
+menu.quit	Keluar
+menu.back	Kembali
+menu.main	Menu utama
+menu.cancel	Batal
+menu.paused	Dijeda
+touch.fire	Tembak
+touch.bomb	Bom
+touch.prism	Prisma
+menu.resume	Teruskan
+menu.retry	Cuba lagi
+menu.controls	[Move] Gerak   [Fire] Tembak   [Ground Bomb] Gugurkan bom   [Prism Release] Prisma   [Pause] Jeda   [submit] Pilih
+practice.select	Pilih tahap
+practice.locked	Mainkan tahap dalam kempen untuk membukanya di sini.
+practice.title	Pilih tahap
+practice.move	Gerak
+practice.choose	Pilih
+practice.difficulty	Latihan / Kesukaran
+practice.empty	Prisma tiada cas
+practice.kit	Bekalan awal • {0} hati • Kuasa {1} • {2} • Tanpa anak kucing\nKesukaran menentukan kekerapan musuh menembak.
+practice.Easy	Mudah
+practice.Normal	Biasa
+practice.Hard	Sukar
+practice.clear	Latihan berjaya  •  {0}
+practice.ended	Latihan tamat  •  {0}
+practice.loadFailed	Tahap latihan yang disimpan gagal dimuatkan.
+practice.saveFailed	Tahap latihan yang baru dibuka gagal disimpan.
+record.title	Pilih wirawati
+record.back	Kembali
+record.play	Main sebagai {0}
+record.GlamRock	Glam Rock
+record.DiscoQueen	Ratu Disko
+record.SpaceRacer	Pelumba Angkasa
+abilities.GlamRock	Peluru suria • Bebola api meletup • Kelajuan sederhana
+abilities.DiscoQueen	Tembakan melebar • Cakera melantun • Terbang perlahan
+abilities.SpaceRacer	Tembakan bertubi-tubi • Tenaga menegak ke bawah • Terbang pantas
+results.victory	Menang
+results.defeat	Kalah
+results.viewStats	Lihat statistik
+results.next	Tahap seterusnya
+results.practice	Tahap latihan
+results.retry	Ulang tahap
+results.quit	Keluar permainan
+results.level	Tahap ini
+results.total	Jumlah kempen
+results.stats	Statistik
+results.score	Skor
+results.time	Masa terbang
+results.defeats	Musuh ditewaskan
+results.hits	Serangan diterima
+results.rescues	Diselamatkan
+results.fireAccuracy	Ketepatan tembakan
+results.bombAccuracy	Ketepatan bom
+results.power	Kuasa {0}/3
+results.hearts	Hati {0}/3
+results.kittens	Anak kucing {0}
+results.charge	{0} ×{1}
+results.grazes	Elak rapat {0}
+results.records	Piring hitam {0}/{1}
+results.legacy	Hanya skor dicatat bagi tahap terdahulu dalam fail ini.
+results.noAccuracy	Ketepatan senjata tidak dicatat bagi tahap terdahulu dalam fail ini.
+results.destination	Seterusnya  •  {0}
+results.complete	Kempen selesai
+results.clear	Tahap selesai
+results.ended	Permainan tamat
+save.incompatible	Titik semak tidak serasi. Pilih Main untuk memulakan kempen baharu.
+save.unreadable	Titik semak tidak dapat dibaca. Pilih Main untuk memulakan kempen baharu.
+save.saved	Titik semak disimpan • Pilih Sambung untuk kembali ke sini selepas keluar.
+save.firstLight	Cahaya Pertama dibuka
+save.failed	Kempen gagal disimpan. Anda masih boleh ke tahap seterusnya sebelum keluar.
+save.clearFailed	Gagal menyimpan rekod kempen tamat atau memadam titik semak.
+hud.level	Tahap {0} · {1}
+hud.practice	Latihan · {0} · {1}
+hud.score	Skor
+hud.groove	Rentak ×{0}
+notice.extend	Hati tambahan
+results.oneCredit	1CC • Tamat dengan satu kredit
+hud.graze	Elak rapat +{0}
+notice.record	Piring hitam +{0}
+notice.album	Album Sempurna +{0}
+hud.hearts	Hati
+hud.power	Kuasa
+hud.kittens	Anak kucing
+hud.prism	Prisma
+hud.charges	{0} Tahap {1}
+notice.spectrum	Pecahan Spektrum +{0}
+notice.power	Kuasa meningkat • Tahap {0}
+notice.charge	{0} Tahap {1}
+notice.maxPower	Kuasa maksimum!
+notice.fullCharge	Cas penuh!
+notice.cycle	Prisma • {0}
+notice.match	Sepadan! +{0}
+notice.release	{0} dilepaskan
+notice.rescue	Anak kucing diselamatkan
+notice.rescueBonus	Anak kucing diselamatkan +{0}
+notice.saved	Tangkapan skrin disimpan
+notice.failed	Gagal menangkap skrin
+settings.options	Pilihan
+settings.choose	[submit] Pilih tetapan untuk dilaraskan.
+settings.language	Bahasa
+settings.system	Bahasa sistem
+settings.native	Bahasa Melayu
+settings.keyboard	Papan kekunci
+settings.controller	Alat kawalan
+settings.audio	Audio
+settings.display	Paparan
+settings.flashes	Kurangkan kilatan  •  {0}
+settings.shake	Gegaran skrin  •  {0}
+settings.on	Hidup
+settings.off	Mati
+settings.scale	Saiz HUD
+settings.displayHelp	[horizontal] Ubah saiz HUD   [submit] Togol
+settings.audioHelp	[vertical] Pilih kelantangan   [horizontal] Laras
+settings.master	Kelantangan utama
+settings.music	Muzik
+settings.effects	Kesan bunyi
+settings.movement	Pergerakan
+settings.restore	Pulihkan lalai
+settings.controls	Kawalan permainan
+settings.rebind	[submit] Ubah butang
+settings.stick	Gerakkan [stick] atau tekan [dpad]   [padCancel] Batal • Had masa 10 saat
+settings.padPrompt	Tekan butang pada alat kawalan.   [padCancel] Batal • Had masa 10 saat
+settings.keyPrompt	Tekan sebarang kekunci.   [keyCancel] Batal • Had masa 10 saat
+settings.listening	Menunggu input…
+settings.unchanged	Butang tidak diubah.
+settings.conflict	Butang sudah digunakan
+settings.swapTitle	Tukar butang?
+settings.swapHelp	{0} digunakan untuk {1}. Tukar dengan {2}?
+settings.swap	Tukar
+settings.keep	Tetapan butang tidak diubah.
+settings.resetTitle	Pulihkan tetapan lalai?
+settings.resetHelp	[submit] Sahkan • Pulihkan tetapan butang lalai untuk peranti ini?
+source.controls.load	Kawalan tersimpan tidak dapat dibaca. Tetapan lalai digunakan.
+source.controls.saved	Kawalan disimpan.
+source.controls.failed	Gagal menyimpan kawalan. Tetapan butang asal dipulihkan.
+source.audio.load	Gagal memuatkan kelantangan. Tetapan lalai digunakan.
+source.audio.failed	Kelantangan gagal disimpan. Perubahan kekal hingga anda keluar.
+source.display.load	Gagal memuatkan paparan. Tetapan lalai digunakan.
+source.display.failed	Paparan gagal disimpan. Perubahan kekal hingga anda keluar.
+source.binding.move	Gerak
+source.binding.moveAlt	Gerak (pilihan kedua)
+source.binding.fire	Tembak
+source.binding.fireAlt	Tembak (pilihan kedua)
+source.binding.bomb	Gugurkan bom
+source.binding.release	Lepaskan Prisma
+source.binding.pause	Jeda
+source.binding.capture	Tangkap skrin
+source.binding.up	Gerak ke atas
+source.binding.down	Gerak ke bawah
+source.binding.left	Gerak ke kiri
+source.binding.right	Gerak ke kanan
+source.binding.upAlt	Gerak ke atas (pilihan kedua)
+source.binding.downAlt	Gerak ke bawah (pilihan kedua)
+source.binding.leftAlt	Gerak ke kiri (pilihan kedua)
+source.binding.rightAlt	Gerak ke kanan (pilihan kedua)
+source.effect.power	Kuasa
+source.effect.sunburst	Ledakan Suria
+source.effect.groundwave	Gelombang Bumi
+source.effect.starLance	Tombak Bintang
+source.effect.spectrum	Pecahan Spektrum
+source.effect.mirrors	Cermin
+source.effect.bass	Dentuman Bes
+source.effect.chain	Kilatan Berantai
+source.effect.party	Pesta Bintang
+source.effect.slipstream	Arus Angin
+source.effect.pileDriver	Pelantak Cerucuk
+source.effect.laser	Jalur Laser
+source.effect.timeWarp	Lenturan Masa
+source.stage.midnight-garden	Taman Tengah Malam
+source.boss.midnight-garden	Bunga Suria
+source.section.seedbeds	Tapak Semaian Terbuka
+source.section.planters	Pasu Terapung
+source.section.canopy	Rimbunan Rendah
+source.section.fissure	Laluan ke Rekahan
+source.section.clearing	Padang Bunga Suria
+source.phase.solar-bloom	Bunga Suria · Gerhana
+source.stage.chrome-canyon	Ngarai Krom
+source.stage.balloon-race	Perlumbaan Belon Udara Panas
+source.boss.chrome-canyon	Penjaga Depoh
+source.section.cut	Celah Krom
+source.section.viaduct	Jejambat Tembaga
+source.section.foundry	Faundri Berliku
+source.section.switchyard	Depoh Kereta Api
+source.phase.switchyard-warden	Meriam rel Penjaga sedia menembak
+source.stage.sky-ocean	Samudera Langit
+source.boss.sky-ocean	Pari Penjaga Pasang Surut
+source.section.shoal	Beting Ungu
+source.section.reef	Terumbu Hanyut
+source.section.tide	Garis Pasang
+source.phase.tidekeeper	Penjaga Pasang Surut • Air naik
+source.stage.electric-city	Kota Elektrik
+source.stage.pinball-paradise	Syurga Pinball
+source.stage.haunted-drive-in	Pawagam Pandu Masuk Berhantu
+source.stage.saturn-disco	Disko Kasut Roda Zuhal
+source.stage.sun-factory	Kilang Matahari
+source.boss.electric-city	Konduktor Grid
+source.section.tram	Trem Terakhir Pulang
+source.section.arcade	Arked Gelap
+source.section.exchange	Stesen Geganti
+source.section.grid	Grid Berarus
+source.phase.grid-conductor	Konduktor Grid • Kedua-dua gegelung aktif
+source.stage.inside-the-prism	Di Dalam Prisma
+source.boss.inside-the-prism	Matahari Berongga
+source.section.threshold	Pintu Bersegi
+source.section.gallery	Galeri Cermin
+source.section.iris	Iris Buta
+source.section.heart	Jantung Prisma
+source.phase.hollow-sun	Matahari Berongga • Korona pecah
+source.phase.open	Bunga Suria mekar
+
+source.section.balloon-race-start	Garisan Mula
+source.section.balloon-race-circus	Sarkas Terbang
+source.section.balloon-race-clouds	Di Atas Awan
+source.section.balloon-race-storm	Barisan Ribut
+source.section.balloon-race-finish	Garisan Penamat
+source.phase.balloon-race-second-wind	Semangat Baharu
+source.phase.balloon-race-headwind	Angin Sakal
+source.midBossTitle.balloon-race	Gupi Ribut
+source.bossTitle.balloon-race	Baron Hembusan
+source.section.chrome-canyon-brass-elevator	Lif Loyang
+source.section.chrome-canyon-hot-wax-bend	Selekoh Lilin Panas
+source.section.chrome-canyon-boogie-boiler	Dandang Boogie
+source.section.chrome-canyon-gold-rush-express	Ekspres Demam Emas
+source.phase.chrome-canyon-double-shift	Dua syif berturut-turut
+source.midBossTitle.chrome-canyon	Penjaga Landasan
+source.section.electric-city-penthouse-funk	Funk di Tingkat Teratas
+source.section.electric-city-neon-fire-escape	Tangga Kecemasan Neon
+source.section.electric-city-radio-freefall	Terjun Bebas Radio
+source.section.electric-city-electric-slide	Gelongsor Elektrik
+source.section.electric-city-midnight-line	Laluan Tengah Malam
+source.phase.electric-city-grid-overload	Grid terlebih beban
+source.midBossTitle.electric-city	Pakar Suis
+source.section.haunted-drive-in-gate	Sedang Ditayangkan
+source.section.haunted-drive-in-snacks	Gerai Snek
+source.section.haunted-drive-in-ushers	Ikut Cahaya
+source.section.haunted-drive-in-saucers	Pencerobohan!
+source.section.haunted-drive-in-projector	Projektor Berhantu
+source.section.haunted-drive-in-cruise	Selekoh Maut
+source.section.haunted-drive-in-double	Dua Filem Serentak
+source.section.haunted-drive-in-reverse	Tukar Gelendong!
+source.section.haunted-drive-in-claw	Makhluk dari Layar
+source.section.haunted-drive-in-monster	Raksasa Gelendong Filem
+source.phase.haunted-drive-in-final-reel	Gelendong terakhir
+source.section.inside-the-prism-kaleidoscope	Kaleidoskop
+source.section.inside-the-prism-mirrorball-stair	Tangga Bola Disko
+source.section.inside-the-prism-double-exposure	Dedahan Berganda
+source.section.inside-the-prism-ultraviolet-dive	Menjunam ke Ultralembayung
+source.section.inside-the-prism-last-dance	Tarian Terakhir
+source.phase.inside-the-prism-full-spectrum	Spektrum penuh
+source.midBossTitle.inside-the-prism	Korona
+source.bossTitle.inside-the-prism	Matahari Berongga
+source.midBossTitle.midnight-garden	Kuntum Suria
+source.phase.midnight-garden-high-pollen	Debunga tebal
+source.section.pinball-paradise-insert	Masukkan Syiling
+source.section.pinball-paradise-bumpers	Lorong Pelantun
+source.section.pinball-paradise-flippers	Demam Pengibas
+source.section.pinball-paradise-crown	Raja Pelantun
+source.section.pinball-paradise-tilt	Mesin senget!
+source.section.pinball-paradise-multiball	Banyak bola!
+source.section.pinball-paradise-million	Laluan Sejuta Dolar
+source.section.pinball-paradise-jackpot	Angka Tujuh Bertuah
+source.phase.pinball-paradise-jackpot	Hadiah utama
+source.section.saturn-disco-stardust	Tarian Debu Bintang
+source.section.saturn-disco-slingshot	Lastik Bulan
+source.section.saturn-disco-binary	Boogie Bintang Kembar
+source.section.saturn-disco-meteor	Derbi Meteor
+source.section.saturn-disco-skate	Kasut Roda Roket
+source.section.saturn-disco-cassini	Celah Cassini
+source.section.saturn-disco-switch	Selekoh Tajam
+source.section.saturn-disco-rings	Gelang Ais
+source.section.saturn-disco-eclipse	Gerhana Penuh
+source.section.saturn-disco-saturn	Zuhal Terbit
+source.phase.saturn-disco-meteor-shower	Hujan meteor
+source.section.sky-ocean-pearl-dive	Menyelam Mencari Mutiara
+source.section.sky-ocean-foam-fanfare	Tiupan Trompet Buih
+source.section.sky-ocean-blue-vinyl-whirlpool	Pusaran Piring Biru
+source.section.sky-ocean-jellyfish-jive	Jive Obor-obor
+source.section.sky-ocean-breakwater-boogie	Boogie Pemecah Ombak
+source.phase.sky-ocean-ink-tide	Pasang dakwat
+source.bossTitle.sky-ocean	Puan Dakwat
+source.section.sun-factory-day-shift	Syif Siang
+source.section.sun-factory-stamping-line	Barisan Penerapan
+source.section.sun-factory-liquid-gold	Emas Cair
+source.section.sun-factory-furnace-hall	Dewan Relau
+source.section.sun-factory-kiln-imp	Jembalang Relau
+source.section.sun-factory-conveyor-dive	Menjunam ke Tali Sawat
+source.section.sun-factory-counterweight	Pemberat Imbang
+source.section.sun-factory-hot-rollers	Penggelek Panas
+source.section.sun-factory-solar-maximum	Kemuncak Aktiviti Suria
+source.section.sun-factory-lady-sol	Puan Suria
+source.phase.sun-factory-stoke-the-forge	Marakkan api relau
+source.phase.sun-factory-solar-maximum	Kemuncak aktiviti suria
+source.phase.finale	Gerakan terakhir

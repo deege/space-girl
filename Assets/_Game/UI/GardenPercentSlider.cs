@@ -10,11 +10,13 @@ namespace SpaceGirl
     {
         [SerializeField] private Text caption, readout;
         private Action back, changed;
+        private GameText text;
         internal int Percent => Mathf.RoundToInt(value) * 5;
 
         /// <summary>Names the control and connects its native slider callback once.</summary>
-        internal void Initialize(string label, float width, int minPercent = 0, int maxPercent = 100)
+        internal void Initialize(GameText catalog, string label, float width, int minPercent = 0, int maxPercent = 100)
         {
+            text = catalog;
             caption.text = label;
             minValue = minPercent / 5f;
             maxValue = maxPercent / 5f;
@@ -28,14 +30,14 @@ namespace SpaceGirl
             back = cancel;
             changed = change;
             SetValueWithoutNotify(percent / 5f);
-            readout.text = $"{Percent}%";
+            readout.text = text.Percent(Percent / 100d);
             gameObject.SetActive(true);
         }
 
         /// <summary>Updates the displayed percentage for both pointer drags and controller adjustments.</summary>
         private void OnPercentChanged(float step)
         {
-            readout.text = $"{Percent}%";
+            readout.text = text.Percent(Percent / 100d);
             changed();
         }
 

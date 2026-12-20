@@ -1,0 +1,355 @@
+menu.title	Ultraviolet Chrome
+menu.brand	Ultraviolet Chrome
+menu.campaign	Εκστρατεία
+record.difficulty	Δυσκολία {0}
+menu.records	Ρεκόρ
+records.failed	Τα τοπικά ρεκόρ δεν είναι διαθέσιμα
+records.ranked	Κορυφαία σκορ 1CC
+records.best	Ρεκόρ πίστας
+records.awards	Επιτεύγματα
+records.next	Επόμενη δυσκολία
+records.empty	Τερμάτισε την εκστρατεία χωρίς επανάληψη για να μπεις στην κατάταξη.
+records.locked	Κλειδωμένο
+records.earned	Κερδήθηκε
+award.first-light	Πρώτο φως — πέρασε τον Κήπο του μεσονυχτίου
+award.high-tide	Πλημμυρίδα — πέρασε την πίστα «Ο ουρανός είναι ωκεανός»
+award.campaign-clear	Μπιζάρισμα — τερμάτισε την εκστρατεία
+award.one-credit	1CC — τερμάτισε με την πρώτη
+award.perfect-album	Πλήρες άλμπουμ — πέρασε μια πίστα με πέντε δίσκους
+challenge.attack	Κυνήγι πόντων
+challenge.revue	Παρέλαση αρχηγών
+revue.select	Διάλεξε πλευρά
+revue.a	Πλευρά Α
+revue.b	Πλευρά Β
+revue.range	{0}  /  {1}
+records.category	{0}  /  {1}
+challenge.rush	Μαραθώνιος αρχηγών
+challenge.locked	Τερμάτισε την εκστρατεία για να ξεκλειδώσεις τον μαραθώνιο αρχηγών.
+challenge.start	Έναρξη
+challenge.restart	Από την αρχή
+challenge.empty	Κανένα σκορ ακόμα
+challenge.kit	Μία προσπάθεια · Τρεις καρδιές · Ισχύς 1 · Χωρίς πρίσμα
+challenge.hud	{0} · {1} · {2}
+menu.arcade	Αρκέιντ
+menu.tutorial	Σχολή πτήσης
+lesson.1	[Move] Άλλαξε πορεία. Μόνο το σημάδι στο στήθος είναι ευάλωτο.
+lesson.2	[Fire] Πυροβόλησε μπροστά. Κράτα πατημένο για συνεχή πυρά.
+lesson.3	[Ground Bomb] Ρίξε βόμβα στους στόχους από κάτω σου.
+lesson.4	[Fire] Χτύπα το πράσινο πρίσμα για να αλλάξει χρώμα.
+lesson.5	[Move] Άγγιξε το πρίσμα για να πάρεις τη φόρτισή του.
+lesson.6	[Prism Release] Ενεργοποίησε την ηλιακή έκλαμψη για να εξαφανίσεις τις σφαίρες.
+lesson.7	[Move] Μείνε ακίνητη. Άσε τη σφαίρα να περάσει ξυστά από το σημάδι.
+lesson.8	[Move] Πιάσε τον χρυσό δίσκο. Με πέντε δίσκους συμπληρώνεις το άλμπουμ.
+lesson.9	Καταρρίψεις, αποφυγές στο τσακ και δίσκοι ανεβάζουν τον ρυθμό. Αν χτυπηθείς, τον χάνεις.
+lesson.skip	[Pause] Παράλειψη
+menu.select	[submit] Επιλογή
+menu.demo	Δοκιμή • {0}
+menu.continue	Συνέχεια
+menu.resumeStage	Συνέχεια  •  {0}
+menu.play	Παίξε
+menu.practice	Εξάσκηση
+menu.settings	Ρυθμίσεις
+menu.quit	Έξοδος
+menu.back	Πίσω
+menu.main	Κύριο μενού
+menu.cancel	Άκυρο
+menu.paused	Παύση
+touch.fire	Πυρά
+touch.bomb	Βόμβα
+touch.prism	Πρίσμα
+menu.resume	Συνέχεια
+menu.retry	Ξανά
+menu.controls	[Move] Κίνηση   [Fire] Πυρά   [Ground Bomb] Βόμβα εδάφους   [Prism Release] Πρίσμα   [Pause] Παύση   [submit] Επιλογή
+
+practice.select	Επιλογή πίστας
+practice.locked	Παίξε την πίστα στην εκστρατεία για να την ξεκλειδώσεις εδώ.
+practice.title	Διάλεξε πίστα
+practice.move	Κίνηση
+practice.choose	Επιλογή
+practice.difficulty	Εξάσκηση / Δυσκολία
+practice.empty	Πρίσμα χωρίς φόρτιση
+practice.kit	Εκκίνηση • Καρδιές {0} • Ισχύς {1} • {2} • Χωρίς γατάκια\nΗ δυσκολία καθορίζει πόσο συχνά πυροβολούν οι εχθροί.
+practice.Easy	Εύκολη
+practice.Normal	Κανονική
+practice.Hard	Δύσκολη
+practice.clear	Επιτυχής εξάσκηση · {0}
+practice.ended	Τέλος εξάσκησης · {0}
+practice.loadFailed	Δεν φορτώθηκαν οι αποθηκευμένες πίστες εξάσκησης.
+practice.saveFailed	Δεν αποθηκεύτηκε η πρόσβαση στη νέα πίστα εξάσκησης.
+
+record.title	Διάλεξε ηρωίδα
+record.back	Πίσω
+record.play	Παίξε ως {0}
+record.GlamRock	Γκλαμ Ροκ
+record.DiscoQueen	Βασίλισσα της ντίσκο
+record.SpaceRacer	Δρομέας του διαστήματος
+abilities.GlamRock	Ηλιακές βολές • Εκρηκτική πύρινη σφαίρα • Μέτρια ταχύτητα
+abilities.DiscoQueen	Βολές σε βεντάλια • Δίσκοι που αναπηδούν • Αργή πτήση
+abilities.SpaceRacer	Ριπές • Εκκένωση προς τα κάτω • Γρήγορη πτήση
+
+results.victory	Νίκη
+results.defeat	Ήττα
+results.viewStats	Στατιστικά
+results.next	Επόμενη πίστα
+results.practice	Εξάσκηση
+results.retry	Επανάληψη πίστας
+results.quit	Έξοδος από το παιχνίδι
+results.level	Στην πίστα
+results.total	Στην εκστρατεία
+results.stats	Στατιστικά
+results.score	Σκορ
+results.time	Χρόνος πτήσης
+results.defeats	Καταρρίψεις
+results.hits	Χτυπήματα
+results.rescues	Διασώσεις
+results.fireAccuracy	Ευστοχία βολών
+results.bombAccuracy	Ευστοχία βομβών
+results.power	Ισχύς {0}/3
+results.hearts	Καρδιές {0}/3
+results.kittens	Γατάκια {0}
+results.charge	{0} ×{1}
+results.grazes	Αποφυγές {0}
+results.records	Δίσκοι {0}/{1}
+results.legacy	Για τις προηγούμενες πίστες αποθηκεύτηκε μόνο το σκορ.
+results.noAccuracy	Στις προηγούμενες πίστες δεν καταγράφηκε η ευστοχία.
+results.destination	Ακολουθεί {0}
+results.complete	Ολοκλήρωση εκστρατείας
+results.clear	Πέρασες την πίστα
+results.ended	Τέλος προσπάθειας
+save.incompatible	Ασύμβατο σημείο ελέγχου. Με το «Παίξε» ξεκινά νέα εκστρατεία.
+save.unreadable	Αδυναμία ανάγνωσης σημείου ελέγχου. Με το «Παίξε» ξεκινά νέα εκστρατεία.
+save.saved	Αποθήκευση επιτυχής • Με τη «Συνέχεια» θα επιστρέψεις εδώ.
+save.firstLight	Ξεκλείδωσες το «Πρώτο φως»
+save.failed	Η εκστρατεία δεν αποθηκεύτηκε. Μπορείς να συνεχίσεις μέχρι να βγεις.
+save.clearFailed	Αποτυχία αποθήκευσης της νίκης ή διαγραφής του σημείου ελέγχου.
+
+hud.level	Πίστα {0} · {1}
+hud.practice	Εξάσκηση · {0} · {1}
+hud.score	Σκορ
+hud.groove	Ρυθμός ×{0}
+notice.extend	Έξτρα καρδιά
+results.oneCredit	1CC • Με την πρώτη
+hud.graze	Ξυστά +{0}
+notice.record	Δίσκος +{0}
+notice.album	Πλήρες άλμπουμ +{0}
+hud.hearts	Καρδιές
+hud.power	Ισχύς
+hud.kittens	Γατάκια
+hud.prism	Πρίσμα
+hud.charges	{0} επίπ. {1}
+notice.spectrum	Ρήξη φάσματος +{0}
+notice.power	Ενίσχυση • Επίπεδο {0}
+notice.charge	{0} επίπ. {1}
+notice.maxPower	Μέγιστη ισχύς!
+notice.fullCharge	Πλήρης φόρτιση!
+notice.cycle	Πρίσμα • {0}
+notice.match	Ταίριασμα! +{0}
+notice.release	Ενεργοποίηση • {0}
+notice.rescue	Έσωσες ένα γατάκι
+notice.rescueBonus	Έσωσες ένα γατάκι +{0}
+notice.saved	Το στιγμιότυπο αποθηκεύτηκε
+notice.failed	Αποτυχία λήψης στιγμιότυπου
+
+settings.options	Επιλογές
+settings.choose	[submit] Διάλεξε τι θα ρυθμίσεις.
+settings.language	Γλώσσα
+settings.system	Γλώσσα συστήματος
+settings.native	Ελληνικά
+settings.keyboard	Πληκτρολόγιο
+settings.controller	Χειριστήριο
+settings.audio	Ήχος
+settings.display	Οθόνη
+settings.flashes	Λιγότερες λάμψεις · {0}
+settings.shake	Δόνηση οθόνης · {0}
+settings.on	Ναι
+settings.off	Όχι
+settings.scale	Μέγεθος HUD
+settings.displayHelp	[horizontal] Μέγεθος HUD   [submit] Εναλλαγή
+settings.audioHelp	[vertical] Κανάλι   [horizontal] Ένταση
+settings.master	Γενική ένταση
+settings.music	Μουσική
+settings.effects	Ηχητικά εφέ
+settings.movement	Κίνηση
+settings.restore	Επαναφορά
+settings.controls	Χειρισμός
+settings.rebind	[submit] Αλλαγή πλήκτρου
+settings.stick	Κούνησε το [stick] ή πάτα το [dpad]    [padCancel] Άκυρο  •  Αναμονή 10 δευτ.
+settings.padPrompt	Πάτα κουμπί στο χειριστήριο.    [padCancel] Άκυρο  •  Αναμονή 10 δευτ.
+settings.keyPrompt	Πάτα ένα πλήκτρο.    [keyCancel] Άκυρο  •  Αναμονή 10 δευτ.
+settings.listening	Αναμονή…
+settings.unchanged	Το πλήκτρο δεν άλλαξε.
+settings.conflict	Πλήκτρο σε χρήση
+settings.swapTitle	Ανταλλαγή πλήκτρων;
+settings.swapHelp	Το {0} αντιστοιχεί στο «{1}». Ανταλλαγή με το {2};
+settings.swap	Ανταλλαγή
+settings.keep	Τα πλήκτρα δεν άλλαξαν.
+settings.resetTitle	Επαναφορά προεπιλογών;
+settings.resetHelp	[submit] Επιβεβαίωση • Επαναφορά αρχικών πλήκτρων της συσκευής;
+
+source.controls.load	Αποτυχία φόρτωσης χειρισμού. Ισχύουν οι προεπιλογές.
+source.controls.saved	Ο χειρισμός αποθηκεύτηκε.
+source.controls.failed	Αποτυχία αποθήκευσης. Επανήλθαν τα προηγούμενα πλήκτρα.
+source.audio.load	Αποτυχία φόρτωσης έντασης. Ισχύουν οι προεπιλογές.
+source.audio.failed	Η ένταση δεν αποθηκεύτηκε. Η αλλαγή ισχύει μέχρι την έξοδο.
+source.display.load	Αποτυχία φόρτωσης οθόνης. Ισχύουν οι προεπιλογές.
+source.display.failed	Οι ρυθμίσεις οθόνης δεν αποθηκεύτηκαν. Ισχύουν μέχρι την έξοδο.
+source.binding.move	Κίνηση
+source.binding.moveAlt	Κίνηση (εναλλ.)
+source.binding.fire	Πυρά
+source.binding.fireAlt	Πυρά (εναλλ.)
+source.binding.bomb	Βόμβα εδάφους
+source.binding.release	Ενεργοποίηση πρίσματος
+source.binding.pause	Παύση
+source.binding.capture	Στιγμιότυπο
+source.binding.up	Πάνω
+source.binding.down	Κάτω
+source.binding.left	Αριστερά
+source.binding.right	Δεξιά
+source.binding.upAlt	Πάνω (εναλλ.)
+source.binding.downAlt	Κάτω (εναλλ.)
+source.binding.leftAlt	Αριστερά (εναλλ.)
+source.binding.rightAlt	Δεξιά (εναλλ.)
+
+source.effect.power	Ισχύς
+source.effect.sunburst	Ηλιακή έκλαμψη
+source.effect.groundwave	Εδαφικό κύμα
+source.effect.starLance	Αστρική λόγχη
+source.effect.spectrum	Ρήξη φάσματος
+source.effect.mirrors	Καθρέφτες
+source.effect.bass	Χτύπος μπάσου
+source.effect.chain	Αλυσιδωτή λάμψη
+source.effect.party	Αστρικό πάρτι
+source.effect.slipstream	Αεροχείμαρρος
+source.effect.pileDriver	Έμβολο
+source.effect.laser	Ακτίνα λέιζερ
+source.effect.timeWarp	Στρέβλωση χρόνου
+
+source.stage.midnight-garden	Κήπος του μεσονυχτίου
+source.boss.midnight-garden	Ηλιακό άνθος
+source.section.seedbeds	Ανοιχτά παρτέρια
+source.section.planters	Αιωρούμενες γλάστρες
+source.section.canopy	Κάτω από τα κλαδιά
+source.section.fissure	Προς το ρήγμα
+source.section.clearing	Ξέφωτο του Ηλιακού άνθους
+source.phase.solar-bloom	Ηλιακό άνθος · Έκλειψη
+
+source.stage.chrome-canyon	Φαράγγι χρωμίου
+source.stage.balloon-race	Ο μεγάλος αγώνας αερόστατων
+source.boss.chrome-canyon	Φύλακας του σταθμού
+source.section.cut	Τομή χρωμίου
+source.section.viaduct	Χάλκινη γέφυρα
+source.section.foundry	Χυτήριο στη στροφή
+source.section.switchyard	Σταθμός διαλογής
+source.phase.switchyard-warden	Τα ηλεκτρομαγνητικά κανόνια του φύλακα είναι έτοιμα
+
+source.stage.sky-ocean	Ο ουρανός είναι ωκεανός
+source.boss.sky-ocean	Σαλάχι της παλίρροιας
+source.section.shoal	Μοβ αβαθή
+source.section.reef	Περιπλανώμενος ύφαλος
+source.section.tide	Γραμμή της παλίρροιας
+source.phase.tidekeeper	Σαλάχι • Η στάθμη ανεβαίνει
+
+source.stage.electric-city	Ηλεκτρική πόλη
+source.stage.pinball-paradise	Παράδεισος του φλίπερ
+source.stage.haunted-drive-in	Στοιχειωμένο ντράιβ ιν
+source.stage.saturn-disco	Ντίσκο με πατίνια στον Κρόνο
+source.stage.sun-factory	Εργοστάσιο ήλιων
+source.boss.electric-city	Μαέστρος του δικτύου
+source.section.tram	Τελευταίο τραμ για το σπίτι
+source.section.arcade	Ουφάδικο στο σκοτάδι
+source.section.exchange	Κέντρο μεταγωγής
+source.section.grid	Δίκτυο υπό τάση
+source.phase.grid-conductor	Μαέστρος • Και τα δύο πηνία υπό τάση
+
+source.stage.inside-the-prism	Μέσα στο πρίσμα
+source.boss.inside-the-prism	Κούφιος ήλιος
+source.section.threshold	Η λαξευτή πύλη
+source.section.gallery	Αίθουσα με καθρέφτες
+source.section.iris	Τυφλή ίριδα
+source.section.heart	Καρδιά του πρίσματος
+source.phase.hollow-sun	Κούφιος ήλιος • Σπασμένο στέμμα
+source.phase.open	Το Ηλιακό άνθος ανοίγει
+
+source.section.balloon-race-start	Γραμμή εκκίνησης
+source.section.balloon-race-circus	Το ιπτάμενο τσίρκο
+source.section.balloon-race-clouds	Πάνω από τα σύννεφα
+source.section.balloon-race-storm	Μέτωπο καταιγίδας
+source.section.balloon-race-finish	Γραμμή τερματισμού
+source.phase.balloon-race-second-wind	Δεύτερη ανάσα
+source.phase.balloon-race-headwind	Κόντρα άνεμος
+source.midBossTitle.balloon-race	Γκάπι ο Σίφουνας
+source.bossTitle.balloon-race	Βαρόνος Φυσερός
+source.section.chrome-canyon-brass-elevator	Μπρούντζινο ασανσέρ
+source.section.chrome-canyon-hot-wax-bend	Στροφή με καυτό κερί
+source.section.chrome-canyon-boogie-boiler	Λέβητας του μπούγκι
+source.section.chrome-canyon-gold-rush-express	Εξπρές του χρυσού
+source.phase.chrome-canyon-double-shift	Διπλή βάρδια
+source.midBossTitle.chrome-canyon	Φύλακας των γραμμών
+source.section.electric-city-penthouse-funk	Φανκ στο ρετιρέ
+source.section.electric-city-neon-fire-escape	Σκάλα κινδύνου από νέον
+source.section.electric-city-radio-freefall	Ράδιο Ελεύθερη Πτώση
+source.section.electric-city-electric-slide	Ηλεκτρικό γλίστρημα
+source.section.electric-city-midnight-line	Μεσονύχτια γραμμή
+source.phase.electric-city-grid-overload	Υπερφόρτωση δικτύου
+source.midBossTitle.electric-city	Άρχοντας των διακοπτών
+source.section.haunted-drive-in-gate	Τώρα προβάλλεται
+source.section.haunted-drive-in-snacks	Κυλικείο
+source.section.haunted-drive-in-ushers	Ακολούθησε το φως
+source.section.haunted-drive-in-saucers	Εισβολή!
+source.section.haunted-drive-in-projector	Στοιχειωμένος προβολέας
+source.section.haunted-drive-in-cruise	Στροφή του θανάτου
+source.section.haunted-drive-in-double	Διπλή προβολή
+source.section.haunted-drive-in-reverse	Άλλαξε μπομπίνες!
+source.section.haunted-drive-in-claw	Βγήκε από την οθόνη
+source.section.haunted-drive-in-monster	Το τέρας της μπομπίνας
+source.phase.haunted-drive-in-final-reel	Τελευταία μπομπίνα
+source.section.inside-the-prism-kaleidoscope	Καλειδοσκόπιο
+source.section.inside-the-prism-mirrorball-stair	Σκάλα προς την ντισκομπάλα
+source.section.inside-the-prism-double-exposure	Διπλή έκθεση
+source.section.inside-the-prism-ultraviolet-dive	Βουτιά στο υπεριώδες
+source.section.inside-the-prism-last-dance	Τελευταίος χορός
+source.phase.inside-the-prism-full-spectrum	Πλήρες φάσμα
+source.midBossTitle.inside-the-prism	Ηλιακό στέμμα
+source.bossTitle.inside-the-prism	Κούφιος ήλιος
+source.midBossTitle.midnight-garden	Ηλιακό μπουμπούκι
+source.phase.midnight-garden-high-pollen	Σύννεφο γύρης
+source.section.pinball-paradise-insert	Ρίξε κέρμα
+source.section.pinball-paradise-bumpers	Διάδρομος αναπήδησης
+source.section.pinball-paradise-flippers	Πυρετός του φλίπερ
+source.section.pinball-paradise-crown	Βασιλιάς της αναπήδησης
+source.section.pinball-paradise-tilt	ΤΙΛΤ!
+source.section.pinball-paradise-multiball	ΠΟΛΛΕΣ ΜΠΑΛΕΣ!
+source.section.pinball-paradise-million	Διάδρομος του εκατομμυρίου
+source.section.pinball-paradise-jackpot	Τυχερά εφτάρια
+source.phase.pinball-paradise-jackpot	Τζάκποτ
+source.section.saturn-disco-stardust	Χορός στην αστερόσκονη
+source.section.saturn-disco-slingshot	Σεληνιακή σφεντόνα
+source.section.saturn-disco-binary	Δυαδικό μπούγκι
+source.section.saturn-disco-meteor	Ντέρμπι μετεώρων
+source.section.saturn-disco-skate	Πατίνια με πυραύλους
+source.section.saturn-disco-cassini	Χάσμα Κασίνι
+source.section.saturn-disco-switch	Φουρκέτα
+source.section.saturn-disco-rings	Δακτύλιοι πάγου
+source.section.saturn-disco-eclipse	Ολική έκλειψη
+source.section.saturn-disco-saturn	Άνοδος του Κρόνου
+source.phase.saturn-disco-meteor-shower	Βροχή διαττόντων
+source.section.sky-ocean-pearl-dive	Βουτιά για μαργαριτάρια
+source.section.sky-ocean-foam-fanfare	Σάλπισμα του αφρού
+source.section.sky-ocean-blue-vinyl-whirlpool	Δίνη μπλε βινυλίου
+source.section.sky-ocean-jellyfish-jive	Τζάιβ των μεδουσών
+source.section.sky-ocean-breakwater-boogie	Μπούγκι στον κυματοθραύστη
+source.phase.sky-ocean-ink-tide	Μελανή παλίρροια
+source.bossTitle.sky-ocean	Μαντάμ Μελανοδοχείο
+source.section.sun-factory-day-shift	Πρωινή βάρδια
+source.section.sun-factory-stamping-line	Γραμμή πρεσών
+source.section.sun-factory-liquid-gold	Υγρός χρυσός
+source.section.sun-factory-furnace-hall	Αίθουσα καμίνων
+source.section.sun-factory-kiln-imp	Διαβολάκι του καμινιού
+source.section.sun-factory-conveyor-dive	Βουτιά στον ιμάντα
+source.section.sun-factory-counterweight	Αντίβαρο
+source.section.sun-factory-hot-rollers	Καυτοί κύλινδροι
+source.section.sun-factory-solar-maximum	Ηλιακό μέγιστο
+source.section.sun-factory-lady-sol	Λαίδη Σολ
+source.phase.sun-factory-stoke-the-forge	Φούντωσε τη φωτιά
+source.phase.sun-factory-solar-maximum	Ηλιακό μέγιστο
+source.phase.finale	Τελευταίο μέρος

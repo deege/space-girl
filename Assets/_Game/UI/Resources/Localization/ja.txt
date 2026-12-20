@@ -1,0 +1,343 @@
+menu.title	ウルトラバイオレット クローム
+menu.brand	ウルトラバイオレット クローム
+menu.campaign	キャンペーン
+record.difficulty	難易度  {0}
+menu.records	記録
+records.failed	本体の記録を読み込めません
+records.ranked	ノーコンティニューランキング
+records.best	ステージ別ベスト
+records.awards	実績
+records.next	次の難易度
+records.empty	リトライせずにキャンペーンをクリアするとランクイン！
+records.locked	未解除
+records.earned	獲得済み
+award.first-light	夜明け — 真夜中の庭園をクリア
+award.high-tide	満ち潮 — 空は大海原をクリア
+award.campaign-clear	アンコール — キャンペーンをクリア
+award.one-credit	1CC — リトライなしでクリア
+award.perfect-album	パーフェクトアルバム — レコードを5枚集めてステージクリア
+challenge.attack	スコアアタック
+challenge.revue	ボスレビュー
+revue.select	レコードの面を選択
+revue.a	A面
+revue.b	B面
+revue.range	{0}  /  {1}
+records.category	{0}  /  {1}
+challenge.rush	ボスラッシュ
+challenge.locked	キャンペーンクリアでボスラッシュが解放されます。
+challenge.start	挑戦する
+challenge.restart	再挑戦
+challenge.empty	記録なし
+challenge.kit	挑戦は1回 · ハート3個 · 火力1 · プリズムなし
+challenge.hud	{0} · {1} · {2}
+menu.arcade	アーケード
+menu.tutorial	飛行訓練
+lesson.1	[Move] 移動しよう。当たり判定は胸のマークだけ！
+lesson.2	[Fire] 前方にショット。長押しで連射しよう。
+lesson.3	[Ground Bomb] 下の敵にはボムを落とそう。
+lesson.4	[Fire] 緑のプリズムを撃って色を変えよう。
+lesson.5	[Move] プリズムに触れてエネルギーをチャージ！
+lesson.6	[Prism Release] サンバーストで敵弾を消そう。
+lesson.7	[Move] 動かずに胸のマークすれすれで弾をかわして、かすりを狙おう。
+lesson.8	[Move] 金のレコードを取ろう。5枚でパーフェクトアルバム！
+lesson.9	撃破、かすり、レコードでグルーヴ上昇！被弾でリセット。
+lesson.skip	[Pause] スキップ
+menu.select	[submit] 決定
+menu.demo	体験版  •  {0}
+menu.continue	つづきから
+menu.resumeStage	つづきから  •  {0}
+menu.play	ゲーム開始
+menu.practice	練習
+menu.settings	設定
+menu.quit	終了
+menu.back	戻る
+menu.main	メインメニュー
+menu.cancel	キャンセル
+menu.paused	ポーズ中
+touch.fire	ショット
+touch.bomb	ボム
+touch.prism	プリズム
+menu.resume	再開
+menu.retry	リトライ
+menu.controls	[Move] 移動   [Fire] ショット   [Ground Bomb] 対地ボム   [Prism Release] プリズム   [Pause] ポーズ   [submit] 決定
+practice.select	ステージ選択
+practice.locked	キャンペーンで遊んだステージを練習できます。
+practice.title	ステージを選択
+practice.move	移動
+practice.choose	決定
+practice.difficulty	練習 / 難易度
+practice.empty	チャージなし
+practice.kit	初期装備 • ハート{0}個 • 火力{1} • {2} • 子猫なし\n難易度で敵の射撃頻度が変わります。
+practice.Easy	かんたん
+practice.Normal	ふつう
+practice.Hard	むずかしい
+practice.clear	練習クリア  •  {0}
+practice.ended	練習終了  •  {0}
+practice.loadFailed	練習ステージの記録を読み込めませんでした。
+practice.saveFailed	練習ステージの解放状況を保存できませんでした。
+record.title	ヒロインを選択
+record.back	戻る
+record.play	{0}で出撃
+record.GlamRock	グラムロック
+record.DiscoQueen	ディスコクイーン
+record.SpaceRacer	スペースレーサー
+abilities.GlamRock	太陽弾 • 爆発する火球 • 標準速度
+abilities.DiscoQueen	ワイドショット • 跳ねるディスク • 低速
+abilities.SpaceRacer	高速連射 • 真下にエネルギー弾 • 高速
+results.victory	勝利
+results.defeat	敗北
+results.viewStats	成績を見る
+results.next	次のステージ
+results.practice	練習ステージ
+results.retry	もう一度挑戦
+results.quit	ゲーム終了
+results.level	今回
+results.total	全ステージ累計
+results.stats	成績
+results.score	スコア
+results.time	飛行時間
+results.defeats	撃破数
+results.hits	被弾数
+results.rescues	救出数
+results.fireAccuracy	ショット命中率
+results.bombAccuracy	対地ボム命中率
+results.power	火力 {0}/3
+results.hearts	ハート {0}/3
+results.kittens	子猫 {0}
+results.charge	{0} ×{1}
+results.grazes	かすり {0}
+results.records	レコード {0}/{1}
+results.legacy	以前のステージはスコアのみ記録されています。
+results.noAccuracy	以前のステージの命中率は記録されていません。
+results.destination	次へ  •  {0}
+results.complete	キャンペーンクリア
+results.clear	ステージクリア
+results.ended	プレイ終了
+save.incompatible	中断データに互換性がありません。「ゲーム開始」で最初から遊べます。
+save.unreadable	中断データを読み込めません。「ゲーム開始」で最初から遊べます。
+save.saved	中断データを保存しました。終了後は「つづきから」で再開できます。
+save.firstLight	「夜明け」を獲得
+save.failed	保存に失敗しました。終了するまでは次のステージに進めます。
+save.clearFailed	クリア記録の保存と中断データの削除に失敗しました。
+hud.level	ステージ{0} · {1}
+hud.practice	練習 · {0} · {1}
+hud.score	スコア
+hud.groove	グルーヴ ×{0}
+notice.extend	ハート追加
+results.oneCredit	1CC • ノーコンティニュークリア
+hud.graze	かすり +{0}
+notice.record	レコード +{0}
+notice.album	パーフェクトアルバム +{0}
+hud.hearts	ハート
+hud.power	火力
+hud.kittens	子猫
+hud.prism	プリズム
+hud.charges	{0} Lv.{1}
+notice.spectrum	スペクトルブレイク +{0}
+notice.power	火力アップ • 段階{0}
+notice.charge	{0} Lv.{1}
+notice.maxPower	火力最大！
+notice.fullCharge	チャージ完了！
+notice.cycle	プリズム • {0}
+notice.match	マッチ！ +{0}
+notice.release	{0}発動！
+notice.rescue	子猫を救出
+notice.rescueBonus	子猫を救出 +{0}
+notice.saved	撮影しました
+notice.failed	撮影失敗
+settings.options	オプション
+settings.choose	[submit] 変更する項目を選んでください。
+settings.language	言語
+settings.system	システム設定に従う
+settings.native	日本語
+settings.keyboard	キーボード
+settings.controller	コントローラー
+settings.audio	サウンド
+settings.display	画面
+settings.flashes	点滅を抑える  •  {0}
+settings.shake	画面の揺れ  •  {0}
+settings.on	オン
+settings.off	オフ
+settings.scale	HUDサイズ
+settings.displayHelp	[horizontal] HUDサイズ変更   [submit] 切替
+settings.audioHelp	[vertical] 音量を選択   [horizontal] 調整
+settings.master	全体音量
+settings.music	音楽
+settings.effects	効果音
+settings.movement	移動
+settings.restore	初期設定に戻す
+settings.controls	操作設定
+settings.rebind	[submit] 割り当て変更
+settings.stick	[stick] を倒すか [dpad] を押してください。   [padCancel] キャンセル • 制限時間10秒
+settings.padPrompt	ボタンを押してください。   [padCancel] キャンセル • 制限時間10秒
+settings.keyPrompt	キーを押してください。   [keyCancel] キャンセル • 制限時間10秒
+settings.listening	入力待ち…
+settings.unchanged	割り当てに変更はありません。
+settings.conflict	割り当てが重複しています
+settings.swapTitle	割り当てを交換しますか？
+settings.swapHelp	{0} は「{1}」に使用中です。{2} と交換しますか？
+settings.swap	交換
+settings.keep	割り当ては変更されませんでした。
+settings.resetTitle	初期設定に戻しますか？
+settings.resetHelp	[submit] 決定 • この機器の操作設定を初期化しますか？
+source.controls.load	操作設定を読み込めません。初期設定を使います。
+source.controls.saved	操作設定を保存しました。
+source.controls.failed	保存できないため、元の操作設定に戻しました。
+source.audio.load	音量を読み込めません。初期設定を使います。
+source.audio.failed	音量を保存できません。終了まで変更が有効です。
+source.display.load	画面設定を読み込めません。初期設定を使います。
+source.display.failed	画面設定を保存できません。終了まで変更が有効です。
+source.binding.move	移動
+source.binding.moveAlt	移動（予備）
+source.binding.fire	ショット
+source.binding.fireAlt	ショット（予備）
+source.binding.bomb	対地ボム
+source.binding.release	プリズム発動
+source.binding.pause	ポーズ
+source.binding.capture	スクリーンショット
+source.binding.up	上に移動
+source.binding.down	下に移動
+source.binding.left	左に移動
+source.binding.right	右に移動
+source.binding.upAlt	上に移動（予備）
+source.binding.downAlt	下に移動（予備）
+source.binding.leftAlt	左に移動（予備）
+source.binding.rightAlt	右に移動（予備）
+source.effect.power	火力
+source.effect.sunburst	サンバースト
+source.effect.groundwave	グラウンドウェーブ
+source.effect.starLance	スターランス
+source.effect.spectrum	スペクトルブレイク
+source.effect.mirrors	ミラー
+source.effect.bass	ベースドロップ
+source.effect.chain	チェインフラッシュ
+source.effect.party	スターパーティー
+source.effect.slipstream	スリップストリーム
+source.effect.pileDriver	パイルドライバー
+source.effect.laser	レーザーライン
+source.effect.timeWarp	タイムワープ
+source.stage.midnight-garden	真夜中の庭園
+source.boss.midnight-garden	太陽の花
+source.section.seedbeds	開けた苗床
+source.section.planters	浮遊プランター
+source.section.canopy	低い木陰
+source.section.fissure	裂け目への道
+source.section.clearing	太陽の花の広場
+source.phase.solar-bloom	太陽の花 · 日食
+source.stage.chrome-canyon	クローム峡谷
+source.stage.balloon-race	大気球レース
+source.boss.chrome-canyon	操車場の番人
+source.section.cut	銀色の切り通し
+source.section.viaduct	銅の高架橋
+source.section.foundry	つづら折りの鋳造所
+source.section.switchyard	操車場
+source.phase.switchyard-warden	番人のレールガン充填完了
+source.stage.sky-ocean	空は大海原
+source.boss.sky-ocean	潮の番人マンタ
+source.section.shoal	紫の浅瀬
+source.section.reef	漂うサンゴ礁
+source.section.tide	潮目
+source.phase.tidekeeper	潮の番人 • 上げ潮
+source.stage.electric-city	電光都市
+source.stage.pinball-paradise	ピンボール天国
+source.stage.haunted-drive-in	呪いの野外シネマ
+source.stage.saturn-disco	土星のローラーディスコ
+source.stage.sun-factory	太陽工場
+source.boss.electric-city	電網の指揮者
+source.section.tram	帰りの終電
+source.section.arcade	停電のゲームセンター
+source.section.exchange	中継局
+source.section.grid	通電する送電網
+source.phase.grid-conductor	電網の指揮者 • 両コイル通電
+source.stage.inside-the-prism	プリズムの中へ
+source.boss.inside-the-prism	虚ろな太陽
+source.section.threshold	結晶の扉
+source.section.gallery	鏡の回廊
+source.section.iris	盲目の虹彩
+source.section.heart	プリズムの核
+source.phase.hollow-sun	虚ろな太陽 • 砕けたコロナ
+source.phase.open	太陽の花が開く
+
+source.section.balloon-race-start	スタートライン
+source.section.balloon-race-circus	空飛ぶサーカス
+source.section.balloon-race-clouds	雲の上へ
+source.section.balloon-race-storm	嵐の前線
+source.section.balloon-race-finish	ゴールライン
+source.phase.balloon-race-second-wind	再加速
+source.phase.balloon-race-headwind	向かい風
+source.midBossTitle.balloon-race	疾風グッピー
+source.bossTitle.balloon-race	ふいご男爵
+source.section.chrome-canyon-brass-elevator	真鍮の昇降機
+source.section.chrome-canyon-hot-wax-bend	熱いワックスのカーブ
+source.section.chrome-canyon-boogie-boiler	ブギーボイラー
+source.section.chrome-canyon-gold-rush-express	ゴールドラッシュ特急
+source.phase.chrome-canyon-double-shift	連続勤務
+source.midBossTitle.chrome-canyon	線路の番人
+source.section.electric-city-penthouse-funk	最上階のファンク
+source.section.electric-city-neon-fire-escape	ネオンの非常階段
+source.section.electric-city-radio-freefall	電波のフリーフォール
+source.section.electric-city-electric-slide	エレクトリックスライド
+source.section.electric-city-midnight-line	真夜中の路線
+source.phase.electric-city-grid-overload	電力網の過負荷
+source.midBossTitle.electric-city	スイッチマスター
+source.section.haunted-drive-in-gate	ただいま上映中
+source.section.haunted-drive-in-snacks	売店
+source.section.haunted-drive-in-ushers	光を追え
+source.section.haunted-drive-in-saucers	侵略だ！
+source.section.haunted-drive-in-projector	幽霊映写機
+source.section.haunted-drive-in-cruise	魔のカーブ
+source.section.haunted-drive-in-double	二本立て
+source.section.haunted-drive-in-reverse	フィルム交換！
+source.section.haunted-drive-in-claw	スクリーンからの訪問者
+source.section.haunted-drive-in-monster	フィルムの怪物
+source.phase.haunted-drive-in-final-reel	最後のリール
+source.section.inside-the-prism-kaleidoscope	万華鏡
+source.section.inside-the-prism-mirrorball-stair	ミラーボールの階段
+source.section.inside-the-prism-double-exposure	二重露光
+source.section.inside-the-prism-ultraviolet-dive	紫外線ダイブ
+source.section.inside-the-prism-last-dance	ラストダンス
+source.phase.inside-the-prism-full-spectrum	全スペクトル
+source.midBossTitle.inside-the-prism	コロナ
+source.bossTitle.inside-the-prism	虚ろな太陽
+source.midBossTitle.midnight-garden	太陽のつぼみ
+source.phase.midnight-garden-high-pollen	花粉大量飛散
+source.section.pinball-paradise-insert	コインを入れてください
+source.section.pinball-paradise-bumpers	バンパー横丁
+source.section.pinball-paradise-flippers	フリッパーフィーバー
+source.section.pinball-paradise-crown	バンパーキング
+source.section.pinball-paradise-tilt	ティルト！
+source.section.pinball-paradise-multiball	マルチボール！
+source.section.pinball-paradise-million	百万ドルのレーン
+source.section.pinball-paradise-jackpot	ラッキーセブン
+source.phase.pinball-paradise-jackpot	ジャックポット
+source.section.saturn-disco-stardust	星くずシャッフル
+source.section.saturn-disco-slingshot	月面スリングショット
+source.section.saturn-disco-binary	連星ブギ
+source.section.saturn-disco-meteor	流星ダービー
+source.section.saturn-disco-skate	ロケットスケート
+source.section.saturn-disco-cassini	カッシーニの間隙
+source.section.saturn-disco-switch	急折り返し
+source.section.saturn-disco-rings	氷の環
+source.section.saturn-disco-eclipse	皆既日食
+source.section.saturn-disco-saturn	昇る土星
+source.phase.saturn-disco-meteor-shower	流星群
+source.section.sky-ocean-pearl-dive	真珠を求めて
+source.section.sky-ocean-foam-fanfare	波しぶきのファンファーレ
+source.section.sky-ocean-blue-vinyl-whirlpool	青いレコードの渦
+source.section.sky-ocean-jellyfish-jive	クラゲのジャイブ
+source.section.sky-ocean-breakwater-boogie	防波堤ブギ
+source.phase.sky-ocean-ink-tide	墨の潮
+source.bossTitle.sky-ocean	マダム・インク
+source.section.sun-factory-day-shift	日勤
+source.section.sun-factory-stamping-line	プレスライン
+source.section.sun-factory-liquid-gold	液体の黄金
+source.section.sun-factory-furnace-hall	溶鉱炉の間
+source.section.sun-factory-kiln-imp	窯の小鬼
+source.section.sun-factory-conveyor-dive	コンベアダイブ
+source.section.sun-factory-counterweight	釣り合いおもり
+source.section.sun-factory-hot-rollers	灼熱のローラー
+source.section.sun-factory-solar-maximum	太陽活動極大期
+source.section.sun-factory-lady-sol	レディ・ソル
+source.phase.sun-factory-stoke-the-forge	炉の火を強めろ
+source.phase.sun-factory-solar-maximum	太陽活動極大期
+source.phase.finale	最終楽章

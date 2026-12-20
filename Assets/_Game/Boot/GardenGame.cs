@@ -84,10 +84,7 @@ namespace SpaceGirl
         {
             var args = Environment.GetCommandLineArgs();
             int language = Array.IndexOf(args, "-sg-language");
-            string requested = language >= 0 && language + 1 < args.Length
-                ? args[language + 1] : System.Globalization.CultureInfo.CurrentUICulture.Name;
-            text = new GameText(requested, tag => Resources.Load<TextAsset>("Localization/" + tag)?.text);
-            menuView.SetText(text);
+            string launchLanguage = language >= 0 && language + 1 < args.Length ? args[language + 1] : null;
             int replayArg = Array.IndexOf(args, "-sg-replay");
             replayRequested = Debug.isDebugBuild && replayArg >= 0;
             string scratch = Debug.isDebugBuild ? Environment.GetEnvironmentVariable("SPACE_GIRL_SAVE_DIRECTORY") : null;
@@ -113,7 +110,6 @@ namespace SpaceGirl
             DisplayStore ??= new EasySaveDisplayStore(directory);
             AudioStore ??= new EasySaveAudioStore(directory);
             BindingStore ??= new EasySaveBindingStore(directory);
-            if (!singleStageDemo) LoadProgression(directory);
             stageData = campaign[0].Load();
             if (!singleStageDemo && Debug.isDebugBuild && Array.IndexOf(args, "-sg-scenery-tour") >= 0)
             {
@@ -141,11 +137,15 @@ namespace SpaceGirl
             menu = menuView;
             field = new GardenField(GetComponent<Camera>(), art, campaign[0].scenery);
             sound = new GardenAudio(gameObject, sounds, AudioStore);
-            menu.SetSettings(input.Bindings, sound, new DisplaySettings(DisplayStore, prefs =>
+            var display = new DisplaySettings(DisplayStore, prefs =>
             {
                 menu.ScaleHud(prefs.hudPercent);
                 field.SetDisplay(prefs);
-            }));
+            });
+            menuView.LanguageSelected = ApplyLanguage;
+            ApplyLanguage(launchLanguage ?? display.Current.language);
+            menu.SetSettings(input.Bindings, sound, display);
+            if (!singleStageDemo) LoadProgression(directory);
             Resize();
 #if UNITY_EDITOR
             if (rehearsal != null)
@@ -167,6 +167,28 @@ namespace SpaceGirl
                 campaignIdentity = CampaignRunIdentity.Start(true);
                 EnterStage(0, StageEntry.Starter);
             }
+        }
+
+        /// <summary>Apply the launch override or profile choice without restarting a paused run.</summary>
+        private void ApplyLanguage(string language)
+        {
+            bool automatic = string.IsNullOrEmpty(language);
+            string requested = automatic ? System.Globalization.CultureInfo.CurrentUICulture.Name : language;
+            text = new GameText(requested, tag => Resources.Load<TextAsset>("Localization/" + tag)?.text);
+            menuView.SetText(text, automatic);
+            if (run != null) RefreshStageTitle();
+        }
+
+        /// <summary>Rebuild the current stage and boss captions on entry or a language change during pause.</summary>
+        private void RefreshStageTitle()
+        {
+            var stage = FlightStage;
+            string title = text.FromSource(stage.title);
+            string label = CampaignRun ? text.Format("hud.level", stageIndex + 1, title) : title;
+            if (runKind == RunKind.Practice) label = text.Format("hud.practice", text["practice." + difficulty], title);
+            if (Challenge) label = text.Format("challenge.hud", ChallengeTitle, text["practice." + difficulty], stageIndex + 1);
+            if (runKind == RunKind.Tutorial) label = text["menu.tutorial"];
+            menu.SetStage(label, stage.bossTitle, stage.midBossTitle);
         }
 
         /// <summary>Opens the campaign and Practice stores for the full player.</summary>
@@ -205,7 +227,7 @@ namespace SpaceGirl
             selectedAlbum = null;
             field.Attract(campaign[0].scenery);
             Action resume = null;
-            string slotMessage = null;
+            Func<string> slotMessage = null;
             if (!sceneryTour && !singleStageDemo)
             {
                 try
@@ -219,15 +241,15 @@ namespace SpaceGirl
                             // An older checkpoint proves arrival at every preceding stage.
                             for (int prior = 0; prior < index; prior++) RememberStage(campaign[prior].stageId);
                             resume = () => ContinueCampaign(index, entry, save);
-                            slotMessage = text.Format("menu.resumeStage", text.FromSource(campaign[index].title));
+                            slotMessage = () => text.Format("menu.resumeStage", text.FromSource(campaign[index].title));
                         }
-                        else slotMessage = text["save.incompatible"];
+                        else slotMessage = () => text["save.incompatible"];
                     }
                 }
                 catch (Exception error)
                 {
                     Debug.LogWarning($"Could not load the campaign checkpoint: {error.Message}");
-                    slotMessage = text["save.unreadable"];
+                    slotMessage = () => text["save.unreadable"];
                 }
             }
             menu.MainMenu(StartPlay, resume, slotMessage, singleStageDemo ? null : ShowPractice,
@@ -449,12 +471,7 @@ namespace SpaceGirl
                 if (playtest != null) pilot = playtest.Begin(encounter, track);
             }
             if (pilot != input) Debug.Log($"Replay entered {stage.stageId} at score {run.Score}, hearts {run.Hearts}.");
-            string title = text.FromSource(stage.title);
-            string label = CampaignRun ? text.Format("hud.level", stageIndex + 1, title) : title;
-            if (runKind == RunKind.Practice) label = text.Format("hud.practice", text["practice." + difficulty], title);
-            if (Challenge) label = text.Format("challenge.hud", ChallengeTitle, text["practice." + difficulty], stageIndex + 1);
-            if (runKind == RunKind.Tutorial) label = text["menu.tutorial"];
-            menu.SetStage(label, stage.bossTitle, stage.midBossTitle);
+            RefreshStageTitle();
             field.BeginRun(activeStage.sections, stage.scenery, selectedAlbum, activeStage == shortStageData ? shortArt : null);
             nextSceneryCapture = 0;
             Resume();

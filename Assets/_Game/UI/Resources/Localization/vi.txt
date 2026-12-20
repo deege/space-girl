@@ -1,0 +1,343 @@
+menu.title	Ultraviolet Chrome
+menu.brand	Ultraviolet Chrome
+menu.campaign	Chiến dịch
+record.difficulty	Độ khó  {0}
+menu.records	Kỷ lục
+records.failed	Không đọc được kỷ lục trên máy
+records.ranked	Bảng xếp hạng 1CC
+records.best	Kỷ lục từng màn
+records.awards	Thành tựu
+records.next	Độ khó kế tiếp
+records.empty	Hoàn thành chiến dịch mà không thử lại để vào bảng xếp hạng.
+records.locked	Chưa mở khóa
+records.earned	Đã đạt
+award.first-light	Bình minh — Vượt qua Vườn khuya
+award.high-tide	Triều dâng — Vượt qua Biển trời
+award.campaign-clear	Diễn tiếp — Hoàn thành chiến dịch
+award.one-credit	1CC — Về đích mà không thử lại
+award.perfect-album	Album hoàn hảo — Qua màn với đủ 5 đĩa than
+challenge.attack	Săn điểm
+challenge.revue	Đại hội trùm
+revue.select	Chọn mặt đĩa
+revue.a	Mặt A
+revue.b	Mặt B
+revue.range	{0}  /  {1}
+records.category	{0}  /  {1}
+challenge.rush	Đấu trùm liên hoàn
+challenge.locked	Hoàn thành chiến dịch để mở chế độ Đấu trùm liên hoàn.
+challenge.start	Bắt đầu
+challenge.restart	Thử lại
+challenge.empty	Chưa có điểm
+challenge.kit	Một lượt · 3 tim · Hỏa lực 1 · Không có lăng kính
+challenge.hud	{0} · {1} · {2}
+menu.arcade	Arcade
+menu.tutorial	Trường bay
+lesson.1	[Move] Lái nhân vật. Chỉ dấu trên ngực mới nhận sát thương.
+lesson.2	[Fire] Bắn về phía trước. Giữ để bắn liên tục.
+lesson.3	[Ground Bomb] Thả bom xuống mục tiêu bên dưới.
+lesson.4	[Fire] Bắn lăng kính xanh lá để đổi màu.
+lesson.5	[Move] Bay vào lăng kính để tích năng lượng.
+lesson.6	[Prism Release] Dùng Bùng nổ mặt trời để xóa đạn.
+lesson.7	[Move] Giữ yên để đạn sượt qua mép dấu trên ngực.
+lesson.8	[Move] Bắt đĩa vàng. Thu đủ 5 đĩa để có Album hoàn hảo.
+lesson.9	Hạ địch, né sát đạn và thu đĩa để tăng nhịp. Trúng đòn sẽ mất nhịp.
+lesson.skip	[Pause] Bỏ qua
+menu.select	[submit] Chọn
+menu.demo	Bản chơi thử  •  {0}
+menu.continue	Chơi tiếp
+menu.resumeStage	Chơi tiếp  •  {0}
+menu.play	Chơi
+menu.practice	Luyện tập
+menu.settings	Cài đặt
+menu.quit	Thoát
+menu.back	Quay lại
+menu.main	Menu chính
+menu.cancel	Hủy
+menu.paused	Tạm dừng
+touch.fire	Bắn
+touch.bomb	Bom
+touch.prism	Lăng kính
+menu.resume	Tiếp tục
+menu.retry	Thử lại
+menu.controls	[Move] Di chuyển   [Fire] Bắn   [Ground Bomb] Thả bom   [Prism Release] Lăng kính   [Pause] Tạm dừng   [submit] Chọn
+practice.select	Chọn màn
+practice.locked	Chơi một màn trong chiến dịch để mở khóa màn đó tại đây.
+practice.title	Chọn màn chơi
+practice.move	Di chuyển
+practice.choose	Chọn
+practice.difficulty	Luyện tập / Độ khó
+practice.empty	Lăng kính chưa nạp
+practice.kit	Khởi đầu • {0} tim • Hỏa lực {1} • {2} • Không có mèo con\nĐộ khó ảnh hưởng đến tần suất bắn của địch.
+practice.Easy	Dễ
+practice.Normal	Bình thường
+practice.Hard	Khó
+practice.clear	Qua màn tập  •  {0}
+practice.ended	Kết thúc luyện tập  •  {0}
+practice.loadFailed	Không tải được các màn tập đã lưu.
+practice.saveFailed	Không lưu được màn tập vừa mở khóa.
+record.title	Chọn nữ chính
+record.back	Quay lại
+record.play	Chơi với {0}
+record.GlamRock	Ngôi sao Glam Rock
+record.DiscoQueen	Nữ hoàng Disco
+record.SpaceRacer	Tay đua vũ trụ
+abilities.GlamRock	Đạn mặt trời • Cầu lửa phát nổ • Tốc độ vừa
+abilities.DiscoQueen	Đạn hình quạt • Đĩa nảy • Bay chậm
+abilities.SpaceRacer	Bắn liên thanh • Thả năng lượng thẳng xuống • Bay nhanh
+results.victory	Chiến thắng
+results.defeat	Thất bại
+results.viewStats	Xem thống kê
+results.next	Màn tiếp theo
+results.practice	Các màn tập
+results.retry	Chơi lại màn
+results.quit	Thoát game
+results.level	Màn này
+results.total	Cả chiến dịch
+results.stats	Thống kê
+results.score	Điểm
+results.time	Thời gian bay
+results.defeats	Địch đã hạ
+results.hits	Số lần trúng đòn
+results.rescues	Số lần cứu hộ
+results.fireAccuracy	Tỉ lệ bắn trúng
+results.bombAccuracy	Tỉ lệ thả bom trúng
+results.power	Hỏa lực {0}/3
+results.hearts	Tim {0}/3
+results.kittens	Mèo con {0}
+results.charge	{0} ×{1}
+results.grazes	Né sát {0}
+results.records	Đĩa than {0}/{1}
+results.legacy	Các màn trước trong bản lưu này chỉ ghi lại điểm số.
+results.noAccuracy	Các màn trước trong bản lưu này không ghi lại độ chính xác của vũ khí.
+results.destination	Tiếp theo  •  {0}
+results.complete	Hoàn thành chiến dịch
+results.clear	Qua màn
+results.ended	Kết thúc lượt
+save.incompatible	Điểm lưu không tương thích. Chọn Chơi để bắt đầu chiến dịch mới.
+save.unreadable	Không đọc được điểm lưu. Chọn Chơi để bắt đầu chiến dịch mới.
+save.saved	Đã lưu • Sau khi thoát, chọn Chơi tiếp để bắt đầu từ đây.
+save.firstLight	Đã mở khóa Bình minh
+save.failed	Không lưu được chiến dịch. Bạn vẫn có thể sang màn tiếp theo trước khi thoát.
+save.clearFailed	Không lưu được kết quả chiến dịch hoặc xóa điểm lưu.
+hud.level	Màn {0} · {1}
+hud.practice	Luyện tập · {0} · {1}
+hud.score	Điểm
+hud.groove	Nhịp ×{0}
+notice.extend	Thêm tim
+results.oneCredit	1CC • Phá đảo trong một lượt
+hud.graze	Né sát +{0}
+notice.record	Đĩa than +{0}
+notice.album	Album hoàn hảo +{0}
+hud.hearts	Tim
+hud.power	Hỏa lực
+hud.kittens	Mèo con
+hud.prism	Lăng kính
+hud.charges	{0} cấp {1}
+notice.spectrum	Vỡ quang phổ +{0}
+notice.power	Tăng hỏa lực • Cấp {0}
+notice.charge	{0} cấp {1}
+notice.maxPower	Hỏa lực tối đa!
+notice.fullCharge	Đã nạp đầy!
+notice.cycle	Lăng kính • {0}
+notice.match	Trùng màu! +{0}
+notice.release	Đã dùng {0}
+notice.rescue	Đã cứu mèo con
+notice.rescueBonus	Đã cứu mèo con +{0}
+notice.saved	Đã lưu ảnh chụp
+notice.failed	Chụp màn hình thất bại
+settings.options	Tùy chọn
+settings.choose	[submit] Chọn mục cần chỉnh.
+settings.language	Ngôn ngữ
+settings.system	Ngôn ngữ hệ thống
+settings.native	Tiếng Việt
+settings.keyboard	Bàn phím
+settings.controller	Tay cầm
+settings.audio	Âm thanh
+settings.display	Hiển thị
+settings.flashes	Giảm chớp sáng  •  {0}
+settings.shake	Rung màn hình  •  {0}
+settings.on	Bật
+settings.off	Tắt
+settings.scale	Cỡ HUD
+settings.displayHelp	[horizontal] Đổi cỡ HUD   [submit] Bật/tắt
+settings.audioHelp	[vertical] Chọn âm lượng   [horizontal] Điều chỉnh
+settings.master	Âm lượng tổng
+settings.music	Nhạc
+settings.effects	Hiệu ứng âm thanh
+settings.movement	Di chuyển
+settings.restore	Khôi phục mặc định
+settings.controls	Điều khiển
+settings.rebind	[submit] Đổi nút
+settings.stick	Gạt [stick] hoặc nhấn [dpad]   [padCancel] Hủy • Chờ 10 giây
+settings.padPrompt	Nhấn một nút trên tay cầm.   [padCancel] Hủy • Chờ 10 giây
+settings.keyPrompt	Nhấn một phím.   [keyCancel] Hủy • Chờ 10 giây
+settings.listening	Chờ nhập…
+settings.unchanged	Nút không thay đổi.
+settings.conflict	Trùng nút
+settings.swapTitle	Hoán đổi nút?
+settings.swapHelp	{0} đã được gán cho {1}. Đổi với {2}?
+settings.swap	Hoán đổi
+settings.keep	Giữ nguyên các nút.
+settings.resetTitle	Khôi phục mặc định?
+settings.resetHelp	[submit] Xác nhận • Đặt lại các nút mặc định cho thiết bị này?
+source.controls.load	Không đọc được cài đặt điều khiển. Đang dùng mặc định.
+source.controls.saved	Đã lưu cài đặt điều khiển.
+source.controls.failed	Không lưu được. Đã khôi phục các nút cũ.
+source.audio.load	Không tải được âm lượng đã lưu. Đang dùng mặc định.
+source.audio.failed	Không lưu được âm lượng. Thay đổi chỉ có hiệu lực đến khi thoát.
+source.display.load	Không tải được cài đặt hiển thị. Đang dùng mặc định.
+source.display.failed	Không lưu được cài đặt hiển thị. Thay đổi chỉ có hiệu lực đến khi thoát.
+source.binding.move	Di chuyển
+source.binding.moveAlt	Di chuyển (phụ)
+source.binding.fire	Bắn
+source.binding.fireAlt	Bắn (phụ)
+source.binding.bomb	Thả bom
+source.binding.release	Kích hoạt lăng kính
+source.binding.pause	Tạm dừng
+source.binding.capture	Chụp màn hình
+source.binding.up	Đi lên
+source.binding.down	Đi xuống
+source.binding.left	Sang trái
+source.binding.right	Sang phải
+source.binding.upAlt	Đi lên (phụ)
+source.binding.downAlt	Đi xuống (phụ)
+source.binding.leftAlt	Sang trái (phụ)
+source.binding.rightAlt	Sang phải (phụ)
+source.effect.power	Hỏa lực
+source.effect.sunburst	Bùng nổ mặt trời
+source.effect.groundwave	Sóng địa chấn
+source.effect.starLance	Thương sao
+source.effect.spectrum	Vỡ quang phổ
+source.effect.mirrors	Gương
+source.effect.bass	Bass dồn
+source.effect.chain	Chớp liên hoàn
+source.effect.party	Tiệc sao
+source.effect.slipstream	Luồng gió đuôi
+source.effect.pileDriver	Búa đóng cọc
+source.effect.laser	Tia laser
+source.effect.timeWarp	Bẻ cong thời gian
+source.stage.midnight-garden	Vườn khuya
+source.boss.midnight-garden	Hoa mặt trời
+source.section.seedbeds	Luống ươm ngoài trời
+source.section.planters	Chậu cây lơ lửng
+source.section.canopy	Tán cây thấp
+source.section.fissure	Đường vào khe nứt
+source.section.clearing	Khoảng trống Hoa mặt trời
+source.phase.solar-bloom	Hoa mặt trời · Nhật thực
+source.stage.chrome-canyon	Hẻm núi crôm
+source.stage.balloon-race	Đại đua khinh khí cầu
+source.boss.chrome-canyon	Hộ vệ sân ga
+source.section.cut	Khe núi crôm
+source.section.viaduct	Cầu cạn bằng đồng
+source.section.foundry	Xưởng đúc đường đèo
+source.section.switchyard	Bãi chuyển đường ray
+source.phase.switchyard-warden	Pháo điện từ của hộ vệ đã lên nòng
+source.stage.sky-ocean	Biển trời
+source.boss.sky-ocean	Cá đuối giữ triều
+source.section.shoal	Bãi cạn tím
+source.section.reef	Rạn san hô trôi
+source.section.tide	Vạch thủy triều
+source.phase.tidekeeper	Kẻ giữ triều • Nước dâng
+source.stage.electric-city	Thành phố điện
+source.stage.pinball-paradise	Thiên đường pinball
+source.stage.haunted-drive-in	Rạp phim ngoài trời ma ám
+source.stage.saturn-disco	Sàn trượt disco Sao Thổ
+source.stage.sun-factory	Nhà máy mặt trời
+source.boss.electric-city	Nhạc trưởng lưới điện
+source.section.tram	Chuyến tàu điện cuối
+source.section.arcade	Khu trò chơi mất điện
+source.section.exchange	Trạm chuyển tiếp
+source.section.grid	Lưới điện đang hoạt động
+source.phase.grid-conductor	Nhạc trưởng • Cả hai cuộn dây đã có điện
+source.stage.inside-the-prism	Trong lăng kính
+source.boss.inside-the-prism	Mặt trời rỗng
+source.section.threshold	Cánh cửa pha lê
+source.section.gallery	Hành lang gương
+source.section.iris	Mống mắt mù
+source.section.heart	Trái tim lăng kính
+source.phase.hollow-sun	Mặt trời rỗng • Vành nhật hoa vỡ tan
+source.phase.open	Hoa mặt trời nở
+
+source.section.balloon-race-start	Vạch xuất phát
+source.section.balloon-race-circus	Gánh xiếc trên không
+source.section.balloon-race-clouds	Trên tầng mây
+source.section.balloon-race-storm	Tâm bão
+source.section.balloon-race-finish	Vạch đích
+source.phase.balloon-race-second-wind	Lấy lại sức
+source.phase.balloon-race-headwind	Gió ngược
+source.midBossTitle.balloon-race	Cá bảy màu cuồng phong
+source.bossTitle.balloon-race	Nam tước Ống Bễ
+source.section.chrome-canyon-brass-elevator	Thang máy đồng thau
+source.section.chrome-canyon-hot-wax-bend	Khúc cua sáp nóng
+source.section.chrome-canyon-boogie-boiler	Nồi hơi nhảy boogie
+source.section.chrome-canyon-gold-rush-express	Tàu tốc hành tìm vàng
+source.phase.chrome-canyon-double-shift	Hai ca liên tiếp
+source.midBossTitle.chrome-canyon	Hộ vệ đường ray
+source.section.electric-city-penthouse-funk	Funk trên tầng thượng
+source.section.electric-city-neon-fire-escape	Thang thoát hiểm neon
+source.section.electric-city-radio-freefall	Rơi tự do theo sóng radio
+source.section.electric-city-electric-slide	Vũ điệu điện giật
+source.section.electric-city-midnight-line	Tuyến tàu nửa đêm
+source.phase.electric-city-grid-overload	Lưới điện quá tải
+source.midBossTitle.electric-city	Bậc thầy công tắc
+source.section.haunted-drive-in-gate	Đang chiếu
+source.section.haunted-drive-in-snacks	Quầy đồ ăn
+source.section.haunted-drive-in-ushers	Đi theo ánh sáng
+source.section.haunted-drive-in-saucers	Xâm lăng!
+source.section.haunted-drive-in-projector	Máy chiếu ma
+source.section.haunted-drive-in-cruise	Khúc cua tử thần
+source.section.haunted-drive-in-double	Hai phim liên tiếp
+source.section.haunted-drive-in-reverse	Thay cuộn phim!
+source.section.haunted-drive-in-claw	Thứ đến từ màn bạc
+source.section.haunted-drive-in-monster	Quái vật cuộn phim
+source.phase.haunted-drive-in-final-reel	Cuộn phim cuối
+source.section.inside-the-prism-kaleidoscope	Kính vạn hoa
+source.section.inside-the-prism-mirrorball-stair	Cầu thang cầu gương
+source.section.inside-the-prism-double-exposure	Phơi sáng kép
+source.section.inside-the-prism-ultraviolet-dive	Lao vào tia cực tím
+source.section.inside-the-prism-last-dance	Điệu nhảy cuối
+source.phase.inside-the-prism-full-spectrum	Toàn dải quang phổ
+source.midBossTitle.inside-the-prism	Nhật hoa
+source.bossTitle.inside-the-prism	Mặt trời rỗng
+source.midBossTitle.midnight-garden	Nụ hoa mặt trời
+source.phase.midnight-garden-high-pollen	Phấn hoa dày đặc
+source.section.pinball-paradise-insert	Hãy bỏ xu
+source.section.pinball-paradise-bumpers	Hẻm đệm nảy
+source.section.pinball-paradise-flippers	Cơn sốt cần gạt
+source.section.pinball-paradise-crown	Vua đệm nảy
+source.section.pinball-paradise-tilt	Nghiêng máy!
+source.section.pinball-paradise-multiball	Đa bi!
+source.section.pinball-paradise-million	Đường bi triệu đô
+source.section.pinball-paradise-jackpot	Số bảy may mắn
+source.phase.pinball-paradise-jackpot	Trúng độc đắc
+source.section.saturn-disco-stardust	Điệu shuffle bụi sao
+source.section.saturn-disco-slingshot	Ná mặt trăng
+source.section.saturn-disco-binary	Boogie sao đôi
+source.section.saturn-disco-meteor	Cuộc đua sao băng
+source.section.saturn-disco-skate	Giày trượt tên lửa
+source.section.saturn-disco-cassini	Khe Cassini
+source.section.saturn-disco-switch	Cua tay áo
+source.section.saturn-disco-rings	Vành đai băng
+source.section.saturn-disco-eclipse	Nhật thực toàn phần
+source.section.saturn-disco-saturn	Sao Thổ mọc
+source.phase.saturn-disco-meteor-shower	Mưa sao băng
+source.section.sky-ocean-pearl-dive	Lặn tìm ngọc trai
+source.section.sky-ocean-foam-fanfare	Kèn vang bọt sóng
+source.section.sky-ocean-blue-vinyl-whirlpool	Xoáy đĩa than xanh
+source.section.sky-ocean-jellyfish-jive	Sứa nhảy jive
+source.section.sky-ocean-breakwater-boogie	Boogie trên đê chắn sóng
+source.phase.sky-ocean-ink-tide	Triều mực
+source.bossTitle.sky-ocean	Quý bà Lọ Mực
+source.section.sun-factory-day-shift	Ca ngày
+source.section.sun-factory-stamping-line	Dây chuyền dập
+source.section.sun-factory-liquid-gold	Vàng lỏng
+source.section.sun-factory-furnace-hall	Sảnh lò luyện
+source.section.sun-factory-kiln-imp	Quỷ nhỏ lò nung
+source.section.sun-factory-conveyor-dive	Bổ nhào xuống băng chuyền
+source.section.sun-factory-counterweight	Đối trọng
+source.section.sun-factory-hot-rollers	Trục cán nóng
+source.section.sun-factory-solar-maximum	Cực đại mặt trời
+source.section.sun-factory-lady-sol	Quý cô Mặt Trời
+source.phase.sun-factory-stoke-the-forge	Nhóm lửa lò rèn
+source.phase.sun-factory-solar-maximum	Cực đại mặt trời
+source.phase.finale	Chương cuối

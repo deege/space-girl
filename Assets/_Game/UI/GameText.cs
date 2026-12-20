@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 
 namespace SpaceGirl
 {
-    /// <summary>One launch's UI strings. Only the English source and the selected translation are read.</summary>
+    /// <summary>The current UI strings and regional number formats.</summary>
     internal sealed class GameText
     {
         internal static readonly IReadOnlyList<string> Supported = Array.AsReadOnly(new[]
@@ -19,6 +19,7 @@ namespace SpaceGirl
         private readonly Dictionary<string, string> strings = new();
         private readonly Dictionary<string, string> sources = new();
         internal string Locale { get; }
+        internal CultureInfo Numbers { get; }
         internal bool HasTranslations { get; }
         internal string this[string key] => strings[key];
 
@@ -50,6 +51,10 @@ namespace SpaceGirl
         internal GameText(string requested, Func<string, string> read)
         {
             Locale = Resolve(requested);
+            Numbers = (CultureInfo)NumberCulture(requested, Locale).Clone();
+            // Unity's Mono tables can supply an Arabic percent sign and bidi mark for French and Norwegian.
+            Numbers.NumberFormat.PercentSymbol = "%";
+            if (Locale is "en" or "ko" or "th" or "vi") Numbers.NumberFormat.PercentPositivePattern = 1;
             foreach (var (key, value) in Rows(read("en")))
             {
                 strings.Add(key, value);
@@ -64,7 +69,42 @@ namespace SpaceGirl
                 }
         }
 
-        /// <summary>Reads tab-separated UTF-8 text with escaped line breaks inside a single cell.</summary>
+        /// <summary>Keep the player's regional number conventions when several regions share a catalog.</summary>
+        private static CultureInfo NumberCulture(string requested, string locale)
+        {
+            string tag = requested?.Trim().Replace('_', '-');
+            if (!string.IsNullOrEmpty(tag) && tag.Contains("-") && tag != "es-419" &&
+                (locale != "en" || tag.StartsWith("en-", StringComparison.OrdinalIgnoreCase)))
+            {
+                try
+                {
+                    var region = CultureInfo.GetCultureInfo(tag);
+                    if (!region.IsNeutralCulture) return region;
+                }
+                catch (CultureNotFoundException) { /* Some Unity profiles lack script and region combinations. */ }
+            }
+            return locale switch
+            {
+                "zh-Hans" => CultureInfo.GetCultureInfo("zh-CN"),
+                "zh-Hant" => CultureInfo.GetCultureInfo("zh-TW"),
+                "es-419" => CultureInfo.GetCultureInfo("es-MX"),
+                _ => CultureInfo.CreateSpecificCulture(locale)
+            };
+        }
+
+        /// <summary>Groups point awards and totals according to the launch locale.</summary>
+        internal string Number(long value) => value.ToString("N0", Numbers);
+
+        /// <summary>Places and spaces the percent sign according to the launch locale.</summary>
+        internal string Percent(double ratio) => ratio.ToString("P0", Numbers);
+
+        /// <summary>Uses the same fixed bonus for the in-flight reward and results screen.</summary>
+        internal string AlbumNotice => Format("notice.album", Number(GardenTuning.AlbumBonus));
+
+        /// <summary>Read the language name without applying the catalog to the game.</summary>
+        internal static string NativeName(string table) => Rows(table).FirstOrDefault(row => row.key == "settings.native").value;
+
+        /// <summary>Read tab-separated catalog rows and decode embedded line breaks.</summary>
         private static IEnumerable<(string key, string value)> Rows(string table)
         {
             if (table == null) yield break;
@@ -88,7 +128,7 @@ namespace SpaceGirl
 
         /// <summary>Formats an entire line so translators can reorder the values.</summary>
         internal string Format(string key, params object[] values) =>
-            string.Format(CultureInfo.CurrentCulture, strings[key], values);
+            string.Format(Numbers, strings[key], values);
 
         /// <summary>Translates authored names and adapter messages without changing the underlying data or logs.</summary>
         internal string FromSource(string source) =>
