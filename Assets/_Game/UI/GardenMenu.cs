@@ -39,6 +39,9 @@ namespace SpaceGirl
         /// <summary>Shows the timed defeat message without accepting menu input.</summary>
         IEnumerator Defeated();
 
+        /// <summary>Reveal the campaign results actions after the signal cuts out.</summary>
+        IEnumerator SignalLost(ShortGardenArt art);
+
         /// <summary>Wait for the final campaign sleeve or a fresh menu press before showing Victory.</summary>
         IEnumerator Ending(ShortGardenArt art, FlightCels album, CampaignStage[] stages);
 

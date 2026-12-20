@@ -316,7 +316,9 @@ Each stage’s editable `BossParts.svg` strip contains five square cells in body
 
 ## End of a run
 
-Losing your last heart freezes the encounter while the pilot explodes. **DEFEATED** appears briefly, then stats open automatically.
+Losing the last campaign heart keeps the flight HUD visible through the explosion. The scorecard then shows the final score as the heroine’s signal cuts out and the DJ keeps playing. When the animation finishes, **Main Menu** is selected. Press Right and Enter or D-pad Right and controller South to **Retry Level**. **Continue** on the main menu resumes a saved stage entrance. There is no separate continue prompt after a defeat.
+
+Run **GardenMenuFlowTests.CampaignFailurePreview** in the Unity Test Runner’s PlayMode tab to see the vignette on a disposable checkpoint. Edit **Signal Seconds** on `ShortGardenArt.asset` to change its duration. The [receiver and alien artwork](../ArtSource/Failure/SignalLost.svg) exports at 1024 × 512 with transparency to `Assets/_Game/Failure/SignalLost.png`.
 
 Clearing the campaign saves the result before the sunrise, disco blackout and closing sleeve. The final track continues at the menu mix. Use Enter or controller South to skip from either shot or leave the sleeve. Both paths open **Victory**. Single-stage clears go straight to **Victory**. Press again to **View Stats**. The stats screen offers **Main Menu** and **Retry Level**.
 

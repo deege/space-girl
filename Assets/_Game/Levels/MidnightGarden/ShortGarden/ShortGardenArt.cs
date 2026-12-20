@@ -21,6 +21,10 @@ namespace SpaceGirl
         public Vector3 endingSeconds = new(5, 5, 12);
         [Tooltip("Optional back sleeve credits in reading order. Leave empty to roll the campaign track list.")]
         public SleeveCredit[] credits;
+        [Tooltip("Receiver and alien layers for the campaign loss scorecard.")]
+        public Texture2D signalLost;
+        [Range(2, 3), Tooltip("Seconds of animation before the campaign loss choices appear.")]
+        public float signalSeconds = 2.6f;
         [Tooltip("Six columns. Five rows of continuous flight, one hit reaction and one firing gesture, then optional cape.")]
         public Texture2D[] cels;
         [Tooltip("Additive vertex colors for the pilots' boot trails and stardust.")]

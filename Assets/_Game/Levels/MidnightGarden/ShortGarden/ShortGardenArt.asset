@@ -26,6 +26,8 @@ MonoBehaviour:
   ending: {fileID: 2800000, guid: 1dc897416226491e8196178bf3d230db, type: 3}
   endingSeconds: {x: 5, y: 5, z: 12}
   credits: []
+  signalLost: {fileID: 2800000, guid: a6df1379a934467fbac47374a11a9ca4, type: 3}
+  signalSeconds: 2.6
   cels:
   - {fileID: 2800000, guid: 907f500a793d47a591f6c6a83368a403, type: 3}
   - {fileID: 2800000, guid: bdb0ff8fe942445384bedecd1480ddee, type: 3}

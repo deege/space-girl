@@ -275,14 +275,18 @@ namespace SpaceGirl.Tests
             yield return null;
         }
 
-        /// <summary>Checks the last-heart burst, timed defeat message, automatic stats and keyboard return home.</summary>
+        /// <summary>Practice retains the last-heart burst, timed defeat message and keyboard return home.</summary>
         [UnityTest]
         public IEnumerator KeyboardDefeatReturnsThroughStats()
         {
             if (!Application.isEditor) Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
-            yield return Choose("Play");
-            yield return ConfirmCampaign(false);
-            AssertFreshHud();
+            new EasySavePracticeStore(profile).Unlock("midnight-garden");
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            yield return Choose("Practice");
+            yield return Choose("Midnight Garden");
+            yield return Tap(false, Key.Enter, GamepadButton.South);
+            yield return Choose("Normal");
             var game = Game.GetComponent<GardenGame>();
             while (game.FlightTick is int tick)
             {
@@ -314,7 +318,8 @@ namespace SpaceGirl.Tests
             Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo("Main Menu"));
             SaveFrame("Defeat-stats");
             Assert.That(Label("levelStats").text.Split('\n')[4], Is.EqualTo("3"));
-            Assert.That(Label("campaignStats").isActiveAndEnabled, Is.True);
+            Assert.That(Label("campaignStats").isActiveAndEnabled, Is.False);
+            Assert.That(canvas.GetComponentInChildren<CampaignFailure>(), Is.Null);
             yield return Tap(false, Key.Enter, GamepadButton.South);
             Assert.That(Label("title").text, Is.EqualTo("Space Girl"));
             Assert.That(pilot.activeSelf, Is.True);

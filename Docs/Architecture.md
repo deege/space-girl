@@ -23,7 +23,7 @@ The run advances at 60 ticks per second. A frame can advance zero or several tic
 
 The Boot scene references ten stage assets in play order. They share a renderer that switches the backdrop, terrain, enemies and boss when a stage starts. Player sprites, shots and sound effects are shared. Each stage owns an ordered music playlist. Boot selects it on entry or retry, and the audio adapter handles playback and looping.
 
-A clear or a fatal hit freezes the stage result. Between levels, stats open with Next Level selected. Victory opens with View Stats selected. On defeat, the pilot explodes and a timed DEFEATED message leads directly to stats. End-of-run stats focus Main Menu.
+A clear or a fatal hit freezes the stage result. Between levels, stats open with Next Level selected. Victory opens with View Stats selected. A player-controlled campaign loss keeps the flight HUD through the pilot explosion, then plays the animated portrait beside the frozen stats. The results actions appear when the animation finishes. Practice, boss modes and automated runs retain the timed DEFEATED message. End-of-run stats focus Main Menu.
 
 Next Level keeps the chosen heroine and copies the exit score, hearts, Power, Prism kind and stock, and surviving kittens into a new encounter. Time, actors, shots and per-stage counters start fresh. Each stage entrance also carries prior flight ticks, defeats, hits and rescues for cumulative results. Retry starts from that same snapshot, so discarded attempts do not add to the totals. Main Menu → Play restores the starter kit. The checked-in ten-stage pilot exercises the complete route through the ordinary flight-input interface.
 

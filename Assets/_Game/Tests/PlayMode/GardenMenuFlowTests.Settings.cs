@@ -169,17 +169,25 @@ namespace SpaceGirl.Tests
             Assert.That(new EasySaveDisplayStore(profile).Load().screenShake, Is.False);
 
             var world = Game.transform.Find("Midnight Garden");
-            var pilot = world.Find("Space Girl");
             float deadline = Time.realtimeSinceStartup + 10;
-            while (pilot.gameObject.activeSelf && Time.realtimeSinceStartup < deadline) yield return null;
-            Assert.That(pilot.gameObject.activeSelf, Is.False);
             var title = Label("title");
             while (!title.isActiveAndEnabled && Time.realtimeSinceStartup < deadline)
             {
                 Assert.That((Vector2)world.localPosition, Is.EqualTo(Vector2.zero));
                 yield return null;
             }
-            Assert.That(title.text, Is.EqualTo("DEFEATED"));
+            Assert.That(Label("kicker").text, Is.EqualTo("RUN ENDED"));
+            var failure = canvas.GetComponentInChildren<CampaignFailure>();
+            Assert.That(failure, Is.Not.Null);
+            var carrier = failure.transform.Find("Carrier").GetComponent<Image>();
+            var snow = failure.transform.Find("Static").GetComponent<RawImage>();
+            var patch = snow.uvRect;
+            while (failure.Progress < .65f)
+            {
+                Assert.That(carrier.enabled, Is.False);
+                Assert.That(snow.uvRect, Is.EqualTo(patch));
+                yield return null;
+            }
         }
 
         /// <summary>Waits for the first aimed seed and samples the pilot, hit marker, and playfield until shake settles.</summary>

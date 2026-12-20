@@ -538,13 +538,14 @@ namespace SpaceGirl
                 yield break;
             }
             StopFlight();
+            bool signalLost = !run.Cleared && CampaignRun && pilot == input && !replayRequested && playtest == null;
             if (!run.Cleared)
             {
                 // Hold the impact pose briefly so the player can see what hit them.
                 yield return new WaitForSecondsRealtime(.1f);
                 sound.Play(new GardenEvent(Cue.Defeat, run.World.Torso, null), stageEntry.Heroine);
                 yield return field.ExplodePilot(run.World);
-                yield return menu.Defeated();
+                if (!signalLost) yield return menu.Defeated();
             }
             if (Challenge)
             {
@@ -575,6 +576,7 @@ namespace SpaceGirl
             menu.Results(run.Result, run.Cleared, CampaignRun, FlightStage.title, hasNext ? campaign[stageIndex + 1].title : null,
                 hasNext ? NextStage : null, Retry, MainMenu, hasNext ? Application.Quit : null, saveMessage,
                 runKind == RunKind.Practice ? ShowPractice : runKind == RunKind.BossPractice ? ShowBossPairs : null, difficulty);
+            if (signalLost) yield return menu.SignalLost(shortArt);
             playtest?.Results();
         }
 

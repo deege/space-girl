@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,6 +19,22 @@ namespace SpaceGirl
         private RawImage chargeIcon;
         private readonly Text[] loadout = new Text[6];
         private Text[] statRows;
+
+        /// <inheritdoc/>
+        public IEnumerator SignalLost(ShortGardenArt art)
+        {
+            if (!art.signalLost || !art.opening || !art.ending) yield break;
+            var choices = firstChoice.transform.parent.gameObject;
+            navigation.SetSelectedGameObject(null);
+            choices.SetActive(false);
+            hint.gameObject.SetActive(false);
+            var vignette = new GameObject("Signal lost", typeof(RectTransform)).AddComponent<CampaignFailure>();
+            yield return vignette.Play(portrait, art, displaySettings.Current.reduceFlashes);
+            menuFrame = Time.frameCount;
+            choices.SetActive(true);
+            hint.gameObject.SetActive(true);
+            navigation.SetSelectedGameObject(firstChoice.gameObject);
+        }
 
         /// <summary>Builds the reusable, non-interactive layers underneath the existing menu card.</summary>
         private void BuildScorecard()
