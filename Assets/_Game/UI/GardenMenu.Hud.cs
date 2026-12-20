@@ -44,6 +44,11 @@ namespace SpaceGirl
                     down => Touch.ReleaseTap |= down);
                 FlightTouchButton.Create(touchLayer, "Pause", Vector2.one, new Vector2(-76, -104), 76,
                     RecordCarousel.White, hint.font, null, down => Touch.PauseTap |= down);
+                if (SystemInfo.deviceModel.StartsWith("iPhone", System.StringComparison.OrdinalIgnoreCase))
+                {
+                    foreach (var button in touchLayer.GetComponentsInChildren<FlightTouchButton>())
+                        button.UsePhoneOpacity();
+                }
             }
             FitTouch();
             touchLayer.gameObject.SetActive(true);

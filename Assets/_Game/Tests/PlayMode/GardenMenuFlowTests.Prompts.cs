@@ -84,12 +84,22 @@ namespace SpaceGirl.Tests
                 var buttons = canvas.GetComponentsInChildren<FlightTouchButton>().ToDictionary(b => b.name, b => b.transform);
                 Assert.That(buttons.Count, Is.EqualTo(5));
                 SaveFrame("TouchFlight");
+                foreach (var target in buttons.Values)
+                {
+                    target.GetComponent<FlightTouchButton>().UsePhoneOpacity();
+                    Assert.That(target.GetComponent<RawImage>().color.a, Is.EqualTo(.35f).Within(.01f));
+                }
+                SaveFrame("PhoneIdle", 720);
                 yield return Finger(screen, 3, TouchPhase.Began, buttons["Move"], 45);
                 yield return Finger(screen, 4, TouchPhase.Began, buttons["Fire"]);
                 Assert.That(menu.Touch.Move.x, Is.GreaterThan(.5f));
                 Assert.That(menu.Touch.Firing, Is.True);
+                var fire = buttons["Fire"].GetComponent<RawImage>();
+                Assert.That(fire.color.a, Is.EqualTo(.5f).Within(.01f));
+                SaveFrame("PhoneHeld", 720);
                 yield return Finger(screen, 4, TouchPhase.Ended, buttons["Fire"]);
                 Assert.That(menu.Touch.Firing, Is.False);
+                Assert.That(fire.color.a, Is.EqualTo(.35f).Within(.01f));
                 Assert.That(menu.Touch.Move.x, Is.GreaterThan(.5f));
                 yield return Finger(screen, 5, TouchPhase.Began, buttons["Pause"]);
                 yield return null;

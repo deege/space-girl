@@ -13,19 +13,21 @@ namespace SpaceGirl
         private RectTransform thumb;
         private Action<bool> press;
         private Action<Vector2> move;
-        private static readonly Color Idle = new Color32(9, 29, 58, 172);
+        private Color idle = new Color32(9, 29, 58, 172);
+        private Color pressed = RecordCarousel.Navy;
 
         /// <summary>Builds a circular target with a colored rim and optional analog thumb.</summary>
         internal static void Create(RectTransform parent, string name, Vector2 anchor, Vector2 offset,
             int diameter, Color rim, Font font, string caption, Action<bool> press, Action<Vector2> move = null)
         {
-            var disc = Circle(parent, name, diameter, Idle);
+            var disc = Circle(parent, name, diameter, RecordCarousel.Navy);
             disc.raycastTarget = true;
             var rect = disc.rectTransform;
             rect.anchorMin = rect.anchorMax = anchor;
             rect.anchoredPosition = offset;
             var button = disc.gameObject.AddComponent<FlightTouchButton>();
             button.disc = disc;
+            disc.color = button.idle;
             button.press = press;
             button.move = move;
             Circle(rect, "Rim", diameter, rim, true);
@@ -61,6 +63,21 @@ namespace SpaceGirl
             label.text = caption;
         }
 
+        /// <summary>Keep incoming shots visible under held buttons while preserving contrast on the legends.</summary>
+        internal void UsePhoneOpacity()
+        {
+            idle.a = .35f;
+            pressed.a = .5f;
+            disc.color = finger.HasValue ? pressed : idle;
+            foreach (var graphic in GetComponentsInChildren<Graphic>(true))
+            {
+                if (graphic == disc) continue;
+                var ink = graphic.color;
+                ink.a = graphic is RawImage ? .58f : .85f;
+                graphic.color = ink;
+            }
+        }
+
         /// <summary>Removes the transparent sixteen-pixel margin from the 128-pixel button artwork.</summary>
         private static RawImage Circle(Transform parent, string name, float size, Color tint, bool rim = false)
         {
@@ -80,7 +97,7 @@ namespace SpaceGirl
         {
             if (finger.HasValue) return;
             finger = data.pointerId;
-            disc.color = RecordCarousel.Navy;
+            disc.color = pressed;
             press?.Invoke(true);
             OnDrag(data);
         }
@@ -117,7 +134,7 @@ namespace SpaceGirl
         {
             if (!finger.HasValue) return;
             finger = null;
-            disc.color = Idle;
+            disc.color = idle;
             press?.Invoke(false);
             if (thumb) thumb.anchoredPosition = Vector2.zero;
             move?.Invoke(Vector2.zero);

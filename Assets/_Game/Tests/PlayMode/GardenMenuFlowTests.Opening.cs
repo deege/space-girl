@@ -39,6 +39,8 @@ namespace SpaceGirl.Tests
                 Assert.That(game.FlightTick, Is.Null);
                 Assert.That(music.clip, Is.SameAs(theme));
                 Assert.That(opening.transform.Find(layer).GetComponent<Graphic>().enabled, Is.True);
+                foreach (var part in new[] { "Evil DJ", "Turntables", "Bandstand", "Spill" })
+                    Assert.That(opening.transform.Find(part).GetComponent<RawImage>().enabled, Is.EqualTo(layer == "Mirror cage"), part);
                 if (layer == "Heroine")
                     Assert.That(opening.transform.Find(layer).GetComponent<Image>().sprite.name, Does.StartWith("DiscoQueen-"));
                 CaptureOpening(layer);
@@ -75,8 +77,11 @@ namespace SpaceGirl.Tests
             Assert.That(opening.transform.Find("Reflection").GetComponent<RawImage>().enabled, Is.False);
             var light = opening.transform.Find("Spot");
             var rotation = light.localRotation;
+            var decks = opening.transform.Find("Turntables");
+            var deckPosition = decks.localPosition;
             yield return new WaitForSecondsRealtime(.2f);
             Assert.That(light.localRotation, Is.EqualTo(rotation));
+            Assert.That(decks.localPosition, Is.EqualTo(deckPosition));
             var music = Game.GetComponents<AudioSource>().Single(source => source.loop);
             Assert.That(music.volume, Is.Zero);
             yield return Tap(false, Key.Escape, GamepadButton.East);

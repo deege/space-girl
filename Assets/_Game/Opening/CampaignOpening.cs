@@ -18,6 +18,7 @@ namespace SpaceGirl
         private float previous;
         private CanvasGroup dissolve;
         private RawImage space, earth, night, sun, left, right, winch, room, cage, dancers, glint, ship, trail;
+        private RawImage dj, decks, booth, spill, leftShadow, rightShadow;
         private readonly RawImage[] lights = new RawImage[6];
         private Image body, arm, cape;
         private float start;
@@ -42,12 +43,22 @@ namespace SpaceGirl
             earth = Layer("Earth", 1280, 0, 400, 400);
             night = Layer("City lights", 1780, 1024, 240, 240);
             room = Layer("Ballroom", 0, 800, 1280, 800);
+            // Reuse the Run Ended booth. Only the DJ moves above the fixed turntables.
+            dj = Layer("Evil DJ", 0, 0, 660, 307, art.ending);
+            dj.rectTransform.pivot = new Vector2(.5f, 0);
+            Place(dj, 249, 264);
+            decks = Layer("Turntables", 0, 306, 660, 194, art.ending);
+            booth = Layer("Bandstand", 0, 366, 332, 144, art.signalLost);
+            Place(decks, 249, 338, .77f);
+            Place(booth, 251, 500, 1.67f);
             for (int i = 0; i < lights.Length; i++)
             {
                 var light = lights[i] = Layer("Spot", 1730, 400, 310, 340);
                 light.rectTransform.pivot = new Vector2(.5f, 1);
                 light.rectTransform.sizeDelta = new Vector2(260, 710);
             }
+            spill = Layer("Spill", 336, 353, 156, 156, art.signalLost);
+            Place(spill, 640, 235, 4.3f);
             sun = Layer("Sun", 1680, 0, 360, 360);
             left = Layer("Left claw", 1280, 400, 220, 340);
             right = Layer("Right claw", 1280, 400, 220, 340);
@@ -55,6 +66,10 @@ namespace SpaceGirl
             winch = Layer("Winch", 1500, 400, 230, 340);
             cage = Layer("Mirror cage", 1280, 760, 480, 480);
             glint = Layer("Reflection", 1780, 780, 240, 240);
+            leftShadow = Layer("Stage left shadow", 492, 379, 88, 22, art.signalLost);
+            rightShadow = Layer("Stage right shadow", 492, 379, 88, 22, art.signalLost);
+            Place(leftShadow, 438, 690, 1.96f);
+            Place(rightShadow, 784, 662, 1.85f);
             dancers = Layer("Dancers", 0, 1600, 1280, 440);
             trail = Layer("Rainbow exhaust", 1280, 1680, 760, 360);
             trail.rectTransform.pivot = new Vector2(1, .5f);
@@ -86,12 +101,13 @@ namespace SpaceGirl
         }
 
         /// <summary>Converts top-left SVG bounds to UVs, inset to avoid bleeding across cells.</summary>
-        private RawImage Layer(string title, int x, int y, int width, int height)
+        private RawImage Layer(string title, int x, int y, int width, int height, Texture2D source = null)
         {
+            source ??= atlas;
             var image = Element<RawImage>(title, width, height);
-            image.texture = atlas;
-            image.uvRect = new Rect((x + .5f) / 2048, 1 - (y + height - .5f) / 2048,
-                (width - 1) / 2048f, (height - 1) / 2048f);
+            image.texture = source;
+            image.uvRect = new Rect((x + .5f) / source.width, 1 - (y + height - .5f) / source.height,
+                (width - 1f) / source.width, (height - 1f) / source.height);
             return image;
         }
 
@@ -121,6 +137,8 @@ namespace SpaceGirl
             earth.enabled = night.enabled = left.enabled = right.enabled = winch.enabled = theft;
             sun.enabled = !chase;
             room.enabled = cage.enabled = dancers.enabled = reveal;
+            dj.enabled = decks.enabled = booth.enabled = spill.enabled = reveal;
+            leftShadow.enabled = rightShadow.enabled = reveal;
             glint.enabled = reveal && !reduced;
             foreach (var light in lights) light.enabled = reveal;
             ship.enabled = trail.enabled = body.enabled = arm.enabled = chase;
@@ -167,17 +185,21 @@ namespace SpaceGirl
             if (Crossed(durations.x + durations.y * beat)) sound.OpeningHit();
             float power = Ease(t, beat, reduced ? .43f : .14f);
             float sway = Mathf.Sin((t - beat) * Mathf.PI * 8) * power;
-            room.color = Color.Lerp(new Color(.19f, .16f, .33f), Color.white, power);
-            dancers.color = room.color;
+            var dim = new Color(.19f, .16f, .33f);
+            room.color = Color.Lerp(dim, new Color(.62f, .54f, .79f), power);
+            dj.color = decks.color = booth.color = dancers.color = Color.Lerp(dim, Color.white, power);
+            spill.color = new Color(1, 1, 1, .65f * power);
+            dj.rectTransform.localScale = new Vector3(.77f, .77f + .013f * sway, 1);
             Place(sun, 640, 235, 1, 25 + 60 * t);
             Place(cage, 640, 235, .86f, -12 + 24 * t);
             Place(glint, 517 + 46 * t, 125 - 36 * t, .28f + .14f * sway);
-            Place(dancers, 640 + 9 * sway, 559 - 8 * Mathf.Abs(sway), 1.03f, sway);
+            Place(dancers, 640 + 9 * sway, 602 - 8 * Mathf.Abs(sway), 1.03f, sway);
             for (int i = 0; i < lights.Length; i++)
             {
                 var light = lights[i];
                 var ink = i % 2 == 0 ? new Color(1, .64f, .24f) : new Color(.25f, .99f, 1);
-                ink.a = power * (reduced ? .27f : .62f);
+                if (i == 0) ink = new Color(1, .78f, .36f);
+                ink.a = power * (reduced ? .27f : i < 2 ? .34f : .5f);
                 light.color = ink;
                 Place(light, 640, 235, 1, (i - 2.5f) * 26 + (reduced ? 0 : sway * 7));
             }
