@@ -67,7 +67,7 @@ namespace SpaceGirl.Tests
             var fire = new Route(t => new FlightCommand(Vector2.Zero, fire: true));
             while (run.Tick < 300 && !run.Cleared) run.Step(fire);
             Assert.That(run.Cleared, Is.True);
-            Assert.That(run.Events.Any(e => e.Cue == Cue.Burst && e.Source == wave.id), Is.True);
+            Assert.That(run.Events.Single(e => e.Cue == Cue.Burst && e.Source == wave.id).KillPoints, Is.EqualTo(5000));
             Assert.That(run.Score, Is.EqualTo(5000));
         }
 

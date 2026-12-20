@@ -768,11 +768,13 @@ namespace SpaceGirl.Tests
                 Assert.That(text.characterCountVisible, Is.Positive, name);
             }
             menu.Feedback(new GardenEvent(Cue.Rescue, run.Torso, "cream"), run);
-            Assert.That(Label("notice").text, Is.EqualTo("KITTEN RESCUED"));
+            var rewards = canvas.GetComponentsInChildren<Text>().Where(t => t.name == "Reward").ToArray();
+            Assert.That(rewards.Single(t => t.enabled).text, Is.EqualTo("♥ KITTEN RESCUED"));
             menu.Feedback(new GardenEvent(Cue.Rescue, run.Torso, "mint", 100), run);
             yield return null;
-            Assert.That(Label("notice").text, Is.EqualTo("KITTEN RESCUED +100"));
-            Assert.That(Label("notice").cachedTextGenerator.lineCount, Is.EqualTo(1));
+            var bonus = rewards.Single(t => t.enabled && t.text == "♥ KITTEN RESCUED +100");
+            Assert.That(bonus.cachedTextGenerator.lineCount, Is.EqualTo(1));
+            Assert.That(Label("notice").text, Is.EqualTo("SPECTRUM BREAK  +10000"));
             SaveFrame("Rescue-Bonus");
             yield return null;
             menu.ScaleHud(100);

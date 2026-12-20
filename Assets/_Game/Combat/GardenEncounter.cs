@@ -746,7 +746,7 @@ namespace SpaceGirl
                 {
                     int award = Award(500, true);
                     if (++RecordsCollected == GardenTuning.AlbumSize) award += Award(10000, fixedBonus: true);
-                    events.Add(new GardenEvent(Cue.Record, record.Position, record.Source, award));
+                    events.Add(new GardenEvent(Cue.Record, record.Position, record.Source, award, recordNumber: RecordsCollected));
                     records.RemoveAt(i);
                 }
                 else if (record.Position.X < -40) records.RemoveAt(i);
@@ -1316,7 +1316,7 @@ namespace SpaceGirl
                 Serve(flower.Position, new Vector2(-293, 192), 2);
             }
             defeated++;
-            Award(flower.Wave.midBoss ? 1500 : flower.Boss ? 5000 : flower.Tail.Count > 0 || flower.Machine != null ? 500 : flower.Rooted ? 250 : 100, true);
+            int killPoints = Award(flower.Wave.midBoss ? 1500 : flower.Boss ? 5000 : flower.Tail.Count > 0 || flower.Machine != null ? 500 : flower.Rooted ? 250 : 100, true);
             int match = prism.HasValue && flower.PrismTarget == prism.Value.ToString() ? Award(500) : 0;
             // Optional machinery rewards must never replace an uncollected courier Prism.
             if (flower.Wave.prism && (flower.Machine == null || !Prism.HasValue))
@@ -1330,7 +1330,7 @@ namespace SpaceGirl
             }
             events.Add(new GardenEvent(Cue.Burst, flower.Position, flower.Wave.id, match,
                 enemy: flower.Enemy, boss: flower.Boss && !flower.Wave.midBoss, tail: flower.Tail,
-                midBoss: flower.Wave.midBoss));
+                midBoss: flower.Wave.midBoss, killPoints: killPoints, matchedPrism: match > 0 ? prism : null));
         }
 
         /// <summary>Drifts the current Prism and awards its visible face on contact with the torso.</summary>
@@ -1345,6 +1345,8 @@ namespace SpaceGirl
             }
             if (Overlaps(position, Torso, 27))
             {
+                bool atCap = PrismColor == PrismKind.Power ? Power >= GardenTuning.MaxPower :
+                    ChargeKind == PrismColor && Charges >= GardenTuning.ChargeCap;
                 if (PrismColor == PrismKind.Power)
                 {
                     if (Power < GardenTuning.MaxPower) Power++;
@@ -1359,7 +1361,7 @@ namespace SpaceGirl
                 }
                 Prism = null;
                 events.Add(new GardenEvent(Cue.Power, Torso, PrismColor == PrismKind.Power ? "green-power" : PrismColor.ToString(),
-                    prismLevel: PrismColor == PrismKind.Power ? 0 : Charges));
+                    prismLevel: PrismColor == PrismKind.Power ? 0 : Charges, atCap: atCap));
             }
             else Prism = position.X < -25 ? (Vector2?)null : position;
         }

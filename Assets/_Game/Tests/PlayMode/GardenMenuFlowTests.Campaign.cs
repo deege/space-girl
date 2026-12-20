@@ -15,6 +15,114 @@ namespace SpaceGirl.Tests
 {
     internal sealed partial class GardenMenuFlowTests
     {
+        /// <summary>Floating rewards leave an unrelated notice intact and expire even after combat stops.</summary>
+        [UnityTest]
+        public IEnumerator RewardsLeaveNoticeBarAlone()
+        {
+            var menu = canvas.GetComponentInChildren<GardenMenu>();
+            var run = new GardenEncounter(new GardenStageData(), StageEntry.Starter);
+            menu.Flight();
+            menu.Read(run);
+            menu.Feedback(new GardenEvent(Cue.PrismCycle, run.Torso, "Sunburst"), run);
+            Assert.That(Label("notice").text, Is.Not.Empty);
+            menu.Feedback(new GardenEvent(Cue.Power, run.Torso, "Sunburst", prismLevel: 1), run);
+            Assert.That(Label("notice").text, Is.Empty);
+            menu.Flight();
+            menu.Feedback(new GardenEvent(Cue.PrismCycle, run.Torso, "Sunburst"), run);
+            menu.Notify("Keep this notice");
+            var labels = canvas.GetComponentsInChildren<Text>().Where(t => t.name == "Reward").ToArray();
+            Assert.That(labels.Length, Is.EqualTo(3));
+            menu.Feedback(new GardenEvent(Cue.Burst, run.Torso, "small", killPoints: 1999), run);
+            menu.Feedback(new GardenEvent(Cue.Power, run.Torso, "green-power", atCap: true), run);
+            Assert.That(labels.Any(t => t.enabled), Is.False);
+            menu.Feedback(new GardenEvent(Cue.Burst, run.Torso, "match", 500, killPoints: 1500), run);
+            Assert.That(labels.Single(t => t.enabled).text, Is.EqualTo($"MATCH!  +{2000:N0}"));
+            menu.Feedback(new GardenEvent(Cue.Extend, run.Torso, "heart"), run);
+            menu.Feedback(new GardenEvent(Cue.Power, run.Torso, "Sunburst", prismLevel: 1), run);
+            Assert.That(labels.All(t => t.enabled && !t.raycastTarget), Is.True);
+            Assert.That(Label("notice").text, Is.EqualTo("Keep this notice"));
+            yield return new WaitForSecondsRealtime(1.25f);
+            Assert.That(labels.Any(t => t.enabled), Is.False);
+        }
+
+        /// <summary>One label per reward, including the last record and the first pickup at each cap.</summary>
+        [UnityTest]
+        public IEnumerator SpecialRewardsReplaceOrdinaryFeedback()
+        {
+            var menu = canvas.GetComponentInChildren<GardenMenu>();
+            var run = new GardenEncounter(new GardenStageData(), StageEntry.Starter);
+            run.SetPreviewLoadout(GardenTuning.MaxPower, PrismKind.Groundwave, GardenTuning.ChargeCap, 0);
+            var labels = canvas.GetComponentsInChildren<Text>(true).Where(t => t.name == "Reward").ToArray();
+            var cases = new (GardenEvent cue, string expected)[]
+            {
+                (new GardenEvent(Cue.Record, run.Torso, "lp", 2500, recordNumber: 2), $"VINYL  +{2500:N0}"),
+                (new GardenEvent(Cue.Record, run.Torso, "lp", 12500, recordNumber: GardenTuning.AlbumSize), "PERFECT ALBUM  +10,000"),
+                (new GardenEvent(Cue.Burst, run.Torso, "target", 500, killPoints: 100, matchedPrism: PrismKind.Groundwave), "MATCH!  +600"),
+                (new GardenEvent(Cue.Power, run.Torso, "green-power"), "MAX POWER!"),
+                (new GardenEvent(Cue.Power, run.Torso, "Groundwave", prismLevel: GardenTuning.ChargeCap), "FULL CHARGE!")
+            };
+            foreach (var (cue, expected) in cases)
+            {
+                menu.Flight();
+                menu.Read(run);
+                menu.Notify("Keep this notice");
+                menu.Feedback(cue, run);
+                yield return null;
+                var reward = labels.Single(t => t.enabled);
+                Assert.That(reward.text, Is.EqualTo(expected));
+                Assert.That(reward.cachedTextGenerator.lineCount, Is.EqualTo(1));
+                Assert.That(reward.GetComponentInChildren<RawImage>().enabled, Is.EqualTo(cue.RecordNumber == 2));
+                Assert.That(Label("notice").text, Is.EqualTo("Keep this notice"));
+                if (cue.MatchedPrism.HasValue) Assert.That(reward.color, Is.EqualTo(Color.cyan));
+                yield return new WaitForSecondsRealtime(.16f);
+                SaveFrame("Reward-" + cue.Source + cue.RecordNumber);
+            }
+            menu.Flight();
+            menu.Feedback(new GardenEvent(Cue.Power, run.Torso, "Groundwave", prismLevel: GardenTuning.ChargeCap, atCap: true), run);
+            Assert.That(labels.Any(t => t.enabled), Is.False);
+        }
+
+        /// <summary>Upper-edge rewards clear the actor and leave room for the initial pop at either HUD scale.</summary>
+        [UnityTest]
+        public IEnumerator RewardsClearUpperFlightLane()
+        {
+            var menu = canvas.GetComponentInChildren<GardenMenu>();
+            var run = new GardenEncounter(new GardenStageData(), StageEntry.Starter);
+            var labels = canvas.GetComponentsInChildren<Text>(true).Where(t => t.name == "Reward").ToArray();
+            foreach (var (height, scale) in new[] { (800, 100), (720, 115) })
+            {
+                menu.Layout(1280, height);
+                menu.ScaleHud(scale);
+                foreach (int x in new[] { 80, 510, 1200 })
+                {
+                    var point = new System.Numerics.Vector2(x, 120);
+                    foreach (var cue in new[]
+                    {
+                        new GardenEvent(Cue.Record, point, "lp", 500, recordNumber: 1),
+                        new GardenEvent(Cue.Rescue, point, "cream"),
+                        new GardenEvent(Cue.Power, point, "green-power"),
+                        new GardenEvent(Cue.Power, point, "Sunburst", prismLevel: 1),
+                        new GardenEvent(Cue.Power, point, "Groundwave", prismLevel: GardenTuning.ChargeCap),
+                        new GardenEvent(Cue.Burst, point, "match", 500, matchedPrism: PrismKind.StarLance),
+                        new GardenEvent(Cue.Burst, point, "large", killPoints: 2500),
+                        new GardenEvent(Cue.Burst, point, "mid", midBoss: true, killPoints: 1500),
+                        new GardenEvent(Cue.Burst, point, "boss", boss: true, killPoints: 5000)
+                    })
+                    {
+                        menu.Flight();
+                        menu.Feedback(cue, run);
+                        var label = labels.Single(t => t.enabled);
+                        var center = label.rectTransform.anchoredPosition * (scale / 100f);
+                        Assert.That(Mathf.Abs(center.x + 640 - x), Is.GreaterThan(210), cue.Source);
+                        Assert.That(Mathf.Abs(center.x), Is.LessThanOrEqualTo(410), cue.Source);
+                        Assert.That(center.y, Is.LessThan(360 - point.Y - 46), cue.Source);
+                        Assert.That(Label("notice").text, Is.Empty);
+                    }
+                }
+                yield return null;
+            }
+        }
+
         /// <summary>Checks that the five scenery depths tile seamlessly and move faster nearer the camera.</summary>
         [UnityTest]
         public IEnumerator LayeredSceneryTracksFlight()
@@ -626,6 +734,7 @@ namespace SpaceGirl.Tests
         private IEnumerator PlayTrack(GardenGame game, FlightReplay.Track track, bool canyon)
         {
             var notice = Label("notice");
+            var rewards = canvas.GetComponentsInChildren<Text>().Where(t => t.name == "Reward").ToArray();
             var rail = game.transform.Find("Midnight Garden/Railgun center").GetComponent<SpriteRenderer>();
             var pilot = game.transform.Find("Midnight Garden/Space Girl");
             var camera = game.GetComponent<Camera>();
@@ -715,7 +824,7 @@ namespace SpaceGirl.Tests
                         SaveFrame(track.stageId + "-patrol");
                     }
                 }
-                rescued |= notice.text == "KITTEN RESCUED";
+                rescued |= rewards.Any(t => t.enabled && t.text == "♥ KITTEN RESCUED");
                 if (city) released |= notice.text.StartsWith("SPECTRUM BREAK  +") && !notice.text.EndsWith("+0");
                 else released |= notice.text == (ocean ? "STARLANCE RELEASED" : "GROUNDWAVE RELEASED");
                 if (!dodged && canyon && rail.enabled && rail.color == Color.white &&

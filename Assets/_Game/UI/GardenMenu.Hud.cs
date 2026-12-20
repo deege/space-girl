@@ -8,6 +8,7 @@ namespace SpaceGirl
         [SerializeField, Tooltip("Ultraviolet Chrome ribbons, counter icons and Prism symbols from the 12 × 3 tile sheet.")]
         private Texture2D sunsetVinyl;
         private Image grooveFill;
+        private bool showingPrismCycle;
         private Text grazeAward, vinylCount;
         private int grazeUntil, lastRecords = -1;
         private RawImage[] heartSlots, powerSlots, kittenSlots;
@@ -227,6 +228,7 @@ namespace SpaceGirl
         private void ShowNotice(string message)
         {
             bool active = !string.IsNullOrEmpty(message);
+            showingPrismCycle = false;
             notice.text = message;
             noticeUntil = active ? Time.unscaledTime + 2 : 0;
             leftRibbon.enabled = rightRibbon.enabled = !active;

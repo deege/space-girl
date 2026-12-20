@@ -106,6 +106,7 @@ namespace SpaceGirl
             foreach (var band in hud.GetComponentsInChildren<Image>(true)) band.color = RecordCarousel.Navy;
             boss.color = RecordCarousel.White;
             BuildHud();
+            BuildRewards();
             titleSize = title.fontSize;
             buttonWidth = firstChoice.GetComponent<LayoutElement>().preferredWidth;
         }
@@ -382,6 +383,7 @@ namespace SpaceGirl
             statLabels.gameObject.SetActive(showStats);
             overlay.gameObject.SetActive(true);
             hud.SetActive(false);
+            rewardWorld = null;
             ShowTouch(false);
             kicker.text = eyebrow;
             title.font = HeadingFont(heading);
@@ -446,6 +448,7 @@ namespace SpaceGirl
             topRight.enabled = true;
             navigation.SetSelectedGameObject(null);
             overlay.gameObject.SetActive(false);
+            ClearRewards();
             hud.SetActive(true);
             ShowTouch(prompts.Touch);
             ShowNotice("");
@@ -495,6 +498,7 @@ namespace SpaceGirl
         /// <inheritdoc/>
         public void Read(IGardenRun state)
         {
+            rewardWorld = state.World;
             if (state is GardenEncounter { LessonStep: > 0 } lesson) ShowLesson(lesson.LessonStep);
             if (lastRecords != state.World.RecordsCollected)
             {
@@ -542,36 +546,25 @@ namespace SpaceGirl
         /// <inheritdoc/>
         public void Feedback(GardenEvent evt, IGardenReadout state)
         {
+            if (ShowReward(evt, state)) return;
             string effect = evt.Source;
-            if ((evt.Cue == Cue.Power || evt.Cue == Cue.PrismCycle || evt.Cue == Cue.PrismRelease) &&
+            if ((evt.Cue == Cue.PrismCycle || evt.Cue == Cue.PrismRelease) &&
                 Enum.TryParse(evt.Source, out PrismKind kind))
                 effect = text.Upper(text.FromSource(HeroineArsenal.Name(state.Heroine, kind)));
             switch (evt.Cue)
             {
-                case Cue.Burst when evt.ScoreAwarded > 0:
-                    Notify(text.Format("notice.match", evt.ScoreAwarded));
-                    break;
                 case Cue.PrismRelease when evt.Source == nameof(PrismKind.SpectrumBreak) && state.Heroine == Heroine.GlamRock:
                     Notify(text.Format("notice.spectrum", evt.ScoreAwarded));
                     break;
-                case Cue.Extend: Notify(text["notice.extend"]); break;
-                case Cue.Power:
-                    Notify(evt.Source == "green-power" ? text.Format("notice.power", state.Power) :
-                        text.Format("notice.charge", effect, state.Charges));
+                case Cue.PrismCycle:
+                    Notify(text.Format("notice.cycle", effect));
+                    showingPrismCycle = true;
                     break;
-                case Cue.PrismCycle: Notify(text.Format("notice.cycle", effect)); break;
                 case Cue.PrismRelease: Notify(text.Format("notice.release", effect)); break;
                 case Cue.Graze when state is IGardenRun flight:
                     topRight.enabled = false;
                     grazeUntil = flight.World.Tick + 54;
                     grazeAward.text = text.Format("hud.graze", evt.ScoreAwarded);
-                    break;
-                case Cue.Record when state is IGardenRun run:
-                    Notify(run.World.RecordsCollected == GardenTuning.AlbumSize
-                        ? text["notice.album"] : text.Format("notice.record", run.World.RecordsCollected, evt.ScoreAwarded));
-                    break;
-                case Cue.Rescue:
-                    Notify(evt.ScoreAwarded > 0 ? text.Format("notice.rescueBonus", evt.ScoreAwarded) : text["notice.rescue"]);
                     break;
                 case Cue.MidBossEnter: bossName = midBossName; break;
                 case Cue.BossEnter: bossName = finaleName; break;

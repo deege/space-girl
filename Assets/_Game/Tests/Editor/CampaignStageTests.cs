@@ -830,6 +830,8 @@ namespace SpaceGirl.Tests
                 while (run.Tick < 40 && !run.Cleared)
                 {
                     run.Step(pilot);
+                    foreach (var evt in run.Events)
+                        if (evt.Cue == Cue.Record) Assert.That(evt.RecordNumber, Is.EqualTo(run.RecordsCollected));
                     if (run.Tick == 20) Assert.That(run.Score, Is.EqualTo(2000));
                 }
                 Assert.That(run.Result.Level.RecordsCollected, Is.EqualTo(5));
@@ -983,6 +985,7 @@ namespace SpaceGirl.Tests
                     if (evt.Cue == Cue.PrismRelease && evt.Source == "Groundwave") released = true;
                     if (released && evt.Cue == Cue.Burst && evt.Source.StartsWith("low-battery-"))
                     {
+                        Assert.That(evt.MatchedPrism, Is.EqualTo(PrismKind.Groundwave));
                         Assert.That(evt.ScoreAwarded, Is.GreaterThanOrEqualTo(500));
                         defeated.Add(evt.Source);
                     }

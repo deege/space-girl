@@ -107,10 +107,17 @@ namespace SpaceGirl.Tests
             }).Append(QuietWave(900)).ToArray();
             var run = new GardenEncounter(Stage(waves));
             var route = new Route(t => new FlightCommand(Vector2.Zero, fire: t % 100 == 0));
-            foreach (int expected in new[] { 1, 2, 2, 3, 3, 1 })
+            foreach (var (expected, capped) in new[] { (1, false), (2, false), (2, false), (3, false), (3, true), (1, false) })
             {
                 int end = run.Tick + 100;
-                while (run.Tick < end) run.Step(route);
+                bool? atCap = null;
+                while (run.Tick < end)
+                {
+                    run.Step(route);
+                    foreach (var evt in run.Events)
+                        if (evt.Cue == Cue.Power) atCap = evt.AtCap;
+                }
+                Assert.That(atCap, Is.EqualTo(capped));
                 Assert.That(run.Charges, Is.EqualTo(expected));
             }
             Assert.That(run.ChargeKind, Is.EqualTo(PrismKind.StarLance));
