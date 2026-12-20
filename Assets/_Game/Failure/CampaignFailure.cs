@@ -7,7 +7,7 @@ namespace SpaceGirl
     /// <summary>A single silent animation clipped to the campaign scorecard's portrait slot.</summary>
     internal sealed class CampaignFailure : MonoBehaviour
     {
-        private RawImage scan, snow, cage, dj, dancer, listener, pupil;
+        private RawImage scan, snow, cage, dj, beam, dancer, listener, pupil;
         private Image picture, line;
         private bool reduced;
         internal float Progress { get; private set; }
@@ -27,13 +27,7 @@ namespace SpaceGirl
             earth.color = new Color(.16f, .19f, .4f);
             Layer("Night", art.opening, 1780, 1024, 240, 240, 132, 164, .54f / .55f);
 
-            Layer("Dance floor", art.opening, 0, 800, 1280, 800, 283, 561, .65f);
-            dj = Layer("Evil DJ", art.ending, 0, 0, 660, 500, 164, 449, .47f);
-            Layer("Stolen sun", art.opening, 1680, 0, 360, 360, 413, 433, .51f);
-            cage = Layer("Mirror ball", art.opening, 1280, 760, 480, 480, 413, 433, .44f);
-            dancer = Layer("Dancer", art.ending, 660, 128, 180, 300, 302, 665, .75f);
-            listener = Layer("Headphones", art.signalLost, 569, 0, 300, 310, 454, 659, .76f);
-            pupil = Layer("Glance", art.signalLost, 888, 24, 80, 80, 454, 624, .76f);
+            BuildDisco(art);
 
             var screen = Item<Image>("Screen", 380, 157, 222, 178);
             screen.color = Color.black;
@@ -50,6 +44,42 @@ namespace SpaceGirl
             return Transmit(Mathf.Clamp(art.signalSeconds, 2, 3));
         }
 
+        /// <summary>Align the stage with the arch and light the decks and floor from the hanging sun.</summary>
+        private void BuildDisco(ShortGardenArt art)
+        {
+            const float boothX = 181, sunX = 434, sunY = 443;
+            var room = Layer("Dance floor", art.opening, 0, 820, 1280, 780, boothX, 557, .65f);
+            room.color = new Color(.62f, .54f, .79f);
+            Layer("Suspension", art.signalLost, 512, 410, 8, 96, sunX, sunY - 93, 1);
+            Spotlight(25, new Color(.28f, .86f, 1, .5f));
+            Spotlight(-22, new Color(1, .42f, .77f, .5f));
+
+            // The head nods behind the hands. Keep the records and stage fixed to the floor.
+            dj = Layer("Evil DJ", art.ending, 0, 0, 660, 314, boothX, 402, .46f);
+            Layer("Turntables", art.ending, 0, 306, 660, 194, boothX, 515, .46f);
+            Layer("Bandstand", art.signalLost, 0, 366, 332, 144, boothX + 1, 612, 1);
+            beam = Spotlight(-64, new Color(1, .78f, .36f, .34f));
+            Layer("Spill", art.signalLost, 336, 353, 156, 156, sunX, sunY + 28, 2.15f).color = new Color(1, 1, 1, .65f);
+            Layer("Stolen sun", art.opening, 1680, 0, 360, 360, sunX, sunY, .51f);
+            cage = Layer("Mirror ball", art.opening, 1280, 760, 480, 480, sunX, sunY, .44f);
+            Layer("Dancer shadow", art.signalLost, 492, 379, 88, 22, 302, 768, 1.48f);
+            Layer("Listener shadow", art.signalLost, 492, 379, 88, 22, 454, 763, 1.76f);
+            dancer = Layer("Dancer", art.ending, 660, 128, 180, 300, 302, 665, .75f);
+            listener = Layer("Headphones", art.signalLost, 569, 0, 300, 310, 454, 659, .76f);
+            pupil = Layer("Glance", art.signalLost, 888, 24, 80, 80, 454, 624, .76f);
+
+            /// <summary>Cast the opening's lights from the center of the stolen sun.</summary>
+            RawImage Spotlight(float angle, Color ink)
+            {
+                var light = Layer("Spotlight", art.opening, 1730, 400, 310, 340, sunX, sunY, 1);
+                light.rectTransform.pivot = new Vector2(.5f, 1);
+                light.rectTransform.sizeDelta = new Vector2(150, 450);
+                light.rectTransform.localRotation = Quaternion.Euler(0, 0, angle);
+                light.color = ink;
+                return light;
+            }
+        }
+
         /// <summary>Collapse the feed once. The music and the other dancer miss no beats.</summary>
         private IEnumerator Transmit(float seconds)
         {
@@ -62,7 +92,8 @@ namespace SpaceGirl
                 TuneOut(t);
 
                 float beat = Mathf.Sin(8 * Mathf.PI * t);
-                dj.rectTransform.anchoredPosition = djRest + Vector2.up * (5 * beat);
+                dj.rectTransform.anchoredPosition = djRest + Vector2.up * (2.5f * beat);
+                if (!reduced) beam.rectTransform.localRotation = Quaternion.Euler(0, 0, -64 + 9 * Mathf.Sin(2 * Mathf.PI * t));
                 cage.rectTransform.localRotation = Quaternion.Euler(0, 0, 80 * t - 40);
                 dancer.uvRect = Bounds(beat >= 0 ? 660 : 840, 128, 180, 300, 1024);
                 dancer.rectTransform.anchoredPosition = dancerRest + new Vector2(6 * beat, 8 * Mathf.Abs(beat));
