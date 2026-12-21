@@ -111,6 +111,8 @@ namespace SpaceGirl.Tests
         {
             var english = File.ReadLines(Path.Combine(DirectoryPath, "en.txt")).Where(row => row.Length > 0)
                 .Select(row => row.Split('\t')).ToDictionary(row => row[0], row => row[1]);
+            Assert.That(english.Keys.Where(key => key.StartsWith("award.")),
+                Is.EquivalentTo(CampaignClearLedger.Awards.Select(id => "award." + id)));
             string[] paths = Directory.GetFiles(DirectoryPath, "*.txt");
             Assert.That(paths.Select(Path.GetFileNameWithoutExtension), Is.EquivalentTo(GameText.Supported));
             foreach (string path in paths)
@@ -123,6 +125,8 @@ namespace SpaceGirl.Tests
                     Assert.That(cells.Length, Is.EqualTo(2), line);
                     Assert.That(keys.Add(cells[0]), Is.True, line);
                     Assert.That(string.IsNullOrWhiteSpace(cells[1]), Is.False, path + " " + cells[0]);
+                    if (cells[0].StartsWith("award."))
+                        Assert.That(cells[1].Split(new[] { "  —  " }, StringSplitOptions.None), Has.Length.EqualTo(2), line);
                     Assert.That(GameText.ValidTranslation(english[cells[0]], cells[1]), Is.True, line);
                 }
                 Assert.That(keys, Is.EquivalentTo(english.Keys), path);

@@ -11,11 +11,48 @@ records.next	Zmień trudność
 records.empty	Ukończ kampanię bez ponawiania etapów, by trafić do rankingu.
 records.locked	Zablokowane
 records.earned	Zdobyte
-award.first-light	Pierwszy blask — Ukończ Nocny ogród
-award.high-tide	Przypływ — Ukończ etap Niebo jest oceanem
-award.campaign-clear	Bis — Ukończ kampanię
-award.one-credit	1CC — Ukończ grę bez powtórek
-award.perfect-album	Idealny album — Ukończ etap z pięcioma płytami
+records.more	Następna strona
+records.previous	Poprzednia strona
+award.first-light	Pierwszy blask  —  Ukończ etap „Nocny ogród”
+award.heavy-metal	Heavy metal  —  Ukończ etap „Chromowany kanion”
+award.up-and-away	W górę i w dal  —  Ukończ etap „Wielki wyścig balonów”
+award.high-tide	Przypływ  —  Ukończ etap „Niebo jest oceanem”
+award.electric-avenue	Elektryczna aleja  —  Ukończ etap „Elektryczne miasto”
+award.pinball-wizard	Czarodziej flipperów  —  Ukończ etap „Raj flipperów”
+award.thriller	Thriller o północy  —  Ukończ etap „Nawiedzone kino samochodowe”
+award.saturday-night	Gorączka sobotniej nocy  —  Ukończ etap „Dyskoteka na wrotkach na Saturnie”
+award.here-comes-the-sun	Nadchodzi słońce  —  Ukończ etap „Fabryka słońc”
+award.campaign-clear	Bis  —  Ukończ kampanię na dowolnym poziomie trudności
+award.sold-out	Wyprzedane  —  Ukończ grę na normalnym lub trudnym poziomie
+award.stadium-rock	Rock stadionowy  —  Ukończ grę na trudnym poziomie
+award.glam-rock	Damy czadu  —  Ukończ grę jako Glam Rock
+award.disco-queen	Królowa tańca  —  Ukończ grę jako Disco Queen
+award.space-racer	Kobieta rakieta  —  Ukończ grę jako Space Racer
+award.turn-it-up	Podkręć głośność  —  Osiągnij maksymalną moc zwykłego ostrzału
+award.remix	Remiks  —  Przełącz jeden pryzmat przez wszystkie cztery kolory i zbierz go
+award.amplified	Wzmocnienie  —  Użyj specjalnej mocy pryzmatu 3. poziomu
+award.black-magic	Czarna magia  —  Użyj specjalnej mocy obsydianowego pryzmatu
+award.full-spectrum	Pełne spektrum  —  W jednej kampanii zdobądź zielony pryzmat i użyj wszystkich czterech mocy
+award.gold-record	Złota płyta  —  Zdobądź 100 000 punktów w jednej rozgrywce
+award.million-seller	Milionowy nakład  —  Zdobądź 1 000 000 punktów w jednej rozgrywce
+award.groove	Rytm w sercu  —  Osiągnij rytm ×5
+award.close-call	Na krawędzi  —  Zalicz 50 muśnięć w jednym etapie
+award.pussycat	Co słychać, kotku?  —  Uratuj pierwszego kociaka
+award.harmony	Trzy głosy  —  Leć z trzema kociętami naraz
+award.band	Cały zespół  —  Ukończ etap z trzema kociętami
+award.first-pressing	Pierwsze tłoczenie  —  Zbierz pierwszą złotą płytę
+award.perfect-album	Idealny album  —  Ukończ etap ze wszystkimi pięcioma płytami
+award.discography	Pełna dyskografia  —  Zdobądź idealny album w każdym z dziesięciu etapów, także w różnych kampaniach
+award.acoustic	Set akustyczny  —  Ukończ etap bez użycia specjalnej mocy pryzmatu
+award.no-bass	Bez basu  —  Ukończ etap bez zrzucania bomb
+award.solo	Solo  —  Ukończ etap bez towarzyszących kociąt
+award.extended-mix	Wydłużony miks  —  Ukończ trzy kolejne etapy bez powtórek
+award.b-side	Strona B  —  Pokonaj bossa etapu bez użycia specjalnej mocy podczas walki
+award.untouchable	Nietykalna  —  Pokonaj bossa etapu bez obrażeń podczas walki
+award.scratch-free	Bez rysy  —  Ukończ etap bez obrażeń
+award.one-credit	Tylko jeden wieczór  —  Ukończ grę bez powtórek i kontynuacji
+award.live-uncut	Na żywo bez cięć  —  Ukończ grę na trudnym poziomie bez powtórek i kontynuacji
+award.platinum	Platynowa płyta  —  Zdobądź pozostałe 39 osiągnięć
 challenge.attack	Walka o punkty
 challenge.revue	Rewia bossów
 revue.select	Wybierz stronę

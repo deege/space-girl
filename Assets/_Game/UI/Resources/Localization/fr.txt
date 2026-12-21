@@ -11,11 +11,48 @@ records.next	Difficulté suivante
 records.empty	Termine la campagne sans réessayer pour figurer au classement.
 records.locked	Verrouillé
 records.earned	Obtenu
-award.first-light	Premiers rayons — Termine le Jardin de minuit
-award.high-tide	Marée haute — Termine Le ciel est un océan
-award.campaign-clear	Rappel — Termine la campagne
-award.one-credit	1CC — Termine sans réessayer
-award.perfect-album	Album parfait — Termine un niveau avec cinq vinyles
+records.more	Page suivante
+records.previous	Page précédente
+award.first-light	Premiers rayons  —  Termine « Jardin de minuit »
+award.heavy-metal	Heavy metal  —  Termine « Canyon de chrome »
+award.up-and-away	Toujours plus haut  —  Termine « La grande course de ballons »
+award.high-tide	Marée haute  —  Termine « Le ciel est un océan »
+award.electric-avenue	Avenue électrique  —  Termine « La cité électrique »
+award.pinball-wizard	As du flipper  —  Termine « Paradis du flipper »
+award.thriller	Frissons de minuit  —  Termine « Le ciné-parc hanté »
+award.saturday-night	La fièvre du samedi soir  —  Termine « Roller disco sur Saturne »
+award.here-comes-the-sun	Voilà le soleil  —  Termine « L’usine à soleils »
+award.campaign-clear	Rappel  —  Termine la campagne dans la difficulté de ton choix
+award.sold-out	À guichets fermés  —  Termine en mode Normal ou Difficile
+award.stadium-rock	Rock de stade  —  Termine en mode Difficile
+award.glam-rock	On va te faire vibrer  —  Termine la campagne avec Glam Rock
+award.disco-queen	Reine du dancefloor  —  Termine la campagne avec Disco Queen
+award.space-racer	Femme-fusée  —  Termine la campagne avec Space Racer
+award.turn-it-up	Monte le son  —  Atteins la puissance maximale du tir normal
+award.remix	Remix  —  Fais passer un prisme par ses quatre couleurs avant de le ramasser
+award.amplified	À fond  —  Utilise une attaque spéciale de prisme de niveau 3
+award.black-magic	Magie noire  —  Utilise l’attaque spéciale du prisme d’obsidienne
+award.full-spectrum	Spectre complet  —  En une campagne, ramasse un prisme vert et utilise les quatre attaques spéciales
+award.gold-record	Disque d’or  —  Marque 100 000 points en une partie
+award.million-seller	Un million de ventes  —  Marque 1 000 000 de points en une partie
+award.groove	Le groove dans la peau  —  Atteins le groove ×5
+award.close-call	Sur le fil  —  Réalise 50 frôlements en un niveau
+award.pussycat	Quoi de neuf, minou ?  —  Sauve ton premier chaton
+award.harmony	Harmonie à trois voix  —  Vole avec trois chatons à la fois
+award.band	Groupe au complet  —  Termine un niveau avec trois chatons
+award.first-pressing	Premier pressage  —  Ramasse ton premier disque d’or
+award.perfect-album	Album parfait  —  Termine un niveau avec les cinq disques
+award.discography	Discographie complète  —  Réalise un album parfait dans chacun des dix niveaux, en une ou plusieurs campagnes
+award.acoustic	Concert acoustique  —  Termine un niveau sans attaque spéciale de prisme
+award.no-bass	Pas de basses  —  Termine un niveau sans larguer de bombe au sol
+award.solo	En solo  —  Termine un niveau sans chaton
+award.extended-mix	Version longue  —  Termine trois niveaux de suite sans réessayer
+award.b-side	Face B  —  Bats un boss de fin de niveau sans attaque spéciale pendant le combat
+award.untouchable	Intouchable  —  Bats un boss de fin de niveau sans subir de dégâts pendant le combat
+award.scratch-free	Sans rayure  —  Termine un niveau sans subir de dégâts
+award.one-credit	Soirée unique  —  Termine sans réessayer ni utiliser « Continuer »
+award.live-uncut	En direct et en intégralité  —  Termine en mode Difficile sans réessayer ni utiliser « Continuer »
+award.platinum	Disque de platine  —  Décroche les 39 autres succès
 challenge.attack	Course au score
 challenge.revue	Revue des boss
 revue.select	Choisis une face

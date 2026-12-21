@@ -11,11 +11,48 @@ records.next	다음 난이도
 records.empty	재도전 없이 캠페인을 완료하면 순위에 오릅니다.
 records.locked	잠김
 records.earned	달성
-award.first-light	첫 빛 — 한밤의 정원 클리어
-award.high-tide	만조 — 하늘은 바다 클리어
-award.campaign-clear	앙코르 — 캠페인 완료
-award.one-credit	원코인 — 재도전 없이 완료
-award.perfect-album	퍼펙트 앨범 — 레코드 5장을 모아 스테이지 클리어
+records.more	다음 페이지
+records.previous	이전 페이지
+award.first-light	첫 빛  —  한밤의 정원 클리어
+award.heavy-metal	헤비메탈  —  크롬 협곡 클리어
+award.up-and-away	더 높이 날아라  —  열기구 대경주 클리어
+award.high-tide	만조  —  하늘은 바다 클리어
+award.electric-avenue	전기의 거리  —  전기의 도시 클리어
+award.pinball-wizard	핀볼 마법사  —  핀볼 천국 클리어
+award.thriller	한밤의 스릴러  —  유령 자동차 극장 클리어
+award.saturday-night	토요일 밤의 열기  —  토성의 롤러 디스코 클리어
+award.here-comes-the-sun	태양이 뜬다  —  태양 공장 클리어
+award.campaign-clear	앙코르  —  아무 난이도로 캠페인 완료
+award.sold-out	전석 매진  —  보통 또는 어려움 난이도로 캠페인 완료
+award.stadium-rock	스타디움 록  —  어려움 난이도로 캠페인 완료
+award.glam-rock	다 함께 록을  —  글램 록 캐릭터로 캠페인 완료
+award.disco-queen	댄싱 퀸  —  디스코 퀸 캐릭터로 캠페인 완료
+award.space-racer	로켓 우먼  —  스페이스 레이서 캐릭터로 캠페인 완료
+award.turn-it-up	볼륨을 높여라  —  기본 사격 화력을 최대로 올리기
+award.remix	리믹스  —  프리즘 하나를 네 가지 색으로 모두 바꾼 후 획득
+award.amplified	앰프 최대 출력  —  3레벨 프리즘 필살기 사용
+award.black-magic	흑마법  —  흑요석 프리즘 필살기 사용
+award.full-spectrum	풀 스펙트럼  —  한 캠페인에서 초록 프리즘을 얻고 필살기 4종 모두 사용
+award.gold-record	골드 레코드  —  한 번에 10만 점 달성
+award.million-seller	밀리언셀러  —  한 번에 100만 점 달성
+award.groove	가슴속의 그루브  —  그루브 ×5 달성
+award.close-call	아슬아슬하게  —  한 스테이지에서 스치기 50회 달성
+award.pussycat	잘 지냈니, 야옹아?  —  처음으로 아기 고양이 구조
+award.harmony	세 목소리의 화음  —  아기 고양이 3마리와 함께 비행
+award.band	밴드 전원 집합  —  아기 고양이 3마리와 스테이지 클리어
+award.first-pressing	초판 발매  —  처음으로 황금 레코드 획득
+award.perfect-album	퍼펙트 앨범  —  레코드 5장을 모아 스테이지 클리어
+award.discography	전집 완성  —  10개 스테이지에서 모두 퍼펙트 앨범 달성 (여러 캠페인 누적)
+award.acoustic	어쿠스틱 무대  —  프리즘 필살기 없이 스테이지 클리어
+award.no-bass	베이스 금지  —  지상 폭격 없이 스테이지 클리어
+award.solo	독주회  —  아기 고양이 없이 스테이지 클리어
+award.extended-mix	확장 믹스  —  재도전 없이 스테이지 3개 연속 클리어
+award.b-side	B면  —  보스전에서 필살기 없이 스테이지 보스 처치
+award.untouchable	날 건드릴 순 없어  —  보스전에서 피해 없이 스테이지 보스 처치
+award.scratch-free	흠집 하나 없이  —  피해 없이 스테이지 클리어
+award.one-credit	단 하룻밤  —  재도전과 이어하기 없이 캠페인 완료
+award.live-uncut	무편집 라이브  —  어려움 난이도에서 재도전과 이어하기 없이 캠페인 완료
+award.platinum	플래티넘 레코드  —  나머지 도전 과제 39개 모두 달성
 challenge.attack	스코어 어택
 challenge.revue	보스 쇼
 revue.select	재생할 면 선택

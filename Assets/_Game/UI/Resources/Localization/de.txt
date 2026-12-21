@@ -11,11 +11,48 @@ records.next	Nächste Schwierigkeit
 records.empty	Schließe die Kampagne in einem Anlauf ab, um dich zu platzieren.
 records.locked	Gesperrt
 records.earned	Freigeschaltet
-award.first-light	Erstes Licht — Schaffe „Mitternachtsgarten“
-award.high-tide	Hochwasser — Schaffe „Der Himmel ist ein Meer“
-award.campaign-clear	Zugabe — Schließe die Kampagne ab
-award.one-credit	1CC — Spiele ohne Neustarts durch
-award.perfect-album	Perfektes Album — Schaffe ein Level mit fünf Platten
+records.more	Nächste Seite
+records.previous	Vorige Seite
+award.first-light	Erstes Licht  —  Schaffe „Mitternachtsgarten“
+award.heavy-metal	Heavy Metal  —  Schaffe „Chromschlucht“
+award.up-and-away	Hoch hinaus  —  Schaffe „Das große Ballonrennen“
+award.high-tide	Flut  —  Schaffe „Der Himmel ist ein Meer“
+award.electric-avenue	Elektro-Allee  —  Schaffe „Elektrostadt“
+award.pinball-wizard	Flippergenie  —  Schaffe „Flipperparadies“
+award.thriller	Mitternachtsthriller  —  Schaffe „Das Spukautokino“
+award.saturday-night	Samstagnachtfieber  —  Schaffe „Saturns Rollschuhdisco“
+award.here-comes-the-sun	Da kommt die Sonne  —  Schaffe „Die Sonnenfabrik“
+award.campaign-clear	Zugabe  —  Schließe die Kampagne auf beliebiger Stufe ab
+award.sold-out	Ausverkauft  —  Schaffe die Kampagne auf Normal oder Schwer
+award.stadium-rock	Stadionrock  —  Schaffe die Kampagne auf Schwer
+award.glam-rock	Wir rocken dich  —  Schaffe die Kampagne als Glam Rock
+award.disco-queen	Dancing Queen  —  Schaffe die Kampagne als Disco-Queen
+award.space-racer	Raketenfrau  —  Schaffe die Kampagne als Weltraumflitzerin
+award.turn-it-up	Lauter!  —  Maximiere die Stärke des normalen Feuers
+award.remix	Remix  —  Lass ein Prisma alle vier Farben durchlaufen und sammle es ein
+award.amplified	Voll aufgedreht  —  Nutze einen Prisma-Spezialangriff auf Stufe 3
+award.black-magic	Schwarze Magie  —  Nutze den Spezialangriff des Obsidianprismas
+award.full-spectrum	Volles Spektrum  —  Sammle Grün und nutze alle vier Spezialangriffe in einer Kampagne
+award.gold-record	Goldene Schallplatte  —  Hole 100.000 Punkte in einem Durchlauf
+award.million-seller	Millionenhit  —  Hole 1.000.000 Punkte in einem Durchlauf
+award.groove	Groove im Blut  —  Erreiche Groove ×5
+award.close-call	Haarscharf  —  Erziele 50 Streifschüsse in einem Level
+award.pussycat	Na, Kätzchen?  —  Rette dein erstes Kätzchen
+award.harmony	Dreiklang  —  Fliege mit drei Kätzchen zugleich
+award.band	Die ganze Band  —  Schaffe ein Level mit drei Kätzchen
+award.first-pressing	Erstpressung  —  Sammle deine erste goldene Schallplatte
+award.perfect-album	Perfektes Album  —  Schaffe ein Level mit allen fünf Platten
+award.discography	Komplette Diskografie  —  Hol das perfekte Album in allen zehn Leveln, auch über mehrere Kampagnen
+award.acoustic	Akustikset  —  Schaffe ein Level ohne Prisma-Spezialangriff
+award.no-bass	Ohne Bass  —  Schaffe ein Level ohne Bodenbombe
+award.solo	Soloauftritt  —  Schaffe ein Level ohne Kätzchen
+award.extended-mix	Extended Mix  —  Schaffe drei Level in Folge ohne neuen Versuch
+award.b-side	B-Seite  —  Besiege einen Levelboss ohne Spezialangriff im Kampf
+award.untouchable	Unantastbar  —  Besiege einen Levelboss ohne Schaden im Kampf
+award.scratch-free	Ohne Kratzer  —  Schaffe ein Level ohne Schaden
+award.one-credit	Nur heute Nacht  —  Schaffe die Kampagne ohne zweiten Versuch oder Fortsetzen
+award.live-uncut	Live und ungekürzt  —  Schaffe Schwer ohne zweiten Versuch oder Fortsetzen
+award.platinum	Platinplatte  —  Hol dir alle 39 anderen Erfolge
 challenge.attack	Punktejagd
 challenge.revue	Boss-Revue
 revue.select	Seite wählen

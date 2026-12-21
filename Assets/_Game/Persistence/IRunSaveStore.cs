@@ -21,6 +21,7 @@ namespace SpaceGirl
         public bool ranked;
         public string difficulty = "Normal";
         public int reserve, groove;
+        public int prismMask, consecutive;
     }
 
     /// <summary>Owns one local campaign checkpoint. A missing slot loads as null. Storage errors propagate to the host.</summary>
@@ -40,7 +41,10 @@ namespace SpaceGirl
     public interface ICampaignProgressStore : IRunSaveStore
     {
         /// <summary>Records the first clear per run and stage. Returns true when First Light was awarded by this write.</summary>
-        bool RecordClear(CampaignStageClear clear, RunCheckpoint next);
+        bool RecordClear(CampaignStageClear clear, RunCheckpoint next, CampaignFeats feats = null);
+
+        /// <summary>Save non-clear achievements without advancing the checkpoint.</summary>
+        void RecordAttempt(CampaignStageClear attempt, CampaignFeats feats);
 
         /// <summary>Reads the committed clear history and local awards, including after the checkpoint is cleared.</summary>
         CampaignClearLedger LoadLedger();

@@ -11,11 +11,48 @@ records.next	Nästa svårighetsgrad
 records.empty	Klara kampanjen utan omförsök för att hamna här.
 records.locked	Låst
 records.earned	Upplåst
-award.first-light	Första ljuset — Klara Midnattsträdgården
-award.high-tide	Högvatten — Klara Himlen är ett hav
-award.campaign-clear	Extranummer — Klara kampanjen
-award.one-credit	1CC — Klara spelet på ett försök
-award.perfect-album	Perfekt album — Klara en bana med fem skivor
+records.more	Nästa sida
+records.previous	Föregående sida
+award.first-light	Första ljuset  —  Klara Midnattsträdgården
+award.heavy-metal	Hårdrock  —  Klara Kromravinen
+award.up-and-away	Högt i det blå  —  Klara Den stora ballongtävlingen
+award.high-tide	Högvatten  —  Klara Himlen är ett hav
+award.electric-avenue	Elektriska avenyn  —  Klara Elstaden
+award.pinball-wizard	Flippermästare  —  Klara Flipperparadiset
+award.thriller	Midnattsthriller  —  Klara Spökarnas drive-in-bio
+award.saturday-night	Lördagsfeber  —  Klara Saturnus rullskridskodisco
+award.here-comes-the-sun	Här kommer solen  —  Klara Solfabriken
+award.campaign-clear	Extranummer  —  Klara kampanjen på valfri svårighetsgrad
+award.sold-out	Utsålt  —  Klara spelet på Normal eller Svår
+award.stadium-rock	Arenarock  —  Klara spelet på Svår
+award.glam-rock	Vi ska rocka  —  Klara spelet som Glamrock
+award.disco-queen	Dansdrottning  —  Klara spelet som Discodrottningen
+award.space-racer	Raketkvinnan  —  Klara spelet som Rymdracern
+award.turn-it-up	Höj volymen  —  Nå maximal styrka med de vanliga skotten
+award.remix	Remix  —  Växla ett prisma genom alla fyra färgerna och plocka upp det
+award.amplified	Förstärkt  —  Använd en prismaförmåga på nivå 3
+award.black-magic	Svart magi  —  Använd en förmåga från ett obsidianprisma
+award.full-spectrum	Hela spektrumet  —  Ta ett grönt prisma och använd alla fyra förmågorna i samma kampanj
+award.gold-record	Guldskiva  —  Få 100 000 poäng under en omgång
+award.million-seller	Miljonsäljare  —  Få 1 000 000 poäng under en omgång
+award.groove	Groove i hjärtat  —  Nå Groove ×5
+award.close-call	På gränsen  —  Få 50 snuddar på en och samma bana
+award.pussycat	Läget, kisse?  —  Rädda din första kattunge
+award.harmony	Trestämmigt  —  Flyg med tre kattungar samtidigt
+award.band	Hela bandet  —  Klara en bana med tre kattungar
+award.first-pressing	Första pressningen  —  Plocka upp din första guldskiva
+award.perfect-album	Perfekt album  —  Klara en bana med alla fem skivorna
+award.discography	Komplett diskografi  —  Få ett perfekt album på alla tio banor, även över flera kampanjer
+award.acoustic	Akustiskt set  —  Klara en bana utan att använda prismaförmågor
+award.no-bass	Ingen bas  —  Klara en bana utan att släppa markbomber
+award.solo	Solo  —  Klara en bana utan kattungar som följeslagare
+award.extended-mix	Förlängd mix  —  Klara tre banor i rad utan omförsök
+award.b-side	B-sida  —  Besegra en banboss utan att använda specialförmågor i striden
+award.untouchable	Orörbar  —  Besegra en banboss utan att ta skada i striden
+award.scratch-free	Repfri  —  Klara en bana utan att ta skada
+award.one-credit	Bara en kväll  —  Klara spelet utan att använda Försök igen eller Fortsätt
+award.live-uncut	Live och oklippt  —  Klara spelet på Svår utan att använda Försök igen eller Fortsätt
+award.platinum	Platinaskiva  —  Lås upp alla 39 övriga prestationer
 challenge.attack	Poängjakt
 challenge.revue	Bossrevy
 revue.select	Välj sida

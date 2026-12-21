@@ -34,6 +34,7 @@ namespace SpaceGirl
             {
                 int before = Multiplier;
                 Groove++;
+                Feats.maxGroove |= Groove == GrooveScoring.Maximum;
                 if (before != Multiplier)
                     CueAt(Multiplier == 2 ? Cue.Double : Multiplier == 3 ? Cue.Triple : Cue.MaxGroove, Torso, "groove");
             }

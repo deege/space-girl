@@ -11,11 +11,48 @@ records.next	Seuraava vaikeustaso
 records.empty	Pääset listalle läpäisemällä kampanjan yhdellä yrityksellä.
 records.locked	Lukittu
 records.earned	Saavutettu
-award.first-light	Ensivalo — Läpäise Keskiyön puutarha
-award.high-tide	Nousuvesi — Läpäise Taivas on meri
-award.campaign-clear	Encore — Läpäise kampanja
-award.one-credit	1CC — Läpäise peli yhdellä yrityksellä
-award.perfect-album	Täydellinen albumi — Läpäise kenttä viidellä levyllä
+records.more	Seuraava sivu
+records.previous	Edellinen sivu
+award.first-light	Ensivalo  —  Läpäise kenttä Keskiyön puutarha
+award.heavy-metal	Hevimetallia  —  Läpäise kenttä Kromikanjoni
+award.up-and-away	Korkeuksiin  —  Läpäise kenttä Suuri ilmapallokisa
+award.high-tide	Nousuvesi  —  Läpäise kenttä Taivas on meri
+award.electric-avenue	Sähköbulevardi  —  Läpäise kenttä Sähkökaupunki
+award.pinball-wizard	Flipperivelho  —  Läpäise kenttä Flipperiparatiisi
+award.thriller	Keskiyön trilleri  —  Läpäise kenttä Kummitusten autokino
+award.saturday-night	Lauantai-illan huumaa  —  Läpäise kenttä Saturnuksen rullaluistindisko
+award.here-comes-the-sun	Aurinko saapuu  —  Läpäise kenttä Aurinkotehdas
+award.campaign-clear	Encore  —  Läpäise kampanja millä tahansa vaikeustasolla
+award.sold-out	Loppuunmyyty  —  Läpäise peli normaalilla tai vaikealla tasolla
+award.stadium-rock	Stadionrock  —  Läpäise peli vaikealla tasolla
+award.glam-rock	Nyt rokataan  —  Läpäise peli hahmolla Glamrock
+award.disco-queen	Tanssikuningatar  —  Läpäise peli hahmolla Diskokuningatar
+award.space-racer	Rakettinainen  —  Läpäise peli hahmolla Avaruuskiitäjä
+award.turn-it-up	Lisää volyymia  —  Nosta perusaseen teho huippuunsa
+award.remix	Remix  —  Käy yhdellä prismalla läpi kaikki neljä väriä ja poimi se
+award.amplified	Vahvistettu  —  Käytä tason 3 prismaiskua
+award.black-magic	Mustaa magiaa  —  Käytä obsidiaaniprisman erikoisiskua
+award.full-spectrum	Koko kirjo  —  Kerää vihreä prisma ja käytä kaikkia neljää erikoisiskua samassa kampanjassa
+award.gold-record	Kultalevy  —  Saa 100 000 pistettä yhdellä pelikerralla
+award.million-seller	Miljoonahitti  —  Saa 1 000 000 pistettä yhdellä pelikerralla
+award.groove	Groove sydämessä  —  Saavuta Groove ×5
+award.close-call	Veitsenterällä  —  Kerää 50 hipaisua yhdessä kentässä
+award.pussycat	Mitä kuuluu, kisu?  —  Pelasta ensimmäinen kissanpentusi
+award.harmony	Kolmiäänisesti  —  Lennä kolmen kissanpennun kanssa yhtä aikaa
+award.band	Koko bändi  —  Läpäise kenttä kolmen kissanpennun kanssa
+award.first-pressing	Ensipainos  —  Kerää ensimmäinen kultalevysi
+award.perfect-album	Täydellinen albumi  —  Läpäise kenttä mukanasi kaikki viisi levyä
+award.discography	Koko tuotanto  —  Saa täydellinen albumi kaikissa kymmenessä kentässä yhden tai usean kampanjan aikana
+award.acoustic	Akustinen setti  —  Läpäise kenttä ilman prismaiskuja
+award.no-bass	Ei bassoa  —  Läpäise kenttä pudottamatta maapommeja
+award.solo	Sooloesitys  —  Läpäise kenttä ilman kissanpentuja
+award.extended-mix	Pitkä miksaus  —  Läpäise kolme kenttää peräkkäin ilman uusintayrityksiä
+award.b-side	B-puoli  —  Voita kentän pomo käyttämättä erikoisiskuja taistelussa
+award.untouchable	Koskematon  —  Voita kentän pomo saamatta osumia taistelussa
+award.scratch-free	Naarmuton  —  Läpäise kenttä saamatta osumia
+award.one-credit	Vain yhtenä iltana  —  Läpäise peli ilman uusintayrityksiä tai tallennuksesta jatkamista
+award.live-uncut	Suorana ja leikkaamatta  —  Läpäise vaikea taso ilman uusintayrityksiä tai tallennuksesta jatkamista
+award.platinum	Platinalevy  —  Avaa kaikki 39 muuta saavutusta
 challenge.attack	Pistejahti
 challenge.revue	Pomokavalkadi
 revue.select	Valitse puoli

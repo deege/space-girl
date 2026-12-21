@@ -11,11 +11,48 @@ records.next	Neste vanskelighetsgrad
 records.empty	Fullfør kampanjen på ett forsøk for å komme på listen.
 records.locked	Låst
 records.earned	Oppnådd
-award.first-light	Første lys — Klar Midnattshagen
-award.high-tide	Høyvann — Klar Himmelen er et hav
-award.campaign-clear	Ekstranummer — Fullfør kampanjen
-award.one-credit	1CC — Fullfør på ett forsøk
-award.perfect-album	Perfekt album — Klar en bane med fem plater
+records.more	Neste side
+records.previous	Forrige side
+award.first-light	Første lys  —  Klar Midnattshagen
+award.heavy-metal	Heavy metal  —  Klar Kromkløften
+award.up-and-away	Høyt til værs  —  Klar Det store ballongløpet
+award.high-tide	Høyvann  —  Klar Himmelen er et hav
+award.electric-avenue	Elektrisk allé  —  Klar Den elektriske byen
+award.pinball-wizard	Flippertrollmann  —  Klar Flipperparadis
+award.thriller	Midnattsthriller  —  Klar Den hjemsøkte utekinoen
+award.saturday-night	Lørdagsfeber  —  Klar Rulleskøytedisko på Saturn
+award.here-comes-the-sun	Her kommer sola  —  Klar Solfabrikken
+award.campaign-clear	Ekstranummer  —  Fullfør kampanjen på valgfri vanskelighetsgrad
+award.sold-out	Utsolgt  —  Fullfør på Normal eller Vanskelig
+award.stadium-rock	Stadionrock  —  Fullfør på Vanskelig
+award.glam-rock	Vi rocker deg  —  Fullfør som Glamrock
+award.disco-queen	Dansedronning  —  Fullfør som Diskodronningen
+award.space-racer	Rakettkvinne  —  Fullfør som Romraceren
+award.turn-it-up	Skru opp  —  Få maksimal styrke på vanlige skudd
+award.remix	Remiks  —  La ett prisme skifte gjennom alle fire fargene og plukk det opp
+award.amplified	Forsterket  —  Bruk en prismeevne på nivå 3
+award.black-magic	Svart magi  —  Bruk en evne fra et obsidianprisme
+award.full-spectrum	Hele spekteret  —  Plukk opp et grønt prisme og bruk alle fire evnene i samme kampanje
+award.gold-record	Gullplate  —  Få 100 000 poeng i én runde
+award.million-seller	Millionselger  —  Få 1 000 000 poeng i én runde
+award.groove	Groove i hjertet  —  Nå Groove ×5
+award.close-call	På kanten  —  Få 50 streifskudd på én bane
+award.pussycat	Hva skjer, pus?  —  Redd din første kattunge
+award.harmony	Trestemt sang  —  Fly med tre kattunger samtidig
+award.band	Hele bandet  —  Klar en bane med tre kattunger
+award.first-pressing	Første opplag  —  Plukk opp din første gullplate
+award.perfect-album	Perfekt album  —  Klar en bane med alle fem platene
+award.discography	Komplett diskografi  —  Få et perfekt album på alle ti baner på tvers av kampanjer
+award.acoustic	Akustisk sett  —  Klar en bane uten å bruke prismeevner
+award.no-bass	Ingen bass  —  Klar en bane uten å slippe bakkebomber
+award.solo	Solo  —  Klar en bane uten kattunger på slep
+award.extended-mix	Utvidet miks  —  Klar tre baner på rad uten å prøve på nytt
+award.b-side	B-side  —  Slå en baneboss uten å bruke spesialevner i kampen
+award.untouchable	Urørlig  —  Slå en baneboss uten å ta skade i kampen
+award.scratch-free	Uten riper  —  Klar en bane uten å ta skade
+award.one-credit	Kun én kveld  —  Fullfør uten å bruke Prøv igjen eller Fortsett
+award.live-uncut	Live og uklippet  —  Fullfør på Vanskelig uten å bruke Prøv igjen eller Fortsett
+award.platinum	Platinaplate  —  Oppnå alle de 39 andre prestasjonene
 challenge.attack	Poengjakt
 challenge.revue	Bossrevy
 revue.select	Velg side

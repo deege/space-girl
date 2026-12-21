@@ -11,11 +11,48 @@ records.next	Kesulitan berikutnya
 records.empty	Tamatkan kampanye tanpa mengulang untuk masuk peringkat.
 records.locked	Terkunci
 records.earned	Diraih
-award.first-light	Cahaya Pertama — Tuntaskan Taman Tengah Malam
-award.high-tide	Pasang — Tuntaskan Samudra Langit
-award.campaign-clear	Encore — Tamatkan kampanye
-award.one-credit	1CC — Tamat tanpa mengulang
-award.perfect-album	Album Sempurna — Tuntaskan satu level dengan 5 piringan hitam
+records.more	Halaman berikutnya
+records.previous	Halaman sebelumnya
+award.first-light	Cahaya Pertama  —  Tuntaskan Taman Tengah Malam
+award.heavy-metal	Heavy Metal  —  Tuntaskan Ngarai Krom
+award.up-and-away	Terbang Tinggi  —  Tuntaskan Balapan Balon Raksasa
+award.high-tide	Pasang  —  Tuntaskan Samudra Langit
+award.electric-avenue	Jalan Listrik  —  Tuntaskan Kota Listrik
+award.pinball-wizard	Penyihir Pinball  —  Tuntaskan Surga Pinball
+award.thriller	Teror Tengah Malam  —  Tuntaskan Bioskop Mobil Berhantu
+award.saturday-night	Demam Malam Minggu  —  Tuntaskan Disko Sepatu Roda Saturnus
+award.here-comes-the-sun	Matahari Terbit  —  Tuntaskan Pabrik Matahari
+award.campaign-clear	Encore  —  Tamatkan kampanye di tingkat kesulitan apa pun
+award.sold-out	Tiket Ludes  —  Tamatkan di tingkat Normal atau Sulit
+award.stadium-rock	Rock Stadion  —  Tamatkan di tingkat Sulit
+award.glam-rock	Ayo Nge-rock!  —  Tamatkan sebagai Glam Rock
+award.disco-queen	Ratu Dansa  —  Tamatkan sebagai Ratu Disko
+award.space-racer	Wanita Roket  —  Tamatkan sebagai Pembalap Antariksa
+award.turn-it-up	Keraskan Suara  —  Maksimalkan daya tembakan biasa
+award.remix	Remiks  —  Ubah satu Prisma ke keempat warna lalu ambil
+award.amplified	Amplifikasi  —  Gunakan jurus Prisma level 3
+award.black-magic	Sihir Hitam  —  Gunakan jurus Prisma Obsidian
+award.full-spectrum	Spektrum Penuh  —  Ambil Prisma hijau dan gunakan keempat jurus dalam satu kampanye
+award.gold-record	Piringan Emas  —  Raih 100.000 poin dalam satu permainan
+award.million-seller	Sejuta Kopi  —  Raih 1.000.000 poin dalam satu permainan
+award.groove	Irama di Hati  —  Capai Irama ×5
+award.close-call	Di Ujung Tanduk  —  Serempet 50 peluru dalam satu level
+award.pussycat	Apa Kabar, Pus?  —  Selamatkan anak kucing pertama
+award.harmony	Harmoni Tiga Suara  —  Terbang bersama 3 anak kucing sekaligus
+award.band	Band Lengkap  —  Tuntaskan satu level bersama 3 anak kucing
+award.first-pressing	Cetakan Perdana  —  Ambil piringan emas pertama
+award.perfect-album	Album Sempurna  —  Tuntaskan satu level dengan kelima piringan
+award.discography	Koleksi Lengkap  —  Raih Album Sempurna di 10 level, boleh lewat beberapa kampanye
+award.acoustic	Sesi Akustik  —  Tuntaskan satu level tanpa jurus Prisma
+award.no-bass	Tanpa Bas  —  Tuntaskan satu level tanpa bom darat
+award.solo	Pentas Solo  —  Tuntaskan satu level tanpa anak kucing
+award.extended-mix	Remiks Panjang  —  Tuntaskan 3 level beruntun tanpa mengulang
+award.b-side	Sisi B  —  Kalahkan bos level tanpa memakai jurus saat melawannya
+award.untouchable	Tak Tersentuh  —  Kalahkan bos level tanpa terluka saat melawannya
+award.scratch-free	Tanpa Goresan  —  Tuntaskan satu level tanpa terluka
+award.one-credit	Semalam Saja  —  Tamatkan tanpa mengulang atau memakai Lanjutkan
+award.live-uncut	Konser Tanpa Potongan  —  Tamatkan di tingkat Sulit tanpa mengulang atau memakai Lanjutkan
+award.platinum	Piringan Platinum  —  Raih 39 pencapaian lainnya
 challenge.attack	Buru Skor
 challenge.revue	Parade Bos
 revue.select	Pilih sisi piringan

@@ -69,6 +69,23 @@ namespace SpaceGirl.Tests
             Assert.That(run.Cleared, Is.True);
             Assert.That(run.Events.Single(e => e.Cue == Cue.Burst && e.Source == wave.id).KillPoints, Is.EqualTo(5000));
             Assert.That(run.Score, Is.EqualTo(5000));
+            Assert.That(run.Feats.bossNoSpecial && run.Feats.bossNoHit, Is.True);
+        }
+
+        /// <summary>Only a confirmed release between boss entry and defeat disqualifies B-Side.</summary>
+        [TestCase(0, true)]
+        [TestCase(60, false)]
+        public void BSideCountsOnlyReleasesDuringTheBossFight(int releaseTick, bool earned)
+        {
+            var boss = new Wave { id = "boss", enemy = "SolarBloom", tick = 30, y = 360, speed = 600,
+                health = 12, firstVolley = 999, lifetime = 2 };
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { boss } },
+                StageEntry.Practice(1, PrismKind.Sunburst));
+            var pilot = new Route(t => new FlightCommand(Vector2.Zero, fire: t >= 180, release: t == releaseTick));
+            while (run.Tick < 320 && !run.Cleared) run.Step(pilot);
+            Assert.That(run.Cleared, Is.True);
+            Assert.That(run.Feats.usedSpecial, Is.True);
+            Assert.That(run.Feats.bossNoSpecial, Is.EqualTo(earned));
         }
 
         /// <summary>Checks that an empty combat track waits for its final authored section before clearing.</summary>

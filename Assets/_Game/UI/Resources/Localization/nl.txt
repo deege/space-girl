@@ -11,11 +11,48 @@ records.next	Volgende moeilijkheid
 records.empty	Voltooi een campagne zonder nieuwe pogingen om hier te komen.
 records.locked	Vergrendeld
 records.earned	Behaald
-award.first-light	Eerste licht — Voltooi Middernachttuin
-award.high-tide	Hoogwater — Voltooi De hemel is een oceaan
-award.campaign-clear	Toegift — Voltooi de campagne
-award.one-credit	1CC — Speel alles in één poging uit
-award.perfect-album	Perfect album — Voltooi een level met vijf platen
+records.more	Volgende pagina
+records.previous	Vorige pagina
+award.first-light	Eerste licht  —  Voltooi Middernachttuin
+award.heavy-metal	Heavy metal  —  Voltooi Chroomkloof
+award.up-and-away	De lucht in  —  Voltooi De grote ballonrace
+award.high-tide	Hoogwater  —  Voltooi De hemel is een oceaan
+award.electric-avenue	Elektrische avenue  —  Voltooi De elektrische stad
+award.pinball-wizard	Flipperkoning  —  Voltooi Flipperparadijs
+award.thriller	Middernachtthriller  —  Voltooi De spookdrive-in
+award.saturday-night	Zaterdagavondkoorts  —  Voltooi Rolschaatsdisco op Saturnus
+award.here-comes-the-sun	Daar komt de zon  —  Voltooi De zonnefabriek
+award.campaign-clear	Toegift  —  Voltooi de campagne op een moeilijkheid naar keuze
+award.sold-out	Uitverkocht  —  Speel de campagne uit op Normaal of Moeilijk
+award.stadium-rock	Stadionrock  —  Speel de campagne uit op Moeilijk
+award.glam-rock	Tijd om te rocken  —  Speel de campagne uit als Glam Rock
+award.disco-queen	Danskoningin  —  Speel de campagne uit als Discokoningin
+award.space-racer	Raketvrouw  —  Speel de campagne uit als Ruimteracer
+award.turn-it-up	Zet ’m harder  —  Bereik maximale vuurkracht met je gewone schoten
+award.remix	Remix  —  Laat één prisma alle vier de kleuren doorlopen en pak het op
+award.amplified	Versterkt  —  Gebruik een prismakracht van niveau 3
+award.black-magic	Zwarte magie  —  Gebruik een kracht van het obsidiaanprisma
+award.full-spectrum	Volledig spectrum  —  Pak een groen prisma en gebruik alle vier de krachten in één campagne
+award.gold-record	Gouden plaat  —  Haal 100.000 punten in één spel
+award.million-seller	Miljoenenhit  —  Haal 1.000.000 punten in één spel
+award.groove	Groove in je hart  —  Bereik Groove ×5
+award.close-call	Op het randje  —  Ontwijk 50 schoten rakelings in één level
+award.pussycat	Hoe gaat het, poes?  —  Red je eerste katje
+award.harmony	Driestemmig  —  Vlieg met drie katjes tegelijk
+award.band	De hele band  —  Voltooi een level met drie katjes
+award.first-pressing	Eerste persing  —  Pak je eerste gouden plaat
+award.perfect-album	Perfect album  —  Voltooi een level met alle vijf de platen
+award.discography	Volledige discografie  —  Haal in alle tien de levels een perfect album, ook in verschillende campagnes
+award.acoustic	Akoestische set  —  Voltooi een level zonder prismakracht te gebruiken
+award.no-bass	Geen bas  —  Voltooi een level zonder grondbommen te gooien
+award.solo	Solo-optreden  —  Voltooi een level zonder katjes aan je zijde
+award.extended-mix	Lange mix  —  Voltooi drie levels op rij zonder nieuwe poging
+award.b-side	B-kant  —  Versla een eindbaas zonder speciale kracht in het gevecht
+award.untouchable	Onaantastbaar  —  Versla een eindbaas zonder schade in het gevecht
+award.scratch-free	Krasvrij  —  Voltooi een level zonder schade
+award.one-credit	Eenmalig optreden  —  Speel de campagne uit zonder Opnieuw proberen of Doorgaan
+award.live-uncut	Live en ongeknipt  —  Speel uit op Moeilijk zonder Opnieuw proberen of Doorgaan
+award.platinum	Platina plaat  —  Behaal alle 39 andere prestaties
 challenge.attack	Puntenjacht
 challenge.revue	Bazenrevue
 revue.select	Kies een kant

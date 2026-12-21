@@ -46,6 +46,8 @@ namespace SpaceGirl
         private int defeated, hitsTaken, collectedRescues;
         private int dischargeCount;
         private int grazes;
+        internal readonly CampaignFeats Feats = new();
+        private int prismCycles, releases, bossReleases, bossHits;
         private bool touchingWall;
         public PrismBeam Iris { get; private set; }
         public CanyonPassage Passage { get; private set; }
@@ -89,6 +91,7 @@ namespace SpaceGirl
             Charges = entry.Charges;
             ChargeKind = entry.ChargeKind;
             Kittens = entry.Kittens;
+            Feats.peakKittens = Kittens;
             this.stage = stage;
             CameraTravel = stage.cameraPath?.PositionAt(0);
             Events = events.AsReadOnly();
@@ -266,6 +269,8 @@ namespace SpaceGirl
             else if (flower.Boss)
             {
                 bossEntered = Tick;
+                bossReleases = releases;
+                bossHits = hitsTaken;
                 CueAt(Cue.BossEnter, flower.Position, wave.id);
             }
             if (wave.vinylX != 0) records.Add(new GardenRecord(wave, flower.Position));
@@ -403,6 +408,10 @@ namespace SpaceGirl
         {
             var kind = ChargeKind.Value;
             int level = Charges--;
+            releases++;
+            Feats.usedSpecial = true;
+            Feats.amplified |= level == GardenTuning.ChargeCap;
+            Feats.prismMask |= 1 << (int)kind;
             if (Charges == 0) ChargeKind = null;
             int award = 0;
             if (Heroine != Heroine.GlamRock) ReleaseSpecial(kind, muzzle, level);
@@ -771,6 +780,7 @@ namespace SpaceGirl
                     if (Kittens < (stage.kittenCap > 0 ? stage.kittenCap : 3)) Kittens++;
                     else award = 100;
                     award = Award(award);
+                    Feats.peakKittens = Math.Max(Feats.peakKittens, Kittens);
                     collectedRescues++;
                     events.Add(new GardenEvent(Cue.Rescue, Torso, rescue.Data.id, award));
                     rescues.RemoveAt(index);
@@ -1212,6 +1222,7 @@ namespace SpaceGirl
                 PrismColor = PrismColor == PrismKind.Power ? PrismKind.Sunburst :
                     PrismColor == PrismKind.Sunburst ? PrismKind.Groundwave :
                     PrismColor == PrismKind.Groundwave ? PrismKind.StarLance : PrismKind.Power;
+                prismCycles++;
                 lastPrismCycleTick = Tick;
                 CueAt(Cue.PrismCycle, Prism.Value, PrismColor.ToString());
             }
@@ -1315,6 +1326,11 @@ namespace SpaceGirl
                 Serve(flower.Position, new Vector2(-268, -181), 1);
                 Serve(flower.Position, new Vector2(-293, 192), 2);
             }
+            if (flower.Boss && !flower.Wave.midBoss)
+            {
+                Feats.bossNoSpecial |= releases == bossReleases;
+                Feats.bossNoHit |= hitsTaken == bossHits;
+            }
             defeated++;
             int killPoints = Award(flower.Wave.midBoss ? 1500 : flower.Boss ? 5000 : flower.Tail.Count > 0 || flower.Machine != null ? 500 : flower.Rooted ? 250 : 100, true);
             int match = prism.HasValue && flower.PrismTarget == prism.Value.ToString() ? Award(500) : 0;
@@ -1325,6 +1341,7 @@ namespace SpaceGirl
                 PrismColor = Enum.TryParse(flower.Wave.prismColor, true, out PrismKind kind)
                     ? kind : PrismKind.Power;
                 PrismCanCycle = !flower.Wave.prismLocked;
+                prismCycles = 0;
                 prismContacts.Clear();
                 lastPrismCycleTick = -1;
             }
@@ -1345,12 +1362,16 @@ namespace SpaceGirl
             }
             if (Overlaps(position, Torso, 27))
             {
+                // The starting face plus three actual changes visits all four standard colors.
+                Feats.remix |= prismCycles >= 3;
                 bool atCap = PrismColor == PrismKind.Power ? Power >= GardenTuning.MaxPower :
                     ChargeKind == PrismColor && Charges >= GardenTuning.ChargeCap;
                 if (PrismColor == PrismKind.Power)
                 {
                     if (Power < GardenTuning.MaxPower) Power++;
                     else Award(100);
+                    Feats.prismMask |= 1 << (int)PrismKind.Power;
+                    Feats.maxPower |= Power == GardenTuning.MaxPower;
                 }
                 else if (ChargeKind == PrismColor)
                     Charges = Math.Min(GardenTuning.ChargeCap, Charges + 1);

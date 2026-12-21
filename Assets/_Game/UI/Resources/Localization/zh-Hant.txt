@@ -11,11 +11,48 @@ records.next	下一難度
 records.empty	不重試通關戰役即可上榜。
 records.locked	未解鎖
 records.earned	已獲得
-award.first-light	破曉 — 通關午夜花園
-award.high-tide	漲潮 — 通關天空之海
-award.campaign-clear	安可 — 完成戰役
-award.one-credit	一幣通關 — 全程不重試
-award.perfect-album	完美專輯 — 集齊五張黑膠唱片並通關
+records.more	下一頁
+records.previous	上一頁
+award.first-light	破曉  —  通關午夜花園
+award.heavy-metal	重金屬  —  通關銀鉻峽谷
+award.up-and-away	飛向天際  —  通關熱氣球大賽
+award.high-tide	漲潮  —  通關天空之海
+award.electric-avenue	電光大道  —  通關電光都市
+award.pinball-wizard	彈珠魔法師  —  通關彈珠天堂
+award.thriller	午夜驚魂  —  通關鬧鬼的汽車電影院
+award.saturday-night	週末狂熱夜  —  通關土星溜冰舞廳
+award.here-comes-the-sun	太陽來了  —  通關太陽工廠
+award.campaign-clear	安可  —  以任意難度完成戰役
+award.sold-out	座無虛席  —  以普通或困難難度通關
+award.stadium-rock	體育場搖滾  —  以困難難度通關
+award.glam-rock	一起搖滾  —  使用搖滾之星通關
+award.disco-queen	舞后  —  使用迪斯科女王通關
+award.space-racer	火箭女郎  —  使用太空飛車手通關
+award.turn-it-up	音量全開  —  將普通射擊火力升至最高
+award.remix	混音  —  讓同一枚稜鏡變遍四種顏色後拾取
+award.amplified	強力擴音  —  使用 3 級稜鏡技能
+award.black-magic	黑魔法  —  使用黑曜石稜鏡技能
+award.full-spectrum	全光譜  —  在同一次戰役中收集綠色稜鏡並使用全部四種技能
+award.gold-record	金唱片  —  單局得分達到 100,000 分
+award.million-seller	百萬銷量  —  單局得分達到 1,000,000 分
+award.groove	心隨律動  —  律動達到 ×5
+award.close-call	擦肩而過  —  單關擦彈 50 次
+award.pussycat	小貓，你好嗎？  —  首次救出小貓
+award.harmony	三部和聲  —  同時帶著三隻小貓飛行
+award.band	樂團到齊  —  帶著三隻小貓通過一關
+award.first-pressing	首版黑膠  —  首次收集金唱片
+award.perfect-album	完美專輯  —  集齊五張唱片並通過一關
+award.discography	唱片全集  —  在全部十關獲得完美專輯，可跨戰役累計
+award.acoustic	不插電現場  —  不使用稜鏡技能通過一關
+award.no-bass	低音禁區  —  不使用對地轟炸通過一關
+award.solo	獨奏  —  不帶小貓通過一關
+award.extended-mix	加長混音  —  不重試連續通過三關
+award.b-side	B 面  —  在頭目戰中不使用技能擊敗關卡頭目
+award.untouchable	碰不到我  —  在頭目戰中無傷擊敗關卡頭目
+award.scratch-free	毫髮無傷  —  無傷通過一關
+award.one-credit	僅此一夜  —  不重試、不續關完成戰役
+award.live-uncut	原音重現  —  以困難難度通關，不重試也不續關
+award.platinum	白金唱片  —  獲得其餘 39 項成就
 challenge.attack	得分挑戰
 challenge.revue	頭目秀
 revue.select	選擇唱片面

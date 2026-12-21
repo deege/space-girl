@@ -79,6 +79,7 @@ namespace SpaceGirl.Tests
                 fire: !run.Prism.HasValue && run.Power < 3));
             while (run.Tick < 1600 && run.Power < 3 && run.Hearts > 0) run.Step(route);
             Assert.That(run.Power, Is.EqualTo(3));
+            Assert.That(run.Feats.maxPower && run.Feats.prismMask == 1, Is.True);
             bool fired = false;
             for (int i = 0; i < 20 && !fired; i++)
             {
@@ -147,9 +148,12 @@ namespace SpaceGirl.Tests
             Assert.That(run.ChargeKind, Is.EqualTo(target));
             Assert.That(run.Charges, Is.EqualTo(1));
             Assert.That(cycledBlack, Is.False);
+            Assert.That(run.Feats.usedSpecial, Is.False);
             var before = run.Torso;
             run.Step(new Route(t => new FlightCommand(Vector2.UnitY, release: true)));
             Assert.That(run.Charges, Is.Zero);
+            Assert.That(run.Feats.usedSpecial, Is.True);
+            Assert.That(run.Feats.prismMask, Is.EqualTo(1 << (int)target));
             var release = run.Events.Single(e => e.Cue == Cue.PrismRelease && e.Source == target.ToString());
             Assert.That(Vector2.Distance(release.Position, run.Torso + new Vector2(50, -10)),
                 Is.LessThan(.001f));

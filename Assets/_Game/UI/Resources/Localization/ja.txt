@@ -11,11 +11,48 @@ records.next	次の難易度
 records.empty	リトライせずにキャンペーンをクリアするとランクイン！
 records.locked	未解除
 records.earned	獲得済み
-award.first-light	夜明け — 真夜中の庭園をクリア
-award.high-tide	満ち潮 — 空は大海原をクリア
-award.campaign-clear	アンコール — キャンペーンをクリア
-award.one-credit	1CC — リトライなしでクリア
-award.perfect-album	パーフェクトアルバム — レコードを5枚集めてステージクリア
+records.more	次のページ
+records.previous	前のページ
+award.first-light	夜明け  —  「真夜中の庭園」をクリア
+award.heavy-metal	ヘビーメタル  —  「クローム峡谷」をクリア
+award.up-and-away	空高く舞い上がれ  —  「大気球レース」をクリア
+award.high-tide	満ち潮  —  「空は大海原」をクリア
+award.electric-avenue	電光通り  —  「電光都市」をクリア
+award.pinball-wizard	ピンボールの魔術師  —  「ピンボール天国」をクリア
+award.thriller	真夜中のスリラー  —  「呪いの野外シネマ」をクリア
+award.saturday-night	サタデーナイトフィーバー  —  「土星のローラーディスコ」をクリア
+award.here-comes-the-sun	太陽がやってくる  —  「太陽工場」をクリア
+award.campaign-clear	アンコール  —  いずれかの難易度でキャンペーンをクリア
+award.sold-out	満員御礼  —  「ふつう」か「むずかしい」で全ステージクリア
+award.stadium-rock	スタジアムロック  —  「むずかしい」で全ステージクリア
+award.glam-rock	ロックで決めろ  —  グラムロックで全ステージクリア
+award.disco-queen	ダンシングクイーン  —  ディスコクイーンで全ステージクリア
+award.space-racer	ロケットガール  —  スペースレーサーで全ステージクリア
+award.turn-it-up	音量全開  —  通常ショットの火力を最大にする
+award.remix	リミックス  —  同じプリズムを全4色に変えてから取る
+award.amplified	アンプ全開  —  レベル3のプリズム技を使う
+award.black-magic	黒魔術  —  黒曜石のプリズム技を使う
+award.full-spectrum	フルスペクトル  —  1回のキャンペーンで緑のプリズムを取り、全4種の技を使う
+award.gold-record	ゴールドディスク  —  1プレイで10万点を獲得
+award.million-seller	ミリオンセラー  —  1プレイで100万点を獲得
+award.groove	心にグルーヴを  —  グルーヴを×5にする
+award.close-call	紙一重  —  1ステージでかすりを50回達成
+award.pussycat	子猫ちゃん、元気？  —  初めて子猫を救出する
+award.harmony	三声のハーモニー  —  子猫3匹と一緒に飛ぶ
+award.band	バンド全員集合  —  子猫3匹とステージクリア
+award.first-pressing	初回プレス  —  初めて金のレコードを取る
+award.perfect-album	パーフェクトアルバム  —  レコードを5枚集めてステージクリア
+award.discography	全アルバム制覇  —  全10ステージでパーフェクトアルバムを達成（複数回のプレイ可）
+award.acoustic	アコースティックライブ  —  プリズム技を使わずにステージクリア
+award.no-bass	低音禁止  —  対地ボムを使わずにステージクリア
+award.solo	ソロライブ  —  子猫を連れずにステージクリア
+award.extended-mix	ロングミックス  —  リトライせずに3ステージ連続クリア
+award.b-side	B面  —  ボス戦中に技を使わずステージボスを倒す
+award.untouchable	触れさせない  —  ボス戦中に被弾せずステージボスを倒す
+award.scratch-free	傷ひとつなし  —  ノーダメージでステージクリア
+award.one-credit	一夜限り  —  リトライもコンティニューもせず全ステージクリア
+award.live-uncut	完全ノーカットライブ  —  「むずかしい」でリトライもコンティニューもせず全ステージクリア
+award.platinum	プラチナディスク  —  ほかの実績を39個すべて獲得する
 challenge.attack	スコアアタック
 challenge.revue	ボスレビュー
 revue.select	レコードの面を選択

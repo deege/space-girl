@@ -11,11 +11,48 @@ records.next	Próxima dificuldade
 records.empty	Termine a campanha sem repetir fases para entrar no ranking.
 records.locked	Bloqueado
 records.earned	Obtido
-award.first-light	Primeira luz — Conclua Jardim da Meia-Noite
-award.high-tide	Maré alta — Conclua O Céu é um Oceano
-award.campaign-clear	Bis — Conclua a campanha
-award.one-credit	1CC — Termine sem repetir fases
-award.perfect-album	Álbum perfeito — Conclua uma fase com cinco discos
+records.more	Próxima página
+records.previous	Página anterior
+award.first-light	Primeira luz  —  Conclua “Jardim da Meia-Noite”
+award.heavy-metal	Heavy metal  —  Conclua “Cânion de Cromo”
+award.up-and-away	Rumo às nuvens  —  Conclua “A Grande Corrida de Balões”
+award.high-tide	Maré alta  —  Conclua “O Céu é um Oceano”
+award.electric-avenue	Avenida elétrica  —  Conclua “A Cidade Elétrica”
+award.pinball-wizard	Mestre do pinball  —  Conclua “Paraíso do Pinball”
+award.thriller	Suspense à meia-noite  —  Conclua “O Drive-in Assombrado”
+award.saturday-night	Febre de sábado à noite  —  Conclua “Discoteca sobre Rodas em Saturno”
+award.here-comes-the-sun	Aí vem o sol  —  Conclua “A Fábrica de Sóis”
+award.campaign-clear	Bis  —  Conclua a campanha em qualquer dificuldade
+award.sold-out	Ingressos esgotados  —  Termine no Normal ou Difícil
+award.stadium-rock	Rock de estádio  —  Termine no Difícil
+award.glam-rock	Vamos agitar  —  Conclua a campanha com Glam Rock
+award.disco-queen	Rainha da pista  —  Conclua a campanha com Disco Queen
+award.space-racer	Mulher-foguete  —  Conclua a campanha com Space Racer
+award.turn-it-up	Aumente o som  —  Alcance a potência máxima do tiro normal
+award.remix	Remix  —  Faça um prisma passar pelas quatro cores e colete-o
+award.amplified	Som na caixa  —  Use um ataque especial de prisma de nível 3
+award.black-magic	Magia negra  —  Use o ataque especial do prisma de obsidiana
+award.full-spectrum	Espectro completo  —  Colete um prisma verde e use os quatro especiais na mesma campanha
+award.gold-record	Disco de ouro  —  Marque 100.000 pontos em uma partida
+award.million-seller	Um milhão de cópias  —  Marque 1.000.000 de pontos em uma partida
+award.groove	Ritmo no coração  —  Alcance o ritmo ×5
+award.close-call	Por um triz  —  Consiga 50 raspões na mesma fase
+award.pussycat	O que há, gatinho?  —  Resgate seu primeiro gatinho
+award.harmony	Harmonia a três vozes  —  Voe com três gatinhos ao mesmo tempo
+award.band	Banda completa  —  Conclua uma fase com três gatinhos
+award.first-pressing	Primeira prensagem  —  Colete seu primeiro disco de ouro
+award.perfect-album	Álbum perfeito  —  Conclua uma fase com os cinco discos
+award.discography	Discografia completa  —  Consiga um álbum perfeito em cada uma das dez fases, mesmo em campanhas diferentes
+award.acoustic	Show acústico  —  Conclua uma fase sem usar especiais de prisma
+award.no-bass	Sem graves  —  Conclua uma fase sem lançar bombas terrestres
+award.solo	Solo  —  Conclua uma fase sem gatinhos
+award.extended-mix	Versão estendida  —  Conclua três fases seguidas sem tentar de novo
+award.b-side	Lado B  —  Derrote um chefe de fase sem usar especiais na luta
+award.untouchable	Intocável  —  Derrote um chefe de fase sem sofrer dano na luta
+award.scratch-free	Sem arranhões  —  Conclua uma fase sem sofrer dano
+award.one-credit	Uma noite só  —  Termine sem usar “Tentar de novo” ou “Continuar”
+award.live-uncut	Ao vivo e sem cortes  —  Termine no Difícil sem usar “Tentar de novo” ou “Continuar”
+award.platinum	Disco de platina  —  Obtenha as outras 39 conquistas
 challenge.attack	Desafio de pontos
 challenge.revue	Show de chefes
 revue.select	Escolha um lado

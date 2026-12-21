@@ -45,6 +45,7 @@ namespace SpaceGirl
         private bool replayRequested;
         private CampaignRunIdentity campaignIdentity;
         private bool ranked;
+        private int prismMask, consecutive;
         internal bool Ranked => CampaignRun && ranked;
         private IGardenMenu menu;
         private GameText text;
@@ -348,6 +349,7 @@ namespace SpaceGirl
                 selectedAlbum = album;
                 campaignIdentity = CampaignRunIdentity.Start(replayRequested);
                 ranked = campaignIdentity.Eligible;
+                prismMask = consecutive = 0;
                 EnterStage(0, StageEntry.Fresh(difficulty), showOpening: !replayRequested && shortArt.opening);
             }, MainMenu, level => difficulty = level);
         }
@@ -405,6 +407,8 @@ namespace SpaceGirl
             selectedAlbum = Albums[(int)entry.Heroine];
             campaignIdentity = CampaignRunIdentity.Resume(checkpoint, replayRequested);
             ranked = campaignIdentity.Eligible && checkpoint.version >= 6 && checkpoint.ranked;
+            prismMask = checkpoint.prismMask;
+            consecutive = checkpoint.consecutive;
             EnterStage(index, entry);
         }
 
@@ -413,7 +417,7 @@ namespace SpaceGirl
         {
             runKind = RunKind.Campaign;
             difficulty = entry.Difficulty;
-            if (index > 0 && ranked) ConsumeRankedEntrance();
+            if (index > 0 && (ranked || consecutive > 0)) ConsumeRankedEntrance();
             RememberStage(campaign[index].stageId);
             stageEntry = entry;
             stageIndex = index;
@@ -428,13 +432,15 @@ namespace SpaceGirl
             try
             {
                 var saved = SaveStore.Load();
-                if (saved == null || saved.runId != campaignIdentity.Id || !saved.ranked) return;
+                if (saved == null || saved.runId != campaignIdentity.Id || (!saved.ranked && saved.consecutive == 0)) return;
                 saved.ranked = false;
+                saved.consecutive = 0;
                 SaveStore.Save(saved);
             }
             catch (Exception error)
             {
                 ranked = false;
+                consecutive = 0;
                 Debug.LogWarning($"Could not verify ranked entrance: {error.Message}");
             }
         }
@@ -442,8 +448,9 @@ namespace SpaceGirl
         /// <summary>Restarts at the original loadout and disqualifies even a retry from a clear screen.</summary>
         private void Retry()
         {
-            if (CampaignRun && ranked)
+            if (CampaignRun)
             {
+                consecutive = 0;
                 ranked = false;
                 ConsumeRankedEntrance();
             }
@@ -464,6 +471,7 @@ namespace SpaceGirl
             {
                 var encounter = new GardenEncounter(activeStage, stageEntry, difficulty, selectedAlbum?.Heroine ?? Heroine.GlamRock);
                 run = encounter;
+                if (CampaignRun) encounter.Feats.prismMask = prismMask;
                 if (runKind == RunKind.Tutorial) encounter.BeginLesson();
                 if (playtest != null) pilot = playtest.Begin(encounter, track);
             }
@@ -517,6 +525,7 @@ namespace SpaceGirl
         /// <summary>Freezes the clock and opens the in-flight menu.</summary>
         private void Pause()
         {
+            SaveAttemptAwards();
             StopFlight();
             timeScaleBeforePause = Time.timeScale;
             Time.timeScale = 0;
@@ -541,6 +550,7 @@ namespace SpaceGirl
             bool signalLost = !run.Cleared && CampaignRun && pilot == input && !replayRequested && playtest == null;
             if (!run.Cleared)
             {
+                SaveAttemptAwards();
                 // Hold the impact pose briefly so the player can see what hit them.
                 yield return new WaitForSecondsRealtime(.1f);
                 sound.Play(new GardenEvent(Cue.Defeat, run.World.Torso, null), stageEntry.Heroine);
@@ -580,28 +590,66 @@ namespace SpaceGirl
             playtest?.Results();
         }
 
+        /// <summary>Take a stage-local snapshot without counting the entrance history twice.</summary>
+        private CampaignStageClear AttemptStats(StageResult result) => new CampaignStageClear
+        {
+            runId = campaignIdentity.Id, stageId = campaign[stageIndex].stageId, difficulty = difficulty.ToString(),
+            heroine = result.Exit.Heroine.ToString(), totalScore = result.Exit.Score,
+            score = result.ScoreEarned, ticks = result.Level.Ticks, enemiesDefeated = result.Level.EnemiesDefeated,
+            hitsTaken = result.Level.HitsTaken, rescues = result.Level.Rescues,
+            grazes = result.Level.Grazes, recordsCollected = result.Level.RecordsCollected,
+            hasWeaponAccuracy = result.Level.Accuracy.HasValue, accuracy = result.Level.Accuracy.GetValueOrDefault()
+        };
+
+        /// <summary>Flush earned pickups and combat goals outside the live simulation, even on defeat.</summary>
+        private void SaveAttemptAwards()
+        {
+            if (!CampaignRun || !campaignIdentity.Eligible || pilot != input || playtest != null ||
+                run is not GardenEncounter encounter || SaveStore is not ICampaignProgressStore progress) return;
+            prismMask = encounter.Feats.prismMask;
+            try { progress.RecordAttempt(AttemptStats(run.Result), encounter.Feats); }
+            catch (Exception error) { Debug.LogWarning($"Could not save achievements: {error.Message}"); }
+        }
+
+        /// <summary>Preserve live achievements when a mobile player backgrounds the game.</summary>
+        private void OnApplicationPause(bool paused)
+        {
+            if (paused && flying) SaveAttemptAwards();
+        }
+
+        /// <summary>Preserve live achievements when quitting directly from gameplay.</summary>
+        private void OnApplicationQuit()
+        {
+            if (flying) SaveAttemptAwards();
+        }
+
         /// <summary>Saves a confirmed campaign clear with its next entrance, or removes the entrance after the finale.</summary>
         private bool CommitCampaignClear(bool hasNext)
         {
             var result = run.Result;
-            bool eligible = campaignIdentity.Eligible && pilot == input;
+            bool eligible = campaignIdentity.Eligible && pilot == input && playtest == null;
+            var feats = (run as GardenEncounter)?.Feats;
+            if (eligible && feats != null)
+            {
+                prismMask = feats.prismMask;
+                feats.finalKittens = result.Exit.Kittens;
+                feats.consecutive = ++consecutive;
+            }
             var next = hasNext ? result.Exit.Checkpoint(campaign[stageIndex + 1].stageId) : null;
             if (next != null)
             {
                 next.runId = campaignIdentity.Id;
                 next.recordsEligible = eligible;
                 next.ranked = eligible && ranked;
+                next.prismMask = prismMask;
+                next.consecutive = consecutive;
             }
             if (eligible && SaveStore is ICampaignProgressStore progress)
-                return progress.RecordClear(new CampaignStageClear
-                {
-                    runId = campaignIdentity.Id, stageId = campaign[stageIndex].stageId, difficulty = difficulty.ToString(),
-                    heroine = result.Exit.Heroine.ToString(), totalScore = result.Exit.Score, ranked = ranked && !hasNext,
-                    score = result.ScoreEarned, ticks = result.Level.Ticks, enemiesDefeated = result.Level.EnemiesDefeated,
-                    hitsTaken = result.Level.HitsTaken, rescues = result.Level.Rescues,
-                    grazes = result.Level.Grazes, recordsCollected = result.Level.RecordsCollected,
-                    hasWeaponAccuracy = result.Level.Accuracy.HasValue, accuracy = result.Level.Accuracy.GetValueOrDefault()
-                }, next);
+            {
+                var clear = AttemptStats(result);
+                clear.ranked = ranked && !hasNext;
+                return progress.RecordClear(clear, next, feats);
+            }
             if (next != null) SaveStore.Save(next);
             else SaveStore.Clear();
             return false;

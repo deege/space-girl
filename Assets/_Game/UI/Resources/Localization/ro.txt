@@ -11,11 +11,48 @@ records.next	Dificultatea următoare
 records.empty	Termină campania dintr-o singură încercare pentru a intra în clasament.
 records.locked	Blocat
 records.earned	Obținut
-award.first-light	Prima rază — termină Grădina de la miezul nopții
-award.high-tide	Flux — termină Cerul e un ocean
-award.campaign-clear	Bis — termină campania
-award.one-credit	1CC — termină jocul din prima
-award.perfect-album	Album complet — termină un nivel cu cinci discuri
+records.more	Pagina următoare
+records.previous	Pagina anterioară
+award.first-light	Prima rază  —  Termină „Grădina de la miezul nopții”
+award.heavy-metal	Heavy metal  —  Termină „Canionul de crom”
+award.up-and-away	Tot mai sus  —  Termină „Marea cursă de baloane”
+award.high-tide	Flux  —  Termină „Cerul e un ocean”
+award.electric-avenue	Bulevardul electric  —  Termină „Orașul electric”
+award.pinball-wizard	As la flipper  —  Termină „Paradisul fliperelor”
+award.thriller	Thriller la miezul nopții  —  Termină „Cinematograful auto bântuit”
+award.saturday-night	Febra de sâmbătă seara  —  Termină „Disco pe role pe Saturn”
+award.here-comes-the-sun	Răsare soarele  —  Termină „Fabrica de sori”
+award.campaign-clear	Bis  —  Termină campania la orice dificultate
+award.sold-out	Bilete epuizate  —  Termină pe Normal sau Greu
+award.stadium-rock	Rock de stadion  —  Termină pe Greu
+award.glam-rock	Facem spectacol  —  Termină campania cu Glam Rock
+award.disco-queen	Regina ringului  —  Termină campania cu Regina disco
+award.space-racer	Femeia-rachetă  —  Termină campania cu Pilota stelară
+award.turn-it-up	Dă mai tare  —  Atinge puterea maximă a focului normal
+award.remix	Remix  —  Treci o prismă prin toate cele patru culori și apoi ia-o
+award.amplified	La maximum  —  Folosește un atac special de prismă de nivel 3
+award.black-magic	Magie neagră  —  Folosește atacul special al prismei de obsidian
+award.full-spectrum	Spectru complet  —  Ia o prismă verde și folosește toate cele patru atacuri speciale în aceeași campanie
+award.gold-record	Disc de aur  —  Adună 100.000 de puncte într-o partidă
+award.million-seller	Un milion de copii  —  Adună 1.000.000 de puncte într-o partidă
+award.groove	Ritmul din inimă  —  Atinge ritmul ×5
+award.close-call	La limită  —  Fă 50 de eschive la limită într-un nivel
+award.pussycat	Ce mai faci, pisoi?  —  Salvează primul pisoi
+award.harmony	Armonie în trei voci  —  Zboară cu trei pisoi deodată
+award.band	Trupa completă  —  Termină un nivel cu trei pisoi
+award.first-pressing	Prima ediție  —  Ia primul disc de aur
+award.perfect-album	Album complet  —  Termină un nivel cu toate cele cinci discuri
+award.discography	Discografie completă  —  Completează albumul în toate cele zece niveluri, chiar și în campanii diferite
+award.acoustic	Concert acustic  —  Termină un nivel fără atacuri speciale de prismă
+award.no-bass	Fără bas  —  Termină un nivel fără să lansezi bombe la sol
+award.solo	Solo  —  Termină un nivel fără pisoi
+award.extended-mix	Versiune extinsă  —  Termină trei niveluri la rând fără să reîncerci
+award.b-side	Fața B  —  Învinge un boss de nivel fără atacuri speciale în luptă
+award.untouchable	De neatins  —  Învinge un boss de nivel fără să fii lovită în luptă
+award.scratch-free	Fără zgârieturi  —  Termină un nivel fără să fii lovită
+award.one-credit	O singură seară  —  Termină fără „Reîncearcă” sau „Continuă”
+award.live-uncut	Live și integral  —  Termină pe Greu fără „Reîncearcă” sau „Continuă”
+award.platinum	Disc de platină  —  Obține celelalte 39 de realizări
 challenge.attack	Goana după puncte
 challenge.revue	Parada boșilor
 revue.select	Alege fața discului

@@ -11,11 +11,48 @@ records.next	Próxima dificuldade
 records.empty	Termina a campanha sem repetir níveis para entrar na classificação.
 records.locked	Bloqueado
 records.earned	Obtido
-award.first-light	Primeira luz — Conclui Jardim da Meia-Noite
-award.high-tide	Maré alta — Conclui O Céu é um Oceano
-award.campaign-clear	Bis — Conclui a campanha
-award.one-credit	1CC — Termina sem repetir níveis
-award.perfect-album	Álbum perfeito — Conclui um nível com cinco discos
+records.more	Próxima página
+records.previous	Página anterior
+award.first-light	Primeira luz  —  Conclui «Jardim da Meia-Noite»
+award.heavy-metal	Heavy metal  —  Conclui «Desfiladeiro de Cromo»
+award.up-and-away	Rumo às nuvens  —  Conclui «A Grande Corrida de Balões»
+award.high-tide	Maré alta  —  Conclui «O Céu é um Oceano»
+award.electric-avenue	Avenida elétrica  —  Conclui «A Cidade Elétrica»
+award.pinball-wizard	Mestre do pinball  —  Conclui «Paraíso do Pinball»
+award.thriller	Suspense à meia-noite  —  Conclui «O Drive-in Assombrado»
+award.saturday-night	Febre de sábado à noite  —  Conclui «Discoteca sobre Rodas em Saturno»
+award.here-comes-the-sun	Aí vem o sol  —  Conclui «A Fábrica de Sóis»
+award.campaign-clear	Bis  —  Conclui a campanha em qualquer dificuldade
+award.sold-out	Bilhetes esgotados  —  Termina no Normal ou Difícil
+award.stadium-rock	Rock de estádio  —  Termina no Difícil
+award.glam-rock	Vamos agitar  —  Conclui a campanha com Glam Rock
+award.disco-queen	Rainha da pista  —  Conclui a campanha com Disco Queen
+award.space-racer	Mulher-foguete  —  Conclui a campanha com Space Racer
+award.turn-it-up	Aumenta o som  —  Atinge a potência máxima do tiro normal
+award.remix	Remix  —  Faz um prisma passar pelas quatro cores e apanha-o
+award.amplified	Som na caixa  —  Usa um ataque especial de prisma de nível 3
+award.black-magic	Magia negra  —  Usa o ataque especial do prisma de obsidiana
+award.full-spectrum	Espectro completo  —  Apanha um prisma verde e usa os quatro especiais na mesma campanha
+award.gold-record	Disco de ouro  —  Marca 100 000 pontos numa partida
+award.million-seller	Um milhão de cópias  —  Marca 1 000 000 de pontos numa partida
+award.groove	Ritmo no coração  —  Atinge o ritmo ×5
+award.close-call	Por um triz  —  Consegue 50 raspões no mesmo nível
+award.pussycat	O que há, gatinho?  —  Salva o teu primeiro gatinho
+award.harmony	Harmonia a três vozes  —  Voa com três gatinhos ao mesmo tempo
+award.band	Banda completa  —  Conclui um nível com três gatinhos
+award.first-pressing	Primeira prensagem  —  Apanha o teu primeiro disco de ouro
+award.perfect-album	Álbum perfeito  —  Conclui um nível com os cinco discos
+award.discography	Discografia completa  —  Consegue um álbum perfeito em cada um dos dez níveis, mesmo em campanhas diferentes
+award.acoustic	Concerto acústico  —  Conclui um nível sem usar especiais de prisma
+award.no-bass	Sem graves  —  Conclui um nível sem lançar bombas terrestres
+award.solo	Solo  —  Conclui um nível sem gatinhos
+award.extended-mix	Versão estendida  —  Conclui três níveis seguidos sem tentar de novo
+award.b-side	Lado B  —  Derrota um boss de nível sem usar especiais na luta
+award.untouchable	Intocável  —  Derrota um boss de nível sem sofrer danos na luta
+award.scratch-free	Sem arranhões  —  Conclui um nível sem sofrer danos
+award.one-credit	Uma noite só  —  Termina sem usar «Tentar de novo» ou «Continuar»
+award.live-uncut	Ao vivo e sem cortes  —  Termina no Difícil sem usar «Tentar de novo» ou «Continuar»
+award.platinum	Disco de platina  —  Obtém as outras 39 conquistas
 challenge.attack	Desafio de pontos
 challenge.revue	Espetáculo de bosses
 revue.select	Escolhe um lado

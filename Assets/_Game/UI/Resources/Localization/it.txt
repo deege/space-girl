@@ -11,11 +11,48 @@ records.next	Difficoltà successiva
 records.empty	Completa la campagna senza riprovare per entrare in classifica.
 records.locked	Bloccato
 records.earned	Sbloccato
-award.first-light	Prima luce — Completa Giardino di mezzanotte
-award.high-tide	Alta marea — Completa Il cielo è un oceano
-award.campaign-clear	Bis — Completa la campagna
-award.one-credit	1CC — Finisci senza riprovare
-award.perfect-album	Album perfetto — Completa un livello con cinque vinili
+records.more	Pagina successiva
+records.previous	Pagina precedente
+award.first-light	Prima luce  —  Completa «Giardino di mezzanotte»
+award.heavy-metal	Heavy metal  —  Completa «Canyon cromato»
+award.up-and-away	Sempre più in alto  —  Completa «La grande corsa delle mongolfiere»
+award.high-tide	Alta marea  —  Completa «Il cielo è un oceano»
+award.electric-avenue	Viale elettrico  —  Completa «La città elettrica»
+award.pinball-wizard	Mago del flipper  —  Completa «Paradiso del flipper»
+award.thriller	Brividi a mezzanotte  —  Completa «Il drive-in infestato»
+award.saturday-night	La febbre del sabato sera  —  Completa «Roller disco su Saturno»
+award.here-comes-the-sun	Ecco il sole  —  Completa «La fabbrica dei soli»
+award.campaign-clear	Bis  —  Completa la campagna a qualsiasi difficoltà
+award.sold-out	Tutto esaurito  —  Termina a difficoltà Normale o Difficile
+award.stadium-rock	Rock da stadio  —  Termina a difficoltà Difficile
+award.glam-rock	Ti faremo ballare  —  Completa la campagna con Glam Rock
+award.disco-queen	Regina della pista  —  Completa la campagna con Disco Queen
+award.space-racer	Donna razzo  —  Completa la campagna con Space Racer
+award.turn-it-up	Alza il volume  —  Porta al massimo la potenza del fuoco normale
+award.remix	Remix  —  Fai passare un prisma per tutti e quattro i colori e raccoglilo
+award.amplified	A tutto volume  —  Usa un attacco speciale del prisma di livello 3
+award.black-magic	Magia nera  —  Usa l’attacco speciale del prisma d’ossidiana
+award.full-spectrum	Spettro completo  —  Raccogli un prisma verde e usa i quattro attacchi speciali in una campagna
+award.gold-record	Disco d’oro  —  Ottieni 100.000 punti in una partita
+award.million-seller	Un milione di copie  —  Ottieni 1.000.000 di punti in una partita
+award.groove	Il ritmo nel cuore  —  Raggiungi il ritmo ×5
+award.close-call	Sul filo  —  Fatti sfiorare da 50 colpi in un livello
+award.pussycat	Che c’è, micetto?  —  Salva il tuo primo gattino
+award.harmony	Armonia a tre voci  —  Vola con tre gattini alla volta
+award.band	La band al completo  —  Completa un livello con tre gattini
+award.first-pressing	Prima stampa  —  Raccogli il tuo primo disco d’oro
+award.perfect-album	Album perfetto  —  Completa un livello con tutti e cinque i dischi
+award.discography	Discografia completa  —  Ottieni un album perfetto in ciascuno dei dieci livelli, anche in più campagne
+award.acoustic	Set acustico  —  Completa un livello senza attacchi speciali del prisma
+award.no-bass	Niente bassi  —  Completa un livello senza sganciare bombe a terra
+award.solo	Assolo  —  Completa un livello senza gattini
+award.extended-mix	Versione estesa  —  Completa tre livelli di fila senza riprovare
+award.b-side	Lato B  —  Batti un boss di fine livello senza attacchi speciali durante lo scontro
+award.untouchable	Intoccabile  —  Batti un boss di fine livello senza subire danni durante lo scontro
+award.scratch-free	Senza un graffio  —  Completa un livello senza subire danni
+award.one-credit	Una sola sera  —  Termina senza usare «Riprova» o «Continua»
+award.live-uncut	Dal vivo e senza tagli  —  Termina a difficoltà Difficile senza usare «Riprova» o «Continua»
+award.platinum	Disco di platino  —  Sblocca gli altri 39 obiettivi
 challenge.attack	Sfida a punti
 challenge.revue	Parata dei boss
 revue.select	Scegli un lato

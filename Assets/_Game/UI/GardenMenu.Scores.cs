@@ -41,9 +41,10 @@ namespace SpaceGirl
         private GameObject scoreRows;
 
         /// <summary>Align live names and values in the space between the menu title and its choices.</summary>
-        private void ShowScoreRows((string name, string value)[] rows)
+        private void ShowScoreRows((string name, string value)[] rows, int? awardOffset = null)
         {
-            const int width = 690, height = 39;
+            const int width = 690;
+            int height = awardOffset.HasValue ? 60 : 39;
             scoreRows = new GameObject("Score rows", typeof(RectTransform));
             scoreRows.transform.SetParent(card, false);
             scoreRows.transform.SetSiblingIndex(firstChoice.transform.parent.GetSiblingIndex());
@@ -58,22 +59,28 @@ namespace SpaceGirl
                 Place(line.rectTransform, 0, y + height, width, 1);
                 line.color = new Color(1, 1, 1, .25f);
                 line.raycastTarget = false;
-                Column((i + 1).ToString("D2", text.Numbers), 0, 46, RecordCarousel.Gold);
-                Column(rows[i].name, 56, 470, RecordCarousel.White);
-                Column(rows[i].value, 536, 154, RecordCarousel.Gold, TextAnchor.MiddleRight);
+                Column((awardOffset.GetValueOrDefault() + i + 1).ToString("D2", text.Numbers), 0, 46, RecordCarousel.Gold);
+                if (awardOffset.HasValue)
+                {
+                    string[] parts = rows[i].name.Split(new[] { "  —  " }, StringSplitOptions.None);
+                    Column(parts[0], 56, 470, RecordCarousel.White, offset: -13);
+                    Column(parts[1], 56, 630, RecordCarousel.White, offset: 13, size: 18);
+                }
+                else Column(rows[i].name, 56, 470, RecordCarousel.White);
+                Column(rows[i].value, 536, 154, RecordCarousel.Gold, TextAnchor.MiddleRight, awardOffset.HasValue ? -13 : 0);
 
                 /// <summary>Size one localized cell without shrinking the other columns.</summary>
-                void Column(string value, int x, int span, Color color, TextAnchor alignment = TextAnchor.MiddleLeft)
+                void Column(string value, int x, int span, Color color, TextAnchor alignment = TextAnchor.MiddleLeft, int offset = 0, int size = 22)
                 {
                     var cell = new GameObject("Cell", typeof(Text)).GetComponent<Text>();
                     cell.rectTransform.SetParent(scoreRows.transform, false);
-                    Place(cell.rectTransform, x, y + height / 2, span, height);
+                    Place(cell.rectTransform, x, y + height / 2 + offset, span, 39);
                     cell.font = hint.font;
                     cell.alignment = alignment;
                     cell.color = color;
                     cell.raycastTarget = false;
                     cell.text = value;
-                    FitLine(cell, 22, span);
+                    FitLine(cell, size, span);
                 }
             }
             foreach (var button in buttons)
@@ -103,7 +110,7 @@ namespace SpaceGirl
                 {
                     (text["records.ranked"], () => Table(PracticeDifficulty.Normal, false)),
                     (text["records.best"], () => Table(PracticeDifficulty.Normal, true)),
-                    (text["records.awards"], Awards),
+                    (text["records.awards"], () => Awards(0)),
                     (text["menu.back"], back)
                 }, settings: true);
 
@@ -128,13 +135,22 @@ namespace SpaceGirl
             }
 
             /// <summary>Keep locked goals visible alongside earned awards.</summary>
-            void Awards()
+            void Awards(int page, int focus = 0)
             {
-                string[] ids = { CampaignClearLedger.FirstLight, CampaignClearLedger.HighTide, CampaignClearLedger.Campaign,
-                    CampaignClearLedger.OneCredit, CampaignClearLedger.Album };
-                Show(text.Upper(text["menu.records"]), text["records.awards"], "", Index, new (string, Action)[] { (text["menu.back"], Index) });
-                ShowScoreRows(ids.Select(id => (text["award." + id],
-                    text[ledger.unlocked.Contains(id) ? "records.earned" : "records.locked"])).ToArray());
+                const int pageSize = 5;
+                var ids = CampaignClearLedger.Awards;
+                int pages = ids.Count / pageSize;
+                int earned = ids.Count(ledger.unlocked.Contains);
+                string category = $"{text.Upper(text["menu.records"])}    {earned.ToString(text.Numbers)} / {ids.Count.ToString(text.Numbers)}";
+                string heading = $"{text["records.awards"]}   {(page + 1).ToString(text.Numbers)} / {pages.ToString(text.Numbers)}";
+                Show(category, heading, "", Index, new (string, Action)[]
+                {
+                    (text["records.more"], () => Awards((page + 1) % pages)),
+                    (text["records.previous"], () => Awards((page + pages - 1) % pages, 1)),
+                    (text["menu.back"], Index)
+                }, settings: true, focus: focus);
+                ShowScoreRows(ids.Skip(page * pageSize).Take(pageSize).Select(id => (text["award." + id],
+                    text[ledger.unlocked.Contains(id) ? "records.earned" : "records.locked"])).ToArray(), page * pageSize);
             }
 
             Index();

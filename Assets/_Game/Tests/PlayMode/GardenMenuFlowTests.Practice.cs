@@ -271,7 +271,12 @@ namespace SpaceGirl.Tests
             yield return PadChoose("Practice");
             yield return PadChoose("Chrome Canyon");
             yield return Tap(true, Key.Enter, GamepadButton.South);
-            yield return PadChoose("Normal");
+            // Start the recorded input at tick zero, before the usual menu tap delay can fire a shot.
+            Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo("Normal"));
+            InputSystem.QueueStateEvent(gamepad, new GamepadState().WithButton(GamepadButton.South));
+            yield return null;
+            InputSystem.QueueStateEvent(gamepad, new GamepadState());
+            Assert.That(Game.GetComponent<GardenGame>().FlightTick, Is.Zero);
             AssertFreshPracticeKit();
             string path = Application.isEditor ? "Tools/Playtests/Campaign.json" :
                 Path.Combine(Application.streamingAssetsPath, "Campaign.json");
@@ -293,7 +298,9 @@ namespace SpaceGirl.Tests
             yield return PadChoose("Practice Levels");
             yield return PadChoose("Back");
             Assert.That(File.ReadAllBytes(checkpoint), Is.EqualTo(original), "Practice changed the campaign checkpoint or historical stats.");
-            Assert.That(((ICampaignProgressStore)campaignStore).LoadLedger().clears, Is.Empty);
+            var ledger = ((ICampaignProgressStore)campaignStore).LoadLedger();
+            Assert.That(ledger.clears, Is.Empty);
+            Assert.That(ledger.unlocked, Is.Empty);
             yield return PadChoose("Continue");
             Assert.That(Label("score").text, Does.Contain("007450"));
             Assert.That(FilledSlots(Label("hearts")), Is.EqualTo(2));

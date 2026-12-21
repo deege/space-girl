@@ -11,11 +11,48 @@ records.next	Next Difficulty
 records.empty	Complete a campaign without retries to rank here.
 records.locked	Locked
 records.earned	Earned
+records.more	Next Page
+records.previous	Previous Page
 award.first-light	First Light  —  Clear Midnight Garden
+award.heavy-metal	Heavy Metal  —  Clear Chrome Canyon
+award.up-and-away	Up, Up and Away  —  Clear The Great Balloon Race
 award.high-tide	High Tide  —  Clear The Sky Is an Ocean
-award.campaign-clear	Encore  —  Finish the campaign
-award.one-credit	1CC  —  Finish without retries
-award.perfect-album	Perfect Album  —  Clear a stage with five vinyl
+award.electric-avenue	Electric Avenue  —  Clear The Electric City
+award.pinball-wizard	Pinball Wizard  —  Clear Pinball Paradise
+award.thriller	Midnight Thriller  —  Clear The Haunted Drive-In
+award.saturday-night	Saturday Night Fever  —  Clear Saturn’s Roller Disco
+award.here-comes-the-sun	Here Comes the Sun  —  Clear The Sun Factory
+award.campaign-clear	Encore  —  Finish the campaign on any difficulty
+award.sold-out	Sold Out  —  Finish on Normal or Hard
+award.stadium-rock	Stadium Rock  —  Finish on Hard
+award.glam-rock	We Will Rock You  —  Finish as Glam Rock
+award.disco-queen	Dancing Queen  —  Finish as Disco Queen
+award.space-racer	Rocket Woman  —  Finish as Space Racer
+award.turn-it-up	Turn It Up  —  Reach maximum regular fire power
+award.remix	Remix  —  Cycle one Prism through all four colors and collect it
+award.amplified	Amplified  —  Use a Level 3 Prism special
+award.black-magic	Black Magic  —  Use an Obsidian Prism special
+award.full-spectrum	Full Spectrum  —  Collect green and use all four specials in one campaign
+award.gold-record	Gold Record  —  Score 100,000 points in one run
+award.million-seller	Million Seller  —  Score 1,000,000 points in one run
+award.groove	Groove Is in the Heart  —  Reach ×5 Groove
+award.close-call	Close to the Edge  —  Graze 50 times in one stage
+award.pussycat	What's New, Pussycat?  —  Rescue your first kitten
+award.harmony	Three-Part Harmony  —  Fly with three kittens at once
+award.band	The Band's All Here  —  Clear a stage with three kittens
+award.first-pressing	First Pressing  —  Collect your first gold record
+award.perfect-album	Perfect Album  —  Clear a stage with all five records
+award.discography	Complete Discography  —  Earn a Perfect Album on all ten stages across campaigns
+award.acoustic	Acoustic Set  —  Clear a stage without using a Prism special
+award.no-bass	No Bass Allowed  —  Clear a stage without firing a Ground Bomb
+award.solo	Solo Performance  —  Clear a stage without any kitten companions
+award.extended-mix	Extended Mix  —  Clear three consecutive stages without retrying
+award.b-side	B-Side  —  Defeat a stage boss without using a special during the fight
+award.untouchable	Can't Touch This  —  Defeat a stage boss without taking damage during the fight
+award.scratch-free	Scratch Free  —  Clear a stage without taking damage
+award.one-credit	One Night Only  —  Finish without retries or continues
+award.live-uncut	Live and Uncut  —  Finish on Hard without retries or continues
+award.platinum	Platinum Record  —  Earn all 39 other achievements
 challenge.attack	Score Attack
 challenge.revue	Boss Revue
 revue.select	Select a side

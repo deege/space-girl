@@ -11,11 +11,48 @@ records.next	Další obtížnost
 records.empty	Pro zápis do žebříčku dokonči kampaň bez opakování.
 records.locked	Zamčeno
 records.earned	Získáno
-award.first-light	První paprsek — dokonči Půlnoční zahradu
-award.high-tide	Příliv — dokonči úroveň Nebe je oceán
-award.campaign-clear	Přídavek — dokonči kampaň
-award.one-credit	1CC — dohraj hru na jeden pokus
-award.perfect-album	Kompletní album — dokonči úroveň s pěti deskami
+records.more	Další stránka
+records.previous	Předchozí stránka
+award.first-light	První paprsek  —  Dokonči úroveň Půlnoční zahrada
+award.heavy-metal	Heavy metal  —  Dokonči úroveň Chromový kaňon
+award.up-and-away	Vzhůru do oblak  —  Dokonči úroveň Velký závod balónů
+award.high-tide	Příliv  —  Dokonči úroveň Nebe je oceán
+award.electric-avenue	Elektrická třída  —  Dokonči úroveň Elektrické město
+award.pinball-wizard	Mág pinballu  —  Dokonči úroveň Pinballový ráj
+award.thriller	Půlnoční thriller  —  Dokonči úroveň Strašidelné autokino
+award.saturday-night	Horečka sobotní noci  —  Dokonči úroveň Diskotéka na bruslích na Saturnu
+award.here-comes-the-sun	Slunce přichází  —  Dokonči úroveň Továrna na slunce
+award.campaign-clear	Přídavek  —  Dokonči kampaň na libovolnou obtížnost
+award.sold-out	Vyprodáno  —  Dohraj hru na normální nebo těžkou obtížnost
+award.stadium-rock	Stadionový rock  —  Dohraj hru na těžkou obtížnost
+award.glam-rock	Rozjedeme to  —  Dohraj hru s postavou Glam Rock
+award.disco-queen	Královna tance  —  Dohraj hru s postavou Královna diska
+award.space-racer	Raketová žena  —  Dohraj hru s postavou Vesmírná závodnice
+award.turn-it-up	Dej to nahlas  —  Dosáhni maximální síly běžné střelby
+award.remix	Remix  —  Vystřídej všechny čtyři barvy jednoho hranolu a seber ho
+award.amplified	Zesílený zvuk  —  Použij speciální schopnost hranolu 3. úrovně
+award.black-magic	Černá magie  —  Použij speciální schopnost obsidiánového hranolu
+award.full-spectrum	Celé spektrum  —  V jedné kampani seber zelený hranol a použij všechny čtyři schopnosti
+award.gold-record	Zlatá deska  —  Získej 100 000 bodů v jedné hře
+award.million-seller	Milionový hit  —  Získej 1 000 000 bodů v jedné hře
+award.groove	Rytmus v srdci  —  Dosáhni rytmu ×5
+award.close-call	Na hraně  —  Proveď 50 těsných úhybů v jedné úrovni
+award.pussycat	Co je nového, kočičko?  —  Zachraň své první kotě
+award.harmony	Trojhlas  —  Leť se třemi koťaty najednou
+award.band	Celá kapela  —  Dokonči úroveň se třemi koťaty
+award.first-pressing	První výlisek  —  Seber svou první zlatou desku
+award.perfect-album	Kompletní album  —  Dokonči úroveň se všemi pěti deskami
+award.discography	Úplná diskografie  —  Získej kompletní album ve všech deseti úrovních i napříč kampaněmi
+award.acoustic	Akustický set  —  Dokonči úroveň bez použití schopnosti hranolu
+award.no-bass	Bez basů  —  Dokonči úroveň bez svržení bomby
+award.solo	Sólo  —  Dokonči úroveň bez koťat v doprovodu
+award.extended-mix	Prodloužený mix  —  Dokonči tři úrovně za sebou bez opakování
+award.b-side	Strana B  —  Poraz bosse úrovně bez použití speciální schopnosti v boji
+award.untouchable	Nedotknutelná  —  Poraz bosse úrovně bez zásahu v boji
+award.scratch-free	Bez škrábnutí  —  Dokonči úroveň bez zásahu
+award.one-credit	Jediný večer  —  Dohraj hru bez opakování a pokračování
+award.live-uncut	Živě a bez střihu  —  Dohraj hru na těžkou obtížnost bez opakování a pokračování
+award.platinum	Platinová deska  —  Získej všech 39 ostatních úspěchů
 challenge.attack	Honba za skóre
 challenge.revue	Přehlídka bossů
 revue.select	Vyber stranu

@@ -50,15 +50,28 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public bool RecordClear(CampaignStageClear clear, RunCheckpoint next)
+        public bool RecordClear(CampaignStageClear clear, RunCheckpoint next, CampaignFeats feats = null)
         {
             if (next != null && (clear == null || !next.recordsEligible || next.runId != clear.runId))
                 throw new ArgumentException("Checkpoint belongs to a different campaign.", nameof(next));
             using var lease = OpenSlot();
             var ledger = ReadLedger() ?? new CampaignClearLedger();
-            bool unlocked = ledger.Record(clear);
+            bool unlocked = ledger.Record(clear, feats);
             Publish(next, ledger);
             return unlocked;
+        }
+
+        /// <inheritdoc/>
+        public void RecordAttempt(CampaignStageClear attempt, CampaignFeats feats)
+        {
+            using var lease = OpenSlot();
+            var ledger = ReadLedger() ?? new CampaignClearLedger();
+            int before = ledger.unlocked.Count;
+            ledger.RecognizeAttempt(attempt, feats);
+            var saved = File.Exists(path) && ES3.KeyExists(Key, path, settings) ? ES3.Load<RunCheckpoint>(Key, path, settings) : null;
+            bool update = saved != null && saved.runId == attempt.runId && saved.prismMask != feats.prismMask;
+            if (update) saved.prismMask |= feats.prismMask;
+            if (update || before != ledger.unlocked.Count) Publish(saved, ledger);
         }
 
         /// <summary>Serializes local readers and writers so two players cannot overwrite one another's clear history.</summary>

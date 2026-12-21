@@ -11,11 +11,48 @@ records.next	下一难度
 records.empty	不重试通关战役即可上榜。
 records.locked	未解锁
 records.earned	已获得
-award.first-light	破晓 — 通关午夜花园
-award.high-tide	涨潮 — 通关天空之海
-award.campaign-clear	安可 — 完成战役
-award.one-credit	一币通关 — 全程不重试
-award.perfect-album	完美专辑 — 集齐五张黑胶唱片并通关
+records.more	下一页
+records.previous	上一页
+award.first-light	破晓  —  通关午夜花园
+award.heavy-metal	重金属  —  通关银铬峡谷
+award.up-and-away	飞向天际  —  通关热气球大赛
+award.high-tide	涨潮  —  通关天空之海
+award.electric-avenue	电光大道  —  通关电光都市
+award.pinball-wizard	弹珠魔法师  —  通关弹珠天堂
+award.thriller	午夜惊魂  —  通关闹鬼的汽车影院
+award.saturday-night	周六夜狂热  —  通关土星轮滑迪厅
+award.here-comes-the-sun	太阳来了  —  通关太阳工厂
+award.campaign-clear	安可  —  以任意难度完成战役
+award.sold-out	座无虚席  —  以普通或困难难度通关
+award.stadium-rock	体育场摇滚  —  以困难难度通关
+award.glam-rock	一起摇滚  —  使用摇滚之星通关
+award.disco-queen	舞后  —  使用迪斯科女王通关
+award.space-racer	火箭女郎  —  使用太空飞车手通关
+award.turn-it-up	音量全开  —  将普通射击火力升至最高
+award.remix	混音  —  让同一枚棱镜变遍四种颜色后拾取
+award.amplified	强力扩音  —  使用 3 级棱镜技能
+award.black-magic	黑魔法  —  使用黑曜石棱镜技能
+award.full-spectrum	全光谱  —  在一次战役中收集绿色棱镜并使用全部四种技能
+award.gold-record	金唱片  —  单局得分达到 100,000 分
+award.million-seller	百万销量  —  单局得分达到 1,000,000 分
+award.groove	心随律动  —  律动达到 ×5
+award.close-call	擦肩而过  —  单关擦弹 50 次
+award.pussycat	小猫，你好吗？  —  首次救出小猫
+award.harmony	三声部和声  —  同时带着三只小猫飞行
+award.band	乐队到齐  —  带着三只小猫通过一关
+award.first-pressing	首版黑胶  —  首次收集金唱片
+award.perfect-album	完美专辑  —  集齐五张唱片并通过一关
+award.discography	唱片全集  —  在全部十关获得完美专辑，可跨战役累计
+award.acoustic	不插电现场  —  不使用棱镜技能通过一关
+award.no-bass	低音禁区  —  不使用对地轰炸通过一关
+award.solo	独奏  —  不带小猫通过一关
+award.extended-mix	加长混音  —  不重试连续通过三关
+award.b-side	B 面  —  在首领战中不使用技能击败关底首领
+award.untouchable	碰不到我  —  在首领战中无伤击败关底首领
+award.scratch-free	毫发无伤  —  无伤通过一关
+award.one-credit	仅此一夜  —  不重试、不续关完成战役
+award.live-uncut	原声现场  —  以困难难度通关，不重试也不续关
+award.platinum	白金唱片  —  获得其余 39 项成就
 challenge.attack	得分挑战
 challenge.revue	首领秀
 revue.select	选择唱片面

@@ -814,6 +814,7 @@ namespace SpaceGirl.Tests
             var run = new GardenEncounter(stage, entry);
             run.Step(new StationaryPilot());
             Assert.That((run.Score, run.Hearts, run.Multiplier), Is.EqualTo((100000 + 500 * rate, 2, next)));
+            Assert.That(run.Feats.maxGroove, Is.EqualTo(next == 5));
         }
 
         /// <summary>Runs the same five platforms twice to check single collection, the final bonus and clean retry.</summary>

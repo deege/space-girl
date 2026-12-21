@@ -130,7 +130,8 @@ namespace SpaceGirl.Tests
             var completed = new EasySaveRunStore(directory);
             Assert.That(completed.Load(), Is.Null);
             Assert.That(completed.LoadLedger().clears.Count, Is.EqualTo(2));
-            Assert.That(completed.LoadLedger().unlocked, Is.EqualTo(new[] { CampaignClearLedger.FirstLight, CampaignClearLedger.Campaign }));
+            Assert.That(completed.LoadLedger().unlocked, Is.EquivalentTo(new[] { CampaignClearLedger.FirstLight,
+                CampaignClearLedger.Campaign, "scratch-free", "sold-out" }));
             Assert.That(completed.RecordClear(Clear(CampaignRunIdentity.Start(false), "midnight-garden", 950), null), Is.False);
             Assert.That(completed.LoadLedger().clears.Count, Is.EqualTo(3));
         }
@@ -196,7 +197,94 @@ namespace SpaceGirl.Tests
             Assert.That(ledger.Leaders("Hard")[0].totalScore, Is.EqualTo(8000));
             Assert.That(ledger.Leaders("Easy"), Is.Empty);
             Assert.That(ledger.unlocked, Is.EquivalentTo(new[] { CampaignClearLedger.Campaign,
-                CampaignClearLedger.OneCredit, CampaignClearLedger.Album }));
+                CampaignClearLedger.OneCredit, CampaignClearLedger.Album, "sold-out", "stadium-rock",
+                "space-racer", "first-pressing", "scratch-free", "live-uncut", "extended-mix" }));
+        }
+
+        /// <summary>Prove the complete catalog is attainable across runs, with Platinum awarded last.</summary>
+        [Test]
+        public void AllFortyAwardsSurviveReload()
+        {
+            var store = new EasySaveRunStore(directory);
+            string[] stages = { "midnight-garden", "chrome-canyon", "balloon-race", "sky-ocean", "electric-city",
+                "pinball-paradise", "haunted-drive-in", "saturn-disco", "sun-factory", "inside-the-prism" };
+            foreach (string stage in stages)
+            {
+                var clear = Clear(CampaignRunIdentity.Start(false), stage, 100000);
+                clear.recordsCollected = 5;
+                clear.hasWeaponAccuracy = true;
+                clear.heroine = "GlamRock";
+                store.RecordClear(clear, null, new CampaignFeats());
+            }
+            var finale = Clear(CampaignRunIdentity.Start(false), "inside-the-prism", 500000);
+            finale.heroine = "DiscoQueen";
+            finale.difficulty = "Hard";
+            finale.ranked = true;
+            finale.totalScore = 1000000;
+            finale.grazes = 50;
+            finale.rescues = 3;
+            store.RecordClear(finale, null, new CampaignFeats
+            {
+                maxPower = true, maxGroove = true, amplified = true, remix = true, prismMask = 31,
+                peakKittens = 3, finalKittens = 3, usedSpecial = true, consecutive = 3,
+                bossNoHit = true, bossNoSpecial = true
+            });
+            var ledger = store.LoadLedger();
+            Assert.That(ledger.unlocked, Has.Count.EqualTo(38));
+            Assert.That(ledger.unlocked, Does.Not.Contain("platinum"));
+            var racer = Clear(CampaignRunIdentity.Start(false), "inside-the-prism", 50000);
+            racer.heroine = "SpaceRacer";
+            store.RecordClear(racer, null);
+            ledger = new EasySaveRunStore(directory).LoadLedger();
+            Assert.That(ledger.unlocked, Is.EquivalentTo(CampaignClearLedger.Awards));
+            Assert.That(ledger.unlocked, Has.Count.EqualTo(40));
+            Assert.That(ledger.unlocked[^1], Is.EqualTo("platinum"));
+        }
+
+        /// <summary>A failed stage can earn pickups but never a stage clear, a streak or a clean flight.</summary>
+        [Test]
+        public void PartialAttemptPreservesEntranceAndOnlyGrantsConfirmedFeats()
+        {
+            var store = new EasySaveRunStore(directory);
+            var identity = CampaignRunIdentity.Start(false);
+            var entrance = StageEntry.Starter.Checkpoint("chrome-canyon");
+            entrance.runId = identity.Id;
+            entrance.recordsEligible = true;
+            store.Save(entrance);
+            var attempt = Clear(identity, "chrome-canyon", 500);
+            attempt.recordsCollected = 5;
+            attempt.grazes = 49;
+            attempt.totalScore = 99999;
+            var feats = new CampaignFeats { prismMask = 15, peakKittens = 3, consecutive = 2 };
+            store.RecordAttempt(attempt, feats);
+            Assert.That(store.LoadLedger().clears, Is.Empty);
+            Assert.That(store.LoadLedger().unlocked, Is.EquivalentTo(new[] { "first-pressing", "harmony" }));
+            Assert.That(store.Load().prismMask, Is.EqualTo(15));
+            Assert.That(store.Load().stageId, Is.EqualTo("chrome-canyon"));
+            feats.usedSpecial = true;
+            attempt.hitsTaken = 1;
+            store.RecordClear(attempt, null, feats);
+            Assert.That(store.LoadLedger().unlocked, Is.EquivalentTo(new[]
+                { "first-pressing", "harmony", "heavy-metal", "perfect-album" }));
+        }
+
+        /// <summary>A better retry can add an album without overwriting the first score or counting a stage twice.</summary>
+        [Test]
+        public void RetryCanImproveTheCollectionIndependentlyOfTheFirstClear()
+        {
+            var store = new EasySaveRunStore(directory);
+            var identity = CampaignRunIdentity.Start(false);
+            store.RecordClear(Clear(identity, "midnight-garden", 200), null);
+            var retry = Clear(identity, "midnight-garden", 300);
+            retry.recordsCollected = 5;
+            store.RecordClear(retry, null);
+            store.RecordClear(retry, null);
+            var ledger = store.LoadLedger();
+            Assert.That(ledger.clears, Has.Count.EqualTo(1));
+            Assert.That(ledger.clears[0].score, Is.EqualTo(200));
+            Assert.That(ledger.perfectStages, Is.EqualTo(new[] { "midnight-garden" }));
+            Assert.That(ledger.unlocked, Does.Contain(CampaignClearLedger.Album));
+            Assert.That(ledger.unlocked, Does.Not.Contain("discography"));
         }
 
         /// <summary>Creates one confirmed clear for the persistence test's run.</summary>

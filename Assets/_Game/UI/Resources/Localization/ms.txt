@@ -11,11 +11,48 @@ records.next	Kesukaran seterusnya
 records.empty	Tamatkan kempen tanpa mencuba semula untuk masuk carta.
 records.locked	Terkunci
 records.earned	Dicapai
-award.first-light	Cahaya Pertama — Lepasi Taman Tengah Malam
-award.high-tide	Air Pasang — Lepasi Samudera Langit
-award.campaign-clear	Persembahan Semula — Tamatkan kempen
-award.one-credit	1CC — Tamat tanpa mencuba semula
-award.perfect-album	Album Sempurna — Lepasi satu tahap dengan 5 piring hitam
+records.more	Halaman seterusnya
+records.previous	Halaman sebelumnya
+award.first-light	Cahaya Pertama  —  Lepasi Taman Tengah Malam
+award.heavy-metal	Heavy Metal  —  Lepasi Ngarai Krom
+award.up-and-away	Terbang Tinggi  —  Lepasi Perlumbaan Belon Udara Panas
+award.high-tide	Air Pasang  —  Lepasi Samudera Langit
+award.electric-avenue	Jalan Elektrik  —  Lepasi Kota Elektrik
+award.pinball-wizard	Ahli Sihir Pinball  —  Lepasi Syurga Pinball
+award.thriller	Debaran Tengah Malam  —  Lepasi Pawagam Pandu Masuk Berhantu
+award.saturday-night	Demam Malam Ahad  —  Lepasi Disko Kasut Roda Zuhal
+award.here-comes-the-sun	Mentari Terbit  —  Lepasi Kilang Matahari
+award.campaign-clear	Persembahan Semula  —  Tamatkan kempen pada sebarang kesukaran
+award.sold-out	Tiket Habis  —  Tamatkan pada kesukaran Biasa atau Sukar
+award.stadium-rock	Rock Stadium  —  Tamatkan pada kesukaran Sukar
+award.glam-rock	Ayuh Beraksi  —  Tamatkan sebagai Glam Rock
+award.disco-queen	Ratu Tari  —  Tamatkan sebagai Ratu Disko
+award.space-racer	Wanita Roket  —  Tamatkan sebagai Pelumba Angkasa
+award.turn-it-up	Kuatkan Bunyi  —  Capai kuasa tembakan biasa maksimum
+award.remix	Adunan Semula  —  Tukar satu Prisma kepada keempat-empat warna lalu kutip
+award.amplified	Penguat Bunyi  —  Gunakan serangan khas Prisma tahap 3
+award.black-magic	Ilmu Hitam  —  Gunakan serangan khas Prisma Obsidian
+award.full-spectrum	Spektrum Penuh  —  Kutip Prisma hijau dan guna semua 4 serangan khas dalam satu kempen
+award.gold-record	Piring Emas  —  Raih 100,000 mata dalam satu permainan
+award.million-seller	Sejuta Salinan  —  Raih 1,000,000 mata dalam satu permainan
+award.groove	Rentak di Hati  —  Capai Rentak ×5
+award.close-call	Di Hujung Tanduk  —  Elak rapat 50 kali dalam satu tahap
+award.pussycat	Apa Khabar, Si Comel?  —  Selamatkan anak kucing pertama
+award.harmony	Harmoni Tiga Suara  —  Terbang bersama 3 anak kucing serentak
+award.band	Kumpulan Lengkap  —  Lepasi satu tahap bersama 3 anak kucing
+award.first-pressing	Cetakan Sulung  —  Kutip piring emas pertama
+award.perfect-album	Album Sempurna  —  Lepasi satu tahap dengan kelima-lima piring
+award.discography	Koleksi Lengkap  —  Raih Album Sempurna di semua 10 tahap, boleh merentas kempen
+award.acoustic	Set Akustik  —  Lepasi satu tahap tanpa serangan khas Prisma
+award.no-bass	Tanpa Bes  —  Lepasi satu tahap tanpa menggugurkan bom
+award.solo	Persembahan Solo  —  Lepasi satu tahap tanpa anak kucing
+award.extended-mix	Adunan Panjang  —  Lepasi 3 tahap berturut-turut tanpa mencuba semula
+award.b-side	Muka B  —  Kalahkan bos tahap tanpa serangan khas semasa bertarung
+award.untouchable	Tak Tersentuh  —  Kalahkan bos tahap tanpa cedera semasa bertarung
+award.scratch-free	Tanpa Calar  —  Lepasi satu tahap tanpa cedera
+award.one-credit	Satu Malam Sahaja  —  Tamatkan tanpa mencuba semula atau menggunakan Sambung
+award.live-uncut	Siaran Langsung Penuh  —  Tamatkan pada kesukaran Sukar tanpa mencuba semula atau menggunakan Sambung
+award.platinum	Piring Platinum  —  Raih kesemua 39 pencapaian lain
 challenge.attack	Kejar Skor
 challenge.revue	Pentas Bos
 revue.select	Pilih muka piring hitam

@@ -11,11 +11,48 @@ records.next	Sonraki zorluk
 records.empty	Listeye girmek için hikâyeyi tek denemede bitir.
 records.locked	Kilitli
 records.earned	Kazanıldı
-award.first-light	İlk Işık — Gece Yarısı Bahçesi bölümünü geç
-award.high-tide	Yükselen Sular — Gökyüzü Bir Okyanus bölümünü geç
-award.campaign-clear	Bis — Hikâyeyi bitir
-award.one-credit	1CC — Tek denemede bitir
-award.perfect-album	Kusursuz Albüm — Bir bölümü beş plakla bitir
+records.more	Sonraki sayfa
+records.previous	Önceki sayfa
+award.first-light	İlk Işık  —  Gece Yarısı Bahçesi bölümünü geç
+award.heavy-metal	Heavy Metal  —  Krom Kanyonu bölümünü geç
+award.up-and-away	Haydi Göklere  —  Büyük Balon Yarışı bölümünü geç
+award.high-tide	Yükselen Sular  —  Gökyüzü Bir Okyanus bölümünü geç
+award.electric-avenue	Elektrik Caddesi  —  Elektrik Şehri bölümünü geç
+award.pinball-wizard	Pinball Sihirbazı  —  Pinball Cenneti bölümünü geç
+award.thriller	Gece Yarısı Gerilimi  —  Hayaletli Arabalı Sinema bölümünü geç
+award.saturday-night	Cumartesi Gecesi Ateşi  —  Satürn Paten Diskosu bölümünü geç
+award.here-comes-the-sun	Güneş Doğuyor  —  Güneş Fabrikası bölümünü geç
+award.campaign-clear	Bis  —  Hikâyeyi herhangi bir zorlukta bitir
+award.sold-out	Kapalı Gişe  —  Normal veya Zor seviyede bitir
+award.stadium-rock	Stadyum Rock  —  Zor seviyede bitir
+award.glam-rock	Sizi Sallayacağız  —  Glam Rock ile oyunu bitir
+award.disco-queen	Dans Kraliçesi  —  Disko Kraliçesi ile oyunu bitir
+award.space-racer	Roket Kadın  —  Uzay Yarışçısı ile oyunu bitir
+award.turn-it-up	Sesi Aç  —  Normal atış gücünü en üst seviyeye çıkar
+award.remix	Remiks  —  Aynı prizmayı dört renkten de geçirip al
+award.amplified	Amfiyi Aç  —  3. seviye prizma özel gücünü kullan
+award.black-magic	Kara Büyü  —  Obsidyen prizmanın özel gücünü kullan
+award.full-spectrum	Tam Spektrum  —  Tek hikâyede yeşil prizmayı al ve dört özel gücü de kullan
+award.gold-record	Altın Plak  —  Tek oyunda 100.000 puan al
+award.million-seller	Bir Milyon Satış  —  Tek oyunda 1.000.000 puan al
+award.groove	Ritim Kalbimde  —  Ritim çarpanını ×5 yap
+award.close-call	Kıl Payı  —  Tek bölümde 50 kez sıyrıl
+award.pussycat	Ne Haber, Pisi?  —  İlk yavru kedini kurtar
+award.harmony	Üç Sesli Armoni  —  Aynı anda üç yavru kediyle uç
+award.band	Grup Tam Kadro  —  Bir bölümü üç yavru kediyle geç
+award.first-pressing	İlk Baskı  —  İlk altın plağını al
+award.perfect-album	Kusursuz Albüm  —  Bir bölümü beş plağın hepsiyle geç
+award.discography	Eksiksiz Diskografi  —  On bölümün her birinde Kusursuz Albüm kazan (farklı oyunlar sayılır)
+award.acoustic	Akustik Konser  —  Bir bölümü prizma özel gücü kullanmadan geç
+award.no-bass	Bas Yasak  —  Bir bölümü yer bombası atmadan geç
+award.solo	Solo Performans  —  Bir bölümü yanında yavru kedi olmadan geç
+award.extended-mix	Uzun Remiks  —  Tekrar denemeden art arda üç bölüm geç
+award.b-side	B Yüzü  —  Bir bölüm patronunu savaşta özel güç kullanmadan yen
+award.untouchable	Dokunamazsın  —  Bir bölüm patronunu savaşta hasar almadan yen
+award.scratch-free	Tek Çizik Yok  —  Bir bölümü hasar almadan geç
+award.one-credit	Tek Gecelik  —  Tekrar dene veya Devam et kullanmadan bitir
+award.live-uncut	Canlı ve Kesintisiz  —  Zor seviyede Tekrar dene veya Devam et kullanmadan bitir
+award.platinum	Platin Plak  —  Diğer 39 başarımın tamamını kazan
 challenge.attack	Puan Avı
 challenge.revue	Patron Geçidi
 revue.select	Bir yüz seç

@@ -11,11 +11,48 @@ records.next	Næste sværhedsgrad
 records.empty	Gennemfør kampagnen uden at prøve igen for at komme på listen.
 records.locked	Låst
 records.earned	Opnået
-award.first-light	Det første lys — Klar Midnatshaven
-award.high-tide	Højvande — Klar Himlen er et hav
-award.campaign-clear	Ekstranummer — Gennemfør kampagnen
-award.one-credit	1CC — Gennemfør i første forsøg
-award.perfect-album	Perfekt album — Klar en bane med fem plader
+records.more	Næste side
+records.previous	Forrige side
+award.first-light	Det første lys  —  Klar Midnatshaven
+award.heavy-metal	Heavy metal  —  Klar Kromkløften
+award.up-and-away	Højt til vejrs  —  Klar Det store ballonløb
+award.high-tide	Højvande  —  Klar Himlen er et hav
+award.electric-avenue	Elektrisk allé  —  Klar Den elektriske by
+award.pinball-wizard	Flippertroldmand  —  Klar Flipperparadis
+award.thriller	Midnatsthriller  —  Klar Den hjemsøgte drive-in-biograf
+award.saturday-night	Lørdagsfeber  —  Klar Rulledisko på Saturn
+award.here-comes-the-sun	Her kommer solen  —  Klar Solfabrikken
+award.campaign-clear	Ekstranummer  —  Gennemfør kampagnen på valgfri sværhedsgrad
+award.sold-out	Udsolgt  —  Gennemfør på Normal eller Svær
+award.stadium-rock	Stadionrock  —  Gennemfør på Svær
+award.glam-rock	Vi rocker dig  —  Gennemfør som Glamrock
+award.disco-queen	Dansedronning  —  Gennemfør som Discodronningen
+award.space-racer	Raketkvinde  —  Gennemfør som Rumraceren
+award.turn-it-up	Skru op  —  Få maksimal styrke på dine normale skud
+award.remix	Remix  —  Skift ét prisme gennem alle fire farver, og saml det op
+award.amplified	Forstærket  —  Brug en prismeevne på niveau 3
+award.black-magic	Sort magi  —  Brug en evne fra et obsidianprisme
+award.full-spectrum	Hele spektret  —  Saml et grønt prisme, og brug alle fire evner i samme kampagne
+award.gold-record	Guldplade  —  Få 100.000 point i ét spil
+award.million-seller	Millionsælger  —  Få 1.000.000 point i ét spil
+award.groove	Groove i hjertet  —  Nå Groove ×5
+award.close-call	På kanten  —  Få 50 strejfere på én bane
+award.pussycat	Hvad så, mis?  —  Red din første killing
+award.harmony	Trestemmigt kor  —  Flyv med tre killinger på én gang
+award.band	Hele bandet  —  Klar en bane med tre killinger
+award.first-pressing	Første oplag  —  Saml din første guldplade
+award.perfect-album	Perfekt album  —  Klar en bane med alle fem plader
+award.discography	Komplet diskografi  —  Få et perfekt album på alle ti baner på tværs af kampagner
+award.acoustic	Akustisk sæt  —  Klar en bane uden at bruge prismeevner
+award.no-bass	Ingen bas  —  Klar en bane uden at kaste jordbomber
+award.solo	Solo  —  Klar en bane uden killinger som følgesvende
+award.extended-mix	Udvidet mix  —  Klar tre baner i træk uden at prøve igen
+award.b-side	B-side  —  Besejr en baneboss uden at bruge evner i kampen
+award.untouchable	Urørlig  —  Besejr en baneboss uden at tage skade i kampen
+award.scratch-free	Uden ridser  —  Klar en bane uden at tage skade
+award.one-credit	Kun én aften  —  Gennemfør uden at bruge Prøv igen eller Fortsæt
+award.live-uncut	Live og uklippet  —  Gennemfør på Svær uden at bruge Prøv igen eller Fortsæt
+award.platinum	Platinplade  —  Opnå alle 39 andre bedrifter
 challenge.attack	Pointjagt
 challenge.revue	Bossrevy
 revue.select	Vælg side

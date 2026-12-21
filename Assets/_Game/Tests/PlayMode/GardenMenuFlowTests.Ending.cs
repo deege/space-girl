@@ -32,6 +32,7 @@ namespace SpaceGirl.Tests
             var save = stage.PracticeEntry.Checkpoint(id);
             save.runId = System.Guid.NewGuid().ToString("N");
             save.recordsEligible = true;
+            save.consecutive = 2;
             save.heroine = heroine.ToString();
             save.score = 7450;
             save.missingHistory = false;
@@ -68,12 +69,15 @@ namespace SpaceGirl.Tests
             {
                 Assert.That(store.Load().score, Is.EqualTo(save.score));
                 Assert.That(store.LoadLedger().clears, Is.Empty);
+                Assert.That(store.LoadLedger().unlocked, Is.Empty);
                 yield break;
             }
             Assert.That(store.Load(), Is.Null);
             var ledger = store.LoadLedger();
             Assert.That(ledger.clears.Single().totalScore, Is.EqualTo(world.Score));
             Assert.That(ledger.unlocked, Does.Contain(CampaignClearLedger.Campaign));
+            Assert.That(ledger.unlocked, Does.Contain("extended-mix"));
+            Assert.That(ledger.unlocked, Does.Not.Contain(CampaignClearLedger.OneCredit));
             Assert.That(new EasySavePracticeStore(profile).Load(), Does.Contain(id));
             Assert.That(Ending.transform.Find("First light/Heroine").GetComponent<Image>().sprite.name,
                 Does.StartWith(heroine.ToString()));
@@ -176,7 +180,8 @@ namespace SpaceGirl.Tests
             }
             Assert.That(ledger.clears.Select(c => c.stageId), Is.EqualTo(routes.stages.Select(s => s.stageId)));
             Assert.That(ledger.Leaders("Normal").Single().totalScore, Is.EqualTo(ledger.clears.Sum(c => c.score)));
-            Assert.That(ledger.unlocked, Does.Contain(CampaignClearLedger.OneCredit));
+            Assert.That(ledger.unlocked, Is.SupersetOf(CampaignClearLedger.Awards.Take(10).ToArray()));
+            Assert.That(ledger.unlocked, Is.SupersetOf(new[] { CampaignClearLedger.OneCredit, "extended-mix", "glam-rock", "sold-out" }));
             var sleeve = Ending.transform.Find("Back sleeve");
             while (!sleeve.gameObject.activeSelf) yield return null;
             Assert.That(Game.GetComponents<AudioSource>().Single(source => source.loop).volume, Is.Zero);

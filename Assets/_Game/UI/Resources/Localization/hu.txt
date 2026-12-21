@@ -11,11 +11,48 @@ records.next	Következő nehézség
 records.empty	A ranglistához teljesítsd a kampányt újrakezdés nélkül.
 records.locked	Zárolva
 records.earned	Megszerezve
-award.first-light	Első fénysugár — teljesítsd az Éjféli kertet
-award.high-tide	Dagály — teljesítsd az Égi óceánt
-award.campaign-clear	Ráadás — teljesítsd a kampányt
-award.one-credit	1CC — teljesítsd egy próbálkozással
-award.perfect-album	Teljes album — fejezz be egy pályát öt lemezzel
+records.more	Következő oldal
+records.previous	Előző oldal
+award.first-light	Első fénysugár  —  Teljesítsd ezt a pályát: „Éjféli kert”
+award.heavy-metal	Heavy metal  —  Teljesítsd ezt a pályát: „Krómkanyon”
+award.up-and-away	Fel a magasba  —  Teljesítsd ezt a pályát: „A nagy léggömbverseny”
+award.high-tide	Dagály  —  Teljesítsd ezt a pályát: „Égi óceán”
+award.electric-avenue	Elektromos sugárút  —  Teljesítsd ezt a pályát: „Elektromos város”
+award.pinball-wizard	Flippervarázsló  —  Teljesítsd ezt a pályát: „Flipperparadicsom”
+award.thriller	Éjféli borzongás  —  Teljesítsd ezt a pályát: „Kísértetjárta autósmozi”
+award.saturday-night	Szombat esti láz  —  Teljesítsd ezt a pályát: „Gördiszkó a Szaturnuszon”
+award.here-comes-the-sun	Itt jön a nap  —  Teljesítsd ezt a pályát: „Napgyár”
+award.campaign-clear	Ráadás  —  Teljesítsd a kampányt bármilyen nehézségen
+award.sold-out	Telt ház  —  Vidd végig a játékot normál vagy nehéz fokozaton
+award.stadium-rock	Stadionrock  —  Vidd végig a játékot nehéz fokozaton
+award.glam-rock	Felrázunk  —  Teljesítsd a kampányt ezzel a hősnővel: Glam Rock
+award.disco-queen	A táncparkett királynője  —  Teljesítsd a kampányt ezzel a hősnővel: Diszkókirálynő
+award.space-racer	Rakétanő  —  Teljesítsd a kampányt ezzel a hősnővel: Űrversenyző
+award.turn-it-up	Hangosabban!  —  Érd el az alaplövés maximális erejét
+award.remix	Remix  —  Válts végig egy prizma négy színén, majd vedd fel
+award.amplified	Felerősítve  —  Használj egy 3. szintű prizmaképességet
+award.black-magic	Fekete mágia  —  Használd az obszidiánprizma képességét
+award.full-spectrum	Teljes spektrum  —  Egy kampányban vegyél fel zöld prizmát és használd mind a négy képességet
+award.gold-record	Aranylemez  —  Szerezz 100 000 pontot egy menetben
+award.million-seller	Milliós példányszám  —  Szerezz 1 000 000 pontot egy menetben
+award.groove	Szívből jövő ritmus  —  Érd el az 5-ös ritmusszorzót
+award.close-call	A határon  —  Egy pályán 50 lövedéket kerülj ki hajszál híján
+award.pussycat	Mi újság, cicám?  —  Mentsd meg az első cicát
+award.harmony	Három szólam  —  Repülj egyszerre három cicával
+award.band	Együtt a banda  —  Teljesíts egy pályát három cicával
+award.first-pressing	Első kiadás  —  Vedd fel az első aranylemezt
+award.perfect-album	Teljes album  —  Teljesíts egy pályát mind az öt lemezzel
+award.discography	Teljes diszkográfia  —  Szerezd meg a teljes albumot mind a tíz pályán, akár több kampány során
+award.acoustic	Akusztikus koncert  —  Teljesíts egy pályát prizmaképesség nélkül
+award.no-bass	Basszus nélkül  —  Teljesíts egy pályát bombázás nélkül
+award.solo	Szóló  —  Teljesíts egy pályát cicák nélkül
+award.extended-mix	Hosszított változat  —  Teljesíts egymás után három pályát újrakezdés nélkül
+award.b-side	B oldal  —  Győzz le egy pályavégi főellenfelet a harcban képességek nélkül
+award.untouchable	Érinthetetlen  —  Győzz le egy pályavégi főellenfelet sérülés nélkül
+award.scratch-free	Karcolás nélkül  —  Teljesíts egy pályát sérülés nélkül
+award.one-credit	Egyetlen este  —  Teljesítsd a kampányt újrapróbálás és folytatás nélkül
+award.live-uncut	Élőben, vágatlanul  —  Teljesítsd nehéz fokozaton újrapróbálás és folytatás nélkül
+award.platinum	Platinalemez  —  Szerezd meg a többi 39 eredményt
 challenge.attack	Pontvadászat
 challenge.revue	Főellenfelek parádéja
 revue.select	Válassz lemezoldalt

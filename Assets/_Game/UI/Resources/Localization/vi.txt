@@ -11,11 +11,48 @@ records.next	Độ khó kế tiếp
 records.empty	Hoàn thành chiến dịch mà không thử lại để vào bảng xếp hạng.
 records.locked	Chưa mở khóa
 records.earned	Đã đạt
-award.first-light	Bình minh — Vượt qua Vườn khuya
-award.high-tide	Triều dâng — Vượt qua Biển trời
-award.campaign-clear	Diễn tiếp — Hoàn thành chiến dịch
-award.one-credit	1CC — Về đích mà không thử lại
-award.perfect-album	Album hoàn hảo — Qua màn với đủ 5 đĩa than
+records.more	Trang sau
+records.previous	Trang trước
+award.first-light	Bình minh  —  Vượt qua Vườn khuya
+award.heavy-metal	Rock nặng  —  Vượt qua Hẻm núi crôm
+award.up-and-away	Bay lên nào  —  Vượt qua Đại đua khinh khí cầu
+award.high-tide	Triều dâng  —  Vượt qua Biển trời
+award.electric-avenue	Đại lộ điện  —  Vượt qua Thành phố điện
+award.pinball-wizard	Phù thủy pinball  —  Vượt qua Thiên đường pinball
+award.thriller	Kinh dị nửa đêm  —  Vượt qua Rạp phim ngoài trời ma ám
+award.saturday-night	Cơn sốt đêm thứ Bảy  —  Vượt qua Sàn trượt disco Sao Thổ
+award.here-comes-the-sun	Mặt trời lên  —  Vượt qua Nhà máy mặt trời
+award.campaign-clear	Diễn tiếp  —  Hoàn thành chiến dịch ở độ khó bất kỳ
+award.sold-out	Cháy vé  —  Phá đảo ở mức Bình thường hoặc Khó
+award.stadium-rock	Rock sân vận động  —  Phá đảo ở mức Khó
+award.glam-rock	Cùng cháy với rock  —  Phá đảo với Ngôi sao Glam Rock
+award.disco-queen	Nữ hoàng khiêu vũ  —  Phá đảo với Nữ hoàng Disco
+award.space-racer	Cô gái tên lửa  —  Phá đảo với Tay đua vũ trụ
+award.turn-it-up	Mở to lên  —  Nâng hỏa lực bắn thường lên tối đa
+award.remix	Bản phối mới  —  Đổi một lăng kính qua đủ 4 màu rồi thu lấy
+award.amplified	Khuếch âm  —  Dùng tuyệt chiêu lăng kính cấp 3
+award.black-magic	Ma thuật đen  —  Dùng tuyệt chiêu lăng kính hắc diện thạch
+award.full-spectrum	Toàn dải quang phổ  —  Thu lăng kính xanh lá và dùng đủ 4 tuyệt chiêu trong một chiến dịch
+award.gold-record	Đĩa vàng  —  Đạt 100.000 điểm trong một lượt
+award.million-seller	Triệu bản  —  Đạt 1.000.000 điểm trong một lượt
+award.groove	Nhịp trong tim  —  Đạt Nhịp ×5
+award.close-call	Trong gang tấc  —  Né sát 50 lần trong một màn
+award.pussycat	Mèo con khỏe không?  —  Cứu chú mèo con đầu tiên
+award.harmony	Hòa âm ba bè  —  Bay cùng lúc với 3 mèo con
+award.band	Ban nhạc tề tựu  —  Qua màn với 3 mèo con
+award.first-pressing	Bản in đầu  —  Thu đĩa vàng đầu tiên
+award.perfect-album	Album hoàn hảo  —  Qua màn với đủ 5 đĩa than
+award.discography	Trọn bộ đĩa  —  Đạt Album hoàn hảo ở cả 10 màn, tính gộp nhiều chiến dịch
+award.acoustic	Mộc mạc  —  Qua màn không dùng tuyệt chiêu lăng kính
+award.no-bass	Cấm âm trầm  —  Qua màn không thả bom
+award.solo	Độc diễn  —  Qua màn không có mèo con đi cùng
+award.extended-mix	Bản phối dài  —  Qua 3 màn liên tiếp mà không thử lại
+award.b-side	Mặt B  —  Hạ trùm cuối màn mà không dùng tuyệt chiêu trong trận
+award.untouchable	Đừng hòng chạm vào  —  Hạ trùm cuối màn mà không trúng đòn trong trận
+award.scratch-free	Không tì vết  —  Qua màn mà không trúng đòn
+award.one-credit	Chỉ một đêm  —  Phá đảo không dùng Thử lại hay Chơi tiếp
+award.live-uncut	Diễn trực tiếp trọn vẹn  —  Phá đảo mức Khó không dùng Thử lại hay Chơi tiếp
+award.platinum	Đĩa bạch kim  —  Đạt đủ 39 thành tựu còn lại
 challenge.attack	Săn điểm
 challenge.revue	Đại hội trùm
 revue.select	Chọn mặt đĩa

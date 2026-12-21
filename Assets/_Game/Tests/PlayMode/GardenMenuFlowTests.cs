@@ -152,11 +152,51 @@ namespace SpaceGirl.Tests
             SaveFrame("Bests");
             yield return PadChoose("Back");
             yield return PadChoose("Achievements");
-            Assert.That(Cells().TakeLast(2), Is.EqualTo(new[] { "Perfect Album  —  Clear a stage with five vinyl", "Earned" }));
+            Assert.That(Cells().Take(2), Is.EqualTo(new[] { "01", "First Light" }));
+            yield return PadChoose("Previous Page");
+            Assert.That(Cells().TakeLast(4), Is.EqualTo(new[] { "40", "Platinum Record", "Earn all 39 other achievements", "Locked" }));
+            yield return PadChoose("Next Page");
+            for (int page = 1; page <= 5; page++) yield return PadChoose("Next Page");
+            Assert.That(Cells().Skip(12).Take(4), Is.EqualTo(new[] { "29", "Perfect Album", "Clear a stage with all five records", "Earned" }));
             SaveFrame("Achievements");
 
             /// <summary>Read only visible table cells in display order.</summary>
             string[] Cells() => canvas.GetComponentsInChildren<Text>().Where(t => t.name == "Cell").Select(t => t.text).ToArray();
+        }
+
+        /// <summary>Check every localized goal in its rendered row and exercise all eight pages.</summary>
+        [UnityTest]
+        public IEnumerator AchievementPagesFitEveryLocale()
+        {
+            var menu = canvas.GetComponentInChildren<GardenMenu>();
+            var ledger = new CampaignClearLedger();
+            foreach (string locale in GameText.Supported)
+            {
+                var catalog = new GameText(locale, tag => Resources.Load<TextAsset>("Localization/" + tag).text);
+                menu.SetText(catalog);
+                menu.Arcade(null, null, ledger, null, null, null, null);
+                yield return null;
+                Click(catalog["menu.records"]);
+                yield return null;
+                Click(catalog["records.awards"]);
+                for (int page = 0; page < 8; page++)
+                {
+                    yield return null;
+                    var cells = canvas.GetComponentsInChildren<Text>().Where(label => label.name == "Cell").ToArray();
+                    Assert.That(cells.Length, Is.EqualTo(20), locale);
+                    foreach (var cell in cells)
+                    {
+                        Assert.That(cell.cachedTextGenerator.lineCount, Is.EqualTo(1), locale + " " + cell.text);
+                        Assert.That(cell.cachedTextGenerator.characterCountVisible, Is.GreaterThanOrEqualTo(cell.text.Length), locale + " " + cell.text);
+                    }
+                    if (page == 3 && locale is "ja" or "th" or "de") SaveFrame("Awards-" + locale, 720);
+                    if (page < 7) Click(catalog["records.more"]);
+                }
+            }
+
+            /// <summary>Use the bound menu action without simulating hundreds of controller presses.</summary>
+            void Click(string caption) => canvas.GetComponentsInChildren<Button>()
+                .Single(button => button.GetComponentInChildren<Text>().text == caption).onClick.Invoke();
         }
 
         /// <summary>Vertical navigation selects a difficulty without changing albums or adding a confirmation screen.</summary>
@@ -286,6 +326,8 @@ namespace SpaceGirl.Tests
             var saved = StageEntry.Starter.Checkpoint("chrome-canyon");
             saved.runId = System.Guid.NewGuid().ToString("N");
             saved.ranked = saved.recordsEligible = true;
+            saved.consecutive = 1;
+            saved.prismMask = 3;
             saved.groove = 64;
             saved.reserve = 1;
             slot.Current = saved;
@@ -293,6 +335,8 @@ namespace SpaceGirl.Tests
             yield return LoadBoot();
             yield return Choose("Continue");
             Assert.That(slot.Current.ranked, Is.False);
+            Assert.That(slot.Current.consecutive, Is.Zero);
+            Assert.That(((GardenEncounter)Game.GetComponent<GardenGame>().FlightWorld).Feats.prismMask, Is.EqualTo(3));
             Assert.That(Game.GetComponent<GardenGame>().Ranked, Is.True);
             Assert.That(Label("score").text, Does.Contain("GROOVE ×5"));
             SaveFrame("Groove");
