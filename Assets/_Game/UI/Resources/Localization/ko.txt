@@ -128,7 +128,6 @@ results.oneCredit	1CC • 원코인 클리어
 hud.graze	스치기 +{0}
 notice.record	레코드 +{0}
 notice.album	퍼펙트 앨범 +{0}
-hud.hearts	하트
 hud.power	화력
 hud.kittens	아기 고양이
 hud.prism	프리즘

@@ -788,6 +788,25 @@ namespace SpaceGirl.Tests
             yield return null;
         }
 
+        /// <summary>Keep the three heart icons visible when the last extra heart is spent.</summary>
+        [UnityTest]
+        public IEnumerator HeartCaptionOnlyShowsReserves()
+        {
+            yield return Choose("Play");
+            yield return ConfirmCampaign(true);
+            var menu = canvas.GetComponentInChildren<GardenMenu>();
+            var hearts = Label("hearts");
+            Assert.That(hearts.text, Is.Empty);
+            var checkpoint = StageEntry.Starter.Checkpoint("midnight-garden");
+            checkpoint.reserve = 1;
+            Assert.That(StageEntry.TryRestore(checkpoint, out var entry), Is.True);
+            menu.Read(new GardenEncounter(new GardenStageData(), entry));
+            Assert.That(hearts.text, Is.EqualTo("+1 ♥"));
+            menu.Read(new GardenEncounter(new GardenStageData()));
+            Assert.That(hearts.text, Is.Empty);
+            Assert.That(FilledSlots(hearts), Is.EqualTo(3));
+        }
+
         /// <summary>Checks the starting hearts, Power, score, and overlay visibility.</summary>
         private void AssertFreshHud()
         {

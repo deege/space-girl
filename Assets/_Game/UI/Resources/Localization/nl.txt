@@ -132,7 +132,6 @@ results.oneCredit	1CC • In één poging uitgespeeld
 hud.graze	Net ontweken  +{0}
 notice.record	Plaat  +{0}
 notice.album	Perfect album  +{0}
-hud.hearts	Hartjes
 hud.power	Kracht
 hud.kittens	Katjes
 hud.prism	Prisma

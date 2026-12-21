@@ -128,7 +128,6 @@ results.oneCredit	1CC • ノーコンティニュークリア
 hud.graze	かすり +{0}
 notice.record	レコード +{0}
 notice.album	パーフェクトアルバム +{0}
-hud.hearts	ハート
 hud.power	火力
 hud.kittens	子猫
 hud.prism	プリズム

@@ -132,7 +132,6 @@ results.oneCredit	1CC • Без повторных попыток
 hud.graze	Впритирку +{0}
 notice.record	Пластинка +{0}
 notice.album	Полный альбом +{0}
-hud.hearts	Сердца
 hud.power	Мощность
 hud.kittens	Котята
 hud.prism	Призма

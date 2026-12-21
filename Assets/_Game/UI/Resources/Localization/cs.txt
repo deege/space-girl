@@ -132,7 +132,6 @@ results.oneCredit	1CC • Na jeden pokus
 hud.graze	Těsný úhyb +{0}
 notice.record	Deska +{0}
 notice.album	Kompletní album +{0}
-hud.hearts	Srdce
 hud.power	Síla
 hud.kittens	Koťata
 hud.prism	Hranol

@@ -128,7 +128,6 @@ results.oneCredit	1CC • Tamat dengan satu kredit
 hud.graze	Elak rapat +{0}
 notice.record	Piring hitam +{0}
 notice.album	Album Sempurna +{0}
-hud.hearts	Hati
 hud.power	Kuasa
 hud.kittens	Anak kucing
 hud.prism	Prisma

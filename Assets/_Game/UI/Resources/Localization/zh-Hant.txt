@@ -128,7 +128,6 @@ results.oneCredit	1CC • 一幣通關
 hud.graze	擦彈 +{0}
 notice.record	黑膠唱片 +{0}
 notice.album	完美專輯 +{0}
-hud.hearts	生命
 hud.power	火力
 hud.kittens	小貓
 hud.prism	稜鏡

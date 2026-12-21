@@ -132,7 +132,6 @@ results.oneCredit	1CC • Vitória com um crédito
 hud.graze	Raspão +{0}
 notice.record	Disco +{0}
 notice.album	Álbum perfeito +{0}
-hud.hearts	Corações
 hud.power	Poder
 hud.kittens	Gatinhos
 hud.prism	Prisma

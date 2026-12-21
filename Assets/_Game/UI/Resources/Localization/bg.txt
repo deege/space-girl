@@ -132,7 +132,6 @@ results.oneCredit	1CC • Без повторни опити
 hud.graze	На косъм +{0}
 notice.record	Плоча +{0}
 notice.album	Пълен албум +{0}
-hud.hearts	Сърца
 hud.power	Мощност
 hud.kittens	Котенца
 hud.prism	Призма

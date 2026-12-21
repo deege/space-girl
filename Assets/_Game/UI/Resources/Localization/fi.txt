@@ -132,7 +132,6 @@ results.oneCredit	1CC • Läpäisty yhdellä yrityksellä
 hud.graze	Hipaisu  +{0}
 notice.record	Levy  +{0}
 notice.album	Täydellinen albumi  +{0}
-hud.hearts	Sydämet
 hud.power	Teho
 hud.kittens	Pennut
 hud.prism	Prisma

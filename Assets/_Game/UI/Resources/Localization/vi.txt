@@ -128,7 +128,6 @@ results.oneCredit	1CC • Phá đảo trong một lượt
 hud.graze	Né sát +{0}
 notice.record	Đĩa than +{0}
 notice.album	Album hoàn hảo +{0}
-hud.hearts	Tim
 hud.power	Hỏa lực
 hud.kittens	Mèo con
 hud.prism	Lăng kính

@@ -132,7 +132,6 @@ results.oneCredit	1CC • Без повторних спроб
 hud.graze	Упритул +{0}
 notice.record	Платівка +{0}
 notice.album	Повний альбом +{0}
-hud.hearts	Серця
 hud.power	Потужність
 hud.kittens	Кошенята
 hud.prism	Призма

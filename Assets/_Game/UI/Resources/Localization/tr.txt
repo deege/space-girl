@@ -132,7 +132,6 @@ results.oneCredit	1CC • Tek denemede tamamlandı
 hud.graze	Sıyrılma  +{0}
 notice.record	Plak  +{0}
 notice.album	Kusursuz Albüm  +{0}
-hud.hearts	Kalp
 hud.power	Güç
 hud.kittens	Yavru kedi
 hud.prism	Prizma

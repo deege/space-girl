@@ -132,7 +132,6 @@ results.oneCredit	1CC • Victoria con un crédito
 hud.graze	Roce +{0}
 notice.record	Vinilo +{0}
 notice.album	Álbum perfecto +{0}
-hud.hearts	Corazones
 hud.power	Potencia
 hud.kittens	Gatitos
 hud.prism	Prisma

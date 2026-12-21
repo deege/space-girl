@@ -132,7 +132,6 @@ results.oneCredit	1CC • Klarat på ett försök
 hud.graze	Snudd  +{0}
 notice.record	Skiva  +{0}
 notice.album	Perfekt album  +{0}
-hud.hearts	Hjärtan
 hud.power	Styrka
 hud.kittens	Kattungar
 hud.prism	Prisma

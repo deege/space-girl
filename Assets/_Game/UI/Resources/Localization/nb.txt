@@ -132,7 +132,6 @@ results.oneCredit	1CC • Fullført på ett forsøk
 hud.graze	Streifskudd  +{0}
 notice.record	Plate  +{0}
 notice.album	Perfekt album  +{0}
-hud.hearts	Hjerter
 hud.power	Styrke
 hud.kittens	Kattunger
 hud.prism	Prisme

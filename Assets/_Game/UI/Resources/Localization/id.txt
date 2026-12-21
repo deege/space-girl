@@ -128,7 +128,6 @@ results.oneCredit	1CC • Tamat dengan satu kredit
 hud.graze	Serempetan +{0}
 notice.record	Piringan +{0}
 notice.album	Album Sempurna +{0}
-hud.hearts	Hati
 hud.power	Daya
 hud.kittens	Anak kucing
 hud.prism	Prisma

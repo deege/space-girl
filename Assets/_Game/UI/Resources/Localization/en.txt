@@ -132,7 +132,6 @@ results.oneCredit	1CC • ONE-CREDIT CLEAR
 hud.graze	GRAZE +{0}
 notice.record	VINYL  +{0}
 notice.album	PERFECT ALBUM  +{0}
-hud.hearts	HEARTS
 hud.power	POWER
 hud.kittens	KITTENS
 hud.prism	PRISM

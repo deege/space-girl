@@ -132,7 +132,6 @@ results.oneCredit	1CC • Első próbára
 hud.graze	Hajszálon múlt +{0}
 notice.record	Lemez +{0}
 notice.album	Teljes album +{0}
-hud.hearts	Szívek
 hud.power	Erő
 hud.kittens	Cicák
 hud.prism	Prizma

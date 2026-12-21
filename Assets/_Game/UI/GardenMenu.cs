@@ -151,7 +151,7 @@ namespace SpaceGirl
             lastReserve = lastScore = -1;
             text = catalog;
             if (logo) logo.GetComponent<Image>().sprite = TitleArtwork();
-            hearts.text = text["hud.hearts"];
+            hearts.text = string.Empty;
             power.text = text["hud.power"];
             kittens.text = text["hud.kittens"];
             string locale = text.HasTranslations ? text.Locale : "en";
@@ -581,7 +581,7 @@ namespace SpaceGirl
             if (lastReserve != state.Reserve)
             {
                 lastReserve = state.Reserve;
-                hearts.text = lastReserve == 0 ? text["hud.hearts"] : $"+{lastReserve} ♥";
+                hearts.text = lastReserve == 0 ? string.Empty : $"+{lastReserve} ♥";
             }
             if (lastHealth != state.Hearts) Fill(heartSlots, state.Hearts);
             if (lastPower != state.Power) Fill(powerSlots, state.Power);

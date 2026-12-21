@@ -132,7 +132,6 @@ results.oneCredit	1CC • Με την πρώτη
 hud.graze	Ξυστά +{0}
 notice.record	Δίσκος +{0}
 notice.album	Πλήρες άλμπουμ +{0}
-hud.hearts	Καρδιές
 hud.power	Ισχύς
 hud.kittens	Γατάκια
 hud.prism	Πρίσμα

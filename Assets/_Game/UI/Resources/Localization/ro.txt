@@ -132,7 +132,6 @@ results.oneCredit	1CC • Din prima încercare
 hud.graze	Eschivă +{0}
 notice.record	Disc de vinil +{0}
 notice.album	Album complet +{0}
-hud.hearts	Inimi
 hud.power	Putere
 hud.kittens	Pisoi
 hud.prism	Prismă

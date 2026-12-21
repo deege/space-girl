@@ -132,7 +132,6 @@ results.oneCredit	1CC • Victoire en un crédit
 hud.graze	Frôlement +{0}
 notice.record	Vinyle +{0}
 notice.album	Album parfait +{0}
-hud.hearts	Cœurs
 hud.power	Puissance
 hud.kittens	Chatons
 hud.prism	Prisme

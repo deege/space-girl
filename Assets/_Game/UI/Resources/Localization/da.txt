@@ -132,7 +132,6 @@ results.oneCredit	1CC • Klaret i ét forsøg
 hud.graze	Strejfer  +{0}
 notice.record	Plade  +{0}
 notice.album	Perfekt album  +{0}
-hud.hearts	Hjerter
 hud.power	Styrke
 hud.kittens	Killinger
 hud.prism	Prisme

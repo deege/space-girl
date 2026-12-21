@@ -128,7 +128,6 @@ results.oneCredit	1CC • จบในเครดิตเดียว
 hud.graze	เฉียดฉิว +{0}
 notice.record	แผ่นเสียง +{0}
 notice.album	อัลบั้มสมบูรณ์ +{0}
-hud.hearts	หัวใจ
 hud.power	พลัง
 hud.kittens	ลูกแมว
 hud.prism	ปริซึม

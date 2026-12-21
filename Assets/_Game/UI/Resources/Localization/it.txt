@@ -132,7 +132,6 @@ results.oneCredit	1CC • Vittoria con un credito
 hud.graze	Sfiorato! +{0}
 notice.record	Vinile +{0}
 notice.album	Album perfetto +{0}
-hud.hearts	Cuori
 hud.power	Potenza
 hud.kittens	Gattini
 hud.prism	Prisma

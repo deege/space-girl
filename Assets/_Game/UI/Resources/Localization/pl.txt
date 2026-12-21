@@ -132,7 +132,6 @@ results.oneCredit	1CC • Wygrana na jednym kredycie
 hud.graze	Muśnięcie +{0}
 notice.record	Płyta +{0}
 notice.album	Idealny album +{0}
-hud.hearts	Serca
 hud.power	Moc
 hud.kittens	Kocięta
 hud.prism	Pryzmat

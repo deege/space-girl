@@ -132,7 +132,6 @@ results.oneCredit	1CC • Ohne Neustart geschafft
 hud.graze	Streifschuss  +{0}
 notice.record	Platte  +{0}
 notice.album	Perfektes Album  +{0}
-hud.hearts	Herzen
 hud.power	Stärke
 hud.kittens	Kätzchen
 hud.prism	Prisma
