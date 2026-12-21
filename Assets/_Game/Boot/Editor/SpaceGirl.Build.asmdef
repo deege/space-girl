@@ -1,5 +1,5 @@
 {
     "name": "SpaceGirl.Build",
-    "references": ["SpaceGirl"],
+    "references": ["SpaceGirl", "SpaceGirl.Persistence"],
     "includePlatforms": ["Editor"]
 }

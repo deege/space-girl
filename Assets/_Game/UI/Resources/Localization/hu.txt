@@ -3,6 +3,7 @@ menu.brand	Ultraviolet Chrome
 menu.campaign	Kampány
 record.difficulty	Nehézség {0}
 menu.records	Rekordok
+online.failed	Az online szolgáltatás nem érhető el. Ellenőrizd a kapcsolatot és a bejelentkezést.
 records.failed	A helyi rekordok nem érhetők el
 records.ranked	1CC ranglista
 records.best	Pályarekordok

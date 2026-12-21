@@ -3,6 +3,7 @@ menu.brand	Ultraviolet Chrome
 menu.campaign	Campagne
 record.difficulty	Moeilijkheid   {0}
 menu.records	Records
+online.failed	Onlinedienst niet beschikbaar. Controleer je verbinding en of je bent aangemeld.
 records.failed	Lokale records niet beschikbaar
 records.ranked	1CC-toplijst
 records.best	Levelrecords

@@ -95,9 +95,10 @@ namespace SpaceGirl
             {
                 scores = result == null ? Scores.Read(ChallengeKey, difficulty.ToString()) :
                     Scores.Post(ChallengeKey, difficulty.ToString(), result);
+                if (result != null) online?.Changed();
             }
             catch (Exception error) { Debug.LogWarning($"Could not access arcade scores: {error.Message}"); }
-            menu.Board(ChallengeTitle, Rush ? null : campaign[stageIndex].title, difficulty, scores, result,
+            menu.Board(ChallengeKey, ChallengeTitle, Rush ? null : campaign[stageIndex].title, difficulty, scores, result,
                 StartChallenge, result == null ? ChooseChallenge : Arcade);
         }
     }

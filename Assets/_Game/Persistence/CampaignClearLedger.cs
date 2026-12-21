@@ -55,6 +55,9 @@ namespace SpaceGirl
         public List<string> unlocked = new();
         public List<string> perfectStages = new();
 
+        /// <summary>Ordered stage IDs shared with the platform leaderboard catalog.</summary>
+        public static IReadOnlyList<string> StageIds => Array.AsReadOnly(Stages);
+
         private static readonly string[] Stages =
         {
             "midnight-garden", "chrome-canyon", "balloon-race", "sky-ocean", "electric-city",

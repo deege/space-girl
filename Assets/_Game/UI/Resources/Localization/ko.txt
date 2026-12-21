@@ -3,6 +3,7 @@ menu.brand	울트라바이올렛 크롬
 menu.campaign	캠페인
 record.difficulty	난이도  {0}
 menu.records	기록
+online.failed	온라인 서비스를 이용할 수 없습니다. 네트워크 연결과 로그인 상태를 확인하세요.
 records.failed	로컬 기록을 불러올 수 없습니다
 records.ranked	원코인 순위
 records.best	스테이지별 최고점

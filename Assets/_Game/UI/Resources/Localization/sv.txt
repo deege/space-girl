@@ -3,6 +3,7 @@ menu.brand	Ultraviolet Chrome
 menu.campaign	Kampanj
 record.difficulty	Svårighetsgrad   {0}
 menu.records	Rekord
+online.failed	Onlinetjänsten är inte tillgänglig. Kontrollera anslutningen och att du är inloggad.
 records.failed	Lokala rekord är inte tillgängliga
 records.ranked	Topplista för 1CC
 records.best	Banrekord

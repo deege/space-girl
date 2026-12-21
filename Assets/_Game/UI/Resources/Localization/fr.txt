@@ -3,6 +3,7 @@ menu.brand	Ultraviolet Chrome
 menu.campaign	Campagne
 record.difficulty	Difficulté   {0}
 menu.records	Palmarès
+online.failed	Service en ligne indisponible. Vérifie ta connexion et ton compte.
 records.failed	Palmarès local indisponible
 records.ranked	Records en 1 crédit
 records.best	Records par niveau

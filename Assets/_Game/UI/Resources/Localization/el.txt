@@ -3,6 +3,7 @@ menu.brand	Ultraviolet Chrome
 menu.campaign	Εκστρατεία
 record.difficulty	Δυσκολία {0}
 menu.records	Ρεκόρ
+online.failed	Η υπηρεσία δεν είναι διαθέσιμη. Έλεγξε τη σύνδεσή σου και τον λογαριασμό σου.
 records.failed	Τα τοπικά ρεκόρ δεν είναι διαθέσιμα
 records.ranked	Κορυφαία σκορ 1CC
 records.best	Ρεκόρ πίστας

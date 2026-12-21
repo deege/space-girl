@@ -58,7 +58,7 @@ Practice uses the same stage asset and simulation as Campaign. Choose a record a
 
 Review pacing across the ten stages and both Hollow Sun phases with the existing transition tests and controller route. Keep Prism capacity, kitten loss, and Continue equipment rules adjustable until those reviews settle them.
 
-The encounter captures confirmed events in `CampaignFeats`. Boot passes eligible attempts to the local ledger outside active simulation. The ledger preserves stable award IDs, the first recorded score per stage and run, and a separate set of Perfect Album stages so retries can add achievements. The entrance retains Prism progress and a consumable consecutive-clear count. Legacy checkpoints default both to zero. Put Steam achievement and leaderboard delivery behind separate adapters so an offline retry can use the same local record. Final ranking rules and demo eligibility still need a product decision.
+The encounter captures confirmed events in `CampaignFeats`. Boot passes eligible attempts to the local ledger outside active simulation. The ledger preserves stable award IDs, the first recorded score per stage and run, and a separate set of Perfect Album stages so retries can add achievements. The entrance retains Prism progress and a consumable consecutive-clear count. Legacy checkpoints default both to zero. The [online adapters](OnlineServices.md) submit local achievements, ranked Campaign bests and per-challenge bests to the configured service. Offline history remains the source for retries. Only full players connect.
 
 ## Change and verification rules
 

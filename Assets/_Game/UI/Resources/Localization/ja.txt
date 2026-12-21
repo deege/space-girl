@@ -3,6 +3,7 @@ menu.brand	ウルトラバイオレット クローム
 menu.campaign	キャンペーン
 record.difficulty	難易度  {0}
 menu.records	記録
+online.failed	オンラインサービスを利用できません。通信環境とログイン状態を確認してください。
 records.failed	本体の記録を読み込めません
 records.ranked	ノーコンティニューランキング
 records.best	ステージ別ベスト

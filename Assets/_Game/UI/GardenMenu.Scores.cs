@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -19,7 +20,7 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void Board(string mode, string stage, PracticeDifficulty difficulty, ArcadeScore[] scores,
+        public void Board(string challenge, string mode, string stage, PracticeDifficulty difficulty, ArcadeScore[] scores,
             ArcadeScore result, Action start, Action back)
         {
             string category = text.Upper(text["practice." + difficulty]);
@@ -28,17 +29,39 @@ namespace SpaceGirl
                 text[result.cleared ? "results.clear" : "results.ended"] + $"    {result.points.ToString("D6", text.Numbers)}";
             if (scores == null || scores.Length == 0)
                 details += "\n\n" + text[scores == null ? "records.failed" : "challenge.empty"];
-            Show(category, mode, details, back, new[]
+            var choices = new List<(string, Action)>
             {
                 (text[result == null ? "challenge.start" : "challenge.restart"], start),
                 (text[result == null ? "menu.back" : "menu.arcade"], back)
-            });
+            };
+            if (Online != null)
+                choices.Insert(1, (Online.Name, () => OpenService(OnlineSettings.Board(challenge, difficulty.ToString()),
+                    category, mode, () => Board(challenge, mode, stage, difficulty, scores, result, start, back))));
+            Show(category, mode, details, back, choices);
             if (scores != null && scores.Length > 0)
                 ShowScoreRows(scores.Select(s => (text["record." + s.heroine] +
                     (s.cleared ? "    " + text["results.clear"] : ""), s.points.ToString("D6", text.Numbers))).ToArray());
         }
 
+        internal OnlineRecords Online { get; set; }
         private GameObject scoreRows;
+
+        /// <summary>Present native sheets on mobile and render Steam global scores without trusting player markup.</summary>
+        private void OpenService(string board, string category, string heading, Action back)
+        {
+            var options = new[] { (text["menu.back"], back) };
+            Show(Online.Name + "  ·  " + category, heading, "…", back, options, settings: true);
+            int frame = menuFrame;
+            Online.Open(board, (success, rows) =>
+            {
+                if (!this || frame != menuFrame) return;
+                if (success && rows == null) { back(); return; }
+                string message = !success ? text["online.failed"] : rows.Length == 0 ? text["challenge.empty"] : "";
+                Show(Online.Name + "  ·  " + category, heading, message, back, options, settings: true);
+                if (success && rows.Length > 0)
+                    ShowScoreRows(rows.Select(row => (row.name, text.Number(row.points))).ToArray());
+            });
+        }
 
         /// <summary>Align live names and values in the space between the menu title and its choices.</summary>
         private void ShowScoreRows((string name, string value)[] rows, int? awardOffset = null)
@@ -79,6 +102,7 @@ namespace SpaceGirl
                     cell.alignment = alignment;
                     cell.color = color;
                     cell.raycastTarget = false;
+                    cell.supportRichText = false;
                     cell.text = value;
                     FitLine(cell, size, span);
                 }
@@ -120,13 +144,16 @@ namespace SpaceGirl
                 string key = level.ToString();
                 var leaders = ledger.Leaders(key);
                 string category = text.Format("records.category", text.Upper(text["menu.records"]), text.Upper(text["practice." + key]));
+                var choices = new List<(string, Action)>
+                {
+                    (text["records.next"], () => Table((PracticeDifficulty)(((int)level + 1) % 3), personal)),
+                    (text["menu.back"], Index)
+                };
+                if (!personal && Online != null)
+                    choices.Insert(1, (Online.Name, () => OpenService(OnlineSettings.Board("campaign", key),
+                        category, text["records.ranked"], () => Table(level, false))));
                 Show(category, text[personal ? "records.best" : "records.ranked"],
-                    !personal && leaders.Length == 0 ? text["records.empty"] : "", Index,
-                    new (string, Action)[]
-                    {
-                        (text["records.next"], () => Table((PracticeDifficulty)(((int)level + 1) % 3), personal)),
-                        (text["menu.back"], Index)
-                    });
+                    !personal && leaders.Length == 0 ? text["records.empty"] : "", Index, choices);
                 if (personal)
                     ShowScoreRows(stages.Select(s => (text.FromSource(s.title),
                         ledger.Best(s.stageId, key)?.ToString("D6", text.Numbers) ?? "—")).ToArray());
@@ -143,12 +170,15 @@ namespace SpaceGirl
                 int earned = ids.Count(ledger.unlocked.Contains);
                 string category = $"{text.Upper(text["menu.records"])}    {earned.ToString(text.Numbers)} / {ids.Count.ToString(text.Numbers)}";
                 string heading = $"{text["records.awards"]}   {(page + 1).ToString(text.Numbers)} / {pages.ToString(text.Numbers)}";
-                Show(category, heading, "", Index, new (string, Action)[]
+                var choices = new List<(string, Action)>
                 {
                     (text["records.more"], () => Awards((page + 1) % pages)),
                     (text["records.previous"], () => Awards((page + pages - 1) % pages, 1)),
                     (text["menu.back"], Index)
-                }, settings: true, focus: focus);
+                };
+                if (Online != null)
+                    choices.Insert(2, (Online.Name, () => OpenService(null, text["menu.records"], text["records.awards"], () => Awards(page, 2))));
+                Show(category, heading, "", Index, choices, settings: true, focus: focus);
                 ShowScoreRows(ids.Skip(page * pageSize).Take(pageSize).Select(id => (text["award." + id],
                     text[ledger.unlocked.Contains(id) ? "records.earned" : "records.locked"])).ToArray(), page * pageSize);
             }

@@ -3,6 +3,7 @@ menu.brand	紫光幻境
 menu.campaign	戰役
 record.difficulty	難度  {0}
 menu.records	紀錄
+online.failed	線上服務暫時無法使用。請檢查網路連線與登入狀態。
 records.failed	無法讀取本機紀錄
 records.ranked	一幣通關榜
 records.best	關卡最高分

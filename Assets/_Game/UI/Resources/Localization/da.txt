@@ -3,6 +3,7 @@ menu.brand	Ultraviolet Chrome
 menu.campaign	Kampagne
 record.difficulty	Sværhedsgrad   {0}
 menu.records	Rekorder
+online.failed	Onlinetjenesten er ikke tilgængelig. Tjek forbindelsen, og se, om du er logget ind.
 records.failed	Lokale rekorder er ikke tilgængelige
 records.ranked	1CC-topliste
 records.best	Banerekorder

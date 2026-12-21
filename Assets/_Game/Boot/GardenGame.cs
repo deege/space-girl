@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -29,6 +30,7 @@ namespace SpaceGirl
         private TextAsset prismTest;
         [SerializeField, Tooltip("Canvas that presents the campaign menus and flight HUD.")]
         private GardenMenu menuView;
+        private OnlineRecords online;
         [SerializeField] private GardenArt art;
         [SerializeField, Tooltip("Shared menu music and gameplay cues. Edit via Space Girl → Sound Library.")]
         private SoundLibrary sounds;
@@ -147,6 +149,12 @@ namespace SpaceGirl
             ApplyLanguage(launchLanguage ?? display.Current.language);
             menu.SetSettings(input.Bindings, sound, display);
             if (!singleStageDemo) LoadProgression(directory);
+            if (!singleStageDemo && !replayRequested && !sceneryTour && playtest == null &&
+                string.IsNullOrEmpty(scratch) && SaveStore is ICampaignProgressStore progress)
+            {
+                online = OnlineRecords.Connect(directory, progress, Scores, CampaignClearLedger.StageIds.ToArray());
+                menuView.Online = online;
+            }
             Resize();
 #if UNITY_EDITOR
             if (rehearsal != null)
@@ -607,7 +615,11 @@ namespace SpaceGirl
             if (!CampaignRun || !campaignIdentity.Eligible || pilot != input || playtest != null ||
                 run is not GardenEncounter encounter || SaveStore is not ICampaignProgressStore progress) return;
             prismMask = encounter.Feats.prismMask;
-            try { progress.RecordAttempt(AttemptStats(run.Result), encounter.Feats); }
+            try
+            {
+                progress.RecordAttempt(AttemptStats(run.Result), encounter.Feats);
+                online?.Changed();
+            }
             catch (Exception error) { Debug.LogWarning($"Could not save achievements: {error.Message}"); }
         }
 
@@ -648,7 +660,9 @@ namespace SpaceGirl
             {
                 var clear = AttemptStats(result);
                 clear.ranked = ranked && !hasNext;
-                return progress.RecordClear(clear, next, feats);
+                bool first = progress.RecordClear(clear, next, feats);
+                online?.Changed();
+                return first;
             }
             if (next != null) SaveStore.Save(next);
             else SaveStore.Clear();
@@ -671,6 +685,7 @@ namespace SpaceGirl
         /// <summary>Samples one frame of input and presents the results of each elapsed simulation tick.</summary>
         private void Update()
         {
+            online?.Tick(Time.realtimeSinceStartupAsDouble, !flying);
             sound.UpdateMusic();
             if (width != Screen.width || height != Screen.height) Resize();
             if (!flying || finishingBoss || Time.frameCount == enteredFrame) return;
@@ -780,6 +795,7 @@ namespace SpaceGirl
         private void OnDestroy()
         {
             RestoreClock();
+            online?.Dispose();
             playtest?.Dispose();
             input?.Dispose();
             field?.Dispose();

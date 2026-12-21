@@ -3,6 +3,7 @@ menu.brand	ULTRAVIOLET CHROME
 menu.campaign	CAMPAIGN
 record.difficulty	Difficulty   {0}
 menu.records	Records
+online.failed	Online service unavailable. Check your connection and sign-in.
 records.failed	Local records unavailable
 records.ranked	1CC High Scores
 records.best	Stage Bests

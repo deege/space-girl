@@ -3,6 +3,7 @@ menu.brand	Ultraviolet Chrome
 menu.campaign	Campanie
 record.difficulty	Dificultate {0}
 menu.records	Recorduri
+online.failed	Serviciul online nu este disponibil. Verifică conexiunea și autentificarea.
 records.failed	Recorduri locale indisponibile
 records.ranked	Clasament 1CC
 records.best	Recorduri pe nivel

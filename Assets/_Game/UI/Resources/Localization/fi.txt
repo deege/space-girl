@@ -3,6 +3,7 @@ menu.brand	Ultraviolet Chrome
 menu.campaign	Kampanja
 record.difficulty	Vaikeustaso   {0}
 menu.records	Ennätykset
+online.failed	Verkkopalvelu ei ole käytettävissä. Tarkista yhteys ja kirjautuminen.
 records.failed	Paikalliset ennätykset eivät ole käytettävissä
 records.ranked	1CC-huipputulokset
 records.best	Kenttäennätykset

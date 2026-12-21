@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.rlabrecque.steamworks.net": "https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net#2025.165.0",
     "com.unity.2d.animation": "17.0.4",
     "com.unity.2d.aseprite": "7.0.2",
     "com.unity.2d.psdimporter": "16.0.3",

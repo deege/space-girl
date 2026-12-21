@@ -3,6 +3,7 @@ menu.brand	Ultraviolet Chrome
 menu.campaign	Kampania
 record.difficulty	Trudność   {0}
 menu.records	Rekordy
+online.failed	Usługa online jest niedostępna. Sprawdź połączenie i stan logowania.
 records.failed	Lokalne rekordy niedostępne
 records.ranked	Rekordy na 1 kredycie
 records.best	Rekordy etapów

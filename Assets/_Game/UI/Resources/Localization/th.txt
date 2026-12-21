@@ -3,6 +3,7 @@ menu.brand	อัลตราไวโอเลต โครม
 menu.campaign	แคมเปญ
 record.difficulty	ความยาก  {0}
 menu.records	สถิติ
+online.failed	ใช้บริการออนไลน์ไม่ได้ โปรดตรวจสอบการเชื่อมต่อและการลงชื่อเข้าใช้
 records.failed	อ่านสถิติในเครื่องไม่ได้
 records.ranked	อันดับคะแนนจบในเครดิตเดียว
 records.best	สถิติสูงสุดแต่ละด่าน

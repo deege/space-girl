@@ -17,7 +17,7 @@ namespace SpaceGirl
         void AttackStages(CampaignStage[] stages, CampaignStage focus, Action<CampaignStage> preview, Action<CampaignStage> pick, Action back);
 
         /// <summary>Show the selected challenge table and offer a new single attempt.</summary>
-        void Board(string mode, string stage, PracticeDifficulty difficulty, ArcadeScore[] scores, ArcadeScore result, Action start, Action back);
+        void Board(string challenge, string mode, string stage, PracticeDifficulty difficulty, ArcadeScore[] scores, ArcadeScore result, Action start, Action back);
 
         /// <summary>Offer training, local records and unlocked challenge modes.</summary>
         void Arcade(Action tutorial, Action back, CampaignClearLedger ledger, CampaignStage[] stages, Action attack, Action rush, Action pairs);

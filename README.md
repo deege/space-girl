@@ -91,6 +91,6 @@ Campaign checkpoints, Practice unlocks, and control bindings use Moodkie Easy Sa
 2. Read [AGENTS.md](AGENTS.md), then `../space-girl-planning/CODEX-HANDOFF.md` on the development Mac. The planning folder is intentionally not in Git. For a remote task without that folder, attach the handoff and the relevant local plans rather than committing the whole folder.
 3. Use [the first playable guide](Docs/FirstPlayable.md) for the campaign entry scene, controls and development build. Expand later milestones only when the requested scope and checks allow it.
 
-Keep the pinned Unity version and use the local dependencies listed above. Publishing and Steamworks runtime integration require separate direction.
+Keep the pinned Unity version and use the local dependencies listed above. [Online achievements and leaderboards](Docs/OnlineServices.md) use Steamworks.NET, GameKit or Google Play Games when configured. Store publishing requires separate direction.
 
 For system ownership, interface contracts, and the campaign roadmap, see the [application design](Docs/Architecture.md).

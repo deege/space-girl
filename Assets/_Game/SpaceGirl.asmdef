@@ -1,4 +1,4 @@
 {
     "name": "SpaceGirl",
-    "references": ["SpaceGirl.Persistence", "Unity.InputSystem", "UnityEngine.UI"]
+    "references": ["com.rlabrecque.steamworks.net", "SpaceGirl.Persistence", "Unity.InputSystem", "UnityEngine.UI"]
 }

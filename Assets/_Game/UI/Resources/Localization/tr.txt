@@ -3,6 +3,7 @@ menu.brand	Ultraviolet Chrome
 menu.campaign	Hikâye
 record.difficulty	Zorluk   {0}
 menu.records	Rekorlar
+online.failed	Çevrimiçi hizmet kullanılamıyor. Bağlantını ve oturumunu kontrol et.
 records.failed	Yerel rekorlara ulaşılamıyor
 records.ranked	1CC sıralaması
 records.best	Bölüm rekorları

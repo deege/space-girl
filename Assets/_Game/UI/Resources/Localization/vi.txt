@@ -3,6 +3,7 @@ menu.brand	Ultraviolet Chrome
 menu.campaign	Chiến dịch
 record.difficulty	Độ khó  {0}
 menu.records	Kỷ lục
+online.failed	Dịch vụ trực tuyến không khả dụng. Hãy kiểm tra kết nối và trạng thái đăng nhập.
 records.failed	Không đọc được kỷ lục trên máy
 records.ranked	Bảng xếp hạng 1CC
 records.best	Kỷ lục từng màn

@@ -3,6 +3,7 @@ menu.brand	Ultraviolet Chrome
 menu.campaign	Kampanye
 record.difficulty	Kesulitan  {0}
 menu.records	Rekor
+online.failed	Layanan online tidak tersedia. Periksa koneksi dan pastikan kamu sudah login.
 records.failed	Rekor lokal tidak tersedia
 records.ranked	Skor tertinggi 1CC
 records.best	Rekor tiap level

@@ -3,6 +3,7 @@ menu.brand	Ultraviolet Chrome
 menu.campaign	Kampaň
 record.difficulty	Obtížnost {0}
 menu.records	Rekordy
+online.failed	Online služba není dostupná. Zkontroluj připojení a přihlášení.
 records.failed	Místní rekordy nejsou dostupné
 records.ranked	Nejlepší skóre 1CC
 records.best	Rekordy úrovní
