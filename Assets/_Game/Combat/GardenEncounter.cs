@@ -64,6 +64,7 @@ namespace SpaceGirl
         private int lastPrismCycleTick = -1;
         private int pulseStarted = -1, pulseLimit;
         private Vector2 pulseOrigin;
+        private bool pulseClearedSeed;
         private float middleRate, groundStep = GardenTuning.ScenerySpeed / GardenTuning.Hz;
 
         /// <summary>Starts a fresh encounter using the stage seed, spawn schedule, and initial scroll rate.</summary>
@@ -450,8 +451,9 @@ namespace SpaceGirl
         {
             PulseRadius = pulseStarted < 0 ? 0 : Math.Min(pulseLimit,
                 GardenTuning.SunburstStartRadius + (Tick - pulseStarted) * GardenTuning.SunburstGrowth);
+            pulseClearedSeed = false;
             if (PulseRadius == 0) return;
-            shots.RemoveAll(s => s.Kind == ShotKind.Seed && Overlaps(s.Position, pulseOrigin, PulseRadius));
+            pulseClearedSeed = shots.RemoveAll(s => s.Kind == ShotKind.Seed && Overlaps(s.Position, pulseOrigin, PulseRadius)) > 0;
             if (PulseRadius >= pulseLimit) pulseStarted = -1;
         }
 
@@ -1399,15 +1401,18 @@ namespace SpaceGirl
             };
         }
 
-        /// <summary>Removes a heart and configured allies on an unprotected hit, then starts invulnerability.</summary>
+        /// <summary>Apply hit feedback and recovery in every mode. Flight School keeps the pilot's health intact.</summary>
         private void Hurt(string source)
         {
             if (Protected || Hearts == 0) return;
             hitsTaken++;
             if (Groove > 0) CueAt(Cue.GrooveBreak, Torso, source);
             Groove = 0;
-            if (Reserve > 0) Reserve--;
-            else Hearts--;
+            if (LessonStep == 0)
+            {
+                if (Reserve > 0) Reserve--;
+                else Hearts--;
+            }
             Kittens = Math.Max(0, Kittens - stage.kittenLossPerHit);
             protectedUntil = Tick + RecoveryTicks(stage.campaignSlot, Difficulty);
             CueAt(Cue.Hurt, Torso, source);
