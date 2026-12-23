@@ -692,6 +692,11 @@ namespace SpaceGirl
             if (playtest == null)
             {
                 input.Sample();
+                if (pilot == input && input.ControllerLost)
+                {
+                    Pause();
+                    return;
+                }
                 if (input.PausePressed)
                 {
                     if (runKind == RunKind.Tutorial) Arcade();

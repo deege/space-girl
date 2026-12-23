@@ -2,6 +2,7 @@ using System.Linq;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 
 namespace SpaceGirl.Tests
 {
@@ -50,6 +51,86 @@ namespace SpaceGirl.Tests
             input.LeaveFlight();
             input.EnterFlight();
             Assert.That(input.PausePressed || input.ReadTick(2).Fire, Is.False);
+        }
+
+        /// <summary>Loss without button-up events requests a pause and leaves no held controls after resume.</summary>
+        [TestCase(true)]
+        [TestCase(false)]
+        public void GamepadLossClearsHeldFlightControls(bool unplug)
+        {
+            var keyboard = InputSystem.AddDevice<Keyboard>();
+            var pad = InputSystem.AddDevice<Gamepad>();
+            using var input = new GardenInput(AssetDatabase.LoadAssetAtPath<InputActionAsset>(
+                "Assets/_Game/Input/GardenControls.inputactions"));
+            input.EnterFlight();
+            InputSystem.QueueStateEvent(pad, new GamepadState { leftStick = UnityEngine.Vector2.right }
+                .WithButton(GamepadButton.South).WithButton(GamepadButton.West).WithButton(GamepadButton.North));
+            InputSystem.Update();
+            input.Sample();
+            var held = input.ReadTick(0);
+            Assert.That(held.Movement.X, Is.Positive);
+            Assert.That(held.Fire && held.Bomb && held.Release, Is.True);
+            // Buffer a second Prism tap between ticks so the pause must discard it.
+            Release(pad.buttonNorth);
+            Press(pad.buttonNorth);
+            input.Sample();
+
+            if (unplug)
+            {
+                var removal = DeviceRemoveEvent.Create(pad.deviceId);
+                InputSystem.QueueEvent(ref removal);
+            }
+            else InputSystem.DisableDevice(pad);
+            InputSystem.Update();
+            input.Sample();
+            Assert.That(input.ControllerLost, Is.True);
+            input.LeaveFlight();
+            if (unplug) pad = InputSystem.AddDevice<Gamepad>();
+            else InputSystem.EnableDevice(pad);
+            input.EnterFlight();
+            InputSystem.Update();
+            input.Sample();
+            Assert.That(input.ControllerLost, Is.False);
+            var idle = input.ReadTick(1);
+            Assert.That(idle.Movement, Is.EqualTo(System.Numerics.Vector2.Zero));
+            Assert.That(idle.Fire || idle.Bomb || idle.Release, Is.False);
+            Press(keyboard.aKey);
+            input.Sample();
+            Assert.That(input.ReadTick(2).Movement.X, Is.Negative);
+            Release(keyboard.aKey);
+            Press(pad.buttonSouth);
+            input.Sample();
+            Assert.That(input.ReadTick(3).Fire, Is.True);
+        }
+
+        /// <summary>Only the last device used for flight can interrupt play, even if it reconnects before sampling.</summary>
+        [Test]
+        public void ControllerLossFollowsTheActivePilot()
+        {
+            var keyboard = InputSystem.AddDevice<Keyboard>();
+            var first = InputSystem.AddDevice<Gamepad>();
+            var second = InputSystem.AddDevice<Gamepad>();
+            using var input = new GardenInput(AssetDatabase.LoadAssetAtPath<InputActionAsset>(
+                "Assets/_Game/Input/GardenControls.inputactions"));
+            input.EnterFlight();
+            Press(first.buttonSouth);
+            Release(first.buttonSouth);
+            Press(keyboard.aKey);
+            Release(keyboard.aKey);
+            InputSystem.RemoveDevice(first);
+            input.Sample();
+            Assert.That(input.ControllerLost, Is.False);
+
+            Set(second.leftStick, UnityEngine.Vector2.right);
+            Set(second.leftStick, UnityEngine.Vector2.zero);
+            InputSystem.AddDevice(first);
+            InputSystem.RemoveDevice(first);
+            input.Sample();
+            Assert.That(input.ControllerLost, Is.False);
+            InputSystem.DisableDevice(second);
+            InputSystem.EnableDevice(second);
+            input.Sample();
+            Assert.That(input.ControllerLost, Is.True);
         }
 
         /// <summary>Captures movement on each device, reconnects a gamepad and resets just the keyboard layout.</summary>

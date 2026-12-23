@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Utilities;
 
 namespace SpaceGirl
 {
@@ -27,6 +28,8 @@ namespace SpaceGirl
     {
         IControlBindings Bindings { get; }
         bool PausePressed { get; }
+        /// <summary>Remains set until flight stops, even if the active pad reconnects in the same frame.</summary>
+        bool ControllerLost { get; }
         bool CapturePressed { get; }
 
         /// <summary>Enables flight controls and suppresses buttons held across the transition from a menu.</summary>
@@ -48,7 +51,10 @@ namespace SpaceGirl
         private readonly ControlBindings bindings;
         public IControlBindings Bindings => bindings;
         private readonly TouchFlight touch;
+        private readonly IDisposable presses;
+        private Gamepad activePad;
         private bool touchPause;
+        public bool ControllerLost { get; private set; }
         public bool PausePressed => touchPause || (!blockPause && pause.WasPressedThisFrame());
         public bool CapturePressed => capture.WasPressedThisFrame();
 
@@ -65,6 +71,33 @@ namespace SpaceGirl
             release = gameplay.FindAction("Prism Release", true);
             pause = gameplay.FindAction("Pause", true);
             capture = gameplay.FindAction("Screenshot", true);
+            presses = InputSystem.onAnyButtonPress.Call(TrackMenuInput);
+            gameplay.actionTriggered += TrackFlightInput;
+            InputSystem.onDeviceChange += OnDeviceChange;
+        }
+
+        /// <summary>Remember the device that started or resumed flight and yield to touch controls.</summary>
+        private void TrackMenuInput(InputControl control)
+        {
+            if (control.device is Touchscreen || (!gameplay.enabled && control.device is Keyboard or Gamepad or Mouse))
+                activePad = control.device as Gamepad;
+        }
+
+        /// <summary>Follow bound commands, ignoring cancellations and small stick drift.</summary>
+        private void TrackFlightInput(InputAction.CallbackContext context)
+        {
+            if (!context.performed) return;
+            if (context.action == move && context.ReadValue<Vector2>().magnitude < .55f) return;
+            activePad = context.control.device as Gamepad;
+        }
+
+        /// <summary>Latch loss before Unity can reconnect the device or select a spare pad.</summary>
+        private void OnDeviceChange(InputDevice device, InputDeviceChange change)
+        {
+            if (device != activePad) return;
+            if (change is not (InputDeviceChange.Removed or InputDeviceChange.Disconnected or InputDeviceChange.Disabled)) return;
+            activePad = null;
+            ControllerLost = gameplay.enabled;
         }
 
         /// <inheritdoc/>
@@ -83,6 +116,7 @@ namespace SpaceGirl
         public void LeaveFlight()
         {
             gameplay.Disable();
+            ControllerLost = false;
             touch.Reset();
             touchPause = false;
             fireTap = bombTap = releaseTap = false;
@@ -122,9 +156,12 @@ namespace SpaceGirl
             return false;
         }
 
-        /// <summary>Releases the cloned gameplay action map.</summary>
+        /// <summary>Releases device observers and the cloned gameplay action map.</summary>
         public void Dispose()
         {
+            InputSystem.onDeviceChange -= OnDeviceChange;
+            presses.Dispose();
+            gameplay.actionTriggered -= TrackFlightInput;
             bindings.Dispose();
             gameplay.Dispose();
         }

@@ -58,6 +58,42 @@ namespace SpaceGirl.Tests
             Assert.That(Glyphs(), Does.Contain("keyboard_f"));
         }
 
+        /// <summary>Loss freezes the current run until the player resumes with the reconnected pad or keyboard.</summary>
+        [UnityTest]
+        public IEnumerator ControllerLossPausesUntilManualResume()
+        {
+            yield return Tap(true, Key.Enter, GamepadButton.South);
+            yield return ConfirmCampaign(true);
+            var game = Game.GetComponent<GardenGame>();
+            var world = game.FlightWorld;
+            Assert.That(world, Is.Not.Null);
+            int pausedAt = world.Tick;
+            InputSystem.RemoveDevice(gamepad);
+            yield return null;
+            yield return null;
+            Assert.That(game.FlightWorld, Is.Null);
+            Assert.That(world.Tick, Is.EqualTo(pausedAt));
+            Assert.That(Label("title").text, Is.EqualTo("Paused"));
+            Assert.That(Glyphs(), Does.Contain("keyboard_z"));
+
+            InputSystem.AddDevice(gamepad);
+            yield return null;
+            yield return null;
+            Assert.That(game.FlightWorld, Is.Null);
+            Assert.That(world.Tick, Is.EqualTo(pausedAt));
+            yield return Tap(true, Key.Enter, GamepadButton.South);
+            Assert.That(game.FlightWorld, Is.SameAs(world));
+            Assert.That(world.Tick, Is.GreaterThan(pausedAt));
+            yield return Tap(true, Key.X, GamepadButton.West);
+            InputSystem.DisableDevice(gamepad);
+            yield return null;
+            yield return null;
+            Assert.That(Label("title").text, Is.EqualTo("Paused"));
+            Assert.That(game.FlightWorld, Is.Null);
+            yield return Tap(false, Key.Enter, GamepadButton.South);
+            Assert.That(game.FlightWorld, Is.SameAs(world));
+        }
+
         /// <summary>Feeds real UI pointer events through the Boot canvas and presses two controls together.</summary>
         [UnityTest]
         public IEnumerator TouchButtonsDriveFlight()
