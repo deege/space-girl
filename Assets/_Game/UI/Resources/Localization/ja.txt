@@ -189,6 +189,11 @@ settings.system	システム設定に従う
 settings.native	日本語
 settings.keyboard	キーボード
 settings.controller	コントローラー
+settings.rumble	振動 · {0}
+settings.low	弱
+settings.medium	中
+settings.high	強
+settings.rumbleFailed	振動の変更は今回のみ有効です。保存できませんでした。
 settings.audio	サウンド
 settings.display	画面
 settings.flashes	点滅を抑える  •  {0}

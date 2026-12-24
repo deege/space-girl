@@ -194,6 +194,11 @@ settings.system	Lingua di sistema
 settings.native	Italiano
 settings.keyboard	Tastiera
 settings.controller	Controller
+settings.rumble	Vibrazione · {0}
+settings.low	Bassa
+settings.medium	Media
+settings.high	Alta
+settings.rumbleFailed	Vibrazione modificata per questa sessione. Salvataggio non riuscito.
 settings.audio	Audio
 settings.display	Schermo
 settings.flashes	Riduci i lampi   ·   {0}

@@ -33,6 +33,10 @@ namespace SpaceGirl
     {
         IReadOnlyList<ControlBinding> Rows { get; }
         string LoadMessage { get; }
+        int RumbleLevel { get; }
+
+        /// <summary>Applies and previews the next intensity. Returns whether it was saved.</summary>
+        bool CycleRumble();
 
         /// <summary>Listens for a matching control, reporting its portable path or null on cancellation.</summary>
         void Listen(ControlBinding row, Action<string> done);
@@ -54,16 +58,21 @@ namespace SpaceGirl
     {
         private readonly InputActionMap map;
         private readonly IBindingStore store;
+        private readonly Action previewRumble;
+        private const int High = 3;
+        public int RumbleLevel { get; private set; } = High;
+        internal float RumbleScale => RumbleLevel / (float)High;
         private readonly List<ControlBinding> rows = new();
         private RebindingOperation listening;
         public IReadOnlyList<ControlBinding> Rows => rows;
         public string LoadMessage { get; }
 
         /// <summary>Enumerates both device schemes and restores saved overrides by their authored binding IDs.</summary>
-        internal ControlBindings(InputActionMap map, IBindingStore store)
+        internal ControlBindings(InputActionMap map, IBindingStore store, Action previewRumble)
         {
             this.map = map;
             this.store = store;
+            this.previewRumble = previewRumble;
             foreach (var action in map.actions)
             {
                 int composite = 0;
@@ -81,6 +90,15 @@ namespace SpaceGirl
             }
             try
             {
+                RumbleLevel = Math.Clamp(store?.LoadRumble(High) ?? High, 0, High);
+            }
+            catch (Exception e)
+            {
+                LoadMessage = "Could not read saved controls. Defaults are active.";
+                Debug.LogWarning($"Could not load rumble: {e.Message}");
+            }
+            try
+            {
                 string saved = store?.Load();
                 if (!string.IsNullOrEmpty(saved)) map.LoadBindingOverridesFromJson(saved);
             }
@@ -89,6 +107,24 @@ namespace SpaceGirl
                 map.RemoveAllBindingOverrides();
                 LoadMessage = "Could not read saved controls. Defaults are active.";
                 Debug.LogWarning($"{LoadMessage} {e.Message}");
+            }
+        }
+
+        /// <inheritdoc/>
+        public bool CycleRumble()
+        {
+            RumbleLevel = (RumbleLevel + 1) % (High + 1);
+            previewRumble();
+            try
+            {
+                store?.SaveRumble(RumbleLevel);
+                return true;
+            }
+            catch (Exception e)
+            {
+                // Respect Off for this session even when the profile is read-only.
+                Debug.LogWarning($"Could not save rumble: {e.Message}");
+                return false;
             }
         }
 

@@ -194,6 +194,11 @@ settings.system	System default
 settings.native	English
 settings.keyboard	Keyboard
 settings.controller	Controller
+settings.rumble	Controller rumble    ·    {0}
+settings.low	Low
+settings.medium	Medium
+settings.high	High
+settings.rumbleFailed	Rumble changed for this session. Could not save.
 settings.audio	Audio
 settings.display	Display
 settings.flashes	Reduce flashes    ·    {0}

@@ -194,6 +194,11 @@ settings.system	Γλώσσα συστήματος
 settings.native	Ελληνικά
 settings.keyboard	Πληκτρολόγιο
 settings.controller	Χειριστήριο
+settings.rumble	Δόνηση · {0}
+settings.low	Χαμηλή
+settings.medium	Μέτρια
+settings.high	Υψηλή
+settings.rumbleFailed	Η δόνηση άλλαξε για αυτή τη συνεδρία. Η αποθήκευση απέτυχε.
 settings.audio	Ήχος
 settings.display	Οθόνη
 settings.flashes	Λιγότερες λάμψεις · {0}

@@ -194,6 +194,11 @@ settings.system	Rendszer nyelve
 settings.native	Magyar
 settings.keyboard	Billentyűzet
 settings.controller	Kontroller
+settings.rumble	Rezgés · {0}
+settings.low	Gyenge
+settings.medium	Közepes
+settings.high	Erős
+settings.rumbleFailed	A rezgés csak erre a munkamenetre változott. A mentés sikertelen.
 settings.audio	Hang
 settings.display	Kép
 settings.flashes	Kevesebb villanás · {0}

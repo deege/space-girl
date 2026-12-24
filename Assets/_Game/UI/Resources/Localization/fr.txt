@@ -194,6 +194,11 @@ settings.system	Langue du système
 settings.native	Français
 settings.keyboard	Clavier
 settings.controller	Manette
+settings.rumble	Vibration · {0}
+settings.low	Faible
+settings.medium	Moyenne
+settings.high	Forte
+settings.rumbleFailed	Vibration modifiée pour cette session. Échec de la sauvegarde.
 settings.audio	Audio
 settings.display	Affichage
 settings.flashes	Atténuer les flashs   ·   {0}

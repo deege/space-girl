@@ -194,6 +194,11 @@ settings.system	Systemspråk
 settings.native	Norsk bokmål
 settings.keyboard	Tastatur
 settings.controller	Kontroller
+settings.rumble	Vibrasjon · {0}
+settings.low	Lav
+settings.medium	Middels
+settings.high	Høy
+settings.rumbleFailed	Vibrasjon endret for denne økten. Kunne ikke lagre.
 settings.audio	Lyd
 settings.display	Skjerm
 settings.flashes	Færre lysglimt    ·    {0}

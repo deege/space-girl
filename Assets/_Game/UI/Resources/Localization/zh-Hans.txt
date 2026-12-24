@@ -189,6 +189,11 @@ settings.system	跟随系统
 settings.native	简体中文
 settings.keyboard	键盘
 settings.controller	手柄
+settings.rumble	手柄振动 · {0}
+settings.low	弱
+settings.medium	中
+settings.high	强
+settings.rumbleFailed	振动设置仅本次生效。无法保存。
 settings.audio	音频
 settings.display	显示
 settings.flashes	减少闪光  •  {0}

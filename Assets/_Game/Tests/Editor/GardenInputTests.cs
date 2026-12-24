@@ -11,13 +11,14 @@ namespace SpaceGirl.Tests
     {
         private sealed class PulsePad : Gamepad
         {
-            internal float Bass;
+            internal float Bass, Buzz;
 
             /// <inheritdoc/>
-            public override void SetMotorSpeeds(float lowFrequency, float highFrequency) => Bass = lowFrequency;
+            public override void SetMotorSpeeds(float lowFrequency, float highFrequency) =>
+                (Bass, Buzz) = (lowFrequency, highFrequency);
 
             /// <inheritdoc/>
-            public override void ResetHaptics() => Bass = 0;
+            public override void ResetHaptics() => Bass = Buzz = 0;
         }
 
         /// <summary>Only the pilot's pad pulses. Weaker hits cannot shorten a heavy hit or survive pause.</summary>
@@ -44,6 +45,39 @@ namespace SpaceGirl.Tests
             Assert.That(pad.Bass, Is.Positive);
             input.LeaveFlight();
             Assert.That(pad.Bass, Is.Zero);
+        }
+
+        /// <summary>Preview each setting in a menu and compare both motors to the original damage pulse.</summary>
+        [Test]
+        public void RumbleSettingScalesBothMotorsAndOffStopsImmediately()
+        {
+            InputSystem.RegisterLayout<PulsePad>();
+            var pad = InputSystem.AddDevice<PulsePad>();
+            using var input = new GardenInput(AssetDatabase.LoadAssetAtPath<InputActionAsset>(
+                "Assets/_Game/Input/GardenControls.inputactions"));
+            var hurt = new GardenEvent(Cue.Hurt, default, null);
+            Assert.That(input.Bindings.RumbleLevel, Is.EqualTo(3));
+            foreach (int level in new[] { 0, 1, 2, 3 })
+            {
+                input.Bindings.CycleRumble();
+                float scale = level / 3f;
+                Assert.That(pad.Bass, Is.EqualTo(.6f * scale).Within(.001));
+                Assert.That(pad.Buzz, Is.EqualTo(.4f * scale).Within(.001));
+                input.UpdateRumble(double.MaxValue);
+                Assert.That((pad.Bass, pad.Buzz), Is.EqualTo((0f, 0f)));
+                input.EnterFlight();
+                Press(pad.buttonSouth);
+                input.Rumble(hurt, 1);
+                Assert.That(pad.Bass, Is.EqualTo(.68f * scale).Within(.001));
+                Assert.That(pad.Buzz, Is.EqualTo(.46f * scale).Within(.001));
+                if (level == 3)
+                {
+                    input.Bindings.CycleRumble();
+                    Assert.That((pad.Bass, pad.Buzz), Is.EqualTo((0f, 0f)));
+                }
+                Release(pad.buttonSouth);
+                input.LeaveFlight();
+            }
         }
 
         /// <summary>Checks the installed artwork against every default path and the portable pad controls.</summary>

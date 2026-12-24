@@ -75,7 +75,7 @@ namespace SpaceGirl
             touch = screen ?? new TouchFlight();
             // Clone() regenerates binding IDs, which would invalidate saved overrides on the next launch.
             gameplay = InputActionMap.FromJson(asset.FindActionMap("Gameplay", true).ToJson())[0];
-            bindings = new ControlBindings(gameplay, store);
+            bindings = new ControlBindings(gameplay, store, PreviewRumble);
             move = gameplay.FindAction("Move", true);
             fire = gameplay.FindAction("Fire", true);
             bomb = gameplay.FindAction("Ground Bomb", true);
@@ -105,9 +105,9 @@ namespace SpaceGirl
         /// <summary>Latch loss before Unity can reconnect the device or select a spare pad.</summary>
         private void OnDeviceChange(InputDevice device, InputDeviceChange change)
         {
-            if (device != activePad) return;
             if (change is not (InputDeviceChange.Removed or InputDeviceChange.Disconnected or InputDeviceChange.Disabled)) return;
-            StopRumble();
+            if (device == rumblingPad) StopRumble();
+            if (device != activePad) return;
             activePad = null;
             ControllerLost = gameplay.enabled;
         }
@@ -127,17 +127,31 @@ namespace SpaceGirl
                 _ => default
             };
             if (seconds == 0 || (now < rumbleEnd && bass + buzz < rumbleStrength)) return;
-            if (rumblingPad != activePad) StopRumble();
-            rumblingPad = activePad;
+            Pulse(activePad, bass, buzz, seconds, now);
+        }
+
+        /// <summary>Cancel the previous pulse immediately, including when the player selects Off.</summary>
+        private void PreviewRumble()
+        {
+            StopRumble();
+            Pulse(activePad ?? Gamepad.current, .6f, .4f, .15, Time.realtimeSinceStartupAsDouble);
+        }
+
+        /// <summary>Scale both motors equally while retaining each cue's duration and priority.</summary>
+        private void Pulse(Gamepad pad, float bass, float buzz, double seconds, double now)
+        {
+            if (bindings.RumbleLevel == 0 || pad == null || !pad.enabled) return;
+            if (rumblingPad != pad) StopRumble();
+            rumblingPad = pad;
             rumbleEnd = now + seconds;
             rumbleStrength = bass + buzz;
-            rumblingPad.SetMotorSpeeds(bass, buzz);
+            rumblingPad.SetMotorSpeeds(bass * bindings.RumbleScale, buzz * bindings.RumbleScale);
         }
 
         /// <inheritdoc/>
         public void UpdateRumble(double now)
         {
-            if (rumblingPad != null && (now >= rumbleEnd || rumblingPad != activePad)) StopRumble();
+            if (rumblingPad != null && (now >= rumbleEnd || (gameplay.enabled && rumblingPad != activePad))) StopRumble();
         }
 
         /// <inheritdoc/>
@@ -152,6 +166,7 @@ namespace SpaceGirl
         /// <inheritdoc/>
         public void EnterFlight()
         {
+            StopRumble();
             gameplay.Enable();
             // Button actions normally skip initial state checks. Read bound controls here
             // so a held Submit or Cancel cannot leak into the new run.

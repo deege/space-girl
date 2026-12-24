@@ -194,6 +194,11 @@ settings.system	Systemspråk
 settings.native	Svenska
 settings.keyboard	Tangentbord
 settings.controller	Handkontroll
+settings.rumble	Vibration · {0}
+settings.low	Låg
+settings.medium	Medel
+settings.high	Hög
+settings.rumbleFailed	Vibration ändrad för den här sessionen. Kunde inte spara.
 settings.audio	Ljud
 settings.display	Bild
 settings.flashes	Minska blinkningar    ·    {0}

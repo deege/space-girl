@@ -12,6 +12,8 @@ Choose **Play** with Enter or the controller's south button (Xbox A). By default
 
 Open **Settings** from the main menu or Pause. Choose **Keyboard** or **Controller**, select an action (or **Movement**), then press the new control. A duplicate offers **Swap** or **Cancel**. Changes save immediately and apply across launches. **Restore defaults** resets the selected device. Menu navigation always uses its original controls.
 
+Select **Settings → Controller → Controller rumble** to cycle through Off, Low, Medium and High. High is the original intensity and the default. Each enabled level gives a brief preview on a connected controller. Off stops vibration immediately. The choice saves separately from button bindings and survives **Restore defaults**.
+
 Under **Settings → Audio**, use up/down to choose Master, Music, or Sound effects and left/right to adjust by 5%. Changes take effect immediately. Easy Save keeps the three percentages in `Audio.es3` across launches.
 
 Under **Settings → Display**, use left/right to scale the flight HUD from 80% to 115% in 5% steps. Use up/down and the confirm button to switch **Reduce flashes** and **Screen shake** independently. Reduced flashes holds the dance floor and record lights steady, keeps the pilot visible after damage and dims impacts, Sunburst, and the Warden’s rail shot. Screen shake starts on and can be turned off for both hits and the final explosion. Reduce flashes starts off and the HUD starts at 100%. Changes save immediately in `Display.es3`.

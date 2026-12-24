@@ -194,6 +194,11 @@ settings.system	Мова системи
 settings.native	Українська
 settings.keyboard	Клавіатура
 settings.controller	Геймпад
+settings.rumble	Вібрація · {0}
+settings.low	Слабка
+settings.medium	Середня
+settings.high	Сильна
+settings.rumbleFailed	Вібрацію змінено на час сеансу. Не вдалося зберегти.
 settings.audio	Звук
 settings.display	Екран
 settings.flashes	Менше спалахів · {0}

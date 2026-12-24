@@ -194,6 +194,11 @@ settings.system	Systeemtaal
 settings.native	Nederlands
 settings.keyboard	Toetsenbord
 settings.controller	Controller
+settings.rumble	Trilling · {0}
+settings.low	Laag
+settings.medium	Gemiddeld
+settings.high	Hoog
+settings.rumbleFailed	Trilling gewijzigd voor deze sessie. Opslaan mislukt.
 settings.audio	Geluid
 settings.display	Beeld
 settings.flashes	Minder flitsen    ·    {0}

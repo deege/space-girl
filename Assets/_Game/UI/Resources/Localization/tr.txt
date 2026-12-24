@@ -194,6 +194,11 @@ settings.system	Sistem dili
 settings.native	Türkçe
 settings.keyboard	Klavye
 settings.controller	Oyun kumandası
+settings.rumble	Titreşim · {0}
+settings.low	Düşük
+settings.medium	Orta
+settings.high	Yüksek
+settings.rumbleFailed	Titreşim bu oturum için değiştirildi. Kaydedilemedi.
 settings.audio	Ses
 settings.display	Görüntü
 settings.flashes	Parlamaları azalt    ·    {0}

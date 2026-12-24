@@ -194,6 +194,11 @@ settings.system	Järjestelmän kieli
 settings.native	Suomi
 settings.keyboard	Näppäimistö
 settings.controller	Ohjain
+settings.rumble	Värinä · {0}
+settings.low	Heikko
+settings.medium	Keskitaso
+settings.high	Voimakas
+settings.rumbleFailed	Värinä muutettu tämän istunnon ajaksi. Tallennus epäonnistui.
 settings.audio	Ääni
 settings.display	Näyttö
 settings.flashes	Vähennä välähdyksiä    ·    {0}

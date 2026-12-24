@@ -194,6 +194,11 @@ settings.system	Systemets sprog
 settings.native	Dansk
 settings.keyboard	Tastatur
 settings.controller	Controller
+settings.rumble	Vibration · {0}
+settings.low	Lav
+settings.medium	Mellem
+settings.high	Høj
+settings.rumbleFailed	Vibration ændret for denne session. Kunne ikke gemme.
 settings.audio	Lyd
 settings.display	Skærm
 settings.flashes	Færre lysglimt    ·    {0}

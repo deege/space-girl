@@ -189,6 +189,11 @@ settings.system	Bahasa sistem
 settings.native	Bahasa Melayu
 settings.keyboard	Papan kekunci
 settings.controller	Alat kawalan
+settings.rumble	Getaran · {0}
+settings.low	Rendah
+settings.medium	Sederhana
+settings.high	Tinggi
+settings.rumbleFailed	Getaran diubah untuk sesi ini. Gagal menyimpan.
 settings.audio	Audio
 settings.display	Paparan
 settings.flashes	Kurangkan kilatan  •  {0}

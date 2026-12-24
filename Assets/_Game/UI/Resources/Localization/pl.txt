@@ -194,6 +194,11 @@ settings.system	Język systemu
 settings.native	Polski
 settings.keyboard	Klawiatura
 settings.controller	Kontroler
+settings.rumble	Wibracje · {0}
+settings.low	Słabe
+settings.medium	Średnie
+settings.high	Silne
+settings.rumbleFailed	Zmieniono wibracje na czas tej sesji. Nie udało się zapisać.
 settings.audio	Dźwięk
 settings.display	Ekran
 settings.flashes	Ogranicz błyski   ·   {0}

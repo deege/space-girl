@@ -194,6 +194,11 @@ settings.system	Limba sistemului
 settings.native	Română
 settings.keyboard	Tastatură
 settings.controller	Controler
+settings.rumble	Vibrații · {0}
+settings.low	Slabe
+settings.medium	Medii
+settings.high	Puternice
+settings.rumbleFailed	Vibrații schimbate pentru această sesiune. Salvarea a eșuat.
 settings.audio	Sunet
 settings.display	Afișaj
 settings.flashes	Mai puține sclipiri · {0}

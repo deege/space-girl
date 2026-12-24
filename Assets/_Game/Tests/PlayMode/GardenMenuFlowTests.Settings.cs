@@ -216,6 +216,31 @@ namespace SpaceGirl.Tests
             Assert.That((Vector2)world.localPosition, Is.EqualTo(Vector2.zero));
         }
 
+        /// <summary>Older control profiles default to High. Off survives binding resets and a fresh Boot.</summary>
+        [UnityTest]
+        public IEnumerator ControllerRumblePersistsAcrossBoot()
+        {
+            var store = new EasySaveBindingStore(profile);
+            yield return Choose("Settings");
+            yield return Choose("Controller", true);
+            yield return Choose("Controller rumble", true);
+            foreach (string level in new[] { "Off", "Low", "Medium", "High" })
+            {
+                Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text,
+                    Does.EndWith(level));
+                yield return Tap(true, Key.None, GamepadButton.South);
+            }
+            yield return Choose("Restore defaults");
+            yield return Choose("Restore defaults");
+            Assert.That(store.LoadRumble(3), Is.Zero);
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            yield return Choose("Settings");
+            yield return Choose("Controller");
+            yield return Choose("Controller rumble");
+            Assert.That(store.LoadRumble(3), Is.EqualTo(1));
+        }
+
         /// <summary>Rebinds both devices, reopens Boot from disk and pauses flight with each new binding.</summary>
         [UnityTest]
         public IEnumerator SettingsPersistBothDevicesAcrossBoot()

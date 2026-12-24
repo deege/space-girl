@@ -189,6 +189,11 @@ settings.system	Bahasa sistem
 settings.native	Bahasa Indonesia
 settings.keyboard	Keyboard
 settings.controller	Kontroler
+settings.rumble	Getaran · {0}
+settings.low	Rendah
+settings.medium	Sedang
+settings.high	Tinggi
+settings.rumbleFailed	Getaran diubah untuk sesi ini. Gagal menyimpan.
 settings.audio	Audio
 settings.display	Tampilan
 settings.flashes	Kurangi kilatan  •  {0}

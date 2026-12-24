@@ -194,6 +194,11 @@ settings.system	Системен език
 settings.native	Български
 settings.keyboard	Клавиатура
 settings.controller	Геймпад
+settings.rumble	Вибрация · {0}
+settings.low	Слаба
+settings.medium	Средна
+settings.high	Силна
+settings.rumbleFailed	Вибрацията е променена за тази сесия. Неуспешно записване.
 settings.audio	Звук
 settings.display	Екран
 settings.flashes	По-малко проблясъци · {0}

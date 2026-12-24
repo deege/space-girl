@@ -194,6 +194,11 @@ settings.system	Idioma do sistema
 settings.native	Português (Brasil)
 settings.keyboard	Teclado
 settings.controller	Controle
+settings.rumble	Vibração · {0}
+settings.low	Baixa
+settings.medium	Média
+settings.high	Alta
+settings.rumbleFailed	Vibração alterada nesta sessão. Não foi possível salvar.
 settings.audio	Áudio
 settings.display	Tela
 settings.flashes	Reduzir clarões   ·   {0}

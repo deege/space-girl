@@ -224,6 +224,19 @@ namespace SpaceGirl
             if (!movement)
             {
                 options.Add((text["settings.movement"], () => BindingPage(pad, true, leave)));
+                if (pad)
+                {
+                    int rumbleIndex = options.Count;
+                    string level = controls.RumbleLevel switch
+                    {
+                        0 => "settings.off", 1 => "settings.low", 2 => "settings.medium", _ => "settings.high"
+                    };
+                    options.Add((text.Format("settings.rumble", text[level]), () =>
+                    {
+                        string status = controls.CycleRumble() ? text["source.controls.saved"] : text["settings.rumbleFailed"];
+                        BindingPage(true, false, leave, status, rumbleIndex);
+                    }));
+                }
                 int resetIndex = options.Count;
                 options.Add((text["settings.restore"], () => ConfirmReset(pad, status => BindingPage(pad, false, leave, status, resetIndex))));
             }

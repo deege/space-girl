@@ -194,6 +194,11 @@ settings.system	Podle systému
 settings.native	Čeština
 settings.keyboard	Klávesnice
 settings.controller	Ovladač
+settings.rumble	Vibrace · {0}
+settings.low	Slabé
+settings.medium	Střední
+settings.high	Silné
+settings.rumbleFailed	Vibrace změněny pro tuto relaci. Uložení se nezdařilo.
 settings.audio	Zvuk
 settings.display	Obraz
 settings.flashes	Méně záblesků · {0}

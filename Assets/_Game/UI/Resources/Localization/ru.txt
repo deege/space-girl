@@ -194,6 +194,11 @@ settings.system	Язык системы
 settings.native	Русский
 settings.keyboard	Клавиатура
 settings.controller	Геймпад
+settings.rumble	Вибрация · {0}
+settings.low	Слабая
+settings.medium	Средняя
+settings.high	Сильная
+settings.rumbleFailed	Вибрация изменена на время сеанса. Не удалось сохранить.
 settings.audio	Звук
 settings.display	Экран
 settings.flashes	Меньше вспышек · {0}

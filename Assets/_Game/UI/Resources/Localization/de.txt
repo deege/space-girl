@@ -194,6 +194,11 @@ settings.system	Systemsprache
 settings.native	Deutsch
 settings.keyboard	Tastatur
 settings.controller	Controller
+settings.rumble	Vibration · {0}
+settings.low	Schwach
+settings.medium	Mittel
+settings.high	Stark
+settings.rumbleFailed	Vibration nur für diese Sitzung geändert. Speichern fehlgeschlagen.
 settings.audio	Ton
 settings.display	Anzeige
 settings.flashes	Weniger Blitze    ·    {0}

@@ -189,6 +189,11 @@ settings.system	Ngôn ngữ hệ thống
 settings.native	Tiếng Việt
 settings.keyboard	Bàn phím
 settings.controller	Tay cầm
+settings.rumble	Rung · {0}
+settings.low	Nhẹ
+settings.medium	Vừa
+settings.high	Mạnh
+settings.rumbleFailed	Đã đổi độ rung cho phiên này. Không thể lưu.
 settings.audio	Âm thanh
 settings.display	Hiển thị
 settings.flashes	Giảm chớp sáng  •  {0}

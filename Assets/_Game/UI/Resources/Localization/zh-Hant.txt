@@ -189,6 +189,11 @@ settings.system	使用系統語言
 settings.native	繁體中文
 settings.keyboard	鍵盤
 settings.controller	控制器
+settings.rumble	控制器震動 · {0}
+settings.low	弱
+settings.medium	中
+settings.high	強
+settings.rumbleFailed	震動設定僅在本次遊戲生效。無法儲存。
 settings.audio	音訊
 settings.display	顯示
 settings.flashes	減少閃光  •  {0}

@@ -189,6 +189,11 @@ settings.system	ตามระบบ
 settings.native	ไทย
 settings.keyboard	แป้นพิมพ์
 settings.controller	จอยเกม
+settings.rumble	การสั่น · {0}
+settings.low	เบา
+settings.medium	ปานกลาง
+settings.high	แรง
+settings.rumbleFailed	เปลี่ยนการสั่นสำหรับเซสชันนี้แล้ว ไม่สามารถบันทึกได้
 settings.audio	เสียง
 settings.display	ภาพ
 settings.flashes	ลดแสงกะพริบ  •  {0}
