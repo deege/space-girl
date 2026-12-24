@@ -2,6 +2,9 @@
 
 Working name for a horizontal arcade shooter. This checkout is the Unity Universal 2D project. Open it with the editor version in `ProjectSettings/ProjectVersion.txt`.
 
+## Created
+- Created on 2026-11-29 15:36:41 -0700.
+
 ## Supported languages
 
 The game includes [30 interface languages](Docs/Localization.md). Settings → Language switches the interface and number formats immediately. System default follows the system UI language and region. Use `-sg-language fr-CA` to override them for one session. English is the source and fallback.
