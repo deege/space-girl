@@ -25,6 +25,21 @@ namespace SpaceGirl.Tests
         private static GardenStageData FullStage() => AssetDatabase.LoadAssetAtPath<CampaignStage>(
             "Assets/_Game/Levels/MidnightGarden/MidnightGarden.asset").Load();
 
+        /// <summary>A reversal banks past its target, trails the cape and settles even with skipped renders.</summary>
+        [Test]
+        public void BankFollowsThroughWithoutRenderRateDrift()
+        {
+            var bank = new FlightBank();
+            bank.Advance(9, 40);
+            var batched = bank;
+            for (int tick = 0; tick < 8; tick++) bank.Advance(-12, 1);
+            batched.Advance(-12, 8);
+            Assert.That(bank.Pitch, Is.EqualTo(batched.Pitch).And.LessThan(-12));
+            Assert.That(bank.Cape, Is.GreaterThan(bank.Pitch));
+            bank.Advance(-12, 24);
+            Assert.That(bank.Pitch, Is.EqualTo(-12).Within(.03));
+        }
+
         /// <summary>Solos and formations share one solid core, independent of the current pose.</summary>
         [TestCase(GardenPatrol.Enemy, 18)]
         [TestCase(GardenPatrol.Skate, 13)]

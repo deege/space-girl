@@ -97,7 +97,7 @@ namespace SpaceGirl
         }
 
         /// <summary>Advances only with simulation ticks, interpolating over skipped renders.</summary>
-        internal void Render(int tick, Point torso, float bank, int hurt, float alpha, int sinceFire, int sinceGraze, int multiplier)
+        internal void Render(int tick, Point torso, float bank, int hurt, float alpha, int sinceFire, int sinceGraze, int multiplier, float turn)
         {
             if (lastTick == tick && opacity == alpha) return;
             opacity = alpha;
@@ -142,6 +142,7 @@ namespace SpaceGirl
                     Strand(tick, -1, 1.4f, ribbon, .95f);
                     Strand(tick, 1, 1.4f, accent, .95f);
                 }
+                if (turn > .15f) Strand(tick, 0, 2 + 4 * turn, Color.white, .7f * turn);
                 if (multiplier >= 2) Strand(tick, 0, 6, glow, .45f);
                 if (multiplier >= 3) Strand(tick, side == 0 ? -2 : 2, 2, Ink(255, 209, 53), .9f);
                 if (sinceGraze < 12) Strand(tick, 0, 3, Ink(255, 218, 96), .8f * (1 - sinceGraze / 12f));
