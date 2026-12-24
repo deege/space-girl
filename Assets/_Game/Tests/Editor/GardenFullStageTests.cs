@@ -65,6 +65,14 @@ namespace SpaceGirl.Tests
             }
         }
 
+        /// <summary>Damage shows at each quarter boundary, even for bosses with different phase schedules.</summary>
+        [Test]
+        public void BossWearFollowsHealthQuarters()
+        {
+            var health = new[] { 1f, .76f, .75f, .51f, .50f, .26f, .25f, .01f };
+            Assert.That(health.Select(GardenField.DamageTier), Is.EqualTo(new[] { 0, 0, 1, 1, 2, 2, 3, 3 }));
+        }
+
         /// <summary>Checks that an undefeated boss stays in range after its wave lifetime and clears only on a kill.</summary>
         [TestCase(0)]
         [TestCase(900)]

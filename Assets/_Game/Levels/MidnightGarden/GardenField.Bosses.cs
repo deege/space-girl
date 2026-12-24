@@ -384,6 +384,48 @@ namespace SpaceGirl
             }
         }
 
+        /// <summary>Reveal permanent damage at each quarter lost, independent of the act's attack phases.</summary>
+        internal static int DamageTier(float health) => health <= .25f ? 3 : health <= .5f ? 2 : health <= .75f ? 1 : 0;
+
+        /// <summary>Keep the fractures on the portrait rim, below live hazards and away from the face.</summary>
+        private void DrawWear(IFlowerView boss, Point center, float angle)
+        {
+            int tier = DamageTier(boss.HealthFraction);
+            float radius = boss.Radius;
+            for (int i = 0; i < tier; i++)
+            {
+                float turn = angle + 128 + 113 * i;
+                var outward = BlastDirection(turn);
+                var across = new Point(-outward.Y, outward.X);
+                var rim = center + outward * (.96f * radius);
+                var bend = rim - (.19f * outward + .09f * across) * radius;
+                var split = bend + across * (.12f * radius);
+                Fracture(rim, bend, 5);
+                Fracture(bend, split, 4);
+                Fracture(split, split - (.16f * outward + .05f * across) * radius, 3);
+                int age = (boss.Age + i * 19) % 78;
+                if (age >= 16) continue;
+                float t = age / 16f;
+                var point = rim + outward * (t * 38) + across * (8 * Mathf.Sin(t * Mathf.PI));
+                Layer(Fx.Crackle, point, 38, 38, turn + t * 45, (1 - t) * (reduceFlashes ? .22f : .85f), 13);
+                if (boss.Solar) Layer(Fx.Petal, point, 42, 42, turn + t * 150, 1 - t, 13);
+            }
+        }
+
+        /// <summary>Outline each tapered break in dark ink with a thin hot seam.</summary>
+        private void Fracture(Point a, Point b, int width)
+        {
+            var line = b - a;
+            int span = Mathf.CeilToInt(line.Length()) + 2;
+            float angle = Mathf.Atan2(-line.Y, line.X) * Mathf.Rad2Deg;
+            Layer(square, (a + b) / 2, span, width + 2, angle, new Color32(55, 13, 59, 235), 12);
+            Layer(square, (a + b) / 2, span, width - 2, angle, new Color32(255, 177, 65, 225), 13);
+        }
+
+        /// <summary>Increase the portrait's shudder without shifting any attack origin.</summary>
+        private float Shudder(IFlowerView boss) => reduceFlashes ? 0 :
+            DamageTier(boss.HealthFraction) * .65f * Mathf.Sin(boss.Age * .56f) * Mathf.Sin(boss.Age * .09f);
+
         /// <summary>Compose independently moving layers. Only the combat clock controls hazardous motion.</summary>
         private void DrawBoss(IFlowerView actor)
         {
@@ -400,9 +442,14 @@ namespace SpaceGirl
             {
                 int span = Mathf.RoundToInt(size);
                 var point = center + new Point(x, y);
+                bool portrait = cell == 0 || act.Support;
+                if (portrait) angle += Shudder(actor);
                 Layer(bossParts[cell], point, span, span, angle, tint, layer);
-                if (cell == 0 || act.Support)
+                if (portrait)
+                {
                     DrawLook(actor, act.Support, point, span, angle, tint, layer + 1);
+                    DrawWear(actor, point, angle);
+                }
             }
 
             if (act.Support)
@@ -418,7 +465,9 @@ namespace SpaceGirl
             else if (actor.Enemy == "BaronBellows")
             {
                 var (face, amount) = BaronExpression(actor);
-                BaronPortrait(center, Mathf.RoundToInt(635 * pulse), wave * 2, tint, face, amount);
+                float tilt = wave * 2 + Shudder(actor);
+                BaronPortrait(center, Mathf.RoundToInt(635 * pulse), tilt, tint, face, amount);
+                DrawWear(actor, center, tilt);
             }
             else if (actor.Enemy == "SolarEmpress")
             {

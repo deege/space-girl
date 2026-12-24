@@ -538,6 +538,8 @@ namespace SpaceGirl
                         Layer(bossParts[1], flower.Position, 235, 235, -run.Tick, Color.white, 9);
                     }
                     if (flower.Solar) DrawSolarBloom(mark, flower, run.Tick, tell);
+                    else mark.transform.localRotation = Quaternion.Euler(0, 0, Shudder(flower));
+                    DrawWear(flower, flower.Position, mark.transform.localEulerAngles.z);
                     mark.color = flower.InSecondPhase && !broken ? new Color32(255, 210, 168, 255) : Color.white;
                     DrawLook(flower, true, flower.Position, Mathf.RoundToInt(diameter * scale),
                         mark.transform.localEulerAngles.z, mark.color, 11);
@@ -928,7 +930,7 @@ namespace SpaceGirl
         /// <summary>Spins the outer rays independently and marks the next safe lane before the wave launches.</summary>
         private void DrawSolarBloom(SpriteRenderer face, IFlowerView bloom, int tick, float charge)
         {
-            face.transform.localRotation = Quaternion.Euler(0, 0, (bloom.InSecondPhase ? 8 : 4) * Mathf.Sin(tick * .05f));
+            face.transform.localRotation = Quaternion.Euler(0, 0, (bloom.InSecondPhase ? 8 : 4) * Mathf.Sin(tick * .05f) + Shudder(bloom));
             if (theme.solarCorona)
             {
                 var rays = Actor("solar-rays", "Solar corona", theme.solarCorona, 512, 512, 9, Color.white);
@@ -936,6 +938,15 @@ namespace SpaceGirl
                 rays.transform.localRotation = Quaternion.Euler(0, 0, tick * (bloom.InSecondPhase ? -.6f : .35f));
                 int span = bloom.Radius < 120 ? 256 : bloom.InSecondPhase ? 540 : 510;
                 Size(rays, span, span, 1 + .045f * charge);
+                // The outer petals fall away in groups of three, leaving gaps between the original rays.
+                int lost = DamageTier(bloom.HealthFraction) * 3;
+                float rotation = rays.transform.localEulerAngles.z;
+                for (int i = lost; i < 12; i++)
+                {
+                    float angle = rotation + 150 * i;
+                    var point = bloom.Position + BlastDirection(angle) * (span * .42f);
+                    Layer(Fx.Petal, point, span / 6, span / 7, angle - 15, .95f, 9);
+                }
             }
             if (theme.solarGate && bloom.SolarGap is int gap && bloom.TicksUntilVolley <= bloom.WarningTicks + 12)
             {
