@@ -340,6 +340,8 @@ namespace SpaceGirl
             bursts.Clear();
             fragments.Clear();
             heldKills.Clear();
+            companions.Clear();
+            cheerStart = -100;
             hurtTick = -100;
             railEnd = 0;
             foreach (var layer in layers) layer.enabled = false;
@@ -852,11 +854,13 @@ namespace SpaceGirl
         {
             if (hit.Boss)
             {
+                cheerStart = tick + Detonation;
                 StartFinale(hit, tick);
                 return;
             }
             if (hit.MidBoss)
             {
+                cheerStart = tick + 9;
                 ShatterMidBoss(hit, tick);
                 return;
             }
@@ -1018,6 +1022,7 @@ namespace SpaceGirl
         {
             worldLayers = usedLayers;
             if (finaleStart >= 0) DrawFinale(tick - finaleStart);
+            AnimateKittens(tick);
             if (!railBand.enabled && tick < railEnd + 8 && tick >= railEnd && railEnd > 0)
                 Layer(Fx.Decay, railTrail.center, railTrail.width, 13, railTrail.angle, (railEnd + 8 - tick) / 10f);
             for (int i = bursts.Count - 1; i >= 0; i--)

@@ -128,6 +128,8 @@ namespace SpaceGirl
         private readonly Sprite square;
         private readonly Sprite[,] kittenFrames = new Sprite[3, 9];
         private readonly List<object> kittenSlots = new();
+        private readonly List<(SpriteRenderer mark, Point origin, int fired)> companions = new(3);
+        private int cheerStart = -100;
         private readonly FlightCape flightCape;
         private readonly IllustratedPilot illustrated;
         private readonly GardenFlightRig flightRig;
@@ -197,6 +199,31 @@ namespace SpaceGirl
         {
             int pose = (tick / (GardenTuning.Hz / 12) + index * 11) % 32;
             return kittenFrames[index % kittenFrames.GetLength(0), pose == 27 ? 8 : pose % 8];
+        }
+
+        /// <summary>Rock back on a volley, then take turns somersaulting after the boss falls.</summary>
+        private void AnimateKittens(int tick)
+        {
+            for (int index = 0; index < companions.Count; index++)
+            {
+                var (mark, point, fired) = companions[index];
+                float side = index == 1 ? -1 : 1;
+                float recoil = Mathf.Clamp01((tick - fired) / 14f);
+                float tilt = 37 * Mathf.Sin(recoil * Mathf.PI * 2) * (1 - recoil);
+                int age = tick - cheerStart - 6 * index;
+                if (age is >= 0 and < 36)
+                {
+                    float t = age / 36f;
+                    float hop = 4 * t * (1 - t);
+                    point.Y += (point.Y < 72 ? 1 : -1) * 38 * hop;
+                    tilt = reduceFlashes ? 24 * hop : 360 * Mathf.SmoothStep(0, 1, t);
+                    if (!reduceFlashes)
+                        Layer(Fx.Twinkle, point + new Point(22, -21), 32, 32, age * 5, hop, 20);
+                }
+                mark.sprite = KittenFrame(index, tick);
+                mark.transform.localPosition = At(point.X, point.Y);
+                mark.transform.localRotation = Quaternion.Euler(0, 0, side * tilt);
+            }
         }
 
         /// <inheritdoc/>
@@ -603,14 +630,14 @@ namespace SpaceGirl
                     new Color32(246, 213, 163, 255));
                 mark.transform.localPosition = At(rescue.Position.X, rescue.Position.Y);
             }
+            companions.Clear();
             for (int index = 0; index < run.Kittens; index++)
             {
                 var position = run.KittenPosition(index);
                 if (index == kittenSlots.Count) kittenSlots.Add(new object());
                 var frame = KittenFrame(index, run.Tick);
                 var mark = Actor(kittenSlots[index], "Rescued kitten", frame, 64, 48, 19, Color.white);
-                mark.sprite = frame;
-                mark.transform.localPosition = At(position.X, position.Y);
+                companions.Add((mark, position, index < run.KittenVolley.count ? run.KittenVolley.tick : -100));
             }
             foreach (var shot in run.Shots)
             {

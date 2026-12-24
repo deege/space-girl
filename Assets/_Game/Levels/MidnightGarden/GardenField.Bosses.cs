@@ -370,7 +370,7 @@ namespace SpaceGirl
         /// <inheritdoc/>
         public IEnumerator FinishBoss(int tick)
         {
-            // Leave the final scenery and actors in place. Only the pooled effects continue to animate.
+            // Leave the final scenery and actors in place. Keep the fireworks and kitten celebration moving.
             float elapsed = 0;
             int frame = tick;
             while (finaleStart >= 0 || frame < midBossBlastEnd)

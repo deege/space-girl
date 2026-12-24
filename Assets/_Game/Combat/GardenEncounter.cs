@@ -135,6 +135,7 @@ namespace SpaceGirl
         public PrismKind? ChargeKind { get; private set; }
         public int Charges { get; private set; }
         public int Kittens { get; private set; }
+        public (int tick, int count) KittenVolley { get; private set; }
         public int BossHealth => Boss?.Health ?? 0;
         public int BossMaxHealth => Boss?.MaxHealth ?? 0;
 
@@ -310,6 +311,7 @@ namespace SpaceGirl
             if (command.Bomb && Tick >= nextBomb) DropBomb(muzzle);
             if (command.Fire && Kittens > 0 && Tick >= nextKittenFire)
             {
+                KittenVolley = (Tick + 1, Kittens);
                 nextKittenFire = Tick + (stage.kittenFireCadence > 0 ? stage.kittenFireCadence : 30);
                 for (int index = 0; index < Kittens; index++)
                 {

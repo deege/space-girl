@@ -638,6 +638,7 @@ namespace SpaceGirl.Tests
                     -Vector2.UnitX, fire: true)));
                 foreach (var shot in run.Shots.Where(s => s.Kind == ShotKind.KittenBolt && seen.Add(s)))
                 {
+                    Assert.That(run.World.KittenVolley, Is.EqualTo((run.Tick, 1)));
                     var origin = shot.Position - shot.Velocity / GardenTuning.Hz;
                     Assert.That(Vector2.Distance(origin, run.KittenPosition(0)), Is.LessThan(.01f));
                     origins.Add(origin);

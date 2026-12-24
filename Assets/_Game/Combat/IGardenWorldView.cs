@@ -32,6 +32,8 @@ namespace SpaceGirl
         IReadOnlyList<PowerTrace> Powers { get; }
         int Power { get; }
         int Kittens { get; }
+        /// <summary>First displayed tick and participating companions of the most recent support volley.</summary>
+        (int tick, int count) KittenVolley { get; }
         Vector2? Prism { get; }
         PrismKind PrismColor { get; }
         Vector2 PulseOrigin { get; }
