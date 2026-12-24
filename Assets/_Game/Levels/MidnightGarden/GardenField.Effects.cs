@@ -935,8 +935,15 @@ namespace SpaceGirl
                 case Cue.PrismCycle:
                     Burst(Fx.Twinkle, point, tick, 8, 64);
                     break;
-                case Cue.Extend:
                 case Cue.Graze:
+                    illustrated.Graze(tick);
+                    if (hit.Impulse != Point.Zero && fragments.Count < FragmentLimit)
+                    {
+                        float angle = Mathf.Atan2(-hit.Impulse.Y, hit.Impulse.X) * Mathf.Rad2Deg;
+                        fragments.Add((Fx.CometFlare, point, hit.Impulse * 48, tick, 9, 44, angle, 0));
+                    }
+                    goto case Cue.Extend;
+                case Cue.Extend:
                     Burst(Fx.Twinkle, point - new Point(14, 20), tick, 11, 42);
                     Scatter(Fx.Gold, point, tick, 4, 55);
                     break;

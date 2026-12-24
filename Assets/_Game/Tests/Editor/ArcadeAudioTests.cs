@@ -33,7 +33,7 @@ namespace SpaceGirl.Tests
             names.Add(GardenAudio.Stem(new GardenEvent(Cue.Record, default, null), default, true));
             names.Add(GardenAudio.Stem(new GardenEvent(Cue.Burst, default, null, boss: true), default));
             Assert.That(names.Count, Is.EqualTo(47));
-            names.UnionWith(new[] { "ClawClick", "PowerDown" });
+            names.UnionWith(new[] { "ClawClick", "PowerDown", "Flyby" });
             var library = AssetDatabase.LoadAssetAtPath<SoundLibrary>(SoundLibraryEditor.LibraryPath);
             Assert.That(library.menu.Clip, Is.Not.Null);
             Assert.That(library.effects.Select(entry => entry.original.name), Is.EquivalentTo(names));

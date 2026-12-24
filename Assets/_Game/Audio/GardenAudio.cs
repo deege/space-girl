@@ -56,7 +56,9 @@ namespace SpaceGirl
 
     internal sealed class GardenAudio : IGardenAudio
     {
-        private readonly AudioSource music, effects;
+        private readonly AudioSource music, effects, graze, flyby;
+        private double lastGraze = -1;
+        private float sweep, flybyGain;
         private readonly AudioSource[] repeated = new AudioSource[4];
         private readonly System.Random shotRandom = new();
         private int shotStep = -1;
@@ -95,6 +97,8 @@ namespace SpaceGirl
             }
             music = host.AddComponent<AudioSource>();
             effects = host.AddComponent<AudioSource>();
+            graze = host.AddComponent<AudioSource>();
+            flyby = host.AddComponent<AudioSource>();
             ApplyGains();
         }
 
@@ -163,6 +167,7 @@ namespace SpaceGirl
         /// <inheritdoc/>
         public void UpdateMusic()
         {
+            if (flyby.isPlaying) flyby.panStereo = sweep * Mathf.Clamp(flyby.time * 6 - 1, -1, 1);
             UpdatePreview();
             if (playlist.Length < 2 || music.isPlaying || AudioListener.pause ||
                 music.clip.loadState == AudioDataLoadState.Loading) return;
@@ -195,6 +200,12 @@ namespace SpaceGirl
         /// <inheritdoc/>
         public void Mix(bool inFlight)
         {
+            if (!inFlight)
+            {
+                graze.Stop();
+                flyby.Stop();
+                lastGraze = -1;
+            }
             musicMix = inFlight ? .43f : .24f;
             ApplyGains();
         }
@@ -225,7 +236,8 @@ namespace SpaceGirl
             float gain = musicMix * master * (Levels.music / 100f);
             music.volume = gain * playlistGain * (1 - previewMix);
             if (preview) preview.volume = gain * previewGain * previewMix;
-            effects.volume = master * (Levels.effects / 100f);
+            graze.volume = effects.volume = master * (Levels.effects / 100f);
+            flyby.volume = effects.volume * flybyGain;
             foreach (var source in repeated)
                 if (source) source.volume = effects.volume;
         }
@@ -253,6 +265,24 @@ namespace SpaceGirl
         {
             string stem = Stem(hit, artist, album);
             if (stem == null || !arcade.TryGetValue(stem, out var entry) || entry.Gain == 0) return;
+            if (hit.Cue == Cue.Graze)
+            {
+                double now = Time.unscaledTimeAsDouble;
+                if (now - lastGraze < .05) return;
+                graze.pitch = now - lastGraze < .65 ? Mathf.Min(1.3f, graze.pitch + .06f) : 1;
+                lastGraze = now;
+                graze.PlayOneShot(entry.Clip, entry.Gain * .65f);
+                if (hit.Impulse != default && !flyby.isPlaying && arcade.TryGetValue("Flyby", out var air))
+                {
+                    sweep = hit.Impulse.X * .65f;
+                    flyby.panStereo = -sweep;
+                    flyby.clip = air.Clip;
+                    flybyGain = air.Gain;
+                    flyby.volume = effects.volume * flybyGain;
+                    flyby.Play();
+                }
+                return;
+            }
             if (hit.Cue == Cue.Fire || hit.Cue == Cue.Impact || hit.Cue == Cue.Terrain ||
                 hit.Cue == Cue.Land || hit.Cue == Cue.Burst && !hit.Boss && !hit.MidBoss)
             {

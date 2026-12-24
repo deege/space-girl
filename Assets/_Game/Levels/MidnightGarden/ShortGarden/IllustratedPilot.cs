@@ -10,7 +10,7 @@ namespace SpaceGirl
         private readonly SpriteRenderer body, arm, cape;
         private readonly FlightMagic magic;
         private Point previous;
-        private int lastTick, row, fired;
+        private int lastTick, row, fired, grazed;
         private float pitch;
         internal FlightCels Album { get; private set; }
 
@@ -43,8 +43,11 @@ namespace SpaceGirl
             magic.Reset(album);
             pitch = 0;
             lastTick = -1;
-            fired = -100;
+            fired = grazed = -100;
         }
+
+        /// <summary>Brightens the wake only after a safe exit.</summary>
+        internal void Graze(int tick) => grazed = tick;
 
         /// <summary>Starts the firing gesture on a confirmed shot.</summary>
         internal void Fire(int tick) => fired = tick;
@@ -70,7 +73,7 @@ namespace SpaceGirl
             cape.sprite = Album.Cape(tick);
             cape.color = body.color = arm.color = tint;
             magic.Render(tick, run.Torso, bank + body.transform.parent.localEulerAngles.z,
-                row == Hit ? sinceHit : -1, tint.a * (reduceFlashes ? .5f : 1), tick - fired);
+                row == Hit ? sinceHit : -1, tint.a * (reduceFlashes ? .5f : 1), tick - fired, tick - grazed);
         }
 
         /// <summary>Releases the trail mesh owned by the field.</summary>

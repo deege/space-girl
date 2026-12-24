@@ -343,6 +343,18 @@ namespace SpaceGirl
     internal struct GrazePass
     {
         private bool entered, spent;
+        private float closest;
+        internal Vector2 Contact, Direction;
+        internal bool Tight => Direction != Vector2.Zero && closest <= 4;
+
+        /// <summary>Keep the nearest point until the projectile safely leaves the graze band.</summary>
+        internal void Track(Vector2 point, Vector2 velocity, float clearance)
+        {
+            if (spent || (entered && clearance >= closest)) return;
+            closest = clearance;
+            Contact = point;
+            Direction = velocity == Vector2.Zero ? default : Vector2.Normalize(velocity);
+        }
 
         /// <summary>Only a clean exit pays. Contact during damage protection also disqualifies that pass.</summary>
         internal bool ExitedSafely(bool close, bool protectedPilot)
@@ -585,7 +597,7 @@ namespace SpaceGirl
         internal readonly PrismKind? MatchedPrism;
         internal readonly int RecordNumber;
         internal readonly string Enemy;
-        internal readonly bool Boss, MidBoss;
+        internal readonly bool Boss, MidBoss, TightGraze;
         internal readonly IFlowerView Defeated;
         internal readonly Vector2 Impulse;
         internal readonly IReadOnlyList<Vector2> Tail;
@@ -594,10 +606,12 @@ namespace SpaceGirl
         internal GardenEvent(Cue cue, Vector2 position, string source, int scoreAwarded = 0,
             string enemy = null, bool boss = false, IReadOnlyList<Vector2> tail = null, int prismLevel = 0,
             bool midBoss = false, int killPoints = 0, bool atCap = false,
-            PrismKind? matchedPrism = null, int recordNumber = 0, IFlowerView defeated = null, Vector2 impulse = default)
+            PrismKind? matchedPrism = null, int recordNumber = 0, IFlowerView defeated = null, Vector2 impulse = default,
+            bool tightGraze = false)
         {
             Defeated = defeated;
             Impulse = impulse;
+            TightGraze = tightGraze;
             MatchedPrism = matchedPrism;
             RecordNumber = recordNumber;
             KillPoints = killPoints;

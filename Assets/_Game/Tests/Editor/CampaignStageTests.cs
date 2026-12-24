@@ -749,6 +749,12 @@ namespace SpaceGirl.Tests
             while (run.Tick < 300)
             {
                 run.Step(idle);
+                if (attack == "lane-shot" && run.Events.Any(e => e.Cue == Cue.Graze))
+                {
+                    var pass = run.Events.Single(e => e.Cue == Cue.Graze);
+                    Assert.That(pass.Position.Y, Is.EqualTo(y));
+                    Assert.That(pass.Impulse.X, Is.Negative);
+                }
                 if (attack == "gate" && run.Tick < 240) Assert.That(run.Score, Is.Zero);
             }
             Assert.That(run.Hearts, Is.EqualTo(hearts));

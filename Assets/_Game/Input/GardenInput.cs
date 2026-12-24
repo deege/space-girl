@@ -118,6 +118,7 @@ namespace SpaceGirl
             if (activePad == null || !gameplay.enabled) return;
             (float bass, float buzz, double seconds) = hit.Cue switch
             {
+                Cue.Graze when hit.TightGraze => (.03f, .13f, .035),
                 Cue.Bomb => (.22f, .08f, .055),
                 Cue.PrismRelease => (.32f, .52f, .12),
                 Cue.Hurt => (.68f, .46f, .16),

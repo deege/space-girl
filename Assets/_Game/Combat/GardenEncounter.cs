@@ -1245,8 +1245,9 @@ namespace SpaceGirl
                 }
                 if (!Overlaps(contact, Torso, radius))
                 {
-                    Graze(ref shot.Graze, Overlaps(contact, Torso, radius + GardenTuning.GrazeWidth),
-                        50, shot.Source);
+                    bool close = Overlaps(contact, Torso, radius + GardenTuning.GrazeWidth);
+                    if (close) shot.Graze.Track(contact, shot.Velocity, Vector2.Distance(contact, Torso) - radius);
+                    Graze(ref shot.Graze, close, 50, shot.Source);
                     return false;
                 }
                 Hurt(shot.Source);
@@ -1428,7 +1429,8 @@ namespace SpaceGirl
             if (bossEntered.HasValue && Tick - bossEntered.Value >= 30 * GardenTuning.Hz) return;
             grazes++;
             award = Award(award, true);
-            events.Add(new GardenEvent(Cue.Graze, Torso, source, award));
+            var point = pass.Direction == Vector2.Zero ? Torso : pass.Contact;
+            events.Add(new GardenEvent(Cue.Graze, point, source, award, impulse: pass.Direction, tightGraze: pass.Tight));
         }
 
         /// <summary>Tests circular contact against an inclusive combined radius in playfield pixels.</summary>

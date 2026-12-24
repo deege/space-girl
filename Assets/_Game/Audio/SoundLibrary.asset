@@ -114,6 +114,10 @@ MonoBehaviour:
     original: {fileID: 8300000, guid: 8e8ca0bbf6c1f470fac0cd3ecc3d17b7, type: 3}
     clip: {fileID: 0}
     level: 54
+  - label: Graze flyby
+    original: {fileID: 8300000, guid: 6317e949982b42758ea5b3af99a310cf, type: 3}
+    clip: {fileID: 0}
+    level: 24
   - label: Vinyl pickup
     original: {fileID: 8300000, guid: 2ea7f07ea09a44d02a02465babcda6da, type: 3}
     clip: {fileID: 8300000, guid: cc705c53c7554d40b160bbffec782c00, type: 3}
