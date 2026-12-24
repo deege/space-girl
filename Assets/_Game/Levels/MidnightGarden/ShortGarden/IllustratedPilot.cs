@@ -73,7 +73,7 @@ namespace SpaceGirl
             cape.sprite = Album.Cape(tick);
             cape.color = body.color = arm.color = tint;
             magic.Render(tick, run.Torso, bank + body.transform.parent.localEulerAngles.z,
-                row == Hit ? sinceHit : -1, tint.a * (reduceFlashes ? .5f : 1), tick - fired, tick - grazed);
+                row == Hit ? sinceHit : -1, tint.a * (reduceFlashes ? .5f : 1), tick - fired, tick - grazed, run.Multiplier);
         }
 
         /// <summary>Releases the trail mesh owned by the field.</summary>

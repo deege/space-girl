@@ -1337,6 +1337,7 @@ namespace SpaceGirl
                 Feats.bossNoHit |= hitsTaken == bossHits;
             }
             defeated++;
+            int rate = Multiplier;
             int killPoints = Award(flower.Wave.midBoss ? 1500 : flower.Boss ? 5000 : flower.Tail.Count > 0 || flower.Machine != null ? 500 : flower.Rooted ? 250 : 100, true);
             int match = prism.HasValue && flower.PrismTarget == prism.Value.ToString() ? Award(500) : 0;
             // Optional machinery rewards must never replace an uncollected courier Prism.
@@ -1353,7 +1354,7 @@ namespace SpaceGirl
             events.Add(new GardenEvent(Cue.Burst, flower.Position, flower.Wave.id, match,
                 enemy: flower.Enemy, boss: flower.Boss && !flower.Wave.midBoss, tail: flower.Tail,
                 midBoss: flower.Wave.midBoss, killPoints: killPoints, matchedPrism: match > 0 ? prism : null,
-                defeated: flower, impulse: impulse == Vector2.Zero ? default : Vector2.Normalize(impulse)));
+                defeated: flower, multiplier: rate, impulse: impulse == Vector2.Zero ? default : Vector2.Normalize(impulse)));
         }
 
         /// <summary>Drifts the current Prism and awards its visible face on contact with the torso.</summary>

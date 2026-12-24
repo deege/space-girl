@@ -8,6 +8,7 @@ namespace SpaceGirl
         [SerializeField, Tooltip("Ultraviolet Chrome ribbons, counter icons and Prism symbols from the 12 × 3 tile sheet.")]
         private Texture2D sunsetVinyl;
         private Image grooveFill;
+        private RawImage grooveDisc;
         private bool showingPrismCycle;
         private Text grazeAward, vinylCount;
         private int grazeUntil, lastRecords = -1;
@@ -89,6 +90,9 @@ namespace SpaceGirl
             topLeft = Tile(top, "Ribbon", 9, 1, .5f, -200, 120, 3);
             topRight = Tile(top, "Ribbon", 9, 1, .5f, 200, 120, 3);
             topRight.transform.localScale = new Vector3(-1, 1, 1);
+            grooveDisc = Tile(topRight.transform, "Groove record", 3, 2, .5f, 0);
+            grooveDisc.rectTransform.sizeDelta = new Vector2(28, 28);
+            grooveDisc.enabled = false;
             grazeAward = BonusLabel(top, "Graze", -343, 111, 17);
             Tile(top, "Records", 3, 2, 1, -271, 38);
             vinylCount = BonusLabel(top, "Album progress", -232, 44, 22);

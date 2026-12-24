@@ -596,9 +596,17 @@ namespace SpaceGirl
             boss.transform.parent.gameObject.SetActive(state.BossMaxHealth > 0);
             if (state.BossMaxHealth > 0)
                 boss.text = $"{(showingMidBoss ? midBossName : finaleName)}   {text.Percent(Mathf.CeilToInt(100f * state.BossHealth / state.BossMaxHealth) / 100d)}";
+            grooveDisc.enabled = state.Multiplier >= 2;
+            if (grooveDisc.enabled)
+            {
+                float angle = displaySettings.Current.reduceFlashes ? 0 : state.World.Tick * -4f;
+                grooveDisc.rectTransform.localRotation = Quaternion.Euler(0, 0, angle);
+            }
             if (lastScore != state.Score || lastGroove != state.Groove)
             {
                 lastGroove = state.Groove;
+                grooveFill.color = state.Multiplier == 2 ? Color.cyan :
+                    state.Multiplier == 3 ? RecordCarousel.Pink : RecordCarousel.Gold;
                 string caption = lastGroove == 0 ? text["hud.score"] : text.Format("hud.groove", state.Multiplier);
                 score.text = $"<size=17><color=#FFD333>{caption}</color></size>  {state.Score.ToString("D6", text.Numbers)}";
                 grooveFill.rectTransform.sizeDelta = new Vector2(198f * lastGroove / GrooveScoring.Maximum, 3);

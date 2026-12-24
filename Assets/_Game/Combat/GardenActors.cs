@@ -595,7 +595,7 @@ namespace SpaceGirl
         internal readonly int ScoreAwarded, PrismLevel, KillPoints;
         internal readonly bool AtCap;
         internal readonly PrismKind? MatchedPrism;
-        internal readonly int RecordNumber;
+        internal readonly int RecordNumber, Multiplier;
         internal readonly string Enemy;
         internal readonly bool Boss, MidBoss, TightGraze;
         internal readonly IFlowerView Defeated;
@@ -607,13 +607,14 @@ namespace SpaceGirl
             string enemy = null, bool boss = false, IReadOnlyList<Vector2> tail = null, int prismLevel = 0,
             bool midBoss = false, int killPoints = 0, bool atCap = false,
             PrismKind? matchedPrism = null, int recordNumber = 0, IFlowerView defeated = null, Vector2 impulse = default,
-            bool tightGraze = false)
+            bool tightGraze = false, int multiplier = 1)
         {
             Defeated = defeated;
             Impulse = impulse;
             TightGraze = tightGraze;
             MatchedPrism = matchedPrism;
             RecordNumber = recordNumber;
+            Multiplier = multiplier;
             KillPoints = killPoints;
             AtCap = atCap;
             Cue = cue;

@@ -97,7 +97,7 @@ namespace SpaceGirl
         }
 
         /// <summary>Advances only with simulation ticks, interpolating over skipped renders.</summary>
-        internal void Render(int tick, Point torso, float bank, int hurt, float alpha, int sinceFire, int sinceGraze)
+        internal void Render(int tick, Point torso, float bank, int hurt, float alpha, int sinceFire, int sinceGraze, int multiplier)
         {
             if (lastTick == tick && opacity == alpha) return;
             opacity = alpha;
@@ -113,6 +113,7 @@ namespace SpaceGirl
             var aura = album.Heroine == Heroine.GlamRock ? Ink(255, 24, 44) : glow;
             Star(rotation * new Vector2(0, 12), 53, aura, .29f, 1);
             Star(rotation * new Vector2(-34, -12), 43, aura, .22f, 1);
+            if (multiplier == 5) DrawGroove(tick, rotation);
             if (sinceFire >= 0 && sinceFire < 7)
             {
                 // Keep the flare on the live muzzle while the body banks behind it.
@@ -141,6 +142,8 @@ namespace SpaceGirl
                     Strand(tick, -1, 1.4f, ribbon, .95f);
                     Strand(tick, 1, 1.4f, accent, .95f);
                 }
+                if (multiplier >= 2) Strand(tick, 0, 6, glow, .45f);
+                if (multiplier >= 3) Strand(tick, side == 0 ? -2 : 2, 2, Ink(255, 209, 53), .9f);
                 if (sinceGraze < 12) Strand(tick, 0, 3, Ink(255, 218, 96), .8f * (1 - sinceGraze / 12f));
                 Sparkles(side, tick);
             }
@@ -153,6 +156,27 @@ namespace SpaceGirl
             mesh.SetTriangles(triangles, 0, false);
             mesh.RecalculateBounds();
             renderer.enabled = true;
+        }
+
+        /// <summary>Keep maximum Groove behind the pilot, clear of the chest marker and incoming shots.</summary>
+        private void DrawGroove(int tick, Quaternion rotation)
+        {
+            var center = (Vector2)(rotation * new Vector2(-36, -4));
+            Star(center, 66, glow, .44f, 1);
+            if (album.Heroine == Heroine.SpaceRacer)
+            {
+                Jet(center, rotation * Vector2.left, 104, 14, accent);
+                return;
+            }
+            for (int i = 0; i < 4; i++)
+            {
+                float phase = tick * .065f + i * Mathf.PI * .5f;
+                var offset = new Vector2(36 * Mathf.Cos(phase), 28 * Mathf.Sin(phase));
+                if (album.Heroine == Heroine.DiscoQueen)
+                    Star(center + offset, 9, Color.HSVToRGB((phase * .16f) % 1, .8f, 1), .89f, .32f);
+                else
+                    Jet(center + offset, new Vector2(-1, .38f * Mathf.Sin(phase * 3)), 32, 4, accent);
+            }
         }
 
         /// <summary>Fans a tapered flame from the moving nozzle, banking with the pilot.</summary>

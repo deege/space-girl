@@ -884,7 +884,12 @@ namespace SpaceGirl
             if (!reduceFlashes) Burst(Fx.Flash, center, tick, 5, 74);
             Burst(Fx.Aftershock, center, tick + 1, 15, 188, -48);
             Burst(debris, center, tick + 3, 19, 155, 113);
-            Scatter(chip, center, tick, 9, 122, hit.Impulse);
+            Scatter(chip, center, tick, hit.Multiplier >= 3 ? 12 : 9, 122, hit.Impulse);
+            if (hit.Multiplier == 5)
+            {
+                var flourish = Artist == Heroine.GlamRock ? Fx.Zap : Artist == Heroine.DiscoQueen ? Fx.Mirror : Fx.RacerTail;
+                Burst(flourish, center, tick + 2, 12, 115);
+            }
             if (hit.Tail != null)
                 foreach (var link in hit.Tail)
                 {
@@ -924,6 +929,9 @@ namespace SpaceGirl
                     break;
                 case Cue.Burst:
                     Shatter(hit, tick);
+                    break;
+                case Cue.GrooveBreak:
+                    Scatter(Fx.Groove, point, tick, 6, 90, -Point.UnitX);
                     break;
                 case Cue.Hurt:
                     hurtTick = tick;

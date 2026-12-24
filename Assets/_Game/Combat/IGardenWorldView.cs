@@ -7,6 +7,7 @@ namespace SpaceGirl
     internal interface IGardenWorldView
     {
         int Tick { get; }
+        int Multiplier { get; }
         PrismBeam Iris { get; }
         bool Pinball { get; }
         IReadOnlyList<PinBall> Balls { get; }
