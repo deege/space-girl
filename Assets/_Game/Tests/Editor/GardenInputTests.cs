@@ -9,6 +9,43 @@ namespace SpaceGirl.Tests
     /// <summary>Exercises the imported gameplay map through synthetic Input System devices.</summary>
     internal sealed class GardenInputTests : InputTestFixture
     {
+        private sealed class PulsePad : Gamepad
+        {
+            internal float Bass;
+
+            /// <inheritdoc/>
+            public override void SetMotorSpeeds(float lowFrequency, float highFrequency) => Bass = lowFrequency;
+
+            /// <inheritdoc/>
+            public override void ResetHaptics() => Bass = 0;
+        }
+
+        /// <summary>Only the pilot's pad pulses. Weaker hits cannot shorten a heavy hit or survive pause.</summary>
+        [Test]
+        public void RumbleFollowsPilotAndExpiresWithoutSimulationTicks()
+        {
+            InputSystem.RegisterLayout<PulsePad>();
+            var pad = InputSystem.AddDevice<PulsePad>();
+            var spare = InputSystem.AddDevice<PulsePad>();
+            using var input = new GardenInput(AssetDatabase.LoadAssetAtPath<InputActionAsset>(
+                "Assets/_Game/Input/GardenControls.inputactions"));
+            input.EnterFlight();
+            Press(pad.buttonSouth);
+            input.Rumble(new GardenEvent(Cue.Hurt, default, null), 1);
+            float strength = pad.Bass;
+            Assert.That(strength, Is.Positive);
+            Assert.That(spare.Bass, Is.Zero);
+            input.Rumble(new GardenEvent(Cue.Bomb, default, null), 1.01);
+            input.UpdateRumble(1.1);
+            Assert.That(pad.Bass, Is.EqualTo(strength));
+            input.UpdateRumble(1.2);
+            Assert.That(pad.Bass, Is.Zero);
+            input.Rumble(new GardenEvent(Cue.Burst, default, null, boss: true), 2);
+            Assert.That(pad.Bass, Is.Positive);
+            input.LeaveFlight();
+            Assert.That(pad.Bass, Is.Zero);
+        }
+
         /// <summary>Checks the installed artwork against every default path and the portable pad controls.</summary>
         [Test]
         public void DeviceGlyphsCoverFlightAndMenus()

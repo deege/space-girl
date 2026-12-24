@@ -626,7 +626,20 @@ namespace SpaceGirl
         /// <summary>Preserve live achievements when a mobile player backgrounds the game.</summary>
         private void OnApplicationPause(bool paused)
         {
+            if (paused) input?.StopRumble();
             if (paused && flying) SaveAttemptAwards();
+        }
+
+        /// <summary>Release the active controller when switching away during a pulse.</summary>
+        private void OnApplicationFocus(bool focused)
+        {
+            if (!focused) input?.StopRumble();
+        }
+
+        /// <summary>Motor timeouts need an active frame loop.</summary>
+        private void OnDisable()
+        {
+            input?.StopRumble();
         }
 
         /// <summary>Preserve live achievements when quitting directly from gameplay.</summary>
@@ -685,7 +698,9 @@ namespace SpaceGirl
         /// <summary>Samples one frame of input and presents the results of each elapsed simulation tick.</summary>
         private void Update()
         {
-            online?.Tick(Time.realtimeSinceStartupAsDouble, !flying);
+            double now = Time.realtimeSinceStartupAsDouble;
+            input.UpdateRumble(now);
+            online?.Tick(now, !flying);
             sound.UpdateMusic();
             if (width != Screen.width || height != Screen.height) Resize();
             if (!flying || finishingBoss || Time.frameCount == enteredFrame) return;
@@ -722,6 +737,7 @@ namespace SpaceGirl
                     if (evt.Cue == Cue.BossEnter && FlightStage.bossMusic)
                         sound.StartPlaylist(FlightStage.bossLevel * .01f, FlightStage.bossMusic);
                     sound.Play(evt, selectedAlbum?.Heroine ?? Heroine.GlamRock, run.World.RecordsCollected == GardenTuning.AlbumSize);
+                    if (pilot == input && Application.isFocused) input.Rumble(evt, now);
                     field.Feedback(evt, run.World.Tick);
                     menu.Feedback(evt, run);
                     if (evt.Cue == Cue.Section) sound.Section(run.World.Section.Id);

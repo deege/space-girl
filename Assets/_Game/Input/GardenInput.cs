@@ -40,6 +40,15 @@ namespace SpaceGirl
 
         /// <summary>Samples frame-level button edges and retains short taps until the next simulation tick.</summary>
         void Sample();
+
+        /// <summary>Routes combat pulses to the pad controlling this flight.</summary>
+        void Rumble(GardenEvent hit, double now);
+
+        /// <summary>Expires motor commands even while the simulation is stopped.</summary>
+        void UpdateRumble(double now);
+
+        /// <summary>Silences both motors on interruption.</summary>
+        void StopRumble();
     }
 
     /// <summary>Buffers short button taps until a simulation tick and gates held menu inputs.</summary>
@@ -52,7 +61,9 @@ namespace SpaceGirl
         public IControlBindings Bindings => bindings;
         private readonly TouchFlight touch;
         private readonly IDisposable presses;
-        private Gamepad activePad;
+        private Gamepad activePad, rumblingPad;
+        private double rumbleEnd;
+        private float rumbleStrength;
         private bool touchPause;
         public bool ControllerLost { get; private set; }
         public bool PausePressed => touchPause || (!blockPause && pause.WasPressedThisFrame());
@@ -96,8 +107,45 @@ namespace SpaceGirl
         {
             if (device != activePad) return;
             if (change is not (InputDeviceChange.Removed or InputDeviceChange.Disconnected or InputDeviceChange.Disabled)) return;
+            StopRumble();
             activePad = null;
             ControllerLost = gameplay.enabled;
+        }
+
+        /// <inheritdoc/>
+        public void Rumble(GardenEvent hit, double now)
+        {
+            if (activePad == null || !gameplay.enabled) return;
+            (float bass, float buzz, double seconds) = hit.Cue switch
+            {
+                Cue.Bomb => (.22f, .08f, .055),
+                Cue.PrismRelease => (.32f, .52f, .12),
+                Cue.Hurt => (.68f, .46f, .16),
+                Cue.Burst when hit.Boss => (.85f, .58f, .32),
+                Cue.Burst when hit.MidBoss => (.56f, .35f, .18),
+                _ => default
+            };
+            if (seconds == 0 || (now < rumbleEnd && bass + buzz < rumbleStrength)) return;
+            if (rumblingPad != activePad) StopRumble();
+            rumblingPad = activePad;
+            rumbleEnd = now + seconds;
+            rumbleStrength = bass + buzz;
+            rumblingPad.SetMotorSpeeds(bass, buzz);
+        }
+
+        /// <inheritdoc/>
+        public void UpdateRumble(double now)
+        {
+            if (rumblingPad != null && (now >= rumbleEnd || rumblingPad != activePad)) StopRumble();
+        }
+
+        /// <inheritdoc/>
+        public void StopRumble()
+        {
+            if (rumblingPad == null) return;
+            rumblingPad.ResetHaptics();
+            rumblingPad = null;
+            rumbleEnd = rumbleStrength = 0;
         }
 
         /// <inheritdoc/>
@@ -115,6 +163,7 @@ namespace SpaceGirl
         /// <inheritdoc/>
         public void LeaveFlight()
         {
+            StopRumble();
             gameplay.Disable();
             ControllerLost = false;
             touch.Reset();
@@ -159,6 +208,7 @@ namespace SpaceGirl
         /// <summary>Releases device observers and the cloned gameplay action map.</summary>
         public void Dispose()
         {
+            StopRumble();
             InputSystem.onDeviceChange -= OnDeviceChange;
             presses.Dispose();
             gameplay.actionTriggered -= TrackFlightInput;
