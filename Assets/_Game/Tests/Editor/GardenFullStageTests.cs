@@ -164,7 +164,11 @@ namespace SpaceGirl.Tests
                 impacts += run.Events.Count(e => e.Cue == Cue.Impact);
             }
             Assert.That(impacts, Is.EqualTo(7));
-            Assert.That(run.Events.Single(e => e.Cue == Cue.Burst).Tail.Count, Is.EqualTo(9));
+            var burst = run.Events.Single(e => e.Cue == Cue.Burst);
+            Assert.That(burst.Tail.Count, Is.EqualTo(9));
+            Assert.That(burst.Impulse, Is.EqualTo(Vector2.UnitX));
+            Assert.That(burst.Defeated.Enemy, Is.EqualTo("RibbonWorm"));
+            Assert.That(run.Flowers, Is.Empty);
             Assert.That(run.Result.Level.EnemiesDefeated, Is.EqualTo(1));
             Assert.That(run.Score, Is.EqualTo(500));
         }

@@ -472,11 +472,16 @@ namespace SpaceGirl
             if (run.Pinball && pinParts[0]) DrawTable(run, musicSeconds, shaft);
             if (run.Passage != null && pressPanels[0]) DrawPressWalls(run);
             if (shaft < 1 && theme.lightingBpm > 0 && discoParts[0]) DrawFoundryLights(run);
-            foreach (var flower in run.Flowers)
+            for (int i = heldKills.Count - 1; i >= 0; i--)
+                if (run.Tick >= heldKills[i].until) heldKills.RemoveAt(i);
+            var live = run.Flowers;
+            for (int i = 0; i < live.Count + heldKills.Count; i++)
             {
-                int remaining = flower.TicksUntilVolley;
+                bool held = i >= live.Count;
+                var flower = held ? heldKills[i - live.Count].pose : live[i];
+                int remaining = held ? int.MaxValue : flower.TicksUntilVolley;
                 float tell = Mathf.Clamp01(1 - (float)remaining / flower.WarningTicks);
-                if (flower.Beam != null) DrawBankShot(flower.Beam, run.Tick);
+                if (!held && flower.Beam != null) DrawBankShot(flower.Beam, run.Tick);
                 if (flower.Boss) DrawBossRelease(flower, tell);
                 if (flower.Act != null && bossParts[0])
                 {
@@ -517,7 +522,7 @@ namespace SpaceGirl
                 var mark = Actor(flower, flower.Enemy, sprite, flower.Rooted ? 93 : 60,
                     flower.Rooted ? 104 : 57, 10, flower.Rooted ? new Color32(250, 135, 98, 255) : new Color32(255, 197, 55, 255));
                 mark.transform.localPosition = At(flower.Position.X, flower.Position.Y);
-                if (flower.RailLaneY.HasValue && flower.RailMuzzle.X > 0) DrawRail(flower, run.Tick);
+                if (!held && flower.RailLaneY.HasValue && flower.RailMuzzle.X > 0) DrawRail(flower, run.Tick);
                 if (flower.Boss)
                 {
                     bool broken = flower.InSecondPhase && theme.bossPhaseTwo;
@@ -545,7 +550,7 @@ namespace SpaceGirl
                     if (theme.driveInParts) DrawDriveInEnemy(mark, flower);
                     DrawCityPatrol(flower, tell);
                 }
-                if (!string.IsNullOrEmpty(flower.PrismTarget))
+                if (!held && !string.IsNullOrEmpty(flower.PrismTarget))
                 {
                     var icon = flower.PrismTarget == nameof(PrismKind.Groundwave) ? art.groundwave : art.starLance;
                     var badge = Actor((flower, "target"), "Prism target", icon, 26, 26, 16, Color.white);

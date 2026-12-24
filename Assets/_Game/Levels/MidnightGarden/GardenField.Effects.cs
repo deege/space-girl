@@ -289,6 +289,7 @@ namespace SpaceGirl
         private readonly Sprite[] groundwaveFrames = new Sprite[24];
         private readonly List<SpriteRenderer> layers = new();
         private readonly List<(Fx ink, Point point, int start, int life, int size, float turn)> bursts = new();
+        private readonly List<(IFlowerView pose, int until)> heldKills = new();
         private const int FragmentLimit = 128;
         private readonly List<(Fx ink, Point origin, Point drift, int start, int life, int size, float angle, float spin)> fragments = new(FragmentLimit);
         private int usedLayers, railEnd;
@@ -338,6 +339,7 @@ namespace SpaceGirl
             baronFace = Expression.Wink;
             bursts.Clear();
             fragments.Clear();
+            heldKills.Clear();
             hurtTick = -100;
             railEnd = 0;
             foreach (var layer in layers) layer.enabled = false;
@@ -769,7 +771,7 @@ namespace SpaceGirl
             bursts.Add((ink, point, tick, life, size, turn));
 
         /// <summary>Fans alternating streaks and tumbling fragments out at uneven speeds without consuming gameplay randomness.</summary>
-        private void Scatter(Fx chip, Point origin, int tick, int count, float radius)
+        private void Scatter(Fx chip, Point origin, int tick, int count, float radius, Point impulse = default)
         {
             float offset = (tick * 17 + origin.X + origin.Y) % 360;
             for (int i = 0; i < count && fragments.Count < FragmentLimit; i++)
@@ -777,6 +779,11 @@ namespace SpaceGirl
                 float angle = offset + i * 360f / count + (i % 3 - 1) * 7;
                 float radians = angle * Mathf.Deg2Rad;
                 var direction = new Point(Mathf.Cos(radians), -Mathf.Sin(radians));
+                if (impulse != Point.Zero)
+                {
+                    direction = direction * .78f + impulse * .68f;
+                    angle = Mathf.Atan2(-direction.Y, direction.X) * Mathf.Rad2Deg;
+                }
                 bool streak = i % 3 == 0;
                 float reach = radius * (.72f + (i * 7 % 5) * .085f);
                 float spin = (i % 2 == 0 ? 1 : -1) * (155 + 47 * (i % 4));
@@ -853,6 +860,11 @@ namespace SpaceGirl
                 ShatterMidBoss(hit, tick);
                 return;
             }
+            if (hit.Defeated != null)
+            {
+                tick += 3;
+                heldKills.Add((hit.Defeated, tick));
+            }
             var (debris, chip) = hit.Enemy switch
             {
                 "PetalPunk" or "VelvetSnaptrap" or "ThornCrown" or "FlarePod" or GardenPatrol.Bell => (Fx.Petals, Fx.Petal),
@@ -872,7 +884,7 @@ namespace SpaceGirl
             if (!reduceFlashes) Burst(Fx.Flash, center, tick, 5, 74);
             Burst(Fx.Aftershock, center, tick + 1, 15, 188, -48);
             Burst(debris, center, tick + 3, 19, 155, 113);
-            Scatter(chip, center, tick, 9, 122);
+            Scatter(chip, center, tick, 9, 122, hit.Impulse);
             if (hit.Tail != null)
                 foreach (var link in hit.Tail)
                 {

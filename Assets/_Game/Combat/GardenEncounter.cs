@@ -1283,7 +1283,8 @@ namespace SpaceGirl
                 }
                 Damage(flower, shot.Damage, landed ? flower.Position : shot.Position,
                     shot.Kind == ShotKind.Lance ? PrismKind.StarLance :
-                    shot.Kind == ShotKind.Groundwave ? PrismKind.Groundwave : null);
+                    shot.Kind == ShotKind.Groundwave ? PrismKind.Groundwave : null,
+                    bomb ? -Vector2.UnitY : shot.Velocity);
                 if (shot.DischargeId != 0 && successfulDischarges.Add(shot.DischargeId))
                 {
                     if (bomb) accuracy.bombHits++;
@@ -1298,7 +1299,8 @@ namespace SpaceGirl
         }
 
         /// <summary>Applies flower damage, emits phase or defeat cues, and grants the score and authored drop.</summary>
-        private void Damage(Flower flower, int damage, Vector2? contact = null, PrismKind? prism = null)
+        private void Damage(Flower flower, int damage, Vector2? contact = null, PrismKind? prism = null,
+            Vector2 impulse = default)
         {
             int phase = BossAct.PhaseAt(flower.Health, flower.MaxHealth);
             int duration = flower.MinFightTicks;
@@ -1349,7 +1351,8 @@ namespace SpaceGirl
             }
             events.Add(new GardenEvent(Cue.Burst, flower.Position, flower.Wave.id, match,
                 enemy: flower.Enemy, boss: flower.Boss && !flower.Wave.midBoss, tail: flower.Tail,
-                midBoss: flower.Wave.midBoss, killPoints: killPoints, matchedPrism: match > 0 ? prism : null));
+                midBoss: flower.Wave.midBoss, killPoints: killPoints, matchedPrism: match > 0 ? prism : null,
+                defeated: flower, impulse: impulse == Vector2.Zero ? default : Vector2.Normalize(impulse)));
         }
 
         /// <summary>Drifts the current Prism and awards its visible face on contact with the torso.</summary>

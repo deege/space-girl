@@ -586,14 +586,18 @@ namespace SpaceGirl
         internal readonly int RecordNumber;
         internal readonly string Enemy;
         internal readonly bool Boss, MidBoss;
+        internal readonly IFlowerView Defeated;
+        internal readonly Vector2 Impulse;
         internal readonly IReadOnlyList<Vector2> Tail;
 
         /// <summary>Records a confirmed cue and its playfield location for presentation and replay.</summary>
         internal GardenEvent(Cue cue, Vector2 position, string source, int scoreAwarded = 0,
             string enemy = null, bool boss = false, IReadOnlyList<Vector2> tail = null, int prismLevel = 0,
             bool midBoss = false, int killPoints = 0, bool atCap = false,
-            PrismKind? matchedPrism = null, int recordNumber = 0)
+            PrismKind? matchedPrism = null, int recordNumber = 0, IFlowerView defeated = null, Vector2 impulse = default)
         {
+            Defeated = defeated;
+            Impulse = impulse;
             MatchedPrism = matchedPrism;
             RecordNumber = recordNumber;
             KillPoints = killPoints;
