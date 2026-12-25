@@ -81,6 +81,7 @@ namespace SpaceGirl
         private float bank;
         private float? timeScaleBeforePause;
         private int width, height, enteredFrame;
+        private Rect safeArea;
 
         /// <summary>Loads the authored routes, wires the scene adapters, and opens the main menu.</summary>
         private void Start()
@@ -425,7 +426,7 @@ namespace SpaceGirl
         {
             runKind = RunKind.Campaign;
             difficulty = entry.Difficulty;
-            if (index > 0 && (ranked || consecutive > 0)) ConsumeRankedEntrance();
+            if (index > 0 && (ranked || consecutive > 0)) ConsumeRankedEntrance(index);
             RememberStage(campaign[index].stageId);
             stageEntry = entry;
             stageIndex = index;
@@ -435,22 +436,19 @@ namespace SpaceGirl
         }
 
         /// <summary>Mark the saved entrance as used before play. The live attempt retains its eligibility.</summary>
-        private void ConsumeRankedEntrance()
+        private void ConsumeRankedEntrance(int index)
         {
             try
             {
-                var saved = SaveStore.Load();
-                if (saved == null || saved.runId != campaignIdentity.Id || (!saved.ranked && saved.consecutive == 0)) return;
-                saved.ranked = false;
-                saved.consecutive = 0;
-                SaveStore.Save(saved);
+                if (SaveStore is ICampaignProgressStore progress &&
+                    progress.TryConsumeEntrance(campaignIdentity.Id, campaign[index].stageId, ranked, consecutive)) return;
             }
             catch (Exception error)
             {
-                ranked = false;
-                consecutive = 0;
                 Debug.LogWarning($"Could not verify ranked entrance: {error.Message}");
             }
+            ranked = false;
+            consecutive = 0;
         }
 
         /// <summary>Restarts at the original loadout and disqualifies even a retry from a clear screen.</summary>
@@ -458,9 +456,9 @@ namespace SpaceGirl
         {
             if (CampaignRun)
             {
+                if (run.Cleared && stageIndex + 1 < campaign.Length) ConsumeRankedEntrance(stageIndex + 1);
                 consecutive = 0;
                 ranked = false;
-                ConsumeRankedEntrance();
             }
             NewRun();
         }
@@ -623,11 +621,14 @@ namespace SpaceGirl
             catch (Exception error) { Debug.LogWarning($"Could not save achievements: {error.Message}"); }
         }
 
-        /// <summary>Preserve live achievements when a mobile player backgrounds the game.</summary>
+        /// <summary>Keep a live pilot paused after an interruption, without interrupting the boss exit sequence.</summary>
         private void OnApplicationPause(bool paused)
         {
-            if (paused) input?.StopRumble();
-            if (paused && flying) SaveAttemptAwards();
+            if (!paused) return;
+            input?.StopRumble();
+            if (!flying) return;
+            if (pilot == input && !finishingBoss && !sceneryTour && !replayRequested) Pause();
+            else SaveAttemptAwards();
         }
 
         /// <summary>Release the active controller when switching away during a pulse.</summary>
@@ -684,15 +685,16 @@ namespace SpaceGirl
 
         /// <summary>Fits the world camera and UI frame to the current window.</summary>
         private void Resize()
-            => Layout(Screen.width, Screen.height);
+            => Layout(Screen.width, Screen.height, Screen.safeArea);
 
         /// <summary>Applies the same layout to the active window and offscreen test surfaces.</summary>
-        internal void Layout(int surfaceWidth, int surfaceHeight)
+        internal void Layout(int surfaceWidth, int surfaceHeight, Rect? safe = null)
         {
             width = Mathf.Max(1, surfaceWidth);
             height = Mathf.Max(1, surfaceHeight);
+            safeArea = safe ?? new Rect(0, 0, width, height);
             field.Layout(width, height);
-            menu.Layout(width, height);
+            menu.Layout(width, height, safeArea);
         }
 
         /// <summary>Samples one frame of input and presents the results of each elapsed simulation tick.</summary>
@@ -702,7 +704,7 @@ namespace SpaceGirl
             input.UpdateRumble(now);
             online?.Tick(now, !flying);
             sound.UpdateMusic();
-            if (width != Screen.width || height != Screen.height) Resize();
+            if (width != Screen.width || height != Screen.height || safeArea != Screen.safeArea) Resize();
             if (!flying || finishingBoss || Time.frameCount == enteredFrame) return;
             if (playtest == null)
             {

@@ -99,13 +99,13 @@ namespace SpaceGirl.Tests
             yield return Choose("Play");
             yield return Tap(false, Key.Enter, GamepadButton.South);
             var opening = canvas.GetComponentInChildren<CampaignOpening>();
-            var effects = Game.GetComponents<AudioSource>().Single(source => !source.loop);
-            Assert.That(effects.isPlaying, Is.False);
+            var effects = Game.GetComponents<AudioSource>().Where(source => !source.loop);
+            Assert.That(effects.Any(source => source.isPlaying), Is.False);
             while (opening && opening.Elapsed < 2.6f) yield return null;
-            Assert.That(effects.volume, Is.EqualTo(.4f).Within(.001f));
-            Assert.That(effects.isPlaying, Is.True);
+            var motor = effects.Single(source => source.isPlaying);
+            Assert.That(motor.volume, Is.EqualTo(.4f).Within(.001f));
             yield return Tap(true, Key.None, GamepadButton.South);
-            Assert.That(effects.isPlaying, Is.False);
+            Assert.That(motor.isPlaying, Is.False);
             AssertFreshHud();
         }
 

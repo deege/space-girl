@@ -27,6 +27,20 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
+        public bool TryConsumeEntrance(string runId, string stageId, bool ranked, int consecutive)
+        {
+            using var lease = OpenSlot();
+            if (!File.Exists(path) || !ES3.KeyExists(Key, path, settings)) return false;
+            var saved = ES3.Load<RunCheckpoint>(Key, path, settings);
+            if (saved == null || !saved.recordsEligible || saved.runId != runId || saved.stageId != stageId ||
+                saved.ranked != ranked || saved.consecutive != consecutive || (!ranked && consecutive == 0)) return false;
+            saved.ranked = false;
+            saved.consecutive = 0;
+            Publish(saved, ReadLedger());
+            return true;
+        }
+
+        /// <inheritdoc/>
         public void Save(RunCheckpoint checkpoint)
         {
             if (checkpoint == null) throw new ArgumentNullException(nameof(checkpoint));

@@ -160,15 +160,29 @@ namespace SpaceGirl.Tests
             if (!qa) yield return Tap(false, Key.Enter, GamepadButton.South);
             foreach (var track in routes.stages)
             {
+                if (!qa && track == routes.stages[^1])
+                {
+                    yield return SceneManager.UnloadSceneAsync(boot);
+                    yield return LoadBoot();
+                    game = Game.GetComponent<GardenGame>();
+                    Assert.That(FirstChoice.GetComponentInChildren<Text>().text, Is.EqualTo("Continue"));
+                }
                 // Two routes begin firing at tick zero. Take over on the exact frame that opens flight.
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Enter));
                 yield return null;
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState());
                 Assert.That(game.FlightTick, Is.EqualTo(0), track.stageId);
+                if (!qa && track.stageId == "electric-city")
+                {
+                    // Include the tram rescue and the first Spectrum Break through real input bindings.
+                    yield return FlyWithGamepad(game, track, false, stopAt: 1600);
+                    InputSystem.QueueStateEvent(gamepad, new GamepadState());
+                }
                 FinishRoute(game, routes.Open(track.stageId), track.stageId);
                 while (game.FlightTick.HasValue) yield return null;
                 yield return null;
                 Assert.That(Ending != null, Is.EqualTo(!qa && track == routes.stages[^1]), track.stageId);
+                if (!qa) Assert.That(new EasySavePracticeStore(profile).Load(), Does.Contain(track.stageId));
             }
             Assert.That(store.Load(), Is.Null);
             var ledger = store.LoadLedger();

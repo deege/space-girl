@@ -19,6 +19,25 @@ namespace SpaceGirl.Tests
             if (Directory.Exists(directory)) Directory.Delete(directory, true);
         }
 
+        /// <summary>Only the first matching launch can spend a ranked stage entrance and its clear streak.</summary>
+        [Test]
+        public void OnlyMatchingEntranceCanBeConsumedOnce()
+        {
+            var first = new EasySaveRunStore(directory);
+            var second = new EasySaveRunStore(directory);
+            var checkpoint = StageEntry.Starter.Checkpoint("chrome-canyon");
+            string id = checkpoint.runId = Guid.NewGuid().ToString("N");
+            checkpoint.ranked = checkpoint.recordsEligible = true;
+            checkpoint.consecutive = 1;
+            first.Save(checkpoint);
+            Assert.That(second.TryConsumeEntrance(id, "sky-ocean", true, 1), Is.False);
+            Assert.That(second.TryConsumeEntrance(Guid.NewGuid().ToString("N"), "chrome-canyon", true, 1), Is.False);
+            Assert.That(first.TryConsumeEntrance(id, "chrome-canyon", true, 1), Is.True);
+            Assert.That(second.TryConsumeEntrance(id, "chrome-canyon", true, 1), Is.False);
+            Assert.That(second.Load().consecutive, Is.Zero);
+            Assert.That(second.Load().ranked, Is.False);
+        }
+
         /// <summary>Reopens the ES3 file with a new adapter and verifies replacement, loadout and deletion.</summary>
         [Test]
         public void EasySaveReopensCompleteStageEntrance()

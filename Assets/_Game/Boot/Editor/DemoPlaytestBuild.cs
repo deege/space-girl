@@ -141,6 +141,9 @@ namespace SpaceGirl.Editor
                 .Select(group => (path: group.Key, bytes: group.Sum(asset => (long)asset.packedSize)))
                 .OrderByDescending(item => item.bytes).ThenBy(item => item.path, StringComparer.Ordinal).ToArray();
             audit?.Invoke(assets.Select(item => item.path));
+            if ((report.summary.options & BuildOptions.Development) == 0 &&
+                assets.Any(item => DevelopmentRoutes.Contains(item.path)))
+                throw new InvalidOperationException("A development timeline was packed into a distribution player.");
             var files = Directory.EnumerateFiles(player, "*", SearchOption.AllDirectories).ToArray();
             if (audit != null && files.Any(path => path.Replace('\\', '/').Contains("/StreamingAssets/", StringComparison.Ordinal)))
                 throw new InvalidOperationException("A loose StreamingAssets file was copied into the demo.");

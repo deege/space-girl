@@ -147,7 +147,7 @@ namespace SpaceGirl.Tests
             Assert.That(Label("Stat 1").font, Is.EqualTo(Resources.Load<Font>("Type/Barlow-ExtraBold")));
             Assert.That(Label("Stat 7").text, Is.EqualTo("Trefferquote der Bodenbomben"));
             Assert.That(Label("Stat 7").cachedTextGenerator.lineCount, Is.EqualTo(2));
-            Assert.That(Label("Stat 1").cachedTextGenerator.fontSizeUsedForBestFit, Is.GreaterThanOrEqualTo(21));
+            AssertReadable(Label("Stat 1"), 21);
             Assert.That(Label("Loadout 5").text, Is.EqualTo("Platten 0/5"));
             Assert.That(Label("title").cachedTextGenerator.lineCount, Is.EqualTo(1));
             foreach (var button in canvas.GetComponentsInChildren<Button>())
@@ -155,11 +155,40 @@ namespace SpaceGirl.Tests
             for (int i = 1; i <= 7; i++) AssertReadable(Label("Stat " + i));
         }
 
+        /// <summary>Use each complete catalog on the four-action card. Keep Japanese Main Menu together.</summary>
+        [UnityTest]
+        public IEnumerator ResultActionsFitEveryLocale()
+        {
+            var menu = canvas.GetComponentInChildren<GardenMenu>();
+            var stage = new GardenEncounter(new GardenStageData());
+            foreach (string locale in GameText.Supported)
+            {
+                var catalog = new GameText(locale, tag => Resources.Load<TextAsset>("Localization/" + tag).text);
+                menu.SetText(catalog);
+                menu.Results(stage.Result, true, true, "The Great Balloon Race", "The Sky Is an Ocean",
+                    () => { }, null, null, () => { }, null, null, PracticeDifficulty.Normal);
+                yield return null;
+                if (locale is "ja" or "de" or "zh-Hant" or "th") SaveFrame("Results-" + locale);
+                foreach (var button in canvas.GetComponentsInChildren<Button>())
+                {
+                    var label = button.GetComponentInChildren<Text>();
+                    var layout = label.cachedTextGenerator;
+                    string context = locale + " " + label.text;
+                    Assert.That(layout.characterCountVisible, Is.GreaterThanOrEqualTo(label.text.Length), context);
+                    Assert.That(layout.lineCount, Is.InRange(1, 2), context);
+                    if (locale == "ja" && label.text == catalog["menu.main"])
+                        Assert.That(layout.lineCount, Is.EqualTo(1), context);
+                }
+            }
+        }
+
         /// <summary>Check the rendered size and final character, including the second line of a long translation.</summary>
-        private static void AssertReadable(Text label)
+        private static void AssertReadable(Text label, int minimumSize = 18)
         {
             var rendered = label.cachedTextGenerator;
-            Assert.That(rendered.fontSizeUsedForBestFit, Is.GreaterThanOrEqualTo(18), label.text);
+            // TextGenerator reports physical pixels. The layout thresholds are in 1280-wide reference units.
+            int pixels = Mathf.RoundToInt(minimumSize * label.pixelsPerUnit);
+            Assert.That(rendered.fontSizeUsedForBestFit, Is.GreaterThanOrEqualTo(pixels), label.text);
             Assert.That(rendered.lineCount, Is.InRange(1, 2), label.text);
             Assert.That(rendered.characterCountVisible, Is.GreaterThanOrEqualTo(label.text.Length), label.text);
         }

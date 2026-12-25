@@ -58,6 +58,28 @@ namespace SpaceGirl.Tests
             Assert.That(Glyphs(), Does.Contain("keyboard_f"));
         }
 
+        /// <summary>Returning from a phone interruption must not spend a heart before the player is ready.</summary>
+        [UnityTest]
+        public IEnumerator BackgroundingRequiresManualResume()
+        {
+            yield return PadChoose("Play");
+            yield return ConfirmCampaign(true);
+            var game = Game.GetComponent<GardenGame>();
+            var world = game.FlightWorld;
+            int tick = world.Tick;
+            game.SendMessage("OnApplicationPause", true);
+            game.SendMessage("OnApplicationPause", false);
+            yield return null;
+            yield return null;
+            Assert.That(game.FlightWorld, Is.Null);
+            Assert.That(world.Tick, Is.EqualTo(tick));
+            Assert.That(Label("title").text, Is.EqualTo("Paused"));
+            yield return PadChoose("Resume");
+            Assert.That(game.FlightWorld, Is.SameAs(world));
+            Assert.That(world.Tick, Is.GreaterThan(tick));
+            Assert.That(game.Ranked, Is.True);
+        }
+
         /// <summary>Loss freezes the current run until the player resumes with the reconnected pad or keyboard.</summary>
         [UnityTest]
         public IEnumerator ControllerLossPausesUntilManualResume()
@@ -119,7 +141,15 @@ namespace SpaceGirl.Tests
                 AssertFreshHud();
                 var buttons = canvas.GetComponentsInChildren<FlightTouchButton>().ToDictionary(b => b.name, b => b.transform);
                 Assert.That(buttons.Count, Is.EqualTo(5));
+                var layer = (RectTransform)buttons["Move"].parent;
+                menu.Layout(2556, 1179, new Rect(177, 63, 2202, 1116));
+                Assert.That(layer.offsetMin.y, Is.EqualTo(63 * 720f / 1179).Within(.01f));
+                Assert.That(layer.offsetMax.x, Is.Zero.Within(.01f));
+                menu.Layout(2556, 1179, new Rect(0, 0, 2556, 1179));
+                Assert.That(layer.offsetMin, Is.EqualTo(Vector2.zero));
+                menu.Layout(Screen.width, Screen.height, Screen.safeArea);
                 SaveFrame("TouchFlight");
+                SaveFrame("Tablet", 2048, 2732);
                 foreach (var target in buttons.Values)
                 {
                     target.GetComponent<FlightTouchButton>().UsePhoneOpacity();
@@ -133,6 +163,7 @@ namespace SpaceGirl.Tests
                 var fire = buttons["Fire"].GetComponent<RawImage>();
                 Assert.That(fire.color.a, Is.EqualTo(.5f).Within(.01f));
                 SaveFrame("PhoneHeld", 720);
+                SaveFrame("PhoneWide", 1179, 2556, new Rect(177, 63, 2202, 1116));
                 yield return Finger(screen, 4, TouchPhase.Ended, buttons["Fire"]);
                 Assert.That(menu.Touch.Firing, Is.False);
                 Assert.That(fire.color.a, Is.EqualTo(.35f).Within(.01f));
@@ -144,7 +175,17 @@ namespace SpaceGirl.Tests
                 Assert.That(canvas.GetComponentsInChildren<FlightTouchButton>(), Is.Empty);
                 Assert.That(Glyphs(), Does.Contain("touch_tap_hold"));
                 SaveFrame("TouchPause");
+                yield return Finger(screen, 5, TouchPhase.Ended, buttons["Pause"]);
+                yield return Finger(screen, 3, TouchPhase.Ended, buttons["Move"]);
+                yield return Choose("Settings");
+                yield return Choose("Language");
+                yield return Choose("Français");
+                yield return Choose("Retour");
+                yield return Finger(screen, 6, TouchPhase.Began, FirstChoice.transform);
+                yield return Finger(screen, 6, TouchPhase.Ended, FirstChoice.transform);
                 yield return null;
+                Assert.That(canvas.GetComponentsInChildren<FlightTouchButton>().SelectMany(b => b.GetComponentsInChildren<Text>())
+                    .Select(label => label.text), Is.SupersetOf(new[] { "Tirer", "Bombe", "Prisme" }));
             }
             finally { InputSystem.RemoveDevice(screen); }
         }

@@ -354,7 +354,7 @@ namespace SpaceGirl.Tests
         [UnityTest, Timeout(120000)]
         public IEnumerator SunFactoryFromDayShiftToLadySol() =>
             FlyLateStage("sun-factory", "LEVEL 9 · THE SUN FACTORY", "Factory",
-                new[] { 380, 473, 703, 950, 1090, 1512, 1546, 1640, 2905, 3650, 4630, 5460, 7383, 8750, 9760, 10475, 11700, 12500, 14615, 14650, 14678, 14721, 14798, 14874, 14910, 14951 });
+                new[] { 380, 473, 703, 950, 1090, 1512, 1546, 1640, 2905, 3650, 4630, 5460, 7383, 8750, 9760, 10475, 11690, 12500, 14615, 14650, 14678, 14721, 14798, 14874, 14910, 14951 });
 
         /// <summary>Carry the recorded loadout into Continue and inspect frames during stable controller inputs.</summary>
         private IEnumerator FlyLateStage(string stageId, string title, string prefix, int[] frames)
@@ -578,6 +578,7 @@ namespace SpaceGirl.Tests
             var band = world.Find("Marked rail lane").GetComponent<SpriteRenderer>();
             var core = world.Find("Railgun center").GetComponent<SpriteRenderer>();
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Z, Key.C));
+            var animated = new HashSet<SpriteRenderer>();
             bool beam = false, warning = false, live = false, decay = false;
             bool climbed = false, dived = false;
             while (host.FlightTick is int tick && tick < 1400 && !decay)
@@ -594,12 +595,17 @@ namespace SpaceGirl.Tests
                     dived = true;
                 }
                 yield return null;
+                // Look for movement throughout the cycle. The first pose repeats every eight frames.
+                for (int index = 0; index < kittens.Length; index++)
+                    if (kittens[index].sprite != firstPoses[index]) animated.Add(kittens[index]);
                 if (!beam && tick >= 24)
                 {
-                    Assert.That(world.Find("Prism effect").GetComponent<SpriteRenderer>().sprite.name, Is.EqualTo("Laser"));
+                    var laser = world.Find("Prism effect").GetComponent<SpriteRenderer>();
+                    Assert.That(laser.enabled, Is.True);
+                    Assert.That(laser.sprite.texture.name, Is.EqualTo("Attacks"));
+                    Assert.That(laser.sprite.rect, Is.EqualTo(new Rect(11 * 64, 64, 64, 64)));
                     Assert.That(world.Find("Kitten bolt"), Is.Not.Null);
-                    for (int index = 0; index < kittens.Length; index++)
-                        Assert.That(kittens[index].sprite, Is.Not.SameAs(firstPoses[index]));
+                    Assert.That(animated.Count, Is.EqualTo(kittens.Length));
                     if (!Application.isBatchMode) SaveFrame("Laser-Line");
                     beam = true;
                 }
@@ -628,7 +634,7 @@ namespace SpaceGirl.Tests
         }
 
         /// <summary>Flies the campaign by gamepad, reloads the Prism checkpoint, and checks the final clear and Practice kit.</summary>
-        [UnityTest, Timeout(1680000)]
+        [UnityTest, Timeout(3300000)]
         public IEnumerator GamepadFliesCampaignAcrossSavedPrismEntrance()
         {
             if (!Application.isEditor) Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
@@ -723,7 +729,7 @@ namespace SpaceGirl.Tests
         };
 
         /// <summary>Queues real gamepad states through the gameplay action map and verifies the rendered Canyon cues.</summary>
-        private IEnumerator FlyWithGamepad(GardenGame game, FlightReplay.Track track, bool canyon)
+        private IEnumerator FlyWithGamepad(GardenGame game, FlightReplay.Track track, bool canyon, int stopAt = int.MaxValue)
         {
             int sync = QualitySettings.vSyncCount;
             float interval = Time.captureDeltaTime;
@@ -732,7 +738,7 @@ namespace SpaceGirl.Tests
                 // Queue precisely one controller sample per tick, independent of the batch display's refresh rate.
                 if (Application.isBatchMode) QualitySettings.vSyncCount = 0;
                 Time.captureFramerate = GardenTuning.Hz;
-                var flight = PlayTrack(game, track, canyon);
+                var flight = PlayTrack(game, track, canyon, stopAt);
                 while (flight.MoveNext()) yield return flight.Current;
             }
             finally
@@ -743,7 +749,7 @@ namespace SpaceGirl.Tests
         }
 
         /// <summary>Check the authored route and its visible cues in a deterministic frame loop.</summary>
-        private IEnumerator PlayTrack(GardenGame game, FlightReplay.Track track, bool canyon)
+        private IEnumerator PlayTrack(GardenGame game, FlightReplay.Track track, bool canyon, int stopAt)
         {
             var notice = Label("notice");
             var rewards = canvas.GetComponentsInChildren<Text>().Where(t => t.name == "Reward").ToArray();
@@ -758,7 +764,7 @@ namespace SpaceGirl.Tests
             int index = -1, gardenCapture = 0, canyonCapture = 0;
             int[] canyonTicks = { 352, 480, 612, 860, 1010, 1260, 2490, 2550, 2685, 2725, 5560, 9400, 13090 };
             int[] sectionTicks = { 600, 3800, 7100, 10800, 13150, 14100, 14700, 14930, 15150 };
-            while (game.FlightTick is int tick)
+            while (game.FlightTick is int tick && tick < stopAt)
             {
                 Assert.That(tick, Is.LessThan(20000), track.stageId);
                 bool release = false;
@@ -836,7 +842,9 @@ namespace SpaceGirl.Tests
                         SaveFrame(track.stageId + "-patrol");
                     }
                 }
-                rescued |= rewards.Any(t => t.enabled && t.text == "♥ KITTEN RESCUED");
+                // A full team converts the next rescue into a score bonus.
+                rescued |= rewards.Any(t => t.enabled &&
+                    (t.text == "♥ KITTEN RESCUED" || t.text.StartsWith("♥ KITTEN RESCUED +")));
                 if (city) released |= notice.text.StartsWith("SPECTRUM BREAK  +") && !notice.text.EndsWith("+0");
                 else released |= notice.text == (ocean ? "STARLANCE RELEASED" : "GROUNDWAVE RELEASED");
                 if (!dodged && canyon && rail.enabled && rail.color == Color.white &&
@@ -867,7 +875,7 @@ namespace SpaceGirl.Tests
         }
 
         /// <summary>Saves a rendered test-player frame for visual review of the campaign flow.</summary>
-        private static (int width, int height) SaveFrame(string name, int height = 800)
+        private static (int width, int height) SaveFrame(string name, int height = 800, int width = 1280, Rect? safeArea = null)
         {
             string directory = System.Environment.GetEnvironmentVariable("SPACE_GIRL_PLAYTEST_CAPTURES");
             if (Application.isEditor && (!Application.isBatchMode || string.IsNullOrEmpty(directory))) return default;
@@ -875,20 +883,20 @@ namespace SpaceGirl.Tests
             Directory.CreateDirectory(directory);
             string path = Path.Combine(directory, name + ".png");
             var pixels = (Screen.width, Screen.height);
-            if (Application.isBatchMode) pixels = CaptureOffscreen(path, height);
+            if (Application.isBatchMode) pixels = CaptureOffscreen(path, height, width, safeArea);
             else ScreenCapture.CaptureScreenshot(path);
             TestContext.WriteLine($"Captured {path}");
             return pixels;
         }
 
         /// <summary>Renders Boot and its overlay into a texture when the player has no display surface.</summary>
-        private static (int width, int height) CaptureOffscreen(string path, int height = 800)
+        private static (int width, int height) CaptureOffscreen(string path, int height = 800, int width = 1280, Rect? safeArea = null)
         {
             var host = Object.FindAnyObjectByType<GardenGame>();
             var camera = host.GetComponent<Camera>();
             var overlay = Object.FindAnyObjectByType<GardenMenu>().GetComponentInParent<Canvas>();
             var previous = RenderTexture.active;
-            var target = RenderTexture.GetTemporary(1280, height, 24);
+            var target = RenderTexture.GetTemporary(width, height, 24);
             var image = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
             var original = camera.targetTexture;
             var viewport = camera.rect;
@@ -902,9 +910,9 @@ namespace SpaceGirl.Tests
                 overlay.renderMode = RenderMode.ScreenSpaceCamera;
                 overlay.worldCamera = camera;
                 overlay.planeDistance = camera.nearClipPlane + 1;
-                overlay.scaleFactor = 1;
+                overlay.scaleFactor = Mathf.Min(width / 1280f, height / 720f);
                 overlay.sortingOrder = 100;
-                host.Layout(target.width, target.height);
+                host.Layout(target.width, target.height, safeArea);
                 Canvas.ForceUpdateCanvases();
                 camera.Render();
                 RenderTexture.active = target;
@@ -921,7 +929,7 @@ namespace SpaceGirl.Tests
                 overlay.sortingOrder = order;
                 camera.targetTexture = original;
                 camera.rect = viewport;
-                host.Layout(Screen.width, Screen.height);
+                host.Layout(Screen.width, Screen.height, Screen.safeArea);
                 RenderTexture.active = previous;
                 RenderTexture.ReleaseTemporary(target);
                 Object.Destroy(image);

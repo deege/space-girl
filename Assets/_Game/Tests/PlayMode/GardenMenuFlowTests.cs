@@ -50,6 +50,7 @@ namespace SpaceGirl.Tests
         private Text Label(string name) =>
             canvas.GetComponentsInChildren<Text>(true).Single(label => label.name == name);
         private bool previousRunInBackground;
+        private float previousListenerVolume;
         private InputSettings.BackgroundBehavior previousBackgroundBehavior;
 #if UNITY_EDITOR
         private InputSettings.EditorInputBehaviorInPlayMode previousEditorBehavior;
@@ -67,6 +68,9 @@ namespace SpaceGirl.Tests
         [UnitySetUp]
         public IEnumerator OpenBoot()
         {
+            // Keep playback and mixer assertions active without sending batch test audio to speakers.
+            previousListenerVolume = AudioListener.volume;
+            if (Application.isBatchMode) AudioListener.volume = 0f;
             previousRunInBackground = Application.runInBackground;
             previousBackgroundBehavior = InputSystem.settings.backgroundBehavior;
             Application.runInBackground = true;
@@ -112,6 +116,7 @@ namespace SpaceGirl.Tests
         public IEnumerator CloseBoot()
         {
             if (boot.IsValid() && boot.isLoaded) yield return SceneManager.UnloadSceneAsync(boot);
+            if (Application.isBatchMode) AudioListener.volume = previousListenerVolume;
             if (Directory.Exists(profile)) Directory.Delete(profile, true);
             if (keyboard != null) InputSystem.RemoveDevice(keyboard);
             if (gamepad != null) InputSystem.RemoveDevice(gamepad);
@@ -162,6 +167,73 @@ namespace SpaceGirl.Tests
 
             /// <summary>Read only visible table cells in display order.</summary>
             string[] Cells() => canvas.GetComponentsInChildren<Text>().Where(t => t.name == "Cell").Select(t => t.text).ToArray();
+        }
+
+        /// <summary>Exercise the menu and pause buttons at desktop, Deck, phone and tablet frame proportions.</summary>
+        [UnityTest]
+        public IEnumerator MenuAndPauseCaptionsFitEveryLocale()
+        {
+            var menu = canvas.GetComponentInChildren<GardenMenu>();
+            foreach (string locale in GameText.Supported)
+            {
+                var catalog = new GameText(locale, tag => Resources.Load<TextAsset>("Localization/" + tag).text);
+                menu.SetText(catalog);
+                foreach (var (width, height) in new[] { (1280, 720), (1280, 800), (2556, 1179), (2732, 2048) })
+                {
+                    menu.Layout(width, height);
+                    menu.MainMenu(null, () => { }, null, () => { }, () => { }, null, () => { });
+                    yield return null;
+                    CheckCaptions();
+                    menu.Pause(null, null, null, false);
+                    yield return null;
+                    CheckCaptions();
+                }
+
+                /// <summary>Check the generated text, including the last glyph on long translations.</summary>
+                void CheckCaptions()
+                {
+                    foreach (var button in canvas.GetComponentsInChildren<Button>())
+                    {
+                        var label = button.GetComponentInChildren<Text>();
+                        var rendered = label.cachedTextGenerator;
+                        Assert.That(rendered.characterCountVisible, Is.GreaterThanOrEqualTo(label.text.Length), locale + " " + label.text);
+                        Assert.That(rendered.lineCount, Is.EqualTo(1), locale + " " + label.text);
+                    }
+                }
+            }
+        }
+
+        /// <summary>Keep long localized Practice titles inside the forty-pixel band without unreadable type.</summary>
+        [UnityTest]
+        public IEnumerator LocalizedStageNamesFitHud()
+        {
+            var menu = canvas.GetComponentInChildren<GardenMenu>();
+            var stages = Resources.FindObjectsOfTypeAll<CampaignStage>();
+            var label = Label("stage-name");
+            var run = new GardenEncounter(new GardenStageData { kittenCap = 3 });
+            foreach (string locale in GameText.Supported)
+            {
+                var catalog = new GameText(locale, tag => Resources.Load<TextAsset>("Localization/" + tag).text);
+                menu.SetText(catalog);
+                menu.Flight();
+                menu.Read(run);
+                foreach (var stage in stages)
+                {
+                    string title = catalog.FromSource(stage.title);
+                    foreach (var level in OnlineRecords.Difficulties)
+                    {
+                        menu.SetStage(catalog.Format("hud.practice", catalog["practice." + level], title), stage.bossTitle);
+                        yield return null;
+                        var layout = label.cachedTextGenerator;
+                        string context = locale + " " + label.text;
+                        Assert.That(label.fontSize, Is.GreaterThanOrEqualTo(15), context);
+                        Assert.That(layout.lineCount, Is.InRange(1, 2), context);
+                        Assert.That(layout.characterCountVisible, Is.GreaterThanOrEqualTo(label.text.Length), context);
+                        if (level == "Normal" && stage.stageId == "balloon-race" && locale is "ru" or "ja" or "uk")
+                            SaveFrame("Hud-" + locale);
+                    }
+                }
+            }
         }
 
         /// <summary>Check every localized goal in its rendered row and exercise all eight pages.</summary>
@@ -319,6 +391,78 @@ namespace SpaceGirl.Tests
             Assert.That(Label("hint").text, Does.Contain("incompatible"));
         }
 
+        /// <summary>A second launch may consume the checkpoint while this title screen still offers Continue.</summary>
+        [UnityTest]
+        public IEnumerator AlreadyConsumedContinueCannotRank()
+        {
+            var saved = StageEntry.Starter.Checkpoint("chrome-canyon");
+            saved.runId = System.Guid.NewGuid().ToString("N");
+            saved.ranked = saved.recordsEligible = true;
+            saved.consecutive = 1;
+            var store = new EasySaveRunStore(profile);
+            store.Save(saved);
+            campaignStore = store;
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            saved.ranked = false;
+            saved.consecutive = 0;
+            store.Save(saved);
+            yield return Choose("Continue");
+            var game = Game.GetComponent<GardenGame>();
+            Assert.That(game.FlightWorld, Is.Not.Null);
+            Assert.That(game.Ranked, Is.False);
+        }
+
+#if UNITY_EDITOR
+        /// <summary>Exercise the one-stage scene contract with an existing Full checkpoint on disk.</summary>
+        [UnityTest, Timeout(30000)]
+        public IEnumerator DemoVictoryRetryAndExitStayInDemo()
+        {
+            var store = new EasySaveRunStore(profile);
+            store.Save(StageEntry.Starter.Checkpoint("chrome-canyon"));
+            campaignStore = store;
+            yield return SceneManager.UnloadSceneAsync(boot);
+            SceneManager.sceneLoaded += ConfigureDemo;
+            try { yield return LoadBoot(); }
+            finally { SceneManager.sceneLoaded -= ConfigureDemo; }
+            AssertMenuChoices("Quit", "Play", "Settings");
+            var game = Game.GetComponent<GardenGame>();
+            var routes = JsonUtility.FromJson<FlightReplay>(File.ReadAllText("Tools/Playtests/Campaign.json"));
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Enter));
+            yield return null;
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+            Assert.That(game.FlightTick, Is.Zero);
+            Assert.That(game.Ranked, Is.False);
+            FinishRoute(game, routes.Open("midnight-garden"), "midnight-garden");
+            while (game.FlightTick.HasValue) yield return null;
+            yield return ViewEndStats("Victory");
+            Assert.That(canvas.GetComponentsInChildren<Button>().Select(b => b.GetComponentInChildren<Text>().text),
+                Is.EqualTo(new[] { "Main Menu", "Retry Level" }));
+            yield return PadChoose("Retry Level");
+            Assert.That(Label("stage-name").text, Is.EqualTo("MIDNIGHT GARDEN"));
+            Assert.That(((GardenEncounter)game.FlightWorld).Heroine, Is.EqualTo(Heroine.GlamRock));
+            yield return Tap(true, Key.None, GamepadButton.Start);
+            yield return PadChoose("Main Menu");
+            AssertMenuChoices("Quit", "Play", "Settings");
+            Assert.That(store.Load().stageId, Is.EqualTo("chrome-canyon"));
+            Assert.That(store.LoadLedger().unlocked, Is.Empty);
+            Assert.That(new EasySavePracticeStore(profile).Load(), Is.Empty);
+        }
+
+        /// <summary>Match the demo build's Boot overrides before the scene starts, without saving the scene.</summary>
+        private static void ConfigureDemo(Scene scene, LoadSceneMode mode)
+        {
+            if (scene.name != "Boot") return;
+            var game = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<GardenGame>()).Single();
+            using var host = new UnityEditor.SerializedObject(game);
+            host.FindProperty("campaign").arraySize = 1;
+            host.FindProperty("singleStageDemo").boolValue = true;
+            foreach (string field in new[] { "shortArt", "shortStage", "prismTest" })
+                host.FindProperty(field).objectReferenceValue = null;
+            host.ApplyModifiedPropertiesWithoutUndo();
+        }
+#endif
+
         /// <summary>Only the first visit to a clean boundary retains its rank. Retry preserves the original kit.</summary>
         [UnityTest]
         public IEnumerator RankedCheckpointIsConsumedOnce()
@@ -330,12 +474,14 @@ namespace SpaceGirl.Tests
             saved.prismMask = 3;
             saved.groove = 64;
             saved.reserve = 1;
-            slot.Current = saved;
+            campaignStore = new EasySaveRunStore(profile);
+            campaignStore.Save(saved);
             yield return SceneManager.UnloadSceneAsync(boot);
             yield return LoadBoot();
             yield return Choose("Continue");
-            Assert.That(slot.Current.ranked, Is.False);
-            Assert.That(slot.Current.consecutive, Is.Zero);
+            var consumed = campaignStore.Load();
+            Assert.That(consumed.ranked, Is.False);
+            Assert.That(consumed.consecutive, Is.Zero);
             Assert.That(((GardenEncounter)Game.GetComponent<GardenGame>().FlightWorld).Feats.prismMask, Is.EqualTo(3));
             Assert.That(Game.GetComponent<GardenGame>().Ranked, Is.True);
             Assert.That(Label("score").text, Does.Contain("GROOVE ×5"));
@@ -383,7 +529,9 @@ namespace SpaceGirl.Tests
                 Assert.That(music.time, Is.GreaterThan(.1f));
                 SaveFrame("Boss-arrival");
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Z));
-                while (game.FlightTick < 410 && !game.FlightWorld.Flowers.Any(f => f.InSecondPhase)) yield return null;
+                // The authored damage cap prevents reaching half health before half the minimum fight time.
+                int deadline = boss.tick + boss.minFightTicks / 2 + 180;
+                while (game.FlightTick < deadline && !game.FlightWorld.Flowers.Any(f => f.InSecondPhase)) yield return null;
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState());
                 Assert.That(game.FlightWorld.Flowers.Any(f => f.InSecondPhase), Is.True);
                 SaveFrame("Eclipse");

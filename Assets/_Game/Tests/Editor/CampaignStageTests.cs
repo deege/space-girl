@@ -515,6 +515,47 @@ namespace SpaceGirl.Tests
             }
         }
 
+        /// <summary>Bound each replay and report deaths separately from stalls. After a loss use the next Practice kit.</summary>
+        [TestCase(PracticeDifficulty.Easy)]
+        [TestCase(PracticeDifficulty.Normal)]
+        [TestCase(PracticeDifficulty.Hard)]
+        public void CampaignReplayFinishesOrLosesOnEveryRecord(PracticeDifficulty difficulty)
+        {
+            var stages = Campaign();
+            var pilot = Pilot();
+            foreach (Heroine heroine in System.Enum.GetValues(typeof(Heroine)))
+            {
+                StageEntry? next = StageEntry.Fresh(difficulty);
+                foreach (var stage in stages)
+                {
+                    var data = stage.Load();
+                    var entry = next ?? stage.PracticeEntry;
+                    var run = new GardenEncounter(data, entry, difficulty, heroine);
+                    var controls = pilot.Open(stage.stageId);
+                    Assert.That(controls, Is.Not.Null, stage.stageId);
+                    int mid = 0, boss = 0;
+                    while (run.Tick < 20000 && !run.Cleared && run.Hearts > 0)
+                    {
+                        run.Step(controls);
+                        foreach (var evt in run.Events)
+                        {
+                            if (evt.Cue == Cue.MidBossEnter) mid++;
+                            if (evt.Cue == Cue.BossEnter) boss++;
+                        }
+                    }
+                    var result = run.Result;
+                    TestContext.WriteLine($"Route {difficulty} {heroine} {stage.stageId} {data.seed} {next.HasValue} " +
+                        $"{run.Cleared} {run.Tick} {result.Level.HitsTaken} {result.ScoreEarned} {mid} {boss}");
+                    Assert.That(run.Cleared || run.Hearts == 0, Is.True, $"{stage.stageId} stalled for {heroine}");
+                    Assert.That(result.Exit.Heroine, Is.EqualTo(heroine));
+                    Assert.That(result.Exit.Difficulty, Is.EqualTo(difficulty));
+                    Assert.That(result.Exit.Score, Is.EqualTo(entry.Score + result.ScoreEarned));
+                    if (run.Cleared) Assert.That((mid, boss), Is.EqualTo((1, 1)), stage.stageId);
+                    next = run.Cleared ? result.Exit : null;
+                }
+            }
+        }
+
         /// <summary>Checks all boss kills, per-level stats, and carryover at the actual campaign boundary.</summary>
         [Test]
         public void CampaignBossesClearWithCarryover()

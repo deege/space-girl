@@ -64,7 +64,7 @@ namespace SpaceGirl
         void ScaleHud(int percent);
 
         /// <summary>Centers the HUD and matte around the active playfield at the current window size.</summary>
-        void Layout(int width, int height);
+        void Layout(int width, int height, Rect? safeArea = null);
 
         /// <summary>Updates the visible run counters, boss health, and expiring notice.</summary>
         void Read(IGardenRun state);
@@ -143,6 +143,8 @@ namespace SpaceGirl
         {
             if (records) Destroy(records.gameObject);
             records = null;
+            if (touchLayer) Destroy(touchLayer.gameObject);
+            touchLayer = null;
             if (hudSlider) Destroy(hudSlider.gameObject);
             hudSlider = null;
             foreach (var slider in volumeSliders) Destroy(slider.gameObject);
@@ -179,11 +181,15 @@ namespace SpaceGirl
         }
 
         /// <inheritdoc/>
-        public void Layout(int width, int height)
+        public void Layout(int width, int height, Rect? safeArea = null)
         {
             // The CanvasScaler fits the 1280 × 720 playfield. At 16:10 the HUD occupies the extra 40px bands.
             float scale = Mathf.Min(width / 1280f, height / 720f);
             frame.sizeDelta = new Vector2(1280, Mathf.Min(800, height / scale));
+            var center = new Vector2(width, height) * .5f;
+            Rect bounds = safeArea ?? new Rect(0, 0, width, height);
+            touchMin = Vector2.Max(Vector2.zero, (bounds.min - center) / scale - frame.rect.min);
+            touchMax = Vector2.Min(Vector2.zero, (bounds.max - center) / scale - frame.rect.max);
             ScaleHud(hudPercent);
             if (records) records.Fit(frame.sizeDelta.y);
             FitPoster();
@@ -447,7 +453,16 @@ namespace SpaceGirl
         public void SetStage(string stageName, string bossTitle, string midBossTitle = null)
         {
             stageLabel.text = text.Upper(stageName);
+            stageLabel.horizontalOverflow = HorizontalWrapMode.Overflow;
+            stageLabel.lineSpacing = 1f;
             FitLine(stageLabel, 24, 308);
+            // The longest translations fit the band in two lines at a readable size.
+            if (stageLabel.fontSize < 15)
+            {
+                stageLabel.horizontalOverflow = HorizontalWrapMode.Wrap;
+                stageLabel.fontSize = 15;
+                stageLabel.lineSpacing = .9f;
+            }
             finaleName = text.Upper(text.FromSource(bossTitle));
             midBossName = text.Upper(text.FromSource(midBossTitle ?? bossTitle));
         }

@@ -293,7 +293,7 @@ namespace SpaceGirl
         /// <inheritdoc/>
         void IGardenSpawns.Spawn(GardenRescueData rescue) => rescues.Add(new GardenRescue(rescue));
 
-        private float FlightSpeed => Heroine == Heroine.DiscoQueen ? 355f :
+        internal float FlightSpeed => Heroine == Heroine.DiscoQueen ? 355f :
             Heroine == Heroine.SpaceRacer ? 505f : 430f;
 
         /// <summary>Fires ready weapons from their current muzzles and spends a requested Prism charge.</summary>

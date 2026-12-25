@@ -22,10 +22,12 @@ namespace SpaceGirl
         internal void FitAction(int width)
         {
             caption.fontSize = 24;
-            int singleLine = Mathf.FloorToInt(24 * (width - 98) / caption.preferredWidth);
-            caption.resizeTextMaxSize = singleLine < 19 ? 21 : Mathf.Min(24, singleLine);
+            // Keep 52 pixels clear for the record and use the remaining space up to the slanted edge.
+            int singleLine = Mathf.FloorToInt(24 * (width - 80) / caption.preferredWidth);
+            caption.resizeTextMaxSize = singleLine < 18 ? 21 : Mathf.Min(24, singleLine);
             caption.resizeTextMinSize = 18;
-            caption.rectTransform.sizeDelta = new Vector2(-94, 0);
+            caption.rectTransform.anchoredPosition = new Vector2(14, 0);
+            caption.rectTransform.sizeDelta = new Vector2(-76, 0);
             caption.lineSpacing = .9f;
         }
 

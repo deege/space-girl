@@ -40,6 +40,9 @@ namespace SpaceGirl
     /// <summary>Commits a local clear and campaign entrance as one transaction.</summary>
     public interface ICampaignProgressStore : IRunSaveStore
     {
+        /// <summary>Atomically consumes the expected entrance's ranking and clear streak, rejecting stale menu snapshots.</summary>
+        bool TryConsumeEntrance(string runId, string stageId, bool ranked, int consecutive);
+
         /// <summary>Records the first clear per run and stage. Returns true when First Light was awarded by this write.</summary>
         bool RecordClear(CampaignStageClear clear, RunCheckpoint next, CampaignFeats feats = null);
 

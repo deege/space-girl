@@ -175,7 +175,7 @@ hud.kittens	Котята
 hud.prism	Призма
 hud.charges	{0} ур. {1}
 notice.spectrum	Спектральный разлом +{0}
-notice.power	Мощность ↑ • Ур. {0}
+notice.power	Усиление • Ур. {0}
 notice.charge	{0} ур. {1}
 notice.maxPower	Макс. мощность!
 notice.fullCharge	Полный заряд!

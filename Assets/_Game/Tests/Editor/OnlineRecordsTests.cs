@@ -94,6 +94,49 @@ namespace SpaceGirl.Tests
             Assert.That(service.sent.Single().score, Is.EqualTo(123));
         }
 
+        /// <summary>Rebuild the complete board queue after an offline restart and acknowledge each best once.</summary>
+        [Test]
+        public void OfflineRestartSubmitsEachBoardBestOnce()
+        {
+            var expected = new Dictionary<string, int>();
+            service.Player = null;
+            using (var offline = Connect())
+            {
+                foreach (string difficulty in OnlineRecords.Difficulties)
+                foreach (string challenge in CampaignClearLedger.StageIds.Concat(new[] { "boss-rush", "campaign" }))
+                {
+                    int best = 100 + expected.Count;
+                    expected.Add($"score.{challenge}.{difficulty.ToLowerInvariant()}", best);
+                    foreach (int value in new[] { best - 2, best, best - 1 })
+                    {
+                        if (challenge == "campaign")
+                            saves.RecordClear(new CampaignStageClear
+                            {
+                                runId = Guid.NewGuid().ToString("N"), stageId = "inside-the-prism", totalScore = value,
+                                difficulty = difficulty, ticks = 120, ranked = true
+                            }, null);
+                        else arcade.Post(challenge, difficulty, new ArcadeScore { points = value });
+                    }
+                }
+                offline.Tick(0, true);
+                Assert.That(service.sent, Is.Empty);
+            }
+            service.Player = "pilot";
+            using (var online = Connect())
+            {
+                for (int second = 0; second < 80; second++)
+                {
+                    online.Tick(second, true);
+                    service.reply?.Invoke(true);
+                }
+            }
+            using var restart = Connect();
+            restart.Tick(0, true);
+            Assert.That(expected.Count, Is.EqualTo(36));
+            Assert.That(service.sent.Where(x => x.score.HasValue).Select(x => (x.key, x.score.Value)),
+                Is.EquivalentTo(expected.Select(x => (x.Key, x.Value))));
+        }
+
         /// <summary>Preserve local bests across failures, stale callbacks, cooldowns and account changes.</summary>
         [Test]
         public void TimeoutAndLateReplyCannotLoseAnImprovement()

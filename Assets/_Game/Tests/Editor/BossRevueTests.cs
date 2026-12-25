@@ -61,10 +61,8 @@ namespace SpaceGirl.Tests
         }
 
         /// <summary>Check the difficulty curve and both score-independent encounters in every slot.</summary>
-        [TestCase(PracticeDifficulty.Easy)]
-        [TestCase(PracticeDifficulty.Normal)]
-        [TestCase(PracticeDifficulty.Hard)]
-        public void StarterKitClearsBothEncounters(PracticeDifficulty difficulty)
+        [Test]
+        public void StarterKitClearsBothEncounters([Values] PracticeDifficulty difficulty, [Values] Heroine heroine)
         {
             int cadence = int.MaxValue;
             for (int i = 0; i < Stages.Length; i++)
@@ -84,7 +82,7 @@ namespace SpaceGirl.Tests
                     var wave = arena.waves.Single();
                     Assert.That(wave.midBoss, Is.EqualTo(mid));
                     Assert.That(wave.boss, Is.Not.EqualTo(mid));
-                    var run = new GardenEncounter(arena, StageEntry.Starter, difficulty);
+                    var run = new GardenEncounter(arena, StageEntry.Starter, difficulty, heroine);
                     var pilot = new BossPilot(run, wave.enemy);
                     run.Step(pilot);
                     var actor = run.Flowers.Single();
@@ -130,14 +128,14 @@ namespace SpaceGirl.Tests
         private readonly bool bomb;
         private int bank = 1;
 
-        /// <summary>Leave room for the long sweeps and align with the pyramid's offset eye.</summary>
+        /// <summary>Leave room for the long sweeps and align with Corona and the pyramid's offset eye.</summary>
         internal BossPilot(GardenEncounter run, string enemy, bool bomb = true)
         {
             this.run = run;
             this.bomb = bomb;
             x = enemy is "IronMaestro" or "PrismPyramid" ? 90 : 220;
             y = enemy is "PrismPyramid" or "Tidekeeper" ? 385 : enemy == "SolarBloom" ? 290 :
-                enemy == "ReelMonster" ? 411 : enemy == "MadameInkwell" ? 328 : 360;
+                enemy == "ReelMonster" ? 411 : enemy == "MadameInkwell" ? 328 : enemy == "HollowSun" ? 445 : 360;
         }
 
         /// <inheritdoc/>
@@ -169,7 +167,7 @@ namespace SpaceGirl.Tests
                     else goal.Y = Math.Max(goal.Y, beam + 52);
                 }
             }
-            var motion = Vector2.Clamp((goal - at) / (430f / GardenTuning.Hz), -Vector2.One, Vector2.One);
+            var motion = Vector2.Clamp((goal - at) / (run.FlightSpeed / GardenTuning.Hz), -Vector2.One, Vector2.One);
             return new FlightCommand(motion, true, bomb);
         }
     }

@@ -6,17 +6,41 @@ using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace SpaceGirl.Editor
 {
     /// <summary>Builds versioned players without changing the playtest configuration.</summary>
-    internal static class DistributionBuild
+    internal sealed class DistributionBuild : IProcessSceneWithReport
     {
         private const string Boot = "Assets/_Game/Boot/Boot.unity";
         private const string Counter = "version.txt";
         private const BuildTarget Windows = BuildTarget.StandaloneWindows64;
         private const BuildTarget Mac = BuildTarget.StandaloneOSX;
         private const string FullName = "Ultraviolet Chrome";
+
+        public int callbackOrder => 0;
+
+        /// <inheritdoc/>
+        public void OnProcessScene(Scene scene, BuildReport report)
+        {
+            if (report == null || scene.path != Boot ||
+                (report.summary.options & (BuildOptions.Development | BuildOptions.IncludeTestAssemblies)) != 0) return;
+            StripPlaytests(scene);
+        }
+
+        /// <summary>Remove test timelines from the build copy only. The campaign still needs the album and ending art.</summary>
+        internal static void StripPlaytests(Scene scene)
+        {
+            foreach (var root in scene.GetRootGameObjects())
+            {
+                if (!root.TryGetComponent<GardenGame>(out var game)) continue;
+                using var host = new SerializedObject(game);
+                host.FindProperty("shortStage").objectReferenceValue = null;
+                host.FindProperty("prismTest").objectReferenceValue = null;
+                host.ApplyModifiedPropertiesWithoutUndo();
+            }
+        }
 
         /// <summary>Builds the local 64-bit Windows campaign.</summary>
         [MenuItem("Build/Full/Build Windows")]
@@ -76,6 +100,7 @@ namespace SpaceGirl.Editor
                 if (report.summary.result != BuildResult.Succeeded)
                     throw new BuildFailedException($"iOS export ended with {report.summary.result}.");
                 StorePackages.SetAppleDisplayName(Path.Combine(output, "Info.plist"));
+                StorePackages.SetAppleLocalizations(Path.Combine(output, "Info.plist"));
                 DemoPlaytestBuild.WriteReceipt(report, output, Path.Combine(root, "iOS-assets.tsv"), "campaign", null);
             }
             finally

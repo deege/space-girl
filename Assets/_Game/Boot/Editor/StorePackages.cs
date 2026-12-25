@@ -2,6 +2,7 @@ using System;
 using System.Globalization;
 using System.IO;
 using System.IO.Compression;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
@@ -42,9 +43,17 @@ namespace SpaceGirl.Editor
         internal static void SetAppleDisplayName(string plist) =>
             Run("/usr/bin/plutil", $"-replace CFBundleDisplayName -string \"UV Chrome\" \"{plist}\"");
 
+        /// <summary>Advertise the game's own localization tables to Apple without duplicating them in .lproj folders.</summary>
+        internal static void SetAppleLocalizations(string plist)
+        {
+            string languages = string.Concat(GameText.Supported.Select(tag => $"<string>{tag}</string>"));
+            Run("/usr/bin/plutil", $"-replace CFBundleLocalizations -xml \"<array>{languages}</array>\" \"{plist}\"");
+        }
+
         /// <summary>Re-signs the combined Intel and ARM libraries locally and verifies the finished bundle.</summary>
         internal static void SignMac(string app, int buildNumber)
         {
+            SetAppleLocalizations(Path.Combine(app, "Contents", "Info.plist"));
             if (Path.GetFileName(app) == "UltravioletChrome.app")
                 SetAppleDisplayName(Path.Combine(app, "Contents", "Info.plist"));
             Run("/usr/bin/plutil", $"-replace CFBundleVersion -string {buildNumber} \"{app}/Contents/Info.plist\"");
@@ -90,6 +99,12 @@ namespace SpaceGirl.Editor
             string suffix = settings == null ? ".template" : "";
             if (!Directory.Exists(Path.Combine(work, "Windows")) || !Directory.Exists(Path.Combine(work, "Mac")))
                 throw new DirectoryNotFoundException("Steam requires both players from a completed Build All.");
+            string launcher = variant == "Demo" ? "UltravioletChromeDemo" : "UltravioletChrome";
+            if (!File.Exists(Path.Combine(work, "Windows", launcher + ".exe")) ||
+                !Directory.Exists(Path.Combine(work, "Mac", launcher + ".app")))
+                throw new InvalidDataException($"Missing or mismatched {variant} players.");
+            ValidateContents(Path.Combine(work, "Windows"));
+            ValidateContents(Path.Combine(work, "Mac"));
             string folder = Directory.CreateDirectory(Path.Combine(work, "Steam")).FullName;
             string root = destination.Replace('\\', '/').Replace("\"", "\\\"");
             File.WriteAllText(Path.Combine(folder, "app_build.vdf" + suffix),
@@ -99,6 +114,23 @@ namespace SpaceGirl.Editor
                 $"        \"{ids.mac}\" \"depot_mac.vdf\"\n    }}\n}}\n");
             WriteDepot(folder, "windows", suffix, ids.windows, root + "/Windows");
             WriteDepot(folder, "mac", suffix, ids.mac, root + "/Mac");
+        }
+
+        /// <summary>Reject loose development files before recursively mapping or archiving either installation.</summary>
+        private static void ValidateContents(string player)
+        {
+            foreach (string path in Directory.EnumerateFileSystemEntries(player, "*", SearchOption.AllDirectories))
+            {
+                string name = Path.GetFileName(path);
+                if (name.EndsWith("_DoNotShip", StringComparison.OrdinalIgnoreCase) ||
+                    name.EndsWith("_ButDontShipItWithYourGame", StringComparison.OrdinalIgnoreCase) ||
+                    name.Equals("steam_appid.txt", StringComparison.OrdinalIgnoreCase) ||
+                    name.Equals("SpaceGirl.PlayModeTests.dll", StringComparison.OrdinalIgnoreCase) ||
+                    name.Equals("SpaceGirl.EditorTests.dll", StringComparison.OrdinalIgnoreCase) ||
+                    name == ".DS_Store" || Path.GetExtension(name).ToLowerInvariant() is
+                        ".pdb" or ".dsym" or ".log" or ".cs" or ".csproj" or ".meta" or ".unity" or ".zip" or ".vdf")
+                    throw new InvalidDataException($"Remove the non-player file or directory before packaging: {path}");
+            }
         }
 
         /// <summary>Maps a single platform's installation directory recursively to the depot root.</summary>

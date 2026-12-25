@@ -16,6 +16,7 @@ namespace SpaceGirl
         private RawImage prismSymbol, leftRibbon, rightRibbon, topLeft, topRight;
         internal TouchFlight Touch { get; } = new();
         private RectTransform touchLayer;
+        private Vector2 touchMin, touchMax;
 
         /// <summary>Keeps thumb targets independent of the player's HUD scale preference.</summary>
         private void ShowTouch(bool visible)
@@ -59,10 +60,8 @@ namespace SpaceGirl
         private void FitTouch()
         {
             if (!touchLayer) return;
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(frame, Screen.safeArea.min, null, out var min);
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(frame, Screen.safeArea.max, null, out var max);
-            touchLayer.offsetMin = Vector2.Max(Vector2.zero, min - frame.rect.min);
-            touchLayer.offsetMax = Vector2.Min(Vector2.zero, max - frame.rect.max);
+            touchLayer.offsetMin = touchMin;
+            touchLayer.offsetMax = touchMax;
         }
 
         /// <summary>Prints the record tabs and counters once, inside the existing scalable flight bands.</summary>
