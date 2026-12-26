@@ -31,9 +31,10 @@ def ripple(layer, wind):
     for path in layer:
         result = []
         for command, args in re.findall(r"([A-Za-z])([^A-Za-z]*)", path.attrib["d"]):
-            coords = iter(map(float, args.split()))
-            points = list(zip(coords, coords))
-            assert len(points) == {"M": 1, "L": 1, "Q": 2, "C": 3, "Z": 0}[command]
+            coords = list(map(float, args.split()))
+            if len(coords) != {"M": 2, "L": 2, "Q": 4, "C": 6, "Z": 0}.get(command):
+                raise ValueError(f"Invalid flight path segment: {command}{args}")
+            points = list(zip(coords[::2], coords[1::2]))
             if command == "M":
                 start = previous = points[0]
                 result.append("M" + wind(*start))

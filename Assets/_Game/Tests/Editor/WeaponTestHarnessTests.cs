@@ -21,14 +21,15 @@ namespace SpaceGirl.Tests
                 var preview = new SerializedObject(root.GetComponent<WeaponTestHarness>());
                 Assert.That(preview.FindProperty("controls").objectReferenceValue, Is.Not.Null);
                 Assert.That(preview.FindProperty("backdrop").objectReferenceValue, Is.Not.Null);
-                Assert.That(preview.FindProperty("records").objectReferenceValue, Is.Not.Null);
+                var records = (ShortGardenArt)preview.FindProperty("records").objectReferenceValue;
+                Assert.That(records, Is.Not.Null);
+                Assert.That(records.attacks, Is.Not.Null);
                 var sheet = (UnityEngine.Texture2D)preview.FindProperty("art.combatFX").objectReferenceValue;
                 Assert.That((sheet.width, sheet.height), Is.EqualTo((1152, 1536)));
                 Assert.That(preview.FindProperty("art.bolt").objectReferenceValue, Is.Not.Null);
                 Assert.That(preview.FindProperty("art.kitten").objectReferenceValue, Is.Not.Null);
                 var kittens = (UnityEngine.Texture2D)preview.FindProperty("art.kittenFlight").objectReferenceValue;
                 Assert.That((kittens.width, kittens.height), Is.EqualTo((1152, 288)));
-                Assert.That(preview.FindProperty("art.ring").objectReferenceValue, Is.Not.Null);
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
@@ -54,7 +55,7 @@ namespace SpaceGirl.Tests
                     run.KittenPosition(index)), Is.LessThan(.001f));
         }
 
-        /// <summary>Exercises the four real charge paths and confirms that the range grants fresh stock each time.</summary>
+        /// <summary>Spends one of two preview charges and checks each effect and the remaining loadout.</summary>
         [TestCase(PrismKind.Sunburst)]
         [TestCase(PrismKind.Groundwave)]
         [TestCase(PrismKind.StarLance)]

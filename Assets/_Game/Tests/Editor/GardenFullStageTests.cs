@@ -10,17 +10,6 @@ namespace SpaceGirl.Tests
     /// <summary>Seeded player-command checks for the authored full Garden route.</summary>
     internal sealed class GardenFullStageTests
     {
-        private sealed class Route : IFlightInput
-        {
-            private readonly Func<int, FlightCommand> command;
-
-            /// <summary>Binds a scripted command sequence to the normal flight input contract.</summary>
-            internal Route(Func<int, FlightCommand> command) => this.command = command;
-
-            /// <inheritdoc/>
-            public FlightCommand ReadTick(int tick) => command(tick);
-        }
-
         /// <summary>Loads the timeline and sprite-derived collision radii used by Play.</summary>
         private static GardenStageData FullStage() => AssetDatabase.LoadAssetAtPath<CampaignStage>(
             "Assets/_Game/Levels/MidnightGarden/MidnightGarden.asset").Load();
@@ -78,7 +67,7 @@ namespace SpaceGirl.Tests
         [TestCase(900)]
         public void BossRemainsUntilDefeated(int holdX)
         {
-            var wave = new Wave { id = "boss", enemy = "SolarBloom", y = 360, speed = 600,
+            var wave = new Wave { id = "boss", enemy = "SolarBloom", boss = true, y = 360, speed = 600,
                 holdX = holdX, health = 12, firstVolley = 999, lifetime = 2 };
             var run = new GardenEncounter(new GardenStageData { waves = new[] { wave } });
             var idle = new Route(t => default);
@@ -100,7 +89,7 @@ namespace SpaceGirl.Tests
         [TestCase(60, false)]
         public void BSideCountsOnlyReleasesDuringTheBossFight(int releaseTick, bool earned)
         {
-            var boss = new Wave { id = "boss", enemy = "SolarBloom", tick = 30, y = 360, speed = 600,
+            var boss = new Wave { id = "boss", enemy = "SolarBloom", boss = true, tick = 30, y = 360, speed = 600,
                 health = 12, firstVolley = 999, lifetime = 2 };
             var run = new GardenEncounter(new GardenStageData { waves = new[] { boss } },
                 StageEntry.Practice(1, PrismKind.Sunburst));
@@ -473,11 +462,10 @@ namespace SpaceGirl.Tests
             var data = new GardenIslandData { id = "test-island", tick = 0, y = 360,
                 speed = 120, width = 180, height = 100 };
             var stage = new GardenStageData { seed = 1971, islands = new[] { data },
-                waves = new[] { new Wave { id = "keep-alive", tick = 2000, enemy = "PetalPunk",
-                    y = 620, speed = 120, firstVolley = 999, repeat = 999, lifetime = 500 } } };
+                minimumTicks = 750 };
             var contact = new GardenEncounter(stage);
             var gap = new GardenEncounter(stage);
-            while (contact.Tick < 750)
+            while (contact.Tick < stage.minimumTicks)
             {
                 contact.Step(new Route(t => default));
                 gap.Step(new Route(t => new FlightCommand(t < 30 ? -Vector2.UnitY : Vector2.Zero)));
@@ -491,13 +479,12 @@ namespace SpaceGirl.Tests
         [Test]
         public void BoltsAndBombsImpactSolidIsland()
         {
+            const int endTick = 170;
             var stage = new GardenStageData { seed = 1971,
                 islands = new[] { new GardenIslandData { id = "solid", tick = 0, y = 360,
                     speed = 0, width = 180, height = 100 } },
-                waves = new[] { new Wave { id = "keep-alive", tick = 2000, enemy = "PetalPunk",
-                    y = 620, speed = 120, firstVolley = 999, repeat = 999, lifetime = 500 } } };
+                minimumTicks = endTick };
             var run = new GardenEncounter(stage);
-            const int endTick = 170;
             var right = new Route(t => new FlightCommand(Vector2.UnitX));
             for (int step = 0; step < endTick && run.Torso.X < 1237; step++) run.Step(right);
             Assert.That(run.Torso.X, Is.EqualTo(1237));
@@ -560,12 +547,11 @@ namespace SpaceGirl.Tests
         public void ParallaxRunsForManyScreensWithoutJumpingAtSectionChanges()
         {
             var stage = new GardenStageData { seed = 1971, sections = FullStage().sections,
-                waves = new[] { new Wave { id = "keep-alive", tick = 18000, enemy = "PetalPunk",
-                    y = 620, speed = 120, firstVolley = 999, repeat = 999, lifetime = 500 } } };
+                minimumTicks = 16800 };
             var run = new GardenEncounter(stage);
             float previous = 0, speed = 0, skyPhase = 0;
             var input = new Route(t => default);
-            while (run.Tick < 16800)
+            while (run.Tick < stage.minimumTicks)
             {
                 run.Step(input);
                 float step = run.MiddleScroll - previous;
@@ -604,6 +590,7 @@ namespace SpaceGirl.Tests
             save.kittens = count;
             Assert.That(StageEntry.TryRestore(save, out var entry), Is.True);
             var run = new GardenEncounter(new GardenStageData { minimumTicks = 240, kittenCap = 3 }, entry);
+            Assert.That(run.Kittens, Is.EqualTo(count));
             var controls = new Route(t => new FlightCommand(t < 30 ? Vector2.UnitX : Vector2.Zero));
             var offsets = new List<Vector2>();
             for (int tick = 0; tick <= GardenEncounter.KittenOrbitTicks; tick++)
@@ -611,7 +598,8 @@ namespace SpaceGirl.Tests
                 var first = run.KittenPosition(0) - run.Torso;
                 if (tick % (GardenEncounter.KittenOrbitTicks / 4) == 0) offsets.Add(first);
                 for (int index = 1; index < count; index++)
-                    Assert.That(Vector2.Distance(run.KittenPosition(index), run.KittenPosition(index - 1)), Is.GreaterThan(38));
+                    for (int other = 0; other < index; other++)
+                        Assert.That(Vector2.Distance(run.KittenPosition(index), run.KittenPosition(other)), Is.GreaterThan(38));
                 run.Step(controls);
             }
             Assert.That(offsets[0].X, Is.LessThan(-50));
@@ -647,8 +635,7 @@ namespace SpaceGirl.Tests
                 rescues = new[] { new GardenRescueData { id = "cream", tick = 0, y = 360, speed = 100 } },
                 islands = new[] { new GardenIslandData { id = "damage", tick = 150, y = 360,
                     speed = 120, width = 180, height = 100 } },
-                waves = new[] { new Wave { id = "keep-alive", tick = 2000, enemy = "PetalPunk",
-                    y = 620, speed = 120, firstVolley = 999, repeat = 999, lifetime = 500 } } };
+                minimumTicks = 900 };
             var run = new GardenEncounter(stage);
             while (run.Kittens == 0 && run.Tick < 800) run.Step(new Route(t => default));
             Assert.That(run.Kittens, Is.EqualTo(1));
@@ -668,7 +655,7 @@ namespace SpaceGirl.Tests
             }
             Assert.That(origins.Count, Is.GreaterThanOrEqualTo(2));
             Assert.That(origins.Max(origin => origin.X) - origins.Min(origin => origin.X), Is.GreaterThan(2));
-            while (run.Tick < 900 && run.Hearts == 3) run.Step(new Route(t => default));
+            while (run.Tick < stage.minimumTicks && run.Hearts == 3) run.Step(new Route(t => default));
             Assert.That(run.Hearts, Is.EqualTo(2));
             Assert.That(run.Kittens, Is.Zero);
         }

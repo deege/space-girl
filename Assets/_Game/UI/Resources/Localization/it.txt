@@ -228,6 +228,7 @@ settings.keep	Comandi invariati.
 settings.resetTitle	Ripristinare i comandi?
 settings.resetHelp	[submit] Conferma • Ripristinare i comandi predefiniti di questo dispositivo?
 
+source.rumble.load	Impossibile caricare la vibrazione. Intensità alta attiva.
 source.controls.load	Lettura non riuscita. Comandi predefiniti attivi.
 source.controls.saved	Comandi salvati.
 source.controls.failed	Salvataggio non riuscito. Comandi precedenti ripristinati.

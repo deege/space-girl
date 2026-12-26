@@ -26,7 +26,7 @@ namespace SpaceGirl
                 {
                     Layer(pinParts[23], ball.Position, diameter + 17, diameter + 17, 0, Color.white, 12);
                     Layer(Fx.GlamTail, ball.Position - ball.Velocity * .08f, 90, 31,
-                        -Mathf.Atan2(ball.Velocity.Y, ball.Velocity.X) * Mathf.Rad2Deg, .8f, 12);
+                        Heading(ball.Velocity), .8f, 12);
                 }
                 Layer(pinParts[cell], ball.Position, diameter + 7, diameter + 7, 0, Color.white, 13);
                 if (ball.Multiball)
@@ -88,7 +88,7 @@ namespace SpaceGirl
         {
             float launch = ball.LaunchTicks / (float)PinBall.LaunchDuration;
             int ring = 63 + Mathf.RoundToInt(launch * 42);
-            float angle = -Mathf.Atan2(ball.Velocity.Y, ball.Velocity.X) * Mathf.Rad2Deg;
+            float angle = Heading(ball.Velocity);
             var direction = Point.Normalize(ball.Velocity);
             int length = ball.LaunchTicks > 0 ? 106 : 55;
             var tail = ball.Position - direction * (length * .5f + 8);
@@ -101,20 +101,19 @@ namespace SpaceGirl
         private void DrawFixture(PinFixture pin, int chase)
         {
             var p = pin.Pivot;
-            if (p.X > 1480) return;
             float width = pin.Arm.Length();
             if (width > 0)
             {
                 bool spinner = pin.kind == "spinner";
                 bool flipper = pin.kind == "flipper";
-                float angle = -Mathf.Atan2(pin.Arm.Y, pin.Arm.X) * Mathf.Rad2Deg;
+                float angle = Heading(pin.Arm);
                 var center = spinner ? p : p + pin.Arm * .5f;
                 int length = Mathf.RoundToInt(width * (spinner ? 2.1f : 1.17f));
                 Layer(pinParts[spinner ? 3 : flipper ? 2 : 4], center, length, flipper ? 43 : 28, angle, Color.white, 7);
                 Layer(pinParts[12], p, 31, 31, 0, Color.white, 8);
-                if (flipper && pin.Age % 114 >= 48)
+                if (flipper && pin.FlipperPhase >= 48)
                 {
-                    int count = Mathf.Min(5, 1 + (pin.Age % 114 - 48) / 7);
+                    int count = Mathf.Min(5, 1 + (pin.FlipperPhase - 48) / 7);
                     for (int i = 1; i <= count; i++)
                         Layer(pinParts[12], p + pin.Arm * (i / 6f), 15, 15, 0, Color.white, 8);
                     Layer(pinParts[13], p + pin.Arm + new Point(0, -41 * Mathf.Sign(pin.span)), 37, 37,
@@ -144,11 +143,12 @@ namespace SpaceGirl
             }
             else if (pin.kind == "plunger")
             {
-                float charge = Mathf.Clamp01((pin.Age - 80) / 65f);
-                Layer(pinParts[7], p, pin.Age < 145 ? 138 - (int)(47 * charge) : 138, 114, 0, Color.white, 7);
-                if (pin.Age < 145)
+                const int windup = 65;
+                float charge = Mathf.Clamp01((windup - pin.TicksUntilServe) / (float)windup);
+                Layer(pinParts[7], p, pin.TicksUntilServe > 0 ? 138 - (int)(47 * charge) : 138, 114, 0, Color.white, 7);
+                if (pin.TicksUntilServe > 0)
                     Layer(pinParts[0], p - Point.UnitX * 51, 47, 47, 0, Color.white, 8);
-                if (charge > 0 && pin.Age < 145)
+                if (charge > 0 && pin.TicksUntilServe > 0)
                     for (int i = 0; i < 4; i++)
                         Layer(pinParts[13], p - Point.UnitX * (91 + i * 37), 30, 30, 180, new Color(1, 1, 1, charge), 8);
             }
@@ -173,7 +173,7 @@ namespace SpaceGirl
             else if (enemy.Enemy == "DoubleTrouble")
             {
                 var link = PinPose.Link(enemy.Age);
-                Layer(square, p + link / 2, 70, 5, -Mathf.Atan2(link.Y, link.X) * Mathf.Rad2Deg, Color.yellow, 8);
+                Layer(square, p + link / 2, 70, 5, Heading(link), Color.yellow, 8);
                 Layer(pinParts[15], p + link, 42, 42, 0, Color.white, 10);
             }
             else if (enemy.Enemy == "ShortCircuit")
@@ -183,21 +183,22 @@ namespace SpaceGirl
             }
             else if (enemy.Enemy == "Tilt")
             {
-                var link = new Point(70, -135 * Mathf.Sin(enemy.Age * .039f));
-                Layer(square, p + link / 2, (int)link.Length(), 4, -Mathf.Atan2(link.Y, link.X) * Mathf.Rad2Deg, Color.yellow, 7);
+                var link = new Point(70, -PinPose.Tilt(enemy.Age));
+                Layer(square, p + link / 2, (int)link.Length(), 4, Heading(link), Color.yellow, 7);
                 Layer(pinParts[12], p + link, 20, 20, 0, Color.white, 8);
             }
-            else if (enemy.Enemy == "Jackpot" && (enemy.TicksSinceVolley < 45 || enemy.TicksUntilVolley < 36))
+            else if (enemy.Enemy == "Jackpot" && PinPose.ReelsStopped(enemy))
             {
+                var symbol = pinParts[16 + PinPose.Reel(enemy)];
                 for (int i = -1; i <= 1; i++)
-                    Layer(pinParts[16 + PinPose.Reel(enemy)], p + new Point(i * 22, -4), 24, 29, 0, Color.white, 11);
+                    Layer(symbol, p + new Point(i * 22, -4), 24, 29, 0, Color.white, 11);
             }
-            else if (enemy.Enemy == "PopStar" && enemy.TicksSinceVolley < 30)
+            else if (enemy.Enemy == "PopStar" && PinPose.Pushing(enemy))
             {
                 int size = Mathf.RoundToInt(PinPose.Ring(enemy.TicksSinceVolley) * 2.18f);
                 Layer(pinParts[14], p, size, size, 0, new Color(.3f, 1, .95f, .64f), 9);
             }
-            else if (enemy.Enemy == "BallHog" && enemy.TicksUntilVolley < 83)
+            else if (enemy.Enemy == "BallHog" && PinPose.Pulling(enemy))
             {
                 int size = 205 - enemy.Age % 30 * 5;
                 Layer(pinParts[14], p, size, size, 0, new Color(1, .7f, .3f, .5f), 8);

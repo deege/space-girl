@@ -228,6 +228,7 @@ settings.keep	Comandos inalterados.
 settings.resetTitle	Restaurar padrões?
 settings.resetHelp	[submit] Confirmar • Restaurar os comandos padrão deste dispositivo?
 
+source.rumble.load	Não foi possível carregar o ajuste de vibração. Intensidade alta ativada.
 source.controls.load	Erro ao ler os comandos salvos. Os padrões estão ativos.
 source.controls.saved	Comandos salvos.
 source.controls.failed	Erro ao salvar. Comandos anteriores restaurados.

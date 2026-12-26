@@ -10,9 +10,9 @@ namespace SpaceGirl.Tests
 {
     internal sealed class ArcadeAudioTests
     {
-        /// <summary>Exercise every sound route, including the three kits and context-dependent pickups.</summary>
+        /// <summary>Compare combat routes and the opening and flyby asset inventory with the imported clips.</summary>
         [Test]
-        public void EventRoutesAndOpeningCoverAllImportedSounds()
+        public void ImportedSoundsMatchCombatRoutesAndExtraClips()
         {
             var names = new HashSet<string>();
             foreach (Cue cue in Enum.GetValues(typeof(Cue)))

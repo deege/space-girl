@@ -222,6 +222,7 @@ settings.swap	Tukar
 settings.keep	Susunan tombol tidak berubah.
 settings.resetTitle	Pulihkan pengaturan bawaan?
 settings.resetHelp	[submit] Konfirmasi • Kembalikan tombol perangkat ini ke pengaturan bawaan?
+source.rumble.load	Pengaturan getaran tidak dapat dimuat. Intensitas tinggi digunakan.
 source.controls.load	Kontrol tersimpan tidak terbaca. Pengaturan bawaan digunakan.
 source.controls.saved	Kontrol tersimpan.
 source.controls.failed	Gagal menyimpan kontrol. Tombol sebelumnya dipulihkan.

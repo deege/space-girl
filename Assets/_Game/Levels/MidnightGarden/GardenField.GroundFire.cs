@@ -82,7 +82,7 @@ namespace SpaceGirl
         {
             var mark = Actor(shot, "Seed", seed, 1, 1, 32, Color.white);
             mark.transform.localPosition = At(shot.Position.X, shot.Position.Y);
-            float angle = -Mathf.Atan2(shot.Velocity.Y, shot.Velocity.X) * Mathf.Rad2Deg;
+            float angle = Heading(shot.Velocity);
             float age = shot.TravelTicks;
             if (shot.GroundSource == "GiantClam")
             {

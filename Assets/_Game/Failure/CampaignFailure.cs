@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using static SpaceGirl.CinematicLayout;
 
 namespace SpaceGirl
 {
@@ -95,7 +96,7 @@ namespace SpaceGirl
                 dj.rectTransform.anchoredPosition = djRest + Vector2.up * (2.5f * beat);
                 if (!reduced) beam.rectTransform.localRotation = Quaternion.Euler(0, 0, -64 + 9 * Mathf.Sin(2 * Mathf.PI * t));
                 cage.rectTransform.localRotation = Quaternion.Euler(0, 0, 80 * t - 40);
-                dancer.uvRect = Bounds(beat >= 0 ? 660 : 840, 128, 180, 300, 1024);
+                dancer.uvRect = Bounds(dancer.texture, beat >= 0 ? 660 : 840, 128, 180, 300);
                 dancer.rectTransform.anchoredPosition = dancerRest + new Vector2(6 * beat, 8 * Mathf.Abs(beat));
                 float glance = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.42f, .49f, t))
                     - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.64f, .72f, t));
@@ -115,7 +116,7 @@ namespace SpaceGirl
             picture.color = new Color(1, 1, 1, 1 - interference);
             float height = Mathf.SmoothStep(1, 0, Mathf.InverseLerp(.38f, .49f, t));
             int frame = reduced ? 0 : Mathf.FloorToInt(t * 60);
-            snow.uvRect = Bounds(856 + frame * 29 % 49, 320 + frame * 43 % 71, 111, 89, snow.texture.width, snow.texture.height);
+            snow.uvRect = Bounds(snow.texture, 856 + frame * 29 % 49, 320 + frame * 43 % 71, 111, 89);
             snow.color = new Color(1, 1, 1, interference * (reduced ? .55f : 1));
             snow.rectTransform.localScale = scan.rectTransform.localScale = new Vector3(1, height, 1);
             line.enabled = !reduced && t >= .47f && t < .63f;
@@ -138,13 +139,9 @@ namespace SpaceGirl
         {
             var image = Item<RawImage>(title, x, y, w * scale, h * scale);
             image.texture = atlas;
-            image.uvRect = Bounds(left, top, w, h, atlas.width, atlas.height);
+            image.uvRect = Bounds(atlas, left, top, w, h);
             return image;
         }
-
-        /// <summary>Inset each edge by half a texel to keep adjacent artwork out of the frame.</summary>
-        private static Rect Bounds(int x, int y, int w, int h, int width, int height = 1024) =>
-            new((x + .5f) / width, 1 - (y + h - .5f) / height, (w - 1f) / width, (h - 1f) / height);
 
         /// <summary>Discard the still image when the pooled scorecard closes.</summary>
         private void OnDisable() => Destroy(gameObject);

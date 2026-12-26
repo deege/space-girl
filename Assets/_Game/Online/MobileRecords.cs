@@ -14,14 +14,14 @@ namespace SpaceGirl
         public bool CanPostScore => true;
 
 #if UNITY_IOS
-        private readonly string prefix;
+        private readonly string bundle;
         public string Name => "Game Center";
         public string Player => UCPlayer();
 
         /// <summary>Install GameKit's authentication handler once at launch.</summary>
         internal MobileRecords(string bundle)
         {
-            prefix = bundle + ".";
+            this.bundle = bundle;
             UCLogin();
         }
 
@@ -58,7 +58,7 @@ namespace SpaceGirl
             submitted = complete;
             token++;
 #if UNITY_IOS
-            UCSubmit(token, prefix + key.Replace('-', '_'), score ?? -1);
+            UCSubmit(token, OnlineSettings.AppleId(bundle, key), score ?? -1);
 #else
             bridge.CallStatic("submit", Activity, token, Player, ids[key], score ?? -1);
 #endif
@@ -103,7 +103,7 @@ namespace SpaceGirl
         public void Open(string board, Action<bool, (string name, int points)[]> complete)
         {
 #if UNITY_IOS
-            complete(UCOpen(board == null ? null : prefix + board.Replace('-', '_')) != 0, null);
+            complete(UCOpen(board == null ? null : OnlineSettings.AppleId(bundle, board)) != 0, null);
 #else
             opening = complete;
             viewTimeout = Time.realtimeSinceStartupAsDouble + 60;

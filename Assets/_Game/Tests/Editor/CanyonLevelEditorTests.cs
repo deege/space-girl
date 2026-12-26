@@ -10,7 +10,7 @@ namespace SpaceGirl.Tests
 {
     internal sealed class CanyonLevelEditorTests
     {
-        /// <summary>Compares the next live frame against the same uninterrupted pilot, including active shots.</summary>
+        /// <summary>Compares the reconstructed entrance with uninterrupted play before the first live command, including active shots.</summary>
         [TestCase(0), TestCase(2950), TestCase(5511)]
         public void HandoffReconstructsUninterruptedFlight(int tick)
         {

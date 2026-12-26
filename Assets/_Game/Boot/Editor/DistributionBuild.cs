@@ -13,7 +13,7 @@ namespace SpaceGirl.Editor
     /// <summary>Builds versioned players without changing the playtest configuration.</summary>
     internal sealed class DistributionBuild : IProcessSceneWithReport
     {
-        private const string Boot = "Assets/_Game/Boot/Boot.unity";
+        internal const string Boot = "Assets/_Game/Boot/Boot.unity";
         private const string Counter = "version.txt";
         private const BuildTarget Windows = BuildTarget.StandaloneWindows64;
         private const BuildTarget Mac = BuildTarget.StandaloneOSX;
@@ -36,10 +36,16 @@ namespace SpaceGirl.Editor
             {
                 if (!root.TryGetComponent<GardenGame>(out var game)) continue;
                 using var host = new SerializedObject(game);
-                host.FindProperty("shortStage").objectReferenceValue = null;
-                host.FindProperty("prismTest").objectReferenceValue = null;
+                StripTimelines(host);
                 host.ApplyModifiedPropertiesWithoutUndo();
             }
+        }
+
+        /// <summary>Strips development timelines on the caller's build copy before it applies the scene edits.</summary>
+        internal static void StripTimelines(SerializedObject host)
+        {
+            host.FindProperty("shortStage").objectReferenceValue = null;
+            host.FindProperty("prismTest").objectReferenceValue = null;
         }
 
         /// <summary>Builds the local 64-bit Windows campaign.</summary>
@@ -62,7 +68,7 @@ namespace SpaceGirl.Editor
             string version = ReleaseVersion(patch);
             string root = Path.GetFullPath(Path.Combine("Builds", "Full", "v" + version));
             string output = Path.Combine(root, "iOS");
-            if (!Directory.Exists(Path.Combine(root, "Mac", "UltravioletChrome.app")) || Directory.Exists(output))
+            if (!Directory.Exists(Path.Combine(root, "Mac", Launcher(false) + ".app")) || Directory.Exists(output))
                 throw new BuildFailedException($"Expected a Mac build and no existing iOS export in {root}.");
 
             BuildIOS(root, patch, BuildOptions.None);
@@ -184,6 +190,9 @@ namespace SpaceGirl.Editor
             }
         }
 
+        /// <summary>Returns the executable stem used by packaging on both desktop targets.</summary>
+        internal static string Launcher(bool demo) => demo ? "UltravioletChromeDemo" : "UltravioletChrome";
+
         /// <summary>Moves only player files out of Unity's output, keeping symbols and backups out of depots.</summary>
         private static void BuildPlayer(string work, string scene, string stage, Action<IEnumerable<string>> audit, BuildTarget target, int patch)
         {
@@ -191,7 +200,7 @@ namespace SpaceGirl.Editor
             string player = Path.Combine(work, platform);
             string output = Path.Combine(work, "Unity-" + platform);
             Directory.CreateDirectory(output);
-            string name = stage == null ? "UltravioletChrome" : "UltravioletChromeDemo";
+            string name = Launcher(stage != null);
             string launcher = name + (target == Mac ? ".app" : ".exe");
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
@@ -215,7 +224,7 @@ namespace SpaceGirl.Editor
                 else File.Move(path, destination);
             }
             Directory.Delete(output, true);
-            if (target == Mac) StorePackages.SignMac(Path.Combine(player, launcher), patch);
+            if (target == Mac) StorePackages.SignMac(Path.Combine(player, launcher), patch, stage != null);
             DemoPlaytestBuild.WriteReceipt(report, player, Path.Combine(work, platform + "-assets.tsv"),
                 stage ?? "campaign", audit);
         }

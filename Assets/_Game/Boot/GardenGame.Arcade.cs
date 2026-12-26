@@ -12,10 +12,7 @@ namespace SpaceGirl
         /// <summary>Offer both encounters in campaign order without granting stage access or posting scores.</summary>
         private void ShowBossPairs()
         {
-            RestoreClock();
-            StopFlight();
-            field.Attract(campaign[0].scenery);
-            sound.StartPlaylist(sounds.menu.Gain, sounds.menu.Clip);
+            PrepareArcadeMenu();
             var pairs = new CampaignStage[campaign.Length + bossPreviews.Length];
             foreach (var stage in campaign) pairs[stage.Load().campaignSlot - 1] = stage;
             foreach (var stage in bossPreviews) pairs[stage.Load().campaignSlot - 1] = stage;
@@ -36,10 +33,10 @@ namespace SpaceGirl
 
         private bool Rush => runKind == RunKind.BossRush;
         private bool Challenge => Rush || runKind == RunKind.ScoreAttack;
-        private string ChallengeKey => Rush ? "boss-rush" : campaign[stageIndex].stageId;
+        private string ChallengeKey => Rush ? IArcadeScores.BossRush : campaign[stageIndex].stageId;
         private string ChallengeTitle => text[Rush ? "challenge.rush" : "challenge.attack"];
 
-        /// <summary>Offer only stages reached in Campaign, including the current stage-boundary save.</summary>
+        /// <summary>Offer reached stages. A checkpoint also unlocks stages preceding its destination.</summary>
         private void ShowScoreAttack() => AttackAlbums(null);
 
         /// <summary>Return from the heroine carousel to the same unlocked sleeve.</summary>
@@ -49,7 +46,6 @@ namespace SpaceGirl
         /// <summary>Keep the chosen stage fixed through kit selection and fresh attempts.</summary>
         private void ChooseAttack(CampaignStage stage)
         {
-            if (!reached.Contains(stage.stageId)) return;
             stageIndex = Array.IndexOf(campaign, stage);
             runKind = RunKind.ScoreAttack;
             ChooseChallenge();

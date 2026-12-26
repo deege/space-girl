@@ -228,6 +228,7 @@ settings.keep	Przypisania bez zmian.
 settings.resetTitle	Przywrócić domyślne?
 settings.resetHelp	[submit] Potwierdź • Przywrócić domyślne sterowanie na tym urządzeniu?
 
+source.rumble.load	Nie udało się wczytać ustawień wibracji. Użyto silnych wibracji.
 source.controls.load	Błąd odczytu sterowania. Użyto ustawień domyślnych.
 source.controls.saved	Zapisano sterowanie.
 source.controls.failed	Błąd zapisu. Przywrócono poprzednie sterowanie.

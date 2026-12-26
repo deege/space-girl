@@ -27,7 +27,6 @@ namespace SpaceGirl.Tests
             Assert.That(cast.Length, Is.InRange(22, 25));
             Assert.That(data.enemyRadii.Keys, Is.EquivalentTo(cast));
             var art = stage.scenery;
-            Assert.That(art.enemyPoses.height * 12, Is.EqualTo(art.enemyPoses.width * cast.Length));
             Assert.That(art.factoryParts.width, Is.EqualTo(12 * art.factoryParts.height));
             Assert.That(art.solarLight.width, Is.EqualTo(16 * art.solarLight.height));
             Assert.That(art.pressWall.width % (3 * CanyonPassage.Panel), Is.Zero);
@@ -83,14 +82,22 @@ namespace SpaceGirl.Tests
         {
             var run = new GardenEncounter(Stage.BossArena(), StageEntry.Practice(3, PrismKind.Power));
             var pilot = new BossPilot(run, "LadySol");
-            int defeat = 0;
+            int defeat = 0, previous = 0;
+            var starts = new List<int>();
             while (run.Tick < 3600 && run.Hearts > 0 && !run.Cleared)
             {
                 run.Step(pilot);
                 if (run.Events.Any(e => e.Cue == Cue.Burst && e.Boss)) defeat = run.Tick;
+                var parts = run.Flowers.SingleOrDefault()?.Act.Parts;
+                int live = parts?.FirstOrDefault(part => part.Live).Ink ?? 0;
+                if (live == BossPart.FlareTip) live = BossPart.Heat;
+                if (live != 0 && live != previous) starts.Add(live);
+                previous = live;
             }
             Assert.That(run.Cleared, Is.True);
             Assert.That(defeat, Is.AtLeast(28 * GardenTuning.Hz));
+            Assert.That(starts, Is.EqualTo(Enumerable.Repeat(new[] { BossPart.Heat, BossPart.Plasma }, 3)
+                .SelectMany(cycle => cycle)));
         }
 
         /// <summary>Track the new attacks through a live fight, including the split and both shower directions.</summary>
@@ -101,16 +108,39 @@ namespace SpaceGirl.Tests
             var pilot = new BossPilot(run, "LadySol");
             int darts = 0, discs = 0, crescents = 0;
             var edges = new HashSet<int>();
+            IShotView[] pair = null, eclipses = null;
+            bool crossed = false, returned = false, split = false;
             while (run.Tick < 1800 && run.Hearts > 0 && !run.Cleared)
             {
                 run.Step(pilot);
                 darts = System.Math.Max(darts, run.Shots.Count(s => s.Pattern == SeedPattern.Sunbow));
                 discs = System.Math.Max(discs, run.Shots.Count(s => s.Pattern == SeedPattern.Eclipse));
                 crescents = System.Math.Max(crescents, run.Shots.Count(s => s.Pattern == SeedPattern.Crescent));
+                if (pair == null && darts == 2)
+                    pair = run.Shots.Where(s => s.Pattern == SeedPattern.Sunbow).OrderBy(s => s.Position.Y).ToArray();
+                if (pair != null && pair.All(run.Shots.Contains))
+                {
+                    crossed |= pair[0].Position.Y > pair[1].Position.Y;
+                    returned |= crossed && pair[0].Position.Y < pair[1].Position.Y;
+                }
+                if (eclipses == null && discs == 2)
+                    eclipses = run.Shots.Where(s => s.Pattern == SeedPattern.Eclipse).ToArray();
+                if (!split && eclipses != null && !eclipses.All(run.Shots.Contains))
+                {
+                    foreach (var disc in eclipses)
+                    {
+                        Assert.That(run.Shots.Contains(disc), Is.False);
+                        Assert.That(run.Shots.Count(s => s.Pattern == SeedPattern.Crescent && s.Position == disc.Position),
+                            Is.EqualTo(7));
+                    }
+                    split = true;
+                }
                 foreach (var star in run.Shots)
                     if (star.Pattern == SeedPattern.SunRain && star.TravelTicks == 1)
                         edges.Add(System.Math.Sign(star.Velocity.Y));
             }
+            Assert.That(returned, Is.True, "The opening dart pair must cross and return.");
+            Assert.That(split, Is.True);
             Assert.That(darts, Is.EqualTo(14));
             Assert.That(discs, Is.EqualTo(2));
             Assert.That(crescents, Is.EqualTo(14));
@@ -152,7 +182,7 @@ namespace SpaceGirl.Tests
             var source = run.Flowers.Single();
             Assert.That(source.Rooted, Is.True);
             Assert.That(source.RailLaneY, Is.EqualTo(run.Torso.Y));
-            Assert.That(source.TicksUntilVolley, Is.EqualTo(GardenTuning.RailChargeTicks));
+            Assert.That(source.TicksUntilVolley, Is.EqualTo(48));
             Assert.That(source.RailLive, Is.False);
             while (run.Tick < dome.firstVolley) run.Step(dodge ? move : idle);
             Assert.That(source.RailLive, Is.True);

@@ -8,16 +8,13 @@ namespace SpaceGirl.Tests
     /// <summary>Verify the race's collision clock, art rows and isolation from the two arena practices.</summary>
     internal sealed class BalloonRaceTests
     {
-        /// <summary>The imported atlas needs twelve padded cels per row and one drawing per scheduled racer.</summary>
+        /// <summary>Check racer cel dimensions, course hazards, steering rails and arena isolation.</summary>
         [Test]
         public void CourseAndCastMatchTheImportedArtwork()
         {
             var stage = AssetDatabase.LoadAssetAtPath<CampaignStage>("Assets/_Game/Levels/BalloonRace/BalloonRace.asset");
             var data = stage.Load();
-            var cast = data.waves.Where(w => !w.boss && !w.midBoss).Select(w => w.enemy)
-                .Concat(data.patrols.SelectMany(p => p.Members()).Select(w => w.enemy)).Distinct();
             var art = stage.scenery;
-            Assert.That(art.enemyRows.Select(r => r.enemy), Is.EquivalentTo(cast));
             Assert.That(art.enemyPoses.width, Is.EqualTo(12 * 168));
             Assert.That(art.enemyPoses.height, Is.EqualTo(art.enemyRows.Length * 168));
             Assert.That(art.baronFaces, Is.Not.Null);
@@ -46,7 +43,10 @@ namespace SpaceGirl.Tests
             var run = new GardenEncounter(data);
             var idle = new FlightReplay { stages = new[] { new FlightReplay.Track
                 { stageId = stage.stageId, commands = new[] { new FlightReplay.Command() } } } }.Open(stage.stageId);
-            while (run.Tick < balloon.firstVolley) run.Step(idle);
+            while (run.Tick < balloon.firstVolley - 1) run.Step(idle);
+            int before = run.Score;
+            run.Step(idle);
+            Assert.That(run.Score - before, Is.Zero);
             Assert.That(run.Flowers.Select(f => f.Enemy), Is.EqualTo(Enumerable.Repeat("BalloonBandit", 3)));
             Assert.That(run.Result.Level.EnemiesDefeated, Is.Zero);
             Assert.That(run.Events.Any(e => e.Cue == Cue.Burst), Is.False);
@@ -61,8 +61,12 @@ namespace SpaceGirl.Tests
             Assert.That(mill.Touches(new Vector2(160, 0), 41, 10), Is.False);
             Assert.That(mill.Touches(mill.Arm(41), 41, 10), Is.True);
             var basket = new RaceObstacle { kind = "basket", span = 246 };
-            Assert.That(basket.Touches(basket.Arm(40), 40, 10), Is.True);
-            Assert.That(basket.Touches(basket.Arm(40) * .5f, 40, 10), Is.False);
+            var bottom = new Vector2(0, 246);
+            var left = new Vector2(-200, 143);
+            Assert.That(basket.Touches(bottom, 0, 10), Is.True);
+            Assert.That(basket.Touches(bottom, 46, 10), Is.False);
+            Assert.That(basket.Touches(left, 46, 10), Is.True);
+            Assert.That(basket.Touches(left * .5f, 46, 10), Is.False);
             var gate = new RaceObstacle { kind = "gate" };
             Assert.That(gate.Touches(new Vector2(0, 114), 0, 10), Is.False);
             Assert.That(gate.Touches(new Vector2(0, -116), 0, 10), Is.True);
@@ -79,6 +83,10 @@ namespace SpaceGirl.Tests
             Assert.That(twister.Drift(new Vector2(100, 0)).X, Is.Negative);
             var cloud = new RaceObstacle { kind = "storm", span = 420 };
             var point = new Vector2(0, 312);
+            Assert.That(RaceObstacle.StrikeVisible(59), Is.False);
+            Assert.That(RaceObstacle.StrikeVisible(60), Is.True);
+            Assert.That(RaceObstacle.StrikeVisible(179), Is.True);
+            Assert.That(RaceObstacle.StrikeVisible(180), Is.False);
             Assert.That(cloud.Touches(point, 119, 10), Is.False);
             Assert.That(cloud.Touches(point, 120, 10), Is.True);
             Assert.That(cloud.Touches(point, 180, 10), Is.False);

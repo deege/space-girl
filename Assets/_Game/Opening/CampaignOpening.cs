@@ -2,9 +2,31 @@ using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using static SpaceGirl.CinematicLayout;
 
 namespace SpaceGirl
 {
+    /// <summary>Shared coordinates, atlas sampling and timing for the illustrated sequences.</summary>
+    internal static class CinematicLayout
+    {
+        /// <summary>Inset SVG bounds by half a texel to prevent seams.</summary>
+        internal static Rect Bounds(Texture atlas, int x, int y, int w, int h) =>
+            new((x + .5f) / atlas.width, 1 - (y + h - .5f) / atlas.height, (w - 1f) / atlas.width, (h - 1f) / atlas.height);
+
+        /// <summary>Uses the Garden's 1280 by 720 coordinates inside the taller Deck canvas.</summary>
+        internal static void Place(Graphic layer, float x, float y, float scale = 1, float angle = 0, bool mirror = false)
+        {
+            var rect = layer.rectTransform;
+            rect.anchoredPosition = new Vector2(x - 640, 360 - y);
+            rect.localScale = new Vector3(mirror ? -scale : scale, scale, 1);
+            rect.localRotation = Quaternion.Euler(0, 0, angle);
+        }
+
+        /// <summary>Expands a normalized timing interval into an eased motion.</summary>
+        internal static float Ease(float t, float from, float to) =>
+            Mathf.SmoothStep(0, 1, Mathf.InverseLerp(from, to, t));
+    }
+
     /// <summary>Three timed illustrations on the menu canvas. The flight clock stays stopped throughout.</summary>
     internal sealed class CampaignOpening : MonoBehaviour, ISubmitHandler, ICancelHandler, IPointerClickHandler
     {
@@ -106,23 +128,9 @@ namespace SpaceGirl
             source ??= atlas;
             var image = Element<RawImage>(title, width, height);
             image.texture = source;
-            image.uvRect = new Rect((x + .5f) / source.width, 1 - (y + height - .5f) / source.height,
-                (width - 1f) / source.width, (height - 1f) / source.height);
+            image.uvRect = Bounds(source, x, y, width, height);
             return image;
         }
-
-        /// <summary>Uses the Garden's 1280 by 720 coordinates inside the taller Deck canvas.</summary>
-        private static void Place(Graphic layer, float x, float y, float scale = 1, float angle = 0, bool mirror = false)
-        {
-            var rect = layer.rectTransform;
-            rect.anchoredPosition = new Vector2(x - 640, 360 - y);
-            rect.localScale = new Vector3(mirror ? -scale : scale, scale, 1);
-            rect.localRotation = Quaternion.Euler(0, 0, angle);
-        }
-
-        /// <summary>Expands a normalized timing interval into an eased motion.</summary>
-        private static float Ease(float t, float from, float to) =>
-            Mathf.SmoothStep(0, 1, Mathf.InverseLerp(from, to, t));
 
         /// <summary>Uses elapsed time so frame rate and gameplay pause cannot change the cut points.</summary>
         private void Update() => Show(Elapsed);
@@ -152,7 +160,7 @@ namespace SpaceGirl
             previous = seconds;
         }
 
-        /// <summary>Fire once even when a long frame steps past the cue.</summary>
+        /// <summary>Detect a cue crossed between frames while its shot is still active.</summary>
         private bool Crossed(float seconds) => previous < seconds && Elapsed >= seconds;
 
         /// <summary>Close both fingers about the sun before pulling the light out of Earth's atmosphere.</summary>

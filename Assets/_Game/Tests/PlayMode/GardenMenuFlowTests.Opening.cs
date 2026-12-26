@@ -133,6 +133,8 @@ namespace SpaceGirl.Tests
                 InputSystem.QueueStateEvent(gamepad, new GamepadState());
                 yield return null;
                 yield return null;
+                yield return Tap(pad, Key.Z, GamepadButton.South);
+                Assert.That(game.FlightWorld.Shots.Any(shot => shot.Kind == ShotKind.Bolt), Is.True);
                 yield return Tap(pad, Key.X, GamepadButton.West);
                 Assert.That(game.FlightWorld.Shots.Any(shot => shot.Kind == ShotKind.Bomb), Is.True);
                 yield return Tap(pad, Key.Escape, GamepadButton.Start);

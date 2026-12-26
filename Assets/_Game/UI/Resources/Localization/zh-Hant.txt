@@ -222,6 +222,7 @@ settings.swap	交換
 settings.keep	按鍵設定未更改。
 settings.resetTitle	恢復預設設定？
 settings.resetHelp	[submit] 確認 • 恢復此裝置的預設按鍵設定嗎？
+source.rumble.load	無法讀取控制器震動設定。已使用「強」。
 source.controls.load	無法讀取按鍵設定。已使用預設設定。
 source.controls.saved	按鍵設定已儲存。
 source.controls.failed	儲存失敗。已恢復之前的按鍵設定。

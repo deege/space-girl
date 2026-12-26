@@ -101,7 +101,7 @@ namespace SpaceGirl
             remainder = 0;
         }
 
-        /// <summary>Samples the normal gameplay controls and renders every confirmed tick.</summary>
+        /// <summary>Forwards cues for each simulation tick and renders once per frame, including while frozen.</summary>
         private void Update()
         {
             if (width != Screen.width || height != Screen.height)
@@ -140,7 +140,7 @@ namespace SpaceGirl
                 case Cue.Fire: last = $"Power {run.Power} Fire"; break;
                 case Cue.Bomb: last = "Ground Bomb"; break;
                 case Cue.PrismRelease:
-                    last = Enum.TryParse(cue.Source, out PrismKind kind) ? WeaponTestPanel.ChargeName(kind) : cue.Source;
+                    last = WeaponTestPanel.ChargeName(Enum.Parse<PrismKind>(cue.Source));
                     if (cue.ScoreAwarded > 0) last += $" (+{cue.ScoreAwarded})";
                     break;
             }

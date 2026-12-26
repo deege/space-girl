@@ -38,16 +38,22 @@ namespace SpaceGirl.Tests
                 Is.EqualTo(canvas.GetComponentsInChildren<PracticeRecord>()[5].gameObject));
         }
 
+        /// <summary>Open Solar Bloom through the first side of Boss Revue.</summary>
+        private IEnumerator ChooseSolarBloom(bool capture = false)
+        {
+            yield return PadChoose("Arcade");
+            yield return PadChoose("Boss Revue");
+            if (capture) SaveFrame("Revue");
+            yield return PadChoose("Side A  /  01–05");
+            yield return PadChoose("Midnight Garden");
+            yield return PadChoose("Solar Bloom");
+        }
+
         /// <summary>Check that a rehearsal keeps its mode separate from the campaign.</summary>
         [UnityTest]
         public IEnumerator BossRevueShowsModeOnAlbum()
         {
-            yield return PadChoose("Arcade");
-            yield return PadChoose("Boss Revue");
-            SaveFrame("Revue");
-            yield return PadChoose("Side A  /  01–05");
-            yield return PadChoose("Midnight Garden");
-            yield return PadChoose("Solar Bloom");
+            yield return ChooseSolarBloom(capture: true);
             Assert.That(Label("Record mode").text, Is.EqualTo("BOSS REVUE"));
             SaveFrame("Revue-heroine");
         }
@@ -87,10 +93,32 @@ namespace SpaceGirl.Tests
             SaveFrame("Attack-defeat");
             yield return Choose("Restart Attempt");
             AssertFreshHud();
+            var previous = game.FlightWorld;
             yield return Tap(false, Key.Escape, GamepadButton.Start);
             yield return Choose("Restart Attempt");
+            Assert.That(game.FlightTick, Is.Positive);
+            Assert.That(game.FlightWorld, Is.Not.SameAs(previous));
+            AssertFreshHud();
+            Assert.That(Label("stage-name").text, Is.EqualTo("SCORE ATTACK · NORMAL · 1"));
             Assert.That(scores.Read("midnight-garden", "Normal").Length, Is.EqualTo(1));
             Assert.That(slot.Current, Is.Null);
+        }
+
+        private string CampaignPath => Path.Combine(profile, "Campaign.es3");
+
+        /// <summary>Keep a byte-for-byte copy of the eligible entrance before Arcade opens.</summary>
+        private byte[] SaveRankedCanyon(EasySaveRunStore store)
+        {
+            store.Save(RankedCanyonEntrance());
+            return File.ReadAllBytes(CampaignPath);
+        }
+
+        /// <summary>Reopen Boot against the prepared campaign file.</summary>
+        private IEnumerator ReloadCampaign(IRunSaveStore store)
+        {
+            campaignStore = store;
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
         }
 
         /// <summary>Fly a full stage on the standard kit without spending an eligible campaign entrance.</summary>
@@ -98,23 +126,14 @@ namespace SpaceGirl.Tests
         public IEnumerator ScoreAttackCompletesWithoutConsumingContinue()
         {
             var store = new EasySaveRunStore(profile);
-            var entrance = StageEntry.Starter.Checkpoint("chrome-canyon");
-            entrance.runId = System.Guid.NewGuid().ToString("N");
-            entrance.ranked = entrance.recordsEligible = true;
-            store.Save(entrance);
-            var path = Path.Combine(profile, "Campaign.es3");
-            byte[] original = File.ReadAllBytes(path);
-            campaignStore = store;
-            yield return SceneManager.UnloadSceneAsync(boot);
-            yield return LoadBoot();
+            var original = SaveRankedCanyon(store);
+            yield return ReloadCampaign(store);
             yield return PadChoose("Arcade");
             yield return PadChoose("Score Attack");
             yield return PadChoose("Midnight Garden");
             yield return Tap(true, Key.None, GamepadButton.South);
             yield return PadChoose("Start Attempt");
-            string route = Application.isEditor ? "Tools/Playtests/Campaign.json" :
-                Path.Combine(Application.streamingAssetsPath, "Campaign.json");
-            var track = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(route)).stages.First();
+            var track = CampaignReplay().stages.First();
             yield return FlyWithGamepad(Game.GetComponent<GardenGame>(), track, false);
             Assert.That(Label("title").text, Is.EqualTo("Score Attack"));
             var scores = new ArcadeScores(profile);
@@ -122,7 +141,7 @@ namespace SpaceGirl.Tests
             Assert.That(score.cleared && score.points > 0, Is.True);
             Assert.That(scores.Read("chrome-canyon", "Normal"), Is.Empty);
             Assert.That(store.LoadLedger().clears, Is.Empty);
-            Assert.That(File.ReadAllBytes(path), Is.EqualTo(original));
+            Assert.That(File.ReadAllBytes(CampaignPath), Is.EqualTo(original));
             SaveFrame("Attack-complete");
         }
 
@@ -135,15 +154,8 @@ namespace SpaceGirl.Tests
             {
                 runId = System.Guid.NewGuid().ToString("N"), stageId = "inside-the-prism", difficulty = "Hard", ticks = 15000
             }, null);
-            var entrance = StageEntry.Starter.Checkpoint("chrome-canyon");
-            entrance.runId = System.Guid.NewGuid().ToString("N");
-            entrance.ranked = entrance.recordsEligible = true;
-            store.Save(entrance);
-            var path = Path.Combine(profile, "Campaign.es3");
-            byte[] original = File.ReadAllBytes(path);
-            campaignStore = store;
-            yield return SceneManager.UnloadSceneAsync(boot);
-            yield return LoadBoot();
+            var original = SaveRankedCanyon(store);
+            yield return ReloadCampaign(store);
             yield return PadChoose("Arcade");
             SaveFrame("Arcade-unlocked");
             yield return PadChoose("Boss Rush");
@@ -191,13 +203,13 @@ namespace SpaceGirl.Tests
             Assert.That(scores.Read("boss-rush", "Hard").Single().cleared, Is.True);
             Assert.That(scores.Read("boss-rush", "Normal"), Is.Empty);
             Assert.That(scores.Read("chrome-canyon", "Hard"), Is.Empty);
-            Assert.That(File.ReadAllBytes(path), Is.EqualTo(original));
+            Assert.That(File.ReadAllBytes(CampaignPath), Is.EqualTo(original));
             SaveFrame("Rush-complete");
             yield return PadChoose("Restart Attempt");
             yield return null;
             Assert.That(game.FlightWorld.Flowers.Single().Enemy, Is.EqualTo(bosses[0]));
             Assert.That(((GardenEncounter)game.FlightWorld).Hearts, Is.EqualTo(3));
-            Assert.That(File.ReadAllBytes(path), Is.EqualTo(original));
+            Assert.That(File.ReadAllBytes(CampaignPath), Is.EqualTo(original));
         }
     }
 }

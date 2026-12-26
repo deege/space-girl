@@ -228,6 +228,7 @@ settings.keep	Knappene er uendret.
 settings.resetTitle	Gjenopprette standardvalg?
 settings.resetHelp	[submit] Bekreft • Gjenopprette standardknappene for denne enheten?
 
+source.rumble.load	Kunne ikke laste inn vibrasjonsinnstillingen. Høy styrke brukes.
 source.controls.load	Kunne ikke laste inn kontrollene. Standardvalg brukes.
 source.controls.saved	Kontroller lagret.
 source.controls.failed	Kunne ikke lagre. Tidligere kontroller gjenopprettet.

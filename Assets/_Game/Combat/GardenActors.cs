@@ -23,6 +23,9 @@ namespace SpaceGirl
 
     internal sealed class Flower : IFlowerView
     {
+        internal const float EelLength = 134;
+        internal const int EelInset = 9, ZeppelinInset = 12;
+        internal const int CruiserHalfLength = 25, ZeppelinHalfLength = 50;
         internal readonly Wave Wave;
         public CanyonMachine Machine { get; }
         internal Flower Partner;
@@ -74,7 +77,7 @@ namespace SpaceGirl
             Enemy == "PhantomCruiser" && Age < HauntedDriveIn.Charge ||
             Enemy == "SlingShot" && TicksUntilVolley is > 0 and < 32;
         public BossAct Act { get; internal set; }
-        public bool Boss => Wave.boss || Wave.midBoss || Wave.enemy == "SolarBloom";
+        public bool Boss => Wave.boss || Wave.midBoss;
         public bool Soloist => Wave.soloist;
         public int SolidIn { get; internal set; }
         public string Enemy => Wave.enemy;
@@ -86,7 +89,7 @@ namespace SpaceGirl
         public int? EchoDelay { get; }
         public bool Solar => Wave.attack == "solar-fan";
         internal int? CoreRadius;
-        public int Radius => Act?.Radius ?? CoreRadius ?? (Wave.midBoss && Solar ? 96 : Solar ? (InSecondPhase ? 202 : 182) : Boss ? 86 :
+        public int Radius => Act?.Radius ?? CoreRadius ?? (Solar ? 96 : Boss ? 86 :
             Enemy == "PinWizard" ? 41 : Enemy == "Zeppelin" ? 47 : Enemy == "WeatherBalloon" ? 23 + Math.Min(Age / 5, 31) :
             Enemy == "GardenEel" ? 17 : Enemy == "SeaCucumber" ? 21 : Rooted ? 34 : 22);
         public int WarningTicks { get; internal set; } = 30;
@@ -146,14 +149,15 @@ namespace SpaceGirl
                 return Vector2.DistanceSquared(Position + HauntedDriveIn.Lens, point) <= lens * lens;
             }
             if (Enemy is "PhantomCruiser" or "ScreamCrawler")
-                return CanyonMachine.HitsSegment(point - Position, new Vector2(25, 0), radius, true);
+                return CanyonMachine.HitsSegment(point - Position, new Vector2(CruiserHalfLength, 0), radius, true);
             if (Vector2.DistanceSquared(Position, point) <= radius * radius) return true;
-            if (Enemy == "Zeppelin") return CanyonMachine.HitsSegment(point - Position, new Vector2(50, 0), radius - 12, true);
+            if (Enemy == "Zeppelin")
+                return CanyonMachine.HitsSegment(point - Position, new Vector2(ZeppelinHalfLength, 0), radius - ZeppelinInset, true);
             if (Enemy == "ElectricEel")
             {
                 // The narrow core is hittable. Spare the player contact with the outer sparks.
-                float behind = Math.Clamp(point.X - Position.X, 0, 134);
-                float reach = radius - 9;
+                float behind = Math.Clamp(point.X - Position.X, 0, EelLength);
+                float reach = radius - EelInset;
                 return Vector2.DistanceSquared(Position + new Vector2(behind, 0), point) <= reach * reach;
             }
             foreach (var link in Links)
@@ -186,7 +190,7 @@ namespace SpaceGirl
             Position.Y = center + Math.Sign(Wave.sway) * swing * MathF.Sin(turn);
         }
 
-        /// <summary>Advances the flower along its approach and sinusoidal flight path by one tick.</summary>
+        /// <summary>Saves the last position and advances the authored path before ClearTerrain reapplies the detour.</summary>
         internal void Fly(CanyonPassage rink = null, bool conveyor = false)
         {
             PreviousPosition = Position;
@@ -262,7 +266,7 @@ namespace SpaceGirl
         {
             Data = data;
             entryCamera = data.anchoredToRoute ? cameraTravel : null;
-            Position = new Vector2(data.startX > 0 ? data.startX : 1390, data.y);
+            Position = new Vector2(data.EntryX, data.y);
         }
 
         /// <summary>Shares the solid silhouette between torso contact and shot interception.</summary>
@@ -302,7 +306,7 @@ namespace SpaceGirl
             if (entryCamera.HasValue && cameraTravel.HasValue)
             {
                 var delta = (cameraTravel.Value - entryCamera.Value) * 100;
-                Position = new Vector2((Data.startX > 0 ? Data.startX : 1390) - delta.X, Data.y + delta.Y);
+                Position = new Vector2(Data.EntryX - delta.X, Data.y + delta.Y);
             }
             else
             {
@@ -429,16 +433,16 @@ namespace SpaceGirl
         private static int RadiusFor(Flower emitter) => emitter.Enemy switch
         {
             "TapeWasp" or "ScrapClaw" or "Skydiver" or "NeonTetra" or
-            "TicketMeter" or "ShortCircuit" or "BooCrew" or "Meteorite" or "GlassMoth" => 4,
+            "TicketMeter" or "ShortCircuit" or "BooCrew" or "Meteorite" => 4,
             "EchoBud" or "JackBoot" or "FlyingAce" or "Clownfish" or "Sailfish" or
             "NeonBat" or "TaxiCab" or "SlingShot" or "FlyingSaucer" or "TwinSuns" or "Ziggy" => 5,
             "VinylFly" or "ForgePod" or "Barnstormer" or "RibbonRay" or "StarPuffer" or
             "ElectricEel" or "DiscoStar" or "PowerPlug" or "DoubleTrouble" or "PopcornPoltergeist" or
-            "Pulsar" or "Quasar" or "MirrorSpider" => 7,
+            "Pulsar" or "Quasar" => 7,
             "ThornCrown" or "BoilerTrain" or "BassCab" or "RedBaroness" or "ReefShark" or
             "Hammerhead" or "MirrorBall" or "Jackpot" or "Usher" or "VinylVortex" or "IceGiant" => 8,
             "VelvetSnaptrap" or "RailBattery" or "Bombardier" or "FlyingCircus" or "GiantClam" or
-            "BoomBox" or "EightBall" or "BlackHole" or "ShardObelisk" => 9,
+            "BoomBox" or "EightBall" or "BlackHole" => 9,
             "Tripwing" or "ZipBat" => 4,
             "AmpWasp" or "PickPunk" or "PopRock" => 5,
             "LavaLamp" or "ShroomPop" or "DiscoRay" or "RinkRat" or "MixTape" or "KeyGeist" => 6,

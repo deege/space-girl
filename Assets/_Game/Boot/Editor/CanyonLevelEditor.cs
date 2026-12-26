@@ -10,7 +10,6 @@ namespace SpaceGirl.Editor
     internal sealed partial class CanyonLevelEditor : EditorWindow
     {
         internal const string StageAsset = "Assets/_Game/Levels/ChromeCanyon/ChromeCanyon.asset";
-        private const string BootAsset = "Assets/_Game/Boot/Boot.unity";
         private const string PreviousScene = "SpaceGirl.CanyonRehearsal.PreviousStartScene";
         [SerializeField] private int tick, landmark = -1, knot = -1;
         [SerializeField] private string platform;
@@ -55,6 +54,12 @@ namespace SpaceGirl.Editor
         {
             data = null;
             editIsland = null;
+            InvalidatePreview();
+        }
+
+        /// <summary>Forces projection and rehearsal checks to use the current route on the next repaint.</summary>
+        private void InvalidatePreview()
+        {
             previewTick = -1;
             message = null;
             lastPlayable = -1;
@@ -62,7 +67,7 @@ namespace SpaceGirl.Editor
             SceneView.RepaintAll();
         }
 
-        /// <summary>Loads only when the timeline changes and keeps restored selections in range.</summary>
+        /// <summary>Lazily reloads invalidated stage data and clamps the restored selections.</summary>
         private bool Refresh()
         {
             if (!stage) stage = AssetDatabase.LoadAssetAtPath<CampaignStage>(StageAsset);
@@ -181,11 +186,7 @@ namespace SpaceGirl.Editor
         {
             Undo.RecordObject(Route, label);
             EditorUtility.SetDirty(Route);
-            previewTick = -1;
-            message = null;
-            lastPlayable = -1;
-            Repaint();
-            SceneView.RepaintAll();
+            InvalidatePreview();
         }
 
         /// <summary>Persists just the route and the stage artwork edited in this window.</summary>
@@ -211,7 +212,7 @@ namespace SpaceGirl.Editor
                 var previous = EditorSceneManager.playModeStartScene;
                 SessionState.SetString(PreviousScene, previous ? AssetDatabase.GetAssetPath(previous) : "");
                 SessionState.SetInt(CanyonRehearsal.LaunchKey, tick);
-                EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(BootAsset);
+                EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(DistributionBuild.Boot);
                 EditorApplication.EnterPlaymode();
             }
             catch (Exception error) { message = error.Message; }

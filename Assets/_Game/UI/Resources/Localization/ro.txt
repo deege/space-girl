@@ -228,6 +228,7 @@ settings.keep	Comenzile nu s-au schimbat.
 settings.resetTitle	Revii la setările inițiale?
 settings.resetHelp	[submit] Confirmă • Restabilești comenzile implicite ale dispozitivului?
 
+source.rumble.load	Setarea vibrațiilor nu s-a încărcat. Se folosesc vibrații puternice.
 source.controls.load	Comenzile nu s-au încărcat. Se folosesc cele implicite.
 source.controls.saved	Comenzi salvate.
 source.controls.failed	Salvare eșuată. S-a revenit la comenzile anterioare.

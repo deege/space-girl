@@ -228,6 +228,7 @@ settings.keep	Bindings unchanged.
 settings.resetTitle	Restore defaults?
 settings.resetHelp	[submit] Confirm choice    •    Restore the factory bindings for this device?
 
+source.rumble.load	Could not load the rumble setting. Using High.
 source.controls.load	Could not read saved controls. Defaults are active.
 source.controls.saved	Controls saved.
 source.controls.failed	Could not save controls. Previous bindings restored.

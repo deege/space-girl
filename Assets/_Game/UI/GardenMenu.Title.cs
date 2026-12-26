@@ -6,7 +6,7 @@ namespace SpaceGirl
     internal sealed partial class GardenMenu
     {
         [SerializeField, Tooltip("Text-free artwork behind the main menu.")] private Sprite concert;
-        [SerializeField, Tooltip("Default title when Resources/Localization/Wordmarks/<locale> is missing. Clear to hide all titles.")]
+        [SerializeField, Tooltip("Default title when Resources/Localization/Wordmarks/<locale> is missing. Clear to hide the menu logo.")]
         private Sprite wordmark;
         [SerializeField, Tooltip("Gold record used only on the selected menu row.")] private Sprite selection;
         [SerializeField, Tooltip("Light reflected from stars and helmet glass.")] private Sprite shine;
@@ -99,7 +99,6 @@ namespace SpaceGirl
             if (active && !poster) BuildPoster();
             if (turntable && turntable.gameObject.activeSelf)
             {
-                overlay.color = RecordCarousel.Ocean;
                 turntable.gameObject.SetActive(false);
                 hint.GetComponent<LayoutElement>().ignoreLayout = false;
                 kicker.fontSize = 21;
@@ -129,7 +128,6 @@ namespace SpaceGirl
                 turntable.SetAsFirstSibling();
             }
             if (border) border.gameObject.SetActive(false);
-            overlay.color = RecordCarousel.Ocean;
             turntable.gameObject.SetActive(true);
             hint.GetComponent<LayoutElement>().ignoreLayout = true;
             hint.rectTransform.anchorMin = hint.rectTransform.anchorMax = new Vector2(0, .5f);

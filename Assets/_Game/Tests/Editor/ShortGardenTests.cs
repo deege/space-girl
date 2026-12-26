@@ -49,13 +49,24 @@ namespace SpaceGirl.Tests
             var run = new GardenEncounter(new GardenStageData { minimumTicks = duration }, StageEntry.Starter, heroine: heroine);
             var pilot = new Pilot { Command = new FlightCommand(Vector2.Zero, bomb: true) };
             run.Step(pilot);
-            Assert.That(run.Shots.Single().Velocity.X == 0, Is.EqualTo(heroine == Heroine.SpaceRacer));
+            float forward = run.Shots.Single().Velocity.X;
+            if (heroine == Heroine.SpaceRacer) Assert.That(forward, Is.Zero);
+            else Assert.That(forward, Is.Positive);
             pilot.Command = default;
             int landings = 0;
+            float lastRise = float.PositiveInfinity;
             for (int step = 1; step < duration && !run.Cleared; step++)
             {
                 run.Step(pilot);
-                landings += run.Events.Count(e => e.Cue == Cue.Land);
+                foreach (var evt in run.Events)
+                {
+                    if (evt.Cue != Cue.Land) continue;
+                    landings++;
+                    if (landings >= expectedLandings) continue;
+                    float rise = -run.Shots.Single().Velocity.Y;
+                    Assert.That(rise, Is.Positive.And.LessThan(lastRise));
+                    lastRise = rise;
+                }
             }
             Assert.That(run.Cleared, Is.True);
             Assert.That(landings, Is.EqualTo(expectedLandings));

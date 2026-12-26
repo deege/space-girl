@@ -228,6 +228,7 @@ settings.keep	Atamalar değişmedi.
 settings.resetTitle	Varsayılana dönülsün mü?
 settings.resetHelp	[submit] Onayla • Bu cihazın varsayılan tuş atamaları geri yüklensin mi?
 
+source.rumble.load	Titreşim ayarı yüklenemedi. Yüksek seviye kullanılıyor.
 source.controls.load	Kontroller okunamadı. Varsayılan ayarlar kullanılıyor.
 source.controls.saved	Kontroller kaydedildi.
 source.controls.failed	Kaydedilemedi. Önceki tuş atamaları geri yüklendi.

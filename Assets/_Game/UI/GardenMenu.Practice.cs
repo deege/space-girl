@@ -29,8 +29,7 @@ namespace SpaceGirl
                 albums[i] = button;
                 Action<bool> sample = active => preview(active ? stages[index] : null);
                 DrawTrack(button, stages[i].practiceCover, i, stages.Count, sample);
-                button.Bind(text.FromSource(stages[i].title), () => { if (Time.frameCount > menuFrame) select(index); },
-                    () => { if (Time.frameCount > menuFrame) back(); });
+                BindChoice(button, text.FromSource(stages[i].title), () => select(index), back);
             }
             for (int i = 0; i < albums.Length; i++)
                 albums[i].navigation = new Navigation

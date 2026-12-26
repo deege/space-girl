@@ -87,10 +87,9 @@ namespace SpaceGirl
             var aim = new Vector2(MathF.Cos(angle), MathF.Sin(angle));
             var normal = new Vector2(-aim.Y, aim.X);
             if (actor.Attack is "prism-skip" or "mirror-split" or "sleight" or "crossfire" or "curtain-call")
-                actor.Beam = new PrismBeam(actor.Position, actor.Attack, actor.Bank < 0 ? -1 : 1);
+                actor.Beam = new PrismBeam(actor.Position, actor.Attack, actor.Bank);
             if (actor.Attack == "star-braid") RippleVolley(actor, aim);
             else if (actor.Attack == "power-slide") RippleVolley(actor, -Vector2.UnitX);
-            else if (actor.Attack == "split-current") WingPairs(actor, actor.Position, aim, 2);
             else if (actor.Attack is "spore-bounce" or "ring-skip" or "hot-spots")
             {
                 int count = actor.Attack == "hot-spots" ? 3 : 1;

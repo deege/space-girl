@@ -8,6 +8,7 @@ namespace SpaceGirl
     {
         private const string Key = "stageEntrance";
         private const string LedgerKey = "campaignClearLedger";
+        private static readonly CampaignClearLedger MissingLedger = new();
         private readonly string path;
         private readonly ES3Settings settings;
 
@@ -23,15 +24,14 @@ namespace SpaceGirl
         {
             if (!File.Exists(path)) return null;
             using var lease = OpenSlot();
-            return ES3.KeyExists(Key, path, settings) ? ES3.Load<RunCheckpoint>(Key, path, settings) : null;
+            return ReadCheckpoint();
         }
 
         /// <inheritdoc/>
         public bool TryConsumeEntrance(string runId, string stageId, bool ranked, int consecutive)
         {
             using var lease = OpenSlot();
-            if (!File.Exists(path) || !ES3.KeyExists(Key, path, settings)) return false;
-            var saved = ES3.Load<RunCheckpoint>(Key, path, settings);
+            var saved = ReadCheckpoint();
             if (saved == null || !saved.recordsEligible || saved.runId != runId || saved.stageId != stageId ||
                 saved.ranked != ranked || saved.consecutive != consecutive || (!ranked && consecutive == 0)) return false;
             saved.ranked = false;
@@ -82,10 +82,15 @@ namespace SpaceGirl
             var ledger = ReadLedger() ?? new CampaignClearLedger();
             int before = ledger.unlocked.Count;
             ledger.RecognizeAttempt(attempt, feats);
-            var saved = File.Exists(path) && ES3.KeyExists(Key, path, settings) ? ES3.Load<RunCheckpoint>(Key, path, settings) : null;
-            bool update = saved != null && saved.runId == attempt.runId && saved.prismMask != feats.prismMask;
-            if (update) saved.prismMask |= feats.prismMask;
-            if (update || before != ledger.unlocked.Count) Publish(saved, ledger);
+            var saved = ReadCheckpoint();
+            bool changed = before != ledger.unlocked.Count;
+            if (saved != null && saved.runId == attempt.runId && feats != null)
+            {
+                int merged = saved.prismMask | feats.prismMask;
+                changed |= merged != saved.prismMask;
+                saved.prismMask = merged;
+            }
+            if (changed) Publish(saved, ledger);
         }
 
         /// <summary>Serializes local readers and writers so two players cannot overwrite one another's clear history.</summary>
@@ -95,11 +100,14 @@ namespace SpaceGirl
             return new FileStream(path + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
         }
 
+        /// <summary>Reads the optional entrance while the caller holds the slot lease.</summary>
+        private RunCheckpoint ReadCheckpoint() => ES3.Load<RunCheckpoint>(Key, path, null, settings);
+
         /// <summary>Loads the archive before replacing the slot, preserving an unsupported archive on disk.</summary>
         private CampaignClearLedger ReadLedger()
         {
-            if (!ES3.KeyExists(LedgerKey, path, settings)) return null;
-            var ledger = ES3.Load<CampaignClearLedger>(LedgerKey, path, settings);
+            var ledger = ES3.Load(LedgerKey, path, MissingLedger, settings);
+            if (ReferenceEquals(ledger, MissingLedger)) return null;
             if (ledger == null || ledger.version != CampaignClearLedger.CurrentVersion ||
                 ledger.clears == null || ledger.unlocked == null)
                 throw new InvalidDataException("Unsupported campaign clear history.");

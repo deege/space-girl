@@ -325,11 +325,7 @@ MonoBehaviour:
     ripple: {fileID: 21300000, guid: cc73a14838104202b395755a37314291, type: 3}
     ricochet: {fileID: 21300000, guid: def3cf5a66a5433da46e00c90a447fb7, type: 3}
     pinwheel: {fileID: 21300000, guid: a012b94fb7904c259a85d2eee1a335c6, type: 3}
-    ring: {fileID: 21300000, guid: e93aaad6c5cf4f7ab1246fff153f43d3, type: 3}
-    bonusStar: {fileID: 21300000, guid: 73388a2cab184de3854da22bf8e0eb16, type: 3}
-    arc: {fileID: 21300000, guid: f2239fc274cb41b9818fca0dc94e7f8b, type: 3}
     combatFX: {fileID: 2800000, guid: 68a4bea6da6a498cbdc11150a1d480ad, type: 3}
-    impact: {fileID: 21300000, guid: fb5a8400e8a445dfba890113d0409d69, type: 3}
     unlit: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
     capeMaterial: {fileID: 2100000, guid: 9e2fc9f77ee54eb99167ec780fcb87bc, type: 2}
   sounds: {fileID: 11400000, guid: 371dea737a784200bf09be2a14d30cbe, type: 2}

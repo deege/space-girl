@@ -39,9 +39,6 @@ namespace SpaceGirl
             stored = Callback<UserStatsStored_t>.Create(OnStored);
         }
 
-        /// <summary>Use the same uppercase API names as the store setup sheet.</summary>
-        internal static string ApiName(string key) => "UC_" + key.Replace('.', '_').Replace('-', '_').ToUpperInvariant();
-
         /// <inheritdoc/>
         public void Pump()
         {
@@ -63,7 +60,7 @@ namespace SpaceGirl
         public void Submit(string key, int? score, Action<bool> complete)
         {
             submitDeadline = Time.realtimeSinceStartupAsDouble + 30;
-            string id = ApiName(key);
+            string id = OnlineSettings.SteamName(key);
             if (!score.HasValue)
             {
                 if (storing != null || !SteamUserStats.SetAchievement(id) || !SteamUserStats.StoreStats())
@@ -111,7 +108,7 @@ namespace SpaceGirl
             download.Cancel();
             viewing = complete;
             viewDeadline = Time.realtimeSinceStartupAsDouble + 15;
-            findView.Set(SteamUserStats.FindLeaderboard(ApiName(board)), (found, failed) =>
+            findView.Set(SteamUserStats.FindLeaderboard(OnlineSettings.SteamName(board)), (found, failed) =>
             {
                 if (failed || found.m_bLeaderboardFound == 0) { EndView(false, null); return; }
                 download.Set(SteamUserStats.DownloadLeaderboardEntries(found.m_hSteamLeaderboard,

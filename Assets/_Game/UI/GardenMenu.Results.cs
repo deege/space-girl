@@ -134,7 +134,7 @@ namespace SpaceGirl
             rect.anchoredPosition = new Vector2(left + width * rect.pivot.x, -center + height * (rect.pivot.y - .5f));
         }
 
-        /// <summary>Measures a single line with the active locale font before fitting its column.</summary>
+        /// <summary>Fits the widest line to the column while preserving existing line breaks.</summary>
         internal static void FitLine(Text label, int size, int width)
         {
             label.fontSize = size;

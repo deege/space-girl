@@ -21,6 +21,11 @@ namespace SpaceGirl.Tests
             public override void ResetHaptics() => Bass = Buzz = 0;
         }
 
+        /// <summary>Clones the shipped controls for one test, optionally with the touch overlay attached.</summary>
+        private static GardenInput CreateInput(TouchFlight screen = null) =>
+            new GardenInput(AssetDatabase.LoadAssetAtPath<InputActionAsset>(
+                "Assets/_Game/Input/GardenControls.inputactions"), screen: screen);
+
         /// <summary>Only the pilot's pad pulses. Weaker hits cannot shorten a heavy hit or survive pause.</summary>
         [Test]
         public void RumbleFollowsPilotAndExpiresWithoutSimulationTicks()
@@ -28,8 +33,7 @@ namespace SpaceGirl.Tests
             InputSystem.RegisterLayout<PulsePad>();
             var pad = InputSystem.AddDevice<PulsePad>();
             var spare = InputSystem.AddDevice<PulsePad>();
-            using var input = new GardenInput(AssetDatabase.LoadAssetAtPath<InputActionAsset>(
-                "Assets/_Game/Input/GardenControls.inputactions"));
+            using var input = CreateInput();
             input.EnterFlight();
             Press(pad.buttonSouth);
             input.Rumble(new GardenEvent(Cue.Hurt, default, null), 1);
@@ -53,8 +57,7 @@ namespace SpaceGirl.Tests
         {
             InputSystem.RegisterLayout<PulsePad>();
             var pad = InputSystem.AddDevice<PulsePad>();
-            using var input = new GardenInput(AssetDatabase.LoadAssetAtPath<InputActionAsset>(
-                "Assets/_Game/Input/GardenControls.inputactions"));
+            using var input = CreateInput();
             var hurt = new GardenEvent(Cue.Hurt, default, null);
             Assert.That(input.Bindings.RumbleLevel, Is.EqualTo(3));
             foreach (int level in new[] { 0, 1, 2, 3 })
@@ -84,8 +87,7 @@ namespace SpaceGirl.Tests
         [Test]
         public void DeviceGlyphsCoverFlightAndMenus()
         {
-            using var input = new GardenInput(AssetDatabase.LoadAssetAtPath<InputActionAsset>(
-                "Assets/_Game/Input/GardenControls.inputactions"));
+            using var input = CreateInput();
             foreach (var family in new[] { "xbox", "playstation4", "playstation5", "switch", "steamdeck", "generic" })
             {
                 foreach (var row in input.Bindings.Rows)
@@ -104,8 +106,7 @@ namespace SpaceGirl.Tests
         public void TouchHoldsAndTapsSurviveUntilTick()
         {
             var screen = new TouchFlight();
-            using var input = new GardenInput(AssetDatabase.LoadAssetAtPath<InputActionAsset>(
-                "Assets/_Game/Input/GardenControls.inputactions"), screen: screen);
+            using var input = CreateInput(screen);
             input.EnterFlight();
             screen.Move = UnityEngine.Vector2.up;
             screen.Firing = screen.BombTap = screen.ReleaseTap = true;
@@ -131,8 +132,7 @@ namespace SpaceGirl.Tests
         {
             var keyboard = InputSystem.AddDevice<Keyboard>();
             var pad = InputSystem.AddDevice<Gamepad>();
-            using var input = new GardenInput(AssetDatabase.LoadAssetAtPath<InputActionAsset>(
-                "Assets/_Game/Input/GardenControls.inputactions"));
+            using var input = CreateInput();
             input.EnterFlight();
             InputSystem.QueueStateEvent(pad, new GamepadState { leftStick = UnityEngine.Vector2.right }
                 .WithButton(GamepadButton.South).WithButton(GamepadButton.West).WithButton(GamepadButton.North));
@@ -181,8 +181,7 @@ namespace SpaceGirl.Tests
             var keyboard = InputSystem.AddDevice<Keyboard>();
             var first = InputSystem.AddDevice<Gamepad>();
             var second = InputSystem.AddDevice<Gamepad>();
-            using var input = new GardenInput(AssetDatabase.LoadAssetAtPath<InputActionAsset>(
-                "Assets/_Game/Input/GardenControls.inputactions"));
+            using var input = CreateInput();
             input.EnterFlight();
             Press(first.buttonSouth);
             Release(first.buttonSouth);
@@ -210,8 +209,7 @@ namespace SpaceGirl.Tests
         {
             var keyboard = InputSystem.AddDevice<Keyboard>();
             var pad = InputSystem.AddDevice<Gamepad>();
-            using var input = new GardenInput(AssetDatabase.LoadAssetAtPath<InputActionAsset>(
-                "Assets/_Game/Input/GardenControls.inputactions"));
+            using var input = CreateInput();
             var controls = input.Bindings;
             var up = controls.Rows.Single(row => row.Path == "<Keyboard>/w");
             var stick = controls.Rows.Single(row => row.Path == "<Gamepad>/leftStick");
@@ -257,8 +255,7 @@ namespace SpaceGirl.Tests
         public void TopRowZeroOnlyRequestsCaptureOnPress()
         {
             var keyboard = InputSystem.AddDevice<Keyboard>();
-            using var input = new GardenInput(AssetDatabase.LoadAssetAtPath<InputActionAsset>(
-                "Assets/_Game/Input/GardenControls.inputactions"));
+            using var input = CreateInput();
             input.EnterFlight();
             Press(keyboard.digit0Key);
             Assert.That(input.CapturePressed, Is.True);
@@ -278,8 +275,7 @@ namespace SpaceGirl.Tests
             var keyboard = InputSystem.AddDevice<Keyboard>();
             var pad = InputSystem.AddDevice<Gamepad>();
             var button = controller ? pad.buttonNorth : keyboard.cKey;
-            using var input = new GardenInput(AssetDatabase.LoadAssetAtPath<InputActionAsset>(
-                "Assets/_Game/Input/GardenControls.inputactions"));
+            using var input = CreateInput();
             input.EnterFlight();
             Press(button);
             input.Sample();
@@ -302,8 +298,7 @@ namespace SpaceGirl.Tests
             var pad = InputSystem.AddDevice<Gamepad>();
             var fire = controller ? pad.buttonSouth : keyboard.spaceKey;
             var bomb = controller ? pad.buttonWest : keyboard.xKey;
-            using var input = new GardenInput(AssetDatabase.LoadAssetAtPath<InputActionAsset>(
-                "Assets/_Game/Input/GardenControls.inputactions"));
+            using var input = CreateInput();
             Press(fire);
             input.EnterFlight();
             InputSystem.Update();

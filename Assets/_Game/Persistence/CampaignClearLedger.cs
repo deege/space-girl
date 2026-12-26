@@ -21,7 +21,7 @@ namespace SpaceGirl
         };
     }
 
-    /// <summary>Confirmed totals for one completed campaign stage, keyed by run and authored stage ID.</summary>
+    /// <summary>Stage totals saved for clears and used transiently to award achievements on unfinished attempts.</summary>
     [Serializable]
     public sealed class CampaignStageClear
     {
@@ -58,10 +58,11 @@ namespace SpaceGirl
         /// <summary>Ordered stage IDs shared with the platform leaderboard catalog.</summary>
         public static IReadOnlyList<string> StageIds => Array.AsReadOnly(Stages);
 
+        private const string Finale = "inside-the-prism";
         private static readonly string[] Stages =
         {
             "midnight-garden", "chrome-canyon", "balloon-race", "sky-ocean", "electric-city",
-            "pinball-paradise", "haunted-drive-in", "saturn-disco", "sun-factory", "inside-the-prism"
+            "pinball-paradise", "haunted-drive-in", "saturn-disco", "sun-factory", Finale
         };
 
         /// <summary>Stable menu order. The first ten IDs correspond to the campaign stages.</summary>
@@ -141,7 +142,7 @@ namespace SpaceGirl
             }
             if (clear.hitsTaken == 0) Unlock("scratch-free");
             if (clear.hasWeaponAccuracy && clear.accuracy.bombsFired == 0) Unlock("no-bass");
-            if (clear.stageId != "inside-the-prism") return;
+            if (clear.stageId != Finale) return;
             if (clear.difficulty is "Normal" or "Hard") Unlock("sold-out");
             if (clear.difficulty == "Hard") Unlock("stadium-rock");
             if (clear.heroine == "GlamRock") Unlock("glam-rock");
@@ -164,7 +165,7 @@ namespace SpaceGirl
 
         /// <summary>List complete one-credit runs, preserving arrival order for equal scores.</summary>
         public CampaignStageClear[] Leaders(string difficulty) => clears
-            .Where(c => c.ranked && c.stageId == "inside-the-prism" && c.difficulty == difficulty)
+            .Where(c => c.ranked && c.stageId == Finale && c.difficulty == difficulty)
             .OrderByDescending(c => c.totalScore).Take(5).ToArray();
 
         /// <summary>Unranked clears still count toward personal stage records.</summary>

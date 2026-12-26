@@ -228,6 +228,7 @@ settings.keep	A gombkiosztás nem változott.
 settings.resetTitle	Alaphelyzetbe állítod?
 settings.resetHelp	[submit] Jóváhagyás • Visszaállítod az eszköz eredeti gombkiosztását?
 
+source.rumble.load	A rezgés beállítása nem tölthető be. Erős rezgés aktív.
 source.controls.load	Az irányítás betöltése sikertelen. Az alapbeállítások érvényesek.
 source.controls.saved	Irányítás mentve.
 source.controls.failed	A mentés sikertelen. Visszaállt az előző kiosztás.

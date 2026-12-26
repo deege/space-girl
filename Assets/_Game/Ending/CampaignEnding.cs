@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using static SpaceGirl.CinematicLayout;
 
 namespace SpaceGirl
 {
@@ -131,7 +132,7 @@ namespace SpaceGirl
             Place(dj, 332, 266 + 9 * beat * (1 - off) + 31 * off, .99f, -4 * off);
             Place(cage, 764, 211, .78f, Mathf.Min(.47f, t) * 45 - 12);
             beam.color = new Color(.36f, 1, .6f, .08f + .42f * off);
-            dancer.uvRect = Bounds((Texture2D)dancer.texture, beat > 0 ? 660 : 840, 128, 180, 300);
+            dancer.uvRect = Bounds(dancer.texture, beat > 0 ? 660 : 840, 128, 180, 300);
             Place(dancer, 1034 + 13 * beat, 509 - 9 * Mathf.Abs(beat), .97f, 5 * beat);
         }
 
@@ -154,11 +155,12 @@ namespace SpaceGirl
             Place(title, 305, 151);
             record = Item<RawImage>(sleeve, "Vinyl", 361, 361);
             record.texture = art.vinyl;
-            var border = Paper(sleeve, "Jacket", 365, 365, 247, 432, ink);
+            var border = Item<Image>(sleeve, "Jacket", 365, 365);
+            border.color = ink;
+            Place(border, 247, 441, .97f, 4);
             var cover = Item<RawImage>(border.rectTransform, "Album", 352, 352);
             cover.texture = art.sleeves;
             cover.uvRect = new Rect((int)pilot.Heroine / 3f, 0, 1f / 3, 1);
-            Place(border, 247, 441, .97f, 4);
             Label(sleeve, "LP     /     STEREO", 833, 118, 350, 27, ink);
             Label(sleeve, "33 1/3 RPM", 1133, 118, 148, 26, ink);
             Paper(sleeve, "Rule", 542, 5, 929, 145, ink);
@@ -225,22 +227,6 @@ namespace SpaceGirl
             layer.uvRect = Bounds(atlas, x, y, w, h);
             return layer;
         }
-
-        /// <summary>Inset SVG bounds by half a texel to prevent seams.</summary>
-        private static Rect Bounds(Texture2D atlas, int x, int y, int w, int h) =>
-            new((x + .5f) / atlas.width, 1 - (y + h - .5f) / atlas.height, (w - 1f) / atlas.width, (h - 1f) / atlas.height);
-
-        /// <summary>Use the opening's 720-line composition, with overscan above and below on Deck.</summary>
-        private static void Place(Graphic item, float x, float y, float scale = 1, float angle = 0)
-        {
-            item.rectTransform.anchoredPosition = new Vector2(x - 640, 360 - y);
-            item.rectTransform.localScale = new Vector3(scale, scale, 1);
-            item.rectTransform.localRotation = Quaternion.Euler(0, 0, angle);
-        }
-
-        /// <summary>Ease a cue within its shot's normalized time.</summary>
-        private static float Ease(float t, float from, float to) =>
-            Mathf.SmoothStep(0, 1, Mathf.InverseLerp(from, to, t));
 
         /// <inheritdoc/>
         public void OnSubmit(BaseEventData data) => skipped = true;

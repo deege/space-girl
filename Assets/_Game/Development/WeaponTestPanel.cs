@@ -51,10 +51,15 @@ namespace SpaceGirl
 
             Label(top, new Rect(185, 56, 74, 34), "PRISM", 16, Ink);
             Button(top, new Rect(260, 56, 72, 34), "None", () => harness.ChooseCharge(null));
-            Button(top, new Rect(340, 56, 110, 34), "Sunburst", () => harness.ChooseCharge(PrismKind.Sunburst));
-            Button(top, new Rect(458, 56, 124, 34), "Groundwave", () => harness.ChooseCharge(PrismKind.Groundwave));
-            Button(top, new Rect(590, 56, 112, 34), "Star Lance", () => harness.ChooseCharge(PrismKind.StarLance));
-            Button(top, new Rect(710, 56, 158, 34), "Spectrum Break", () => harness.ChooseCharge(PrismKind.SpectrumBreak));
+            Charge(340, 110, PrismKind.Sunburst);
+            Charge(458, 124, PrismKind.Groundwave);
+            Charge(590, 112, PrismKind.StarLance);
+            Charge(710, 158, PrismKind.SpectrumBreak);
+
+            /// <summary>Bind each caption to the same charge selected by its button.</summary>
+            void Charge(int x, int width, PrismKind kind) =>
+                Button(top, new Rect(x, 56, width, 34), ChargeName(kind), () => harness.ChooseCharge(kind));
+
             var prompts = root.AddComponent<ControlPrompts>();
             prompts.Initialize(Label(top, new Rect(886, 56, 375, 34), "", 15, Ink), bindings);
             prompts.Show("[Move] Move   [Fire] Fire   [Ground Bomb] Bomb   [Prism Release] Prism");

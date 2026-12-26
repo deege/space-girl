@@ -565,7 +565,6 @@
         { "tick": 680, "y": -1 },
         { "tick": 690 },
         { "tick": 706, "release": true },
-        { "tick": 707 },
         { "tick": 790, "y": 1 },
         { "tick": 800, "fire": true },
         { "tick": 1110, "y": 1, "fire": true },

@@ -167,13 +167,35 @@ namespace SpaceGirl.Tests
             Assert.That(service.sent.Count, Is.EqualTo(4));
         }
 
+        /// <summary>Enumerates the keys requested by the campaign, arcade and achievement adapters.</summary>
+        private static string[] CatalogKeys() =>
+            CampaignClearLedger.StageIds.Concat(new[] { "boss-rush", "campaign" })
+                .SelectMany(stage => OnlineRecords.Difficulties.Select(level => OnlineSettings.Board(stage, level)))
+                .Concat(CampaignClearLedger.Awards.Select(id => "award." + id)).ToArray();
+
+        /// <summary>Checks the actual worksheet against platform adapters without contacting a store.</summary>
+        [Test, Explicit("Generate the worksheet with python3 Tools/Online/catalog.py first.")]
+        public void WorksheetMatchesPlatformIds()
+        {
+            var config = OnlineSettings.Load();
+            string bundle = string.IsNullOrEmpty(config.gameCenterBundle) ? "com.deege.ultravioletchrome" : config.gameCenterBundle;
+            var google = config.googleIds.ToDictionary(item => item.key, item => item.id);
+            var rows = File.ReadLines("Builds/Validation/Online/PlatformIDs.csv").Skip(1)
+                .ToDictionary(row => row.Substring(0, row.IndexOf(',')));
+            Assert.That(rows.Keys, Is.EquivalentTo(CatalogKeys()));
+            foreach (var (key, row) in rows)
+            {
+                google.TryGetValue(key, out string id);
+                string ids = $",{OnlineSettings.SteamName(key)},{OnlineSettings.AppleId(bundle, key)},{id},";
+                Assert.That(row, Does.Contain(ids), key);
+            }
+        }
+
         /// <summary>Check generated Play Console IDs and the complete production board matrix.</summary>
         [Test]
         public void CatalogRejectsIncompleteOrDuplicateIds()
         {
-            var keys = CampaignClearLedger.StageIds.Concat(new[] { "boss-rush", "campaign" })
-                .SelectMany(stage => OnlineRecords.Difficulties.Select(level => OnlineSettings.Board(stage, level)))
-                .Concat(CampaignClearLedger.Awards.Select(id => "award." + id)).ToArray();
+            var keys = CatalogKeys();
             var config = new OnlineSettings { googleIds = keys.Select(key => new OnlineSettings.Mapping { key = key, id = "id-" + key }).ToArray() };
             Assert.That(config.GoogleMap(CampaignClearLedger.StageIds), Has.Count.EqualTo(76));
             config.googleIds[1].id = config.googleIds[0].id;

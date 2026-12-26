@@ -158,17 +158,7 @@ namespace SpaceGirl.Editor
             for (int i = 0; i < Route.waypoints.Length; i++)
             {
                 var waypoint = Route.waypoints[i];
-                if (i > 0)
-                {
-                    var previous = Route.waypoints[i - 1];
-                    var start = previous.position;
-                    for (int sample = 1; sample <= 32; sample++)
-                    {
-                        var end = Route.Sample(Mathf.RoundToInt(Mathf.Lerp(previous.tick, waypoint.tick, sample / 32f)));
-                        Handles.DrawLine(start, end);
-                        start = end;
-                    }
-                }
+                if (i > 0) StageCameraPathEditor.DrawSegment(Route, i, 32);
                 Handles.Label(waypoint.position + Vector2.up * .16f, waypoint.label);
                 int id = GUIUtility.GetControlID(FocusType.Passive);
                 var position = Slide(id, waypoint.position, Handles.DotHandleCap);
@@ -202,7 +192,7 @@ namespace SpaceGirl.Editor
             {
                 var asset = DragAndDrop.objectReferences.FirstOrDefault();
                 var sprite = asset as Sprite;
-                if (!sprite && asset is Texture2D)
+                if (asset is Texture2D)
                     sprite = AssetDatabase.LoadAssetAtPath<Sprite>(AssetDatabase.GetAssetPath(asset));
                 if (sprite)
                 {
@@ -271,7 +261,7 @@ namespace SpaceGirl.Editor
             var spec = editIsland;
             editIsland = null;
             Vector2 delta = (editCenter - originalCenter) * 100;
-            int x = Mathf.Max(1, (spec.startX > 0 ? spec.startX : 1390) + Mathf.RoundToInt(delta.x));
+            int x = Mathf.Max(1, spec.EntryX + Mathf.RoundToInt(delta.x));
             try
             {
                 CanyonTerrainFile.instance.Commit(stage.timeline, spec, x, spec.y - Mathf.RoundToInt(delta.y),

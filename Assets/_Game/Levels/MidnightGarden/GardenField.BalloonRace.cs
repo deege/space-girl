@@ -53,7 +53,7 @@ namespace SpaceGirl
             if (obstacle.kind == "mill")
             {
                 var arm = obstacle.Arm(age);
-                float angle = -Mathf.Atan2(arm.Y, arm.X) * Mathf.Rad2Deg;
+                float angle = Heading(arm);
                 Layer(raceParts[0], pivot, 418, 418, angle, ink, 7);
                 Layer(raceParts[1], pivot, 52, 52, 0, ink, 8);
             }
@@ -100,7 +100,7 @@ namespace SpaceGirl
                 Layer(raceParts[6], pivot, 235, 328, 9 * Mathf.Sin(age * .08f), new Color(1, 1, 1, .69f), 5);
             else if (obstacle.kind == "storm")
             {
-                if (age % 180 >= 60) DrawStrike(pivot, obstacle.span, RaceObstacle.Charged(age));
+                if (RaceObstacle.StrikeVisible(age)) DrawStrike(pivot, obstacle.span, RaceObstacle.Charged(age));
                 Layer(raceParts[7], pivot, 238, 139, 0, ink, 8);
             }
         }
@@ -119,35 +119,35 @@ namespace SpaceGirl
         {
             int age = flower.Age;
             var p = flower.Position;
-            if (flower.Enemy == "Pinwheel" && age % 120 < 75)
+            if (flower.Enemy == "Pinwheel" && RacePose.Shielded(age))
                 Layer(raceParts[13], p - Point.UnitX * 28, 31, 79, 0, Color.white, 11);
             else if (flower.Enemy == "WeatherBalloon")
             {
                 int size = Mathf.RoundToInt(flower.Radius * 2.36f);
                 Size(mark, size, size);
             }
-            else if (flower.Enemy == "Skydiver" && age >= 60)
+            else if (flower.Enemy == "Skydiver" && age >= RacePose.ChuteOpens)
                 Layer(raceParts[12], p - Point.UnitY * 72, 133, 119, 0, Color.white, 9);
             else if (flower.Enemy == "KiteViper")
             {
                 var last = p;
                 foreach (var knot in flower.Tail)
                 {
-                    float angle = -Mathf.Atan2(knot.Y - last.Y, knot.X - last.X) * Mathf.Rad2Deg;
+                    float angle = Heading(knot - last);
                     Layer(raceParts[9], knot, 33, 40, angle, Color.white, 9);
                     last = knot;
                 }
             }
             else if (flower.Enemy == "FlyingCircus")
-                Layer(raceParts[23], p + Point.UnitY * (46 + Mathf.Abs(Mathf.Sin(age * Mathf.PI / 96)) * 162),
+                Layer(raceParts[23], p + Point.UnitY * (46 + RacePose.CircusLift(age)),
                     114, 62, 0, Color.white, 8);
             else if (flower.Enemy == "RedBaroness" && age < 70)
                 Layer(raceParts[5], new Point(48 + age % 16, p.Y), 66, 63, -90, Color.white, 14);
-            else if (flower.Enemy == "CloudNine" && (flower.TicksSinceVolley < 26 || flower.TicksUntilVolley <= 45))
-                DrawStrike(p, 435, flower.TicksSinceVolley < 26);
+            else if (flower.Enemy == "CloudNine" && (RacePose.Striking(flower) || flower.TicksUntilVolley <= 45))
+                DrawStrike(p, RacePose.StrikeLength, RacePose.Striking(flower));
             else if (flower.Enemy == "Windbag")
             {
-                bool pull = age % 144 < 80;
+                bool pull = RacePose.Pulling(age);
                 float first = 76 + Mathf.Repeat(age * (pull ? -3 : 5), 84);
                 for (float distance = first; distance < p.X + 20; distance += 84)
                 {

@@ -8,7 +8,7 @@ namespace SpaceGirl.Tests
     /// <summary>Check the table independently of the campaign pilot and the boss-only arenas.</summary>
     internal sealed class PinballParadiseTests
     {
-        /// <summary>Keep all switches and balls out of the arena practices, including on a second visit.</summary>
+        /// <summary>Keep all switches and balls out of both the mid-boss and finale practices.</summary>
         [Test]
         public void CabinetBelongsToTheFullLevel()
         {
@@ -43,6 +43,16 @@ namespace SpaceGirl.Tests
             Assert.That(art.overhead.rect.width, Is.EqualTo(2560));
             Assert.That(art.pinFlywheel, Is.Not.Null);
             Assert.That(art.skylinePulse, Is.Positive);
+        }
+
+        /// <summary>Start the Ball Hog cue on the first tick that can attract a ball.</summary>
+        [Test]
+        public void BallHogPullIncludesTheFirstTick()
+        {
+            var hog = new Flower(new Wave { enemy = "BallHog" }, 0, 84, null);
+            Assert.That(PinPose.Pulling(hog), Is.False);
+            hog.Fly();
+            Assert.That(PinPose.Pulling(hog), Is.True);
         }
 
         /// <summary>A full table and held fire must never silence or erase an announced rack.</summary>
@@ -80,8 +90,10 @@ namespace SpaceGirl.Tests
             Assert.That(ball.Bounce(Vector2.Zero, 41, 0), Is.True);
             Assert.That(ball.Position.X, Is.EqualTo(61));
             Assert.That(ball.Velocity, Is.EqualTo(new Vector2(320, 95)));
-            Assert.That(ball.Bounce(Vector2.Zero, 41, 0), Is.False);
-            Assert.That(ball.Bounce(Vector2.UnitX, 41, 64), Is.True);
+            Assert.That(ball.Bounce(Vector2.UnitX, 41, 0), Is.False);
+            Assert.That(ball.Position, Is.EqualTo(new Vector2(62, 0)));
+            Assert.That(ball.Velocity, Is.EqualTo(new Vector2(320, 95)));
+            Assert.That(ball.Bounce(2 * Vector2.UnitX, 41, 64), Is.True);
             Assert.That(ball.Velocity, Is.EqualTo(new Vector2(384, 95)));
         }
 
@@ -89,7 +101,7 @@ namespace SpaceGirl.Tests
         [Test]
         public void BoltReturnsBallIntoEnemy()
         {
-            var run = Table("serve");
+            var run = new GardenEncounter(Table("serve"));
             var input = new Pilot();
             bool returned = false;
             while (run.Tick < 164 && run.Hearts > 0 && !run.Cleared)
@@ -107,22 +119,24 @@ namespace SpaceGirl.Tests
         [Test]
         public void TargetsResetAcrossAttempts()
         {
-            var run = Table("bank");
+            var data = Table("bank");
+            var run = new GardenEncounter(data);
             var input = new Pilot();
             while (run.Tick < 98 && run.Hearts > 0) run.Step(input);
             Assert.That(run.Fixtures.Single().Dropped, Is.EqualTo(2));
-            var fresh = Table("bank");
+            Assert.That(data.table.Single().Dropped, Is.Zero);
+            var fresh = new GardenEncounter(data);
             fresh.Step(input);
             Assert.That(fresh.Fixtures.Single().Dropped, Is.Zero);
         }
 
         /// <summary>Use fixed lanes and a stationary target to isolate the two contact paths.</summary>
-        private static GardenEncounter Table(string kind) => new GardenEncounter(new GardenStageData
+        private static GardenStageData Table(string kind) => new GardenStageData
         {
             table = new[] { new PinFixture { kind = kind, speed = 300, y = 350 } },
             waves = new[] { new Wave { id = "target", enemy = "Jackpot", y = 350, speed = 0,
                 startX = 1140, attack = "contact", health = 1000, lifetime = 600 } }
-        });
+        };
 
         private sealed class Pilot : IFlightInput
         {

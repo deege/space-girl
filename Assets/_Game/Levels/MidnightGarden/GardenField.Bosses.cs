@@ -70,7 +70,7 @@ namespace SpaceGirl
         {
             int span = shot.SeedRadius * 4;
             var tail = shot.Position - shot.Velocity * .068f;
-            float angle = -Mathf.Atan2(shot.Velocity.Y, shot.Velocity.X) * Mathf.Rad2Deg;
+            float angle = Heading(shot.Velocity);
             Layer(BossInk(shot.Emitter), tail, span, span, angle + (reduceFlashes ? 0 : tick * 2),
                 reduceFlashes ? .38f : .72f, 30);
         }
@@ -119,15 +119,9 @@ namespace SpaceGirl
         /// <summary>Release the sprites created at runtime without touching the stage textures.</summary>
         private void ClearBossParts()
         {
-            foreach (var part in bossParts)
-                if (part) Object.Destroy(part);
-            foreach (var face in bossFaces)
-                if (face) Object.Destroy(face);
-            System.Array.Clear(bossFaces, 0, bossFaces.Length);
-            foreach (var face in baronFaces)
-                if (face) Object.Destroy(face);
-            System.Array.Clear(bossParts, 0, bossParts.Length);
-            System.Array.Clear(baronFaces, 0, baronFaces.Length);
+            ClearSlices(bossParts);
+            ClearSlices(bossFaces);
+            ClearSlices(baronFaces);
         }
 
         /// <summary>Sample once per gesture so rapid fire cannot interrupt a pose or restart its easing.</summary>
@@ -359,7 +353,7 @@ namespace SpaceGirl
                     continue;
                 }
                 var velocity = direction * (reach * (2 - 2 * t)) + Point.UnitY * (564 * t);
-                float heading = Mathf.Atan2(-velocity.Y, velocity.X) * Mathf.Rad2Deg;
+                float heading = Heading(velocity);
                 int length = Mathf.RoundToInt(velocity.Length() * .14f);
                 Layer(Print(Fx.Flash), point - velocity * .07f, length, 17, heading, color, 16);
                 Layer(Print(Fx.Flash), point, size, size, angle - 160 * t, color, 18);
@@ -417,7 +411,7 @@ namespace SpaceGirl
         {
             var line = b - a;
             int span = Mathf.CeilToInt(line.Length()) + 2;
-            float angle = Mathf.Atan2(-line.Y, line.X) * Mathf.Rad2Deg;
+            float angle = Heading(line);
             Layer(square, (a + b) / 2, span, width + 2, angle, new Color32(55, 13, 59, 235), 12);
             Layer(square, (a + b) / 2, span, width - 2, angle, new Color32(255, 177, 65, 225), 13);
         }
@@ -594,7 +588,7 @@ namespace SpaceGirl
             int length = Mathf.RoundToInt(reach.Length());
             if (length == 0) return;
             var middle = a + reach / 2;
-            float angle = -Mathf.Atan2(reach.Y, reach.X) * Mathf.Rad2Deg;
+            float angle = Heading(reach);
             if (part.Live && part.B.X <= 0 && actor.Act.SolarImpactTicks > 0)
                 DrawSolarImpact(part.B, actor.Act.SolarImpactTicks);
             if (part.Ink == BossPart.Furnace)
@@ -640,17 +634,8 @@ namespace SpaceGirl
                     DrawMonsterArm(part, length);
                     return;
                 }
-                bool tentacle = actor.Enemy == "MadameInkwell";
-                Layer(tentacle ? bossParts[3] : square, middle, length + 18, width + 10, angle,
-                    new Color32(39, 18, 61, 255), 8);
-                if (tentacle)
-                    Layer(bossParts[3], middle, length + 14, width + 4, angle, Color.white, 9);
-                else
-                {
-                    Layer(square, middle, length + 10, width, angle, new Color32(21, 91, 96, 255), 9);
-                    Layer(square, middle, length + 10, width * 2 / 3, angle, new Color32(46, 166, 123, 255), 10);
-                    Layer(square, middle, length + 10, width / 5, angle, new Color32(165, 232, 132, 255), 11);
-                }
+                Layer(bossParts[3], middle, length + 18, width + 10, angle, new Color32(39, 18, 61, 255), 8);
+                Layer(bossParts[3], middle, length + 14, width + 4, angle, Color.white, 9);
                 return;
             }
             Color ray = part.Ink >= BossPart.Spectrum ? Spectrum[part.Ink - BossPart.Spectrum] : Color.cyan;

@@ -50,7 +50,7 @@ namespace SpaceGirl
         /// <summary>Match the same silhouette to each emitter across aimed shots, echoes and lane volleys.</summary>
         private void DrawSolarShot(IShotView shot)
         {
-            float angle = -Mathf.Atan2(shot.Velocity.Y, shot.Velocity.X) * Mathf.Rad2Deg;
+            float angle = Heading(shot.Velocity);
             if (shot.Emitter == "KilnImp")
             {
                 DrawCinder(shot, angle);
@@ -115,7 +115,7 @@ namespace SpaceGirl
             {
                 // Face out from the translating ring as its spokes turn.
                 var radial = shot.Velocity + Point.UnitX * BossAct.CoronaSpeed;
-                angle = -Mathf.Atan2(radial.Y, radial.X) * Mathf.Rad2Deg;
+                angle = Heading(radial);
             }
             int size = 4 * shot.SeedRadius + 6;
             int width = cell == Lance ? size * 3 / 2 : size;
@@ -174,7 +174,7 @@ namespace SpaceGirl
                 if (sample > 0)
                 {
                     var span = next - last;
-                    float turn = -Mathf.Atan2(span.Y, span.X) * Mathf.Rad2Deg;
+                    float turn = Heading(span);
                     Layer(square, (last + next) / 2, Mathf.CeilToInt(span.Length()) + 2, jet ? 10 : 7, turn, Color.white, 10);
                 }
                 last = next;

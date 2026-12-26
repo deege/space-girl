@@ -151,6 +151,7 @@ namespace SpaceGirl.Tests
             Assert.That(run.Powers.Count, Is.EqualTo(count));
             Assert.That(run.Shots.Count, Is.InRange(1, 9));
             Fly(run, 10, new FlightCommand(-Vector2.UnitY));
+            Assert.That(run.Powers.Count, Is.EqualTo(count));
             foreach (var shield in run.Powers)
                 Assert.That(Vector2.Distance(run.Torso, shield.Start), Is.EqualTo(count == 1 ? 64 : 58).Within(.01f));
             Fly(run, 115);

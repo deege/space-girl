@@ -21,6 +21,7 @@ namespace SpaceGirl
     /// <summary>One live section of an ability, expressed in playfield coordinates.</summary>
     internal sealed class PowerTrace
     {
+        internal const int SlowTicks = 150;
         internal readonly PrismKind Kind;
         internal readonly int Expires, Level, Lane;
         internal Vector2 Start, End;
@@ -94,7 +95,7 @@ namespace SpaceGirl
                 }
                 else
                 {
-                    slowUntil = Tick + 150;
+                    slowUntil = Tick + PowerTrace.SlowTicks;
                     slowRate = level == 1 ? .35f : level == 2 ? .20f : .05f;
                     powers.RemoveAll(p => p.Kind == kind);
                     powers.Add(new PowerTrace(kind, slowUntil, Vector2.Zero, Vector2.UnitX, level));
@@ -104,7 +105,7 @@ namespace SpaceGirl
         }
 
         /// <summary>Favor marked targets, then the nearest visible enemy not already struck.</summary>
-        private Flower Nearest(Vector2 from, bool ground, ICollection<Flower> struck = null)
+        private Flower Nearest(Vector2 from, bool ground, ICollection<Flower> struck)
         {
             Flower closest = null;
             string match = ground ? nameof(PrismKind.Groundwave) : nameof(PrismKind.StarLance);
@@ -112,7 +113,7 @@ namespace SpaceGirl
             foreach (var flower in flowers)
             {
                 if (flower.SolidIn > 0 || flower.Rooted != ground || !InPlayfield(flower.Position) ||
-                    struck?.Contains(flower) == true) continue;
+                    struck.Contains(flower)) continue;
                 float d = Vector2.DistanceSquared(from, flower.Position);
                 bool marked = flower.PrismTarget == match;
                 bool preferred = closest?.PrismTarget == match;
@@ -225,7 +226,7 @@ namespace SpaceGirl
         {
             bool rainbow = Heroine == Heroine.GlamRock;
             int offset = power.Lane == 0 ? 0 : power.Lane == 1 ? -80 : 80;
-            power.Start = Torso + new Vector2(50, -10 + offset);
+            power.Start = Torso + HandOffset + new Vector2(0, offset);
             power.End = new Vector2(1280, power.Start.Y);
             bool damage = (power.Expires - Tick) % 6 == 0;
             if (rainbow && !damage) return;

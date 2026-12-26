@@ -222,6 +222,7 @@ settings.swap	สลับ
 settings.keep	ใช้ปุ่มเดิม
 settings.resetTitle	คืนค่าเริ่มต้นไหม
 settings.resetHelp	[submit] ยืนยัน • คืนค่าปุ่มเริ่มต้นของอุปกรณ์นี้ไหม
+source.rumble.load	อ่านค่าการสั่นไม่ได้ ใช้ระดับแรงแทน
 source.controls.load	อ่านค่าปุ่มไม่ได้ ใช้ค่าเริ่มต้นแทน
 source.controls.saved	บันทึกปุ่มแล้ว
 source.controls.failed	บันทึกไม่ได้ คืนค่าปุ่มเดิมแล้ว

@@ -59,6 +59,7 @@ namespace SpaceGirl
         private enum RunKind { Campaign, Practice, Development, Demo, Tutorial, BossRush, ScoreAttack, BossPractice }
         private RunKind runKind;
         private bool CampaignRun => runKind == RunKind.Campaign;
+        private bool RecordsEligible => CampaignRun && campaignIdentity.Eligible;
         private PracticeDifficulty difficulty;
         private bool sceneryTour;
         internal IPracticeUnlockStore PracticeStore { private get; set; }
@@ -71,7 +72,7 @@ namespace SpaceGirl
 #endif
         private IGardenRun run;
         private bool flying, finishingBoss;
-        /// <summary>Current simulation tick while flying. Menus and the completed stage have no active flight clock.</summary>
+        /// <summary>Frozen during boss fireworks, then null when flight stops. Boss Rush can advance directly to the next arena.</summary>
         internal int? FlightTick => FlightWorld?.Tick;
         internal IGardenWorldView FlightWorld => flying ? run.World : null;
         private bool captureSceneryJoins;
@@ -167,7 +168,6 @@ namespace SpaceGirl
                 activeStage = stage.Load();
                 stageEntry = stage.PracticeEntry;
                 runKind = RunKind.Development;
-                difficulty = PracticeDifficulty.Normal;
                 NewRun();
                 return;
             }
@@ -268,13 +268,19 @@ namespace SpaceGirl
                 Application.Quit, singleStageDemo ? campaign[0].title : null, singleStageDemo ? null : Arcade);
         }
 
-        /// <summary>Return to the optional activities without reading or writing a campaign entrance.</summary>
-        private void Arcade()
+        /// <summary>Restore Arcade scenery and music on entry or return from a flight.</summary>
+        private void PrepareArcadeMenu()
         {
             RestoreClock();
             StopFlight();
             field.Attract(campaign[0].scenery);
             sound.StartPlaylist(sounds.menu.Gain, sounds.menu.Clip);
+        }
+
+        /// <summary>Return to the optional activities without reading or writing a campaign entrance.</summary>
+        private void Arcade()
+        {
+            PrepareArcadeMenu();
             CampaignClearLedger ledger = null;
             try { ledger = (SaveStore as ICampaignProgressStore)?.LoadLedger() ?? new CampaignClearLedger(); }
             catch (Exception error) { Debug.LogWarning($"Could not read local records: {error.Message}"); }
@@ -321,7 +327,6 @@ namespace SpaceGirl
         /// <summary>Starts a single-stage attempt from its authored kit on the selected difficulty.</summary>
         private void StartPractice(CampaignStage stage, PracticeDifficulty selected)
         {
-            if (!CanPractice(stage)) return;
             stageIndex = Array.IndexOf(campaign, stage);
             stageEntry = stage.PracticeEntry;
             activeStage = stage.Load();
@@ -335,10 +340,7 @@ namespace SpaceGirl
         {
             int capacity = 0;
             for (int index = 0; index < destination; index++)
-            {
-                int cap = campaign[index].Load().kittenCap;
-                capacity = Math.Max(capacity, cap > 0 ? cap : 3);
-            }
+                capacity = Math.Max(capacity, campaign[index].Load().EffectiveKittenCap);
             return kittens <= capacity;
         }
 
@@ -555,7 +557,8 @@ namespace SpaceGirl
                 yield break;
             }
             StopFlight();
-            bool signalLost = !run.Cleared && CampaignRun && pilot == input && !replayRequested && playtest == null;
+            bool liveCampaign = CampaignRun && pilot == input && !replayRequested && playtest == null;
+            bool signalLost = !run.Cleared && liveCampaign;
             if (!run.Cleared)
             {
                 SaveAttemptAwards();
@@ -588,7 +591,7 @@ namespace SpaceGirl
                     Debug.LogWarning($"Could not update the campaign checkpoint: {error.Message}");
                     saveMessage = text[hasNext ? "save.failed" : "save.clearFailed"];
                 }
-                if (!hasNext && pilot == input && !replayRequested && playtest == null)
+                if (!hasNext && liveCampaign)
                     yield return menu.Ending(shortArt, selectedAlbum, campaign);
             }
             menu.Results(run.Result, run.Cleared, CampaignRun, FlightStage.title, hasNext ? campaign[stageIndex + 1].title : null,
@@ -612,8 +615,7 @@ namespace SpaceGirl
         /// <summary>Flush earned pickups and combat goals outside the live simulation, even on defeat.</summary>
         private void SaveAttemptAwards()
         {
-            if (!CampaignRun || !campaignIdentity.Eligible || pilot != input || playtest != null ||
-                run is not GardenEncounter encounter || SaveStore is not ICampaignProgressStore progress) return;
+            if (!RecordsEligible || run is not GardenEncounter encounter || SaveStore is not ICampaignProgressStore progress) return;
             prismMask = encounter.Feats.prismMask;
             try
             {
@@ -655,7 +657,7 @@ namespace SpaceGirl
         private bool CommitCampaignClear(bool hasNext)
         {
             var result = run.Result;
-            bool eligible = campaignIdentity.Eligible && pilot == input && playtest == null;
+            bool eligible = RecordsEligible;
             var feats = (run as GardenEncounter)?.Feats;
             if (eligible && feats != null)
             {
@@ -699,6 +701,9 @@ namespace SpaceGirl
             menu.Layout(width, height, safeArea);
         }
 
+        /// <summary>Preserves the pilot’s bank across the handoff from a recorded route to live flight.</summary>
+        internal static float AdvanceBank(float bank, float deltaY) => Mathf.Lerp(bank, deltaY * 1.65f, .25f);
+
         /// <summary>Samples one frame of input and presents the results of each elapsed simulation tick.</summary>
         private void Update()
         {
@@ -733,14 +738,14 @@ namespace SpaceGirl
                 float y = run.World.Torso.Y;
                 run.Step(pilot);
                 playtest?.AfterTick();
-                bank = Mathf.Lerp(bank, (run.World.Torso.Y - y) * 1.65f, 0.25f);
+                bank = AdvanceBank(bank, run.World.Torso.Y - y);
                 foreach (var evt in run.Events)
                 {
                     if (pilot != input && (evt.Cue == Cue.Hurt || evt.Cue == Cue.BossPhase))
                         Debug.Log($"Replay {evt.Cue} {evt.Source} at tick {run.World.Tick}.");
                     if (evt.Cue == Cue.BossEnter && FlightStage.bossMusic)
                         sound.StartPlaylist(FlightStage.bossLevel * .01f, FlightStage.bossMusic);
-                    sound.Play(evt, selectedAlbum?.Heroine ?? Heroine.GlamRock, run.World.RecordsCollected == GardenTuning.AlbumSize);
+                    sound.Play(evt, run.Heroine, run.World.RecordsCollected == GardenTuning.AlbumSize);
                     if (pilot == input && Application.isFocused) input.Rumble(evt, now);
                     field.Feedback(evt, run.World.Tick);
                     menu.Feedback(evt, run);
@@ -749,7 +754,7 @@ namespace SpaceGirl
                 if (runKind == RunKind.Tutorial && run is GardenEncounter lesson)
                 {
                     lesson.Teach();
-                    if (lesson.LessonStep > 9 || run.Hearts == 0)
+                    if (lesson.LessonStep > 9)
                     {
                         Arcade();
                         return;

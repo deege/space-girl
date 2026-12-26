@@ -30,14 +30,12 @@ namespace SpaceGirl
         [Tooltip("Painted flight frames in playback order, pivoted on the chest star.")]
         public Sprite[] flightFrames;
         public Sprite torsoMark;
-        public Sprite bolt, bomb, seed, impact;
+        public Sprite bolt, bomb, seed;
         [Tooltip("Six columns of combat marks, laser strips, Prism artwork and flying debris.")]
         public Texture2D combatFX;
         [Tooltip("Hostile shots with accelerating, weaving, bouncing and spinning paths.")]
         public Sprite comet, ripple, ricochet, pinwheel;
 
-        [Tooltip("Shield rim, collectible star and chain lightning strip.")]
-        public Sprite ring, bonusStar, arc;
         [Tooltip("Unlit 2D sprite material and transverse rainbow cape fabric material.")]
         public Material unlit, capeMaterial;
         [Tooltip("Optional animated 3D heroine shader for the Garden playtest.")]
@@ -274,9 +272,6 @@ namespace SpaceGirl
         {
             ApplyScenery(sceneryArt, null);
             ClearActors();
-            panoramaPanels.Clear();
-            panoramaJoins.Clear();
-            panoramaSections.Clear();
             completePanorama = false;
             ScrollPanorama(0);
             camera.transform.position = cameraStart;
@@ -306,9 +301,6 @@ namespace SpaceGirl
                 SetLayer(groundTiles, shortArt.waves, 100);
             }
             ClearActors();
-            panoramaPanels.Clear();
-            panoramaJoins.Clear();
-            panoramaSections.Clear();
             if (sections != null && theme.panoramas != null)
             {
                 foreach (var section in sections)
@@ -391,7 +383,7 @@ namespace SpaceGirl
             }
         }
 
-        /// <summary>Removes actor and impact visuals and resets the cape for a fresh run.</summary>
+        /// <summary>Clears the route, actors and effects and resets the cape for a fresh run.</summary>
         private void ClearActors()
         {
             ClearShake();
@@ -404,6 +396,9 @@ namespace SpaceGirl
             sceneryBands.Clear();
             foreach (var mark in routeLandmarks) Remove(mark);
             routeLandmarks.Clear();
+            panoramaPanels.Clear();
+            panoramaJoins.Clear();
+            panoramaSections.Clear();
             foreach (var actor in actors.Values) Remove(actor);
             actors.Clear();
             ResetEffects();
@@ -595,7 +590,7 @@ namespace SpaceGirl
                 }
                 if (island.Arm != Point.Zero)
                 {
-                    float angle = -Mathf.Atan2(island.Arm.Y, island.Arm.X) * Mathf.Rad2Deg;
+                    float angle = Heading(island.Arm);
                     Layer(theme.turnstile, island.Position, island.Width, island.Height, angle, Color.white, 12);
                     continue;
                 }
@@ -647,7 +642,7 @@ namespace SpaceGirl
                     float spin = shot.Pattern == SeedPattern.BankBall ? run.Tick * 5 : run.Tick * 2;
                     int span = shot.SeedRadius * 2 + 8;
                     Layer(Fx.DiscoTail, shot.Position - shot.Velocity * .045f, 30, 9,
-                        -Mathf.Atan2(shot.Velocity.Y, shot.Velocity.X) * Mathf.Rad2Deg, .51f, 29);
+                        Heading(shot.Velocity), .51f, 29);
                     Layer(bossParts[2], shot.Position, span, span, spin, Spectrum[hue], 31);
                     Layer(Fx.Twinkle, shot.Position, 12, 12, -spin, .85f, 32);
                     continue;
@@ -697,30 +692,27 @@ namespace SpaceGirl
                 var mark = Actor(shot, seed ? "Seed" : bomb ? "Ground Bomb" : wave ? "Groundwave" :
                     lance ? "Star Lance" : kittenShot ? "Kitten bolt" : "Bolt",
                     seed ? art.Seed(shot.Pattern, theme.electricSpark) : bomb ? art.bomb : art.bolt,
-                    seed ? diameter : bomb ? 16 : wave ? 48 : lance ? 68 : kittenShot ? 13 : 23,
-                    seed ? diameter : bomb ? 12 : wave ? 10 : lance ? 7 : 5, seed ? 32 : 25, Color.white);
+                    diameter, diameter, seed ? 32 : 25, Color.white);
                 mark.transform.localPosition = At(shot.Position.X, shot.Position.Y);
                 if (shot.Playback != null)
                 {
                     DrawTapePath(shot.Playback, (int)shot.TravelTicks);
                     Layer(theme.tapeCue, shot.Position, 32, 32, 0, Color.white, 31);
                 }
-                if (shot.Pattern != SeedPattern.Straight)
-                {
-                    bool flare = shot.Pattern == SeedPattern.Comet;
-                    Size(mark, flare ? diameter * 5 / 3 : diameter + 5, diameter);
-                    float angle = -Mathf.Atan2(shot.Velocity.Y, shot.Velocity.X) * Mathf.Rad2Deg;
-                    mark.transform.localRotation = Quaternion.Euler(0, 0, angle);
-                }
-                if (shot.BossShot) DrawBossTrail(shot, run.Tick);
-                else if (!seed) DrawFriendly(mark, shot, run.Tick, run.Power);
+                if (!seed) DrawFriendly(mark, shot, run.Tick, run.Power);
                 else if (shot.Pattern is SeedPattern.Sandbag or SeedPattern.Hoop)
                 {
                     bool bag = shot.Pattern == SeedPattern.Sandbag;
                     mark.sprite = raceParts[bag ? 10 : 11];
-                    mark.transform.localRotation = Quaternion.identity;
                     Size(mark, 28, bag ? 32 : 28);
                 }
+                else if (shot.Pattern != SeedPattern.Straight)
+                {
+                    bool flare = shot.Pattern == SeedPattern.Comet;
+                    Size(mark, flare ? diameter * 5 / 3 : diameter + 5, diameter);
+                    mark.transform.localRotation = Quaternion.Euler(0, 0, Heading(shot.Velocity));
+                }
+                if (shot.BossShot) DrawBossTrail(shot, run.Tick);
             }
             prize.gameObject.SetActive(run.Prism.HasValue);
             if (run.Prism is Point p)
@@ -796,21 +788,21 @@ namespace SpaceGirl
                 float y = band.y + Mathf.Clamp(elevation * 2, -20, 20) * band.depth;
                 band.left.transform.localPosition = At(x, y);
                 band.right.transform.localPosition = At(x + band.width, y);
-                if (theme.skylinePulse > 0 && band.left.sprite == theme.skyline)
+                if (band.left.sprite != theme.skyline) continue;
+                if (theme.skylinePulse > 0)
                     band.left.color = band.right.color = SkylineTint(musicSeconds);
-                if (theme.solarLight && band.left.sprite == theme.skyline)
+                if (!theme.solarLight && !theme.mirrorTurn) continue;
+                float left = x - band.width * .5f;
+                float top = y - band.left.sprite.rect.height * .5f;
+                if (theme.solarLight)
                 {
                     // Sun centers in the two repeating copies of Smelters.svg.
-                    float left = x - band.width * .5f;
-                    float top = y - band.left.sprite.rect.height * .5f;
                     DrawSunGlow(left + 311, top + 233, band.width, 161, tick);
                     DrawSunGlow(left + 1232, top + 256, band.width, 129, tick + 84);
                 }
-                if (theme.mirrorTurn && band.left.sprite == theme.skyline)
+                if (theme.mirrorTurn)
                 {
                     // Cable sockets in MirrorBall.svg, relative to the top left of the repeating strip.
-                    float left = x - band.width * .5f;
-                    float top = y - band.left.sprite.rect.height * .5f;
                     DrawSpotlights(left, top, band.width, tick);
                     DrawMirrorBall(left + 290, top + 149, band.width, 170, tick);
                     DrawMirrorBall(left + 1270, top + 120, band.width, 134, tick + 31);
@@ -902,7 +894,7 @@ namespace SpaceGirl
             return start + ease * fraction * (2 - fraction);
         }
 
-        /// <summary>Creates a sized sprite with the requested sorting order and a fallback for missing artwork.</summary>
+        /// <summary>Creates a sprite with fallback artwork. A zero width defers sizing to the actor draw pass.</summary>
         private SpriteRenderer Mark(Transform parent, string name, Sprite sprite, int w, int h, int order, Color fallback)
         {
             var mark = Child(parent, name).gameObject.AddComponent<SpriteRenderer>();
@@ -910,7 +902,7 @@ namespace SpaceGirl
             mark.color = sprite ? Color.white : fallback;
             mark.sharedMaterial = art.unlit;
             mark.sortingOrder = order;
-            Size(mark, w, h);
+            if (w != 0) Size(mark, w, h);
             return mark;
         }
 
@@ -1010,6 +1002,9 @@ namespace SpaceGirl
         /// <summary>Offsets an artist-defined sprite pivot so its rectangle stays centered on the authored bounds.</summary>
         internal static Vector2 PivotOffset(Sprite sprite, Vector2 size) =>
             (sprite.pivot / sprite.rect.size - Vector2.one * .5f) * size;
+
+        /// <summary>Convert a downward-positive playfield vector to a Unity sprite rotation in degrees.</summary>
+        private static float Heading(Point direction) => -Mathf.Atan2(direction.Y, direction.X) * Mathf.Rad2Deg;
 
         /// <summary>Converts top-left playfield pixels to centered Unity world units.</summary>
         internal static Vector3 At(float x, float y) => new Vector3((x - 640) / Ppu, (360 - y) / Ppu);

@@ -51,10 +51,10 @@ namespace SpaceGirl.Editor
         }
 
         /// <summary>Re-signs the combined Intel and ARM libraries locally and verifies the finished bundle.</summary>
-        internal static void SignMac(string app, int buildNumber)
+        internal static void SignMac(string app, int buildNumber, bool demo)
         {
             SetAppleLocalizations(Path.Combine(app, "Contents", "Info.plist"));
-            if (Path.GetFileName(app) == "UltravioletChrome.app")
+            if (!demo)
                 SetAppleDisplayName(Path.Combine(app, "Contents", "Info.plist"));
             Run("/usr/bin/plutil", $"-replace CFBundleVersion -string {buildNumber} \"{app}/Contents/Info.plist\"");
             Run("/usr/bin/codesign", $"--force --deep --sign - --timestamp=none \"{app}\"");
@@ -99,7 +99,7 @@ namespace SpaceGirl.Editor
             string suffix = settings == null ? ".template" : "";
             if (!Directory.Exists(Path.Combine(work, "Windows")) || !Directory.Exists(Path.Combine(work, "Mac")))
                 throw new DirectoryNotFoundException("Steam requires both players from a completed Build All.");
-            string launcher = variant == "Demo" ? "UltravioletChromeDemo" : "UltravioletChrome";
+            string launcher = DistributionBuild.Launcher(variant == "Demo");
             if (!File.Exists(Path.Combine(work, "Windows", launcher + ".exe")) ||
                 !Directory.Exists(Path.Combine(work, "Mac", launcher + ".app")))
                 throw new InvalidDataException($"Missing or mismatched {variant} players.");

@@ -12,7 +12,6 @@ namespace SpaceGirl.Editor
     /// <summary>Stages a one-level bootstrap and audits its dependencies and packed assets.</summary>
     internal static class DemoPlaytestBuild
     {
-        private const string Boot = "Assets/_Game/Boot/Boot.unity";
         private const string Scratch = "Assets/_DemoBuildScratch";
         private const string GardenPath = "Assets/_Game/Levels/MidnightGarden/";
         private const string SharedGardenArt = "Assets/_Game/Levels/MidnightGarden/Art/";
@@ -25,8 +24,7 @@ namespace SpaceGirl.Editor
             SharedGardenArt + "Power.png", SharedGardenArt + "Sunburst.png",
             SharedGardenArt + "Groundwave.png", SharedGardenArt + "StarLance.png",
             SharedGardenArt + "SpectrumBreak.png", SharedGardenArt + "RescueKitten.png",
-            SharedGardenArt + "SpaceKittens.png", SharedGardenArt + "GoldRecord.png",
-            SharedGardenArt + "Ring.png", SharedGardenArt + "BonusStar.png", SharedGardenArt + "Arc.png"
+            SharedGardenArt + "SpaceKittens.png", SharedGardenArt + "GoldRecord.png"
         };
 
         /// <summary>Builds a selected stage asset or the stable ID supplied with the batch command.</summary>
@@ -65,7 +63,7 @@ namespace SpaceGirl.Editor
             string staged = AssetDatabase.GenerateUniqueAssetPath(Scratch + "/DemoBoot.unity");
             try
             {
-                if (!AssetDatabase.CopyAsset(Boot, staged)) throw new IOException("Could not stage the demo boot scene.");
+                if (!AssetDatabase.CopyAsset(DistributionBuild.Boot, staged)) throw new IOException("Could not stage the demo boot scene.");
                 var content = ConfigureScene(staged, id);
                 AuditDependencies(AssetDatabase.GetDependencies(staged, true), content);
 
@@ -101,8 +99,7 @@ namespace SpaceGirl.Editor
                 catalog.arraySize = 1;
                 catalog.GetArrayElementAtIndex(0).objectReferenceValue = stage;
                 host.FindProperty("shortArt").objectReferenceValue = null;
-                host.FindProperty("shortStage").objectReferenceValue = null;
-                host.FindProperty("prismTest").objectReferenceValue = null;
+                DistributionBuild.StripTimelines(host);
                 host.FindProperty("singleStageDemo").boolValue = true;
                 host.ApplyModifiedPropertiesWithoutUndo();
                 if (!EditorSceneManager.SaveScene(scene)) throw new IOException("Could not save the staged demo scene.");

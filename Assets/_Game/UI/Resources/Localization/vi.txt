@@ -222,6 +222,7 @@ settings.swap	Hoán đổi
 settings.keep	Giữ nguyên các nút.
 settings.resetTitle	Khôi phục mặc định?
 settings.resetHelp	[submit] Xác nhận • Đặt lại các nút mặc định cho thiết bị này?
+source.rumble.load	Không tải được cài đặt rung. Đang dùng mức mạnh.
 source.controls.load	Không đọc được cài đặt điều khiển. Đang dùng mặc định.
 source.controls.saved	Đã lưu cài đặt điều khiển.
 source.controls.failed	Không lưu được. Đã khôi phục các nút cũ.

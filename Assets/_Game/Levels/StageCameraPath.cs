@@ -68,7 +68,7 @@ namespace SpaceGirl
             return new Point(position.x, position.y);
         }
 
-        /// <summary>Interpolates authored straight legs or smooth curves and eases to rest at the final waypoint.</summary>
+        /// <summary>Samples straight legs at constant speed and eases to rest on a curved final approach.</summary>
         internal Vector2 Sample(int tick)
         {
             if (waypoints.Length == 0) return Vector2.zero;

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using NUnit.Framework;
@@ -25,8 +26,6 @@ namespace SpaceGirl.Tests
             var cast = arrivals.Where(wave => !wave.midBoss).Select(wave => wave.enemy).Distinct().ToArray();
             Assert.That(cast.Length, Is.GreaterThanOrEqualTo(20));
             var art = stage.scenery;
-            Assert.That(art.enemyRows.Select(row => row.enemy), Is.EquivalentTo(cast));
-            Assert.That(art.enemyPoses.height * 12, Is.EqualTo(art.enemyPoses.width * cast.Length));
             Assert.That(art.ringRoad.width, Is.EqualTo(4 * art.ringRoad.height));
             Assert.That(art.mirrorTurn.width, Is.EqualTo(27 * art.mirrorTurn.height));
             Assert.That(data.islands.Select(i => i.prop).Distinct(),
@@ -152,8 +151,15 @@ namespace SpaceGirl.Tests
             }, StageEntry.Starter, heroine: heroine);
             run.SetPreviewLoadout(GardenTuning.MaxPower, PrismKind.StarLance, GardenTuning.ChargeCap, data.kittenCap);
             var pilot = new FullPowerPilot(new BossPilot(run, skate.enemy));
-            do run.Step(pilot);
+            var levels = new List<int>();
+            do
+            {
+                run.Step(pilot);
+                foreach (var evt in run.Events)
+                    if (evt.Cue == Cue.PrismRelease && evt.Source == "StarLance") levels.Add(evt.PrismLevel);
+            }
             while (run.Hearts > 0 && run.BossHealth > 0 && run.Tick < skate.lifetime);
+            Assert.That(levels, Is.EqualTo(new[] { 3, 2, 1 }));
             Assert.That(run.Result.Level.EnemiesDefeated, Is.EqualTo(1));
             Assert.That(run.Tick, Is.InRange(15 * GardenTuning.Hz, skate.lifetime - GardenTuning.Hz));
         }

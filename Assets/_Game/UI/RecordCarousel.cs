@@ -58,7 +58,7 @@ namespace SpaceGirl
             return item;
         }
 
-        /// <summary>Reuses the authored menu font at fixed sizes inside the safe area.</summary>
+        /// <summary>Uses the requested menu font size and lets translated captions shrink to 16.</summary>
         private Text Label(string name, float width, int size, float x, float y)
         {
             var label = Element<Text>(transform, name, width, 56, x, y);
@@ -97,7 +97,6 @@ namespace SpaceGirl
             for (int index = 0; index < sleeves.Length; index++)
             {
                 var frame = Element<Image>(transform, Names[index], 458, 458);
-                frame.color = Gold;
                 var cover = Element<RawImage>(frame.transform, "Sleeve", 444, 444);
                 cover.texture = art.sleeves;
                 cover.uvRect = new Rect(index / 3f, 0, 1f / 3, 1);
@@ -208,7 +207,7 @@ namespace SpaceGirl
         /// <summary>Scale the sleeves uniformly, extending only the solid background across the side margins.</summary>
         internal void Fit(float height)
         {
-            float scale = Mathf.Min(1, height / 800);
+            float scale = height / 800;
             transform.localScale = Vector3.one * scale;
             ((RectTransform)transform).sizeDelta = new Vector2(1280 / scale, 800);
         }

@@ -142,30 +142,27 @@ namespace SpaceGirl
             enemyLoops.Clear();
             foreach (var sprite in prismShots.Values) Object.Destroy(sprite);
             prismShots.Clear();
-            foreach (var part in mirrorTurn) Object.Destroy(part);
-            System.Array.Clear(mirrorTurn, 0, mirrorTurn.Length);
-            foreach (var part in solarLight) Object.Destroy(part);
-            System.Array.Clear(solarLight, 0, solarLight.Length);
-            foreach (var part in factoryParts) Object.Destroy(part);
-            System.Array.Clear(factoryParts, 0, factoryParts.Length);
-            foreach (var part in ringRoad) Object.Destroy(part);
-            System.Array.Clear(ringRoad, 0, ringRoad.Length);
-            foreach (var part in driveInParts) Object.Destroy(part);
-            System.Array.Clear(driveInParts, 0, driveInParts.Length);
-            foreach (var part in pinParts) Object.Destroy(part);
-            System.Array.Clear(pinParts, 0, pinParts.Length);
-            foreach (var part in raceParts) Object.Destroy(part);
-            System.Array.Clear(raceParts, 0, raceParts.Length);
-            foreach (var part in gardenParts) Object.Destroy(part);
-            foreach (var part in machineParts) Object.Destroy(part);
-            System.Array.Clear(machineParts, 0, machineParts.Length);
-            foreach (var part in discoParts) Object.Destroy(part);
+            ClearSlices(mirrorTurn);
+            ClearSlices(solarLight);
+            ClearSlices(factoryParts);
+            ClearSlices(ringRoad);
+            ClearSlices(driveInParts);
+            ClearSlices(pinParts);
+            ClearSlices(raceParts);
+            ClearSlices(gardenParts);
+            ClearSlices(machineParts);
+            ClearSlices(discoParts);
+            ClearSlices(pressPanels);
             Object.Destroy(rimLamp);
             rimLamp = null;
-            foreach (var panel in pressPanels) Object.Destroy(panel);
-            System.Array.Clear(pressPanels, 0, pressPanels.Length);
-            System.Array.Clear(gardenParts, 0, gardenParts.Length);
-            System.Array.Clear(discoParts, 0, discoParts.Length);
+        }
+
+        /// <summary>Release runtime slices and leave their slots ready for the next stage.</summary>
+        private static void ClearSlices(Sprite[] slices)
+        {
+            foreach (var sprite in slices)
+                if (sprite) Object.Destroy(sprite);
+            System.Array.Clear(slices, 0, slices.Length);
         }
 
         /// <summary>Turns each plate along the same curve used for contact and tapers the last links.</summary>
@@ -174,7 +171,7 @@ namespace SpaceGirl
             var head = Actor(worm, worm.Enemy, gardenParts[0], 78, 78, 10, Color.white);
             head.transform.localPosition = At(worm.Position.X, worm.Position.Y);
             var neck = worm.Tail[0] - worm.Position;
-            head.transform.localRotation = Quaternion.Euler(0, 0, -Mathf.Atan2(neck.Y, neck.X) * Mathf.Rad2Deg);
+            head.transform.localRotation = Quaternion.Euler(0, 0, Heading(neck));
             head.color = HitTint(Color.white, worm.TicksSinceHit, 8);
             var previous = worm.Position;
             for (int i = 0; i < worm.Tail.Count; i++)
@@ -182,7 +179,7 @@ namespace SpaceGirl
                 var here = worm.Tail[i];
                 bool tip = i == worm.Tail.Count - 1;
                 var axis = (tip ? here : worm.Tail[i + 1]) - previous;
-                float angle = -Mathf.Atan2(axis.Y, axis.X) * Mathf.Rad2Deg;
+                float angle = Heading(axis);
                 int size = tip ? 64 : 64 - i * 2;
                 Layer(gardenParts[tip ? 2 : 1], here, size, size, angle, head.color, 9 - i);
                 previous = here;
@@ -347,7 +344,7 @@ namespace SpaceGirl
             foreach (var layer in layers) layer.enabled = false;
         }
 
-        /// <summary>Draws a transient print below live projectiles and collectible faces.</summary>
+        /// <summary>Draws a transient print at sorting order 17 unless the caller selects another layer.</summary>
         private void Layer(Fx ink, Point point, int width, int height, float angle, float opacity, int order = 17) =>
             Layer(Print(ink), point, width, height, angle, new Color(1, 1, 1, opacity), order);
 
@@ -369,7 +366,7 @@ namespace SpaceGirl
         /// <summary>Pool the extra rays and keep the hot center pointed along the instantaneous tangent.</summary>
         private void DrawWing(IShotView shot)
         {
-            float angle = -Mathf.Atan2(shot.Velocity.Y, shot.Velocity.X) * Mathf.Rad2Deg;
+            float angle = Heading(shot.Velocity);
             if (shot.Emitter == "FlyingSaucer" && theme.driveInParts)
             {
                 Layer(driveInParts[10], shot.Position, 35, 13, angle, Color.white, 32);
@@ -378,8 +375,8 @@ namespace SpaceGirl
             int size = 2 * shot.SeedRadius + 4;
             var shape = shot.Emitter switch
             {
-                "ScrapClaw" or "JackBoot" or "EightBall" or "BooCrew" or "BlackHole" or "GlassMoth" => SeedPattern.Pinwheel,
-                "BalloonBandit" or "Sailfish" or "Clownfish" or "Pulsar" or "Ziggy" => SeedPattern.Wave,
+                "ScrapClaw" or "JackBoot" or "EightBall" or "BooCrew" or "BlackHole" => SeedPattern.Pinwheel,
+                "BalloonBandit" or "Sailfish" or "Clownfish" or "Pulsar" => SeedPattern.Wave,
                 _ => shot.BossShot || shot.SeedRadius >= 7 ? SeedPattern.Comet : SeedPattern.Ricochet
             };
             Layer(art.Seed(shape), shot.Position, shape == SeedPattern.Comet ? size * 5 / 3 : size + 5,
@@ -401,7 +398,7 @@ namespace SpaceGirl
         /// <summary>Keep the impact core centered through turns and telegraph the final beat before a split.</summary>
         private void DrawPrismShot(IShotView shot, Sprite sprite, int tick)
         {
-            float angle = -Mathf.Atan2(shot.Velocity.Y, shot.Velocity.X) * Mathf.Rad2Deg;
+            float angle = Heading(shot.Velocity);
             int size = shot.SeedRadius * 2 + 9;
             bool spinning = shot.Emitter is "Tripwing" or "PickPunk" or "HotDice" or "PopRock" or "RinkRat";
             if (shot.Pattern is SeedPattern.Bloom or SeedPattern.Card)
@@ -420,7 +417,7 @@ namespace SpaceGirl
         /// <summary>Aligns the tapered tail with travel while the leading cel stays centered on the shot.</summary>
         private void DrawFriendly(SpriteRenderer mark, IShotView shot, int tick, int power)
         {
-            float angle = -Mathf.Atan2(shot.Velocity.Y, shot.Velocity.X) * Mathf.Rad2Deg;
+            float angle = Heading(shot.Velocity);
             int width, height;
             switch (shot.Kind)
             {
@@ -549,7 +546,7 @@ namespace SpaceGirl
             bool glam = Artist == Heroine.GlamRock;
             var hit = glam ? power.Start : power.Start - new Point(0, 48);
             var path = hit - hand;
-            float angle = -Mathf.Atan2(path.Y, path.X) * Mathf.Rad2Deg;
+            float angle = Heading(path);
             int span = Mathf.RoundToInt(path.Length());
             var center = (hand + hit) * .5f;
             if (span > 1 && (glam || disco))
@@ -639,7 +636,7 @@ namespace SpaceGirl
         /// <summary>Expand concentric ripples behind the hour marks for the remaining slow-motion time.</summary>
         private void DrawClock(SpriteRenderer mark, Point center, PowerTrace power, int tick)
         {
-            float age = (150 - power.Expires + tick) / 150f;
+            float age = (PowerTrace.SlowTicks - power.Expires + tick) / (float)PowerTrace.SlowTicks;
             float fade = Mathf.Clamp01((1 - age) * 5) * (reduceFlashes ? .35f : .75f);
             Size(mark, 216, 216);
             mark.color = new Color(.3f, .8f, 1, fade);
@@ -673,7 +670,7 @@ namespace SpaceGirl
             {
                 var line = leg.B - leg.A;
                 var center = leg.A + line * .5f;
-                float angle = -Mathf.Atan2(line.Y, line.X) * Mathf.Rad2Deg;
+                float angle = Heading(line);
                 int span = Mathf.Max(1, Mathf.CeilToInt(line.Length()));
                 int size = beam.Live ? 60 : 13 + Mathf.RoundToInt(13 * charge);
                 Layer(Fx.Twinkle, leg.A, size, size, tick * 4, light, 18);
@@ -697,7 +694,7 @@ namespace SpaceGirl
         private void DrawBeam(SpriteRenderer mark, PowerTrace power, int tick)
         {
             var line = power.End - power.Start;
-            float angle = -Mathf.Atan2(line.Y, line.X) * Mathf.Rad2Deg;
+            float angle = Heading(line);
             int span = Mathf.Max(1, Mathf.RoundToInt(line.Length()));
             bool wide = Artist == Heroine.GlamRock;
             bool chain = Artist == Heroine.DiscoQueen;
@@ -742,7 +739,7 @@ namespace SpaceGirl
             int width = Mathf.CeilToInt(length);
             float angle = Mathf.Atan2(direction.Y, -direction.X) * Mathf.Rad2Deg;
             bool live = source.RailLive;
-            float charge = 1 - Mathf.Clamp01((float)source.TicksUntilVolley / (source.WarningTicks + 18));
+            float charge = 1 - Mathf.Clamp01((float)source.TicksUntilVolley / GardenTuning.RailChargeTicks(source));
             railBand.enabled = railCore.enabled = true;
             railBand.transform.localPosition = railCore.transform.localPosition = At(center.X, center.Y);
             railBand.transform.localRotation = railCore.transform.localRotation = Quaternion.Euler(0, 0, angle);
@@ -779,12 +776,11 @@ namespace SpaceGirl
             for (int i = 0; i < count && fragments.Count < FragmentLimit; i++)
             {
                 float angle = offset + i * 360f / count + (i % 3 - 1) * 7;
-                float radians = angle * Mathf.Deg2Rad;
-                var direction = new Point(Mathf.Cos(radians), -Mathf.Sin(radians));
+                var direction = BlastDirection(angle);
                 if (impulse != Point.Zero)
                 {
                     direction = direction * .78f + impulse * .68f;
-                    angle = Mathf.Atan2(-direction.Y, direction.X) * Mathf.Rad2Deg;
+                    angle = Heading(direction);
                 }
                 bool streak = i % 3 == 0;
                 float reach = radius * (.72f + (i * 7 % 5) * .085f);
@@ -874,13 +870,11 @@ namespace SpaceGirl
                 "PetalPunk" or "VelvetSnaptrap" or "ThornCrown" or "FlarePod" or GardenPatrol.Bell => (Fx.Petals, Fx.Petal),
                 "ScrapClaw" or "ChainWorm" or "ForgePod" => (Fx.Vinyl, Fx.Gold),
                 "Generator" or "ArcCoil" or "SpikePress" or "JackBoot" => (Fx.Tape, Fx.PrismChip),
-                "RibbonWorm" => (Fx.Petals, Fx.Ribbon),
-                "EchoBud" => (Fx.Petals, Fx.Ribbon),
+                "RibbonWorm" or "EchoBud" => (Fx.Petals, Fx.Ribbon),
                 GardenPatrol.Vinyl or "BassCab" or "BoilerTrain" => (Fx.Vinyl, Fx.Groove),
                 GardenPatrol.Tape or "RailBattery" or "SwitchDrone" => (Fx.Tape, Fx.Ribbon),
                 "NeonBat" or "CoilTurret" => (Fx.Bass, Fx.Groove),
                 "RibbonRay" or "VelvetJelly" or "SnapCrab" or "RockLobster" => (Fx.Lava, Fx.Ribbon),
-                "MirrorSpider" or "GlassMoth" or "ShardObelisk" => (Fx.Glass, Fx.PrismChip),
                 _ => (Fx.Dust, Fx.Gold)
             };
             var center = hit.Position;
@@ -951,7 +945,7 @@ namespace SpaceGirl
                     illustrated.Graze(tick);
                     if (hit.Impulse != Point.Zero && fragments.Count < FragmentLimit)
                     {
-                        float angle = Mathf.Atan2(-hit.Impulse.Y, hit.Impulse.X) * Mathf.Rad2Deg;
+                        float angle = Heading(hit.Impulse);
                         fragments.Add((Fx.CometFlare, point, hit.Impulse * 48, tick, 9, 44, angle, 0));
                     }
                     goto case Cue.Extend;
@@ -983,7 +977,7 @@ namespace SpaceGirl
             }
         }
 
-        /// <summary>Leaves brief confetti at the last displayed positions of cleared seeds, capped for dense walls.</summary>
+        /// <summary>Sample up to 48 tracked seed positions at clear time for brief confetti.</summary>
         private void SpectrumClear(Point point, int tick, int level)
         {
             Burst(Fx.Spectrum, point, tick, 28, 650);
@@ -996,11 +990,9 @@ namespace SpaceGirl
             int remaining = 48;
             foreach (var pair in actors)
             {
-                if (!(pair.Key is IShotView shot) || shot.Kind != ShotKind.Seed) continue;
-                var pos = shot.Position;
-                if (pos.X < 0 || pos.X > 1280 || pos.Y < 0 || pos.Y > 720) continue;
+                if (pair.Key is not IShotView shot || !GardenEncounter.VisibleHostile(shot)) continue;
                 Burst(Artist == Heroine.GlamRock ? Fx.Gold : Artist == Heroine.DiscoQueen ? Fx.Twinkle : Fx.Glass,
-                    pos, tick, 14, 33);
+                    shot.Position, tick, 14, 33);
                 if (--remaining == 0) break;
             }
         }

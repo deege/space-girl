@@ -25,7 +25,6 @@ namespace SpaceGirl
             {
                 var label = new GameObject("Reward", typeof(RectTransform)).AddComponent<Text>();
                 label.rectTransform.SetParent(hud.transform, false);
-                label.rectTransform.sizeDelta = new Vector2(380, 60);
                 label.font = score.font;
                 label.fontStyle = FontStyle.BoldAndItalic;
                 label.alignment = TextAnchor.MiddleCenter;
@@ -34,7 +33,6 @@ namespace SpaceGirl
                 label.raycastTarget = false;
                 var outline = label.gameObject.AddComponent<Outline>();
                 outline.effectColor = RecordCarousel.Navy;
-                outline.effectDistance = new Vector2(2, -2);
                 var vinyl = Tile(label.transform, "Reward vinyl", 3, 2, .5f, -115);
                 rewards[i] = new Reward { Label = label, Vinyl = vinyl };
             }
@@ -48,6 +46,10 @@ namespace SpaceGirl
             foreach (var reward in rewards) reward.Label.enabled = reward.Vinyl.enabled = false;
         }
 
+        /// <summary>Keeps the groove bar and floating reward in the same color for each multiplier.</summary>
+        private static Color GrooveColor(int multiplier) =>
+            multiplier == 2 ? Color.cyan : multiplier == 3 ? RecordCarousel.Pink : RecordCarousel.Gold;
+
         /// <summary>Consumes reward cues before the notice bar can repeat them.</summary>
         private bool ShowReward(GardenEvent evt, IGardenReadout state)
         {
@@ -59,8 +61,7 @@ namespace SpaceGirl
                 case Cue.MaxGroove:
                     int rate = evt.Cue == Cue.Double ? 2 : evt.Cue == Cue.Triple ? 3 : 5;
                     FloatReward(text.Format("hud.groove", rate), new Vector2(0, 240),
-                        rate == 2 ? Color.cyan : rate == 3 ? RecordCarousel.Pink : RecordCarousel.Gold,
-                        28 + rate * 3, true);
+                        GrooveColor(rate), 28 + rate * 3, true);
                     return true;
                 case Cue.Extend:
                     FloatReward("♥ +1", new Vector2(470, 240), RecordCarousel.Pink, 32, true);
@@ -77,7 +78,7 @@ namespace SpaceGirl
                     FloatReward("♥ " + rescue, AboveActor(point, 65, -65), RecordCarousel.Pink, 30, shotAlpha: .75f);
                     return true;
                 case Cue.Power:
-                    if (showingPrismCycle) ShowNotice("");
+                    if (showingPrismCycle) Notify("");
                     if (!evt.AtCap) ShowUpgrade(evt, state, AboveActor(point, 65, -65));
                     return true;
                 case Cue.Burst:
@@ -188,7 +189,8 @@ namespace SpaceGirl
         /// <summary>Find the closest open row within the label's safe vertical range.</summary>
         private Vector2? FreeRow(Reward slot, Vector2 point, bool boss, float floor, float ceiling)
         {
-            for (float distance = 0; distance <= ceiling - floor; distance += 10)
+            if (IsClear(slot, point, boss)) return point;
+            for (float distance = 10; distance <= ceiling - floor; distance += 10)
             {
                 var above = point + Vector2.up * distance;
                 if (above.y <= ceiling && IsClear(slot, above, boss)) return above;
@@ -220,7 +222,7 @@ namespace SpaceGirl
         {
             if (!hud || !hud.activeInHierarchy) return;
             foreach (var reward in rewards)
-                if (reward != null && reward.Label.enabled) AnimateReward(reward);
+                if (reward.Label.enabled) AnimateReward(reward);
         }
 
         /// <summary>Pop, drift and fade in playfield space independent of the HUD scale.</summary>

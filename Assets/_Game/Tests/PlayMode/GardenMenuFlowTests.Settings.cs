@@ -36,6 +36,8 @@ namespace SpaceGirl.Tests
             Assert.That(events.currentSelectedGameObject.name, Is.EqualTo("Български"));
             yield return Tap(false, Key.Escape, GamepadButton.East);
             Assert.That(events.currentSelectedGameObject.GetComponentInChildren<Text>().text, Does.StartWith("Language"));
+            Assert.That(new EasySaveDisplayStore(profile).Load().language, Is.Null.Or.Empty);
+            Assert.That(Label("title").text, Is.EqualTo("Settings"));
             yield return Choose("Language");
             yield return Choose("日本語", true);
             Assert.That(Label("title").text, Is.EqualTo("設定"));
@@ -223,7 +225,17 @@ namespace SpaceGirl.Tests
         {
             var store = new EasySaveBindingStore(profile);
             yield return Choose("Settings");
+            yield return Choose("Keyboard");
+            yield return Choose("Pause");
+            yield return Tap(false, Key.P, GamepadButton.South);
+            Assert.That(store.Load(), Is.Not.Empty);
+            Assert.That(store.LoadRumble(-1), Is.EqualTo(-1));
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            yield return Choose("Settings");
             yield return Choose("Controller", true);
+            Assert.That(canvas.GetComponentsInChildren<Button>().Select(b => b.GetComponentInChildren<Text>().text),
+                Does.Contain("Controller rumble    ·    High"));
             yield return Choose("Controller rumble", true);
             foreach (string level in new[] { "Off", "Low", "Medium", "High" })
             {
@@ -267,8 +279,16 @@ namespace SpaceGirl.Tests
             yield return ConfirmCampaign(false);
             yield return Tap(false, Key.P, GamepadButton.South);
             Assert.That(Label("title").text, Is.EqualTo("Paused"));
+            var game = Game.GetComponent<GardenGame>();
             yield return Choose("Resume");
+            Assert.That(Label("title").isActiveAndEnabled, Is.False);
+            int? resumed = game.FlightTick;
+            Assert.That(resumed, Is.Not.Null);
+            yield return new WaitForSecondsRealtime(.1f);
+            Assert.That(game.FlightTick, Is.GreaterThan(resumed.Value));
             yield return Tap(true, Key.None, GamepadButton.RightShoulder);
+            Assert.That(game.FlightTick, Is.Null);
+            Assert.That(Label("title").isActiveAndEnabled, Is.True);
             Assert.That(Label("title").text, Is.EqualTo("Paused"));
         }
 
@@ -282,17 +302,33 @@ namespace SpaceGirl.Tests
             yield return Tap(false, Key.X, GamepadButton.South);
             Assert.That(Label("title").text, Is.EqualTo("Swap controls?"));
             yield return Choose("Cancel");
+            AssertBindings("z", "x");
             yield return Choose("Fire ");
             yield return Tap(false, Key.Escape, GamepadButton.South);
             Assert.That(Label("hint").text, Is.EqualTo("Binding unchanged."));
             yield return Choose("Fire ");
             yield return Tap(false, Key.X, GamepadButton.South);
             yield return Choose("Swap");
-            var store = new EasySaveBindingStore(profile);
-            Assert.That(store.Load().ToLowerInvariant(), Does.Contain("<keyboard>/x"));
+            AssertBindings("x", "z");
             yield return Choose("Restore defaults");
             yield return Choose("Restore defaults");
-            Assert.That(store.Load().ToLowerInvariant(), Does.Not.Contain("<keyboard>/x"));
+            AssertBindings("z", "x");
+
+            /// <summary>Check each primary key on its own row and on a fresh map loaded from disk.</summary>
+            void AssertBindings(string fire, string bomb)
+            {
+                var asset = Resources.FindObjectsOfTypeAll<InputActionAsset>().First(a => a.name == "GardenControls");
+                using var input = new GardenInput(asset, new EasySaveBindingStore(profile));
+                foreach (var (action, key) in new[] { ("Fire", fire), ("Ground Bomb", bomb) })
+                {
+                    var row = input.Bindings.Rows.Single(r => !r.Gamepad && r.Label == action);
+                    Assert.That(row.Path, Is.EqualTo("<Keyboard>/" + key).IgnoreCase, action);
+                    var button = canvas.GetComponentsInChildren<Button>().Single(b => b.GetComponentInChildren<Text>().text == action + " ");
+                    var glyph = button.transform.Find("Binding").GetComponent<RawImage>();
+                    Assert.That(glyph.isActiveAndEnabled, Is.True, action);
+                    Assert.That(glyph.texture.name, Is.EqualTo("keyboard_" + key), action);
+                }
+            }
         }
     }
 }

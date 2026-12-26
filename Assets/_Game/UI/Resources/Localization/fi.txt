@@ -228,6 +228,7 @@ settings.keep	Painikkeet eivät muuttuneet.
 settings.resetTitle	Palautetaanko oletukset?
 settings.resetHelp	[submit] Vahvista • Palautetaanko laitteen oletuspainikkeet?
 
+source.rumble.load	Värinäasetusta ei voitu ladata. Käytössä on voimakas värinä.
 source.controls.load	Ohjausasetuksia ei voitu lukea. Oletukset käytössä.
 source.controls.saved	Ohjausasetukset tallennettu.
 source.controls.failed	Tallennus epäonnistui. Aiemmat painikkeet palautettu.

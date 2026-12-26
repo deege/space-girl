@@ -222,6 +222,7 @@ settings.swap	交換
 settings.keep	割り当ては変更されませんでした。
 settings.resetTitle	初期設定に戻しますか？
 settings.resetHelp	[submit] 決定 • この機器の操作設定を初期化しますか？
+source.rumble.load	振動設定を読み込めません。「強」を使います。
 source.controls.load	操作設定を読み込めません。初期設定を使います。
 source.controls.saved	操作設定を保存しました。
 source.controls.failed	保存できないため、元の操作設定に戻しました。

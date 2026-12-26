@@ -22,8 +22,6 @@ def export(source, rows):
         for library in drawing.findall("{*}defs"):
             if library.get("id") == "poses":
                 continue
-            for element in library.iter():
-                element.tag = element.tag.split("}")[-1]
             sheet.append(library)
         for frame in range(FRAMES):
             pose = f"{name}-f{frame}"
@@ -31,10 +29,10 @@ def export(source, rows):
             if cel is None:
                 raise ValueError(f"Missing pose {pose}")
             x, y = frame * CELL + CELL // 2, row * CELL + CELL // 2
-            for element in cel.iter():
-                element.tag = element.tag.split("}")[-1]
             slot = ET.SubElement(sheet, "g", transform=f"translate({x} {y}) scale({scale})")
             slot.append(cel)
+    for element in sheet.iter():
+        element.tag = element.tag.split("}")[-1]
     ET.register_namespace("xlink", "http://www.w3.org/1999/xlink")
     with TemporaryDirectory() as folder:
         svg = Path(folder) / "EnemyPoses.svg"

@@ -142,7 +142,7 @@ namespace SpaceGirl
             void Table(PracticeDifficulty level, bool personal)
             {
                 string key = level.ToString();
-                var leaders = ledger.Leaders(key);
+                var leaders = personal ? Array.Empty<CampaignStageClear>() : ledger.Leaders(key);
                 string category = text.Format("records.category", text.Upper(text["menu.records"]), text.Upper(text["practice." + key]));
                 var choices = new List<(string, Action)>
                 {

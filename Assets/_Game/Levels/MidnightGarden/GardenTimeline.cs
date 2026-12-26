@@ -24,6 +24,9 @@ namespace SpaceGirl
         public int kittenCap, kittenLossPerHit, kittenFireCadence;
         public int minimumTicks;
 
+        /// <summary>Rescues use three slots when the stage has no positive capacity.</summary>
+        internal int EffectiveKittenCap => kittenCap > 0 ? kittenCap : 3;
+
         /// <summary>Opens a fresh seeded timeline with independent cursors for this stage's tracks.</summary>
         internal IGardenTimeline OpenTimeline() => new GardenTimeline(this);
     }
@@ -101,6 +104,7 @@ namespace SpaceGirl
         public int spin;
         public bool anchoredToRoute;
         public bool vinyl, vinylBelow;
+        internal int EntryX => startX > 0 ? startX : 1390;
     }
 
     [Serializable]

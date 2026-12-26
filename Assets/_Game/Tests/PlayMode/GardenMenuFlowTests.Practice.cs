@@ -110,7 +110,7 @@ namespace SpaceGirl.Tests
         public IEnumerator PracticeAlbumsFollowFocus()
         {
             var unlocks = new EasySavePracticeStore(profile);
-            foreach (string id in new[] { "midnight-garden", "chrome-canyon", "balloon-race", "sky-ocean", "electric-city", "pinball-paradise", "haunted-drive-in", "saturn-disco", "sun-factory", "inside-the-prism" })
+            foreach (string id in CampaignClearLedger.StageIds)
                 unlocks.Unlock(id);
             yield return SceneManager.UnloadSceneAsync(boot);
             yield return LoadBoot();
@@ -119,11 +119,18 @@ namespace SpaceGirl.Tests
             SaveFrame("Practice-grid");
             var albums = canvas.GetComponentsInChildren<PracticeRecord>();
             Assert.That(albums, Has.Length.EqualTo(10));
-            for (int i = 0; i < albums.Length; i++)
+            for (int column = 0; column < 5; column++)
             {
-                var album = albums[i];
-                Assert.That(album.transform.position.x, Is.EqualTo(albums[i % 5].transform.position.x));
-                Assert.That(album.transform.position.y, Is.EqualTo(albums[i / 5 * 5].transform.position.y));
+                var top = albums[column].transform.position;
+                var bottom = albums[column + 5].transform.position;
+                Assert.That(bottom.x, Is.EqualTo(top.x));
+                if (column == 0) continue;
+                Assert.That(top.x, Is.GreaterThan(albums[column - 1].transform.position.x));
+                Assert.That(top.y, Is.EqualTo(albums[0].transform.position.y));
+                Assert.That(bottom.y, Is.EqualTo(albums[5].transform.position.y));
+            }
+            foreach (var album in albums)
+            {
                 Assert.That(((RectTransform)album.transform.Find("Sleeve")).rect.width, Is.GreaterThanOrEqualTo(190));
                 AssertReadable(album.GetComponentInChildren<Text>());
             }
@@ -177,8 +184,7 @@ namespace SpaceGirl.Tests
         {
             var menu = canvas.GetComponentInChildren<GardenMenu>();
             var stages = Resources.FindObjectsOfTypeAll<CampaignStage>();
-            string[] ids = { "midnight-garden", "chrome-canyon", "balloon-race", "sky-ocean", "electric-city",
-                "pinball-paradise", "haunted-drive-in", "saturn-disco", "sun-factory", "inside-the-prism" };
+            var ids = CampaignClearLedger.StageIds;
             var english = Resources.Load<TextAsset>("Localization/en").text;
             const string german = "menu.practice\tÜBUNG\npractice.title\tLevel auswählen\npractice.move\tBewegen\n" +
                 "practice.choose\tAuswählen\nmenu.back\tZurück\nsource.stage.balloon-race\tDer große Ballonwettbewerb\n" +
@@ -224,7 +230,7 @@ namespace SpaceGirl.Tests
             Assert.That(sample.isPlaying, Is.False);
             Assert.That(music.volume, Is.EqualTo(volume).Within(.001f));
             yield return Tap(true, Key.None, GamepadButton.DpadRight);
-            yield return WaitForTrack(sample, canyon);
+            yield return WaitForTrack(sample, null, canyon);
             yield return Tap(false, Key.Enter, default);
             yield return new WaitForSecondsRealtime(.2f);
             Assert.That(sample.isPlaying, Is.False);
@@ -278,16 +284,8 @@ namespace SpaceGirl.Tests
             InputSystem.QueueStateEvent(gamepad, new GamepadState());
             Assert.That(Game.GetComponent<GardenGame>().FlightTick, Is.Zero);
             AssertFreshPracticeKit();
-            string path = Application.isEditor ? "Tools/Playtests/Campaign.json" :
-                Path.Combine(Application.streamingAssetsPath, "Campaign.json");
-            var track = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(path)).stages.Single(s => s.stageId == "chrome-canyon");
-            float previousInterval = Time.captureDeltaTime;
-            try
-            {
-                Time.captureFramerate = GardenTuning.Hz;
-                yield return FlyWithGamepad(Game.GetComponent<GardenGame>(), track, true);
-            }
-            finally { Time.captureDeltaTime = previousInterval; }
+            var track = CampaignReplay().stages.Single(s => s.stageId == "chrome-canyon");
+            yield return FlyWithGamepad(Game.GetComponent<GardenGame>(), track, true);
             yield return ViewEndStats("Victory");
             Assert.That(Label("kicker").text, Is.EqualTo("PRACTICE CLEAR · NORMAL"));
             Assert.That(Label("levelStats").text, Does.Contain("This level"));

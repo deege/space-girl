@@ -10,6 +10,20 @@ namespace SpaceGirl.Editor
         private int previewTick;
         private CampaignStage canyon;
 
+        /// <summary>Draws one interpolated segment at the sampling density of the active editor.</summary>
+        internal static void DrawSegment(StageCameraPath path, int index, int samples)
+        {
+            var last = path.waypoints[index - 1];
+            var point = path.waypoints[index];
+            var previous = last.position;
+            for (int sample = 1; sample <= samples; sample++)
+            {
+                var current = path.Sample(Mathf.RoundToInt(Mathf.Lerp(last.tick, point.tick, sample / (float)samples)));
+                Handles.DrawLine(previous, current);
+                previous = current;
+            }
+        }
+
         /// <summary>Listens to Scene views while a path asset is selected.</summary>
         private void OnEnable()
         {
@@ -55,17 +69,7 @@ namespace SpaceGirl.Editor
                 for (int i = 0; i < path.waypoints.Length; i++)
                 {
                     var point = path.waypoints[i];
-                    if (i > 0)
-                    {
-                        var last = path.waypoints[i - 1];
-                        Vector2 previous = last.position;
-                        for (int sample = 1; sample <= 24; sample++)
-                        {
-                            var current = path.Sample(Mathf.RoundToInt(Mathf.Lerp(last.tick, point.tick, sample / 24f)));
-                            Handles.DrawLine(previous, current);
-                            previous = current;
-                        }
-                    }
+                    if (i > 0) DrawSegment(path, i, 24);
                     Handles.Label(point.position + Vector2.up * .25f, $"{point.label}  ({point.tick})");
                     EditorGUI.BeginChangeCheck();
                     var position = Handles.Slider2D(point.position, Vector3.forward, Vector3.right, Vector3.up,

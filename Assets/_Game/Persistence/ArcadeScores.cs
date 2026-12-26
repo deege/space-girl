@@ -16,6 +16,9 @@ namespace SpaceGirl
     /// <summary>Challenge results never share a file or write operation with campaign progress.</summary>
     public interface IArcadeScores
     {
+        /// <summary>Stable challenge identifier shared by local and online scoreboards.</summary>
+        const string BossRush = "boss-rush";
+
         /// <summary>Read a difficulty table for a stage or the complete boss sequence.</summary>
         ArcadeScore[] Read(string challenge, string difficulty);
 
@@ -32,12 +35,14 @@ namespace SpaceGirl
         /// <summary>Open the dedicated score file without creating a campaign slot.</summary>
         public ArcadeScores(string directory) => path = Path.Combine(directory, "Arcade.es3");
 
+        /// <summary>Keep the on-disk key separate from platform leaderboard identifiers.</summary>
+        private static string Key(string challenge, string difficulty) => challenge + "/" + difficulty;
+
         /// <inheritdoc/>
         public ArcadeScore[] Read(string challenge, string difficulty)
         {
-            string key = challenge + "/" + difficulty;
-            return File.Exists(path) && ES3.KeyExists(key, path, settings)
-                ? ES3.Load<ArcadeScore[]>(key, path, settings) : Array.Empty<ArcadeScore>();
+            if (!File.Exists(path)) return Array.Empty<ArcadeScore>();
+            return ES3.Load(Key(challenge, difficulty), path, Array.Empty<ArcadeScore>(), settings);
         }
 
         /// <inheritdoc/>
@@ -45,7 +50,7 @@ namespace SpaceGirl
         {
             var scores = Read(challenge, difficulty).Append(attempt)
                 .OrderByDescending(s => s.points).ThenByDescending(s => s.cleared).Take(5).ToArray();
-            ES3.Save(challenge + "/" + difficulty, scores, path, settings);
+            ES3.Save(Key(challenge, difficulty), scores, path, settings);
             return scores;
         }
     }

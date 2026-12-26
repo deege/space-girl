@@ -228,6 +228,7 @@ settings.keep	Controles sin cambios.
 settings.resetTitle	¿Restablecer controles?
 settings.resetHelp	[submit] Confirmar • ¿Restablecer los controles originales de este dispositivo?
 
+source.rumble.load	No se ha podido cargar el ajuste de vibración. Se usará la intensidad alta.
 source.controls.load	No se han podido leer los controles. Se usarán los predeterminados.
 source.controls.saved	Controles guardados.
 source.controls.failed	Error al guardar. Se han restaurado los controles anteriores.

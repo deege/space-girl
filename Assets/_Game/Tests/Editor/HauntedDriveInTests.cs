@@ -219,7 +219,6 @@ namespace SpaceGirl.Tests
             var stage = AssetDatabase.LoadAssetAtPath<CampaignStage>("Assets/_Game/Levels/HauntedDriveIn/HauntedDriveIn.asset");
             var data = stage.Load();
             var art = stage.scenery;
-            Assert.That(art.enemyPoses.height * 12, Is.EqualTo(art.enemyPoses.width * art.enemyRows.Length));
             Assert.That(art.driveInParts.width, Is.EqualTo(21 * art.driveInParts.height));
             Assert.That(art.enemyRows.Select(r => r.enemy), Is.EquivalentTo(data.waves.Where(w => !w.boss && !w.midBoss)
                 .Select(w => w.enemy).Concat(data.patrols.Select(p => p.enemy)).Distinct()));

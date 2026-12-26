@@ -7,7 +7,7 @@ namespace SpaceGirl
     {
         internal const int Maximum = 64;
 
-        /// <summary>Space extends farther apart as players reach higher multipliers.</summary>
+        /// <summary>Heart milestones start at 100,000 points. Each successive gap grows by 50,000 points.</summary>
         internal static long Threshold(int number) => 25000L * number * (number + 3);
 
         /// <summary>Counts spare hearts beyond the three active hearts.</summary>

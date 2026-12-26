@@ -6,7 +6,7 @@ The checked-in [configuration](../Assets/_Game/UI/Resources/OnlineServices.json)
 
 ## Prepare the definitions
 
-Run `python3 Tools/Online/catalog.py` from the project root. It writes three reference files in `Builds/Validation/Online`.
+Run `python3 Tools/Online/catalog.py` from the project root. It writes three reference files in `Builds/Validation/Online`. Run the explicit Edit Mode test `OnlineRecordsTests.WorksheetMatchesPlatformIds` after generation to compare the worksheet with the runtime identifiers.
 
 - `PlatformIDs.csv` lists 40 standard achievements and 36 integer leaderboards. Create a descending, all-time, best-score board per difficulty for Campaign 1CC, Boss Rush and Score Attack on each of the ten stages. Use stable IDs exactly as shown.
 - `StoreTranslations.csv` lists names and descriptions in all 30 game locales. Map these to the languages supported by each console, review length limits and supply required icons. These sheets are working references, not direct store import files.

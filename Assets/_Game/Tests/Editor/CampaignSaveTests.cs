@@ -98,14 +98,16 @@ namespace SpaceGirl.Tests
             Assert.That(campaign.Accuracy, Is.Null);
         }
 
-        /// <summary>An interrupted staging write cannot replace the last complete entrance.</summary>
+        /// <summary>An orphaned pending file is ignored when loading an existing campaign entrance.</summary>
         [Test]
-        public void IncompleteWriteLeavesCommittedSlotReadable()
+        public void LoadIgnoresOrphanedPendingFile()
         {
             var store = new EasySaveRunStore(directory);
             store.Save(StageEntry.Starter.Checkpoint("chrome-canyon"));
             File.WriteAllText(Path.Combine(directory, "Campaign.es3.partial.pending"), "{");
-            Assert.That(StageEntry.TryRestore(new EasySaveRunStore(directory).Load(), out _), Is.True);
+            var restored = new EasySaveRunStore(directory).Load();
+            Assert.That(restored.stageId, Is.EqualTo("chrome-canyon"));
+            Assert.That(StageEntry.TryRestore(restored, out _), Is.True);
         }
 
         /// <summary>Rejects versions and charge combinations the campaign cannot restore accurately.</summary>

@@ -12,7 +12,15 @@ if (!Directory.Exists("Assets/_Game"))
 }
 
 var player = new CSharpParseOptions(documentationMode: DocumentationMode.Diagnose);
-var profiles = new[] { player, player.WithPreprocessorSymbols("UNITY_EDITOR") };
+var profiles = new[]
+{
+    player, player.WithPreprocessorSymbols("UNITY_EDITOR"),
+    player.WithPreprocessorSymbols("UNITY_STANDALONE", "UNITY_STANDALONE_OSX", "DEBUG"),
+    player.WithPreprocessorSymbols("UNITY_IOS"), player.WithPreprocessorSymbols("UNITY_ANDROID"),
+    player.WithPreprocessorSymbols("UNITY_EDITOR", "UNITY_EDITOR_OSX", "UNITY_STANDALONE"),
+    player.WithPreprocessorSymbols("UNITY_EDITOR", "UNITY_IOS"),
+    player.WithPreprocessorSymbols("UNITY_EDITOR", "UNITY_ANDROID")
+};
 int total = 0, missing = 0;
 foreach (string path in Directory.EnumerateFiles("Assets", "*.cs", SearchOption.AllDirectories).OrderBy(p => p))
 {
@@ -42,6 +50,20 @@ static bool HasMethodDocs(DocumentationCommentTriviaSyntax comment)
     return comment.Content.Any(element =>
         element is XmlEmptyElementSyntax tag && tag.Name.LocalName.ValueText == "inheritdoc" ||
         element is XmlElementSyntax summary && summary.StartTag.Name.LocalName.ValueText == "summary" &&
-        summary.Content.Any(content => content is not XmlTextSyntax text ||
-            text.TextTokens.Any(token => !string.IsNullOrWhiteSpace(token.ValueText))));
+        summary.DescendantNodes().Any(HasContent));
+}
+
+/// <summary>Ignores empty markup and comments, including inside nested paragraphs.</summary>
+static bool HasContent(SyntaxNode node)
+{
+    return node switch
+    {
+        XmlTextSyntax text => text.TextTokens.Any(token => !string.IsNullOrWhiteSpace(token.ValueText)),
+        XmlCDataSectionSyntax data => data.TextTokens.Any(token => !string.IsNullOrWhiteSpace(token.ValueText)),
+        XmlEmptyElementSyntax tag when tag.Name.LocalName.ValueText is "see" or "paramref" or "typeparamref" =>
+            tag.Attributes.Any(a => a.Name.LocalName.ValueText is "cref" or "langword" or "name" or "href" &&
+                a.DescendantTokens().Any(t => t.SpanStart > a.StartQuoteToken.SpanStart &&
+                    t.SpanStart < a.EndQuoteToken.SpanStart && !string.IsNullOrWhiteSpace(t.ValueText))),
+        _ => false
+    };
 }

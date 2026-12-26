@@ -12,7 +12,11 @@ namespace SpaceGirl
         public int tick, y, speed, span;
         internal Vector2 Pivot, Arm;
         internal int Age, Glow, Dropped;
-        internal bool Swatting => kind == "flipper" && Age % 114 is >= 82 and < 97;
+        private const int FlipperCycle = 114;
+        internal const int SwatStart = 82;
+        internal int FlipperPhase => Age % FlipperCycle;
+        internal int TicksUntilServe => 145 - Age;
+        internal bool Swatting => kind == "flipper" && FlipperPhase is >= SwatStart and < 97;
         internal bool Charging => kind == "magnet" && Age % 156 < 100;
 
         /// <summary>Keep switches, lamps and target masks local to one attempt.</summary>
@@ -22,27 +26,23 @@ namespace SpaceGirl
         internal void Advance(int now)
         {
             Age = now - tick;
-            Pivot = new Vector2(1460 - Age * speed / 60f, y);
+            Pivot = new Vector2(1460 - Age * speed / (float)GardenTuning.Hz, y);
             if (Glow > 0) Glow--;
             if (kind == "spinner")
                 Arm = new Vector2(MathF.Cos(Age * .034f), MathF.Sin(Age * .034f)) * span;
             else if (kind == "rail") Arm = new Vector2(-Math.Abs(span), span);
             else if (kind == "flipper")
             {
-                int beat = Age % 114;
-                float stroke = Math.Clamp(Math.Min((beat - 82) / 9f, (114 - beat) / 17f), 0, 1);
+                int beat = FlipperPhase;
+                float stroke = Math.Clamp(Math.Min((beat - SwatStart) / 9f, (FlipperCycle - beat) / 17f), 0, 1);
                 float angle = (.38f - 1.21f * stroke) * Math.Sign(span);
                 Arm = new Vector2(-MathF.Cos(angle), MathF.Sin(angle)) * Math.Abs(span);
             }
         }
 
         /// <summary>Find the nearest point on a two-ended spinner or a hinged rubber rail.</summary>
-        internal Vector2 Nearest(Vector2 point)
-        {
-            if (Arm == Vector2.Zero) return Pivot;
-            float projection = Vector2.Dot(point - Pivot, Arm) / Arm.LengthSquared();
-            return Pivot + Arm * Math.Clamp(projection, kind == "spinner" ? -1 : 0, 1);
-        }
+        internal Vector2 Nearest(Vector2 point) =>
+            Pivot + CanyonMachine.NearestPoint(point - Pivot, Arm, kind == "spinner");
 
         /// <summary>Use the same solid rubber and standing targets for skaters and the pilot.</summary>
         internal bool Touches(Vector2 point, float radius)
@@ -156,13 +156,13 @@ namespace SpaceGirl
             {
                 pin.Advance(Tick);
                 var pivot = pin.Pivot;
-                if (pin.kind == "plunger" && pin.Age == 145)
+                if (pin.kind == "plunger" && pin.TicksUntilServe == 0)
                 {
                     Serve(pivot - Vector2.UnitX * 50, new Vector2(-560, pin.span));
                     CueAt(Cue.Plunger, pivot, pin.kind);
                     pin.Glow = 15;
                 }
-                if (pin.kind == "flipper" && pin.Age % 114 == 82 && pivot.X < 1320)
+                if (pin.kind == "flipper" && pin.FlipperPhase == PinFixture.SwatStart && pivot.X < 1320)
                     CueAt(Cue.Flipper, pivot, pin.kind);
                 if (pin.kind == "magnet")
                 {
@@ -189,7 +189,7 @@ namespace SpaceGirl
                     Hurt(pin.kind);
             }
             fixtures.RemoveAll(p => p.Pivot.X < -210);
-            Torso = Vector2.Clamp(Torso, new Vector2(64, 33), new Vector2(1237, 686));
+            Torso = Vector2.Clamp(Torso, PilotMin, PilotMax);
         }
 
         /// <summary>Keep a deterministic exit direction on dead-center impacts.</summary>
@@ -271,7 +271,7 @@ namespace SpaceGirl
             Chime(ball.Position, pop ? (pin.y < 360 ? Cue.PinHigh : Cue.PinLow) : Cue.PinRail);
         }
 
-        /// <summary>Turn a bolt into a bank shot or trip a numbered switch.</summary>
+        /// <summary>Consume the first friendly shot, including bombs and special shots, that charges a ball or trips a switch.</summary>
         private bool HitTable(Shot shot)
         {
             foreach (var ball in balls)
@@ -309,14 +309,14 @@ namespace SpaceGirl
             if (f.Enemy == "ChromeComet")
                 f.Position.Y = f.Wave.y + f.Wave.sway * MathF.Sin(f.Age * .032f);
             if (f.Enemy == "Tilt")
-                f.Position.Y += 135 * MathF.Sin(f.Age * .039f);
-            if (f.Enemy == "PopStar" && f.TicksSinceVolley < 30)
+                f.Position.Y += PinPose.Tilt(f.Age);
+            if (f.Enemy == "PopStar" && PinPose.Pushing(f))
             {
                 var away = Torso - f.Position;
                 if (Math.Abs(away.Length() - PinPose.Ring(f.TicksSinceVolley)) < 13)
-                    Torso = Vector2.Clamp(Torso + Direction(away) * 7, new Vector2(64, 33), new Vector2(1237, 686));
+                    Torso = Vector2.Clamp(Torso + Direction(away) * 7, PilotMin, PilotMax);
             }
-            if (f.Enemy != "BallHog" || f.TicksUntilVolley > 83) return;
+            if (f.Enemy != "BallHog" || !PinPose.Pulling(f)) return;
             for (int i = balls.Count - 1; i >= 0; i--)
             {
                 var ball = balls[i];
@@ -381,15 +381,32 @@ namespace SpaceGirl
     /// <summary>Shared geometry for movable enemy parts and their warnings.</summary>
     internal static class PinPose
     {
+        internal const int RiderRadius = 18;
+
         /// <summary>Orbit the second ball around the vulnerable first ball.</summary>
         internal static Vector2 Link(int age) => new Vector2(MathF.Cos(age * .054f), MathF.Sin(age * .054f)) * 70;
+
+        /// <summary>Measure Tilt's vertical displacement from its anchor.</summary>
+        internal static float Tilt(int age) => 135 * MathF.Sin(age * .039f);
+
+        /// <summary>Pull steel balls during Ball Hog's windup, including its first tick.</summary>
+        internal static bool Pulling(IFlowerView actor) => actor.TicksUntilVolley <= 83;
+
+        /// <summary>Keep the push ring live for half a second.</summary>
+        internal static bool Pushing(IFlowerView actor) => actor.TicksSinceVolley < 30;
 
         /// <summary>Expand the push ring for half a second.</summary>
         internal static int Ring(int since) => 32 + since * 7;
 
+        /// <summary>Hold the last result through recovery before predicting the next volley.</summary>
+        private static int? ReelStop(IFlowerView actor) =>
+            actor.TicksSinceVolley < 45 ? actor.Age - actor.TicksSinceVolley :
+            actor.TicksUntilVolley < 36 ? actor.Age + actor.TicksUntilVolley : null;
+
+        /// <summary>Show matching symbols while the reels are locked.</summary>
+        internal static bool ReelsStopped(IFlowerView actor) => ReelStop(actor).HasValue;
+
         /// <summary>Freeze the predicted result through the reel stop and attack.</summary>
-        internal static int Reel(IFlowerView actor) =>
-            ((actor.TicksSinceVolley < 45 ? actor.Age - actor.TicksSinceVolley :
-                actor.TicksUntilVolley < 36 ? actor.Age + actor.TicksUntilVolley : actor.Age * 4) / 20) % 3;
+        internal static int Reel(IFlowerView actor) => ((ReelStop(actor) ?? actor.Age * 4) / 20) % 3;
     }
 }

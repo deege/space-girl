@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Linq;
 using NUnit.Framework;
+using UnityEngine.EventSystems;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 
@@ -62,8 +63,9 @@ namespace SpaceGirl.Tests
             service.respond(true, null);
             yield return null;
             Assert.That(Label("title").text, Does.Contain("Achievements"));
+            AssertLocalTable(new[] { "01", "First Light" }, service.Name, "Next Page", "Previous Page", service.Name, "Back");
             menu.Board("chrome-canyon", "Score Attack", "Chrome Canyon", PracticeDifficulty.Hard,
-                Array.Empty<ArcadeScore>(), null, null, null);
+                new[] { new ArcadeScore { heroine = "GlamRock", points = 34567 } }, null, null, null);
             yield return null;
             yield return PadChoose(service.Name);
             Assert.That(service.requested, Is.EqualTo("score.chrome-canyon.hard"));
@@ -72,6 +74,16 @@ namespace SpaceGirl.Tests
             Assert.That(Label("hint").text, Does.Contain("Online service unavailable"));
             yield return PadChoose("Back");
             Assert.That(Label("title").text, Is.EqualTo("Score Attack"));
+            AssertLocalTable(new[] { "01", "Glam Rock", "034567" }, "Start Attempt", "Start Attempt", service.Name, "Back");
+
+            /// <summary>Check the local rows and restored navigation after leaving the service.</summary>
+            void AssertLocalTable(string[] firstCells, string focus, params string[] choices)
+            {
+                var cells = canvas.GetComponentsInChildren<Text>().Where(t => t.name == "Cell").Select(t => t.text);
+                Assert.That(cells.Take(firstCells.Length), Is.EqualTo(firstCells));
+                AssertChoices(choices);
+                Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo(focus));
+            }
         }
     }
 }

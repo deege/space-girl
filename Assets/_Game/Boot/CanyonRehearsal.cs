@@ -42,7 +42,7 @@ namespace SpaceGirl
             {
                 float y = run.Torso.Y;
                 run.Step(pilot);
-                bank = Mathf.Lerp(bank, (run.Torso.Y - y) * 1.65f, .25f);
+                bank = GardenGame.AdvanceBank(bank, run.Torso.Y - y);
             }
             return run;
         }

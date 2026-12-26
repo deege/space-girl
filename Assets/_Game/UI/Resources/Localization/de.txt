@@ -228,6 +228,7 @@ settings.keep	Belegungen unverändert.
 settings.resetTitle	Standard wiederherstellen?
 settings.resetHelp	[submit] Bestätigen • Standardbelegung für dieses Gerät wiederherstellen?
 
+source.rumble.load	Vibrationseinstellung nicht lesbar. Starke Vibration aktiv.
 source.controls.load	Steuerung nicht lesbar. Standardbelegung aktiv.
 source.controls.saved	Steuerung gespeichert.
 source.controls.failed	Speichern fehlgeschlagen. Vorherige Belegung wiederhergestellt.

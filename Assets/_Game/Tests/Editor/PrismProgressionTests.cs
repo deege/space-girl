@@ -8,17 +8,6 @@ namespace SpaceGirl.Tests
     /// <summary>Uses ordinary tick commands to exercise Prism decisions in the Garden playfield.</summary>
     internal sealed class PrismProgressionTests
     {
-        private sealed class Route : IFlightInput
-        {
-            private readonly Func<int, FlightCommand> command;
-
-            /// <summary>Binds a scripted command sequence to the normal flight input contract.</summary>
-            internal Route(Func<int, FlightCommand> command) => this.command = command;
-
-            /// <inheritdoc/>
-            public FlightCommand ReadTick(int tick) => command(tick);
-        }
-
         /// <summary>Counts three damaging Power 3 bolts as one hit, a missed volley as zero, and a blocked repeat as no shot.</summary>
         [Test]
         public void SpreadAccuracyCountsEachDischargeOnce()
@@ -133,10 +122,7 @@ namespace SpaceGirl.Tests
             var wave = PrizeWave(0, false);
             if (target == PrismKind.SpectrumBreak) wave.prismColor = target.ToString();
             var run = new GardenEncounter(Stage(wave, QuietWave(900)));
-            var route = new Route(t => new FlightCommand(Vector2.Zero,
-                fire: !run.Prism.HasValue || run.Prism.Value.X < 410 &&
-                    run.Prism.Value.X > 285 &&
-                    (target == PrismKind.SpectrumBreak || run.PrismColor != target)));
+            var route = PickupRoute(run, target);
             bool cycledBlack = false;
             while (run.Tick < 1000 && run.Charges == 0 && run.Hearts > 0)
             {
@@ -281,16 +267,19 @@ namespace SpaceGirl.Tests
             Assert.That(run.Hearts, Is.EqualTo(3));
         }
 
+        /// <summary>Cycles the passing Prism only within reach, including the locked black face.</summary>
+        private static Route PickupRoute(GardenEncounter run, PrismKind kind) =>
+            new Route(t => new FlightCommand(Vector2.Zero,
+                fire: !run.Prism.HasValue || run.Prism.Value.X < 410 && run.Prism.Value.X > 285 &&
+                    (kind == PrismKind.SpectrumBreak || run.PrismColor != kind)));
+
         /// <summary>Flies a scripted pickup route and returns the live encounter with the requested charge.</summary>
         private static GardenEncounter Acquire(PrismKind kind, Wave target)
         {
             var prize = PrizeWave(0, false);
             if (kind == PrismKind.SpectrumBreak) prize.prismColor = kind.ToString();
             var run = new GardenEncounter(Stage(prize, target, QuietWave(1200)));
-            var route = new Route(t => new FlightCommand(Vector2.Zero,
-                fire: !run.Prism.HasValue || run.Prism.Value.X < 410 &&
-                    run.Prism.Value.X > 285 &&
-                    (kind == PrismKind.SpectrumBreak || run.PrismColor != kind)));
+            var route = PickupRoute(run, kind);
             while (run.Tick < 900 && run.Charges == 0 && run.Hearts > 0) run.Step(route);
             Assert.That(run.ChargeKind, Is.EqualTo(kind));
             return run;

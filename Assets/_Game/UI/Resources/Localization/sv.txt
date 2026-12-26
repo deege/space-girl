@@ -228,6 +228,7 @@ settings.keep	Knapparna är oförändrade.
 settings.resetTitle	Återställa standardvalen?
 settings.resetHelp	[submit] Bekräfta • Återställa enhetens standardknappar?
 
+source.rumble.load	Kunde inte läsa in vibrationsinställningen. Hög styrka används.
 source.controls.load	Kunde inte läsa in kontrollerna. Standardvalen används.
 source.controls.saved	Kontroller sparade.
 source.controls.failed	Kunde inte spara. Tidigare kontroller har återställts.

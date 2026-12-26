@@ -222,6 +222,7 @@ settings.swap	交换
 settings.keep	按键设置未更改。
 settings.resetTitle	恢复默认设置？
 settings.resetHelp	[submit] 确认 • 恢复此设备的默认按键设置吗？
+source.rumble.load	无法读取手柄振动设置。已使用“强”。
 source.controls.load	无法读取按键设置。已使用默认设置。
 source.controls.saved	按键设置已保存。
 source.controls.failed	保存失败。已恢复之前的按键设置。

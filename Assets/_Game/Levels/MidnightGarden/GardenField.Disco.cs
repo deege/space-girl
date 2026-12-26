@@ -127,7 +127,7 @@ namespace SpaceGirl
             var offset = partner.Position - enemy.Position;
             var center = enemy.Position + offset / 2;
             int length = Mathf.RoundToInt(offset.Length());
-            float angle = -Mathf.Atan2(offset.Y, offset.X) * Mathf.Rad2Deg;
+            float angle = Heading(offset);
             if (enemy.TicksSinceVolley == int.MaxValue)
             {
                 for (int d = 32; d < length - 22; d += 18)
@@ -168,7 +168,7 @@ namespace SpaceGirl
             Size(core, 63, 63, 1 - .13f * Mathf.Clamp01(1 - generator.TicksSinceHit / 9f));
             if (machine.Rotor)
             {
-                float angle = -Mathf.Atan2(machine.Reach.Y, machine.Reach.X) * Mathf.Rad2Deg;
+                float angle = Heading(machine.Reach);
                 int width = Mathf.Abs(machine.Span);
                 const int height = 2 * CanyonMachine.BladeRadius + 14;
                 Layer(machineParts[1], center + machine.Reach / 2, width, height, angle, Color.white, 13);

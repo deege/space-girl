@@ -49,12 +49,15 @@ namespace SpaceGirl
         }
 
         /// <summary>Tests a beam from the origin or a double-ended blade with round tips.</summary>
-        internal static bool HitsSegment(Vector2 relative, Vector2 reach, float radius, bool bothEnds)
+        internal static bool HitsSegment(Vector2 relative, Vector2 reach, float radius, bool bothEnds) =>
+            Vector2.DistanceSquared(relative, NearestPoint(relative, reach, bothEnds)) <= radius * radius;
+
+        /// <summary>Projects a point onto the arm in coordinates relative to its pivot.</summary>
+        internal static Vector2 NearestPoint(Vector2 relative, Vector2 reach, bool bothEnds)
         {
-            if (reach == Vector2.Zero) return relative.LengthSquared() <= radius * radius;
+            if (reach == Vector2.Zero) return Vector2.Zero;
             float projection = Vector2.Dot(relative, reach) / reach.LengthSquared();
-            var closest = reach * Math.Clamp(projection, bothEnds ? -1f : 0f, 1f);
-            return Vector2.DistanceSquared(relative, closest) <= radius * radius;
+            return reach * Math.Clamp(projection, bothEnds ? -1f : 0f, 1f);
         }
     }
 }

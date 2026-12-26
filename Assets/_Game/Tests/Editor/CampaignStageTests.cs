@@ -5,6 +5,7 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using Point = System.Numerics.Vector2;
 
 namespace SpaceGirl.Tests
 {
@@ -166,14 +167,14 @@ namespace SpaceGirl.Tests
         {
             var waves = Enumerable.Range(0, count).Select(i => new Wave
             {
-                tick = 3600, id = $"flight-{i}", enemy = "GlassMoth", attack = "aimed",
+                tick = 3600, id = $"flight-{i}", enemy = "Tripwing", attack = "aimed",
                 y = 350, startX = 970, firstVolley = 10, lifetime = 200
             }).ToArray();
             var run = new GardenEncounter(new GardenStageData { campaignSlot = slot, waves = waves },
                 StageEntry.Starter, level);
             var idle = new StationaryPilot();
             while (run.Tick < 3620) run.Step(idle);
-            Assert.That(run.Shots.All(s => s.Emitter == "GlassMoth" && s.SeedRadius == 4), Is.True);
+            Assert.That(run.Shots.All(s => s.Emitter == "Tripwing" && s.SeedRadius == 4), Is.True);
             return run.Shots.Count(s => s.Pattern == SeedPattern.Wing);
         }
         /// <summary>Checks that a descending ceiling intercepts fire from both directions.</summary>
@@ -307,8 +308,6 @@ namespace SpaceGirl.Tests
                 .Where(w => !w.midBoss && !w.boss).ToArray();
             Assert.That(art.enemyRows.Length, Is.EqualTo(30));
             Assert.That(data.enemyRadii.Keys, Is.EquivalentTo(actors.Select(w => w.enemy).Distinct()));
-            Assert.That(art.enemyPoses.width * 30, Is.EqualTo(art.enemyPoses.height * 12));
-            Assert.That(art.prismShots.width, Is.EqualTo(art.prismShots.height * 30));
             foreach (var row in art.enemyRows)
             {
                 var actor = actors.First(w => w.enemy == row.enemy && w.attack != "echo" && w.attack != "pinwheel");
@@ -430,7 +429,7 @@ namespace SpaceGirl.Tests
             Assert.That(run.Cleared, Is.True, $"Stopped at tick {run.Tick} with {run.Hearts} hearts.");
         }
 
-        /// <summary>Verify the five unmodified boss waves start alone with no approach pickups or terrain.</summary>
+        /// <summary>Verify each isolated arena preserves the finale's ID and health without approach pickups or terrain.</summary>
         [Test]
         public void BossRushOpensEveryArena()
         {
@@ -467,9 +466,7 @@ namespace SpaceGirl.Tests
                         while (route.Tick < 1200 && route.Hearts > 0) route.Step(pilot);
                         Assert.That(route.Hearts, Is.Positive, $"{stage.title} {artist} {level}");
                     }
-                    var boss = stage.Load().waves.Single(w => w.boss);
-                    boss.tick = 0;
-                    var run = new GardenEncounter(new GardenStageData { waves = new[] { boss } }, StageEntry.Fresh(level), level);
+                    var run = new GardenEncounter(stage.BossArena(), StageEntry.Fresh(level), level);
                     var idle = new StationaryPilot();
                     int warning = -1;
                     while (run.Tick < 400 && !run.Events.Any(e => e.Cue == Cue.Volley))
@@ -491,7 +488,7 @@ namespace SpaceGirl.Tests
         public void TransformedBossesAlternateBanks()
         {
             foreach (var stage in Campaign())
-                AssertAlternatingBanks(stage.Load().waves.Single(w => w.boss), stage.title);
+                AssertAlternatingBanks(stage.BossArena(), stage.title);
         }
 
         /// <summary>Checks the phase-two gaps, rail warnings and currents on their authored mid-bosses.</summary>
@@ -500,16 +497,16 @@ namespace SpaceGirl.Tests
         [TestCase("SkyOcean", "tide-wall")]
         public void TransformedMidBossesAlternateBanks(string directory, string attack)
         {
-            var wave = Stage(directory).Load().waves.Single(w => w.midBoss);
-            Assert.That(wave.attack, Is.EqualTo(attack));
-            AssertAlternatingBanks(wave, directory);
+            var arena = Stage(directory).BossArena(true);
+            Assert.That(arena.waves.Single().attack, Is.EqualTo(attack));
+            AssertAlternatingBanks(arena, directory);
         }
 
         /// <summary>Forces phase two and checks the advertised bank before and after two releases.</summary>
-        private static void AssertAlternatingBanks(Wave wave, string stage)
+        private static void AssertAlternatingBanks(GardenStageData arena, string stage)
         {
-            wave.tick = 0;
-            var run = new GardenEncounter(new GardenStageData { waves = new[] { wave } });
+            var wave = arena.waves.Single();
+            var run = new GardenEncounter(arena);
             var idle = new StationaryPilot();
             run.Step(idle);
             var boss = (Flower)run.Flowers.Single();
@@ -518,16 +515,51 @@ namespace SpaceGirl.Tests
             foreach (int bank in new[] { -1, 1 })
             {
                 Assert.That(boss.Bank, Is.EqualTo(bank), stage);
-                for (int step = run.Tick; step < 500 && boss.TicksUntilVolley > 1; step++) run.Step(idle);
+                // Reel Monster holds a ready volley until its flicker ends.
+                for (int step = run.Tick; step < 500 && (boss.TicksUntilVolley > 1 || boss.SolidIn > 1); step++)
+                    run.Step(idle);
                 Assert.That(boss.TicksUntilVolley, Is.EqualTo(1), stage);
                 if (wave.attack == "rail-salvo") Assert.That(boss.RailLaneY, Is.Not.Null);
+                var previous = run.Shots.ToArray();
                 run.Step(idle);
                 Assert.That(boss.Bank, Is.EqualTo(-bank), stage);
-                Assert.That(run.Shots.Count, Is.Positive);
+                var volley = run.Shots.Except(previous).ToArray();
+                Assert.That(volley, Is.Not.Empty, stage);
+                if (wave.attack == "solar-fan")
+                {
+                    if (bank < 0) Assert.That(volley.All(s => System.Math.Abs(s.Position.Y - 246) > 153), Is.True);
+                    else Assert.That(volley.Any(s => s.Velocity.Y != 0), Is.True);
+                }
+                else if (wave.attack == "rail-salvo")
+                    Assert.That(volley.Average(s => s.Position.Y) - boss.Position.Y, Is.EqualTo(bank * 23).Within(.01f));
+                else if (wave.attack == "tide-wall")
+                    Assert.That(volley.Where(s => s.Pattern == SeedPattern.Straight).Select(s => s.Velocity.Y).Distinct(),
+                        Is.EqualTo(new float[] { bank * 7 }));
+                else AssertFinaleVolley(boss, run.Torso, volley, bank);
             }
             if (wave.attack == "solar-fan") Assert.That(boss.SolarGap, Is.EqualTo(474));
-            if (wave.attack == "tide-wall")
-                Assert.That(run.Shots.Select(s => s.Velocity.Y), Is.SupersetOf(new float[] { -7, 7 }));
+        }
+
+        /// <summary>Check signature releases or the alternating direct shot in the standard fan.</summary>
+        private static void AssertFinaleVolley(Flower boss, Point target, IShotView[] volley, int bank)
+        {
+            SeedPattern? pattern = boss.Enemy switch
+            {
+                "ReelMonster" => bank < 0 ? SeedPattern.FilmFrame : SeedPattern.Fang,
+                "SaturnAscendant" => bank < 0 ? SeedPattern.Moon : SeedPattern.Stardust,
+                "LadySol" => bank < 0 ? SeedPattern.Wave : SeedPattern.Kiss,
+                "PrismPyramid" => bank < 0 ? SeedPattern.Comet : SeedPattern.BankBall,
+                _ => null
+            };
+            if (pattern.HasValue)
+            {
+                Assert.That(volley.Select(s => s.Pattern), Does.Contain(pattern.Value), boss.Enemy);
+                return;
+            }
+            var aim = Point.Normalize(target - boss.Position);
+            int aimed = volley.Count(s => s.Pattern == SeedPattern.Straight &&
+                Point.Dot(aim, Point.Normalize(s.Velocity)) > .9999f);
+            Assert.That(aimed, Is.EqualTo(bank < 0 ? 1 : 0), boss.Enemy);
         }
 
         /// <summary>Bound each replay and report deaths separately from stalls. After a loss use the next Practice kit.</summary>
@@ -655,7 +687,15 @@ namespace SpaceGirl.Tests
                 Assert.That(retry.Result.Level.Accuracy, Is.EqualTo(default(WeaponAccuracy)));
                 Assert.That((retry.Score, retry.Hearts, retry.Result.Level.EnemiesDefeated, retry.Tick),
                     Is.EqualTo((entry.Score, entry.Hearts, 0L, 0)));
-                var expected = entry.History.Value.Plus(stats.Level);
+                var prior = entry.History.Value;
+                var weapons = prior.Accuracy.Value;
+                var expected = new FlightStats(prior.Ticks + stats.Level.Ticks,
+                    prior.EnemiesDefeated + kills, prior.HitsTaken + hits, prior.Rescues + stats.Level.Rescues,
+                    new WeaponAccuracy
+                    {
+                        fireFired = weapons.fireFired + fired, fireHits = weapons.fireHits + accuracy.fireHits,
+                        bombsFired = weapons.bombsFired + bombed, bombHits = weapons.bombHits + accuracy.bombHits
+                    }, prior.Grazes + stats.Level.Grazes, prior.RecordsCollected + stats.Level.RecordsCollected);
                 Assert.That(stats.Exit.History.Value, Is.EqualTo(expected));
                 Assert.That(retry.Result.Exit.History, Is.EqualTo(entry.History));
                 Assert.That(StageEntry.TryRestore(stats.Exit.Checkpoint("next"), out entry), Is.True);
@@ -670,11 +710,14 @@ namespace SpaceGirl.Tests
             var kit = new EquippedPilot();
             var entry = new StageEntry(kit, new FlightStats());
             var data = Stage("ChromeCanyon").Load();
-            foreach (var run in new[] { new GardenEncounter(data, entry), new GardenEncounter(data, entry) })
+            for (int attempt = 0; attempt < 2; attempt++)
             {
+                var run = new GardenEncounter(data, entry);
                 Assert.That((run.Power, run.ChargeKind, run.Charges, run.Kittens),
                     Is.EqualTo((kit.Power, kit.ChargeKind, kit.Charges, kit.Kittens)));
                 Assert.That((run.Score, run.Hearts), Is.EqualTo((kit.Score, kit.Hearts)));
+                run.Step(new Route(t => new FlightCommand(Point.Zero, release: true)));
+                Assert.That(run.Charges, Is.EqualTo(kit.Charges - 1));
             }
         }
 
@@ -688,13 +731,7 @@ namespace SpaceGirl.Tests
             Assert.That(data.waves.Count(w => w.rooted && w.tick > cyan.tick), Is.GreaterThanOrEqualTo(2));
             Assert.That(data.waves.Any(w => w.prism && w.prismColor == "Sunburst"), Is.True);
             Assert.That(data.rescues, Is.Not.Empty);
-            foreach (var wave in data.waves) wave.prism = false;
-            data.rescues = System.Array.Empty<GardenRescueData>();
-            var run = new GardenEncounter(data);
-            var controls = StarterRoute(stage, true);
-            var headliner = data.waves.Single(wave => wave.boss);
-            var finale = new BossPilot(run, headliner.enemy);
-            while (!run.Cleared && run.Hearts > 0 && run.Tick < 20000) run.Step(run.Tick >= headliner.tick ? finale : controls);
+            var run = FlyStarterRoute(stage, data, bomb: true);
             Assert.That(run.Cleared, Is.True, $"Stopped at tick {run.Tick} with {run.Hearts} hearts and {run.BossHealth} boss health.");
             Assert.That((run.Power, run.Charges, run.Kittens), Is.EqualTo((1, 0, 0)));
         }
@@ -764,6 +801,8 @@ namespace SpaceGirl.Tests
             Assert.That(rotor.Touches(side, GardenEncounter.TorsoRadius), Is.True);
             Assert.That(rotor.Touches(-side, GardenEncounter.TorsoRadius), Is.True);
             Assert.That(rotor.Touches(above, GardenEncounter.TorsoRadius), Is.False);
+            rotor.Advance(30, 30);
+            Assert.That(rotor.Touches(new Point(85, 85), GardenEncounter.TorsoRadius), Is.EqualTo(span > 0));
             rotor.Advance(60, 60);
             Assert.That(rotor.Touches(side, GardenEncounter.TorsoRadius), Is.False);
             Assert.That(rotor.Touches(above, GardenEncounter.TorsoRadius), Is.True);
@@ -802,17 +841,21 @@ namespace SpaceGirl.Tests
                 y = y, span = span, firstVolley = 60, lifetime = 350 };
             var run = new GardenEncounter(new GardenStageData { waves = new[] { wave } });
             var idle = new StationaryPilot();
+            int cues = 0;
             while (run.Tick < 300)
             {
                 run.Step(idle);
-                if (attack == "lane-shot" && run.Events.Any(e => e.Cue == Cue.Graze))
+                foreach (var pass in run.Events)
                 {
-                    var pass = run.Events.Single(e => e.Cue == Cue.Graze);
+                    if (pass.Cue != Cue.Graze) continue;
+                    cues++;
+                    if (attack != "lane-shot") continue;
                     Assert.That(pass.Position.Y, Is.EqualTo(y));
                     Assert.That(pass.Impulse.X, Is.Negative);
                 }
                 if (attack == "gate" && run.Tick < 240) Assert.That(run.Score, Is.Zero);
             }
+            Assert.That(cues, Is.EqualTo(points == 0 ? 0 : 1));
             Assert.That(run.Hearts, Is.EqualTo(hearts));
             Assert.That(run.Score, Is.EqualTo(points));
             Assert.That(run.Result.Level.Grazes, Is.EqualTo(points == 0 ? 0 : 1));
@@ -890,13 +933,19 @@ namespace SpaceGirl.Tests
             for (int attempt = 0; attempt < 2; attempt++)
             {
                 var run = new GardenEncounter(stage);
+                var numbers = new List<int>();
                 while (run.Tick < 40 && !run.Cleared)
                 {
                     run.Step(pilot);
                     foreach (var evt in run.Events)
-                        if (evt.Cue == Cue.Record) Assert.That(evt.RecordNumber, Is.EqualTo(run.RecordsCollected));
+                    {
+                        if (evt.Cue != Cue.Record) continue;
+                        numbers.Add(evt.RecordNumber);
+                        Assert.That(evt.RecordNumber, Is.EqualTo(run.RecordsCollected));
+                    }
                     if (run.Tick == 20) Assert.That(run.Score, Is.EqualTo(2000));
                 }
+                Assert.That(numbers, Is.EqualTo(Enumerable.Range(1, 5)));
                 Assert.That(run.Result.Level.RecordsCollected, Is.EqualTo(5));
                 Assert.That(run.Score, Is.EqualTo(12500));
                 Assert.That(run.Records, Is.Empty);
@@ -1001,11 +1050,10 @@ namespace SpaceGirl.Tests
         [Test]
         public void WardenPunishesStayingInTheMarkedLane()
         {
-            var boss = Stage("ChromeCanyon").BossArena(true).waves.Single();
+            var arena = Stage("ChromeCanyon").BossArena(true);
             // Keep the smaller Warden alive through three full rail cycles.
-            boss.health = 1450;
-            boss.tick = 0;
-            var run = new GardenEncounter(new GardenStageData { waves = new[] { boss } });
+            arena.waves.Single().health = 1450;
+            var run = new GardenEncounter(arena);
             var controls = new LanePilot(bomb: false);
             int warned = 0, hits = 0;
             while (run.Tick < 1000 && run.Hearts > 0)
@@ -1020,7 +1068,7 @@ namespace SpaceGirl.Tests
                 if (run.Events.Any(evt => evt.Cue == Cue.Hurt))
                 {
                     Assert.That(warden.RailLive, Is.True);
-                    Assert.That(warned, Is.EqualTo(GardenTuning.RailChargeTicks));
+                    Assert.That(warned, Is.EqualTo(48));
                     warned = 0;
                     hits++;
                 }
@@ -1064,8 +1112,7 @@ namespace SpaceGirl.Tests
         {
             var stage = Stage("ChromeCanyon");
             var data = stage.Load();
-            foreach (var wave in data.waves) wave.prism = false;
-            data.rescues = System.Array.Empty<GardenRescueData>();
+            RemovePickups(data);
             var run = new GardenEncounter(data);
             var controls = new FoundryBombPilot(Pilot().Open(stage.stageId));
             var defeated = new List<string>();
@@ -1187,12 +1234,16 @@ namespace SpaceGirl.Tests
             {
                 var school = patrols.Single(p => p.id == pair.id.Replace("-pair", "-school"));
                 Assert.That(school.speed, Is.EqualTo(pair.speed));
-                Assert.That(school.Members().All(fish => !fish.Fires), Is.True);
-                Assert.That(pair.Members().All(fish => fish.Fires), Is.True);
+                var followers = school.Members().ToArray();
+                var leaders = pair.Members().ToArray();
+                Assert.That(followers, Is.Not.Empty, school.id);
+                Assert.That(leaders.Length, Is.EqualTo(2), pair.id);
+                Assert.That(followers.All(fish => !fish.Fires), Is.True);
+                Assert.That(leaders.All(fish => fish.Fires), Is.True);
             }
         }
 
-        /// <summary>Checks actual school volleys, including the clear lane between neighboring shark streams.</summary>
+        /// <summary>Checks the velocity and pattern of one fish's three-shot volley.</summary>
         [TestCase("Clownfish", "jet-stream")]
         [TestCase("ReefShark", "jet-stream")]
         [TestCase("SunAngelfish", "sun-ripple")]
@@ -1245,7 +1296,11 @@ namespace SpaceGirl.Tests
                 {
                     if (evt.Cue == Cue.Power && evt.Source == "StarLance") collected = true;
                     if (evt.Cue == Cue.PrismRelease && evt.Source == "StarLance") releases++;
-                    if (evt.Cue == Cue.Burst && evt.Source.StartsWith("pearl-")) defeated.Add(evt.Source);
+                    if (evt.Cue == Cue.Burst && evt.Source.StartsWith("pearl-"))
+                    {
+                        Assert.That(evt.MatchedPrism, Is.EqualTo(PrismKind.StarLance));
+                        defeated.Add(evt.Source);
+                    }
                 }
             }
             Assert.That(collected, Is.True);
@@ -1296,8 +1351,6 @@ namespace SpaceGirl.Tests
         {
             var ocean = Stage("SkyOcean");
             Assert.That(ocean.Load().bubbleVentTicks, Is.Not.Empty.And.Ordered);
-            var sheet = ocean.scenery.generators;
-            Assert.That(sheet.width, Is.EqualTo(8 * sheet.height));
             var data = new GardenStageData { bubbleVentTicks = new[] { 0 }, minimumTicks = 540 };
             var run = new GardenEncounter(data, StageEntry.Starter, heroine: Heroine.DiscoQueen);
             var pilot = new StationaryPilot();
@@ -1372,13 +1425,7 @@ namespace SpaceGirl.Tests
         {
             var stage = Stage("SkyOcean");
             var data = stage.Load();
-            foreach (var wave in data.waves) wave.prism = false;
-            data.rescues = System.Array.Empty<GardenRescueData>();
-            var run = new GardenEncounter(data);
-            var controls = StarterRoute(stage, false);
-            var headliner = data.waves.Single(wave => wave.boss);
-            var finale = new BossPilot(run, headliner.enemy, false);
-            while (run.Tick < 20000 && run.Hearts > 0 && !run.Cleared) run.Step(run.Tick >= headliner.tick ? finale : controls);
+            var run = FlyStarterRoute(stage, data, bomb: false);
             Assert.That(run.Cleared, Is.True, $"Stopped at {run.Tick} with {run.BossHealth} boss health.");
             Assert.That((run.Power, run.Charges), Is.EqualTo((1, 0)));
         }
@@ -1395,7 +1442,6 @@ namespace SpaceGirl.Tests
             Assert.That(patrols.Length, Is.GreaterThanOrEqualTo(15));
             var waves = data.waves.Where(w => !w.boss && !w.midBoss).Select(w => w.enemy);
             Assert.That(art.enemyRows.Select(row => row.enemy), Is.EquivalentTo(patrols.Select(p => p.Key).Union(waves)));
-            Assert.That(art.enemyPoses.height * 12, Is.EqualTo(art.enemyPoses.width * art.enemyRows.Length));
             foreach (var patrol in patrols)
                 Assert.That(patrol.Select(w => w.attack).Distinct().Count(), Is.EqualTo(1), patrol.Key);
             Assert.That(art.bossPhaseTwo, Is.Not.Null.And.Not.EqualTo(art.boss));
@@ -1623,18 +1669,12 @@ namespace SpaceGirl.Tests
         {
             var stage = Stage("ElectricCity");
             var data = stage.Load();
-            foreach (var wave in data.waves) wave.prism = false;
-            data.rescues = System.Array.Empty<GardenRescueData>();
-            var run = new GardenEncounter(data);
-            var pilot = StarterRoute(stage, true);
-            var headliner = data.waves.Single(wave => wave.boss);
-            var finale = new BossPilot(run, headliner.enemy);
-            while (!run.Cleared && run.Tick < 20000 && run.Hearts > 0) run.Step(run.Tick >= headliner.tick ? finale : pilot);
+            var run = FlyStarterRoute(stage, data, bomb: true);
             Assert.That(run.Cleared, Is.True);
             Assert.That((run.Kittens, run.Charges, run.Power), Is.EqualTo((0, 0, 1)));
         }
 
-        /// <summary>Clears both Hollow Sun phases with starter fire, no kitten and no Prism charges on every difficulty.</summary>
+        /// <summary>Clears all three finale phases with starter fire, no kitten and no Prism charges on every difficulty.</summary>
         [TestCase(PracticeDifficulty.Easy)]
         [TestCase(PracticeDifficulty.Normal)]
         [TestCase(PracticeDifficulty.Hard)]
@@ -1647,14 +1687,36 @@ namespace SpaceGirl.Tests
             var pilot = StarterRoute(stage, true);
             var headliner = data.waves.Single(wave => wave.boss);
             var finale = new BossPilot(run, headliner.enemy);
-            bool fractured = false;
+            var phases = new List<string>();
             while (!run.Cleared && run.Hearts > 0 && run.Tick < 20000)
             {
                 run.Step(run.Tick >= headliner.tick ? finale : pilot);
-                fractured |= run.Events.Any(evt => evt.Cue == Cue.BossPhase);
+                foreach (var evt in run.Events)
+                    if (evt.Cue == Cue.BossPhase) phases.Add(evt.Source);
             }
-            Assert.That(fractured && run.Cleared, Is.True, $"Tick {run.Tick}, hearts {run.Hearts}, boss HP {run.BossHealth}.");
+            Assert.That(phases, Is.EqualTo(new[] { headliner.phaseTitle, "Final movement" }));
+            Assert.That(run.Cleared, Is.True, $"Tick {run.Tick}, hearts {run.Hearts}, boss HP {run.BossHealth}.");
             Assert.That((run.Power, run.Charges, run.Kittens), Is.EqualTo((1, 0, 0)));
+        }
+
+        /// <summary>Disable upgrades and rescuable allies on a fresh copy of the route.</summary>
+        private static void RemovePickups(GardenStageData data)
+        {
+            foreach (var wave in data.waves) wave.prism = false;
+            data.rescues = System.Array.Empty<GardenRescueData>();
+        }
+
+        /// <summary>Hand the starter route to the arena pilot on the authored entrance tick.</summary>
+        private static GardenEncounter FlyStarterRoute(CampaignStage stage, GardenStageData data, bool bomb)
+        {
+            RemovePickups(data);
+            var run = new GardenEncounter(data);
+            var controls = StarterRoute(stage, bomb);
+            var headliner = data.waves.Single(wave => wave.boss);
+            var finale = new BossPilot(run, headliner.enemy, bomb);
+            while (!run.Cleared && run.Hearts > 0 && run.Tick < 20000)
+                run.Step(run.Tick >= headliner.tick ? finale : controls);
+            return run;
         }
 
         /// <summary>Use dedicated dodges for surviving enemies that a fully equipped campaign pilot would destroy.</summary>

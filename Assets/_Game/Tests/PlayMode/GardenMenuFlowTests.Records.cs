@@ -163,11 +163,12 @@ namespace SpaceGirl.Tests
             var stage = new GardenEncounter(new GardenStageData());
             foreach (string locale in GameText.Supported)
             {
-                var catalog = new GameText(locale, tag => Resources.Load<TextAsset>("Localization/" + tag).text);
+                var catalog = LoadCatalog(locale);
                 menu.SetText(catalog);
                 menu.Results(stage.Result, true, true, "The Great Balloon Race", "The Sky Is an Ocean",
                     () => { }, null, null, () => { }, null, null, PracticeDifficulty.Normal);
                 yield return null;
+                AssertMenuChoices(catalog["results.quit"], catalog["results.next"], catalog["results.retry"], catalog["menu.main"]);
                 if (locale is "ja" or "de" or "zh-Hant" or "th") SaveFrame("Results-" + locale);
                 foreach (var button in canvas.GetComponentsInChildren<Button>())
                 {
@@ -275,11 +276,7 @@ namespace SpaceGirl.Tests
             campaignStore.Save(save);
             yield return UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(boot);
             yield return LoadBoot();
-            if (!Application.isEditor)
-            {
-                Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
-                yield return new WaitForSecondsRealtime(.4f);
-            }
+            if (!Application.isEditor) yield return SetCaptureResolution();
             yield return PadChoose("Play");
             yield return Tap(true, Key.None, GamepadButton.East);
             yield return PadChoose("Continue");

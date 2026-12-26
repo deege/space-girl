@@ -222,6 +222,7 @@ settings.swap	Tukar
 settings.keep	Tetapan butang tidak diubah.
 settings.resetTitle	Pulihkan tetapan lalai?
 settings.resetHelp	[submit] Sahkan • Pulihkan tetapan butang lalai untuk peranti ini?
+source.rumble.load	Tetapan getaran tidak dapat dimuatkan. Tahap tinggi digunakan.
 source.controls.load	Kawalan tersimpan tidak dapat dibaca. Tetapan lalai digunakan.
 source.controls.saved	Kawalan disimpan.
 source.controls.failed	Gagal menyimpan kawalan. Tetapan butang asal dipulihkan.

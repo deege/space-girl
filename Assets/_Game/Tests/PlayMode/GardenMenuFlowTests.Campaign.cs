@@ -123,6 +123,22 @@ namespace SpaceGirl.Tests
             }
         }
 
+        /// <summary>Render the expanding Glam Rock Sunburst with the shield cel from the shared attack sheet.</summary>
+        [UnityTest]
+        public IEnumerator SunburstUsesTheAlbumShield()
+        {
+            yield return Choose("Play");
+            yield return ConfirmCampaign(false);
+            var run = (GardenEncounter)Game.GetComponent<GardenGame>().FlightWorld;
+            run.SetPreviewLoadout(1, PrismKind.Sunburst, GardenTuning.ChargeCap, 0);
+            yield return Tap(false, Key.C, GamepadButton.North);
+            var pulse = Game.GetComponentsInChildren<SpriteRenderer>().Single(mark => mark.name == "Sunburst radius");
+            Assert.That(pulse.enabled, Is.True);
+            Assert.That(pulse.sprite.texture, Is.EqualTo(Resources.FindObjectsOfTypeAll<ShortGardenArt>().Single().attacks));
+            Assert.That(pulse.sprite.rect, Is.EqualTo(new Rect(6 * 64, 64, 64, 64)));
+            Assert.That(pulse.bounds.size.x, Is.Positive);
+        }
+
         /// <summary>Checks that the five scenery depths tile seamlessly and move faster nearer the camera.</summary>
         [UnityTest]
         public IEnumerator LayeredSceneryTracksFlight()
@@ -356,22 +372,55 @@ namespace SpaceGirl.Tests
             FlyLateStage("sun-factory", "LEVEL 9 · THE SUN FACTORY", "Factory",
                 new[] { 380, 473, 703, 950, 1090, 1512, 1546, 1640, 2905, 3650, 4630, 5460, 7383, 8750, 9760, 10475, 11690, 12500, 14615, 14650, 14678, 14721, 14798, 14874, 14910, 14951 });
 
-        /// <summary>Carry the recorded loadout into Continue and inspect frames during stable controller inputs.</summary>
-        private IEnumerator FlyLateStage(string stageId, string title, string prefix, int[] frames)
+        /// <summary>Read the authored route or its copy packaged with the test player.</summary>
+        private static FlightReplay CampaignReplay()
         {
             string path = Application.isEditor ? "Tools/Playtests/Campaign.json" :
                 Path.Combine(Application.streamingAssetsPath, "Campaign.json");
-            var replay = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(path));
+            return JsonUtility.FromJson<FlightReplay>(File.ReadAllText(path));
+        }
+
+        /// <summary>Carry each cleared stage's exit kit into the next replay.</summary>
+        private static StageEntry ReplayEntrance(FlightReplay replay, IEnumerable<string> stagesToClear)
+        {
             var stages = Resources.FindObjectsOfTypeAll<CampaignStage>();
             var entry = StageEntry.Starter;
-            foreach (var track in replay.stages.TakeWhile(track => track.stageId != stageId))
+            foreach (string id in stagesToClear)
             {
-                var lead = new GardenEncounter(stages.Single(s => s.stageId == track.stageId).Load(), entry);
-                var controls = replay.Open(track.stageId);
+                var lead = new GardenEncounter(stages.Single(s => s.stageId == id).Load(), entry);
+                var controls = replay.Open(id);
                 while (lead.Tick < 20000 && lead.Hearts > 0 && !lead.Cleared) lead.Step(controls);
-                Assert.That(lead.Cleared, Is.True, track.stageId);
+                Assert.That(lead.Cleared, Is.True, id);
                 entry = lead.Result.Exit;
             }
+            return entry;
+        }
+
+        /// <summary>Advance the simulation and hold the same controls while the camera renders the requested frame.</summary>
+        private IEnumerator RenderReplayFrame(GardenEncounter world, IFlightInput pilot, GardenMenu menu, int frame)
+        {
+            while (world.Tick < frame && world.Hearts > 0 && !world.Cleared)
+            {
+                world.Step(pilot);
+                foreach (var evt in world.Events)
+                    if (evt.Cue is Cue.Section or Cue.MidBossEnter or Cue.BossEnter)
+                        menu.Feedback(evt, world);
+            }
+            var cmd = pilot.ReadTick(world.Tick);
+            var pad = new GamepadState { leftStick = new Vector2(cmd.Movement.X, -cmd.Movement.Y) };
+            if (cmd.Fire) pad = pad.WithButton(GamepadButton.South);
+            if (cmd.Bomb) pad = pad.WithButton(GamepadButton.West);
+            InputSystem.QueueStateEvent(gamepad, pad);
+            yield return null;
+            yield return null;
+            Assert.That(world.Tick, Is.GreaterThanOrEqualTo(frame));
+        }
+
+        /// <summary>Carry the recorded loadout into Continue and inspect frames during stable controller inputs.</summary>
+        private IEnumerator FlyLateStage(string stageId, string title, string prefix, int[] frames)
+        {
+            var replay = CampaignReplay();
+            var entry = ReplayEntrance(replay, replay.stages.TakeWhile(track => track.stageId != stageId).Select(track => track.stageId));
             slot.Current = entry.Checkpoint(stageId);
             yield return SceneManager.UnloadSceneAsync(boot);
             yield return LoadBoot();
@@ -389,22 +438,7 @@ namespace SpaceGirl.Tests
                 // Render during steady input so the pad handoff cannot extend a short dodge.
                 foreach (int frame in frames)
                 {
-                    while (world.Tick < frame && world.Hearts > 0 && !world.Cleared)
-                    {
-                        world.Step(pilot);
-                        foreach (var evt in world.Events)
-                            if (evt.Cue is Cue.Section or Cue.MidBossEnter or Cue.BossEnter)
-                                menu.Feedback(evt, world);
-                    }
-                    // Hold the same controls while the camera renders between replay batches.
-                    var cmd = pilot.ReadTick(world.Tick);
-                    var pad = new GamepadState { leftStick = new Vector2(cmd.Movement.X, -cmd.Movement.Y) };
-                    if (cmd.Fire) pad = pad.WithButton(GamepadButton.South);
-                    if (cmd.Bomb) pad = pad.WithButton(GamepadButton.West);
-                    InputSystem.QueueStateEvent(gamepad, pad);
-                    yield return null;
-                    yield return null;
-                    Assert.That(world.Tick, Is.GreaterThanOrEqualTo(frame));
+                    yield return RenderReplayFrame(world, pilot, menu, frame);
                     if (frame == 382)
                     {
                         var marks = Game.GetComponentsInChildren<SpriteRenderer>().Where(mark => mark.enabled && mark.sprite);
@@ -444,19 +478,8 @@ namespace SpaceGirl.Tests
         [UnityTest, Timeout(120000)]
         public IEnumerator BalloonRaceFromStartingLineToBaron()
         {
-            string path = Application.isEditor ? "Tools/Playtests/Campaign.json" :
-                Path.Combine(Application.streamingAssetsPath, "Campaign.json");
-            var replay = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(path));
-            var stages = Resources.FindObjectsOfTypeAll<CampaignStage>();
-            var entry = StageEntry.Starter;
-            foreach (string id in new[] { "midnight-garden", "chrome-canyon" })
-            {
-                var lead = new GardenEncounter(stages.Single(s => s.stageId == id).Load(), entry);
-                var controls = replay.Open(id);
-                while (lead.Tick < 20000 && lead.Hearts > 0 && !lead.Cleared) lead.Step(controls);
-                Assert.That(lead.Cleared, Is.True, id);
-                entry = lead.Result.Exit;
-            }
+            var replay = CampaignReplay();
+            var entry = ReplayEntrance(replay, new[] { "midnight-garden", "chrome-canyon" });
             slot.Current = entry.Checkpoint("balloon-race");
             yield return SceneManager.UnloadSceneAsync(boot);
             yield return LoadBoot();
@@ -475,22 +498,7 @@ namespace SpaceGirl.Tests
                 var sections = new HashSet<string>();
                 foreach (int frame in new[] { 344, 810, 2280, 3100, 3380, 4480, 5230, 6580, 8200, 8270, 8980, 10100, 11730, 12400, 13470 })
                 {
-                    while (world.Tick < frame && world.Hearts > 0 && !world.Cleared)
-                    {
-                        world.Step(pilot);
-                        foreach (var evt in world.Events)
-                            if (evt.Cue is Cue.Section or Cue.MidBossEnter or Cue.BossEnter)
-                                menu.Feedback(evt, world);
-                    }
-                    // Hold the same controls while the camera renders between replay batches.
-                    var cmd = pilot.ReadTick(world.Tick);
-                    var pad = new GamepadState { leftStick = new Vector2(cmd.Movement.X, -cmd.Movement.Y) };
-                    if (cmd.Fire) pad = pad.WithButton(GamepadButton.South);
-                    if (cmd.Bomb) pad = pad.WithButton(GamepadButton.West);
-                    InputSystem.QueueStateEvent(gamepad, pad);
-                    yield return null;
-                    yield return null;
-                    Assert.That(world.Tick, Is.GreaterThanOrEqualTo(frame));
+                    yield return RenderReplayFrame(world, pilot, menu, frame);
                     sections.Add(world.Section.Id);
                     if (frame == 6580 || frame == 13470)
                     {
@@ -525,9 +533,7 @@ namespace SpaceGirl.Tests
             var seen = new HashSet<string>();
             bool spark = false, pearl = false;
             var world = Game.transform.Find("Midnight Garden");
-            string path = Application.isEditor ? "Tools/Playtests/Campaign.json" :
-                Path.Combine(Application.streamingAssetsPath, "Campaign.json");
-            var track = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(path)).stages.Single(s => s.stageId == stage.stageId);
+            var track = CampaignReplay().stages.Single(s => s.stageId == stage.stageId);
             var game = Game.GetComponent<GardenGame>();
             var flight = FlyWithGamepad(game, track, false);
             float previousInterval = Time.captureDeltaTime;
@@ -571,6 +577,7 @@ namespace SpaceGirl.Tests
             var world = Game.transform.Find("Midnight Garden");
             var kittens = world.GetComponentsInChildren<SpriteRenderer>().Where(m => m.name == "Rescued kitten").ToArray();
             Assert.That(kittens.Length, Is.EqualTo(3));
+            int poseDeadline = host.FlightTick.Value + 8 * (GardenTuning.Hz / 12);
             var firstPoses = kittens.Select(m => m.sprite).ToArray();
             Assert.That(firstPoses.All(s => s.texture.name == "SpaceKittens"), Is.True);
             Assert.That(firstPoses.Select(s => s.rect.y), Is.EqualTo(new[] { 192f, 96f, 0f }));
@@ -595,9 +602,9 @@ namespace SpaceGirl.Tests
                     dived = true;
                 }
                 yield return null;
-                // Look for movement throughout the cycle. The first pose repeats every eight frames.
-                for (int index = 0; index < kittens.Length; index++)
-                    if (kittens[index].sprite != firstPoses[index]) animated.Add(kittens[index]);
+                if (tick < poseDeadline)
+                    for (int index = 0; index < kittens.Length; index++)
+                        if (kittens[index].sprite != firstPoses[index]) animated.Add(kittens[index]);
                 if (!beam && tick >= 24)
                 {
                     var laser = world.Find("Prism effect").GetComponent<SpriteRenderer>();
@@ -605,7 +612,6 @@ namespace SpaceGirl.Tests
                     Assert.That(laser.sprite.texture.name, Is.EqualTo("Attacks"));
                     Assert.That(laser.sprite.rect, Is.EqualTo(new Rect(11 * 64, 64, 64, 64)));
                     Assert.That(world.Find("Kitten bolt"), Is.Not.Null);
-                    Assert.That(animated.Count, Is.EqualTo(kittens.Length));
                     if (!Application.isBatchMode) SaveFrame("Laser-Line");
                     beam = true;
                 }
@@ -630,6 +636,7 @@ namespace SpaceGirl.Tests
                     if (!Application.isBatchMode) SaveFrame("Cutter-decay");
                 }
             }
+            Assert.That(animated.Count, Is.EqualTo(kittens.Length), "Expected each kitten to move within one pose cycle.");
             Assert.That(beam && warning && live && decay, Is.True);
         }
 
@@ -640,9 +647,7 @@ namespace SpaceGirl.Tests
             if (!Application.isEditor) Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
             campaignStore = new EasySaveRunStore(profile);
             Game.GetComponent<GardenGame>().SaveStore = campaignStore;
-            string path = Application.isEditor ? "Tools/Playtests/Campaign.json" :
-                Path.Combine(Application.streamingAssetsPath, "Campaign.json");
-            var tracks = JsonUtility.FromJson<FlightReplay>(File.ReadAllText(path)).stages;
+            var tracks = CampaignReplay().stages;
             string[] names = { "Midnight Garden", "Chrome Canyon", "The Great Balloon Race", "The Sky Is an Ocean", "The Electric City", "Pinball Paradise", "The Haunted Drive-In", "Saturn’s Roller Disco", "The Sun Factory", "Inside the Prism" };
             var reached = new List<string>();
             string[] previousHud = null;
@@ -664,14 +669,7 @@ namespace SpaceGirl.Tests
                 Assert.That(pilot.sprite.name, Does.StartWith("GlamRock-"));
                 if (previousHud != null) Assert.That(FlightCounters(), Is.EqualTo(previousHud));
                 SaveFrame(track.stageId);
-                // Deliver one controller sample per simulation tick, even when a screenshot stalls rendering.
-                float previousInterval = Time.captureDeltaTime;
-                try
-                {
-                    Time.captureFramerate = GardenTuning.Hz;
-                    yield return FlyWithGamepad(Game.GetComponent<GardenGame>(), track, track.stageId == "chrome-canyon");
-                }
-                finally { Time.captureDeltaTime = previousInterval; }
+                yield return FlyWithGamepad(Game.GetComponent<GardenGame>(), track, track.stageId == "chrome-canyon");
                 if (final)
                 {
                     Assert.That(canvas.GetComponentInChildren<CampaignEnding>(), Is.Not.Null);
@@ -751,14 +749,16 @@ namespace SpaceGirl.Tests
         /// <summary>Check the authored route and its visible cues in a deterministic frame loop.</summary>
         private IEnumerator PlayTrack(GardenGame game, FlightReplay.Track track, bool canyon, int stopAt)
         {
-            var notice = Label("notice");
-            var rewards = canvas.GetComponentsInChildren<Text>().Where(t => t.name == "Reward").ToArray();
-            var rail = game.transform.Find("Midnight Garden/Railgun center").GetComponent<SpriteRenderer>();
-            var pilot = game.transform.Find("Midnight Garden/Space Girl");
-            var camera = game.GetComponent<Camera>();
-            Vector3? viaduct = null, shaft = null, foundry = null, arena = null;
             bool ocean = track.stageId == "sky-ocean";
             bool city = track.stageId == "electric-city";
+            var notice = city || ocean || canyon ? Label("notice") : null;
+            var rewards = city ? canvas.GetComponentsInChildren<Text>().Where(t => t.name == "Reward").ToArray() : null;
+            var rail = game.transform.Find("Midnight Garden/Railgun center").GetComponent<SpriteRenderer>();
+            var camera = game.GetComponent<Camera>();
+            Vector3? viaduct = null, shaft = null, foundry = null, arena = null;
+            IFlowerView lockedWarden = null;
+            float lockedY = 0;
+            long hitsAtLock = 0;
             bool released = false, dodged = false, rescued = false, sawPatrol = false;
             bool firstRailTell = false, armedRailTell = false;
             int index = -1, gardenCapture = 0, canyonCapture = 0;
@@ -812,6 +812,15 @@ namespace SpaceGirl.Tests
                     if (arena.HasValue) Assert.That(center, Is.EqualTo(arena.Value), "Camera drifted during the finale.");
                     if (warden && rail.enabled && rail.color != Color.white)
                     {
+                        if (lockedWarden == null)
+                        {
+                            var run = (GardenEncounter)game.FlightWorld;
+                            lockedWarden = run.Flowers.Single(f => f.Enemy == "SwitchyardWarden");
+                            Assert.That(lockedWarden.RailLive, Is.False);
+                            Assert.That(lockedWarden.RailLaneY, Is.EqualTo(run.Torso.Y));
+                            lockedY = run.Torso.Y;
+                            hitsAtLock = run.Result.Level.HitsTaken;
+                        }
                         string sprite = warden.GetComponent<SpriteRenderer>().sprite.name;
                         if (!firstRailTell && sprite == "SwitchyardWarden")
                         {
@@ -822,6 +831,25 @@ namespace SpaceGirl.Tests
                         {
                             armedRailTell = true;
                             SaveFrame("warden-armed-warning");
+                        }
+                    }
+                    if (!dodged && lockedWarden != null)
+                    {
+                        Assert.That(lockedWarden.RailLaneY, Is.EqualTo(lockedY));
+                        if (lockedWarden.RailLive)
+                        {
+                            var run = (GardenEncounter)game.FlightWorld;
+                            Assert.That(rail.enabled && rail.color == Color.white, Is.True);
+                            var offset = run.Torso - lockedWarden.RailMuzzle;
+                            var direction = lockedWarden.RailDirection;
+                            float distance = Mathf.Abs(offset.X * direction.Y - offset.Y * direction.X);
+                            Assert.That(distance, Is.GreaterThan(GardenTuning.RailHalfHeight + GardenEncounter.TorsoRadius));
+                            Assert.That(run.Result.Level.HitsTaken, Is.EqualTo(hitsAtLock));
+                            if (lockedWarden.TicksSinceVolley == GardenTuning.RailLiveTicks - 1)
+                            {
+                                dodged = true;
+                                SaveFrame("warden-dodge");
+                            }
                         }
                     }
                 }
@@ -843,16 +871,12 @@ namespace SpaceGirl.Tests
                     }
                 }
                 // A full team converts the next rescue into a score bonus.
-                rescued |= rewards.Any(t => t.enabled &&
-                    (t.text == "♥ KITTEN RESCUED" || t.text.StartsWith("♥ KITTEN RESCUED +")));
-                if (city) released |= notice.text.StartsWith("SPECTRUM BREAK  +") && !notice.text.EndsWith("+0");
-                else released |= notice.text == (ocean ? "STARLANCE RELEASED" : "GROUNDWAVE RELEASED");
-                if (!dodged && canyon && rail.enabled && rail.color == Color.white &&
-                    Mathf.Abs(pilot.position.y - rail.transform.position.y) > .18f)
-                {
-                    dodged = true;
-                    SaveFrame("warden-dodge");
-                }
+                if (city && !rescued)
+                    rescued = rewards.Any(t => t.enabled &&
+                        (t.text == "♥ KITTEN RESCUED" || t.text.StartsWith("♥ KITTEN RESCUED +")));
+                if (!released && notice)
+                    released = city ? notice.text.StartsWith("SPECTRUM BREAK  +") && !notice.text.EndsWith("+0") :
+                        notice.text == (ocean ? "STARLANCE RELEASED" : "GROUNDWAVE RELEASED");
                 InputSystem.QueueStateEvent(gamepad, state);
                 yield return null;
             }

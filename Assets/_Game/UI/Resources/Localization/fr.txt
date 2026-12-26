@@ -228,6 +228,7 @@ settings.keep	Commandes inchangées.
 settings.resetTitle	Rétablir les commandes ?
 settings.resetHelp	[submit] Confirmer • Rétablir les commandes par défaut de ce périphérique ?
 
+source.rumble.load	Réglage de vibration illisible. Vibration forte activée.
 source.controls.load	Commandes illisibles. Commandes par défaut activées.
 source.controls.saved	Commandes enregistrées.
 source.controls.failed	Échec de la sauvegarde. Anciennes commandes rétablies.

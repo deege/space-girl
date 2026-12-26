@@ -113,7 +113,7 @@ namespace SpaceGirl
             if (actor.Enemy == "Usher")
             {
                 var beam = HauntedDriveIn.Beam(actor.Age);
-                float angle = -Mathf.Atan2(beam.Y, beam.X) * Mathf.Rad2Deg;
+                float angle = Heading(beam);
                 Layer(driveInParts[7], actor.Position + beam / 2,
                     HauntedDriveIn.BeamLength, HauntedDriveIn.BeamWidth, angle, Color.white, 5);
             }

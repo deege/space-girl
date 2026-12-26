@@ -14,48 +14,48 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'Assets/_Game/Audio/Resources/Arcade'
 RATE = 44100
-# Trigger, note frequencies (Hz), seconds, end/start pitch ratio, noise share
+# Note frequencies (Hz), seconds, end/start pitch ratio, noise share
 CUES = {
-    'Lightning': ('Glam Rock shot', [1080], .105, .21, .1),
-    'Fireball': ('Glam Rock bomb', [305], .25, .18, .31),
-    'Sunburst': ('Glam Rock Sunburst', [330, 660, 1320], .42, .55, .18),
-    'Groundwave': ('Glam Rock Groundwave', [155, 115], .36, .41, .33),
-    'StarLance': ('Glam Rock Star Lance', [1400], .38, .125, .09),
-    'SpectrumBreak': ('Glam Rock Spectrum Break', [262, 392, 523, 784, 1046], .61, 1.62, .1),
-    'Fan': ('Disco Queen shot', [615, 925], .12, .53, .04),
-    'Disc': ('Disco Queen bouncing disc', [196, 392], .23, 1.4, .08),
-    'Mirrors': ('Disco Queen Mirrors', [988, 740, 988], .31, 1.08, .04),
-    'BassDrop': ('Disco Queen Bass Drop', [310, 154], .4, .28, .15),
-    'ChainFlash': ('Disco Queen Chain Flash', [698, 988, 1396], .28, .4, .28),
-    'StarParty': ('Disco Queen Star Party', [494, 587, 740, 988, 740, 1175], .61, 1.1, .03),
-    'BurstShot': ('Space Racer shot', [800, 600], .087, .24, .19),
-    'VerticalDrop': ('Space Racer vertical drop', [640], .24, .085, .08),
-    'Slipstream': ('Space Racer Slipstream', [175], .39, 6, .19),
-    'PileDriver': ('Space Racer Pile Driver', [270, 135, 90], .34, .5, .38),
-    'LaserLine': ('Space Racer Laser Line', [1670], .27, .28, .03),
-    'TimeWarp': ('Space Racer Time Warp', [1318, 988, 740, 494, 247], .63, .55, .07),
-    'Power': ('Green power upgrade', [392, 494, 587], .24, 1.12, .02),
-    'PrismCycle': ('Prism color change', [780], .106, 1.29, .02),
-    'Pickup': ('New Prism charge', [440, 880], .225, 1.17, .01),
-    'LevelUp': ('Stacked Prism charge', [587, 880, 1175], .31, 1.16, .01),
-    'Rescue': ('Kitten rescue', [660, 990], .29, .75, .025),
-    'Graze': ('Safe graze', [1140], .095, 1.6, .22),
-    'Record': ('Vinyl pickup', [523, 784], .2, 1, .03),
-    'Album': ('Perfect Album', [523, 659, 784, 1047, 784, 1319], .65, 1.02, .02),
-    'Impact': ('Enemy hit', [390], .07, .26, .52),
-    'Burst': ('Enemy explosion', [190], .266, .17, .6),
-    'Land': ('Bomb impact', [130, 89], .31, .36, .52),
-    'Terrain': ('Terrain impact', [1050], .096, .64, .47),
-    'Hurt': ('Pilot hit', [417, 278], .31, .62, .29),
-    'Defeat': ('Pilot defeat', [330, 262, 165, 82], .8, .5, .37),
-    'Warning': ('Boss attack warning', [880, 1175], .27, 1, .005),
-    'BossPhase': ('Boss transformation', [196, 294, 392, 588], .42, 1.24, .25),
-    'Finale': ('Boss explosion', [220, 130, 82], .92, .28, .66),
-    'Double': ('Groove ×2', [440, 660], .17, 1, .01),
-    'Triple': ('Groove ×3', [554, 660, 880], .23, 1, .01),
-    'MaxGroove': ('Groove ×5', [660, 880, 1109, 1320], .34, 1, .01),
-    'GrooveBreak': ('Lost streak', [330, 220], .15, .6, .07),
-    'Extend': ('Extra heart', [523, 659, 784, 1047, 1568], .5, 1, 0),
+    'Lightning': ([1080], .105, .21, .1),
+    'Fireball': ([305], .25, .18, .31),
+    'Sunburst': ([330, 660, 1320], .42, .55, .18),
+    'Groundwave': ([155, 115], .36, .41, .33),
+    'StarLance': ([1400], .38, .125, .09),
+    'SpectrumBreak': ([262, 392, 523, 784, 1046], .61, 1.62, .1),
+    'Fan': ([615, 925], .12, .53, .04),
+    'Disc': ([196, 392], .23, 1.4, .08),
+    'Mirrors': ([988, 740, 988], .31, 1.08, .04),
+    'BassDrop': ([310, 154], .4, .28, .15),
+    'ChainFlash': ([698, 988, 1396], .28, .4, .28),
+    'StarParty': ([494, 587, 740, 988, 740, 1175], .61, 1.1, .03),
+    'BurstShot': ([800, 600], .087, .24, .19),
+    'VerticalDrop': ([640], .24, .085, .08),
+    'Slipstream': ([175], .39, 6, .19),
+    'PileDriver': ([270, 135, 90], .34, .5, .38),
+    'LaserLine': ([1670], .27, .28, .03),
+    'TimeWarp': ([1318, 988, 740, 494, 247], .63, .55, .07),
+    'Power': ([392, 494, 587], .24, 1.12, .02),
+    'PrismCycle': ([780], .106, 1.29, .02),
+    'Pickup': ([440, 880], .225, 1.17, .01),
+    'LevelUp': ([587, 880, 1175], .31, 1.16, .01),
+    'Rescue': ([660, 990], .29, .75, .025),
+    'Graze': ([1140], .095, 1.6, .22),
+    'Record': ([523, 784], .2, 1, .03),
+    'Album': ([523, 659, 784, 1047, 784, 1319], .65, 1.02, .02),
+    'Impact': ([390], .07, .26, .52),
+    'Burst': ([190], .266, .17, .6),
+    'Land': ([130, 89], .31, .36, .52),
+    'Terrain': ([1050], .096, .64, .47),
+    'Hurt': ([417, 278], .31, .62, .29),
+    'Defeat': ([330, 262, 165, 82], .8, .5, .37),
+    'Warning': ([880, 1175], .27, 1, .005),
+    'BossPhase': ([196, 294, 392, 588], .42, 1.24, .25),
+    'Finale': ([220, 130, 82], .92, .28, .66),
+    'Double': ([440, 660], .17, 1, .01),
+    'Triple': ([554, 660, 880], .23, 1, .01),
+    'MaxGroove': ([660, 880, 1109, 1320], .34, 1, .01),
+    'GrooveBreak': ([330, 220], .15, .6, .07),
+    'Extend': ([523, 659, 784, 1047, 1568], .5, 1, 0),
 }
 
 
@@ -108,7 +108,7 @@ def render(stem):
         gain = 28000 / max(map(abs, samples))
         write_clip(stem, struct.pack(f'<{len(samples)}h', *(round(gain * s) for s in samples)))
         return
-    _, notes, duration, bend, noise = CUES[stem]
+    notes, duration, bend, noise = CUES[stem]
     rng = random.Random(stem)
     frames = bytearray()
     length = int(duration * RATE / len(notes))

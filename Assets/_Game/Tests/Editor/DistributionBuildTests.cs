@@ -157,10 +157,14 @@ namespace SpaceGirl.Tests
             var previous = Selection.objects;
             try
             {
-                Selection.activeObject = AssetDatabase.LoadAssetAtPath<CampaignStage>($"Assets/_Game/Levels/{level}/{level}.asset");
+                string path = $"Assets/_Game/Levels/{level}/{level}.asset";
+                var requested = AssetDatabase.LoadAssetAtPath<CampaignStage>(path);
+                Selection.activeObject = requested;
                 DemoPlaytestBuild.BuildSelectedStage((scene, id, audit) =>
                 {
+                    Assert.That(id, Is.EqualTo(requested.stageId));
                     string[] assets = AssetDatabase.GetDependencies(scene, true);
+                    Assert.That(assets, Does.Contain(path));
                     audit(assets);
                     Assert.That(assets, Does.Contain("Assets/_Game/Audio/Ultraviolet Chrome.mp3"));
                     Assert.That(System.Array.Exists(assets, asset => asset.EndsWith("/Midnight Garden.mp3")), Is.EqualTo(garden));

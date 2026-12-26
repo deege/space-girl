@@ -71,7 +71,8 @@ namespace SpaceGirl
             var bottom = (RectTransform)power.transform.parent;
             top.sizeDelta = bottom.sizeDelta = Vector2.zero;
             Tile(top, "Vinyl", 3, 2, 0, 31);
-            Caption(stageLabel, 0, 210, 316, RecordCarousel.White, 24);
+            // Reserve six units on each side for italic glyphs that extend past the wrap width.
+            Caption(stageLabel, 0, 210, 304, RecordCarousel.White, 24);
             stageLabel.resizeTextForBestFit = false;
             stageLabel.horizontalOverflow = HorizontalWrapMode.Overflow;
             // CJK and Thai ascenders can exceed the nominal line box even when the visible text fits.
@@ -163,7 +164,7 @@ namespace SpaceGirl
         {
             var rect = label.rectTransform;
             rect.anchorMin = rect.anchorMax = new Vector2(anchor, .5f);
-            // Limit best fit to one line, including on long Practice stage names.
+            // Counters fit one line. The stage label uses custom sizing and can wrap to two lines.
             rect.sizeDelta = new Vector2(width, size + 6);
             rect.anchoredPosition = new Vector2(x, 0);
             label.alignment = TextAnchor.MiddleCenter;
@@ -234,8 +235,8 @@ namespace SpaceGirl
             icon.uvRect = uv;
         }
 
-        /// <summary>Trades the decorative stripes for a notice without covering the playfield or counters.</summary>
-        private void ShowNotice(string message)
+        /// <inheritdoc/>
+        public void Notify(string message)
         {
             bool active = !string.IsNullOrEmpty(message);
             showingPrismCycle = false;

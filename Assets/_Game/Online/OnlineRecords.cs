@@ -28,11 +28,17 @@ namespace SpaceGirl
         internal static string Board(string challenge, string difficulty) =>
             "score." + challenge + "." + difficulty.ToLowerInvariant();
 
+        /// <summary>Use the same uppercase API names as the store setup sheet.</summary>
+        internal static string SteamName(string key) => "UC_" + key.Replace('.', '_').Replace('-', '_').ToUpperInvariant();
+
+        /// <summary>Use identical Game Center identifiers for submission and native presentation.</summary>
+        internal static string AppleId(string bundle, string key) => bundle + "." + key.Replace('-', '_');
+
         /// <summary>Require the full, unambiguous Play Console mapping before enabling Android.</summary>
         internal Dictionary<string, string> GoogleMap(IEnumerable<string> stages)
         {
             var ids = googleIds.ToDictionary(item => item.key, item => item.id);
-            var boards = stages.Concat(new[] { "campaign", "boss-rush" })
+            var boards = stages.Concat(new[] { "campaign", IArcadeScores.BossRush })
                 .SelectMany(stage => OnlineRecords.Difficulties.Select(level => Board(stage, level)));
             if (!boards.Concat(CampaignClearLedger.Awards.Select(id => "award." + id)).ToHashSet().SetEquals(ids.Keys) ||
                 ids.Values.Any(string.IsNullOrWhiteSpace) || ids.Values.Distinct().Count() != ids.Count)
@@ -114,7 +120,7 @@ namespace SpaceGirl
             this.progress = progress;
             this.arcade = arcade;
             receiptPath = Path.Combine(directory, platform.Name + ".json");
-            challenges = stages.Append("boss-rush").ToArray();
+            challenges = stages.Append(IArcadeScores.BossRush).ToArray();
         }
 
         /// <summary>Refresh only after a local write, outside gameplay.</summary>

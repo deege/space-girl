@@ -34,6 +34,7 @@ namespace SpaceGirl.Tests
             save.heroine = nameof(Heroine.DiscoQueen);
             save.score = 7450;
             slot.Current = save;
+            string checkpoint = JsonUtility.ToJson(save);
             yield return SceneManager.UnloadSceneAsync(boot);
             yield return LoadBoot();
             yield return PadChoose("Continue");
@@ -96,7 +97,7 @@ namespace SpaceGirl.Tests
             Assert.That(shot.transform.Find("Screen").GetComponent<Image>().color, Is.EqualTo(Color.black));
             yield return Tap(true, Key.None, GamepadButton.East);
             Assert.That(Failure, Is.Null);
-            Assert.That(slot.Current, Is.SameAs(save));
+            Assert.That(JsonUtility.ToJson(slot.Current), Is.EqualTo(checkpoint));
             yield return PadChoose("Continue");
             Assert.That(Failure, Is.Null);
             Assert.That(Label("score").text, Does.Contain("007450"));
@@ -185,11 +186,7 @@ namespace SpaceGirl.Tests
             Assert.That(Label("levelStats").text.Split('\n')[4], Is.EqualTo("3"));
             Assert.That(Label("campaignStats").isActiveAndEnabled, Is.True);
             yield return Tap(false, Key.Escape, GamepadButton.East);
-            yield return PadChoose("Arcade");
-            yield return PadChoose("Boss Revue");
-            yield return PadChoose("Side A  /  01–05");
-            yield return PadChoose("Midnight Garden");
-            yield return PadChoose("Solar Bloom");
+            yield return ChooseSolarBloom();
             yield return Tap(true, Key.Enter, GamepadButton.South);
             yield return LoseAttempt();
             yield return new WaitForSecondsRealtime(3.2f);

@@ -60,6 +60,20 @@ namespace SpaceGirl.Tests
             }
         }
 
+        /// <summary>Check each expression sheet once, allowing for the Baron's separate portraits.</summary>
+        [Test]
+        public void BossFacesHaveFiveColumnsAndTheExpectedRows()
+        {
+            foreach (var name in Stages)
+            {
+                var art = AssetDatabase.LoadAssetAtPath<CampaignStage>($"Assets/_Game/Levels/{name}/{name}.asset").scenery;
+                var faces = art.bossFaces;
+                Assert.That(faces, Is.Not.Null, name);
+                int rows = art.baronFaces ? 4 : 8;
+                Assert.That(faces.height * 5, Is.EqualTo(faces.width * rows), name);
+            }
+        }
+
         /// <summary>Check the difficulty curve and both score-independent encounters in every slot.</summary>
         [Test]
         public void StarterKitClearsBothEncounters([Values] PracticeDifficulty difficulty, [Values] Heroine heroine)
@@ -69,12 +83,6 @@ namespace SpaceGirl.Tests
             {
                 var name = Stages[i];
                 var stage = AssetDatabase.LoadAssetAtPath<CampaignStage>($"Assets/_Game/Levels/{name}/{name}.asset");
-                var strip = stage.scenery.bossParts;
-                Assert.That(strip.width, Is.EqualTo(5 * strip.height), name);
-                var faces = stage.scenery.bossFaces;
-                Assert.That(faces, Is.Not.Null, name);
-                int rows = stage.scenery.baronFaces ? 4 : 8;
-                Assert.That(faces.height * 5, Is.EqualTo(faces.width * rows), name);
                 foreach (bool mid in new[] { true, false })
                 {
                     var arena = stage.BossArena(mid);

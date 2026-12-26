@@ -64,12 +64,13 @@ class GardenReportTests(unittest.TestCase):
 
     def test_only_clears_contribute_to_clear_times(self):
         runs = [dict(outcome=outcome, activeTicks=ticks, splits=[], lastWave="upper-seeds")
-                for outcome, ticks in (("death", 833), ("crash", 20), ("timeout", 1000), ("clear", 15590))]
+                for outcome, ticks in (("death", 833), ("crash", 20), ("timeout", 1000), ("clear", 15590), ("clear", 15610))]
         group = garden.aggregate(runs)
-        self.assertEqual(group["clearTicks"], [15590])
-        self.assertEqual(group["clearRate"], 0.25)
+        self.assertEqual(group["clearTicks"], [15590, 15610])
+        self.assertEqual(group["medianClearSeconds"], 260)
+        self.assertEqual(group["clearRate"], 0.4)
         self.assertEqual(group["deathClusters"], {"upper-seeds": 1})
-        self.assertIsNone(garden.aggregate(runs[:-1])["medianClearSeconds"])
+        self.assertIsNone(garden.aggregate(runs[:-2])["medianClearSeconds"])
 
 
 if __name__ == "__main__":

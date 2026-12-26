@@ -1,4 +1,5 @@
 """Render the original two-bar Garden groove and encounter cues with standard Python."""
+import argparse
 import math
 from pathlib import Path
 import random
@@ -58,10 +59,14 @@ def cue(name, length, start, sweep, decay, noise=0):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--legacy-cues", action="store_true", help="Also render the retired encounter cues")
+    args = parser.parse_args()
     groove()
-    cue("Fire", .09, 740, -4600, 26)
-    cue("Bomb", .16, 260, -800, 14)
-    cue("Impact", .11, 240, -1600, 31, .26)
-    cue("Burst", .25, 180, -545, 12, .23)
-    cue("Hurt", .29, 230, -610, 9, .18)
-    cue("Power", .32, 480, 2400, 7)
+    if args.legacy_cues:
+        cue("Fire", .09, 740, -4600, 26)
+        cue("Bomb", .16, 260, -800, 14)
+        cue("Impact", .11, 240, -1600, 31, .26)
+        cue("Burst", .25, 180, -545, 12, .23)
+        cue("Hurt", .29, 230, -610, 9, .18)
+        cue("Power", .32, 480, 2400, 7)

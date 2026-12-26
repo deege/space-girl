@@ -39,7 +39,7 @@ namespace SpaceGirl
             Directory.CreateDirectory(java);
             File.Copy("Tools/Online/PlayRecords.java", Path.Combine(java, "PlayRecords.java"), true);
             string gradle = Path.Combine(path, "build.gradle");
-            const string sdk = "com.google.android.gms:play-services-games-v2:22.1.0";
+            string sdk = "com.google.android.gms:play-services-games-v2:" + File.ReadAllText("Tools/Online/games-v2.version").Trim();
             if (!File.ReadAllText(gradle).Contains(sdk))
                 File.AppendAllText(gradle, $"\ndependencies {{ implementation '{sdk}' }}\n");
             string rules = Path.Combine(path, "proguard-unity.txt");

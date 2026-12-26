@@ -78,7 +78,7 @@ namespace SpaceGirl.Editor
             {
                 var value = row[field.Item1];
                 int previous = (int?)value ?? 0;
-                if (field.Item1 == "startX" && previous <= 0 && field.Item2 == 1390) continue;
+                if (field.Item1 == "startX" && field.Item2 == original.EntryX) continue;
                 if (previous == field.Item2) continue;
                 var location = (IJsonLineInfo)(value ?? row["y"]);
                 int end = lines[location.LineNumber - 1] + location.LinePosition;

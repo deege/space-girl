@@ -222,6 +222,7 @@ settings.swap	맞바꾸기
 settings.keep	기존 설정을 유지합니다.
 settings.resetTitle	기본값을 복원할까요?
 settings.resetHelp	[submit] 확인 • 이 기기의 조작 설정을 초기화할까요?
+source.rumble.load	진동 설정을 불러오지 못해 ‘강함’을 사용합니다.
 source.controls.load	조작 설정을 읽지 못해 기본값을 사용합니다.
 source.controls.saved	조작 설정을 저장했습니다.
 source.controls.failed	저장에 실패해 이전 조작 설정으로 복원했습니다.

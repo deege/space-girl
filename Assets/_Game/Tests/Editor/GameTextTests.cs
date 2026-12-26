@@ -61,14 +61,14 @@ namespace SpaceGirl.Tests
         }
 
         /// <summary>Overrides must select both the translated reward and the regional number format.</summary>
-        [TestCase("de-DE", "10.000")]
-        [TestCase("en-US", "10,000")]
-        [TestCase("es-419", "10,000")]
-        [TestCase("pt-BR", "10.000")]
+        [TestCase("de-DE", "Perfektes Album  +10.000")]
+        [TestCase("en-US", "PERFECT ALBUM  +10,000")]
+        [TestCase("es-419", "Álbum perfecto +10,000")]
+        [TestCase("pt-BR", "Álbum perfeito +10.000")]
         public void FormatsAlbumBonusForLaunchLanguage(string requested, string bonus)
         {
             var text = new GameText(requested, tag => File.ReadAllText(Path.Combine(DirectoryPath, tag + ".txt")));
-            Assert.That(text.AlbumNotice, Does.Contain(bonus));
+            Assert.That(text.AlbumNotice, Is.EqualTo(bonus));
             Assert.That(text.Percent(.75), Does.Contain("75"));
         }
 

@@ -228,6 +228,7 @@ settings.keep	Toewijzingen ongewijzigd.
 settings.resetTitle	Standaard herstellen?
 settings.resetHelp	[submit] Bevestigen • Standaardbesturing voor dit apparaat herstellen?
 
+source.rumble.load	Trilinstelling niet geladen. De trilsterkte staat op hoog.
 source.controls.load	Besturing niet geladen. Standaardinstellingen actief.
 source.controls.saved	Besturing opgeslagen.
 source.controls.failed	Opslaan mislukt. Vorige besturing hersteld.

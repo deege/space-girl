@@ -8,6 +8,17 @@ using JsonUtility = UnityEngine.JsonUtility;
 
 namespace SpaceGirl.Tests
 {
+    internal sealed class Route : IFlightInput
+    {
+        private readonly Func<int, FlightCommand> command;
+
+        /// <summary>Binds a scripted command sequence to the normal flight input contract.</summary>
+        internal Route(Func<int, FlightCommand> command) => this.command = command;
+
+        /// <inheritdoc/>
+        public FlightCommand ReadTick(int tick) => command(tick);
+    }
+
     /// <summary>Normal-input routes against the same authored score used by the player.</summary>
     [TestFixture]
     internal sealed class GardenReplayTests
@@ -20,17 +31,6 @@ namespace SpaceGirl.Tests
         {
             stage = JsonUtility.FromJson<GardenStageData>(
                 File.ReadAllText("Assets/_Game/Levels/MidnightGarden/MidnightGarden.json"));
-        }
-
-        private sealed class Route : IFlightInput
-        {
-            private readonly Func<int, FlightCommand> command;
-
-            /// <summary>Binds a scripted command sequence to the normal flight input contract.</summary>
-            internal Route(Func<int, FlightCommand> command) => this.command = command;
-
-            /// <inheritdoc/>
-            public FlightCommand ReadTick(int tick) => command(tick);
         }
 
         /// <summary>Replays a hit or near miss three times and compares its tick and damage receipts.</summary>

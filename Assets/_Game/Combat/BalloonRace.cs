@@ -16,11 +16,11 @@ namespace SpaceGirl
         internal bool Visible(int frame, out Vector2 pivot)
         {
             int age = frame - tick;
-            pivot = new Vector2(1510 - age * speed / 60f, y);
+            pivot = new Vector2(1510 - age * speed / (float)GardenTuning.Hz, y);
             return age >= 0 && pivot.X >= -235;
         }
 
-        /// <summary>The sign of span selects spin direction, tether anchor or vertical air flow.</summary>
+        /// <summary>Span sets the mill’s spin direction or the signed reach of the swinging basket.</summary>
         internal Vector2 Arm(int age)
         {
             float angle = kind == "basket" ? MathF.PI / 2 + .95f * MathF.Sin(age * .034f) :
@@ -29,7 +29,13 @@ namespace SpaceGirl
         }
 
         /// <summary>A two-second dark bank shows its lightning path for a full second before discharge.</summary>
-        internal static bool Charged(int age) => age % 180 >= 120;
+        internal static bool Charged(int age) => StormPhase(age) >= 120;
+
+        /// <summary>Show the storm column from its warning through the end of the discharge.</summary>
+        internal static bool StrikeVisible(int age) => StormPhase(age) >= 60;
+
+        /// <summary>Restart the storm cycle after each discharge.</summary>
+        private static int StormPhase(int age) => age % 180;
 
         /// <summary>Measure clearance to the moving blades, ropes, race pylons and storm column.</summary>
         internal bool Touches(Vector2 p, int age, float radius)
@@ -59,6 +65,27 @@ namespace SpaceGirl
         }
     }
 
+    /// <summary>Keep the race cues in step with racer movement and contact.</summary>
+    internal static class RacePose
+    {
+        internal const int ChuteOpens = 60, StrikeLength = 435;
+
+        /// <summary>Block bolts from the left while the Pinwheel shield is up.</summary>
+        internal static bool Shielded(int age) => age % 120 < 75;
+
+        /// <summary>Measure the acrobat's height above its moving platform.</summary>
+        internal static float CircusLift(int age) => Math.Abs(MathF.Sin(age * MathF.PI / 96)) * 162;
+
+        /// <summary>Keep the bolt live briefly after Cloud Nine fires.</summary>
+        internal static bool Striking(IFlowerView cloud) => cloud.TicksSinceVolley < 26;
+
+        /// <summary>Share the gust cycle with the balloon's bobbing motion.</summary>
+        internal static float Cycle(int age) => age % 144 / 144f;
+
+        /// <summary>Pull the pilot in before reversing the gust.</summary>
+        internal static bool Pulling(int age) => Cycle(age) < .55f;
+    }
+
     internal sealed partial class GardenEncounter
     {
         /// <inheritdoc/>
@@ -75,7 +102,7 @@ namespace SpaceGirl
                 Torso += fixture.Drift(Torso - pivot);
                 if (fixture.Touches(Torso - pivot, Tick - fixture.tick, TorsoRadius)) Hurt(fixture.kind);
             }
-            Torso = Vector2.Clamp(Torso, new Vector2(64, 33), new Vector2(1237, 686));
+            Torso = Vector2.Clamp(Torso, PilotMin, PilotMax);
         }
 
         /// <summary>Animate the racers in simulation space so contact follows the painted pose.</summary>
@@ -83,9 +110,8 @@ namespace SpaceGirl
         {
             var wave = f.Wave;
             int age = f.Age;
-            float cycle = age % 144 / 144f;
             if (f.Enemy == "BalloonBandit")
-                f.Position.Y = wave.y + wave.sway * MathF.Cos(cycle * (2 * MathF.PI));
+                f.Position.Y = wave.y + wave.sway * MathF.Cos(RacePose.Cycle(age) * (2 * MathF.PI));
             else if (wave.attack == "lane-shot" && f.Enemy is "FlyingAce" or "Barnstormer")
             {
                 if (age >= wave.riseTicks)
@@ -99,20 +125,22 @@ namespace SpaceGirl
             }
             else if (f.Enemy == "Skydiver")
             {
-                f.Position.Y = age < 60 ? -52 + age * 6 :
-                    308 + (age - 60) * (GardenTuning.MinimumFlightSpeed / GardenTuning.Hz);
-                if (age >= 60) f.Position.X = wave.startX - age * wave.speed / 60f + 66 * MathF.Sin((age - 60) * .06f);
+                int descent = age - RacePose.ChuteOpens;
+                f.Position.Y = descent < 0 ? -52 + age * 6 :
+                    308 + descent * (GardenTuning.MinimumFlightSpeed / GardenTuning.Hz);
+                if (descent >= 0)
+                    f.Position.X = wave.startX - age * wave.speed / (float)GardenTuning.Hz + 66 * MathF.Sin(descent * .06f);
             }
             else if (f.Enemy == "PropellerPunk" && age > 104) f.Position.X -= 7;
             else if (f.Enemy == "Pinwheel") f.Position.X -= age * .016f;
             else if (f.Enemy == "RedBaroness")
                 f.Position.X = -70 + Math.Max(0, age - 55) * 5;
             else if (f.Enemy == "FlyingCircus")
-                f.Position.Y = wave.y - Math.Abs(MathF.Sin(age * MathF.PI / 96)) * 162;
+                f.Position.Y = wave.y - RacePose.CircusLift(age);
             else if (f.Enemy == "Windbag" && Math.Abs(f.Position.Y - Torso.Y) < 110 && Torso.X < f.Position.X)
-                Torso = new Vector2(Math.Clamp(Torso.X + (cycle < .55f ? 1.15f : -2.8f), 64, 1237), Torso.Y);
-            else if (f.Enemy == "CloudNine" && f.TicksSinceVolley < 26 &&
-                CanyonMachine.HitsSegment(Torso - f.Position, new Vector2(0, 435), TorsoRadius + 10, false))
+                Torso = new Vector2(Math.Clamp(Torso.X + (RacePose.Pulling(age) ? 1.15f : -2.8f), PilotMin.X, PilotMax.X), Torso.Y);
+            else if (f.Enemy == "CloudNine" && RacePose.Striking(f) &&
+                CanyonMachine.HitsSegment(Torso - f.Position, new Vector2(0, RacePose.StrikeLength), TorsoRadius + 10, false))
                 Hurt(wave.id);
         }
 

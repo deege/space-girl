@@ -11,7 +11,7 @@ namespace SpaceGirl
         internal const float ScenerySpeed = 100, MinimumFlightSpeed = 120;
         internal const float VentLiftPerSecond = 268.75f;
         internal const int AlbumSize = 5, AlbumBonus = 10_000, GrazeWidth = 16;
-        internal const int RailChargeTicks = 48, RailLiveTicks = 12, RailHalfHeight = 11;
+        internal const int RailLiveTicks = 12, RailHalfHeight = 11;
         internal const int MaxPower = 3, ChargeCap = 3;
         internal const int FireCadence = 9, BombCadence = 28, GroundwaveCadence = 14;
         internal const int Power1Damage = 12, Power2BoltDamage = 8;
@@ -19,6 +19,9 @@ namespace SpaceGirl
         internal const int BombDamage = 32, GroundwaveDamage = 62, LanceDamage = 75;
         internal const int SpectrumBulletScore = 10;
         internal const int SunburstStartRadius = 25, SunburstGrowth = 11, SunburstMaxRadius = 220;
+
+        /// <summary>Rails lock on 18 ticks before the difficulty-adjusted warning window.</summary>
+        internal static int RailChargeTicks(IFlowerView source) => source.WarningTicks + 18;
     }
 
     /// <summary>Stable pilot IDs, in album and sprite sheet order.</summary>
@@ -29,6 +32,9 @@ namespace SpaceGirl
     {
         internal const int Ground = 673;
         internal static readonly Vector2 HandOffset = new Vector2(50, -10);
+        private static readonly Vector2 PilotSpawn = new Vector2(220, 360);
+        private static readonly Vector2 PilotMin = new Vector2(64, 33);
+        private static readonly Vector2 PilotMax = new Vector2(1237, 686);
         internal const float TorsoRadius = 6.5f;
         internal const int RailStripWidth = 32;
         internal static readonly Vector2 FieldCenter = new Vector2(640, 360);
@@ -116,7 +122,7 @@ namespace SpaceGirl
         public IGardenSection Section => timeline.Section;
         private Flower Boss => flowers.Find(f => f.Boss);
         public IReadOnlyList<GardenEvent> Events { get; }
-        public Vector2 Torso { get; private set; } = new Vector2(220, 360);
+        public Vector2 Torso { get; private set; } = PilotSpawn;
         public Vector2? Prism { get; private set; }
         public PrismKind PrismColor { get; private set; } = PrismKind.Power;
         internal bool PrismCanCycle { get; private set; }
@@ -189,8 +195,7 @@ namespace SpaceGirl
             if (timeline.Section != previousSection && timeline.Section != null)
                 CueAt(Cue.Section, Torso, timeline.Section.Title);
             AdvanceScenery(previousCamera);
-            Torso = Vector2.Clamp(Torso + command.Movement * (FlightSpeed / GardenTuning.Hz),
-                new Vector2(64, 33), new Vector2(1237, 686));
+            Torso = Vector2.Clamp(Torso + command.Movement * (FlightSpeed / GardenTuning.Hz), PilotMin, PilotMax);
             foreach (int start in BubbleVentTicks)
             {
                 if (start > Tick) break;
@@ -402,7 +407,7 @@ namespace SpaceGirl
         }
 
         /// <summary>Limits emergency clears to hostile shots in the playfield.</summary>
-        private static bool VisibleHostile(Shot shot) => shot.Kind == ShotKind.Seed && InPlayfield(shot.Position);
+        internal static bool VisibleHostile(IShotView shot) => shot.Kind == ShotKind.Seed && InPlayfield(shot.Position);
 
         /// <summary>Checks the center of an actor against both edges of each playfield axis.</summary>
         private static bool InPlayfield(Vector2 position) =>
@@ -477,7 +482,7 @@ namespace SpaceGirl
                 if (flower.Act is BossAct act)
                 {
                     if (!driveIn) act.Advance(flower);
-                    Torso = new Vector2(Math.Clamp(Torso.X + act.Wind, 64, 1237), Torso.Y);
+                    Torso = new Vector2(Math.Clamp(Torso.X + act.Wind, PilotMin.X, PilotMax.X), Torso.Y);
                     if (act.Touches(Torso, TorsoRadius)) Hurt(flower.Wave.id);
                 }
                 if (flower.Beam is PrismBeam beam)
@@ -487,7 +492,8 @@ namespace SpaceGirl
                 }
                 flower.Recording?.Record(Torso, flower.TicksUntilVolley);
                 if (flower.Touches(Torso, flower.Radius + TorsoRadius) ||
-                    (flower.Enemy == "DoubleTrouble" && Overlaps(Torso, flower.Position + PinPose.Link(flower.Age), 18 + TorsoRadius)) ||
+                    (flower.Enemy == "DoubleTrouble" &&
+                        Overlaps(Torso, flower.Position + PinPose.Link(flower.Age), PinPose.RiderRadius + TorsoRadius)) ||
                     flower.Machine?.Touches(Torso - flower.Position, TorsoRadius) == true)
                     Hurt(flower.Wave.id);
                 if (flower.Machine is CanyonMachine machine)
@@ -499,7 +505,7 @@ namespace SpaceGirl
                     CueAt(Cue.Warning, flower.Position, flower.Wave.id);
                 bool cutter = flower.Wave.attack == "chrome-cutter";
                 bool rail = cutter || flower.Wave.attack == "rail-salvo";
-                if (rail && flower.TicksUntilVolley == flower.WarningTicks + 18)
+                if (rail && flower.TicksUntilVolley == GardenTuning.RailChargeTicks(flower))
                     flower.RailTarget = Torso;
                 if (rail && flower.TicksSinceVolley == GardenTuning.RailLiveTicks)
                 {
@@ -548,7 +554,7 @@ namespace SpaceGirl
                 else if (flower.Enemy == "LadySol") LadySolVolley(flower);
                 else if (flower.Act != null)
                 {
-                    // The first shot in alternating volleys closes the pilot's previous firing lane.
+                    // On alternate volleys, aim the first shot at the pilot's current position.
                     if (flower.Bank < 0) Seed(flower, angle, 248 + 6 * stage.campaignSlot);
                     BossWreath(flower, Vector2.Normalize(aim));
                     int pairs = 2 + Density + flower.Act.Phase;
@@ -717,7 +723,7 @@ namespace SpaceGirl
         {
             var gap = Passage.Opening(Torso.X, Tick, TorsoRadius);
             // At the bottom of the screen, slide left along the 45-degree ceiling instead of leaving the field.
-            float back = Math.Max(0, gap.X - 686);
+            float back = Math.Max(0, gap.X - PilotMax.Y);
             float y = Math.Clamp(Torso.Y, gap.X, gap.Y);
             if (Torso.Y != y || back > 0)
             {
@@ -783,7 +789,7 @@ namespace SpaceGirl
                 if (Overlaps(rescue.Position, Torso, 31))
                 {
                     int award = 0;
-                    if (Kittens < (stage.kittenCap > 0 ? stage.kittenCap : 3)) Kittens++;
+                    if (Kittens < stage.EffectiveKittenCap) Kittens++;
                     else award = 100;
                     award = Award(award);
                     Feats.peakKittens = Math.Max(Feats.peakKittens, Kittens);
@@ -850,7 +856,7 @@ namespace SpaceGirl
             }
         }
 
-        /// <summary>Sends two hollow diamonds past the core. The broken corona doubles their facets and narrows the lane between them.</summary>
+        /// <summary>Sends two hollow diamonds past the core. The broken corona doubles the base facet count.</summary>
         private void DiamondVolley(Flower sun)
         {
             if (sun.VolleyCount % 3 == 1)
@@ -859,7 +865,7 @@ namespace SpaceGirl
                 PinwheelVolley(sun);
             sun.VolleyCount++;
             int facets = (sun.InSecondPhase ? 8 : 4) + 2 * Density;
-            float separation = (sun.Wave.midBoss ? 224 : sun.InSecondPhase ? 81 : 112) - 7 * Density;
+            float separation = 224 - 7 * Density;
             for (int bank = -1; bank <= 1; bank += 2)
             {
                 var center = sun.Position + new Vector2(-54, bank * separation);
@@ -1084,7 +1090,7 @@ namespace SpaceGirl
             float x = bloom.Position.X - 110;
             if (bloom.SolarGap is int gap)
             {
-                int halfGap = (bloom.Wave.midBoss ? 153 : bloom.InSecondPhase ? 51 : 69) - 22 * Density;
+                int halfGap = 153 - 22 * Density;
                 for (int y = 8; y < 720; y += 22)
                 {
                     if (Math.Abs(y - gap) <= halfGap) continue;
@@ -1275,7 +1281,7 @@ namespace SpaceGirl
                 if (shot.Kind == ShotKind.Groundwave) radius += 26;
                 if (!flower.Touches(shot.Position, radius)) continue;
                 if (flower.Enemy == "Pinwheel" && shot.Kind is ShotKind.Bolt or ShotKind.KittenBolt &&
-                    shot.Position.X < flower.Position.X && flower.Age % 120 < 75)
+                    shot.Position.X < flower.Position.X && RacePose.Shielded(flower.Age))
                 {
                     CueAt(Cue.Terrain, shot.Position, flower.Wave.id);
                     return true;
@@ -1296,7 +1302,7 @@ namespace SpaceGirl
                     else accuracy.fireHits++;
                 }
                 if (flower.Health <= 0) flowers.RemoveAt(i);
-                if (shot.Kind == ShotKind.Lance || shot.Kind == ShotKind.Groundwave)
+                if (shot.HitTargets != null)
                     shot.HitTargets.Add(flower);
                 else if (!landed) return true;
             }
@@ -1309,7 +1315,7 @@ namespace SpaceGirl
         {
             int phase = BossAct.PhaseAt(flower.Health, flower.MaxHealth);
             int duration = flower.MinFightTicks;
-            if (flower.Boss && flower.Age < duration)
+            if (flower.Age < duration)
             {
                 // Limit cumulative damage across all weapons. Missed shots leave room for later bursts.
                 int floor = flower.MaxHealth - flower.MaxHealth * flower.Age / duration;

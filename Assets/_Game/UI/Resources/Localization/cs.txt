@@ -228,6 +228,7 @@ settings.keep	Přiřazení se nezměnila.
 settings.resetTitle	Obnovit výchozí?
 settings.resetHelp	[submit] Potvrdit • Obnovit výchozí ovládání pro toto zařízení?
 
+source.rumble.load	Nastavení vibrací nelze načíst. Použijí se silné vibrace.
 source.controls.load	Ovládání nelze načíst. Platí výchozí nastavení.
 source.controls.saved	Ovládání uloženo.
 source.controls.failed	Ovládání nelze uložit. Platí předchozí přiřazení.

@@ -270,7 +270,7 @@ namespace SpaceGirl
             Orb(wrist, 83, live: solid);
         }
 
-        /// <summary>The skate traces a comet pass. Saturn surrounds it with counter-orbiting moons.</summary>
+        /// <summary>The skate crosses the field while Saturn’s moons orbit in one direction at fixed phase offsets.</summary>
         private void Orbit()
         {
             float angle = age * MathF.PI / period;
@@ -291,7 +291,7 @@ namespace SpaceGirl
                 SolarImpactTicks = 0;
                 return;
             }
-            if (age / period % 2 == 1)
+            if (side > 0)
             {
                 int bank = age / period % 4 == 1 ? 1 : -1;
                 if (Support) FurnaceJets(bank);
@@ -368,7 +368,7 @@ namespace SpaceGirl
             float sweep = Ramp(.26f, .62f);
             float tilt = side * (.035f + Phase * .035f) * MathF.Sin(6.28f * sweep);
             float spread = .144f + .034f * MathF.Sin(sweep * MathF.PI * 2) * MathF.Sin(sweep * MathF.PI * 2);
-            bool reverse = age / period % 2 == 1;
+            bool reverse = side > 0;
             var eye = center + new Vector2(-48, 24);
             for (int i = 0; i < 7; i++)
             {

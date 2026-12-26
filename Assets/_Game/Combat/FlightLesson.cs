@@ -17,7 +17,7 @@ namespace SpaceGirl
             int elapsed = Tick - lessonTick;
             bool passed = LessonStep switch
             {
-                1 => Vector2.DistanceSquared(Torso, new Vector2(220, 360)) >= 40 * 40,
+                1 => Vector2.DistanceSquared(Torso, PilotSpawn) >= 40 * 40,
                 2 => events.Exists(e => e.Cue == Cue.Fire),
                 3 => events.Exists(e => e.Cue == Cue.Bomb),
                 4 => events.Exists(e => e.Cue == Cue.PrismCycle),

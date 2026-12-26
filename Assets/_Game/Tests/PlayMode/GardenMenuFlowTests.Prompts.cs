@@ -16,15 +16,19 @@ namespace SpaceGirl.Tests
         private string[] Glyphs() => Label("hint").GetComponentsInChildren<RawImage>()
             .Select(image => image.texture.name).ToArray();
 
+        /// <summary>Allow the standalone window to settle before capturing at the target resolution.</summary>
+        private static IEnumerator SetCaptureResolution()
+        {
+            Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
+            yield return new WaitForSecondsRealtime(.4f);
+            Assert.That((Screen.width, Screen.height), Is.EqualTo((1280, 800)));
+        }
+
         /// <summary>Switches an open menu between devices and follows a new Fire key into pause.</summary>
         [UnityTest]
         public IEnumerator ControlGlyphsFollowDeviceAndRebinds()
         {
-            if (!Application.isEditor)
-            {
-                Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
-                yield return new WaitForSecondsRealtime(.4f);
-            }
+            if (!Application.isEditor) yield return SetCaptureResolution();
             yield return Tap(false, Key.F, GamepadButton.West);
             Assert.That(Glyphs(), Does.Contain("keyboard_return"));
             SaveFrame("KeyboardTitle");
@@ -120,11 +124,7 @@ namespace SpaceGirl.Tests
         [UnityTest]
         public IEnumerator TouchButtonsDriveFlight()
         {
-            if (!Application.isEditor)
-            {
-                Screen.SetResolution(1280, 800, FullScreenMode.Windowed);
-                yield return new WaitForSecondsRealtime(.4f);
-            }
+            if (!Application.isEditor) yield return SetCaptureResolution();
             var screen = InputSystem.AddDevice<Touchscreen>();
             try
             {

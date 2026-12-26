@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
@@ -12,7 +13,7 @@ using UnityEngine.UI;
 
 namespace SpaceGirl.Tests
 {
-    /// <summary>Uses the enabled build scene and physical button bindings for both visits to the Garden.</summary>
+    /// <summary>Exercises additive Boot with temporary profiles and simulated keyboard and gamepad input.</summary>
     internal sealed partial class GardenMenuFlowTests
     {
         private sealed class MemorySaveStore : IRunSaveStore
@@ -42,13 +43,20 @@ namespace SpaceGirl.Tests
 #if UNITY_EDITOR || (!UNITY_IOS && !UNITY_ANDROID)
             choices = choices.Append(quitLabel).ToArray();
 #endif
-            Assert.That(canvas.GetComponentsInChildren<Button>().Select(b => b.GetComponentInChildren<Text>().text),
-                Is.EqualTo(choices));
+            AssertChoices(choices);
+        }
+
+        /// <summary>Require the full set of visible captions before checking their fit or navigation.</summary>
+        private void AssertChoices(params string[] choices)
+        {
+            Assert.That(canvas.GetComponentsInChildren<Button>().Where(b => b.isActiveAndEnabled)
+                .Select(b => b.GetComponentInChildren<Text>().text), Is.EqualTo(choices));
         }
 
         /// <summary>Finds an authored HUD or menu label even when its screen is hidden.</summary>
         private Text Label(string name) =>
             canvas.GetComponentsInChildren<Text>(true).Single(label => label.name == name);
+        private CultureInfo previousCulture, previousUiCulture;
         private bool previousRunInBackground;
         private float previousListenerVolume;
         private InputSettings.BackgroundBehavior previousBackgroundBehavior;
@@ -68,6 +76,9 @@ namespace SpaceGirl.Tests
         [UnitySetUp]
         public IEnumerator OpenBoot()
         {
+            previousCulture = CultureInfo.CurrentCulture;
+            previousUiCulture = CultureInfo.CurrentUICulture;
+            CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
             // Keep playback and mixer assertions active without sending batch test audio to speakers.
             previousListenerVolume = AudioListener.volume;
             if (Application.isBatchMode) AudioListener.volume = 0f;
@@ -115,6 +126,8 @@ namespace SpaceGirl.Tests
         [UnityTearDown]
         public IEnumerator CloseBoot()
         {
+            CultureInfo.CurrentCulture = previousCulture;
+            CultureInfo.CurrentUICulture = previousUiCulture;
             if (boot.IsValid() && boot.isLoaded) yield return SceneManager.UnloadSceneAsync(boot);
             if (Application.isBatchMode) AudioListener.volume = previousListenerVolume;
             if (Directory.Exists(profile)) Directory.Delete(profile, true);
@@ -169,6 +182,10 @@ namespace SpaceGirl.Tests
             string[] Cells() => canvas.GetComponentsInChildren<Text>().Where(t => t.name == "Cell").Select(t => t.text).ToArray();
         }
 
+        /// <summary>Read the complete catalog, including the English fallback for each supported language.</summary>
+        private static GameText LoadCatalog(string locale) =>
+            new GameText(locale, tag => Resources.Load<TextAsset>("Localization/" + tag).text);
+
         /// <summary>Exercise the menu and pause buttons at desktop, Deck, phone and tablet frame proportions.</summary>
         [UnityTest]
         public IEnumerator MenuAndPauseCaptionsFitEveryLocale()
@@ -176,16 +193,19 @@ namespace SpaceGirl.Tests
             var menu = canvas.GetComponentInChildren<GardenMenu>();
             foreach (string locale in GameText.Supported)
             {
-                var catalog = new GameText(locale, tag => Resources.Load<TextAsset>("Localization/" + tag).text);
+                var catalog = LoadCatalog(locale);
                 menu.SetText(catalog);
                 foreach (var (width, height) in new[] { (1280, 720), (1280, 800), (2556, 1179), (2732, 2048) })
                 {
                     menu.Layout(width, height);
                     menu.MainMenu(null, () => { }, null, () => { }, () => { }, null, () => { });
                     yield return null;
+                    AssertMenuChoices(catalog["menu.quit"], catalog["menu.continue"], catalog["menu.play"],
+                        catalog["menu.practice"], catalog["menu.settings"], catalog["menu.arcade"]);
                     CheckCaptions();
                     menu.Pause(null, null, null, false);
                     yield return null;
+                    AssertChoices(catalog["menu.resume"], catalog["menu.retry"], catalog["menu.main"], catalog["menu.settings"]);
                     CheckCaptions();
                 }
 
@@ -208,12 +228,14 @@ namespace SpaceGirl.Tests
         public IEnumerator LocalizedStageNamesFitHud()
         {
             var menu = canvas.GetComponentInChildren<GardenMenu>();
-            var stages = Resources.FindObjectsOfTypeAll<CampaignStage>();
+            var ids = CampaignClearLedger.StageIds;
+            var stages = Resources.FindObjectsOfTypeAll<CampaignStage>().Where(s => ids.Contains(s.stageId)).ToArray();
+            Assert.That(stages.Select(stage => stage.stageId), Is.EquivalentTo(ids));
             var label = Label("stage-name");
             var run = new GardenEncounter(new GardenStageData { kittenCap = 3 });
             foreach (string locale in GameText.Supported)
             {
-                var catalog = new GameText(locale, tag => Resources.Load<TextAsset>("Localization/" + tag).text);
+                var catalog = LoadCatalog(locale);
                 menu.SetText(catalog);
                 menu.Flight();
                 menu.Read(run);
@@ -229,6 +251,7 @@ namespace SpaceGirl.Tests
                         Assert.That(label.fontSize, Is.GreaterThanOrEqualTo(15), context);
                         Assert.That(layout.lineCount, Is.InRange(1, 2), context);
                         Assert.That(layout.characterCountVisible, Is.GreaterThanOrEqualTo(label.text.Length), context);
+                        AssertHudBounds(label, context);
                         if (level == "Normal" && stage.stageId == "balloon-race" && locale is "ru" or "ja" or "uk")
                             SaveFrame("Hud-" + locale);
                     }
@@ -244,7 +267,7 @@ namespace SpaceGirl.Tests
             var ledger = new CampaignClearLedger();
             foreach (string locale in GameText.Supported)
             {
-                var catalog = new GameText(locale, tag => Resources.Load<TextAsset>("Localization/" + tag).text);
+                var catalog = LoadCatalog(locale);
                 menu.SetText(catalog);
                 menu.Arcade(null, null, ledger, null, null, null, null);
                 yield return null;
@@ -256,6 +279,8 @@ namespace SpaceGirl.Tests
                     yield return null;
                     var cells = canvas.GetComponentsInChildren<Text>().Where(label => label.name == "Cell").ToArray();
                     Assert.That(cells.Length, Is.EqualTo(20), locale);
+                    var ordinals = cells.Where((cell, index) => index % 4 == 0).Select(cell => cell.text);
+                    Assert.That(ordinals, Is.EqualTo(Enumerable.Range(page * 5 + 1, 5).Select(n => n.ToString("D2", catalog.Numbers))), locale);
                     foreach (var cell in cells)
                     {
                         Assert.That(cell.cachedTextGenerator.lineCount, Is.EqualTo(1), locale + " " + cell.text);
@@ -296,14 +321,20 @@ namespace SpaceGirl.Tests
         [UnityTest]
         public IEnumerator FlightSchoolIsRepeatable()
         {
-            var checkpoint = slot.Current = StageEntry.Starter.Checkpoint("chrome-canyon");
+            slot.Current = StageEntry.Starter.Checkpoint("chrome-canyon");
+            string checkpoint = JsonUtility.ToJson(slot.Current);
             yield return PadChoose("Arcade");
             SaveFrame("Arcade-menu");
             yield return PadChoose("Flight School");
             var game = Game.GetComponent<GardenGame>();
             Assert.That(game.Ranked, Is.False);
+            Assert.That(game.FlightTick, Is.Positive);
+            Assert.That(((GardenEncounter)game.FlightWorld).LessonStep, Is.EqualTo(1));
             SaveFrame("Lesson-controller");
             yield return Tap(true, Key.Escape, GamepadButton.Start);
+            Assert.That(game.FlightWorld, Is.Null);
+            Assert.That(Label("title").isActiveAndEnabled, Is.True);
+            Assert.That(Label("title").text, Is.EqualTo("Arcade"));
             yield return Choose("Flight School");
             var lesson = (GardenEncounter)game.FlightWorld;
             yield return Exercise(1, Key.RightArrow);
@@ -319,7 +350,7 @@ namespace SpaceGirl.Tests
             yield return Exercise(9);
             Assert.That(game.FlightTick, Is.Null);
             Assert.That(Label("title").text, Is.EqualTo("Arcade"));
-            Assert.That(slot.Current, Is.SameAs(checkpoint));
+            Assert.That(JsonUtility.ToJson(slot.Current), Is.EqualTo(checkpoint));
 
             /// <summary>Keep the input active until the simulation confirms the requested action.</summary>
             IEnumerator Exercise(int step, params Key[] keys)
@@ -391,13 +422,20 @@ namespace SpaceGirl.Tests
             Assert.That(Label("hint").text, Does.Contain("incompatible"));
         }
 
-        /// <summary>A second launch may consume the checkpoint while this title screen still offers Continue.</summary>
-        [UnityTest]
-        public IEnumerator AlreadyConsumedContinueCannotRank()
+        /// <summary>Builds an eligible Canyon entrance before the test adds its streak and inventory.</summary>
+        private static RunCheckpoint RankedCanyonEntrance()
         {
             var saved = StageEntry.Starter.Checkpoint("chrome-canyon");
             saved.runId = System.Guid.NewGuid().ToString("N");
             saved.ranked = saved.recordsEligible = true;
+            return saved;
+        }
+
+        /// <summary>A second launch may consume the checkpoint while this title screen still offers Continue.</summary>
+        [UnityTest]
+        public IEnumerator AlreadyConsumedContinueCannotRank()
+        {
+            var saved = RankedCanyonEntrance();
             saved.consecutive = 1;
             var store = new EasySaveRunStore(profile);
             store.Save(saved);
@@ -467,9 +505,7 @@ namespace SpaceGirl.Tests
         [UnityTest]
         public IEnumerator RankedCheckpointIsConsumedOnce()
         {
-            var saved = StageEntry.Starter.Checkpoint("chrome-canyon");
-            saved.runId = System.Guid.NewGuid().ToString("N");
-            saved.ranked = saved.recordsEligible = true;
+            var saved = RankedCanyonEntrance();
             saved.consecutive = 1;
             saved.prismMask = 3;
             saved.groove = 64;
@@ -572,11 +608,11 @@ namespace SpaceGirl.Tests
                 yield return ConfirmCampaign(false);
                 Assert.That(music.clip, Is.SameAs(first));
                 Assert.That(music.loop, Is.False);
-                yield return WaitForTrack(music, second);
+                yield return WaitForTrack(music, first, second);
                 yield return Tap(false, Key.Escape, GamepadButton.Start);
-                yield return WaitForTrack(music, third);
-                yield return WaitForTrack(music, first);
-                yield return WaitForTrack(music, second);
+                yield return WaitForTrack(music, second, third);
+                yield return WaitForTrack(music, third, first);
+                yield return WaitForTrack(music, first, second);
                 yield return Choose("Retry");
                 Assert.That(music.clip, Is.SameAs(first));
 
@@ -605,11 +641,11 @@ namespace SpaceGirl.Tests
             }
         }
 
-        /// <summary>Waits in real time for the audio source to start the expected clip, including while flight is paused.</summary>
-        private static IEnumerator WaitForTrack(AudioSource music, AudioClip expected)
+        /// <summary>Checks the first clip change, including while flight is paused.</summary>
+        private static IEnumerator WaitForTrack(AudioSource music, AudioClip previous, AudioClip expected)
         {
             float deadline = Time.realtimeSinceStartup + 3;
-            while (music.clip != expected && Time.realtimeSinceStartup < deadline) yield return null;
+            while (music.clip == previous && Time.realtimeSinceStartup < deadline) yield return null;
             Assert.That(music.clip, Is.SameAs(expected));
             Assert.That(music.isPlaying, Is.True);
         }
@@ -928,9 +964,29 @@ namespace SpaceGirl.Tests
             AssertFreshHud();
         }
 
-        /// <summary>Counts the visible marks on a flight counter, excluding empty outlines.</summary>
-        private static int FilledSlots(Text label) => label.GetComponentsInChildren<RawImage>(true)
+        /// <summary>Counts filled marks, including those on the hidden HUD when reading end-of-run totals.</summary>
+        private static int FilledSlots(Text label, bool includeInactive = true) => label.GetComponentsInChildren<RawImage>(includeInactive)
             .Count(image => image.name == "Filled" && image.enabled && image.texture);
+
+        /// <summary>Convert generated glyph pixels to the caption's width and the enclosing band’s vertical coordinates.</summary>
+        private static void AssertHudBounds(Text label, string context)
+        {
+            Assert.That(label.isActiveAndEnabled, Is.True, context);
+            var rect = label.rectTransform;
+            var band = (RectTransform)rect.parent;
+            Assert.That(band.rect.height, Is.EqualTo(40).Within(.01f), context);
+            var vertices = label.cachedTextGenerator.verts;
+            Assert.That(vertices.Count, Is.GreaterThanOrEqualTo(4), context);
+            float pixel = 1f / label.pixelsPerUnit;
+            var bounds = new Bounds(vertices[0].position * pixel, Vector3.zero);
+            foreach (var vertex in vertices) bounds.Encapsulate(vertex.position * pixel);
+            // The stage slot spans 316 units including the italic overhang beyond its wrap width.
+            float halfWidth = label.name == "stage-name" ? 158f : rect.rect.width / 2;
+            Assert.That(bounds.min.x, Is.GreaterThanOrEqualTo(-halfWidth - pixel), context);
+            Assert.That(bounds.max.x, Is.LessThanOrEqualTo(halfWidth + pixel), context);
+            Assert.That(rect.localPosition.y + bounds.min.y, Is.GreaterThanOrEqualTo(band.rect.yMin - pixel), context);
+            Assert.That(rect.localPosition.y + bounds.max.y, Is.LessThanOrEqualTo(band.rect.yMax + pixel), context);
+        }
 
         /// <summary>Checks the longest labels and a full team at the largest scale in the shorter frame.</summary>
         [UnityTest]
@@ -955,12 +1011,19 @@ namespace SpaceGirl.Tests
             SaveFrame("Sunset-Notice");
             yield return null;
             Assert.That(FilledSlots(Label("kittens")), Is.EqualTo(3));
-            Assert.That(Label("prism").text, Does.Contain("SpectrumBreak Lv 3"));
-            foreach (string name in new[] { "stage-name", "score", "notice", "prism" })
+            foreach (var (name, expected) in new[]
             {
-                var text = Label(name).cachedTextGenerator;
-                Assert.That(text.lineCount, Is.EqualTo(1), name);
-                Assert.That(text.characterCountVisible, Is.Positive, name);
+                ("stage-name", "PRACTICE · NORMAL · THE SKY IS AN OCEAN"),
+                ("score", "SCORE  000000"), ("notice", "SPECTRUM BREAK  +10000"), ("prism", "SpectrumBreak Lv 3")
+            })
+            {
+                var label = Label(name);
+                string plain = name == "score" ? System.Text.RegularExpressions.Regex.Replace(label.text, "<[^>]+>", "") : label.text;
+                Assert.That(plain, Is.EqualTo(expected), name);
+                var layout = label.cachedTextGenerator;
+                Assert.That(layout.lineCount, Is.EqualTo(1), name);
+                Assert.That(layout.characterCountVisible, Is.GreaterThanOrEqualTo(expected.Length), name);
+                AssertHudBounds(label, name);
             }
             menu.Feedback(new GardenEvent(Cue.Rescue, run.Torso, "cream"), run);
             var rewards = canvas.GetComponentsInChildren<Text>().Where(t => t.name == "Reward").ToArray();
@@ -1005,8 +1068,9 @@ namespace SpaceGirl.Tests
         private void AssertFreshHud()
         {
             Assert.That(Label("title").gameObject.activeInHierarchy, Is.False);
-            Assert.That(FilledSlots(Label("hearts")), Is.EqualTo(3));
-            Assert.That(FilledSlots(Label("power")), Is.EqualTo(1));
+            Assert.That(FilledSlots(Label("hearts"), includeInactive: false), Is.EqualTo(3));
+            Assert.That(FilledSlots(Label("power"), includeInactive: false), Is.EqualTo(1));
+            Assert.That(Label("score").isActiveAndEnabled, Is.True);
             Assert.That(Label("score").text, Does.Contain("000000"));
         }
 

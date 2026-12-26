@@ -45,7 +45,7 @@ namespace SpaceGirl
         /// <summary>Wait for the final campaign sleeve or a fresh menu press before showing Victory.</summary>
         IEnumerator Ending(ShortGardenArt art, FlightCels album, CampaignStage[] stages);
 
-        /// <summary>Shows stats directly after defeat or a stage clear, with a victory prompt after the finale.</summary>
+        /// <summary>Shows a Victory prompt before stats only on a clear with no next stage.</summary>
         void Results(StageResult result, bool cleared, bool campaign, string stageTitle, string destination, Action next, Action retry, Action mainMenu, Action quit, string saveMessage, Action practice, PracticeDifficulty difficulty);
 
         /// <summary>Shows the flight HUD and clears any notice left by the preceding screen.</summary>
@@ -368,7 +368,7 @@ namespace SpaceGirl
             if (practice != null)
                 outcome = text.Format(cleared ? "practice.clear" : "practice.ended", text.Upper(text["practice." + difficulty]));
 
-            /// <summary>Present the frozen totals immediately or after the finale confirmation.</summary>
+            /// <summary>Present the frozen totals immediately or after the Victory prompt.</summary>
             void ViewStats()
             {
                 Show(outcome, text.FromSource(stageTitle), details, mainMenu, options, showStats: true);
@@ -395,7 +395,14 @@ namespace SpaceGirl
         /// <summary>Shows successful discharges over all discharges and leaves unused weapons blank.</summary>
         private string FormatAccuracy(long hits, long fired) => fired == 0 ? "—" : $"{text.Number(hits)}/{text.Number(fired)} ({text.Percent(hits / (double)fired)})";
 
-        /// <summary>Displays a menu, wires its choices and cancel action, and focuses the first button.</summary>
+        /// <summary>Ignores submit and cancel input on the frame that opened this menu.</summary>
+        private void BindChoice(GardenMenuButton button, string label, Action submit, Action cancel)
+        {
+            button.Bind(label, () => { if (Time.frameCount > menuFrame) submit(); },
+                () => { if (Time.frameCount > menuFrame) cancel?.Invoke(); });
+        }
+
+        /// <summary>Displays the menu and focuses the requested button index (default 0), clearing focus for an empty menu.</summary>
         private void Show(string eyebrow, string heading, string help, Action cancel,
             IReadOnlyList<(string text, Action action)> options, bool showStats = false, bool settings = false, int focus = 0, bool main = false)
         {
@@ -440,8 +447,7 @@ namespace SpaceGirl
                 button.gameObject.SetActive(index < options.Count);
                 if (index >= options.Count) continue;
                 var option = options[index];
-                button.Bind(option.text, () => { if (Time.frameCount > menuFrame) option.action(); },
-                    () => { if (Time.frameCount > menuFrame) cancel?.Invoke(); });
+                BindChoice(button, option.text, option.action, cancel);
             }
             if (main) ShowPoster(true);
             prompts.Show(help);
@@ -478,6 +484,14 @@ namespace SpaceGirl
             navigation.SetSelectedGameObject(records.gameObject);
         }
 
+        /// <summary>Shows the menu submit binding for skipping either cinematic.</summary>
+        private void ShowSkipPrompt(Text skip)
+        {
+            var glyphs = skip.gameObject.AddComponent<ControlPrompts>();
+            glyphs.Initialize(skip, controls, prompts);
+            glyphs.Show(text["lesson.skip"].Replace("[Pause]", "[submit]"));
+        }
+
         /// <inheritdoc/>
         public void Opening(ShortGardenArt art, FlightCels album, System.Numerics.Vector2 entrance, IOpeningAudio sound, Action finished)
         {
@@ -486,9 +500,7 @@ namespace SpaceGirl
             var skip = opening.Play(art, album, new Vector2(entrance.X, entrance.Y),
                 displaySettings.Current.reduceFlashes, sound, finished);
             skip.font = hint.font;
-            var glyphs = skip.gameObject.AddComponent<ControlPrompts>();
-            glyphs.Initialize(skip, controls, prompts);
-            glyphs.Show(text["lesson.skip"].Replace("[Pause]", "[submit]"));
+            ShowSkipPrompt(skip);
             navigation.SetSelectedGameObject(opening.gameObject);
         }
 
@@ -510,9 +522,7 @@ namespace SpaceGirl
                 });
             }
             var skip = ending.Play(art, album, rows, hint.font, TitleArtwork(), displaySettings.Current.reduceFlashes);
-            var glyphs = skip.gameObject.AddComponent<ControlPrompts>();
-            glyphs.Initialize(skip, controls, prompts);
-            glyphs.Show(text["lesson.skip"].Replace("[Pause]", "[submit]"));
+            ShowSkipPrompt(skip);
             navigation.SetSelectedGameObject(ending.gameObject);
             while (ending.Advance()) yield return null;
             ending.gameObject.SetActive(false);
@@ -533,7 +543,7 @@ namespace SpaceGirl
             ClearRewards();
             hud.SetActive(true);
             ShowTouch(prompts.Touch);
-            ShowNotice("");
+            Notify("");
         }
 
         private int shownLesson;
@@ -620,8 +630,7 @@ namespace SpaceGirl
             if (lastScore != state.Score || lastGroove != state.Groove)
             {
                 lastGroove = state.Groove;
-                grooveFill.color = state.Multiplier == 2 ? Color.cyan :
-                    state.Multiplier == 3 ? RecordCarousel.Pink : RecordCarousel.Gold;
+                grooveFill.color = GrooveColor(state.Multiplier);
                 string caption = lastGroove == 0 ? text["hud.score"] : text.Format("hud.groove", state.Multiplier);
                 score.text = $"<size=17><color=#FFD333>{caption}</color></size>  {state.Score.ToString("D6", text.Numbers)}";
                 grooveFill.rectTransform.sizeDelta = new Vector2(198f * lastGroove / GrooveScoring.Maximum, 3);
@@ -630,7 +639,7 @@ namespace SpaceGirl
             lastPower = state.Power;
             lastScore = state.Score;
             if (noticeUntil > 0 && Time.unscaledTime >= noticeUntil)
-                ShowNotice("");
+                Notify("");
         }
 
         /// <inheritdoc/>
@@ -661,8 +670,5 @@ namespace SpaceGirl
                 case Cue.Section: case Cue.BossPhase: Notify(text.Upper(text.FromSource(evt.Source))); break;
             }
         }
-
-        /// <inheritdoc/>
-        public void Notify(string message) => ShowNotice(message);
     }
 }

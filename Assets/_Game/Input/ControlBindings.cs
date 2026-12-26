@@ -94,7 +94,7 @@ namespace SpaceGirl
             }
             catch (Exception e)
             {
-                LoadMessage = "Could not read saved controls. Defaults are active.";
+                LoadMessage = "Could not load the rumble setting. Using High.";
                 Debug.LogWarning($"Could not load rumble: {e.Message}");
             }
             try

@@ -131,16 +131,17 @@ namespace SpaceGirl
             // Check the extended solid cores used by Flower.Touches and the second pinball rider.
             if (actor == null) return false;
             if (actor.Enemy == "DoubleTrouble")
-                return TouchesTerrain(point + PinPose.Link(actor.Age), 18);
+                return TouchesTerrain(point + PinPose.Link(actor.Age), PinPose.RiderRadius);
             if (actor.Enemy == "ElectricEel")
             {
                 for (int n = 1; n <= 6; n++)
-                    if (TouchesTerrain(point + new Vector2(134f * n / 6, 0), radius - 9)) return true;
+                    if (TouchesTerrain(point + new Vector2(Flower.EelLength * n / 6, 0), radius - Flower.EelInset)) return true;
             }
             if (actor.Enemy is "Zeppelin" or "PhantomCruiser" or "ScreamCrawler")
             {
-                int reach = actor.Enemy == "Zeppelin" ? 50 : 25;
-                int endRadius = reach == 50 ? radius - 12 : radius;
+                bool zeppelin = actor.Enemy == "Zeppelin";
+                int reach = zeppelin ? Flower.ZeppelinHalfLength : Flower.CruiserHalfLength;
+                int endRadius = zeppelin ? radius - Flower.ZeppelinInset : radius;
                 for (int x = 25; x <= reach; x += 25)
                     if (TouchesTerrain(point + new Vector2(x, 0), endRadius) ||
                         TouchesTerrain(point - new Vector2(x, 0), endRadius)) return true;

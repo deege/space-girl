@@ -228,6 +228,7 @@ settings.keep	Τα πλήκτρα δεν άλλαξαν.
 settings.resetTitle	Επαναφορά προεπιλογών;
 settings.resetHelp	[submit] Επιβεβαίωση • Επαναφορά αρχικών πλήκτρων της συσκευής;
 
+source.rumble.load	Αποτυχία φόρτωσης ρύθμισης δόνησης. Η ένταση είναι υψηλή.
 source.controls.load	Αποτυχία φόρτωσης χειρισμού. Ισχύουν οι προεπιλογές.
 source.controls.saved	Ο χειρισμός αποθηκεύτηκε.
 source.controls.failed	Αποτυχία αποθήκευσης. Επανήλθαν τα προηγούμενα πλήκτρα.
