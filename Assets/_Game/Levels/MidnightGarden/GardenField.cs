@@ -338,7 +338,7 @@ namespace SpaceGirl
                         Mathf.RoundToInt(item.size.y * Ppu), -10 + item.layer, Color.white);
                     mark.color = new Color32(160, 164, 184, 255);
                     if (theme.refraction) mark.color = new Color(1, 1, 1, .24f);
-                    mark.transform.localPosition = item.position * LandmarkDepth + PivotOffset(mark.sprite, item.size);
+                    mark.transform.localPosition = ProjectLandmark(item.position, Vector2.zero) + PivotOffset(mark.sprite, item.size);
                     routeLandmarks.Add(mark);
                 }
             var backdrop = shortArt ? shortArt.night : panoramaPanels.Count > 0 && theme.sky ? theme.sky : theme.landscape;
@@ -837,6 +837,14 @@ namespace SpaceGirl
                     new Color32(45, 56, 70, 180));
             return tiles;
         }
+
+        /// <summary>Projects a landmark center about the camera without scaling the sprite or its pivot offset.</summary>
+        internal static Vector2 ProjectLandmark(Vector2 position, Vector2 center) =>
+            center + (position - center) * LandmarkDepth;
+
+        /// <summary>Converts a projected Scene handle or drop position back to authored route coordinates.</summary>
+        internal static Vector2 UnprojectLandmark(Vector2 position, Vector2 center) =>
+            center + (position - center) / LandmarkDepth;
 
         /// <summary>Projects a parallax strip using the stage camera or a free-scrolling stage clock.</summary>
         private static void ScrollLayer(SpriteRenderer[] tiles, float y, float depth, Point center, float? scroll)

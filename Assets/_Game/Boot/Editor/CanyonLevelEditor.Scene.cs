@@ -11,7 +11,7 @@ namespace SpaceGirl.Editor
     {
         private readonly List<GardenIsland> visibleIslands = new();
         private int previewTick = -1;
-        private float skyPhase;
+        private float skyPhase, groundScroll;
         private GardenIslandData editIsland;
         private Vector2 editCenter, originalCenter, editSize;
         private static readonly Vector2 FrameSize = new(12.8f, 7.2f);
@@ -54,6 +54,7 @@ namespace SpaceGirl.Editor
         {
             if (previewTick == tick) return;
             visibleIslands.Clear();
+            groundScroll = GroundScrollAt(Route, tick);
             skyPhase = 0;
             for (int i = 0; i < data.sections.Length; i++)
             {
@@ -75,17 +76,33 @@ namespace SpaceGirl.Editor
             previewTick = tick;
         }
 
+        /// <summary>Replays signed strip travel through the last completed frame, including the stationary first tick.</summary>
+        internal static float GroundScrollAt(IStageCameraPath route, int tick)
+        {
+            float scroll = 0;
+            float previous = route.PositionAt(0).X;
+            for (int frame = 1; frame < tick; frame++)
+            {
+                float current = route.PositionAt(frame).X;
+                scroll += GardenEncounter.RouteScrollStep(previous, current);
+                previous = current;
+            }
+            return scroll;
+        }
+
         /// <summary>Draws background strips, landmarks and solid platforms in gameplay sorting order.</summary>
         private void DrawSprites()
         {
             Handles.BeginGUI();
             var art = stage.scenery;
-            SpriteAt(art.landscape, Center + Vector2.left * (.11f * Mathf.Sin(skyPhase)), new Vector2(13.04f, 7.2f));
+            var center = Center;
+            SpriteAt(art.landscape, center + Vector2.left * (.11f * Mathf.Sin(skyPhase)), new Vector2(13.04f, 7.2f));
             Strip(art.farHills, 560, 220, .18f);
             Strip(art.midCanopy, 600, 220, .48f);
             for (int depth = 0; depth <= 2; depth++)
                 foreach (var item in Route.landmarks)
-                    if (item.layer == depth) CenteredSprite(item.sprite, item.position, item.size);
+                    if (item.layer == depth)
+                        CenteredSprite(item.sprite, GardenField.ProjectLandmark(item.position, center), item.size);
             Strip(art.groundEdge, 675, 100, 1);
             foreach (var island in visibleIslands)
             {
@@ -100,10 +117,11 @@ namespace SpaceGirl.Editor
         private void Strip(Sprite sprite, int y, int height, float depth)
         {
             var center = Center;
-            var offset = GardenField.StripOffset(y, depth, new Point(center.x, center.y));
+            var offset = GardenField.StripOffset(y, depth, new Point(groundScroll / 100f, center.y));
+            float wrapped = Mathf.Repeat(depth == 1 ? groundScroll : offset.x, 640);
             for (int i = 0; i < 4; i++)
             {
-                float x = -320 + i * 640 - Mathf.Repeat(offset.x, 640);
+                float x = -320 + i * 640 - wrapped;
                 SpriteAt(sprite, center + (Vector2)GardenField.At(x, offset.y), new Vector2(6.4f, height / 100f));
             }
         }
@@ -207,9 +225,12 @@ namespace SpaceGirl.Editor
             if (landmark >= 0)
             {
                 var item = Route.landmarks[landmark];
-                if (RectHandles(ref item.position, ref item.size, .05f))
+                var original = GardenField.ProjectLandmark(item.position, Center);
+                var center = original;
+                if (RectHandles(ref center, ref item.size, .05f))
                 {
                     RecordRoute("Transform Canyon landmark");
+                    if (center != original) item.position = GardenField.UnprojectLandmark(center, Center);
                     Route.landmarks[landmark] = item;
                 }
             }
@@ -269,7 +290,8 @@ namespace SpaceGirl.Editor
             {
                 hit = Route.landmarks.Length;
                 ArrayUtility.Add(ref Route.landmarks, new StageCameraPath.Landmark
-                    { sprite = sprite, layer = 1, position = mouse, size = sprite.rect.size / sprite.pixelsPerUnit });
+                    { sprite = sprite, layer = 1, position = GardenField.UnprojectLandmark(mouse, Center),
+                        size = sprite.rect.size / sprite.pixelsPerUnit });
             }
             landmark = hit;
             platform = null;
@@ -279,10 +301,11 @@ namespace SpaceGirl.Editor
         private int LandmarkAt(Vector2 mouse)
         {
             int best = -1;
+            var center = Center;
             for (int i = 0; i < Route.landmarks.Length; i++)
             {
                 var item = Route.landmarks[i];
-                if (item.sprite && Contains(item.position, item.size, mouse) &&
+                if (item.sprite && Contains(GardenField.ProjectLandmark(item.position, center), item.size, mouse) &&
                     (best < 0 || item.layer >= Route.landmarks[best].layer)) best = i;
             }
             return best;

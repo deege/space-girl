@@ -875,7 +875,7 @@ namespace SpaceGirl.Tests
         }
 
         /// <summary>Saves a rendered test-player frame for visual review of the campaign flow.</summary>
-        private static (int width, int height) SaveFrame(string name, int height = 800, int width = 1280, Rect? safeArea = null)
+        private static (int width, int height) SaveFrame(string name, int? height = null, int? width = null, Rect? safeArea = null)
         {
             string directory = System.Environment.GetEnvironmentVariable("SPACE_GIRL_PLAYTEST_CAPTURES");
             if (Application.isEditor && (!Application.isBatchMode || string.IsNullOrEmpty(directory))) return default;
@@ -883,13 +883,14 @@ namespace SpaceGirl.Tests
             Directory.CreateDirectory(directory);
             string path = Path.Combine(directory, name + ".png");
             var pixels = (Screen.width, Screen.height);
-            if (Application.isBatchMode) pixels = CaptureOffscreen(path, height, width, safeArea);
+            if (Application.isBatchMode || height.HasValue || width.HasValue || safeArea.HasValue)
+                pixels = CaptureOffscreen(path, height ?? 800, width ?? 1280, safeArea);
             else ScreenCapture.CaptureScreenshot(path);
             TestContext.WriteLine($"Captured {path}");
             return pixels;
         }
 
-        /// <summary>Renders Boot and its overlay into a texture when the player has no display surface.</summary>
+        /// <summary>Renders Boot and its overlay for simulated layouts and batch captures.</summary>
         private static (int width, int height) CaptureOffscreen(string path, int height = 800, int width = 1280, Rect? safeArea = null)
         {
             var host = Object.FindAnyObjectByType<GardenGame>();

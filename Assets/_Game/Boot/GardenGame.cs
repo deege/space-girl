@@ -149,8 +149,10 @@ namespace SpaceGirl
             menuView.LanguageSelected = ApplyLanguage;
             ApplyLanguage(launchLanguage ?? display.Current.language);
             menu.SetSettings(input.Bindings, sound, display);
+            // Injected profiles must never submit records through the player's live account.
+            bool useDefaultProfile = SaveStore == null && Scores == null;
             if (!singleStageDemo) LoadProgression(directory);
-            if (!singleStageDemo && !replayRequested && !sceneryTour && playtest == null &&
+            if (useDefaultProfile && !singleStageDemo && !replayRequested && !sceneryTour && playtest == null &&
                 string.IsNullOrEmpty(scratch) && SaveStore is ICampaignProgressStore progress)
             {
                 online = OnlineRecords.Connect(directory, progress, Scores, CampaignClearLedger.StageIds.ToArray());

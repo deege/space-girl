@@ -4,11 +4,39 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import garden
 
 
 class GardenReportTests(unittest.TestCase):
+    def attempt(self, events, exit_status=(None, None)):
+        with TemporaryDirectory() as temp, patch.object(garden, "launch", return_value=exit_status), \
+                patch.object(garden, "journal", return_value=events):
+            job = ("scripted-death-1", 1971, "fixture", {"commands": [{"tick": 0}]})
+            return garden.attempt(None, Path(temp), job, {}, 60)
+
+    def test_scripted_death_requires_matching_fatal_damage(self):
+        start = dict(kind="Start", source="GlamRock", tick=0, hearts=3, power=1, charges=0, kittens=0, score=0)
+        hurt = dict(kind="Hurt", source="thorn", tick=59, hearts=0)
+        death = dict(hurt, kind="Death")
+        clock = dict(kind="Clock", tick=59, source="")
+        end = dict(kind="Results", tick=59, source="death")
+        self.assertEqual(self.attempt([start, hurt, death, clock, end])["issues"], [])
+        for hits in ([death], [hurt], [hurt, death, death], [dict(hurt, hearts=1), death],
+                     [hurt, dict(death, tick=58)], [hurt, dict(death, source="other")],
+                     [hurt, dict(kind="Death", tick=59, source="thorn")]):
+            with self.subTest(hits=hits):
+                self.assertIn("expected damage and death", self.attempt([start, *hits, end])["issues"])
+        invalid = self.attempt([start, hurt, death, dict(end, source="other")])
+        self.assertEqual(invalid["outcome"], "crash")
+        self.assertIn("invalid Results source: other", invalid["issues"])
+
+    def test_interrupted_loadout_comes_only_from_start(self):
+        self.assertIsNone(self.attempt([], ("timeout", "watchdog"))["loadout"])
+        start = dict(kind="Start", source="GlamRock", tick=0, hearts=2, power=1, charges=0, kittens=0, score=0)
+        self.assertEqual(self.attempt([start], ("crash", "exit 1"))["loadout"], dict(garden.STARTER, hearts=2))
+
     def test_one_tick_drift_precedes_changed_result(self):
         with TemporaryDirectory() as temp:
             left, right = Path(temp) / "a", Path(temp) / "b"

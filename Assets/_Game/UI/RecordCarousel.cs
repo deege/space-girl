@@ -132,8 +132,7 @@ namespace SpaceGirl
         /// <summary>Shows the current menu controls without changing the record selection or pointer targets.</summary>
         internal void SetPrompts(ControlPrompts prompts)
         {
-            vertical.texture = ControlGlyphs.Load(prompts.MenuIcon().StartsWith("keyboard") ?
-                "keyboard_arrows_vertical" : prompts.Touch ? "touch_tap" : ControlGlyphs.Pad(prompts.Family, "dpad_vertical"));
+            vertical.texture = ControlGlyphs.Load(prompts.DirectionIcon("vertical"));
             playGlyph.texture = ControlGlyphs.Load(prompts.MenuIcon());
             playGlyph.enabled = playGlyph.texture;
             backGlyph.texture = ControlGlyphs.Load(prompts.MenuIcon(true));

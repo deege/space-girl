@@ -39,10 +39,10 @@ namespace SpaceGirl
         private void ShootPlant(SpriteRenderer plant, IFlowerView flower, float tell)
         {
             int elapsed = flower.TicksSinceVolley;
-            if (flower.Enemy is "EchoBud" or "ArcCoil")
+            if (flower.EchoDelay is int delay)
             {
-                if (elapsed >= 24) elapsed -= 24;
-                else tell = Mathf.Clamp01((elapsed - 12) / 12f);
+                if (elapsed >= delay) elapsed -= delay;
+                else tell = Mathf.Clamp01(1 + (elapsed - delay) / 12f);
             }
             if (tell <= 0 && elapsed >= 18) return;
             float stretch = .19f * (tell * tell + Mathf.Clamp01(1 - elapsed / 4f))

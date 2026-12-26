@@ -82,6 +82,7 @@ namespace SpaceGirl
         Vector2 RailDirection { get; }
         int TicksUntilVolley { get; }
         int TicksSinceVolley { get; }
+        int? EchoDelay { get; }
     }
 
     internal interface IIslandView : IGardenActorView

@@ -83,6 +83,7 @@ namespace SpaceGirl
         public float HealthFraction => Health / (float)MaxHealth;
         public int TicksUntilVolley => NextVolley - Age;
         public int TicksSinceVolley => LastVolleyAge.HasValue ? Age - LastVolleyAge.Value : int.MaxValue;
+        public int? EchoDelay { get; }
         public bool Solar => Wave.attack == "solar-fan";
         internal int? CoreRadius;
         public int Radius => Act?.Radius ?? CoreRadius ?? (Wave.midBoss && Solar ? 96 : Solar ? (InSecondPhase ? 202 : 182) : Boss ? 86 :
@@ -102,6 +103,7 @@ namespace SpaceGirl
         internal Flower(Wave wave, float phase, int firstVolley, GardenIsland perch, int difficulty = 0)
         {
             Wave = wave;
+            if (wave.attack == "echo" && difficulty >= 0) EchoDelay = 24;
             if (wave.enemy is "BooCrew" or "PhantomCruiser") SolidIn = HauntedDriveIn.Warning + 1;
             if (wave.attack == "playback") Recording = new TapeLoop();
             if (wave.attack is "rotor" or "gate") Machine = new CanyonMachine(wave);

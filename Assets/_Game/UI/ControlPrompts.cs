@@ -78,6 +78,12 @@ namespace SpaceGirl
             return cancel ? "keyboard_escape" : "keyboard_return";
         }
 
+        /// <summary>Vertical choices use a click or tap on pointer devices, while horizontal choices support swiping.</summary>
+        internal string DirectionIcon(string axis) =>
+            axis == "vertical" && (Touch || device is Mouse) ? MenuIcon() :
+            Touch ? "touch_swipe_horizontal" : device is Mouse ? "mouse_horizontal" :
+            device is Gamepad ? ControlGlyphs.Pad(Family, "dpad_" + axis) : "keyboard_arrows_" + axis;
+
         /// <summary>Preserves plain status text in the original Text and reserves the last line for icons.</summary>
         private void Render()
         {
@@ -118,11 +124,7 @@ namespace SpaceGirl
             switch (token)
             {
                 case "submit": icon = MenuIcon(); break;
-                case "horizontal": case "vertical":
-                    icon = token == "vertical" && (Touch || device is Mouse) ? MenuIcon() :
-                        Touch ? "touch_swipe_horizontal" : device is Mouse ? "mouse_horizontal" :
-                        controller ? ControlGlyphs.Pad(Family, "dpad_" + token) : "keyboard_arrows_" + token;
-                    break;
+                case "horizontal": case "vertical": icon = DirectionIcon(token); break;
                 case "padCancel": icon = ControlGlyphs.Pad(Family, "select"); break;
                 case "keyCancel": icon = "keyboard_escape"; break;
                 case "stick": icon = ControlGlyphs.Pad(Family, "leftStick"); break;

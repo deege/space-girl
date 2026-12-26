@@ -5,7 +5,9 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 
 namespace SpaceGirl.Tests
 {
@@ -15,6 +17,20 @@ namespace SpaceGirl.Tests
         [UnityTest, Timeout(240000)]
         public IEnumerator BossRevueOpensTwentyFights()
         {
+            var store = new EasySaveRunStore(profile);
+            var entrance = StageEntry.Starter.Checkpoint("chrome-canyon");
+            entrance.runId = System.Guid.NewGuid().ToString("N");
+            entrance.ranked = entrance.recordsEligible = true;
+            store.RecordClear(new CampaignStageClear
+            {
+                runId = entrance.runId, stageId = "midnight-garden", difficulty = "Normal", ticks = 15000, ranked = true
+            }, entrance);
+            string savePath = Path.Combine(profile, "Campaign.es3");
+            byte[] original = File.ReadAllBytes(savePath);
+            campaignStore = store;
+            yield return SceneManager.UnloadSceneAsync(boot);
+            yield return LoadBoot();
+            Assert.That(FirstChoice.GetComponentInChildren<Text>().text, Is.EqualTo("Continue"));
             var game = Game.GetComponent<GardenGame>();
             var previous = Time.captureDeltaTime;
             try
@@ -59,7 +75,7 @@ namespace SpaceGirl.Tests
                         yield return PadChoose("Main Menu");
                     }
                 }
-                Assert.That(new EasySaveRunStore(profile).LoadLedger().clears, Is.Empty);
+                Assert.That(File.ReadAllBytes(savePath), Is.EqualTo(original));
             }
             finally { Time.captureDeltaTime = previous; }
         }

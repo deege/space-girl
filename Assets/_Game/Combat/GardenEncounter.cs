@@ -33,6 +33,7 @@ namespace SpaceGirl
         internal const int RailStripWidth = 32;
         internal static readonly Vector2 FieldCenter = new Vector2(640, 360);
         internal const int KittenOrbitTicks = GardenTuning.Hz * 3;
+        private const float MaxGroundStep = GardenTuning.ScenerySpeed / GardenTuning.Hz;
         private readonly IGardenTimeline timeline;
         private readonly GardenStageData stage;
         private readonly List<Flower> flowers = new List<Flower>();
@@ -65,7 +66,7 @@ namespace SpaceGirl
         private int pulseStarted = -1, pulseLimit;
         private Vector2 pulseOrigin;
         private bool pulseClearedSeed;
-        private float middleRate, groundStep = GardenTuning.ScenerySpeed / GardenTuning.Hz;
+        private float middleRate, groundStep = MaxGroundStep;
 
         /// <summary>Starts a fresh encounter using the stage seed, spawn schedule, and initial scroll rate.</summary>
         internal GardenEncounter(GardenStageData stage) : this(stage, StageEntry.Starter) { }
@@ -229,18 +230,19 @@ namespace SpaceGirl
             MiddleScroll += 2.5f * middleRate;
             SkyPhase += (timeline.Section?.SkyRate ?? .02f) / 7f;
 
-            // Integrate signed travel so reversals stay continuous. Solid terrain uses the real camera.
-            const float limit = GardenTuning.ScenerySpeed / GardenTuning.Hz;
             if (previousCamera.HasValue && CameraTravel.HasValue)
             {
-                float step = (CameraTravel.Value.X - previousCamera.Value.X) * 100;
-                GroundScroll += Math.Clamp(step, -limit, limit);
+                GroundScroll += RouteScrollStep(previousCamera.Value.X, CameraTravel.Value.X);
                 return;
             }
-            float targetGroundStep = Boss != null ? .35f : limit;
+            float targetGroundStep = Boss != null ? .35f : MaxGroundStep;
             groundStep += Math.Clamp(targetGroundStep - groundStep, -.04f, .04f);
             GroundScroll += groundStep;
         }
+
+        /// <summary>Caps signed scenery travel in pixels per tick while solid terrain follows the full route.</summary>
+        internal static float RouteScrollStep(float previousX, float currentX) =>
+            Math.Clamp((currentX - previousX) * 100, -MaxGroundStep, MaxGroundStep);
 
         /// <summary>Reports actual admission, including enemies defeated during their first tick.</summary>
         internal event Action<Flower> WaveSpawned;
@@ -512,7 +514,7 @@ namespace SpaceGirl
                 if (flower.Wave.attack == "pollen" && flower.TicksSinceVolley == 22)
                     PollenComets(flower);
                 // Repeat the original bearing so one deliberate dodge clears both beats.
-                if (Difficulty != PracticeDifficulty.Easy && flower.Wave.attack == "echo" && flower.TicksSinceVolley == 24)
+                if (flower.TicksSinceVolley == flower.EchoDelay)
                     Seed(flower, flower.EchoAngle, 295);
                 if (flower.SolidIn > 0 && flower.TicksUntilVolley == 0)
                     flower.NextVolley++;

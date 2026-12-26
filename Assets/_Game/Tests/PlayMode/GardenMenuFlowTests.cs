@@ -730,6 +730,8 @@ namespace SpaceGirl.Tests
                 yield return null;
                 yield return null;
                 Assert.That(Label("Confirm heroine").text, Does.EndWith("Glam Rock"));
+                var difficulty = canvas.GetComponentsInChildren<RawImage>().Single(image => image.name == "Difficulty control");
+                Assert.That(difficulty.texture.name, Is.EqualTo("mouse_left"));
                 yield return ConfirmCampaign(true);
                 AssertFreshHud();
 

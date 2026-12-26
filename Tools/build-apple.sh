@@ -21,5 +21,10 @@ SG_APPLE_BUILD=$(tr -d '[:space:]' < version.txt)
 export SG_APPLE_BUILD
 build iOS ExportIOS
 if [[ "${SG_SKIP_XCODE:-0}" != 1 ]]; then
-    open -a Xcode "Builds/Full/v1.0.$SG_APPLE_BUILD/iOS/Unity-iPhone.xcodeproj"
+    projects=(Builds/Full/v*."$SG_APPLE_BUILD"/iOS/Unity-iPhone.xcodeproj)
+    if [[ ${#projects[@]} != 1 || ! -d "${projects[0]}" ]]; then
+        echo "Expected one iOS project for Apple build $SG_APPLE_BUILD." >&2
+        exit 1
+    fi
+    open -a Xcode "${projects[0]}"
 fi

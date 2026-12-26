@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import plistlib
+import re
 import subprocess
 import tempfile
 
@@ -43,8 +44,13 @@ def devices(target):
 
 
 def project():
-    patch = (ROOT / "version.txt").read_text().strip()
-    return ROOT / "Builds" / "Full" / f"v1.0.{int(patch)}" / "iOS" / f"{SCHEME}.xcodeproj"
+    """Only successful regular exports write an iOS asset receipt under Full."""
+    versions = [receipt.parent for receipt in (ROOT / "Builds/Full").glob("v*/iOS-assets.tsv")
+                if re.fullmatch(r"v\d+\.\d+\.\d+", receipt.parent.name)]
+    if not versions:
+        return None
+    latest = max(versions, key=lambda path: tuple(map(int, path.name[1:].split("."))))
+    return latest / "iOS" / f"{SCHEME}.xcodeproj"
 
 
 def build_command(path):
@@ -53,6 +59,8 @@ def build_command(path):
 
 
 def settings(path):
+    if path is None:
+        raise SystemExit("No completed iOS export. Run with --fresh to export from Unity.")
     if not path.is_dir():
         raise SystemExit(f"No export at {path}. Run with --fresh to export from Unity.")
     output = subprocess.check_output(build_command(path) + ["-destination", "generic/platform=iOS",
@@ -74,7 +82,7 @@ def main():
     if args.fresh or args.development:
         if (ROOT / "Temp/UnityLockfile").exists():
             raise SystemExit("Close the Unity project before exporting iOS.")
-        if not team and path.is_dir():
+        if not team and path and path.is_dir():
             team = settings(path).get("DEVELOPMENT_TEAM")
         if not team:
             raise SystemExit("Set SG_APPLE_TEAM to your Apple development team ID before exporting.")

@@ -45,17 +45,19 @@ namespace SpaceGirl.Tests
         [TestCase(Heroine.SpaceRacer, 1)]
         public void BombTrajectory(Heroine heroine, int expectedLandings)
         {
-            var run = new GardenEncounter(new GardenStageData { minimumTicks = 200 }, StageEntry.Starter, heroine: heroine);
+            const int duration = 200;
+            var run = new GardenEncounter(new GardenStageData { minimumTicks = duration }, StageEntry.Starter, heroine: heroine);
             var pilot = new Pilot { Command = new FlightCommand(Vector2.Zero, bomb: true) };
             run.Step(pilot);
             Assert.That(run.Shots.Single().Velocity.X == 0, Is.EqualTo(heroine == Heroine.SpaceRacer));
             pilot.Command = default;
             int landings = 0;
-            while (!run.Cleared)
+            for (int step = 1; step < duration && !run.Cleared; step++)
             {
                 run.Step(pilot);
                 landings += run.Events.Count(e => e.Cue == Cue.Land);
             }
+            Assert.That(run.Cleared, Is.True);
             Assert.That(landings, Is.EqualTo(expectedLandings));
             Assert.That(run.Result.Level.Accuracy.Value.bombsFired, Is.EqualTo(1));
         }

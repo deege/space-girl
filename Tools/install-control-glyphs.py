@@ -17,13 +17,19 @@ groups = {
     "Nintendo Switch": "switch_button_* switch_buttons_???? switch_buttons_up switch_buttons_right",
     "Steam Deck": "steamdeck_button_*",
 }
-target.mkdir(parents=True, exist_ok=True)
-shutil.copyfile(source / "License.txt", plugin / "License.txt")
+icons = set()
 for group, stems in groups.items():
     if group not in ("Keyboard & Mouse", "Touch", "Generic"):
         stems += " *_stick_? *_stick_?_press *_dpad *_dpad_horizontal *_dpad_vertical"
-    for stem in stems.split():
-        for icon in (source / group / "Double").glob(stem + ".png"):
-            if "outline" not in icon.stem or group == "Generic":
-                shutil.copyfile(icon, target / icon.name)
-print(f"Installed {len(list(target.glob('*.png')))} prompts in {target}")
+    folder = source / group / "Double"
+    matches = {icon for stem in stems.split() for icon in folder.glob(stem + ".png")
+               if icon.is_file() and ("outline" not in icon.stem or group == "Generic")}
+    if not matches:
+        raise SystemExit(f"No matching prompts in {folder}. Check the Kenney Input Prompts pack.")
+    icons.update(matches)
+
+target.mkdir(parents=True, exist_ok=True)
+shutil.copyfile(source / "License.txt", plugin / "License.txt")
+for icon in sorted(icons):
+    shutil.copyfile(icon, target / icon.name)
+print(f"Installed {len(icons)} prompts in {target}")

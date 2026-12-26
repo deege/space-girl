@@ -23,11 +23,24 @@ namespace SpaceGirl.Tests
             Assert.That(actual.World.Tick, Is.EqualTo(tick));
             Assert.That(actual.World.Torso, Is.EqualTo(expected.Torso));
             Assert.That(actual.World.CameraTravel, Is.EqualTo(expected.CameraTravel));
+            Assert.That(CanyonLevelEditor.GroundScrollAt(stage.scenery.cameraPath, tick), Is.EqualTo(expected.GroundScroll));
             Assert.That(actual.Result.Exit, Is.EqualTo(expected.Result.Exit));
             Assert.That(actual.World.Shots.Select(shot => (shot.Kind, shot.Position, shot.Velocity)),
                 Is.EqualTo(expected.Shots.Select(shot => (shot.Kind, shot.Position, shot.Velocity))));
             Assert.That(actual.World.Flowers.Select(enemy => (enemy.Enemy, enemy.Position, enemy.TicksUntilVolley)),
                 Is.EqualTo(expected.Flowers.Select(enemy => (enemy.Enemy, enemy.Position, enemy.TicksUntilVolley))));
+        }
+
+        /// <summary>Checks the foundry projection and recovers authored centers after a Scene drag or drop.</summary>
+        [Test]
+        public void LandmarkEditsRoundTripAtGameplayDepth()
+        {
+            var center = new Vector2(61, -19);
+            var position = new Vector2(53, -19.65f);
+            var projected = GardenField.ProjectLandmark(position, center);
+            Assert.That(projected.x - center.x, Is.EqualTo(-3.6f).Within(.0001f));
+            Assert.That(projected.y - center.y, Is.EqualTo(-.2925f).Within(.0001f));
+            Assert.That(Vector2.Distance(GardenField.UnprojectLandmark(projected, center), position), Is.LessThan(.0001f));
         }
 
         /// <summary>Moves and resizes one solid on disk, reimports, undoes and redoes without touching unrelated bytes.</summary>

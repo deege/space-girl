@@ -254,6 +254,25 @@ namespace SpaceGirl.Tests
             Assert.That(run.Hearts, Is.EqualTo(2));
         }
 
+        /// <summary>Checks that the visible echo schedule matches the shots released on each difficulty.</summary>
+        [TestCase(PracticeDifficulty.Easy, null, 1)]
+        [TestCase(PracticeDifficulty.Normal, 24, 2)]
+        [TestCase(PracticeDifficulty.Hard, 24, 3)]
+        public void EchoScheduleMatchesFire(PracticeDifficulty difficulty, int? delay, int shots)
+        {
+            var wave = FullStage().waves.Single(w => w.id == "seedbed-echo");
+            wave.tick = 0;
+            wave.firstVolley = 1;
+            wave.startX = 900;
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { wave } }, StageEntry.Starter, difficulty);
+            var idle = new Route(t => default);
+            for (int step = 0; step < 24; step++) run.Step(idle);
+            Assert.That(run.Flowers.Single().EchoDelay, Is.EqualTo(delay));
+            Assert.That(run.Shots.Count, Is.EqualTo(delay.HasValue ? shots - 1 : shots));
+            run.Step(idle);
+            Assert.That(run.Shots.Count, Is.EqualTo(shots));
+        }
+
         /// <summary>Checks that every flight pattern remembers the plant even after the firing actor departs.</summary>
         [TestCase("seedbed-flare", 3)]
         [TestCase("first-roots", 15)]
@@ -478,11 +497,14 @@ namespace SpaceGirl.Tests
                 waves = new[] { new Wave { id = "keep-alive", tick = 2000, enemy = "PetalPunk",
                     y = 620, speed = 120, firstVolley = 999, repeat = 999, lifetime = 500 } } };
             var run = new GardenEncounter(stage);
-            while (run.Torso.X < 1237) run.Step(new Route(t => new FlightCommand(Vector2.UnitX)));
+            const int endTick = 170;
+            var right = new Route(t => new FlightCommand(Vector2.UnitX));
+            for (int step = 0; step < endTick && run.Torso.X < 1237; step++) run.Step(right);
+            Assert.That(run.Torso.X, Is.EqualTo(1237));
             Assert.That(run.Hearts, Is.EqualTo(3));
             var impacts = new List<Cue>();
             run.Step(new Route(t => new FlightCommand(Vector2.Zero, fire: true, bomb: true)));
-            while (run.Tick < 170)
+            for (int step = run.Tick; step < endTick; step++)
             {
                 foreach (var evt in run.Events)
                     if (evt.Source == "solid") impacts.Add(evt.Cue);

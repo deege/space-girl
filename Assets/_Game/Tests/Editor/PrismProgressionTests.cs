@@ -87,10 +87,8 @@ namespace SpaceGirl.Tests
                 fired = run.Events.Any(e => e.Cue == Cue.Fire);
             }
             Assert.That(fired, Is.True);
-            var muzzle = run.Shots.Where(s => s.Kind == ShotKind.Bolt && s.Position.X < run.Torso.X + 80).ToArray();
-            Assert.That(muzzle.Length, Is.EqualTo(3));
-            Assert.That(muzzle.Count(s => s.Velocity.Y == 0), Is.EqualTo(1));
-            Assert.That(muzzle.Count(s => s.Velocity.Y != 0), Is.EqualTo(2));
+            var muzzle = run.Shots.Where(s => s.Kind == ShotKind.Bolt && s.Position.X < run.Torso.X + 80);
+            Assert.That(muzzle.Select(s => Math.Sign(s.Velocity.Y)), Is.EquivalentTo(new[] { -1, 0, 1 }));
         }
 
         /// <summary>Flies through locked drops to check stacking, the cap, green independence and replacement.</summary>

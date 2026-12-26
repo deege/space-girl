@@ -59,13 +59,13 @@ namespace SpaceGirl.Editor
                 !int.TryParse(number, NumberStyles.None, CultureInfo.InvariantCulture, out int patch) || patch < 1)
                 throw new BuildFailedException("Use Tools/build-apple.sh to export the matching iOS build.");
 
-            string version = $"1.0.{patch}";
+            string version = ReleaseVersion(patch);
             string root = Path.GetFullPath(Path.Combine("Builds", "Full", "v" + version));
             string output = Path.Combine(root, "iOS");
             if (!Directory.Exists(Path.Combine(root, "Mac", "UltravioletChrome.app")) || Directory.Exists(output))
                 throw new BuildFailedException($"Expected a Mac build and no existing iOS export in {root}.");
 
-            BuildIOS(root, number, BuildOptions.None);
+            BuildIOS(root, patch, BuildOptions.None);
         }
 
         /// <summary>Exports a local development player with full Practice access, separate from distribution builds.</summary>
@@ -73,11 +73,11 @@ namespace SpaceGirl.Editor
         {
             string root = Path.GetFullPath(Path.Combine("Builds", "Development"));
             Directory.CreateDirectory(root);
-            BuildIOS(root, File.ReadAllText(Counter).Trim(), BuildOptions.Development);
+            BuildIOS(root, int.Parse(File.ReadAllText(Counter), CultureInfo.InvariantCulture), BuildOptions.Development);
         }
 
         /// <summary>Exports the campaign and restores the editor’s signing and version settings.</summary>
-        private static void BuildIOS(string root, string number, BuildOptions options)
+        private static void BuildIOS(string root, int patch, BuildOptions options)
         {
             string output = Path.Combine(root, "iOS");
             string previousName = PlayerSettings.productName;
@@ -87,8 +87,8 @@ namespace SpaceGirl.Editor
             try
             {
                 PlayerSettings.productName = FullName;
-                PlayerSettings.bundleVersion = $"1.0.{number}";
-                PlayerSettings.iOS.buildNumber = number;
+                PlayerSettings.bundleVersion = ReleaseVersion(patch);
+                PlayerSettings.iOS.buildNumber = patch.ToString(CultureInfo.InvariantCulture);
                 PlayerSettings.iOS.appleDeveloperTeamID = Environment.GetEnvironmentVariable("SG_APPLE_TEAM") ?? previousTeam;
                 var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
                 {
@@ -121,6 +121,9 @@ namespace SpaceGirl.Editor
         public static void BuildDemo() => DemoPlaytestBuild.BuildSelectedStage(
             (scene, stage, audit) => Build(scene, stage, audit, Windows, Mac));
 
+        /// <summary>Shares the desktop version folder's release number with the iOS bundle.</summary>
+        private static string ReleaseVersion(int patch) => $"1.0.{patch}";
+
         /// <summary>Rejects corrupt counters to prevent accidentally reusing an earlier version.</summary>
         internal static int NextPatch(string previous)
         {
@@ -137,7 +140,7 @@ namespace SpaceGirl.Editor
                     throw new BuildFailedException($"Install Unity build support for {target}.");
 
             int patch = NextPatch(File.ReadAllText(Counter));
-            string version = $"1.0.{patch}";
+            string version = ReleaseVersion(patch);
             string variant = stage == null ? "Full" : "Demo";
             string root = Path.GetFullPath(Path.Combine("Builds", variant));
             string destination = Path.Combine(root, "v" + version);

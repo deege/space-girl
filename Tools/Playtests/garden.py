@@ -101,7 +101,7 @@ def describe(events, outcome, reason):
     starts, splits, damage, prisms = {}, [], [], []
     last_wave = last_patrol = None
     for event in events:
-        kind, tick, source = event["kind"], event["tick"], event["source"]
+        kind, tick, source = event["kind"], event["tick"], event.get("source")
         if kind in ("WaveStart", "BossStart", "PatrolStart"):
             if kind == "PatrolStart":
                 last_patrol = source
@@ -113,17 +113,20 @@ def describe(events, outcome, reason):
             split = starts[source]
             split.update(end=tick, ticks=tick - split["start"] + 1)
         elif kind == "Hurt":
-            damage.append(dict(tick=tick, source=source, wave=last_wave, hearts=event["hearts"]))
+            damage.append(dict(tick=tick, source=source, wave=last_wave, hearts=event.get("hearts")))
         elif kind in ("Power", "PrismRelease"):
             prisms.append(event)
     end = events[-1] if events else None
     if not outcome:
+        result = end.get("source") if end else None
         if not end or end["kind"] != "Results":
             outcome, reason = "crash", "player exited without Results"
-        elif end["source"] == "clear":
+        elif result == "clear":
             outcome, reason = "clear", "Results"
-        else:
+        elif result == "death":
             outcome, reason = "death", damage[-1]["source"] if damage else "unknown"
+        else:
+            outcome, reason = "crash", f"invalid Results source: {result}"
     ticks = 0
     if end:
         # Admission is recorded during the tick, other cues after it completes.
@@ -133,6 +136,18 @@ def describe(events, outcome, reason):
                 lastWave=last_wave, lastPatrol=last_patrol, damage=damage, prisms=prisms,
                 deaths=counts["Death"], continues=counts["Continue"], splits=splits,
                 shots=counts["Fire"], bombs=counts["Bomb"], lastEvent=end)
+
+
+def confirmed_death(events):
+    """GardenPlaytest emits Death immediately after the fatal Hurt in the final tick."""
+    for index in range(1, len(events)):
+        death = events[index]
+        if death["kind"] == "Death":
+            hurt = events[index - 1]
+            return (hurt["kind"] == "Hurt" and hurt["tick"] == death["tick"] == events[-1]["tick"]
+                    and hurt.get("source") is not None and hurt["source"] == death.get("source")
+                    and hurt.get("hearts") == death.get("hearts") == 0)
+    return False
 
 
 def attempt(player, root, job, build_info, timeout):
@@ -150,16 +165,17 @@ def attempt(player, root, job, build_info, timeout):
         inputs["stages"] = [dict(stageId=STAGE, commands=commands)]
         save(folder / "replay.json", inputs)
     events = list(journal(folder / "events.jsonl"))
-    run = dict(name=name, stage=STAGE, hz=HZ, seed=seed, input=version, difficulty="Normal", loadout=STARTER,
+    first = events[0] if events else None
+    observed = None
+    if first and first["kind"] == "Start":
+        observed = {key: first.get("source" if key == "heroine" else key) for key in STARTER}
+    run = dict(name=name, stage=STAGE, hz=HZ, seed=seed, input=version, difficulty="Normal", loadout=observed,
                wallSeconds=round(elapsed, 3), **build_info, **describe(events, outcome, reason))
     issues = []
     if run["outcome"] in ("crash", "timeout"):
         issues.append(run["reason"])
     else:
-        first = events[0]
-        observed = {key: first["source" if key == "heroine" else key] for key in STARTER}
-        run["loadout"] = observed
-        if observed != STARTER or first["kind"] != "Start" or first["tick"] != 0:
+        if observed != STARTER or first["tick"] != 0:
             issues.append("unexpected starting state")
         if not track and not any(e["kind"] == "Pilot" and e["source"] == version for e in events):
             issues.append("pilot version mismatch")
@@ -167,8 +183,9 @@ def attempt(player, root, job, build_info, timeout):
             moved = any(e["kind"] == "Move" and e["x"] != first["x"] for e in events)
             if run["outcome"] != "clear" or not moved or not run["shots"] or not run["bombs"]:
                 issues.append("expected movement, Fire, Bomb and clear")
-        if name.startswith("scripted-death") and (run["outcome"] != "death" or not run["deaths"]):
-            issues.append("expected damage and death")
+        if name.startswith("scripted-death"):
+            if run["outcome"] != "death" or run["deaths"] != 1 or not confirmed_death(events):
+                issues.append("expected damage and death")
     run["issues"] = issues
     save(folder / "result.json", run)
     return run

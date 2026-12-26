@@ -491,28 +491,43 @@ namespace SpaceGirl.Tests
         public void TransformedBossesAlternateBanks()
         {
             foreach (var stage in Campaign())
+                AssertAlternatingBanks(stage.Load().waves.Single(w => w.boss), stage.title);
+        }
+
+        /// <summary>Checks the phase-two gaps, rail warnings and currents on their authored mid-bosses.</summary>
+        [TestCase("MidnightGarden", "solar-fan")]
+        [TestCase("ChromeCanyon", "rail-salvo")]
+        [TestCase("SkyOcean", "tide-wall")]
+        public void TransformedMidBossesAlternateBanks(string directory, string attack)
+        {
+            var wave = Stage(directory).Load().waves.Single(w => w.midBoss);
+            Assert.That(wave.attack, Is.EqualTo(attack));
+            AssertAlternatingBanks(wave, directory);
+        }
+
+        /// <summary>Forces phase two and checks the advertised bank before and after two releases.</summary>
+        private static void AssertAlternatingBanks(Wave wave, string stage)
+        {
+            wave.tick = 0;
+            var run = new GardenEncounter(new GardenStageData { waves = new[] { wave } });
+            var idle = new StationaryPilot();
+            run.Step(idle);
+            var boss = (Flower)run.Flowers.Single();
+            boss.Health = boss.MaxHealth / 2;
+            if (wave.attack == "solar-fan") Assert.That(boss.SolarGap, Is.EqualTo(246));
+            foreach (int bank in new[] { -1, 1 })
             {
-                var wave = stage.Load().waves.Single(w => w.boss);
-                wave.tick = 0;
-                var run = new GardenEncounter(new GardenStageData { waves = new[] { wave } });
-                var idle = new StationaryPilot();
+                Assert.That(boss.Bank, Is.EqualTo(bank), stage);
+                for (int step = run.Tick; step < 500 && boss.TicksUntilVolley > 1; step++) run.Step(idle);
+                Assert.That(boss.TicksUntilVolley, Is.EqualTo(1), stage);
+                if (wave.attack == "rail-salvo") Assert.That(boss.RailLaneY, Is.Not.Null);
                 run.Step(idle);
-                var boss = (Flower)run.Flowers.Single();
-                boss.Health = boss.MaxHealth / 2;
-                if (boss.Solar) Assert.That(boss.SolarGap, Is.EqualTo(246));
-                foreach (int bank in new[] { -1, 1 })
-                {
-                    Assert.That(boss.Bank, Is.EqualTo(bank), stage.title);
-                    while (boss.TicksUntilVolley > 1 && run.Tick < 500) run.Step(idle);
-                    if (boss.Attack == "rail-salvo") Assert.That(boss.RailLaneY, Is.Not.Null);
-                    run.Step(idle);
-                    Assert.That(boss.Bank, Is.EqualTo(-bank), stage.title);
-                    Assert.That(run.Shots.Count, Is.Positive);
-                }
-                if (boss.Solar) Assert.That(boss.SolarGap, Is.EqualTo(474));
-                if (boss.Attack == "tide-wall")
-                    Assert.That(run.Shots.Select(s => s.Velocity.Y), Is.SupersetOf(new float[] { -7, 7 }));
+                Assert.That(boss.Bank, Is.EqualTo(-bank), stage);
+                Assert.That(run.Shots.Count, Is.Positive);
             }
+            if (wave.attack == "solar-fan") Assert.That(boss.SolarGap, Is.EqualTo(474));
+            if (wave.attack == "tide-wall")
+                Assert.That(run.Shots.Select(s => s.Velocity.Y), Is.SupersetOf(new float[] { -7, 7 }));
         }
 
         /// <summary>Bound each replay and report deaths separately from stalls. After a loss use the next Practice kit.</summary>
@@ -899,7 +914,7 @@ namespace SpaceGirl.Tests
             wave.y = 350;
             var run = new GardenEncounter(new GardenStageData { waves = new[] { wave } });
             var pilot = new LanePilot(false);
-            while (run.Tick < 175 && !run.Prism.HasValue) run.Step(pilot);
+            for (int step = 0; step < 175 && !run.Prism.HasValue; step++) run.Step(pilot);
             Assert.That(run.Flowers, Is.Empty);
             Assert.That(run.Prism.HasValue, Is.True);
             Assert.That(run.Score, Is.EqualTo(500));

@@ -60,6 +60,10 @@ CUES = {
 
 
 def mix(name):
+    if name == 'Graze':
+        return '0.65 | 1.0–1.3'
+    if name == 'Flyby':
+        return '1.0 | 1.0'
     if name == 'Lightning':
         return '0.52 | 0.798–0.882 (random ±5%, no repeats in a row)'
     if name in ('Fan', 'BurstShot'):
