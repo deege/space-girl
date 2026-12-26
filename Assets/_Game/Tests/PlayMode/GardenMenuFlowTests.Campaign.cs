@@ -660,16 +660,30 @@ namespace SpaceGirl.Tests
                     yield return SceneManager.UnloadSceneAsync(boot);
                     yield return LoadBoot();
                 }
+                var game = Game.GetComponent<GardenGame>();
                 string button = index == 0 ? "Play" : final ? "Continue" : "Next Level";
                 Assert.That(EventSystem.current.currentSelectedGameObject.GetComponentInChildren<Text>().text, Is.EqualTo(button));
-                yield return PadChoose(button);
-                if (index == 0) yield return ConfirmCampaign(true);
+                if (index == 0)
+                {
+                    yield return PadChoose(button);
+                    yield return ConfirmCampaign(true);
+                }
+                else
+                {
+                    // Release Submit before flight enables Fire. Two routes shoot on tick zero.
+                    InputSystem.QueueStateEvent(gamepad, new GamepadState().WithButton(GamepadButton.South));
+                    InputSystem.QueueStateEvent(gamepad, new GamepadState());
+                    yield return null;
+                    Assert.That(game.FlightTick, Is.Zero, track.stageId);
+                }
                 Assert.That(Label("stage-name").text, Is.EqualTo($"LEVEL {index + 1} · {names[index].ToUpperInvariant()}"));
                 var pilot = Game.transform.Find("Midnight Garden/Space Girl/Drawn heroine").GetComponent<SpriteRenderer>();
                 Assert.That(pilot.sprite.name, Does.StartWith("GlamRock-"));
                 if (previousHud != null) Assert.That(FlightCounters(), Is.EqualTo(previousHud));
                 SaveFrame(track.stageId);
-                yield return FlyWithGamepad(Game.GetComponent<GardenGame>(), track, track.stageId == "chrome-canyon");
+                var encounter = (GardenEncounter)game.FlightWorld;
+                yield return FlyWithGamepad(game, track, track.stageId == "chrome-canyon");
+                Assert.That(encounter.Cleared, Is.True, $"{track.stageId} stopped at tick {encounter.Tick}");
                 if (final)
                 {
                     Assert.That(canvas.GetComponentInChildren<CampaignEnding>(), Is.Not.Null);
@@ -857,9 +871,11 @@ namespace SpaceGirl.Tests
                 {
                     string enemy = track.stageId switch
                     {
+                        "pinball-paradise" => "HotQuarter",
                         "haunted-drive-in" => "BooCrew",
                         "saturn-disco" => "MoonMod",
                         "sun-factory" => "SunSpark",
+                        "inside-the-prism" => "Tripwing",
                         _ => "Patrol"
                     };
                     var patrol = game.transform.Find("Midnight Garden/" + enemy);
